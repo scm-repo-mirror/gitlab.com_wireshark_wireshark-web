@@ -8,7 +8,7 @@
 <set-var %attributes>
 <if <get-var page-title />
   <return />
-  <set-var page-title="Wireshark" />
+  <set-var page-title="Welcome" />
 />
 <?xml version="1.0" encoding="UTF-8"?> 
 <!DOCTYPE html 
@@ -16,11 +16,17 @@
   "DTD/xhtml1-strict.dtd"> 
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"> 
 <head>
-  <title><get-var page-title></title>
+  <title>Wireshark: <get-var page-title></title>
   <style type="text/css" media="all">
     @import url("/css/ws-1.css");
   </style>
 </head>
+
+<body>
+<div id="logo_banner">
+<img src="/image/wslogomedblue100.png" id="logo">
+<img src="/image/candygram_fade100.png" id="candygram">
+</div>
 <restore page-title>
 </define-tag>;;;wireshark:page-header
 
@@ -33,6 +39,23 @@
 <a href="">FAQ</a>
 </div>
 </define-tag>;;;wireshark:top-navbar
+
+<define-tag wireshark:left-navbar>
+  <td valign="top">
+    <div id="leftmenu">
+      <div id="menuheader">Get Help</div>
+      <p>FAQs
+      <p>Documentation
+      <p>Mailing Lists
+      <div id="menuheader">Get Hacking</div>
+      <p>Source code
+    </div>
+  </td>
+</define-tag>;;;wireshark:left-navbar
+
+<define-tag wireshark:top-ad>
+  <div id="centerbox"></div>
+</define-tag>;;;wireshark:top-ad
 
 <define-tag wireshark:page-footer>
 </body>
