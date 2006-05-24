@@ -1,4 +1,4 @@
-STAGING_DEST=staging.wireshark.org:/web/staging.wireshark.org/docs/
+STAGING_DEST=/web/staging.wireshark.org/docs/
 
 CSS_FILES=\
 	ws-1.css

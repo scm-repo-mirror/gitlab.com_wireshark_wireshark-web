@@ -1,4 +1,4 @@
-STAGING_DEST=staging.wireshark.org:/web/staging.wireshark.org/docs
+STAGING_DEST=/web/staging.wireshark.org/docs
 
 IMAGE_FILES=\
 	candygram.png		\
@@ -19,5 +19,5 @@ all:
 	@ echo Nothing to be done for all.
 
 stage:
-	rsync $(IMAGE_FILES) $(STAGING_DEST)/image/
+	rsync -v $(IMAGE_FILES) $(STAGING_DEST)/image/
 

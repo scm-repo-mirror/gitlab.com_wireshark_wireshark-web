@@ -1,7 +1,7 @@
-WML=/usr/bin/wml
+WML=/usr/local/bin/wml
 WMLFLAGS=-I ./include
 
-STAGING_DEST=staging.wireshark.org:/web/staging.wireshark.org/docs/
+STAGING_DEST=/web/staging.wireshark.org/docs/
 
 .SUFFIXES: .wml .html
 .wml.html: $(@@:.html=.wml)
@@ -26,7 +26,7 @@ all: $(PAGES)
 	@ echo Local site ready for review
 
 stage: all
-	rsync $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)
+	rsync -v $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)
 	list='$(SUBDIRS)'; for dir in $$list; do \
 		echo "Making $@ in $$dir"; \
 		(cd $$dir && $(MAKE) $@) || exit; \
