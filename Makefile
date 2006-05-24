@@ -14,8 +14,8 @@ SUBDIRS=\
 	image	\
 
 PAGES=\
+	develop.html	\
 	index.html	\
-	index2.html	\
 
 $(PAGES): include/pageparts.wml
 
