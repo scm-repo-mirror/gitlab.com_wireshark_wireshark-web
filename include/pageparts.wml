@@ -1,0 +1,40 @@
+# Page header template
+# $Id: stdpage.wml,v 1.1.1.1 2004/03/07 20:10:54 gerald Exp $
+
+#use wml::std::href
+
+<define-tag wireshark:page-header>
+<preserve title>
+<set-var %attributes>
+<if <get-var page-title />
+  <return />
+  <set-var page-title="Wireshark" />
+/>
+<?xml version="1.0" encoding="UTF-8"?> 
+<!DOCTYPE html 
+  PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" 
+  "DTD/xhtml1-strict.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en"> 
+<head>
+  <title><get-var page-title></title>
+  <style type="text/css" media="all">
+    @import url("/css/ws-1.css");
+  </style>
+</head>
+<restore page-title>
+</define-tag>;;;wireshark:page-header
+
+<define-tag wireshark:top-navbar>
+<div id="top_navbar">
+<a href="">About</a>
+<a href="">What's New</a>
+<a href="">Downloads</a>
+<a href="">Support</a>
+<a href="">FAQ</a>
+</div>
+</define-tag>;;;wireshark:top-navbar
+
+<define-tag wireshark:page-footer>
+</body>
+</html>
+</define-tag>;;;wireshark:page-footer

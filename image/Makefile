@@ -1,0 +1,23 @@
+STAGING_DEST=staging.wireshark.org:/web/staging.wireshark.org/docs
+
+IMAGE_FILES=\
+	candygram.png		\
+	candygram150.png	\
+	candygram_fade150.png	\
+	candygram_fade100.png	\
+	cg_fade_bg.png		\
+	logo_banner_bg.png	\
+	stripes.png	\
+	stripes_blue.png	\
+	top_navbar_bg.png	\
+	wslogoblue100.png	\
+	wslogomedblue100.png	\
+	wslogomedblue150.png	\
+	wslogowhite100.png	\
+
+all:
+	@ echo Nothing to be done for all.
+
+stage:
+	rsync $(IMAGE_FILES) $(STAGING_DEST)/image/
+
