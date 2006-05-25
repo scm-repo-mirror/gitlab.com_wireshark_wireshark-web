@@ -6,8 +6,9 @@ IMAGE_FILES=\
 	candygram_fade150.png	\
 	candygram_fade100.png	\
 	cg_fade_bg.png		\
+	front_screen.png	\
 	logo_banner_bg.png	\
-	stripes.png	\
+	stripes.png		\
 	stripes_blue.png	\
 	top_navbar_bg.png	\
 	wslogoblue100.png	\
