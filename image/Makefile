@@ -7,6 +7,7 @@ IMAGE_FILES=\
 	candygram_fade100.png	\
 	cg_fade_bg.png		\
 	front_screen.png	\
+	front_screen_full.png	\
 	logo_banner_bg.png	\
 	stripes.png		\
 	stripes_blue.png	\
