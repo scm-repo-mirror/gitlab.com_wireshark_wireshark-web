@@ -20,6 +20,6 @@ IMAGE_FILES=\
 all:
 	@ echo Nothing to be done for all.
 
-stage:
+stage-build:
 	rsync -v $(IMAGE_FILES) $(STAGING_DEST)/image/
 

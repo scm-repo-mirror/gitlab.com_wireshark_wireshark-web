@@ -6,6 +6,6 @@ CSS_FILES=\
 all:
 	@ echo Nothing to be done for all.
 
-stage:
+stage-build:
 	rsync $(CSS_FILES) $(STAGING_DEST)/css/
 
