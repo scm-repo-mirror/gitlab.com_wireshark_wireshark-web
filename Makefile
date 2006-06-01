@@ -26,11 +26,15 @@ EXTRA_FILES=\
 all: $(PAGES)
 	@ echo Local site ready for review
 
-stage: all
+stage:
+	svn commit
+	ssh staging.wireshark.org -c "/web/staging.wireshark.org/stage-build"
+
+stage-build: all
 	rsync -v $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)
 	list='$(SUBDIRS)'; for dir in $$list; do \
 		echo "Making $@ in $$dir"; \
 		(cd $$dir && $(MAKE) $@) || exit; \
 	done;
-	@ echo Local site ready for review
+	@ echo Staging site ready for review
 
