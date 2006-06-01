@@ -12,7 +12,7 @@ STAGING_DEST=/web/staging.wireshark.org/docs/
 PAGES=\
 	index.html	\
 
-$(PAGES): include/pageparts.wml
+$(PAGES): ../include/pageparts.wml
 
 all: $(PAGES)
 	@ echo Local site ready for review
