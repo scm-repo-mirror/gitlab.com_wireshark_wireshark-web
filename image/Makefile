@@ -5,6 +5,7 @@ IMAGE_FILES=\
 	728x90.gif		\
 	candygram.png		\
 	candygram150.png	\
+	candygram177.png	\
 	candygram_fade150.png	\
 	candygram_fade100.png	\
 	cg_fade_bg.png		\
