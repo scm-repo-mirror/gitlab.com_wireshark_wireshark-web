@@ -295,13 +295,10 @@ item in the GPL FAQ</a>.
 
 question("What protocols are currently supported?")
 answer("""
-There are currently <include command="wc -l < protolist.hti"> supported
-protocols and media, listed below.  Descriptions can be found in the
+There are currently hundreds of supported
+protocols and media.  Details can be found in the
 wireshark(1) man page.<p>
 
-<pre>
-<include file="protolist.hti">
-</pre><p>
 """)
 
 
