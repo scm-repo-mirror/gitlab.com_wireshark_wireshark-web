@@ -10,13 +10,13 @@ STAGING_DEST=/web/staging.wireshark.org/docs/
 	$(WML) $(WMLFLAGS) $*.wml > $*.html
 
 SUBDIRS=\
-	css	\
-	image	\
+	css		\
+	download	\
+	image		\
 
 PAGES=\
 	about.html	\
 	develop.html	\
-	download.html	\
 	faq.html	\
 	index.html	\
 	news.html	\
