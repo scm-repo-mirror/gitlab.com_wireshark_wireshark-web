@@ -28,7 +28,7 @@ all: $(PAGES)
 
 stage:
 	svn commit
-	ssh staging.wireshark.org -c "/web/staging.wireshark.org/stage-build"
+	ssh staging.wireshark.org /web/staging.wireshark.org/stage-build
 
 stage-build: all
 	rsync -v $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)
