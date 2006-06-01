@@ -1,6 +1,8 @@
 STAGING_DEST=/web/staging.wireshark.org/docs
 
 IMAGE_FILES=\
+	160x600.gif		\
+	728x90.gif		\
 	candygram.png		\
 	candygram150.png	\
 	candygram_fade150.png	\
