@@ -14,10 +14,12 @@ SUBDIRS=\
 	image	\
 
 PAGES=\
+	about.html	\
 	develop.html	\
 	download.html	\
 	faq.html	\
 	index.html	\
+	news.html	\
 
 $(PAGES): include/pageparts.wml
 
