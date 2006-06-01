@@ -16,6 +16,7 @@ SUBDIRS=\
 PAGES=\
 	develop.html	\
 	download.html	\
+	faq.html	\
 	index.html	\
 
 $(PAGES): include/pageparts.wml
