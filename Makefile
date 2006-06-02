@@ -22,6 +22,7 @@ PAGES=\
 	news.html	\
 
 $(PAGES): include/pageparts.wml
+faq.html: faq.py
 
 EXTRA_FILES=\
 	favicon.ico	\
