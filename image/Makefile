@@ -19,6 +19,7 @@ IMAGE_FILES=\
 	top_navbar_bg.png	\
 	wslogoblue100.png	\
 	wslogomedblue100.png	\
+	wslogomedblue113.png	\
 	wslogomedblue150.png	\
 	wslogowhite100.png	\
 
