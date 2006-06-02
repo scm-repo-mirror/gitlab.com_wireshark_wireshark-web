@@ -34,7 +34,7 @@ stage:
 	ssh staging.wireshark.org /web/staging.wireshark.org/stage-build
 
 stage-build: all
-	rsync -v $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)
+	@ rsync $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)
 	list='$(SUBDIRS)'; for dir in $$list; do \
 		echo "Making $@ in $$dir"; \
 		(cd $$dir && $(MAKE) $@) || exit; \

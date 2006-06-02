@@ -7,5 +7,5 @@ all:
 	@ echo Nothing to be done for all.
 
 stage-build:
-	rsync $(CSS_FILES) $(STAGING_DEST)/css/
+	@ rsync $(CSS_FILES) $(STAGING_DEST)/css/
 

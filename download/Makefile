@@ -18,6 +18,6 @@ all: $(PAGES)
 	@ echo Local site ready for review
 
 stage-build: all
-	rsync -v $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)/download/
+	@ rsync $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)/download/
 	@ echo Staging site ready for review
 
