@@ -227,11 +227,11 @@ section("General Questions")
 
 question("What is Wireshark?")
 answer("""
-Wireshark is the new name of Ethereal&#174;, the world's most popular
-network protocol analyzer.  It has a rich and powerful feature set, and
-runs on most computing platforms including Windows, OS X, and Linux.
-It is freely available as open source, and is released under the GNU
-General Public License.<p>
+Wireshark is the new name of Ethereal&#174; and is the world's most
+popular network protocol analyzer.  It has a rich and powerful feature
+set, and runs on most computing platforms including Windows, OS X,
+and Linux.  It is freely available as open source, and is released under
+the GNU General Public License.<p>
 For more information, please see the <a href="http://www.wireshark.com/about.html">About Wireshark</a> page.
 """)
 
