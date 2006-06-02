@@ -227,7 +227,7 @@ section("General Questions")
 
 question("What is Wireshark?")
 answer("""
-Wireshark is the new name of Ethereal&174;, the world's most popular
+Wireshark is the new name of Ethereal&#174;, the world's most popular
 network protocol analyzer.  It has a rich and powerful feature set, and
 runs on most computing platforms including Windows, OS X, and Linux.
 It is freely available as open source, and is released under the GNU
@@ -237,7 +237,7 @@ For more information, please see the <a href="http://www.wireshark.com/about.htm
 
 question("What's up with the name change?  Is Wireshark a fork?")
 answer("""
-In May of 2006, the original author of Ethereal&174; went to work for CACE
+In May of 2006, the original author of Ethereal&#174; went to work for CACE
 Technologies (best known for WinPcap).  At that time he changed the name
 of the project to Wireshark.<p>
 Wireshark is almost (but not quite) a fork.  Normally a "fork" of an open
