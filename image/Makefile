@@ -3,6 +3,7 @@ STAGING_DEST=/web/staging.wireshark.org/docroot
 IMAGE_FILES=\
 	160x600.gif		\
 	728x90.gif		\
+	cacelogo.gif		\
 	candygram.png		\
 	candygram150.png	\
 	candygram113.png	\
