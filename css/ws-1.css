@@ -122,7 +122,7 @@ a:visited {
     margin-right: 5px;
 }
 
-.menuheader, #boxheader, #releaseheader {
+.menuheader, .menuheader_first, #boxheader, #releaseheader {
     white-space: nowrap;
     background-color: #14698e;
     margin: 0px -5px 5px -5px;
@@ -132,7 +132,12 @@ a:visited {
     color: #fff;
 }
 
-.menuheader:first-child {
+.menuheader {
+    margin-top: 10px;
+    padding-top: 1px;
+}
+
+.menuheader_first {
     padding-top: 0px;
 }
 
@@ -155,11 +160,6 @@ a:visited {
 
 #releaseheader a:hover {
     text-decoration: underline;
-}
-
-p + .menuheader {
-    margin-top: 10px;
-    padding-top: 1px;
 }
 
 #front_screen {
