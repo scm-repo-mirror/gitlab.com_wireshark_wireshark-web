@@ -237,14 +237,14 @@ For more information, please see the <a href="http://www.wireshark.com/about.htm
 
 question("What's up with the name change?  Is Wireshark a fork?")
 answer("""
-In May of 2006, Gerald went to work for CACE Technologies (best known
-for WinPcap).  At that time he changed the name of the project to 
-Wireshark.<p>
+In May of 2006, the original author of Ethereal(r) went to work for CACE
+Technologies (best known for WinPcap).  At that time he changed the name
+of the project to Wireshark.<p>
 Wireshark is almost (but not quite) a fork.  Normally a "fork" of an open
 source project results in two names, web sites, development teams, support
 infrastructures, etc.  This is the case with Wireshark except for one
-notable exception -- every member of the core development team (including
-Gerald Combs, the original author) is now working on Wireshark.
+notable exception -- every member of the core development team is now
+working on Wireshark.
 """)
 
 question("Where can I get help?")
