@@ -1,7 +1,7 @@
 WML=/usr/local/bin/wml
 WMLFLAGS=-I ./include
 
-STAGING_DEST=/web/staging.wireshark.org/docs/
+STAGING_DEST=/web/staging.wireshark.org/docroot/
 
 .SUFFIXES: .wml .html
 .wml.html: $(@@:.html=.wml)

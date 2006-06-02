@@ -1,4 +1,4 @@
-STAGING_DEST=/web/staging.wireshark.org/docs
+STAGING_DEST=/web/staging.wireshark.org/docroot
 
 IMAGE_FILES=\
 	160x600.gif		\
