@@ -26,5 +26,5 @@ all:
 	@ echo Nothing to be done for all.
 
 stage-build:
-	rsync -v $(IMAGE_FILES) $(STAGING_DEST)/image/
+	rsync -v -q $(IMAGE_FILES) $(STAGING_DEST)/image/
 
