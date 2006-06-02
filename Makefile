@@ -30,7 +30,7 @@ all: $(PAGES)
 	@ echo Local site ready for review
 
 stage:
-	svn commit
+	svn commit && \
 	ssh staging.wireshark.org /web/staging.wireshark.org/stage-build
 
 stage-build: all
