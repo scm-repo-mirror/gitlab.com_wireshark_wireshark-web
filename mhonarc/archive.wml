@@ -94,11 +94,52 @@ date
 <idxpgend>
   </td>
 </tr></table>
+<wireshark:page-footer>
+</idxpgend>
+
+<!-- Thread index page -->
+<tidxpgbegin>
+#include "pageparts.wml"
+<wireshark:page-header page-title="$WS_LISTNAME$, $WS_MONTHNAME$ $WS_YEAR$">
+<wireshark:top-navbar>
+
+<table><tr>
+<wireshark:ad728x90>
+<wireshark:left-navbar>
+  <td valign="top">
+
+    <div class="centerbox_first">
+      <div id="boxheader">$WS_LISTNAME$, $WS_MONTHNAME$ $WS_YEAR$</div>
+        <a href="$IDXFNAME$">Main Index</a>
+        <a href="/lists/">Mailing lists</a><p>
+</tidxpgbegin>
+
+
+<tidxpgend>
+  </td>
+</tr></table>
+<wireshark:page-footer>
+</tidxpgend>
+
+<msgpgbegin>
+#include "pageparts.wml"
+<wireshark:page-header page-title="$WS_LISTNAME$: $SUBJECTNA:100$">
+<wireshark:top-navbar>
+
 
 <p>
-<small>
-  Powered by <a href="$DOCURL$">MHonArc</a> $VERSION$
-</small>
-</p>
+  <a href="$IDXFNAME$">Main Index</a> |
+  <a href="$TIDXFNAME$">Thread Index</a> |
+  <a href="/lists/">Mailing Lists</a> |
+  $BUTTON(PREV)$ |
+  $BUTTON(NEXT)$ |
+  $BUTTON(TPREV)$ |
+  $BUTTON(TNEXT)$
+</msgpgbegin>
 
+
+<msgpgend>
+  </td>
+</tr></table>
 <wireshark:page-footer>
+</msgpgend>
