@@ -89,7 +89,6 @@ date
 <!--	Define LISTEND to close table
   -->
 <ListEnd>
-</table>
 </ListEnd>
 
 <idxpgend>
@@ -115,6 +114,17 @@ date
         <a href="/lists/">Mailing lists</a><p>
 </tidxpgbegin>
 
+<thead>
+<tr valign=top>
+<td>$MSGLOCALDATE(CUR;%H:%M)$</td>
+<td><b>$SUBJECT$</b></td>
+<td>$FROMNAME$</td>
+<td>$NOTE$</td>
+</tr>
+</thead>
+
+<tfoot>
+</tfoot>
 
 <tidxpgend>
   </td>
@@ -127,11 +137,15 @@ date
 <wireshark:page-header page-title="$WS_LISTNAME$: $SUBJECTNA:100$">
 <wireshark:top-navbar>
 
+<table><tr>
+<wireshark:ad728x90>
+<wireshark:left-navbar>
+  <td valign="top">
 
-<p>
-  <a href="$IDXFNAME$">Main Index</a> |
-  <a href="$TIDXFNAME$">Thread Index</a> |
-  <a href="/lists/">Mailing Lists</a> |
+    <div class="centerbox_first">
+      <div id="boxheader">$WS_LISTNAME$, $WS_MONTHNAME$ $WS_YEAR$</div>
+        <a href="$IDXFNAME$">Main Index</a>
+        <a href="/lists/">Mailing lists</a><p>
   $BUTTON(PREV)$ |
   $BUTTON(NEXT)$ |
   $BUTTON(TPREV)$ |
