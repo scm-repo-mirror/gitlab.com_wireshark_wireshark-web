@@ -1,0 +1,105 @@
+<!-- MHonArc Resource File -->
+<!-- $Id: date.mrc,v 1.4 2003/10/06 22:04:23 ehood Exp $
+     Originally taken from the "date.mrc" example from the MHonArc
+     distribution, written by Earl Hood <earl @ earlhood . com>
+  -->
+<!-- This resource file utilizes the day grouping feature of MHonArc
+     to format the main index.
+  -->
+
+<!-- Set some general options -->
+<spammode>
+<idxfname>
+index.html
+</idxfname>
+
+<FieldOrder>
+from
+date
+</FieldOrder>
+
+<!--	Specify date sorting.
+  -->
+<Sort>
+
+<!--	Set USELOCALTIME since local date formats are used when displaying
+	dates.
+  -->
+<UseLocalTime>
+
+<!--    Define message local date format to print day of the week, month,
+	month day, and year.  Format used for day group heading.
+  -->
+<MsgLocalDateFmt>
+%B %d, %Y
+</MsgLocalDateFmt>
+
+
+<!-- Main (by day) index page -->
+<idxpgbegin>
+#include "pageparts.wml"
+<wireshark:page-header page-title="$WS_LISTNAME$, $WS_MONTNAME$ $WS_YEAR$">
+<wireshark:top-navbar>
+
+<table><tr>
+<wireshark:ad728x90>
+<wireshark:left-navbar>
+  <td valign="top">
+
+    <div class="centerbox_first">
+      <div id="boxheader">Wireshark Frequently Asked Questions</div>
+        $WS_LISTNAME$, $WS_MONTNAME$ $WS_YEAR$<p>
+        <a href="$TIDXFNAME$">Thread Index</a>
+        <a href="/lists/">Mailing lists</a><p>
+</idxpgbegin>
+
+<!--	Redefine LISTBEGIN since a table will be used for index listing.
+  -->
+<ListBegin>
+<table border=0>
+</ListBegin>
+
+<!--	DAYBEGIN defines the markup to be printed when a new day group
+	is started.
+  -->
+<DayBegin>
+<tr><td colspan=4><strong>$MSGLOCALDATE$</strong></td></tr>
+</DayBegin>
+
+<!--	DAYBEND defines the markup to be printed when a day group
+	ends.  No markup is needed in this case, so we leave it blank.
+  -->
+<DayEnd>
+
+</DayEnd>
+
+<!--	Define LITEMPLATE to display the time of day the message was
+	sent, message subject, author, and any annotation for the
+	message.
+  -->
+<LiTemplate>
+<tr valign=top>
+<td>$MSGLOCALDATE(CUR;%H:%M)$</td>
+<td><b>$SUBJECT$</b></td>
+<td>$FROMNAME$</td>
+<td>$NOTE$</td>
+</tr>
+</LiTemplate>
+
+<!--	Define LISTEND to close table
+  -->
+<ListEnd>
+</table>
+</ListEnd>
+
+<idxpgend>
+  </td>
+</tr></table>
+
+<p>
+<small>
+  Powered by <a href="$DOCURL$">MHonArc</a> $VERSION$
+</small>
+</p>
+
+<wireshark:page-footer>
