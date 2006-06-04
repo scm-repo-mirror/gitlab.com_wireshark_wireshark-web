@@ -36,7 +36,20 @@ date
 </MsgLocalDateFmt>
 
 
-<!-- Main (by day) index page -->
+<!--
+  Main (index) pages look like:
+
+  <idxpgbegin>
+    <listbegin>
+      <daybegin> 
+      <litemplate>
+      <dayend>
+      [ <daybegin + litemplate + dayend> ]
+    <listend>
+  <idxpgend>
+-->
+
+<!-- Begin main index page -->
 <idxpgbegin>
 #include "pageparts.wml"
 <wireshark:page-header page-title="$WS_LISTNAME$, $WS_MONTHNAME$ $WS_YEAR$">
@@ -53,30 +66,17 @@ date
         <a href="/lists/">Mailing lists</a><p>
 </idxpgbegin>
 
-<!--	Redefine LISTBEGIN since a table will be used for index listing.
-  -->
+<!-- Begin message list.  Follows <idxpgbegin> -->
 <ListBegin>
 <table border=0>
 </ListBegin>
 
-<!--	DAYBEGIN defines the markup to be printed when a new day group
-	is started.
-  -->
+<!-- Begin a day's message.  Follows <listbegin> -->
 <DayBegin>
 <tr><td colspan=4><strong>$MSGLOCALDATE$</strong></td></tr>
 </DayBegin>
 
-<!--	DAYBEND defines the markup to be printed when a day group
-	ends.  No markup is needed in this case, so we leave it blank.
-  -->
-<DayEnd>
-
-</DayEnd>
-
-<!--	Define LITEMPLATE to display the time of day the message was
-	sent, message subject, author, and any annotation for the
-	message.
-  -->
+<!-- Message list entry.  Follows <daybegin> -->
 <LiTemplate>
 <tr valign=top>
 <td>$MSGLOCALDATE(CUR;%H:%M)$</td>
@@ -86,17 +86,32 @@ date
 </tr>
 </LiTemplate>
 
-<!--	Define LISTEND to close table
-  -->
+<!-- Close out a day's message.  Follows <litemplate> -->
+<DayEnd>
+</DayEnd>
+
+<!-- Close out a message list.  Follows last <dayend> -->
 <ListEnd>
 </ListEnd>
 
+<!-- Close out a message index page. -->
 <idxpgend>
   </td>
 </tr></table>
 <wireshark:page-footer>
 </idxpgend>
 
+
+<!--
+  Thread pages look like:
+
+  <tidxpgbegin>
+    <thead>
+      <tlitxt>
+      [ <tlitxt> ]
+    <tfoot>
+  <tidxpgend>
+-->
 <!-- Thread index page -->
 <tidxpgbegin>
 #include "pageparts.wml"
@@ -115,15 +130,20 @@ date
 </tidxpgbegin>
 
 <thead>
+<table border=0>
+</thead>
+
+<tlitxt>
 <tr valign=top>
 <td>$MSGLOCALDATE(CUR;%H:%M)$</td>
 <td><b>$SUBJECT$</b></td>
 <td>$FROMNAME$</td>
 <td>$NOTE$</td>
 </tr>
-</thead>
+</tlitxt>
 
 <tfoot>
+</table>
 </tfoot>
 
 <tidxpgend>
@@ -143,15 +163,44 @@ date
   <td valign="top">
 
     <div class="centerbox_first">
-      <div id="boxheader">$WS_LISTNAME$, $WS_MONTHNAME$ $WS_YEAR$</div>
+      <div id="boxheader">$WS_LISTNAME: $SUBJECTNA$</div>
+</msgpgbegin>
+<toplinks>
         <a href="$IDXFNAME$">Main Index</a>
         <a href="/lists/">Mailing lists</a><p>
   $BUTTON(PREV)$ |
   $BUTTON(NEXT)$ |
   $BUTTON(TPREV)$ |
   $BUTTON(TNEXT)$
-</msgpgbegin>
+</toplinks>
 
+<subjectheader>
+</subjectheader>
+
+<headbodysep>
+</headbodysep>
+
+<fieldsbeg>
+</fieldsbeg>
+
+<labelbeg>
+<em>
+</labelbeg>
+
+<labelend>
+</em>
+</labelend>
+
+<fldbeg>
+</fldbeg>
+
+<fdlend>
+<br>
+<fldend>
+
+<fieldsedn>
+<br>
+</fieldsend>
 
 <msgpgend>
   </td>
