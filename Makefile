@@ -11,6 +11,7 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/
 
 SUBDIRS=\
 	css		\
+	docs		\
 	download	\
 	image		\
 	lists		\
