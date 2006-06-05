@@ -227,24 +227,31 @@ section("General Questions")
 
 question("What is Wireshark?")
 answer("""
-Wireshark is the new name of Ethereal&#174; and is the world's most
-popular network protocol analyzer.  It has a rich and powerful feature
-set, and runs on most computing platforms including Windows, OS X,
-and Linux.  It is freely available as open source, and is released under
-the GNU General Public License.<p>
-For more information, please see the <a href="http://www.wireshark.com/about.html">About Wireshark</a> page.
+Gerald Combs, the creator of Ethereal&#174;, has initiated the Wireshark
+network protocol analyzer project, a successor to
+Ethereal&#174;.  The Ethereal&#174; core developer team has moved with Gerald
+to the Wireshark project.  Consequently, Wireshark is positioned to
+be the world's most popular network protocol analyzer.  It has a
+rich and powerful feature set, and runs on most computing platforms
+including Windows, OS X, and Linux. It is freely available as open
+source, and is released under the GNU General Public License.<p>
+
+For more information, please see the
+<a href="http://www.wireshark.com/about.html">About Wireshark</a>
+page.
 """)
 
 question("What's up with the name change?  Is Wireshark a fork?")
 answer("""
-In May of 2006, the original author of Ethereal&#174; went to work for CACE
-Technologies (best known for WinPcap).  At that time he changed the name
-of the project to Wireshark.<p>
-Wireshark is almost (but not quite) a fork.  Normally a "fork" of an open
-source project results in two names, web sites, development teams, support
-infrastructures, etc.  This is the case with Wireshark except for one
-notable exception -- every member of the core development team is now
-working on Wireshark.
+In May of 2006, the original author of Ethereal&#174; went to work for
+CACE Technologies (best known for WinPcap). At that time he started
+the Wireshark open-source project.<p>
+
+Wireshark is almost (but not quite) a fork. Normally a "fork" of
+an open source project results in two names, web sites, development
+teams, support infrastructures, etc. This is the case with Wireshark
+except for one notable exception -- every member of the core
+development team is now working on Wireshark.
 """)
 
 question("Where can I get help?")
