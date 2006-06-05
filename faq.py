@@ -69,19 +69,17 @@ class faq_section:
 			answer = qa[2]
 			tag = qa[3]
 
-			print '<p>'
+			print '<p class="faq_q">'
 			print '<a class="faq_qnum" name=q%s>Q %s:</a>' % (id, id)
 			if tag is not None:
 				print '<a name=%s>' % tag
-			print '<span class="faq_q">%s</span>' % (question)
+			print '<span>%s</span>' % (question)
 			if tag is not None:
 				print '</a>'
-			print '</p>\n'
 
-			print '<p>'
-			print '<span class="faq_a">A:</span>\n'
+			print '<p class="faq_a">'
+			print '<span>A:</span>\n'
 			print answer
-			print '</p>\n\n'
 
 		# Subsections
 		for subsec in self.subsecs:
@@ -889,7 +887,7 @@ libpcap-based applications.  You would either have to have a version of
 Wireshark built with that version of libpcap, or a dynamically-linked
 version of Wireshark and a shared libpcap library with DAG support, in
 order to do so with Wireshark.  You should ask Endace whether that could
-be used to capture traffic on, for example, your T1/E1 link.</p>
+be used to capture traffic on, for example, your T1/E1 link.
 
 See <a href="http://wiki.wireshark.org/CaptureSetup/SS7">the SS7 capture
 setup page</a> on <a href="http://wiki.wireshark.org/">the Wireshark
