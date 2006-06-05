@@ -70,16 +70,16 @@ class faq_section:
 			tag = qa[3]
 
 			print '<p>'
-			print '<a class="faq_q" name=q%s>Q %s:</a>' % (id, id)
+			print '<a class="faq_qnum" name=q%s>Q %s:</a>' % (id, id)
 			if tag is not None:
 				print '<a name=%s>' % tag
-			print '<span class="faq_a">%s</span>' % (question)
+			print '<span class="faq_q">%s</span>' % (question)
 			if tag is not None:
 				print '</a>'
 			print '</p>\n'
 
 			print '<p>'
-			print '<span class="qa">A:</span>\n'
+			print '<span class="faq_a">A:</span>\n'
 			print answer
 			print '</p>\n\n'
 
