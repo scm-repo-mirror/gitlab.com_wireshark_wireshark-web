@@ -13,6 +13,7 @@ SUBDIRS=\
 	css		\
 	download	\
 	image		\
+	lists		\
 	mhonarc		\
 
 PAGES=\
