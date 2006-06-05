@@ -1,5 +1,5 @@
 #include "pageparts.wml"
-<wireshark:page-header page-title="%WS_LISTNAME% Archives">
+<wireshark:page-header page-title="%(cap_name)s Archives">
 <wireshark:top-navbar>
 
 <table><tr>
@@ -8,9 +8,9 @@
   <td valign="top">
 
     <div class="centerbox_first">
-      <div id="boxheader">%WS_LISTNAME% Archives</div>
+      <div id="boxheader">%(cap_name)s Archives</div>
 
-%WS_ARCHIVE_TABLE
+%(archive_table)s
 
   </td>
 </tr></table>
