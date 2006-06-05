@@ -8,6 +8,7 @@ IMAGE_FILES=\
 	candygram.png		\
 	candygram150.png	\
 	candygram113.png	\
+	candygram119.png	\
 	candygram_fade150.png	\
 	candygram_fade100.png	\
 	cg_fade_bg.png		\
@@ -20,6 +21,7 @@ IMAGE_FILES=\
 	wslogoblue100.png	\
 	wslogomedblue100.png	\
 	wslogomedblue113.png	\
+	wslogomedblue119.png	\
 	wslogomedblue150.png	\
 	wslogowhite100.png	\
 
