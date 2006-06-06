@@ -40,18 +40,16 @@ stage:
 
 stage-build: all
 	@ rsync $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)
-	@ list='$(PAGES) $(EXTRA_FILES)'; for fil in $$list; do \
-		chgrp wsweb $(STAGING_DEST)/$$fil ; \
-		chmod g+w $(STAGING_DEST)/$$fil ; \
-	done;
 	list='$(SUBDIRS)'; for dir in $$list; do \
 		echo "Making $@ in $$dir"; \
 		(cd $$dir && $(MAKE) $@) || exit; \
 	done;
+	@ chgrp -R wsweb $(STAGING_DEST)
+	@ chmod -R g+w $(STAGING_DEST)
 	@ echo Staging site ready for review
 
 live:
 	ssh staging.wireshark.org /web/staging.wireshark.org/live-build
 
 live-build: all
-	@ rsync -a $(STAGING_DEST)/ $(LIVE_DEST)/
+	@ rsync -rlpgoD $(STAGING_DEST)/ $(LIVE_DEST)/

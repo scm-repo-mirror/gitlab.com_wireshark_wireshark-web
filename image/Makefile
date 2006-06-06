@@ -30,7 +30,3 @@ all:
 
 stage-build:
 	@ rsync $(IMAGE_FILES) $(STAGING_DEST)/
-	@ list='$(IMAGE_FILES)'; for fil in $$list; do \
-		chgrp wsweb $(STAGING_DEST)/$$fil ; \
-		chmod g+w $(STAGING_DEST)/$$fil ; \
-	done;

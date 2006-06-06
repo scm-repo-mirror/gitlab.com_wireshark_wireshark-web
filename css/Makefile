@@ -8,8 +8,4 @@ all:
 
 stage-build:
 	@ rsync $(CSS_FILES) $(STAGING_DEST)/
-	@ list='$(CSS_FILES)'; for fil in $$list; do \
-		chgrp wsweb $(STAGING_DEST)/$$fil ; \
-		chmod g+w $(STAGING_DEST)/$$fil ; \
-	done;
 

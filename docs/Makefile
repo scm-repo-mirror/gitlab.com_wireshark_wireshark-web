@@ -19,7 +19,3 @@ all: $(PAGES)
 
 stage-build: all
 	@ rsync $(PAGES) $(STAGING_DEST)/
-	@ list='$(PAGES)'; for fil in $$list; do \
-		chgrp wsweb $(STAGING_DEST)/$$fil ; \
-		chmod g+w $(STAGING_DEST)/$$fil ; \
-	done;
