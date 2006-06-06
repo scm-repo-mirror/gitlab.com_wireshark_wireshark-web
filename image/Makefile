@@ -1,4 +1,4 @@
-STAGING_DEST=/web/staging.wireshark.org/docroot
+STAGING_DEST=/web/staging.wireshark.org/docroot/image
 
 IMAGE_FILES=\
 	160x600.gif		\
@@ -29,5 +29,8 @@ all:
 	@ echo Nothing to be done for all.
 
 stage-build:
-	@ rsync $(IMAGE_FILES) $(STAGING_DEST)/image/
-
+	@ rsync $(IMAGE_FILES) $(STAGING_DEST)/
+        @ list='$(IMAGE_FILES)'; for fil in $$list; do \
+                chgrp wsweb $(STAGING_DEST)/$$fil ; \
+                chmod g+w $(STAGING_DEST)/$$fil ; \
+	done;

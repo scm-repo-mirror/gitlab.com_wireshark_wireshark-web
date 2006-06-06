@@ -39,6 +39,10 @@ stage:
 
 stage-build: all
 	@ rsync $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)
+	@ list='$(PAGES) $(EXTRA_FILES)'; for fil in $$list; do \
+		chgrp wsweb $(STAGING_DEST)/$$fil ; \
+		chmod g+w $(STAGING_DEST)/$$fil ; \
+	done;
 	list='$(SUBDIRS)'; for dir in $$list; do \
 		echo "Making $@ in $$dir"; \
 		(cd $$dir && $(MAKE) $@) || exit; \
