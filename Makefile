@@ -2,6 +2,7 @@ WML=/usr/local/bin/wml
 WMLFLAGS=-I ./include
 
 STAGING_DEST=/web/staging.wireshark.org/docroot/
+LIVE_DEST=/web/www.wireshark.org/docroot-test/
 
 .SUFFIXES: .wml .html
 .wml.html: $(@@:.html=.wml)
@@ -49,3 +50,8 @@ stage-build: all
 	done;
 	@ echo Staging site ready for review
 
+live:
+	ssh staging.wireshark.org /web/staging.wireshark.org/live-build
+
+live-build: all
+	@ rsync -a $(STAGING_DEST)/ $(LIVE_DEST)/
