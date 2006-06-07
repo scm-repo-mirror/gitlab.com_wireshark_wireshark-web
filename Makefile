@@ -22,6 +22,7 @@ PAGES=\
 	about.html	\
 	develop.html	\
 	faq.html	\
+	faq_plain.html	\
 	index.html	\
 	news.html	\
 
