@@ -22,7 +22,6 @@ SUBDIRS=\
 
 RSYNC_DIRS=\
 	docroot	\
-	image	\
 	lists	\
 	mhonarc	\
 
