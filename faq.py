@@ -235,7 +235,7 @@ including Windows, OS X, and Linux. It is freely available as open
 source, and is released under the GNU General Public License.<p>
 
 For more information, please see the
-<a href="http://www.wireshark.com/about.html">About Wireshark</a>
+<a href="http://www.wireshark.org/about.html">About Wireshark</a>
 page.
 """)
 
@@ -261,7 +261,7 @@ be found at %s.<p>
 
 Commercial support, training, and development services are available
 from <a href="http://www.cacetech.com/">CACE Technologies</a>.
-""" % (selflink("http://www.wireshark.org/lists"),
+""" % (selflink("http://www.wireshark.org/mailman/listinfo"),
        selflink("irc://irc.freenode.net/ethereal")
        ))
 
@@ -375,13 +375,19 @@ and SLIP) (if the OS on which it's running allows Wireshark to do so),
 802.11 wireless LAN (if the OS on which it's running allows Wireshark to
 do so), ATM connections (if the OS on which it's running allows Wireshark
 to do so), and the "any" device supported on Linux by recent versions of
-libpcap.  See <a href="http://www.wireshark.org/media.html">the list of
+libpcap.
+
+<!--
+See <a href="http://www.wireshark.org/media.html">the list of
 supported capture media on various OSes</a> for details (several items
 in there say "Unknown", which doesn't mean "Wireshark can't capture on
 them", it means "we don't know whether it can capture on them"; we
 expect that it will be able to capture on many of them, but we haven't
 tried it ourselves - if you try one of those types and it works, please
-send an update to <wireshark:web-mailto>).<p>
+send an update to <wireshark:web-mailto>).
+-->
+
+<p>
 
 It can also read a variety of capture file formats, including:
 
