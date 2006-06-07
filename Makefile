@@ -1,8 +1,10 @@
 WML=/usr/local/bin/wml
 WMLFLAGS=-I ./include
 
-STAGING_DEST=/web/staging.wireshark.org/docroot/
-LIVE_DEST=/web/www.wireshark.org/docroot/
+STAGING_SITE=/web/staging.wireshark.org
+STAGING_DEST=$(STAGING_SITE)/docroot/
+LIVE_SITE=/web/www.wireshark.org
+LIVE_DEST=$(LIVE_SITE)/docroot/
 
 .SUFFIXES: .wml .html
 .wml.html: $(@@:.html=.wml)
@@ -17,6 +19,12 @@ SUBDIRS=\
 	image		\
 	lists		\
 	mhonarc		\
+
+RSYNC_DIRS=\
+	docroot	\
+	image	\
+	lists	\
+	mhonarc	\
 
 PAGES=\
 	about.html	\
@@ -53,4 +61,7 @@ live:
 	ssh staging.wireshark.org /web/staging.wireshark.org/live-build
 
 live-build: all
-	@ rsync -rlpgoD $(STAGING_DEST)/ $(LIVE_DEST)/
+	list='$(RSYNC_DIRS)'; for dir in $$list; do \
+		echo "Making $@ in $$dir"; \
+		rsync -rlpgoD $(STAGING_SITE)/$$dir $(LIVE_SITE)/$$dir/	\
+	done;
