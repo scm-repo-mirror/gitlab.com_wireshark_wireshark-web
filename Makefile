@@ -63,6 +63,5 @@ live:
 live-build: all
 	list='$(RSYNC_DIRS)'; for dir in $$list; do \
 		echo "Making $@ in $$dir"; \
-		rsync -rlpgoD $(STAGING_SITE)/$$dir \
-			$(LIVE_SITE)/$$dir/;	\
+		rsync -rlpgoD $(STAGING_SITE)/$$dir/ $(LIVE_SITE)/$$dir/; \
 	done;
