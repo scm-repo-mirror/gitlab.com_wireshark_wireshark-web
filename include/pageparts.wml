@@ -33,7 +33,10 @@
 
 <define-tag wireshark:top-navbar>
 <div id="top_navbar">
-<ifneq <get-var page-top> "True" <a href="/">Home</a>>
+<if <get-var page-top />
+  <return />
+  <a href="/">Home</a>
+/>
 <a href="/about.html">About</a>
 <a href="/news.html">What's New</a>
 <a href="/download/">Downloads</a>
