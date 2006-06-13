@@ -1,0 +1,50 @@
+#include "pageparts.wml"
+<wireshark:page-header page-title="Mirror This Site">
+<wireshark:top-navbar>
+
+<table><tr>
+<wireshark:ad728x90>
+<wireshark:left-navbar>
+  <td valign="top">
+    <div class="centerbox_first">
+      <div id="boxheader">Mirror This Site</div>
+
+      You are welcome to mirror this site using <href
+      url="http://rsync.samba.org/" name="rsync">.  We recommend against
+      using HTTP &emdash; it's horribly inefficient for this sort of
+      thing.<p>
+
+      The site contents can be mirrored using the following URLs:
+
+      <div style="margin-right: 20px;">
+      rsync://rsync.wireshark.org/wsweb Wireshark web site sans downloads<br>
+      rsync://rsync.wireshark.org/wsdl  Wireshark download area
+      </div>
+
+      To mirror the entire web site you could do something like this:<p>
+
+      <tt class="command">
+      mkdir -p wsweb/download
+      rsync -rtlvz --delete --exclude=download rsync://rsync.wireshark.org/wsweb wsweb
+      rsync -rtlvz --delete rsync://rsync.wireshark.org/wsdl wsweb/download
+      </tt>
+
+      (the "--exclude=" bit ensures that the "--delete" flag doesn't
+      clobber the download area each time).<p>
+
+      If you only want to mirror the download area you could do something
+      like this:<p>
+
+      <tt class="command">
+      mkdir wsdownload
+      rsync -rtlvz rsync://rsync.wireshark.org/wsdl wsdownload
+      </tt>
+
+      We recommend updating the mirror between one and four times
+      a day.<p>
+
+    </div>
+  </td>
+</tr></table>
+
+<wireshark:page-footer>

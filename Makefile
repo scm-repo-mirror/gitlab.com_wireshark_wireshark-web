@@ -31,6 +31,7 @@ PAGES=\
 	faq.html	\
 	faq_plain.html	\
 	index.html	\
+	mirror.html	\
 	news.html	\
 
 $(PAGES): include/pageparts.wml
