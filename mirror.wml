@@ -16,7 +16,7 @@
 
       The site contents can be mirrored using the following URLs:
 
-      <div style="margin: 10px 40px 10px 0px;">
+      <div style="margin: 10px 15px 10px 0px; margin-left: 15px;">
       rsync://rsync.wireshark.org/wsweb <i>Wireshark web site sans downloads</i><br>
       rsync://rsync.wireshark.org/wsdl  <i>Wireshark download area</i>
       </div>
@@ -25,7 +25,8 @@
 
       <tt class="command">
       mkdir -p wsweb/download<br>
-      rsync -rtlvz --delete --exclude=download rsync://rsync.wireshark.org/wsweb wsweb<br>
+      rsync -rtlvz --delete --exclude=download \
+      &nbsp;&nbsp;rsync://rsync.wireshark.org/wsweb wsweb<br>
       rsync -rtlvz --delete rsync://rsync.wireshark.org/wsdl wsweb/download
       </tt>
 
