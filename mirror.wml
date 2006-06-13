@@ -24,9 +24,9 @@
       To mirror the entire web site you could do something like this:<p>
 
       <tt class="command">
-      mkdir -p wsweb/download<br>
-      rsync -rtlvz --delete --exclude=download \
-      &nbsp;&nbsp;rsync://rsync.wireshark.org/wsweb wsweb<br>
+      mkdir -p wsweb/download<p>
+      rsync -rtlvz --delete --exclude=download \\
+      &nbsp;&nbsp;rsync://rsync.wireshark.org/wsweb wsweb<p>
       rsync -rtlvz --delete rsync://rsync.wireshark.org/wsdl wsweb/download
       </tt>
 
@@ -37,7 +37,7 @@
       like this:<p>
 
       <tt class="command">
-      mkdir wsdownload<br>
+      mkdir wsdownload<p>
       rsync -rtlvz rsync://rsync.wireshark.org/wsdl wsdownload
       </tt>
 
