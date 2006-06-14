@@ -235,7 +235,7 @@ including Windows, OS X, and Linux. It is freely available as open
 source, and is released under the GNU General Public License.<p>
 
 For more information, please see the
-<a href="http://www.wireshark.org/about.html">About Wireshark</a>
+<a href="/about.html">About Wireshark</a>
 page.
 """)
 
@@ -254,7 +254,7 @@ development team is now working on Wireshark.
 
 question("Where can I get help?")
 answer("""
-Community support is available on the wireshark-users mailing list.  
+Community support is available on the wireshark-users mailing list.
 Subscription information and archives for all of Wireshark's mailing
 lists can be found at %s.  An IRC channel dedicated to Wireshark can
 be found at %s.<p>
@@ -299,7 +299,7 @@ href="http://www.gnu.org/licenses/gpl.html">the GNU General Public
 License</a>.  The GPL imposes conditions on your use of GPL'ed code in
 your own products; you cannot, for example, make a "derived work" from
 Wireshark, by making modifications to it, and then sell the resulting
-derived work and not allow recipients to give away the resulting work. 
+derived work and not allow recipients to give away the resulting work.
 You must also make the changes you've made to the Wireshark source
 available to all recipients of your modified version; those changes
 must also be licensed under the terms of the GPL.  See the <a
@@ -378,7 +378,7 @@ to do so), and the "any" device supported on Linux by recent versions of
 libpcap.
 
 <!--
-See <a href="http://www.wireshark.org/media.html">the list of
+See <a href="/media.html">the list of
 supported capture media on various OSes</a> for details (several items
 in there say "Unknown", which doesn't mean "Wireshark can't capture on
 them", it means "we don't know whether it can capture on them"; we
@@ -454,7 +454,7 @@ section("Downloading Wireshark")
 question("""Why do I get an error when I try to run the Win32 installer?""")
 
 answer("""
-The program you used to download it may have downloaded it incorrectly. 
+The program you used to download it may have downloaded it incorrectly.
 Web browsers sometimes may do this.<p>
 
 Try downloading it with, for example:
@@ -612,7 +612,7 @@ installing one of the other versions mentioned.)<p>
 Similar problems may exist with older versions of GTK+ for earlier
 versions of Solaris.""")
 
-question("""When I run Wireshark on Windows NT, why does it die with a Dr. 
+question("""When I run Wireshark on Windows NT, why does it die with a Dr.
 Watson error, reporting an "Integer division by zero" exception, when I
 start it?""")
 
@@ -625,7 +625,7 @@ question("""When I try to run Wireshark, why does it complain about
 <tt>sprint_realloc_objid</tt> being undefined?""")
 
 answer("""
-Wireshark can only be linked with version 4.2.2 or later of UCD SNMP. 
+Wireshark can only be linked with version 4.2.2 or later of UCD SNMP.
 Your version of Wireshark was dynamically linked with such a version of
 UCD SNMP; however, you have an older version of UCD SNMP installed,
 which means that when Wireshark is run, it tries to link to the older
@@ -750,7 +750,7 @@ hubs, and may exist for other "auto-sensing" or "dual-speed" hubs.<p>
 Some switches have the ability to replicate all traffic on all ports to
 a single port so that you can plug your analyzer into that single port to
 sniff all traffic.  You would have to check the documentation for the
-switch to see if this is possible and, if so, to see how to do this. 
+switch to see if this is possible and, if so, to see how to do this.
 See <a href="http://wiki.wireshark.org/SwitchReference">the switch
 reference page</a> on <a href="http://wiki.wireshark.org/">the Wireshark
 Wiki</a> for information on some switches.  (Note that it's a Wiki, so
@@ -933,7 +933,7 @@ I can set a display filter just fine; why don't capture filters work?
 answer("""
 Capture filters currently use a different syntax than display filters.  Here's
 the corresponding section from the
-<a href="http://www.wireshark.org/docs/man-pages/wireshark.1.html">wireshark(1)</a>
+<a href="/docs/man-pages/wireshark.1.html">wireshark(1)</a>
  man page:<p>
 
 "Display filters in Wireshark are very powerful; more fields are filterable
@@ -945,7 +945,7 @@ Packet capturing is performed with the pcap library. The capture filter
 syntax follows the rules of the pcap library. This syntax is different
 from the display filter syntax."<p>
 
-The capture filter syntax used by libpcap can be found in the 
+The capture filter syntax used by libpcap can be found in the
 <a href="tcpdump.8.html">tcpdump(8)</a>
 man page.""")
 
@@ -1138,7 +1138,7 @@ sending it a <tt>SIGABRT</tt> signal (usually signal 6) with the
 installed.  A stack trace can be obtained by using your debugger
 (<tt>gdb</tt> in this example), the Wireshark binary, and the resulting
 core file.  Here's an example of how to use the gdb command
-<tt>backtrace</tt> to do so. 
+<tt>backtrace</tt> to do so.
 
 <pre>
         $ gdb wireshark core
@@ -1260,7 +1260,7 @@ that name in the "Interface:" field and capturing on that device.<p>
 If the attempt to capture on it succeeds, the interface is somehow not
 being reported by the mechanism Wireshark uses to get a list of
 interfaces.  Try listing the interfaces with WinDump; see <a
-href="http://www.windump.org/">the WinDump Web site</a> 
+href="http://www.windump.org/">the WinDump Web site</a>
 for information on using WinDump.<p>
 
 You would run WinDump with the <tt>-D</tt> flag; if it lists the
@@ -1294,7 +1294,7 @@ href="http://www.winpcap.org/contact.htm">the WinPcap support page</a>
 
 If you are having trouble capturing on a particular network interface,
 first try capturing on that device with WinDump; see <a
-href="http://www.windump.org/">the WinDump Web site</a> 
+href="http://www.windump.org/">the WinDump Web site</a>
 for information on using WinDump.<p>
 
 If you can capture on the interface with WinDump, send mail to <a
@@ -1335,7 +1335,7 @@ subscribe to that list in order to be allowed to mail to it; see <a
 href="http://www.winpcap.org/contact.htm">the WinPcap support
 page</a> for information on the mailing list.) In your mail,
 please give full details of the problem, as described above, and also
-indicate that the problem occurs with WinDump, not just with Wireshark. 
+indicate that the problem occurs with WinDump, not just with Wireshark.
 """)
 
 question("""
@@ -1431,7 +1431,7 @@ mode off.""")
 question("""
 When I capture on Windows in promiscuous mode, I can see packets other
 than those sent to or from my machine; however, those packets show up
-with a "Short Frame" indication, unlike packets to or from my machine. 
+with a "Short Frame" indication, unlike packets to or from my machine.
 What should I do to arrange that I see those packets in their entirety?
 """)
 
@@ -1824,7 +1824,7 @@ on other platforms, is in the libpcap library.<p>
 In releases prior to 0.9.14, you also can't search for, or filter,
 packets containing a particular string even after you've captured
 them.<p>
- 
+
 In 0.9.14, you can search for, but not filter, packets that have a
 particular string; this has been added to the "Find Frame" dialog ("Find
 Frame" under the "Edit" menu, or control-F).<p>
