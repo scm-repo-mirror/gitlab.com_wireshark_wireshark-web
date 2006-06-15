@@ -4,11 +4,15 @@
 #use wml::std::href
 
 <define-tag wireshark:page-header>
-<preserve title>
+<preserve page-title onload>
 <set-var %attributes>
 <if <get-var page-title />
   <return />
   <set-var page-title="Welcome" />
+/>
+<if <get-var onload />
+  <set-var ol=" onload=\"<get-var onload />\" />
+  <set-var ol="" />
 />
 <?xml version="1.0" encoding="UTF-8"?> 
 <!DOCTYPE html 
@@ -22,13 +26,13 @@
   </style>
 </head>
 
-<body>
+<body<get-var ol />>
 <div id="body_size">
 <div id="logo_banner">
 <a href="/"><img src="/image/wslogomedblue113.png" id="logo"></a>
 <img src="/image/candygram113.png" id="candygram">
 </div>
-<restore page-title>
+<restore page-title onload>
 </define-tag>;;;wireshark:page-header
 
 <define-tag wireshark:top-navbar>
