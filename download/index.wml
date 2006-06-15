@@ -2,6 +2,19 @@
 <wireshark:page-header page-title="Download">
 <wireshark:top-navbar>
 
+<script src="/mirrors.js"></script>
+<script type="text/javascript">
+
+function onLoad() {
+    var dlDiv = document.getElementById("downloads");
+    var dlContent = "";
+
+    dlContent += "<a href=\"http://www.wireshark.org/downloads/prerelease/wireshark-setup-0.99.1pre1.exe\">Main Site</a>";
+    dlDiv.innerHTML = dlContent;
+}
+
+</script>
+
 <table><tr>
 <wireshark:ad728x90>
 <wireshark:left-navbar>
@@ -10,7 +23,9 @@
       <div id="boxheader">Download A Stable Release (Recommended)</div>
       The next stable release of Wireshark will be 0.99.1.  You can get a
       prerelease version at the following locations:<p>
+      <div id="downloads" onLoad="onLoad()">
       Windows: <href url="/download/prerelease/wireshark-setup-0.99.1pre1.exe" name="0.99.1pre1 Windows installer"><p>
+      </div>
       Source code: <href url="/download/prerelease/wireshark-0.99.1pre1.tar.gz" name="0.99.1pre1 source code"><p>
     </div>
     <div class="centerbox">
