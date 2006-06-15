@@ -6,13 +6,9 @@
 <define-tag wireshark:page-header>
 <preserve page-title onload>
 <set-var %attributes>
-<if <get-var page-title />
+<if <var-exists page-title />
   <return />
   <set-var page-title="Welcome" />
-/>
-<if <get-var onload />
-  <set-var ol=" onload=\"<get-var onload />\" />
-  <set-var ol="" />
 />
 <?xml version="1.0" encoding="UTF-8"?> 
 <!DOCTYPE html 
@@ -26,7 +22,7 @@
   </style>
 </head>
 
-<body<get-var ol />>
+<body <attributes-extract onload %attributes>>
 <div id="body_size">
 <div id="logo_banner">
 <a href="/"><img src="/image/wslogomedblue113.png" id="logo"></a>
