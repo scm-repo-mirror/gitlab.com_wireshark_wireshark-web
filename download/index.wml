@@ -15,18 +15,16 @@ function onLoad() {
 
     locations.sort(randSort);
 
-    dlContent += "Windows installer:<p>";
-    dlContent += "<ul class=\"item_list\">";
+    dlContent += 'Windows installer:';
+    dlContent += '<ul class="item_list">';
 
-    for (loc in locations) {
-        dlContent += "<li><a href=\"" +
-            locations[loc]["url"] +
-            "\">" +
-            locations[loc]["name"] +
-            "</a>";
+    for (i = 0; i < locations.length; i++) {
+        dlContent += '<li><a href="' + locations[i]["url"] +
+            '">' + locations[i]["name"] + '</a>';
     }
 
-    dlContent += "<li><a href=\"http://www.wireshark.org/downloads/prerelease/wireshark-setup-0.99.1pre1.exe\">Main Site</a>";
+    dlContent += '<li><a href="http://www.wireshark.org/downloads/prerelease/wireshark-setup-0.99.1pre1.exe">Main Site</a>';
+    dlContent += '</ul>';
     dlDiv.innerHTML = dlContent;
 }
 
