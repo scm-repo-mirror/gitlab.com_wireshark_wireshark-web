@@ -6,7 +6,10 @@
 <script type="text/javascript">
 
 function randSort(a, b) {
-    return (Math.round(Math.random()) - 0.5);
+    return (
+        (Math.random() * a["weight"]) - 
+        (Math.random() * b["weight"])
+    );
 }
 
 function onLoad() {
