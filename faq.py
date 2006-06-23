@@ -261,6 +261,7 @@ More information on the name change can be found here:
 
   <li><href url="http://www.prweb.com/releases/2006/6/prweb396098.htm" name="Original press release">
   <li><href url="http://trends.newsforge.com/article.pl?sid=06/06/09/1349255&from=rss" "NewsForge article">
+</ul>
 """)
 
 question("Where can I get help?")
