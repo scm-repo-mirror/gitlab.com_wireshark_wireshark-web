@@ -57,7 +57,7 @@ def print_article(art_file, out_type='ain'):
     if out_type == 'ain':
         print '''\
 <h3 class="news_headline">%(headline)s</h3>
-<span class="news_date">%(date)s</span>
+<div class="news_date">%(date)s</div>
 %(article)s
 '''     % parts
     elif out_type == 'apg':
