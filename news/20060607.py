@@ -1,6 +1,6 @@
 sticky = 0
 
-title = 'Ethereal&#174; is now Wireshark&#8482;'
+headline = 'Ethereal&#174; is now Wireshark&#8482;'
 
 article = '''\
 The world's most popular network protocol analyzer has a new

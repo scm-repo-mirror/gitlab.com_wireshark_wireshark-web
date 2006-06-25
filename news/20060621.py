@@ -1,6 +1,6 @@
 sticky = 0
 
-title = "We're (still) #2!"
+headline = "We're (still) #2!"
 
 article = '''\
 Fyodor (of <href url="http://www.insecure.org/" name="Nmap"> fame)

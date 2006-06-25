@@ -2,16 +2,21 @@
 '''\
 Usage:
 
-make-news.py [-t type] [article|range]
+make-news.py [-f format] [article|range]
 
   Where "type" is one of
-    a : article file name (sans path)
-    h : headline
+    ain : inline article
+    apg : article page
+    hld : headline linked to article, plus date
+
+    article specification is a file name (sans path)
+    range specification is a python array range
 
   Examples
-    make-news.py -t a 1:3
-    make-news.py -t h 20060607
-    make-news.py -t h 20060621b
+    make-news.py -f hld 0
+    make-news.py -f a 1:3
+    make-news.py -f a 20060607
+    make-news.py -f hld 20060621b
 '''
 
 import sys
@@ -19,6 +24,7 @@ import getopt
 import os
 import os.path
 import re
+from types import *
 
 months = {
     '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr',
@@ -33,7 +39,7 @@ def exit_err(msg=None):
     print >>sys.stderr, __doc__
     sys.exit(1)
 
-def print_article(art_file, full=True):
+def print_article(art_file, out_type='ain'):
     m = art_re.match(art_file)
     if not m:
         exit_err('bad article: ' + art_file)
@@ -42,29 +48,66 @@ def print_article(art_file, full=True):
     month = months[m.group(2)]
     day = int (m.group(3))
 
-    parts = {}
+    parts = {
+        'date': '%s %d, %s' % (month, day, year),
+        'path': '/news/%s.html' % art_file.split('.')[0]
+    }
     execfile(os.path.join('news', art_file), parts)
-    print 'title: ' + parts['title']
+
+    if out_type == 'ain':
+        print '''\
+<h3 class="news_headline">%(headline)s</h3>
+<span class="news_date">%(date)s</span>
+%(article)s
+'''     % parts
+    elif out_type == 'apg':
+        print '''\
+#include "pageparts.wml"
+<wireshark:page-header>
+<wireshark:top-navbar>
+
+<table><tr>
+<wireshark:ad728x90>
+<wireshark:left-navbar>
+  <td valign="top">
+
+    <div class="centerbox_first">
+      <div id="boxheader">%(headline)s</div>
+<span class="news_date">%(date)s</span>
+%(article)s
+    </div>
+
+
+  </td>
+</tr></table>
+
+<wireshark:page-footer>\
+'''     % parts
+    elif out_type == 'hld':
+        print '''\
+<a href="%(path)s" class="news_headline">%(headline)s</a> &#8212;
+<span class="news_date">%(date)s</span>
+'''     % parts
 
 def main():
     if len(sys.argv) < 4:
         exit_err()
 
-    full = True
+    out_type = 'ain'
 
     try:
-        opts, args = getopt.getopt(sys.argv[1:], 't:')
+        opts, args = getopt.getopt(sys.argv[1:], 'f:')
     except getopt.err, msg:
         exit_err(msg)
 
     for opt, arg in opts:
-        if opt is '-t':
-            if arg is 'h': full = False
+        if opt == '-f':
+            out_type = arg
 
     spec = sys.argv[3]
 
     if art_re.match(spec):
-        print_article(spec, full)
+        print_article(spec, out_type)
     else:
         articles = []
         fnames = os.listdir('news')
@@ -72,10 +115,17 @@ def main():
             m = art_re.match(fname)
             if m: articles.append(fname)
         articles.sort()
+        articles.reverse()
 
-        art_list = eval('articles[' + spec + ']')
-        for art in art_list:
-            print_article(art, full)
+        try:
+            art_list = eval('articles[' + spec + ']')
+        except IndexError:
+            sys.exit(0)
+        if type(art_list) is StringType:
+            print_article(art_list, out_type)
+        else:
+            for art in art_list:
+                print_article(art, out_type)
 
 if __name__ == '__main__':
     main()
