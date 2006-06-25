@@ -36,6 +36,8 @@ PAGES=\
 
 $(PAGES): include/pageparts.wml
 faq.html: faq.py
+index.html: make-news.py news
+news.html: make-news.py news
 
 EXTRA_FILES=\
 	favicon.ico	\
