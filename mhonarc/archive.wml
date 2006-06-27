@@ -130,7 +130,7 @@ date
     <div class="centerbox_first">
       <div id="boxheader">$WS_LISTNAME$, $WS_MONTHNAME$ $WS_YEAR$</div>
       <div id="listmenu">
-        <a href="$IDXFNAME$">Main Index</a>
+        <a href="$IDXFNAME$">Date Index</a>
         <a href="..">Other Months</a>
         <a href="/lists/">All Mailing Lists</a>
       </div>
@@ -141,15 +141,6 @@ date
 <div class="list_thread">
 <ul>
 </thead>
-
-<not.ttopbegin>
-<tr valign=top>
-<td>$MSGLOCALDATE(CUR;%H:%M)$</td>
-<td><b>$SUBJECT$</b></td>
-<td>$FROMNAME$</td>
-<td>$NOTE$</td>
-</tr>
-</not.ttopbegin>
 
 <tfoot>
 </ul>
@@ -178,8 +169,12 @@ date
 </msgpgbegin>
 
 <toplinks>
-        <a href="$IDXFNAME$">Main Index</a>
-        <a href="/lists/">Mailing lists</a><p>
+      <div id="listmenu">
+        <a href="$IDXFNAME$">Date Index</a>
+        <a href="$TIDXFNAME$">Thread Index</a>
+        <a href="..">Other Months</a>
+        <a href="/lists/">All Mailing Lists</a>
+      </div>
   $BUTTON(PREV)$ |
   $BUTTON(NEXT)$ |
   $BUTTON(TPREV)$ |
@@ -187,14 +182,24 @@ date
 </toplinks>
 
 <subjectheader>
-<hr>
+<br>
 </subjectheader>
-
-<headbodysep>
-</headbodysep>
 
 <fieldsbeg>
 </fieldsbeg>
+
+<labelbeg>
+</labelbeg>
+
+<labelend>
+<br>
+</labelend>
+
+<fieldsend>
+</fiedlsend>
+
+<headbodysep>
+</headbodysep>
 
 <labelbeg>
 <em>
