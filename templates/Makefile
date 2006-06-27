@@ -3,14 +3,20 @@ WMLFLAGS=-I ../include
 
 STAGING_DEST=/web/staging.wireshark.org/mhonarc/
 
-.SUFFIXES: .wml .mrc
+.SUFFIXES: .wml .mrc .tmpl
 .wml.mrc: $(@@:.mrc=.wml)
 	@ echo making $@
 	@ rm -f $@
 	$(WML) $(WMLFLAGS) $*.wml > $*.mrc
 
+.wml.tmpl: $(@@:.tmpl=.wml)
+	@ echo making $@
+	@ rm -f $@
+	$(WML) $(WMLFLAGS) $*.wml > $*.tmpl
+
 PAGES=\
 	archive.mrc	\
+	list-idx.tmpl	\
 
 $(PAGES): ../include/pageparts.wml
 

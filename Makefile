@@ -18,7 +18,7 @@ SUBDIRS=\
 	download	\
 	image		\
 	lists		\
-	mhonarc		\
+	templates	\
 
 RSYNC_DIRS=\
 	docroot	\
