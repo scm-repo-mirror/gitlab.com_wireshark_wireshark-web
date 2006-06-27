@@ -3,11 +3,11 @@ WMLFLAGS=-I ../include
 
 STAGING_DEST=/web/staging.wireshark.org/docroot/lists/
 
-.SUFFIXES: .wml .tmpl
-.wml.tmpl: $(@@:.tmpl=.wml)
+.SUFFIXES: .wml .html
+.wml.html: $(@@:.html=.wml)
 	@ echo making $@
 	@ rm -f $@
-	$(WML) $(WMLFLAGS) $*.wml > $*.tmpl
+	$(WML) $(WMLFLAGS) $*.wml > $*.html
 
 PAGES=\
 	index.html	\
