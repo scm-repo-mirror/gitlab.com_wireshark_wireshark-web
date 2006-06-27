@@ -21,9 +21,8 @@ SUBDIRS=\
 	templates	\
 
 RSYNC_DIRS=\
-	docroot	\
-	lists	\
-	mhonarc	\
+	docroot		\
+	templates	\
 
 PAGES=\
 	about.html	\
