@@ -1,7 +1,7 @@
 WML=/usr/local/bin/wml
 WMLFLAGS=-I ../include
 
-STAGING_DEST=/web/staging.wireshark.org/lists/
+STAGING_DEST=/web/staging.wireshark.org/docroot/lists/
 
 .SUFFIXES: .wml .tmpl
 .wml.tmpl: $(@@:.tmpl=.wml)
@@ -10,7 +10,7 @@ STAGING_DEST=/web/staging.wireshark.org/lists/
 	$(WML) $(WMLFLAGS) $*.wml > $*.tmpl
 
 PAGES=\
-	index.tmpl	\
+	index.html	\
 
 $(PAGES): ../include/pageparts.wml
 
