@@ -274,7 +274,7 @@ be found at %s.<p>
 Commercial support, training, and development services are available
 from <a href="http://www.cacetech.com/">CACE Technologies</a>.
 """ % (selflink("http://www.wireshark.org/mailman/listinfo"),
-       selflink("irc://irc.freenode.net/ethereal")
+       selflink("irc://irc.freenode.net/wireshark")
        ))
 
 
