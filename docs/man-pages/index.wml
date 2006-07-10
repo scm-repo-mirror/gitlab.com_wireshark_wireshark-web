@@ -1,0 +1,28 @@
+#include "pageparts.wml"
+<wireshark:page-header page-title="UNIX<super>&#174;</super> Manual Pages">
+<wireshark:top-navbar>
+
+<table><tr>
+<wireshark:ad728x90>
+<wireshark:left-navbar>
+  <td valign="top">
+    <div class="centerbox_first">
+      <div id="boxheader">Manual Pages</div>
+
+      The following man pages are part of the Wireshark distribution.  They
+      are available via the "man" command on UNIX<super>&#174;</super> /
+      POSIX<super>&#174;</super> systems and HTML files via the "Application"
+      menu on Windows systems.<p>
+
+      <ul class="item_list">
+
+<include command="./make-man-page-list.py">
+
+      </ul>
+
+    </div>
+
+  </td>
+</tr></table>
+
+<wireshark:page-footer>
