@@ -89,7 +89,7 @@ def print_article(art_file, out_type='ain'):
     elif out_type == 'hld':
         print '''\
 <a href="%(path)s" class="news_headline">%(headline)s</a> &#8212;
-<span class="news_date">%(date)s</span>
+<span class="news_date">%(date)s</span><p>
 '''     % parts
 
 def main():
