@@ -17,7 +17,7 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/news/
 PAGES=\
 	index.html
 
-$(PAGES): ../include/pageparts.wml .
+$(PAGES): ../include/pageparts.wml . ../make-news.py
 
 ARTICLES=\
 	20060607.py	\
