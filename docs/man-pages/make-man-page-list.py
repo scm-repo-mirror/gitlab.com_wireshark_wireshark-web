@@ -22,9 +22,11 @@ def main():
 
     fnames = os.listdir(path_pfx)
     for fname in fnames:
-        if not fname.endswith('.html'):
-            continue
+        if fname.endswith('.html'):
+            pages.append(fname)
 
+    pages.sort()
+    for fname in pages:
         mpf = open(os.path.join(path_pfx, fname), 'r')
         for line in mpf:
             line = line.strip()
