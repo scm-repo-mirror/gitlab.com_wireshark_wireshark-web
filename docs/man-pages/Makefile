@@ -23,7 +23,7 @@ PAGES=\
 
 index.html: .
 
-index.html: ../../include/pageparts.wml make-man-pages.py
+index.html: ../../include/pageparts.wml make-man-page-list.py
 
 all: $(PAGES)
 	@ echo Local site ready for review
