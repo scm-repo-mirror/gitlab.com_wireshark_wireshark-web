@@ -20,9 +20,9 @@ PAGES=\
 $(PAGES): ../include/pageparts.wml . ../make-news.py
 
 ARTICLES=\
-	20060607.py	\
-	20060621.py	\
-	20060704.py	\
+	20060607.html	\
+	20060621.html	\
+	20060704.html	\
 
 
 $(ARTICLES): ../include/pageparts.wml ../make-news.py
