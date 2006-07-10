@@ -97,7 +97,6 @@ def main():
         exit_err()
 
     out_type = 'ain'
-    path_pfx = os.path.basename(sys.argv[0])
 
     try:
         opts, args = getopt.getopt(sys.argv[1:], 'f:')

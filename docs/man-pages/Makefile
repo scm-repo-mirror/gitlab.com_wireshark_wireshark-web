@@ -1,28 +1,29 @@
 WML=/usr/local/bin/wml
-WMLFLAGS=-I ../include
+WMLFLAGS=-I ../../include
 
-STAGING_DEST=/web/staging.wireshark.org/docroot/news/
+STAGING_DEST=/web/staging.wireshark.org/docroot/docs/man-pages/
 
-.SUFFIXES: .py .wml .html
+.SUFFIXES: .wml .html
 .wml.html: $(@@:.html=.wml)
 	@ echo making $@
 	@ rm -f $@
 	$(WML) $(WMLFLAGS) $*.wml > $*.html
 
-.py.html: $(@@:.html=.py)
-	@ echo making $@
-	@ rm -f $@
-	../make-news.py -f apg $*.py | $(WML) $(WMLFLAGS) > $*.html
-
 PAGES=\
-	20060607.html	\
-	20060621.html	\
-	20060704.html	\
+	capinfos.html	\
+	dumpcap.html	\
+	editcap.html	\
+	idl2wrs.html	\
+	mergecap.html	\
+	text2pcap.html	\
+	tshark.html	\
+	wireshark-filter.html	\
+	wireshark.html	\
 	index.html
 
 index.html: .
 
-$(PAGES): ../include/pageparts.wml ../make-news.py
+index.html: ../../include/pageparts.wml make-man-pages.py
 
 all: $(PAGES)
 	@ echo Local site ready for review
