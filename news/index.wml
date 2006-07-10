@@ -1,0 +1,26 @@
+#include "pageparts.wml"
+<wireshark:page-header page-title="News">
+<wireshark:top-navbar>
+
+<table><tr>
+<wireshark:ad728x90>
+<wireshark:left-navbar>
+  <td valign="top">
+    <div class="centerbox_first">
+      <div id="boxheader">What's New</div>
+
+<include command="./make-news.py -f ain 0">
+
+    </div>
+
+    <div class="centerbox_first">
+      <div id="boxheader">What's Not As New</div>
+
+<include command="./make-news.py -f hld 1:">
+
+    </div>
+
+  </td>
+</tr></table>
+
+<wireshark:page-footer>

@@ -14,9 +14,9 @@ make-news.py [-f format] [article|range]
 
   Examples
     make-news.py -f hld 0
-    make-news.py -f a 1:3
-    make-news.py -f a 20060607
-    make-news.py -f hld 20060621b
+    make-news.py -f ain 1:3
+    make-news.py -f apg 20060607.py
+    make-news.py -f hld 20060621b.py
 '''
 
 import sys
@@ -39,6 +39,9 @@ def exit_err(msg=None):
     print >>sys.stderr, __doc__
     sys.exit(1)
 
+def news_dir():
+    return os.path.join(os.path.dirname(sys.argv[0]), 'news')
+
 def print_article(art_file, out_type='ain'):
     m = art_re.match(art_file)
     if not m:
@@ -52,7 +55,7 @@ def print_article(art_file, out_type='ain'):
         'date': '%s %d, %s' % (month, day, year),
         'path': '/news/%s.html' % art_file.split('.')[0]
     }
-    execfile(os.path.join('news', art_file), parts)
+    execfile(os.path.join(news_dir(), art_file), parts)
 
     if out_type == 'ain':
         print '''\
@@ -94,6 +97,7 @@ def main():
         exit_err()
 
     out_type = 'ain'
+    path_pfx = os.path.basename(sys.argv[0])
 
     try:
         opts, args = getopt.getopt(sys.argv[1:], 'f:')
@@ -107,10 +111,11 @@ def main():
     spec = sys.argv[3]
 
     if art_re.match(spec):
+        print 'printing article: ' + spec
         print_article(spec, out_type)
     else:
         articles = []
-        fnames = os.listdir('news')
+        fnames = os.listdir(news_dir())
         for fname in fnames:
             m = art_re.match(fname)
             if m: articles.append(fname)

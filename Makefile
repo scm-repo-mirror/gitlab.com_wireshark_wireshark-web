@@ -18,6 +18,7 @@ SUBDIRS=\
 	download	\
 	image		\
 	lists		\
+	news		\
 	templates	\
 
 RSYNC_DIRS=\
@@ -31,12 +32,10 @@ PAGES=\
 	faq_plain.html	\
 	index.html	\
 	mirror.html	\
-	news.html	\
 
 $(PAGES): include/pageparts.wml
 faq.html: faq.py
 index.html: make-news.py news
-news.html: make-news.py news
 
 EXTRA_FILES=\
 	favicon.ico	\
