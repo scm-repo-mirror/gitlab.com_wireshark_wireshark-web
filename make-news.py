@@ -111,7 +111,6 @@ def main():
     spec = sys.argv[3]
 
     if art_re.match(spec):
-        print 'printing article: ' + spec
         print_article(spec, out_type)
     else:
         articles = []
