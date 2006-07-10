@@ -15,19 +15,16 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/news/
 	../make-news.py -f apg $*.py | $(WML) $(WMLFLAGS) > $*.html
 
 PAGES=\
-	index.html
-
-$(PAGES): ../include/pageparts.wml . ../make-news.py
-
-ARTICLES=\
 	20060607.html	\
 	20060621.html	\
 	20060704.html	\
+	index.html
 
+index.html: .
 
-$(ARTICLES): ../include/pageparts.wml ../make-news.py
+$(PAGES): ../include/pageparts.wml ../make-news.py
 
-all: $(PAGES) $(ARTICLES)
+all: $(PAGES)
 	@ echo Local site ready for review
 
 stage-build: all
