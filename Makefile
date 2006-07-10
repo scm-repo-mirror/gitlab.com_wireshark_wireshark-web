@@ -15,6 +15,7 @@ LIVE_DEST=$(LIVE_SITE)/docroot/
 SUBDIRS=\
 	css		\
 	docs		\
+	docs/man-pages	\
 	download	\
 	image		\
 	lists		\
