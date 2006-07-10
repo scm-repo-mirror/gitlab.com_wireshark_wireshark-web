@@ -19,6 +19,7 @@ def exit_err(msg=None):
 
 def main():
     path_pfx = os.path.dirname(sys.argv[0])
+    pages = []
 
     fnames = os.listdir(path_pfx)
     for fname in fnames:
