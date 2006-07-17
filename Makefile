@@ -16,6 +16,7 @@ SUBDIRS=\
 	css		\
 	docs		\
 	docs/man-pages	\
+	docs/relnotes	\
 	download	\
 	image		\
 	lists		\
