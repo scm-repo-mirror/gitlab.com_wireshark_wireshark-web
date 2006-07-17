@@ -13,7 +13,7 @@ PAGES=\
 	wireshark-0.99.2.html \
 	index.html	\
 
-$(PAGES): ../include/pageparts.wml
+$(PAGES): ../../include/pageparts.wml
 
 all: $(PAGES)
 	@ echo Local site ready for review
