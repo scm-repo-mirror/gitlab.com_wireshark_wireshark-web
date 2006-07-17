@@ -20,6 +20,7 @@ SUBDIRS=\
 	image		\
 	lists		\
 	news		\
+	security	\
 	templates	\
 
 RSYNC_DIRS=\
