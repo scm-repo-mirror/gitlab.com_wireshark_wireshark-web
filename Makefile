@@ -42,6 +42,7 @@ index.html: make-news.py news
 
 EXTRA_FILES=\
 	favicon.ico	\
+	robots.txt
 
 all: $(PAGES)
 	@ echo Local site ready for review
