@@ -4,6 +4,9 @@ headline = "Tutorial and Podcast from Chris Sanders"
 
 article = '''\
 
+<b>Update:</b> July 19, 2006.  The link to Chris' podcast has been updated
+to lessen his bandwidth load.<p>
+
 <href url="http://www.chrissanders.org" name="Chris Sanders"> has
 created an excellent multipart tutorial and podcast on using
 Wireshark/Ethereal for protocol analysis.  Check it out!
@@ -22,7 +25,10 @@ Wireshark/Ethereal for protocol analysis.  Check it out!
 
 <ul class="item_list">
 
+<!--
   <li><href url="http://www.chrissanders.org/?p=55" name="Podcast: Packet Sniffing Using Ethereal/Wireshark">
+-->
+  <li><href url="http://www.gigamon.com/QuickTime.php?id=GU06071003PacketSniffingUsingEthereal" name="Podcast: Packet Sniffing Using Ethereal/Wireshark">
 
 </ul>
 '''
