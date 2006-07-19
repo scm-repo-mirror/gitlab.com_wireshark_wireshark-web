@@ -4,8 +4,8 @@ headline = "Tutorial and Podcast from Chris Sanders"
 
 article = '''\
 
-<b>Update:</b> July 19, 2006.  The link to Chris' podcast has been updated
-to lessen his bandwidth load.<p>
+<i><b>Update:</b> July 19, 2006.  The link to Chris' podcast has been updated
+to lessen his bandwidth load.</i><p>
 
 <href url="http://www.chrissanders.org" name="Chris Sanders"> has
 created an excellent multipart tutorial and podcast on using
