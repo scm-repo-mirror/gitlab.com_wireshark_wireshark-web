@@ -17,7 +17,6 @@ SUBDIRS=\
 	docs		\
 	docs/man-pages	\
 	docs/relnotes	\
-	download	\
 	image		\
 	lists		\
 	news		\
