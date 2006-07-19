@@ -30,6 +30,7 @@ RSYNC_DIRS=\
 PAGES=\
 	about.html	\
 	develop.html	\
+	download.html	\
 	faq.html	\
 	faq_plain.html	\
 	index.html	\
