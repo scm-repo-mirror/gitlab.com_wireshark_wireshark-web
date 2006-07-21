@@ -225,14 +225,14 @@ section("General Questions")
 
 question("What is Wireshark?")
 answer("""
-Gerald Combs, the creator of Ethereal&#174;, has initiated the Wireshark
-network protocol analyzer project, a successor to
-Ethereal&#174;.  The Ethereal&#174; core developer team has moved with Gerald
-to the Wireshark project.  Consequently, Wireshark is positioned to
-be the world's most popular network protocol analyzer.  It has a
-rich and powerful feature set, and runs on most computing platforms
-including Windows, OS X, and Linux. It is freely available as open
-source, and is released under the GNU General Public License.<p>
+Gerald Combs, the creator of Ethereal&#174;, has initiated
+the Wireshark network protocol analyzer project, a successor to
+Ethereal&#174;.  The Ethereal&#174; core developer team has moved
+with Gerald to the Wireshark project.  It is the world's most popular
+network protocol analyzer.  It has a rich and powerful feature set,
+and runs on most computing platforms including Windows, OS X, and
+Linux. It is freely available as open source, and is released under
+the GNU General Public License.<p>
 
 For more information, please see the
 <a href="/about.html">About Wireshark</a>
