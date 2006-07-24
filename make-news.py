@@ -59,7 +59,7 @@ def print_article(art_file, out_type='ain'):
 
     if out_type == 'ain':
         print '''\
-<h3 class="news_headline">%(headline)s</h3>
+<a href="%(path)s" class="news_headline"><h3 class="news_headline">%(headline)s</h3></a>
 <div class="news_date">%(date)s</div>
 %(article)s
 '''     % parts
