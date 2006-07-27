@@ -31,6 +31,7 @@ PAGES=\
 	about.html	\
 	develop.html	\
 	download.html	\
+	export.html	\
 	faq.html	\
 	faq_plain.html	\
 	index.html	\
