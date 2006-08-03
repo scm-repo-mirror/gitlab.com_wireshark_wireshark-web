@@ -36,6 +36,8 @@ function onLoad() {
       The current stable release of Wireshark is <wireshark:stable-version>.  You can get it
       at the following locations:<p>
       <h3>Windows installer</h3>
+      <table><tr>
+      <td>
       <ul class="item_list">
       <div id="downloads" onLoad="onLoad()">
 
@@ -51,13 +53,24 @@ function onLoad() {
 
       </div>
       </ul>
+      </td>
+      <td align=center valign=top>
+      <href url="http://www.softpedia.com/get/Network-Tools/Protocol-Analyzers-Sniffers/Ethereal.shtml" image="/image/softpedia_award_3.gif">
+      </td>
+      </tr></table>
       <h3>Source code</h3>
       <ul class="item_list">
         <li><href url="/download/src/wireshark-<wireshark:stable-version>.tar.gz" name="Main Site (us)">
       </ul>
 
+      <h3>Verifying Downloads</h3>
+      File hashes for the <wireshark:stable-version> can be found in
+      the <href url="/download/SIGNATURES-<wireshark:stable-version>.txt" name="signatures file">.
+      It is signed with <href url="/download/gerald_at_wireshark_dot_org.gpg" name="key id 0x21F2949A">.
+
+      <h3>Regulatory Compliance</h3>
       Wireshark is subject to
-      <href url="export.html" name="U.S. export regulations">.
+      <href url="export.html" name="U.S. export regulations">.  Take heed.
     </div>
     <div class="centerbox">
       <div id="boxheader">Download A Development Release</div>
@@ -66,11 +79,61 @@ function onLoad() {
       These packages are available in the <href url="/download/automated/" name="automated build section">
       of our download area.<p>
     </div>
+
     <div class="centerbox">
-      <div id="boxheader">Verifying Downloads</div>
-      File hashes for the <wireshark:stable-version> can be found in
-      the <href url="/download/SIGNATURES-<wireshark:stable-version>.txt" name="signatures file">.
-      It is signed with <href url="/download/gerald_at_wireshark_dot_org.gpg" name="key id 0x21F2949A">.
+      <div id="boxheader">Third-Party Packages</div>
+
+      Wireshark packages are available for most platforms, including
+      the ones listed below.<p>
+
+      <table>
+      <tr><th>Vendor / Platform</th><th>Sources</th></tr>
+
+      <tr><td>Apple / Mac OS X</td>
+      <td>
+        <href name="DarwinPorts" url="http://darwinports.org/">
+        <href name="Fink"
+          url="http://pdb.finkproject.org/pdb/package.php/wireshark">
+      </td></tr>
+
+      <tr><td>Debian / Debian GNU/Linux</td>
+      <td>Available as a standard package</td></tr>
+
+      <tr><td>FreeBSD Foundation / FreeBSD</td>
+      <td>Available as a standard package</td></tr>
+
+      <tr><td>Gentoo Foundation / Gentoo Linux</td>
+      <td>Available as a standard package</td></tr>
+
+      <tr><td>HP / HP-UX</td>
+      <td>
+        <href name="Porting And Archive Centre for HP-UX"
+          url="http://hpux.connect.org.uk/">
+      </td></tr>
+
+      <tr><td>Mandriva / Mandriva Linux</td>
+      <td>Available as a standard package</td></tr>
+
+      <tr><td>NetBSD Foundation / NetBSD</td>
+      <td>Available as a standard package</td></tr>
+
+      <tr><td>OpenPKG / OpenPKG Project</td>
+      <td>Available as a standard package</td></tr>
+
+      <tr><td>Red Hat / Fedora Core 5</td>
+      <td>Available as a standard package</td></tr>
+
+      <tr><td>Red Hat / Red Hat Enterprise Linux</td>
+      <td>Available as a standard package</td></tr>
+
+      <tr><td>rPath / rPath Linux</td>
+      <td>Available as a standard package</td></tr>
+
+      <tr><td>Sun Microsystems / Solaris</td>
+      <td>
+        <href name="Blastwave.org" url="http://www.blastwave.org/">
+      </td></tr>
+
     </div>
   </td>
 </tr></table>
