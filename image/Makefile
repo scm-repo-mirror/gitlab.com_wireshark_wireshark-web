@@ -15,6 +15,11 @@ IMAGE_FILES=\
 	front_screen.png	\
 	front_screen_full.png	\
 	logo_banner_bg.png	\
+	softpedia_award.gif	\
+	softpedia_award_2.gif	\
+	softpedia_award_3.gif	\
+	softpedia_award_4.gif	\
+	softpedia_award_5.gif	\
 	stripes.png		\
 	stripes_blue.png	\
 	top_navbar_bg.png	\
