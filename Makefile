@@ -6,11 +6,15 @@ STAGING_DEST=$(STAGING_SITE)/docroot/
 LIVE_SITE=/web/www.wireshark.org
 LIVE_DEST=$(LIVE_SITE)/docroot/
 
-.SUFFIXES: .wml .html
+.SUFFIXES: .wml .html .xml
 .wml.html: $(@@:.html=.wml)
 	@ echo making $@
 	@ rm -f $@
 	$(WML) $(WMLFLAGS) $*.wml > $*.html
+.wml.xml: $(@@:.xml=.wml)
+	@ echo making $@
+	@ rm -f $@
+	$(WML) $(WMLFLAGS) $*.wml | sed -e 's/@/ [at] /g' > $*.xml
 
 SUBDIRS=\
 	css		\
@@ -36,6 +40,7 @@ PAGES=\
 	faq_plain.html	\
 	index.html	\
 	mirror.html	\
+	wireshark-pad.xml	\
 
 $(PAGES): include/pageparts.wml
 faq.html: faq.py
