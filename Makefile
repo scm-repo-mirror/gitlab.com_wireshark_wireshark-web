@@ -14,7 +14,7 @@ LIVE_DEST=$(LIVE_SITE)/docroot/
 .wml.xml: $(@@:.xml=.wml)
 	@ echo making $@
 	@ rm -f $@
-	$(WML) $(WMLFLAGS) $*.wml | sed -e 's/@/ [at] /g' > $*.xml
+	$(WML) $(WMLFLAGS) -W2,-X3082 $*.wml | sed -e 's/@/ [at] /g' > $*.xml
 
 SUBDIRS=\
 	css		\
