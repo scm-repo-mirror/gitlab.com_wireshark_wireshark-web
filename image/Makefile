@@ -15,6 +15,7 @@ IMAGE_FILES=\
 	front_screen.png	\
 	front_screen_full.png	\
 	logo_banner_bg.png	\
+	products.png		\
 	softpedia_award.gif	\
 	softpedia_award_2.gif	\
 	softpedia_award_3.gif	\
