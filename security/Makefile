@@ -11,6 +11,7 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/security
 
 PAGES=\
 	wnpa-sec-2006-01.html \
+	wnpa-sec-2006-02.html \
 	index.html	\
 
 $(PAGES): ../include/pageparts.wml

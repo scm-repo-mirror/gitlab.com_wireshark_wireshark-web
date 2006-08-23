@@ -1,0 +1,116 @@
+#include "pageparts.wml"
+<wireshark:page-header page-title="wnpa-sec-2006-02">
+<wireshark:top-navbar>
+
+<table><tr>
+<wireshark:ad728x90>
+<wireshark:left-navbar>
+  <td valign="top">
+
+      <div class="centerbox_first">
+            <div id="boxheader">Summary</div>
+
+
+<b>Name:</b> Multiple problems in Wireshark (Ethereal)<super>&#174;</super> versions 0.7.9 to 0.99.2<p>
+<b>Docid:</b> wnpa-sec-2006-02<p>
+<b>Date:</b> July 17, 2006<p>
+<b>Versions affected:</b> 0.7.9 up to and including 0.99.2
+
+      </div>
+
+      <div class="centerbox">
+            <div id="boxheader">Details</div>
+
+<h3>Description</h3>
+
+Wireshark 0.99.3 fixes the following vulnerabilities:
+
+<ul class="item_list">
+
+<li>
+    The SCSI dissector could crash.
+    <!-- Fixed in r18832 -->
+    <!-- Bug IDs: 1034 -->
+    Versions affected: 0.99.2.
+
+<li>
+    If Wireshark was compiled with ESP decryption support, the
+    IPsec ESP preference parser was susceptible to off-by-one
+    errors.
+    <!-- Fixed in r18856, r18915, r18943 -->
+    <!-- Bug IDs: None -->
+    Versions affected: 0.99.2.
+
+<li>
+    The DHCP dissector (and possibly others) in the Windows version of
+    Wireshark could trigger a bug in Glib and crash.
+    <!-- Fixed in r18883 -->
+    <!-- Bug IDs: 1025 -->
+    <!-- Gnome bug ID: 351034 -->
+    Versions affected: 0.10.13 - 0.99.2.
+
+<li>
+    If the SSCOP dissector has a port range configured
+    <b>and</b> the SSCOP payload protocol is
+    Q.2931, a malformed packet could make the Q.2931 dissector
+    use up available memory.  No port range is configured
+    by default.
+    <!-- Fixed in r18992 -->
+    <!-- Bug IDs: None -->
+    Versions affected: 0.7.9 - 0.99.2.
+
+</ul>
+
+<h3>Impact</h3>
+
+	It may be possible to make Wireshark or Ethereal crash, use
+	up available memory, or run arbitrary code by injecting a
+	purposefully malformed packet onto the wire or by convincing
+	someone to read a malformed packet trace file.
+
+<h3>Resolution</h3>
+
+Upgrade to Wireshark 0.99.2.<p>
+
+If are running Wireshark 0.99.2 or Ethereal 0.99.0 or earlier and
+cannot upgrade, you can work around each of the problems listed above
+by doing the following:
+
+<ul class="item_list">
+
+  <li>Disable the SCSI and Q.2931 dissectors.  If you're running
+  Wireshark under Windows, disable the DHCP dissector.
+
+    <ul class="item_list">
+
+      <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
+
+      <li>Make sure "SCSI", "Q.2931", and "BOOTP/DHCP" (if needed)
+      are un-checked.
+
+      <li>Click "Save", then click "OK".
+
+    </ul>
+
+  <li>If your copy of Wireshark has ESP decryption compiled in, make
+  sure it's disabled.
+
+    <ul class="item_list">
+
+      <li>Select <i>Edit&#8594;Preferences</i>, then
+      <i>Protocols&#8594;ESP</i> from the menu.
+
+      <li>Make sure "Attempt to detect/decode encrypted ESP payloads"
+      is un-checked.
+
+    </ul>
+
+</ul>
+
+    </div>
+
+  </td>
+</tr></table>
+
+<wireshark:page-footer>
+
