@@ -10,6 +10,7 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/docs/relnotes
 	$(WML) $(WMLFLAGS) $*.wml > $*.html
 
 PAGES=\
+	wireshark-0.99.3.html \
 	wireshark-0.99.2.html \
 	index.html	\
 
