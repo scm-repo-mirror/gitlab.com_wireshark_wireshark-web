@@ -8,7 +8,7 @@
   <td valign="top">
       <div class="centerbox_first">
 
-<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id2450162"></a>Wireshark 0.99.3 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id2488825">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id2450367">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id2450404">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id2450415">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id2450431">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id2450461">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
+<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id2450162"></a>Wireshark 0.99.3 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id2488825">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id2450367">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id2450410">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id2450422">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id2450438">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id2450468">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
       Wireshark is the world's most popular network protocol analyzer.  It
       is used for troubleshooting, analysis, development, and education.
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatsNew"></a>What's New</h2></div></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2488825"></a>Bug Fixes</h3></div></div></div><p>
@@ -70,10 +70,11 @@
         Wireshark can now generate ACL rules for several popular firewall
         products.
         </p></li><li><p>
-        Wireshark now supports AirPcap, including raw 802.11 captures
-        under Windows.
+        Wireshark now supports
+        <a href="http://www.cacetech.com/products/airpcap.htm" target="_top">AirPcap</a>,
+        including raw 802.11 captures under Windows.
         </p></li></ul></div><p>
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2450404"></a>New Protocol Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2450410"></a>New Protocol Support</h3></div></div></div><p>
 
 Daytime,
 JPEG (RTP payload),
@@ -82,7 +83,7 @@ Pro-MPEG FEC,
 UMTS RRC,
 Veritas Low Latency Transport
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2450415"></a>Updated Protocol Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2450422"></a>Updated Protocol Support</h3></div></div></div><p>
 
 All ASN.1 dissectors,
 
@@ -135,7 +136,7 @@ Time,
 XML
 
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2450431"></a>New and Updated Capture File Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2450438"></a>New and Updated Capture File Support</h3></div></div></div><p>
 
 Catapult DCT2000,
 nettl
@@ -143,7 +144,7 @@ nettl
       Wireshark source code and installation packages are available from
       the <a href="http://www.wireshark.org/download.html" target="_top">download
       page</a> on the main web site.
-    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2450461"></a>Vendor-supplied Packages</h3></div></div></div><p>
+    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2450468"></a>Vendor-supplied Packages</h3></div></div></div><p>
 	Most Linux and Unix vendors supply their own Wireshark packages.
 	You can install or upgrade Wireshark using the package management
 	system specific to that platform.  A list of third-party packages
@@ -158,26 +159,26 @@ nettl
       or become unusable.  Until the problem is fixed you can work around it
       by resizing the packet list or the main window.
       (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=220" target="_top">Bug
-      #220</a>)
+      220</a>)
     </p><p>
       The <span class="guibutton">Filter</span> button is nonfunctional in the
       file dialogs under Windows.
     </p><p>
       Trying to save flow data may crash Wireshark.
       (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=396" target="_top">Bug
-      #396</a>)
+      396</a>)
     </p><p>
       It may not be possible to re-order coloring rules under Windows.
       (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=699" target="_top">Bug
-      #699</a>)
+      699</a>)
     </p><p>
       Multiple tap interfaces may cause a crash under FreeBSD.
       (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=757" target="_top">Bug
-      #757</a>)
+      757</a>)
     </p><p>
       Wireshark may crash while viewing TCP streams.
       (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=852" target="_top">Bug
-      #852</a>)
+      852</a>)
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="GettingHelp"></a>Getting Help</h2></div></div></div><p>
     Community support is available on the wireshark-users mailing list.
     Subscription information and archives for all of Wireshark's mailing
