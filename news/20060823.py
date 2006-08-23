@@ -11,14 +11,14 @@ details.<p>
 
 This release adds ESP, Kerberos, and SSL decryption in the Windows
 installer.  It also adds support for
-<href url="http://www.cacetech.com/products/airpcap.html" name="AirPcap">,
+<href url="http://www.cacetech.com/products/airpcap.htm" name="AirPcap">,
 a new product from CACE Technologies that allows raw 802.11 captures under
 Windows.<p>
 
-For a complete list of changes, please refer to the 
+For a complete list of changes, please refer to the
 <href url="../docs/relnotes/wireshark-0.99.3.html" name="0.99.3 release notes">.
 
-Official releases are available right now from the 
+Official releases are available right now from the
 <href url="../download.html" name="download page">.
 
 '''
