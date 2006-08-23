@@ -6,7 +6,7 @@ article = '''\
 
 Wireshark 0.99.3 has been released.  Security-related vulnerabilities in
 the SCSI, DHCP, ESP, and Q.2931 dissectors have been fixed.  See the
-<href url="../security/wnpa-sec-2006-02.html" name="advisory" for
+<href url="../security/wnpa-sec-2006-02.html" name="advisory"> for
 details.<p>
 
 This release adds ESP, Kerberos, and SSL decryption in the Windows
