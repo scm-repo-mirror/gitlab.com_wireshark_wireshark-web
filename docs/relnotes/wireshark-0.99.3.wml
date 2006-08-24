@@ -8,7 +8,7 @@
   <td valign="top">
       <div class="centerbox_first">
 
-<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id2450162"></a>Wireshark 0.99.3 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id2488825">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id2450367">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id2450410">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id2450422">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id2450438">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id2450468">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
+<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id2450162"></a>Wireshark 0.99.3 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id2488825">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id2450366">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id2450411">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id2450422">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id2450438">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id2450468">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
       Wireshark is the world's most popular network protocol analyzer.  It
       is used for troubleshooting, analysis, development, and education.
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatsNew"></a>What's New</h2></div></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2488825"></a>Bug Fixes</h3></div></div></div><p>
@@ -21,6 +21,7 @@
 
 
 	  Versions affected: 0.99.2.
+	  CVE-2006-4330
         </p></li><li><p>
 	  If Wireshark was compiled with ESP decryption support, the
 	  IPsec ESP preference parser was susceptible to off-by-one
@@ -28,6 +29,7 @@
 
 
 	  Versions affected: 0.99.2.
+	  CVE-2006-4331
         </p></li><li><p>
 	  The DHCP dissector (and possibly others) in the Windows version of
           Wireshark could trigger a bug in Glib and crash.
@@ -35,6 +37,7 @@
 
 
 	  Versions affected: 0.10.13 - 0.99.2.
+	  CVE-2006-4332
         </p></li><li><p>
 	  If the SSCOP dissector has a port range configured
 	  <span class="emphasis"><em>and</em></span> the SSCOP payload protocol is
@@ -44,6 +47,7 @@
 
 
 	  Versions affected: 0.7.9 - 0.99.2.
+	  CVE-2006-4333
         </p></li></ul></div><p>
 
     </p><p>
@@ -57,7 +61,7 @@
         </p></li><li><p>
           Selecting "Apply as Filter" wouldn't work for some tree items.
         </p></li></ul></div><p>
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2450367"></a>New and Updated Features</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2450366"></a>New and Updated Features</h3></div></div></div><p>
       The following features are new (or have been significantly updated)
       since the last release:
       </p><div class="itemizedlist"><ul type="disc"><li><p>
@@ -74,7 +78,7 @@
         <a href="http://www.cacetech.com/products/airpcap.htm" target="_top">AirPcap</a>,
         including raw 802.11 captures under Windows.
         </p></li></ul></div><p>
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2450410"></a>New Protocol Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2450411"></a>New Protocol Support</h3></div></div></div><p>
 
 Daytime,
 JPEG (RTP payload),
