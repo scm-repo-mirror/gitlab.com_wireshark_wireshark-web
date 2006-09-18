@@ -20,7 +20,7 @@ all: $(PAGES)
 $(PAGES): ../../include/pageparts.wml
 
 stage-build: all
-	@ rsync $(PAGES) $(STAGING_DEST)/
+	@ rsync -R $(PAGES) $(STAGING_DEST)/
 
 clean:
 	rm -f $(PAGES)

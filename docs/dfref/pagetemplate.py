@@ -46,10 +46,10 @@ index_header_end = '''\
 '''
 
 index_section_begin = '''
-<div class="block">
-  <a name="section_%(proto_linitial)s">
-    <h2 class="headerline">%(proto_uinitial)s</h2>
-  </a>
+<div class="centerbox">
+  <div id="boxheader">
+    <a name="section_%(proto_linitial)s">%(proto_uinitial)s</a>
+  </div>
 '''
 
 index_entry = '''
@@ -82,21 +82,19 @@ proto_page_header = '''\
 #include "pageparts.wml"
 # $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
 
-<wireshark:page-header
-  title="Display Filter Reference: %(proto_descr)s">
-
+<wireshark:page-header title="Display Filter Reference: %(proto_descr)s">
 <wireshark:top-navbar>
 
-<div class="navbar">
-<p>
-  <href name="Display Filter Reference" url="../">
-</p>
-</div>
+<table><tr>
+<wireshark:ad728x90>
+<wireshark:left-navbar>
+  <td valign="top">
+    <div class="centerbox_first">
+      <div id="boxheader">Display Filter Reference: %(proto_descr)s</div>
 
-<wireshark:ad-728x90>
+    <href name="Back to Display Filter Reference" url="../"><p>
 
-<div class="block">
-<h2 class="headerline">%(proto_descr)s</h2>
+<h3 class="headerline">%(proto_descr)s</h3>
 <div><b>Protocol field name:</b> %(proto_name)s</div>
 <div><b>Versions:</b> %(proto_versions)s</div>
 '''
@@ -126,6 +124,7 @@ field_section_end = '''
 </div>
 '''
 proto_page_footer = '''
-</div>
+  </td>
+</tr></table>
 <wireshark:page-footer>
 '''
