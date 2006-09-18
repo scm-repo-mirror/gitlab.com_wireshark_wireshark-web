@@ -1,0 +1,287 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Domain Name Service">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Domain Name Service</h2>
+<div><b>Protocol field name:</b> dns</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>dns.count.add_rr</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Additional RRs</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.count.answers</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Answer RRs</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.count.auth_rr</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Authority RRs</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.count.prerequisites</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Prerequisites</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.count.queries</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Questions</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.count.updates</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Updates</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.count.zones</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Zones</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.flags</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.flags.authenticated</td>
+  <td>Boolean</td>
+  <td>Answer authenticated</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.flags.authoritative</td>
+  <td>Boolean</td>
+  <td>Authoritative</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.flags.checkdisable</td>
+  <td>Boolean</td>
+  <td>Non-authenticated data OK</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.flags.opcode</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Opcode</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.flags.rcode</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reply code</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.flags.recavail</td>
+  <td>Boolean</td>
+  <td>Recursion available</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.flags.recdesired</td>
+  <td>Boolean</td>
+  <td>Recursion desired</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.flags.response</td>
+  <td>Boolean</td>
+  <td>Response</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.flags.truncated</td>
+  <td>Boolean</td>
+  <td>Truncated</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.flags.z</td>
+  <td>Boolean</td>
+  <td>Z</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.id</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Transaction ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.qry.class</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Class</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.qry.name</td>
+  <td>String</td>
+  <td>Name</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.qry.type</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Type</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.resp.class</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Class</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.resp.len</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Data length</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.resp.name</td>
+  <td>String</td>
+  <td>Name</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.resp.ttl</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Time to live</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.resp.type</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Type</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.tsig.algorithm_name</td>
+  <td>String</td>
+  <td>Algorithm Name</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.tsig.error</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Error</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.tsig.fudge</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Fudge</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.tsig.mac</td>
+  <td>None</td>
+  <td>MAC</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.tsig.mac_size</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>MAC Size</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.tsig.original_id</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Original Id</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.tsig.other_data</td>
+  <td>Byte array</td>
+  <td>Other Data</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dns.tsig.other_len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Other Len</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

@@ -1,0 +1,336 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Diameter Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Diameter Protocol</h2>
+<div><b>Protocol field name:</b> diameter</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>diameter.applicationId</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>ApplicationId</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.code</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>AVP Code</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.data.addrfamily</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Address Family</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.data.bytes</td>
+  <td>Byte array</td>
+  <td>Value</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.data.int32</td>
+  <td>Signed 32-bit integer</td>
+  <td>Value</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.data.int64</td>
+  <td>Signed 64-bit integer</td>
+  <td>Value</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.data.string</td>
+  <td>String</td>
+  <td>Value</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.data.time</td>
+  <td>Date/Time stamp</td>
+  <td>Time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.data.uint32</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Value</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.data.uint64</td>
+  <td>Unsigned 64-bit integer</td>
+  <td>Value</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.data.v4addr</td>
+  <td>IPv4 address</td>
+  <td>IPv4 Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.data.v6addr</td>
+  <td>IPv6 address</td>
+  <td>IPv6 Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.diameter_uri</td>
+  <td>String</td>
+  <td>Diameter URI</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>AVP Flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.flags.protected</td>
+  <td>Boolean</td>
+  <td>Protected</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.flags.reserved3</td>
+  <td>Boolean</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.flags.reserved4</td>
+  <td>Boolean</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.flags.reserved5</td>
+  <td>Boolean</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.flags.reserved6</td>
+  <td>Boolean</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.flags.reserved7</td>
+  <td>Boolean</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.length</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>AVP Length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.private_id</td>
+  <td>String</td>
+  <td>Private ID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.public_id</td>
+  <td>String</td>
+  <td>Public ID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.session_id</td>
+  <td>String</td>
+  <td>Session ID</td>
+  <td>0.10.3 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.avp.vendorId</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>AVP Vendor Id</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.code</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Command Code</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.endtoendid</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>End-to-End Identifier</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.flags.error</td>
+  <td>Boolean</td>
+  <td>Error</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.flags.mandatory</td>
+  <td>Boolean</td>
+  <td>Mandatory</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.flags.proxyable</td>
+  <td>Boolean</td>
+  <td>Proxyable</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.flags.request</td>
+  <td>Boolean</td>
+  <td>Request</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.flags.reserved3</td>
+  <td>Boolean</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.10.3</td>
+</tr>
+
+<tr>
+  <td>diameter.flags.reserved4</td>
+  <td>Boolean</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.flags.reserved5</td>
+  <td>Boolean</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.flags.reserved6</td>
+  <td>Boolean</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.flags.reserved7</td>
+  <td>Boolean</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.flags.T</td>
+  <td>Boolean</td>
+  <td>T(Potentially re-transmitted message)</td>
+  <td>0.10.3 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.flags.vendorspecific</td>
+  <td>Boolean</td>
+  <td>Vendor-Specific</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.hopbyhopid</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Hop-by-Hop Identifier</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.length</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.vendorId</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>VendorId</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>diameter.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

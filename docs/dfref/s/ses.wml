@@ -1,0 +1,392 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: ISO 8327-1 OSI Session Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">ISO 8327-1 OSI Session Protocol</h2>
+<div><b>Protocol field name:</b> ses</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>ses.activity_identifier</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Activity Identifier</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.activity_management</td>
+  <td>Boolean</td>
+  <td>Activity management function unit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.additional_reference_information</td>
+  <td>Byte array</td>
+  <td>Additional Reference Information</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.begininng_of_SSDU</td>
+  <td>Boolean</td>
+  <td>beginning of SSDU</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.called_session_selector</td>
+  <td>Byte array</td>
+  <td>Called Session Selector</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.called_ss_user_reference</td>
+  <td>Byte array</td>
+  <td>Called SS User Reference</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.calling_session_selector</td>
+  <td>Byte array</td>
+  <td>Calling Session Selector</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.calling_ss_user_reference</td>
+  <td>Byte array</td>
+  <td>Calling SS User Reference</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.capability_data</td>
+  <td>Boolean</td>
+  <td>Capability function unit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.common_reference</td>
+  <td>Byte array</td>
+  <td>Common Reference</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.connect.f1</td>
+  <td>Boolean</td>
+  <td>Able to receive extended concatenated SPDU</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.connect.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.data_sep</td>
+  <td>Boolean</td>
+  <td>Data separation function unit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.data_token</td>
+  <td>Boolean</td>
+  <td>data token</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.data_token_setting</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>data token setting</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.duplex</td>
+  <td>Boolean</td>
+  <td>Duplex functional unit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.enclosure.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.end_of_SSDU</td>
+  <td>Boolean</td>
+  <td>end of SSDU</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.exception_data</td>
+  <td>Boolean</td>
+  <td>Exception function unit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.exception_report.</td>
+  <td>Boolean</td>
+  <td>Session exception report</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.expedited_data</td>
+  <td>Boolean</td>
+  <td>Expedited data function unit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.half_duplex</td>
+  <td>Boolean</td>
+  <td>Half-duplex functional unit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.initial_serial_number</td>
+  <td>String</td>
+  <td>Initial Serial Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.large_initial_serial_number</td>
+  <td>String</td>
+  <td>Large Initial Serial Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.large_second_initial_serial_number</td>
+  <td>String</td>
+  <td>Large Second Initial Serial Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.major.token</td>
+  <td>Boolean</td>
+  <td>major/activity token</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.major_activity_token_setting</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>major/activity setting</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.major_resynchronize</td>
+  <td>Boolean</td>
+  <td>Major resynchronize function unit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.minor_resynchronize</td>
+  <td>Boolean</td>
+  <td>Minor resynchronize function unit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.negotiated_release</td>
+  <td>Boolean</td>
+  <td>Negotiated release function unit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.proposed_tsdu_maximum_size_i2r</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Proposed TSDU Maximum Size, Initiator to Responder</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.proposed_tsdu_maximum_size_r2i</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Proposed TSDU Maximum Size, Responder to Initiator</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.protocol_version1</td>
+  <td>Boolean</td>
+  <td>Protocol Version 1</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.protocol_version2</td>
+  <td>Boolean</td>
+  <td>Protocol Version 2</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.release_token</td>
+  <td>Boolean</td>
+  <td>release token</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.release_token_setting</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>release token setting</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.req.flags</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.reserved</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.resynchronize</td>
+  <td>Boolean</td>
+  <td>Resynchronize function unit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.second_initial_serial_number</td>
+  <td>String</td>
+  <td>Second Initial Serial Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.second_serial_number</td>
+  <td>String</td>
+  <td>Second Serial Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.serial_number</td>
+  <td>String</td>
+  <td>Serial Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.symm_sync</td>
+  <td>Boolean</td>
+  <td>Symmetric synchronize function unit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.synchronize_minor_token_setting</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>synchronize-minor token setting</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.synchronize_token</td>
+  <td>Boolean</td>
+  <td>synchronize minor token</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.tken_item.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>SPDU Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.typed_data</td>
+  <td>Boolean</td>
+  <td>Typed data function unit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ses.version.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

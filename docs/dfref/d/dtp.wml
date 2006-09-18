@@ -1,0 +1,70 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Dynamic Trunking Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Dynamic Trunking Protocol</h2>
+<div><b>Protocol field name:</b> dtp</div>
+<div><b>Versions:</b> 0.10.10 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>dtp.tlv_len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Length</td>
+  <td>0.10.10 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dtp.tlv_type</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Type</td>
+  <td>0.10.10 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dtp.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version</td>
+  <td>0.10.10 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vtp.neighbor</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Neighbor</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vtp.some_mac</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Some MAC</td>
+  <td>0.10.10 to 0.10.14</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

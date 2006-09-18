@@ -1,0 +1,378 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: EtherNet/IP (Industrial Protocol)">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">EtherNet/IP (Industrial Protocol)</h2>
+<div><b>Protocol field name:</b> enip</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>enip.cip.fwo.class</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Class</td>
+  <td>0.10.1 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cip.fwo.cmp</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Compatibility</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cip.fwo.consize</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Connection Size</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cip.fwo.dir</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Direction</td>
+  <td>0.10.1 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cip.fwo.f_v</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Connection Size Type</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cip.fwo.mrev</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Major Revision</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cip.fwo.own</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Owner</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cip.fwo.prio</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Priority</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cip.fwo.trigg</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Trigger</td>
+  <td>0.10.1 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cip.fwo.typ</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Connection Type</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cip.genstat</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>General Status</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cip.path</td>
+  <td>Byte array</td>
+  <td>Request Path</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cip.rr</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Request/Response</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cip.sc</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Service</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.command</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Command</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.context</td>
+  <td>Byte array</td>
+  <td>Sender Context</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.cpf.rr.ifacehnd</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Interface Handle</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.cpf.sai.connid</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Connection ID</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.cpf.sai.seq</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Sequence Number</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.cpf.typeid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Type ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.lir.devtype</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Device Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.lir.name</td>
+  <td>String</td>
+  <td>Product Name</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.lir.namelength</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Product Name Length</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.lir.prodcode</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Product Code</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.lir.sa.sinaddr</td>
+  <td>IPv4 address</td>
+  <td>sin_addr</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.lir.sa.sinfamily</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>sin_family</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.lir.sa.sinport</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>sin_port</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.lir.sa.sinzero</td>
+  <td>Byte array</td>
+  <td>sin_zero</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.lir.ser</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Serial Number</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.lir.serial</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Serial Number</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.lir.sinaddr</td>
+  <td>IPv4 address</td>
+  <td>sin_addr</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.lir.sinfamily</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>sin_family</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.lir.sinport</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>sin_port</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.lir.sinzero</td>
+  <td>Byte array</td>
+  <td>sin_zero</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.lir.state</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>State</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.lir.status</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Status</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.lir.vendor</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Vendor ID</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.ls.tcp</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Supports CIP Encapsultion via TCP</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.ls.udp</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Supports CIP Class 0 or 1 via UDP</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.lsr.capaflags.tcp</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Supports CIP Encapsulation via TCP</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.lsr.capaflags.udp</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Supports CIP Class 0 or 1 via UDP</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.options</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Options</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.sat.connid</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Connection ID</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.sat.seq</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Sequence Number</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+<tr>
+  <td>enip.session</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Session Handle</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.srrd.iface</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Interface Handle</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.status</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Status</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.sud.iface</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Interface Handle</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>enip.vnd</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Vendor ID</td>
+  <td>0.10.0 to 0.10.7</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

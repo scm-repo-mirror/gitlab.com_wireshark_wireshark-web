@@ -1,0 +1,105 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Yahoo Messenger Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Yahoo Messenger Protocol</h2>
+<div><b>Protocol field name:</b> yhoo</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>yhoo.connection_id</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Connection ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>yhoo.content</td>
+  <td>String</td>
+  <td>Content</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>yhoo.len</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Packet Length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>yhoo.magic_id</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Magic ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>yhoo.msgtype</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Message Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>yhoo.nick1</td>
+  <td>String</td>
+  <td>Real Nick (nick1)</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>yhoo.nick2</td>
+  <td>String</td>
+  <td>Active Nick (nick2)</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>yhoo.service</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Service Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>yhoo.unknown1</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Unknown 1</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>yhoo.version</td>
+  <td>String</td>
+  <td>Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

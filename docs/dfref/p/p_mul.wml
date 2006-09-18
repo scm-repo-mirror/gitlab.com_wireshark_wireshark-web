@@ -1,0 +1,273 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: P_Mul (ACP142)">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">P_Mul (ACP142)</h2>
+<div><b>Protocol field name:</b> p_mul</div>
+<div><b>Versions:</b> 0.10.14 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>p_mul.ack_count</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Count of Ack Info Entries</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.ack_info_entry</td>
+  <td>None</td>
+  <td>Ack Info Entry</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.ack_length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Length of Ack Info Entry</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.ann_mc_group</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Announced Multicast Group</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.checksum</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Checksum</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.data_fragment</td>
+  <td>None</td>
+  <td>Fragment of Data</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.dest_count</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Count of Destination Entries</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.dest_entry</td>
+  <td>None</td>
+  <td>Destination Entry</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.dest_id</td>
+  <td>IPv4 address</td>
+  <td>Destination ID</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.expiry_time</td>
+  <td>Date/Time stamp</td>
+  <td>Expiry Time</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.first</td>
+  <td>Boolean</td>
+  <td>First</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.fragment</td>
+  <td>Frame number</td>
+  <td>Message fragment</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.fragment.error</td>
+  <td>Frame number</td>
+  <td>Message defragmentation error</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.fragment.multiple_tails</td>
+  <td>Boolean</td>
+  <td>Message has multiple tail fragments</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.fragment.overlap</td>
+  <td>Boolean</td>
+  <td>Message fragment overlap</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.fragment.overlap.conflicts</td>
+  <td>Boolean</td>
+  <td>Message fragment overlapping with conflicting data</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.fragment.too_long_fragment</td>
+  <td>Boolean</td>
+  <td>Message fragment too long</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.fragments</td>
+  <td>None</td>
+  <td>Message fragments</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.last</td>
+  <td>Boolean</td>
+  <td>Last</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Length of PDU</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.mc_group</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Multicast Group</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.message_id</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Message ID (MSID)</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.missing_seq_no</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Missing Data PDU Seq Number</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.msg_seq_no</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Message Sequence Number</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.no_pdus</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Total Number of PDUs</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.pdu_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>PDU Type</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.priority</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Priority</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.reassembled.in</td>
+  <td>Frame number</td>
+  <td>Reassembled in</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.reserved_length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Length of Reserved Field</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.seq_no</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Sequence Number of PDUs</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.source_id</td>
+  <td>IPv4 address</td>
+  <td>Source ID</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.source_id_ack</td>
+  <td>IPv4 address</td>
+  <td>Source ID of Ack Sender</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.sym_key</td>
+  <td>None</td>
+  <td>Symmetric Key</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>p_mul.unused</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>MAP unused</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

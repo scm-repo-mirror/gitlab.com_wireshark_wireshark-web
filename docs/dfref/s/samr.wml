@@ -1,0 +1,924 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Microsoft Security Account Manager">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Microsoft Security Account Manager</h2>
+<div><b>Protocol field name:</b> samr</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>nt.acct_ctrl</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Acct Ctrl</td>
+  <td>0.10.0 to 0.10.5</td>
+</tr>
+
+<tr>
+  <td>sam.sd_size</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Size</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.access</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Access Mask</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.access_granted</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Access Granted</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.acct_desc</td>
+  <td>String</td>
+  <td>Account Desc</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.acct_expiry_time</td>
+  <td>Date/Time stamp</td>
+  <td>Acct Expiry</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.acct_name</td>
+  <td>String</td>
+  <td>Account Name</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.alias</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Alias</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.alias.desc</td>
+  <td>String</td>
+  <td>Alias Desc</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.alias.num_of_members</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Num of Members in Alias</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.alias_name</td>
+  <td>String</td>
+  <td>Alias Name</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.attr</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Attributes</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.bad_pwd_count</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Bad Pwd Count</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.callback</td>
+  <td>String</td>
+  <td>Callback</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.codepage</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Codepage</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.comment</td>
+  <td>String</td>
+  <td>Account Comment</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.count</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Count</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.country</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Country</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.crypt_hash</td>
+  <td>Byte array</td>
+  <td>Hash</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.crypt_password</td>
+  <td>Byte array</td>
+  <td>Password</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.dc</td>
+  <td>String</td>
+  <td>DC</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.divisions</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Divisions</td>
+  <td>0.10.0 to 0.10.5</td>
+</tr>
+
+<tr>
+  <td>samr.domain</td>
+  <td>String</td>
+  <td>Domain</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.entries</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Entries</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.force_logoff_time</td>
+  <td>Time duration</td>
+  <td>Forced Logoff Time After Time Expires</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.full_name</td>
+  <td>String</td>
+  <td>Full Name</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.group</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Group</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.group.desc</td>
+  <td>String</td>
+  <td>Group Desc</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.group.num_of_members</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Num of Members in Group</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.group_name</td>
+  <td>String</td>
+  <td>Group Name</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.hnd</td>
+  <td>Byte array</td>
+  <td>Context Handle</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.home</td>
+  <td>String</td>
+  <td>Home</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.home_drive</td>
+  <td>String</td>
+  <td>Home Drive</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.index</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Index</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.info_type</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Info Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.kickoff_time</td>
+  <td>Date/Time stamp</td>
+  <td>Kickoff Time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.level</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Level</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.lm_change</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>LM Change</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.lm_passchange_block</td>
+  <td>Byte array</td>
+  <td>Encrypted Block</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.lm_password_verifier</td>
+  <td>Byte array</td>
+  <td>Verifier</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.lm_pwd_set</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>LM Pwd Set</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.lockout_duration_time</td>
+  <td>Time duration</td>
+  <td>Lockout Duration Time</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.lockout_reset_time</td>
+  <td>Time duration</td>
+  <td>Lockout Reset Time</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.lockout_threshold</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Lockout Threshold</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.logoff_time</td>
+  <td>Date/Time stamp</td>
+  <td>Last Logoff Time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.logon_count</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Logon Count</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.logon_time</td>
+  <td>Date/Time stamp</td>
+  <td>Last Logon Time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.max_entries</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Max Entries</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.max_pwd_age</td>
+  <td>Time duration</td>
+  <td>Max Pwd Age</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.min_pwd_age</td>
+  <td>Time duration</td>
+  <td>Min Pwd Age</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.min_pwd_len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Min Pwd Len</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.nt_passchange_block</td>
+  <td>Byte array</td>
+  <td>Encrypted Block</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.nt_passchange_block_decrypted</td>
+  <td>Byte array</td>
+  <td>Decrypted Block</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.nt_passchange_block_new_ntpassword</td>
+  <td>String</td>
+  <td>New NT Password</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.nt_passchange_block_new_ntpassword_len</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>New NT Unicode Password length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.nt_passchange_block_pseudorandom</td>
+  <td>Byte array</td>
+  <td>Pseudorandom data</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.nt_password_verifier</td>
+  <td>Byte array</td>
+  <td>Verifier</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.nt_pwd_set</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>NT Pwd Set</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.num_aliases</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Num Aliases</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.num_groups</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Num Groups</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.num_users</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Num Users</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.opnum</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Operation</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.parameters</td>
+  <td>String</td>
+  <td>Parameters</td>
+  <td>0.10.0 to 0.10.5</td>
+</tr>
+
+<tr>
+  <td>samr.pref_maxsize</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Pref MaxSize</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.primary_group_rid</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Primary group RID</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.profile</td>
+  <td>String</td>
+  <td>Profile</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.pwd_can_change_time</td>
+  <td>Date/Time stamp</td>
+  <td>PWD Can Change</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.pwd_Expired</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Expired flag</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.pwd_history_len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Pwd History Len</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.pwd_last_set_time</td>
+  <td>Date/Time stamp</td>
+  <td>PWD Last Set</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.pwd_must_change_time</td>
+  <td>Date/Time stamp</td>
+  <td>PWD Must Change</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.rc</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Return code</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.resume_hnd</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Resume Hnd</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.ret_size</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Returned Size</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.revision</td>
+  <td>Unsigned 64-bit integer</td>
+  <td>Revision</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.rid</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Rid</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.rid.attrib</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Rid Attrib</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.script</td>
+  <td>String</td>
+  <td>Script</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.server</td>
+  <td>String</td>
+  <td>Server</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.start_idx</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Start Idx</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.total_size</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Total Size</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.type</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.unknown.char</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Unknown char</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.unknown.hyper</td>
+  <td>Unsigned 64-bit integer</td>
+  <td>Unknown hyper</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.unknown.long</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Unknown long</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.unknown.short</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Unknown short</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.unknown_string</td>
+  <td>String</td>
+  <td>Unknown string</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.unknown_time</td>
+  <td>Date/Time stamp</td>
+  <td>Unknown time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr.workstations</td>
+  <td>String</td>
+  <td>Workstations</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.alias_add_member</td>
+  <td>Boolean</td>
+  <td>Add member</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.alias_get_members</td>
+  <td>Boolean</td>
+  <td>Get members</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.alias_lookup_info</td>
+  <td>Boolean</td>
+  <td>Lookup info</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.alias_remove_member</td>
+  <td>Boolean</td>
+  <td>Remove member</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.alias_set_info</td>
+  <td>Boolean</td>
+  <td>Set info</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.connect_connect_to_server</td>
+  <td>Boolean</td>
+  <td>Connect to server</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.connect_create_domain</td>
+  <td>Boolean</td>
+  <td>Create domain</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.connect_enum_domains</td>
+  <td>Boolean</td>
+  <td>Enum domains</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.connect_initialize_server</td>
+  <td>Boolean</td>
+  <td>Initialize server</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.connect_open_domain</td>
+  <td>Boolean</td>
+  <td>Open domain</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.connect_shutdown_server</td>
+  <td>Boolean</td>
+  <td>Shutdown server</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.domain_create_alias</td>
+  <td>Boolean</td>
+  <td>Create alias</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.domain_create_group</td>
+  <td>Boolean</td>
+  <td>Create group</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.domain_create_user</td>
+  <td>Boolean</td>
+  <td>Create user</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.domain_enum_accounts</td>
+  <td>Boolean</td>
+  <td>Enum accounts</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.domain_lookup_alias_by_mem</td>
+  <td>Boolean</td>
+  <td>Lookup alias</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.domain_lookup_info1</td>
+  <td>Boolean</td>
+  <td>Lookup info1</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.domain_lookup_info2</td>
+  <td>Boolean</td>
+  <td>Lookup info2</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.domain_open_account</td>
+  <td>Boolean</td>
+  <td>Open account</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.domain_set_info1</td>
+  <td>Boolean</td>
+  <td>Set info1</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.domain_set_info2</td>
+  <td>Boolean</td>
+  <td>Set info2</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.domain_set_info3</td>
+  <td>Boolean</td>
+  <td>Set info3</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.group_add_member</td>
+  <td>Boolean</td>
+  <td>Add member</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.group_get_members</td>
+  <td>Boolean</td>
+  <td>Get members</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.group_lookup_info</td>
+  <td>Boolean</td>
+  <td>Lookup info</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.group_remove_member</td>
+  <td>Boolean</td>
+  <td>Remove member</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.group_set_info</td>
+  <td>Boolean</td>
+  <td>Get info</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.user_change_group_membership</td>
+  <td>Boolean</td>
+  <td>Change group membership</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.user_change_password</td>
+  <td>Boolean</td>
+  <td>Change password</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.user_get_attributes</td>
+  <td>Boolean</td>
+  <td>Get attributes</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.user_get_group_membership</td>
+  <td>Boolean</td>
+  <td>Get group membership</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.user_get_groups</td>
+  <td>Boolean</td>
+  <td>Get groups</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.user_get_locale</td>
+  <td>Boolean</td>
+  <td>Get locale</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.user_get_logoninfo</td>
+  <td>Boolean</td>
+  <td>Get logon info</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.user_get_name_etc</td>
+  <td>Boolean</td>
+  <td>Get name, etc</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.user_set_attributes</td>
+  <td>Boolean</td>
+  <td>Set attributes</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.user_set_loc_com</td>
+  <td>Boolean</td>
+  <td>Set loc com</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>samr_access_mask.user_set_password</td>
+  <td>Boolean</td>
+  <td>Set password</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

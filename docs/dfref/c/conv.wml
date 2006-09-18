@@ -1,0 +1,98 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: DCE/RPC Conversation Manager">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">DCE/RPC Conversation Manager</h2>
+<div><b>Protocol field name:</b> conv</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>conv.opnum</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Operation</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>conv.status</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Status</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>conv.who_are_you2_resp_casuuid</td>
+  <td>Unknown</td>
+  <td>Client's address space UUID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>conv.who_are_you2_resp_seq</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Sequence Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>conv.who_are_you2_rqst_actuid</td>
+  <td>Unknown</td>
+  <td>Activity UID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>conv.who_are_you2_rqst_boot_time</td>
+  <td>Date/Time stamp</td>
+  <td>Boot time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>conv.who_are_you_resp_seq</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Sequence Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>conv.who_are_you_rqst_actuid</td>
+  <td>Unknown</td>
+  <td>Activity UID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>conv.who_are_you_rqst_boot_time</td>
+  <td>Date/Time stamp</td>
+  <td>Boot time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

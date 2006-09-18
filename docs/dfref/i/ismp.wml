@@ -1,0 +1,161 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: InterSwitch Message Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">InterSwitch Message Protocol</h2>
+<div><b>Protocol field name:</b> ismp</div>
+<div><b>Versions:</b> 0.10.1 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>ismp.authdata</td>
+  <td>Byte array</td>
+  <td>Auth Data</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.codelen</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Auth Code Length</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.edp.chassisip</td>
+  <td>IPv4 address</td>
+  <td>Chassis IP Address</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.edp.chassismac</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Chassis MAC Address</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.edp.devtype</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Device Type</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.edp.maccount</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Number of Known Neighbors</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.edp.modip</td>
+  <td>IPv4 address</td>
+  <td>Module IP Address</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.edp.modmac</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Module MAC Address</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.edp.modport</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Module Port (ifIndex num)</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.edp.nbrs</td>
+  <td>Byte array</td>
+  <td>Neighbors</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.edp.numtups</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Number of Tuples</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.edp.opts</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Device Options</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.edp.rev</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Module Firmware Revision</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.edp.tups</td>
+  <td>Byte array</td>
+  <td>Number of Tuples</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.edp.version</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Version</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.msgtype</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Message Type</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.seqnum</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Sequence Number</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ismp.version</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Version</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

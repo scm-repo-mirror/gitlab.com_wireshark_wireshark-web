@@ -1,0 +1,238 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: DOCSIS Baseline Privacy Key Management Attributes">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">DOCSIS Baseline Privacy Key Management Attributes</h2>
+<div><b>Protocol field name:</b> docsis_bpkmattr</div>
+<div><b>Versions:</b> 0.10.0 to 0.10.3, 0.10.4 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr</td>
+  <td>Byte array</td>
+  <td>BPKM Attributes</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.auth_key</td>
+  <td>Byte array</td>
+  <td>7 Auth Key</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.bpiver</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>22 BPI Version</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.cacert</td>
+  <td>Byte array</td>
+  <td>17 CA Certificate</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.cbciv</td>
+  <td>Byte array</td>
+  <td>14 CBC IV</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.cmcert</td>
+  <td>Byte array</td>
+  <td>18 CM Certificate</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.cmid</td>
+  <td>Byte array</td>
+  <td>5 CM Identification</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.crypto_suite_lst</td>
+  <td>Byte array</td>
+  <td>21 Cryptographic Suite List</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.cryptosuite</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>20 Cryptographic Suite</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.dispstr</td>
+  <td>String</td>
+  <td>6 Display String</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.dnld_params</td>
+  <td>Byte array</td>
+  <td>28 Download Parameters</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.errcode</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>16 Error Code</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.hmacdigest</td>
+  <td>Byte array</td>
+  <td>11 HMAC Digest</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.ipaddr</td>
+  <td>IPv4 address</td>
+  <td>27 IP Address</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.keylife</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>9 Key Lifetime (s)</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.keyseq</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>10 Key Sequence Number</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.macaddr</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>3 Mac Address</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.manfid</td>
+  <td>Byte array</td>
+  <td>2 Manufacturer Id</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.rsa_pub_key</td>
+  <td>Byte array</td>
+  <td>4 RSA Public Key</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.sadescr</td>
+  <td>Byte array</td>
+  <td>23 SA Descriptor</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.said</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>12 SAID</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.saquery</td>
+  <td>Byte array</td>
+  <td>25 SA Query</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.saquery_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>26 SA Query Type</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.satype</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>24 SA Type</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.seccap</td>
+  <td>Byte array</td>
+  <td>19 Security Capabilities</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.serialnum</td>
+  <td>String</td>
+  <td>1 Serial Number</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.tek</td>
+  <td>Byte array</td>
+  <td>8 Traffic Encryption Key</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.tekparams</td>
+  <td>Byte array</td>
+  <td>13 TEK Parameters</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.bpkmattr.vendordef</td>
+  <td>Byte array</td>
+  <td>127 Vendor Defined</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

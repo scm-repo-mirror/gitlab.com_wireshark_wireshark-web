@@ -1,0 +1,455 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: STANAG 4406 Military Message">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">STANAG 4406 Military Message</h2>
+<div><b>Protocol field name:</b> s4406</div>
+<div><b>Versions:</b> 0.10.13 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>s4406.Acp127MessageIdentifier</td>
+  <td>String</td>
+  <td>Acp127MessageIdentifier</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.Acp127NotificationType</td>
+  <td>Byte array</td>
+  <td>Acp127NotificationType</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.AddressListDesignator</td>
+  <td>None</td>
+  <td>AddressListDesignator</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.AddressListDesignatorSeq</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>AddressListDesignatorSeq</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.AddressListDesignatorSeq_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.body_part_security_label</td>
+  <td>None</td>
+  <td>body-part-security-label</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.body_part_security_labels</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>body-part-security-labels</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.body_part_security_labels_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.body_part_sequence_number</td>
+  <td>Signed 32-bit integer</td>
+  <td>body-part-sequence-number</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.CodressMessage</td>
+  <td>Signed 32-bit integer</td>
+  <td>CodressMessage</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.content_security_label</td>
+  <td>None</td>
+  <td>content-security-label</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.CopyPrecedence</td>
+  <td>Signed 32-bit integer</td>
+  <td>CopyPrecedence</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.designator</td>
+  <td>String</td>
+  <td>designator</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.dist_Extensions</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>dist-Extensions</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.dist_Extensions_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.dist_type</td>
+  <td>Unknown</td>
+  <td>dist-type</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.dist_value</td>
+  <td>None</td>
+  <td>dist-value</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.DistributionCodes</td>
+  <td>None</td>
+  <td>DistributionCodes</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.ExemptedAddress</td>
+  <td>None</td>
+  <td>ExemptedAddress</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.ExemptedAddressSeq</td>
+  <td>None</td>
+  <td>ExemptedAddressSeq</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.ExtendedAuthorisationInfo</td>
+  <td>String</td>
+  <td>ExtendedAuthorisationInfo</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.HandlingInstructions</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>HandlingInstructions</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.HandlingInstructions_item</td>
+  <td>String</td>
+  <td>Item</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.heading_security_label</td>
+  <td>None</td>
+  <td>heading-security-label</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.identifier</td>
+  <td>String</td>
+  <td>identifier</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.InformationObject</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>InformationObject</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.listName</td>
+  <td>None</td>
+  <td>listName</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.MessageInstructions</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>MessageInstructions</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.MessageInstructions_item</td>
+  <td>String</td>
+  <td>Item</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.MessageType</td>
+  <td>None</td>
+  <td>MessageType</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.mm</td>
+  <td>None</td>
+  <td>mm</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.MMHSPrecedence</td>
+  <td>Signed 32-bit integer</td>
+  <td>MMHSPrecedence</td>
+  <td>0.10.13 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>s4406.MMMessageData</td>
+  <td>None</td>
+  <td>MMMessageData</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.MMMessageParameters</td>
+  <td>None</td>
+  <td>MMMessageParameters</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.mn</td>
+  <td>None</td>
+  <td>mn</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.negative</td>
+  <td>Boolean</td>
+  <td>negative</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.notificationRequest</td>
+  <td>Signed 32-bit integer</td>
+  <td>notificationRequest</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.OriginatorPlad</td>
+  <td>String</td>
+  <td>OriginatorPlad</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.OriginatorReference</td>
+  <td>String</td>
+  <td>OriginatorReference</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.OtherRecipientDesignator</td>
+  <td>None</td>
+  <td>OtherRecipientDesignator</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.OtherRecipientDesignatorSeq</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>OtherRecipientDesignatorSeq</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.OtherRecipientDesignatorSeq_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.pilotHandling</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>pilotHandling</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.pilotHandling_item</td>
+  <td>String</td>
+  <td>Item</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.PilotInformation</td>
+  <td>None</td>
+  <td>PilotInformation</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.PilotInformationSeq</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>PilotInformationSeq</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.PilotInformationSeq_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.pilotPrecedence</td>
+  <td>Signed 32-bit integer</td>
+  <td>pilotPrecedence</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.pilotRecipient</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>pilotRecipient</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.pilotRecipient_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.pilotSecurity</td>
+  <td>None</td>
+  <td>pilotSecurity</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.positive</td>
+  <td>Boolean</td>
+  <td>positive</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.PrimaryPrecedence</td>
+  <td>Signed 32-bit integer</td>
+  <td>PrimaryPrecedence</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.PriorityLevelQualifier</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>PriorityLevelQualifier</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.replyRequest</td>
+  <td>Signed 32-bit integer</td>
+  <td>replyRequest</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.SecurityInformationLabels</td>
+  <td>None</td>
+  <td>SecurityInformationLabels</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.sics</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>sics</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.sics_item</td>
+  <td>String</td>
+  <td>Item</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.transfer</td>
+  <td>Boolean</td>
+  <td>transfer</td>
+  <td>0.99.2 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>s4406.type</td>
+  <td>Signed 32-bit integer</td>
+  <td>type</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

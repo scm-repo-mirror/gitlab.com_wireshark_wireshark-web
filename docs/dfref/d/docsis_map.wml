@@ -1,0 +1,140 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: DOCSIS Upstream Bandwidth Allocation">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">DOCSIS Upstream Bandwidth Allocation</h2>
+<div><b>Protocol field name:</b> docsis_map</div>
+<div><b>Versions:</b> 0.10.0 to 0.10.3, 0.10.4 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>docsis.map</td>
+  <td>Byte array</td>
+  <td>Map Message</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.acktime</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>ACK Time (minislots)</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.allocstart</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Alloc Start Time (minislots)</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.data_end</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Data Backoff End</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.data_start</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Data Backoff Start</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.ie</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Information Element</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.iuc</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Interval Usage Code</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.numie</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Number of IE's</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.offset</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Offset</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.rng_end</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Ranging Backoff End</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.rng_start</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Ranging Backoff Start</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.rsvd</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved [0x00]</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.sid</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Service Identifier</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.ucdcount</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>UCD Count</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.map.upchid</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Upstream Channel ID</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

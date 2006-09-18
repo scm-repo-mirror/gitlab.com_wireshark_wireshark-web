@@ -1,0 +1,189 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Mobile IP">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Mobile IP</h2>
+<div><b>Protocol field name:</b> mip</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>mip.auth.auth</td>
+  <td>Byte array</td>
+  <td>Authenticator</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.auth.spi</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>SPI</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.b</td>
+  <td>Boolean</td>
+  <td>Broadcast Datagrams</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.coa</td>
+  <td>IPv4 address</td>
+  <td>Care of Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.code</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reply Code</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.d</td>
+  <td>Boolean</td>
+  <td>Co-located Care-of Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.ext.auth.subtype</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Gen Auth Ext SubType</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.ext.len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Extension Length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.ext.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Extension Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.extension</td>
+  <td>Byte array</td>
+  <td>Extension</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.g</td>
+  <td>Boolean</td>
+  <td>GRE</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.haaddr</td>
+  <td>IPv4 address</td>
+  <td>Home Agent</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.homeaddr</td>
+  <td>IPv4 address</td>
+  <td>Home Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.ident</td>
+  <td>Byte array</td>
+  <td>Identification</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.life</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Lifetime</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.m</td>
+  <td>Boolean</td>
+  <td>Minimal Encapsulation</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.nai</td>
+  <td>String</td>
+  <td>NAI</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.s</td>
+  <td>Boolean</td>
+  <td>Simultaneous Bindings</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.t</td>
+  <td>Boolean</td>
+  <td>Reverse Tunneling</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Message Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>mip.v</td>
+  <td>Boolean</td>
+  <td>Van Jacobson</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

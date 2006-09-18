@@ -1,0 +1,3535 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Camel">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Camel</h2>
+<div><b>Protocol field name:</b> camel</div>
+<div><b>Versions:</b> 0.10.11 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>camel.absent</td>
+  <td>None</td>
+  <td>absent</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.accessPointName</td>
+  <td>Byte array</td>
+  <td>accessPointName</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.aChBillingChargingCharacteristics</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>aChBillingChargingCharacteristics</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.aChChargingAddress</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>aChChargingAddress</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.actimeDurationCharging</td>
+  <td>None</td>
+  <td>actimeDurationCharging</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.active</td>
+  <td>Boolean</td>
+  <td>active</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.actone</td>
+  <td>Boolean</td>
+  <td>actone</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.additionalCallingPartyNumber</td>
+  <td>Byte array</td>
+  <td>additionalCallingPartyNumber</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.addr_extension</td>
+  <td>Boolean</td>
+  <td>Extension</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.addr_nature_of_addr</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Nature of address</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.addr_numbering_plan</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Numbering plan indicator</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.address</td>
+  <td>Byte array</td>
+  <td>address</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.address_digits</td>
+  <td>String</td>
+  <td>Address digits</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.addressLength</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>addressLength</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.ageOfLocationInformation</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>ageOfLocationInformation</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.alertingDP</td>
+  <td>Boolean</td>
+  <td>alertingDP</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.alertingPattern</td>
+  <td>Byte array</td>
+  <td>alertingPattern</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.allRequests</td>
+  <td>None</td>
+  <td>allRequests</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.aoc</td>
+  <td>Signed 32-bit integer</td>
+  <td>aoc</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.aOC_extension</td>
+  <td>None</td>
+  <td>aOC-extension</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.aOCAfterAnswer</td>
+  <td>None</td>
+  <td>aOCAfterAnswer</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.aOCBeforeAnswer</td>
+  <td>None</td>
+  <td>aOCBeforeAnswer</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.aOCGPRS</td>
+  <td>None</td>
+  <td>aOCGPRS</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.aOCInitial</td>
+  <td>None</td>
+  <td>aOCInitial</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.aOCSubsequent</td>
+  <td>None</td>
+  <td>aOCSubsequent</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.appendFreeFormatData</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>appendFreeFormatData</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.applicationTimer</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>applicationTimer</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.assistingSSPIPRoutingAddress</td>
+  <td>Byte array</td>
+  <td>assistingSSPIPRoutingAddress</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.assumedIdle</td>
+  <td>None</td>
+  <td>assumedIdle</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.attachChangeOfPositionSpecificInformation</td>
+  <td>None</td>
+  <td>attachChangeOfPositionSpecificInformation</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.attributes</td>
+  <td>Byte array</td>
+  <td>attributes</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.audibleIndicator</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>audibleIndicator</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.automaticRearm</td>
+  <td>None</td>
+  <td>automaticRearm</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.backwardServiceInteractionInd</td>
+  <td>None</td>
+  <td>backwardServiceInteractionInd</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.basicGapCriteria</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>basicGapCriteria</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.bCSM_Failure</td>
+  <td>None</td>
+  <td>bCSM-Failure</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.BCSMEventArray_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.bcsmEvents</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>bcsmEvents</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.bearerCap</td>
+  <td>Byte array</td>
+  <td>bearerCap</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.bearerCapability</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>bearerCapability</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.bearerCapability2</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>bearerCapability2</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.bilateralPart</td>
+  <td>Byte array</td>
+  <td>bilateralPart</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.bor_InterrogationRequested</td>
+  <td>None</td>
+  <td>bor-InterrogationRequested</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.bothwayThroughConnectionInd</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>bothwayThroughConnectionInd</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.burstInterval</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>burstInterval</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.burstList</td>
+  <td>None</td>
+  <td>burstList</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.bursts</td>
+  <td>None</td>
+  <td>bursts</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.busyCause</td>
+  <td>Byte array</td>
+  <td>busyCause</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.cAI_GSM0224</td>
+  <td>None</td>
+  <td>cAI-GSM0224</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callAcceptedSpecificInfo</td>
+  <td>None</td>
+  <td>callAcceptedSpecificInfo</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callActive</td>
+  <td>Boolean</td>
+  <td>callActive</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.callAttemptElapsedTimeValue</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>callAttemptElapsedTimeValue</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callCompletionTreatmentIndicator</td>
+  <td>Byte array</td>
+  <td>callCompletionTreatmentIndicator</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callConnectedElapsedTimeValue</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>callConnectedElapsedTimeValue</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callDiversionTreatmentIndicator</td>
+  <td>Byte array</td>
+  <td>callDiversionTreatmentIndicator</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.calledAddressAndService</td>
+  <td>None</td>
+  <td>calledAddressAndService</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.calledAddressValue</td>
+  <td>Byte array</td>
+  <td>calledAddressValue</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.calledPartyBCDNumber</td>
+  <td>Byte array</td>
+  <td>calledPartyBCDNumber</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.calledPartyNumber</td>
+  <td>Byte array</td>
+  <td>calledPartyNumber</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callForwarded</td>
+  <td>None</td>
+  <td>callForwarded</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callingAddressAndService</td>
+  <td>None</td>
+  <td>callingAddressAndService</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callingAddressValue</td>
+  <td>Byte array</td>
+  <td>callingAddressValue</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callingPartyNumber</td>
+  <td>Byte array</td>
+  <td>callingPartyNumber</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callingPartyNumberas</td>
+  <td>Byte array</td>
+  <td>callingPartyNumberas</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callingPartyRestrictionIndicator</td>
+  <td>Byte array</td>
+  <td>callingPartyRestrictionIndicator</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callingPartysCategory</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>callingPartysCategory</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callingPartysNumber</td>
+  <td>Byte array</td>
+  <td>callingPartysNumber</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callLegReleasedAtTcpExpiry</td>
+  <td>None</td>
+  <td>callLegReleasedAtTcpExpiry</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callReferenceNumber</td>
+  <td>Byte array</td>
+  <td>callReferenceNumber</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callReleasedAtTcpExpiry</td>
+  <td>None</td>
+  <td>callReleasedAtTcpExpiry</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.callresultOctet</td>
+  <td>Byte array</td>
+  <td>callresultOctet</td>
+  <td>0.10.12 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callSegmentFailure</td>
+  <td>None</td>
+  <td>callSegmentFailure</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callSegmentID</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>callSegmentID</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callSegmentToCancel</td>
+  <td>None</td>
+  <td>callSegmentToCancel</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.callStopTimeValue</td>
+  <td>String</td>
+  <td>callStopTimeValue</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.camelBusy</td>
+  <td>None</td>
+  <td>camelBusy</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.cancelDigit</td>
+  <td>Byte array</td>
+  <td>cancelDigit</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.carrier</td>
+  <td>Byte array</td>
+  <td>carrier</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.cause</td>
+  <td>Byte array</td>
+  <td>cause</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.cause_indicator</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Cause indicator</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.causeValue</td>
+  <td>Signed 32-bit integer</td>
+  <td>causeValue</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.cellGlobalId</td>
+  <td>Byte array</td>
+  <td>cellGlobalId</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.CellGlobalIdOrServiceAreaIdFixedLength</td>
+  <td>Byte array</td>
+  <td>CellGlobalIdOrServiceAreaIdFixedLength</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.cellGlobalIdOrServiceAreaIdOrLAI</td>
+  <td>Byte array</td>
+  <td>cellGlobalIdOrServiceAreaIdOrLAI</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.cellIdFixedLength</td>
+  <td>Byte array</td>
+  <td>cellIdFixedLength</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.cellIdOrLAI</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>cellIdOrLAI</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.cf-Enhancements</td>
+  <td>Boolean</td>
+  <td>cf-Enhancements</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.cGEncountered</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>cGEncountered</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.changeOfLocationAlt</td>
+  <td>None</td>
+  <td>changeOfLocationAlt</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.changeOfPositionControlInfo</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>changeOfPositionControlInfo</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.ChangeOfPositionControlInfo_item</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Item</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.changeOfPositionDP</td>
+  <td>Boolean</td>
+  <td>changeOfPositionDP</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.chargeIndicator</td>
+  <td>Byte array</td>
+  <td>chargeIndicator</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.chargeNumber</td>
+  <td>Byte array</td>
+  <td>chargeNumber</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.chargingCharacteristics</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>chargingCharacteristics</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.chargingID</td>
+  <td>Byte array</td>
+  <td>chargingID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.chargingIndicator</td>
+  <td>Boolean</td>
+  <td>chargingIndicator</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.chargingResult</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>chargingResult</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.chargingRollOver</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>chargingRollOver</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.codingStandard</td>
+  <td>Signed 32-bit integer</td>
+  <td>codingStandard</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.collectedDigits</td>
+  <td>None</td>
+  <td>collectedDigits</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.collectedInfo</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>collectedInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.compoundGapCriteria</td>
+  <td>None</td>
+  <td>compoundGapCriteria</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.conferenceTreatmentIndicator</td>
+  <td>Byte array</td>
+  <td>conferenceTreatmentIndicator</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.connectedNumberTreatmentInd</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>connectedNumberTreatmentInd</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.continueWithArgumentArgExtension</td>
+  <td>None</td>
+  <td>continueWithArgumentArgExtension</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.controlType</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>controlType</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.correlationID</td>
+  <td>Byte array</td>
+  <td>correlationID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.counter</td>
+  <td>Signed 32-bit integer</td>
+  <td>counter</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.criteriaForChangeOfPositionDP</td>
+  <td>Boolean</td>
+  <td>criteriaForChangeOfPositionDP</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.criticality</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>criticality</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.cug_Index</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>cug-Index</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.cug_Interlock</td>
+  <td>Byte array</td>
+  <td>cug-Interlock</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.cug_OutgoingAccess</td>
+  <td>None</td>
+  <td>cug-OutgoingAccess</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.currentLocationRetrieved</td>
+  <td>None</td>
+  <td>currentLocationRetrieved</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.cwTreatmentIndicator</td>
+  <td>Byte array</td>
+  <td>cwTreatmentIndicator</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.date</td>
+  <td>Byte array</td>
+  <td>date</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.degreesOfLatitude</td>
+  <td>Byte array</td>
+  <td>degreesOfLatitude</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.degreesOfLongitude</td>
+  <td>Byte array</td>
+  <td>degreesOfLongitude</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.destinationAddress</td>
+  <td>Byte array</td>
+  <td>destinationAddress</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.destinationReference</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>destinationReference</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.destinationRoutingAddress</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>destinationRoutingAddress</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.DestinationRoutingAddress_item</td>
+  <td>Byte array</td>
+  <td>Item</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.destinationSubscriberNumber</td>
+  <td>Byte array</td>
+  <td>destinationSubscriberNumber</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.detachSpecificInformation</td>
+  <td>None</td>
+  <td>detachSpecificInformation</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.dfc-WithArgument</td>
+  <td>Boolean</td>
+  <td>dfc-WithArgument</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.diagnostics</td>
+  <td>Byte array</td>
+  <td>diagnostics</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.digit_value</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Digit Value</td>
+  <td>0.10.12 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.digits</td>
+  <td>Byte array</td>
+  <td>digits</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.digits1</td>
+  <td>Byte array</td>
+  <td>digits1</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.digits2</td>
+  <td>Byte array</td>
+  <td>digits2</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.digits3</td>
+  <td>Byte array</td>
+  <td>digits3</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.digits4</td>
+  <td>Byte array</td>
+  <td>digits4</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.digits5</td>
+  <td>Byte array</td>
+  <td>digits5</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.digits6</td>
+  <td>Byte array</td>
+  <td>digits6</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.digits7</td>
+  <td>Byte array</td>
+  <td>digits7</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.digits8</td>
+  <td>Byte array</td>
+  <td>digits8</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.digitsResponse</td>
+  <td>Byte array</td>
+  <td>digitsResponse</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.disconnectFromIPForbidden</td>
+  <td>Boolean</td>
+  <td>disconnectFromIPForbidden</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.disconnectLeg</td>
+  <td>Boolean</td>
+  <td>disconnectLeg</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.disconnectSpecificInformation</td>
+  <td>None</td>
+  <td>disconnectSpecificInformation</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.dpSpecificCriteria</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>dpSpecificCriteria</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.dpSpecificCriteriaAlt</td>
+  <td>None</td>
+  <td>dpSpecificCriteriaAlt</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.dpSpecificInfoAlt</td>
+  <td>None</td>
+  <td>dpSpecificInfoAlt</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.dtmf-MidCall</td>
+  <td>Boolean</td>
+  <td>dtmf-MidCall</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.dTMFDigitsCompleted</td>
+  <td>Byte array</td>
+  <td>dTMFDigitsCompleted</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.dTMFDigitsTimeOut</td>
+  <td>Byte array</td>
+  <td>dTMFDigitsTimeOut</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.duration</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>duration</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.duration1</td>
+  <td>Signed 32-bit integer</td>
+  <td>duration1</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.duration2</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>duration2</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.duration3</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>duration3</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.e1</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>e1</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.e2</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>e2</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.e3</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>e3</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.e4</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>e4</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.e5</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>e5</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.e6</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>e6</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.e7</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>e7</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.ectTreatmentIndicator</td>
+  <td>Byte array</td>
+  <td>ectTreatmentIndicator</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.elapsedTime</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>elapsedTime</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.elapsedTimeRollOver</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>elapsedTimeRollOver</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.elementaryMessageID</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>elementaryMessageID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.elementaryMessageIDs</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>elementaryMessageIDs</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.elementaryMessageIDs_item</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Item</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.endOfReplyDigit</td>
+  <td>Byte array</td>
+  <td>endOfReplyDigit</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.enhancedDialledServicesAllowed</td>
+  <td>None</td>
+  <td>enhancedDialledServicesAllowed</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.enteringCellGlobalId</td>
+  <td>Byte array</td>
+  <td>enteringCellGlobalId</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.enteringLocationAreaId</td>
+  <td>Byte array</td>
+  <td>enteringLocationAreaId</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.enteringServiceAreaId</td>
+  <td>Byte array</td>
+  <td>enteringServiceAreaId</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.entityReleased</td>
+  <td>Boolean</td>
+  <td>entityReleased</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.errorTreatment</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>errorTreatment</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.eventSpecificInformationBCSM</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>eventSpecificInformationBCSM</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.eventSpecificInformationSMS</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>eventSpecificInformationSMS</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.eventTypeBCSM</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>eventTypeBCSM</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.eventTypeSMS</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>eventTypeSMS</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.ext</td>
+  <td>Signed 32-bit integer</td>
+  <td>ext</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.ext_basicServiceCode</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>ext-basicServiceCode</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.ext_basicServiceCode2</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>ext-basicServiceCode2</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.ext_BearerService</td>
+  <td>Byte array</td>
+  <td>ext-BearerService</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.ext_Teleservice</td>
+  <td>Byte array</td>
+  <td>ext-Teleservice</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.extension</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>extension</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.extensionContainer</td>
+  <td>None</td>
+  <td>extensionContainer</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.extensions</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>extensions</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.Extensions_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.ExtensionsArray_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.extId</td>
+  <td>Unknown</td>
+  <td>extId</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.failureCause</td>
+  <td>Byte array</td>
+  <td>failureCause</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.fCIBCCCAMELsequence1</td>
+  <td>None</td>
+  <td>fCIBCCCAMELsequence1</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.fCIBCCCAMELsequence2</td>
+  <td>None</td>
+  <td>fCIBCCCAMELsequence2</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.fCIBCCCAMELsequence3</td>
+  <td>None</td>
+  <td>fCIBCCCAMELsequence3</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.firstDigitTimeOut</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>firstDigitTimeOut</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.firstExtensionExtensionType</td>
+  <td>None</td>
+  <td>firstExtensionExtensionType</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.foo</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>foo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.forwardedCall</td>
+  <td>None</td>
+  <td>forwardedCall</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.forwardingDestinationNumber</td>
+  <td>Byte array</td>
+  <td>forwardingDestinationNumber</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.forwardServiceInteractionInd</td>
+  <td>None</td>
+  <td>forwardServiceInteractionInd</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.freeFormatData</td>
+  <td>Byte array</td>
+  <td>freeFormatData</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gapCriteria</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>gapCriteria</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gapIndicators</td>
+  <td>None</td>
+  <td>gapIndicators</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gapInterval</td>
+  <td>Signed 32-bit integer</td>
+  <td>gapInterval</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gapOnService</td>
+  <td>None</td>
+  <td>gapOnService</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gapTreatment</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>gapTreatment</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.genericNumbers</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>genericNumbers</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.GenericNumbers_item</td>
+  <td>Byte array</td>
+  <td>Item</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.genOfVoiceAnn</td>
+  <td>Signed 32-bit integer</td>
+  <td>genOfVoiceAnn</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.geodeticInformation</td>
+  <td>Byte array</td>
+  <td>geodeticInformation</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.geographicalInformation</td>
+  <td>Byte array</td>
+  <td>geographicalInformation</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gGSNAddress</td>
+  <td>Byte array</td>
+  <td>gGSNAddress</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.global</td>
+  <td>Unknown</td>
+  <td>global</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gmscAddress</td>
+  <td>Byte array</td>
+  <td>gmscAddress</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gPRSCause</td>
+  <td>Byte array</td>
+  <td>gPRSCause</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gPRSEvent</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>gPRSEvent</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.GPRSEventArray_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gPRSEventSpecificInformation</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>gPRSEventSpecificInformation</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gPRSEventType</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>gPRSEventType</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gPRSMSClass</td>
+  <td>None</td>
+  <td>gPRSMSClass</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gsm_ForwardingPending</td>
+  <td>None</td>
+  <td>gsm-ForwardingPending</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.gsmSCFAddress</td>
+  <td>Byte array</td>
+  <td>gsmSCFAddress</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.highLayerCompatibility</td>
+  <td>Byte array</td>
+  <td>highLayerCompatibility</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.highLayerCompatibility2</td>
+  <td>Byte array</td>
+  <td>highLayerCompatibility2</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.holdTreatmentIndicator</td>
+  <td>Byte array</td>
+  <td>holdTreatmentIndicator</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.iMEI</td>
+  <td>Byte array</td>
+  <td>iMEI</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.iMSI</td>
+  <td>Byte array</td>
+  <td>iMSI</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.imsi_digits</td>
+  <td>String</td>
+  <td>Imsi digits</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.inbandInfo</td>
+  <td>None</td>
+  <td>inbandInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.indicator</td>
+  <td>Signed 32-bit integer</td>
+  <td>indicator</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.informationToSend</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>informationToSend</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.initialDPArgExtension</td>
+  <td>None</td>
+  <td>initialDPArgExtension</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.initiateCallAttempt</td>
+  <td>Boolean</td>
+  <td>initiateCallAttempt</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.inititatingEntity</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>inititatingEntity</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.innInd</td>
+  <td>Signed 32-bit integer</td>
+  <td>innInd</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.integer</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>integer</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.inter_MSCHandOver</td>
+  <td>None</td>
+  <td>inter-MSCHandOver</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.inter_PLMNHandOver</td>
+  <td>None</td>
+  <td>inter-PLMNHandOver</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.inter_SystemHandOver</td>
+  <td>None</td>
+  <td>inter-SystemHandOver</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.inter_SystemHandOverToGSM</td>
+  <td>None</td>
+  <td>inter-SystemHandOverToGSM</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.inter_SystemHandOverToUMTS</td>
+  <td>None</td>
+  <td>inter-SystemHandOverToUMTS</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.interDigitTimeOut</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>interDigitTimeOut</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.interruptableAnnInd</td>
+  <td>Boolean</td>
+  <td>interruptableAnnInd</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.interval</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>interval</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.invoke</td>
+  <td>None</td>
+  <td>invoke</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.invokeCmd</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>invokeCmd</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.invokeid</td>
+  <td>Signed 32-bit integer</td>
+  <td>invokeid</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.iPRoutAdd</td>
+  <td>Signed 32-bit integer</td>
+  <td>iPRoutAdd</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.ipRoutingAddress</td>
+  <td>Byte array</td>
+  <td>ipRoutingAddress</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.iPSSPCapabilities</td>
+  <td>Byte array</td>
+  <td>iPSSPCapabilities</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.laiFixedLength</td>
+  <td>Byte array</td>
+  <td>laiFixedLength</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.leavingCellGlobalId</td>
+  <td>Byte array</td>
+  <td>leavingCellGlobalId</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.leavingLocationAreaId</td>
+  <td>Byte array</td>
+  <td>leavingLocationAreaId</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.leavingServiceAreaId</td>
+  <td>Byte array</td>
+  <td>leavingServiceAreaId</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.legActive</td>
+  <td>Boolean</td>
+  <td>legActive</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.legID</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>legID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.legID3</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>legID3</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.legID4</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>legID4</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.legID5</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>legID5</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.legID6</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>legID6</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.legIDToMove</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>legIDToMove</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.legOrCallSegment</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>legOrCallSegment</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.legToBeCreated</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>legToBeCreated</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.legToBeReleased</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>legToBeReleased</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.legToBeSplit</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>legToBeSplit</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.linkedid</td>
+  <td>Signed 32-bit integer</td>
+  <td>linkedid</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.local</td>
+  <td>Signed 32-bit integer</td>
+  <td>local</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.location</td>
+  <td>Signed 32-bit integer</td>
+  <td>location</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.locationAreaId</td>
+  <td>Byte array</td>
+  <td>locationAreaId</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.locationAtAlerting</td>
+  <td>Boolean</td>
+  <td>locationAtAlerting</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.locationInformation</td>
+  <td>None</td>
+  <td>locationInformation</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.locationInformationGPRS</td>
+  <td>None</td>
+  <td>locationInformationGPRS</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.locationInformationMSC</td>
+  <td>None</td>
+  <td>locationInformationMSC</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.locationNumber</td>
+  <td>Byte array</td>
+  <td>locationNumber</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.long_QoS_format</td>
+  <td>Byte array</td>
+  <td>long-QoS-format</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.lowLayerCompatibility</td>
+  <td>Byte array</td>
+  <td>lowLayerCompatibility</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.lowLayerCompatibility2</td>
+  <td>Byte array</td>
+  <td>lowLayerCompatibility2</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.maxCallPeriodDuration</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>maxCallPeriodDuration</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.maxElapsedTime</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>maxElapsedTime</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.maximumNbOfDigits</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>maximumNbOfDigits</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.maximumNumberOfDigits</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>maximumNumberOfDigits</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.maxTransferredVolume</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>maxTransferredVolume</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.messageContent</td>
+  <td>String</td>
+  <td>messageContent</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.messageID</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>messageID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.messageType</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>messageType</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.metDPCriteriaList</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>metDPCriteriaList</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.MetDPCriteriaList_item</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Item</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.metDPCriterionAlt</td>
+  <td>None</td>
+  <td>metDPCriterionAlt</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.midCallControlInfo</td>
+  <td>None</td>
+  <td>midCallControlInfo</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.midCallEvents</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>midCallEvents</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.minimumNbOfDigits</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>minimumNbOfDigits</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.minimumNumberOfDigits</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>minimumNumberOfDigits</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.miscCallInfo</td>
+  <td>None</td>
+  <td>miscCallInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.miscGPRSInfo</td>
+  <td>None</td>
+  <td>miscGPRSInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.monitorMode</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>monitorMode</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.moveLeg</td>
+  <td>Boolean</td>
+  <td>moveLeg</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.ms_Classmark2</td>
+  <td>Byte array</td>
+  <td>ms-Classmark2</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.msc_number</td>
+  <td>Byte array</td>
+  <td>msc-number</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.mscAddress</td>
+  <td>Byte array</td>
+  <td>mscAddress</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.mSISDN</td>
+  <td>Byte array</td>
+  <td>mSISDN</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.mSNetworkCapability</td>
+  <td>Byte array</td>
+  <td>mSNetworkCapability</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.mSRadioAccessCapability</td>
+  <td>Byte array</td>
+  <td>mSRadioAccessCapability</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.naOliInfo</td>
+  <td>Byte array</td>
+  <td>naOliInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.natureOfAddressIndicator</td>
+  <td>Signed 32-bit integer</td>
+  <td>natureOfAddressIndicator</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.negotiated_QoS</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>negotiated-QoS</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.negotiated_QoS_Extension</td>
+  <td>None</td>
+  <td>negotiated-QoS-Extension</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.netDetNotReachable</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>netDetNotReachable</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.newCallSegment</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>newCallSegment</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.niInd</td>
+  <td>Signed 32-bit integer</td>
+  <td>niInd</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.nonCUGCall</td>
+  <td>None</td>
+  <td>nonCUGCall</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.none</td>
+  <td>None</td>
+  <td>none</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.notProvidedFromVLR</td>
+  <td>None</td>
+  <td>notProvidedFromVLR</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.number</td>
+  <td>Byte array</td>
+  <td>number</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.numberingPlanInd</td>
+  <td>Signed 32-bit integer</td>
+  <td>numberingPlanInd</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.numberOfBursts</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>numberOfBursts</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.numberOfRepetitions</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>numberOfRepetitions</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.numberOfTonesInBurst</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>numberOfTonesInBurst</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.numberQualifierIndicator</td>
+  <td>Signed 32-bit integer</td>
+  <td>numberQualifierIndicator</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.o1ext</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>o1ext</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.o2ext</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>o2ext</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.o_smsFailureSpecificInfo</td>
+  <td>None</td>
+  <td>o-smsFailureSpecificInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.o_smsSubmittedSpecificInfo</td>
+  <td>None</td>
+  <td>o-smsSubmittedSpecificInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.oAbandonSpecificInfo</td>
+  <td>None</td>
+  <td>oAbandonSpecificInfo</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.oAnswerSpecificInfo</td>
+  <td>None</td>
+  <td>oAnswerSpecificInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.oCalledPartyBusySpecificInfo</td>
+  <td>None</td>
+  <td>oCalledPartyBusySpecificInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.oChangeOfPositionSpecificInfo</td>
+  <td>None</td>
+  <td>oChangeOfPositionSpecificInfo</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.oCSIApplicable</td>
+  <td>None</td>
+  <td>oCSIApplicable</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.oddEven</td>
+  <td>Signed 32-bit integer</td>
+  <td>oddEven</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.oDisconnectSpecificInfo</td>
+  <td>None</td>
+  <td>oDisconnectSpecificInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.offeredCamel4Functionalities</td>
+  <td>Byte array</td>
+  <td>offeredCamel4Functionalities</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.oMidCallSpecificInfo</td>
+  <td>None</td>
+  <td>oMidCallSpecificInfo</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.oNoAnswerSpecificInfo</td>
+  <td>None</td>
+  <td>oNoAnswerSpecificInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.operation</td>
+  <td>Signed 32-bit integer</td>
+  <td>operation</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.or-Interactions</td>
+  <td>Boolean</td>
+  <td>or-Interactions</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.or_Call</td>
+  <td>None</td>
+  <td>or-Call</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.originalCalledPartyID</td>
+  <td>Byte array</td>
+  <td>originalCalledPartyID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.originalReasons</td>
+  <td>Signed 32-bit integer</td>
+  <td>originalReasons</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.originationReference</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>originationReference</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.oServiceChangeSpecificInfo</td>
+  <td>None</td>
+  <td>oServiceChangeSpecificInfo</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.oTermSeizedSpecificInfo</td>
+  <td>None</td>
+  <td>oTermSeizedSpecificInfo</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.partyToCharge</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>partyToCharge</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.partyToCharge1</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>partyToCharge1</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.partyToCharge2</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>partyToCharge2</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.partyToCharge4</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>partyToCharge4</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.pcs_Extensions</td>
+  <td>None</td>
+  <td>pcs-Extensions</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.pdp_ContextchangeOfPositionSpecificInformation</td>
+  <td>None</td>
+  <td>pdp-ContextchangeOfPositionSpecificInformation</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.pDPAddress</td>
+  <td>Byte array</td>
+  <td>pDPAddress</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.PDPAddress_IPv4</td>
+  <td>IPv4 address</td>
+  <td>PDPAddress IPv4</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.PDPAddress_IPv6</td>
+  <td>IPv6 address</td>
+  <td>PDPAddress IPv6</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.pDPContextEstablishmentAcknowledgementSpecificInformation</td>
+  <td>None</td>
+  <td>pDPContextEstablishmentAcknowledgementSpecificInformation</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.pDPContextEstablishmentSpecificInformation</td>
+  <td>None</td>
+  <td>pDPContextEstablishmentSpecificInformation</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.pDPID</td>
+  <td>Byte array</td>
+  <td>pDPID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.pDPInitiationType</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>pDPInitiationType</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.pDPType</td>
+  <td>None</td>
+  <td>pDPType</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.pDPTypeNumber</td>
+  <td>Byte array</td>
+  <td>pDPTypeNumber</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.PDPTypeNumber_etsi</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>ETSI defined PDP Type Value</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.PDPTypeNumber_ietf</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>IETF defined PDP Type Value</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.pDPTypeOrganization</td>
+  <td>Byte array</td>
+  <td>pDPTypeOrganization</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.phase1</td>
+  <td>Boolean</td>
+  <td>phase1</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.phase2</td>
+  <td>Boolean</td>
+  <td>phase2</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.phase3</td>
+  <td>Boolean</td>
+  <td>phase3</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.phase4</td>
+  <td>Boolean</td>
+  <td>phase4</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.playTone</td>
+  <td>Boolean</td>
+  <td>playTone</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.presentInd</td>
+  <td>Signed 32-bit integer</td>
+  <td>presentInd</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.price</td>
+  <td>Byte array</td>
+  <td>price</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.privateExtensionList</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>privateExtensionList</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.PrivateExtensionList_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.problem</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>problem</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.qualityOfService</td>
+  <td>None</td>
+  <td>qualityOfService</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.reason</td>
+  <td>Signed 32-bit integer</td>
+  <td>reason</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.receivingSideID</td>
+  <td>Byte array</td>
+  <td>receivingSideID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.redirectingPartyID</td>
+  <td>Byte array</td>
+  <td>redirectingPartyID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.redirectionInformation</td>
+  <td>Byte array</td>
+  <td>redirectionInformation</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.releaseCause</td>
+  <td>Byte array</td>
+  <td>releaseCause</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.releaseCauseValue</td>
+  <td>Byte array</td>
+  <td>releaseCauseValue</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.releaseIfdurationExceeded</td>
+  <td>Boolean</td>
+  <td>releaseIfdurationExceeded</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.requestAnnouncementComplete</td>
+  <td>Boolean</td>
+  <td>requestAnnouncementComplete</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.requested_QoS</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>requested-QoS</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.requested_QoS_Extension</td>
+  <td>None</td>
+  <td>requested-QoS-Extension</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.requestedInformationList</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>requestedInformationList</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.RequestedInformationList_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.requestedInformationType</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>requestedInformationType</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.requestedInformationTypeList</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>requestedInformationTypeList</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.RequestedInformationTypeList_item</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Item</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.requestedInformationValue</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>requestedInformationValue</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.reserved</td>
+  <td>Signed 32-bit integer</td>
+  <td>reserved</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.resourceAddress</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>resourceAddress</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.returnResult</td>
+  <td>None</td>
+  <td>returnResult</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.rOTimeGPRSIfNoTariffSwitch</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>rOTimeGPRSIfNoTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.rOTimeGPRSIfTariffSwitch</td>
+  <td>None</td>
+  <td>rOTimeGPRSIfTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.rOTimeGPRSSinceLastTariffSwitch</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>rOTimeGPRSSinceLastTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.rOTimeGPRSTariffSwitchInterval</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>rOTimeGPRSTariffSwitchInterval</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.routeingAreaIdentity</td>
+  <td>Byte array</td>
+  <td>routeingAreaIdentity</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.routeingAreaUpdate</td>
+  <td>None</td>
+  <td>routeingAreaUpdate</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.routeNotPermitted</td>
+  <td>None</td>
+  <td>routeNotPermitted</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.routeSelectFailureSpecificInfo</td>
+  <td>None</td>
+  <td>routeSelectFailureSpecificInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.rOVolumeIfNoTariffSwitch</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>rOVolumeIfNoTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.rOVolumeIfTariffSwitch</td>
+  <td>None</td>
+  <td>rOVolumeIfTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.rOVolumeSinceLastTariffSwitch</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>rOVolumeSinceLastTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.rOVolumeTariffSwitchInterval</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>rOVolumeTariffSwitchInterval</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.saiPresent</td>
+  <td>None</td>
+  <td>saiPresent</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.scfID</td>
+  <td>Byte array</td>
+  <td>scfID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.sCIBillingChargingCharacteristics</td>
+  <td>Byte array</td>
+  <td>sCIBillingChargingCharacteristics</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.sCIGPRSBillingChargingCharacteristics</td>
+  <td>Byte array</td>
+  <td>sCIGPRSBillingChargingCharacteristics</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.screening</td>
+  <td>Signed 32-bit integer</td>
+  <td>screening</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.secondaryPDPContext</td>
+  <td>None</td>
+  <td>secondaryPDPContext</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.selectedLSA_Id</td>
+  <td>Byte array</td>
+  <td>selectedLSA-Id</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.selectedLSAIdentity</td>
+  <td>Byte array</td>
+  <td>selectedLSAIdentity</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.sendingSideID</td>
+  <td>Byte array</td>
+  <td>sendingSideID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.serviceAreaId</td>
+  <td>Byte array</td>
+  <td>serviceAreaId</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.serviceChangeDP</td>
+  <td>Boolean</td>
+  <td>serviceChangeDP</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.serviceInteractionIndicatorsTwo</td>
+  <td>None</td>
+  <td>serviceInteractionIndicatorsTwo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.serviceKey</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>serviceKey</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.servingNetworkEnhancedDialledServices</td>
+  <td>Boolean</td>
+  <td>servingNetworkEnhancedDialledServices</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.sgsn_Number</td>
+  <td>Byte array</td>
+  <td>sgsn-Number</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.sGSNCapabilities</td>
+  <td>Byte array</td>
+  <td>sGSNCapabilities</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.sgsnNumber</td>
+  <td>Byte array</td>
+  <td>sgsnNumber</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.short_QoS_format</td>
+  <td>Byte array</td>
+  <td>short-QoS-format</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.sMSCAddress</td>
+  <td>Byte array</td>
+  <td>sMSCAddress</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.SMSEventArray_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.sMSEvents</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>sMSEvents</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.smsfailureCause</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>smsfailureCause</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.smsReferenceNumber</td>
+  <td>Byte array</td>
+  <td>smsReferenceNumber</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.spare</td>
+  <td>Signed 32-bit integer</td>
+  <td>spare</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.spare2</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>spare2</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.spare3</td>
+  <td>Signed 32-bit integer</td>
+  <td>spare3</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.spare4</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>spare4</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.spare5</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>spare5</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.spare6</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>spare6</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.spare77</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>spare77</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.splitLeg</td>
+  <td>Boolean</td>
+  <td>splitLeg</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.srfConnection</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>srfConnection</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.standardPartEnd</td>
+  <td>Signed 32-bit integer</td>
+  <td>standardPartEnd</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.startDigit</td>
+  <td>Byte array</td>
+  <td>startDigit</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.subscribed_QoS</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>subscribed-QoS</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.subscribed_QoS_Extension</td>
+  <td>None</td>
+  <td>subscribed-QoS-Extension</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.subscribedEnhancedDialledServices</td>
+  <td>Boolean</td>
+  <td>subscribedEnhancedDialledServices</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.subscriberState</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>subscriberState</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.supplement_to_long_QoS_format</td>
+  <td>Byte array</td>
+  <td>supplement-to-long-QoS-format</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.supportedCamelPhases</td>
+  <td>Byte array</td>
+  <td>supportedCamelPhases</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.suppress_D_CSI</td>
+  <td>None</td>
+  <td>suppress-D-CSI</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.suppress_N_CSI</td>
+  <td>None</td>
+  <td>suppress-N-CSI</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.suppress_O_CSI</td>
+  <td>None</td>
+  <td>suppress-O-CSI</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.suppress_T_CSI</td>
+  <td>None</td>
+  <td>suppress-T-CSI</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.suppressionOfAnnouncement</td>
+  <td>None</td>
+  <td>suppressionOfAnnouncement</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.suppressOutgoingCallBarring</td>
+  <td>None</td>
+  <td>suppressOutgoingCallBarring</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.t_smsDeliverySpecificInfo</td>
+  <td>None</td>
+  <td>t-smsDeliverySpecificInfo</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.t_smsFailureSpecificInfo</td>
+  <td>None</td>
+  <td>t-smsFailureSpecificInfo</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tAnswerSpecificInfo</td>
+  <td>None</td>
+  <td>tAnswerSpecificInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tariffSwitchInterval</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>tariffSwitchInterval</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tBusySpecificInfo</td>
+  <td>None</td>
+  <td>tBusySpecificInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tChangeOfPositionSpecificInfo</td>
+  <td>None</td>
+  <td>tChangeOfPositionSpecificInfo</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tDisconnectSpecificInfo</td>
+  <td>None</td>
+  <td>tDisconnectSpecificInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.text</td>
+  <td>None</td>
+  <td>text</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.time</td>
+  <td>Byte array</td>
+  <td>time</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.timeAndTimeZone</td>
+  <td>Byte array</td>
+  <td>timeAndTimeZone</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.timeDurationCharging</td>
+  <td>None</td>
+  <td>timeDurationCharging</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.timeDurationChargingResult</td>
+  <td>None</td>
+  <td>timeDurationChargingResult</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.timeGPRSIfNoTariffSwitch</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>timeGPRSIfNoTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.timeGPRSIfTariffSwitch</td>
+  <td>None</td>
+  <td>timeGPRSIfTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.timeGPRSSinceLastTariffSwitch</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>timeGPRSSinceLastTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.timeGPRSTariffSwitchInterval</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>timeGPRSTariffSwitchInterval</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.timeIfNoTariffSwitch</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>timeIfNoTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.timeIfTariffSwitch</td>
+  <td>None</td>
+  <td>timeIfTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.timeInformation</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>timeInformation</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.timerID</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>timerID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.timervalue</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>timervalue</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.timeSinceTariffSwitch</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>timeSinceTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tMidCallSpecificInfo</td>
+  <td>None</td>
+  <td>tMidCallSpecificInfo</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tNoAnswerSpecificInfo</td>
+  <td>None</td>
+  <td>tNoAnswerSpecificInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tone</td>
+  <td>Boolean</td>
+  <td>tone</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.toneDuration</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>toneDuration</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.toneID</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>toneID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.toneInterval</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>toneInterval</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tPDataCodingScheme</td>
+  <td>Byte array</td>
+  <td>tPDataCodingScheme</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tPProtocolIdentifier</td>
+  <td>Byte array</td>
+  <td>tPProtocolIdentifier</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tPShortMessageSubmissionSpecificInfo</td>
+  <td>Byte array</td>
+  <td>tPShortMessageSubmissionSpecificInfo</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tPValidityPeriod</td>
+  <td>Byte array</td>
+  <td>tPValidityPeriod</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.transferredVolume</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>transferredVolume</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.transferredVolumeRollOver</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>transferredVolumeRollOver</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tServiceChangeSpecificInfo</td>
+  <td>None</td>
+  <td>tServiceChangeSpecificInfo</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.tttariffSwitchInterval</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>tttariffSwitchInterval</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.type</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>type</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.typeOfAddress</td>
+  <td>Signed 32-bit integer</td>
+  <td>typeOfAddress</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.typeOfNumber</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>typeOfNumber</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.typeOfShape</td>
+  <td>Signed 32-bit integer</td>
+  <td>typeOfShape</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.uncertaintyCode</td>
+  <td>Byte array</td>
+  <td>uncertaintyCode</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.uu_Data</td>
+  <td>None</td>
+  <td>uu-Data</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.value</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>value</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.variableMessage</td>
+  <td>None</td>
+  <td>variableMessage</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.variableParts</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>variableParts</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.VariablePartsArray_item</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Item</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.vlr_number</td>
+  <td>Byte array</td>
+  <td>vlr-number</td>
+  <td>0.10.11 to 0.10.14</td>
+</tr>
+
+<tr>
+  <td>camel.voiceBack</td>
+  <td>Boolean</td>
+  <td>voiceBack</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.voiceBack1</td>
+  <td>Signed 32-bit integer</td>
+  <td>voiceBack1</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.voiceInfo1</td>
+  <td>Signed 32-bit integer</td>
+  <td>voiceInfo1</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.voiceInfo2</td>
+  <td>Signed 32-bit integer</td>
+  <td>voiceInfo2</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.voiceInformation</td>
+  <td>Boolean</td>
+  <td>voiceInformation</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.volumeIfNoTariffSwitch</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>volumeIfNoTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.volumeIfTariffSwitch</td>
+  <td>None</td>
+  <td>volumeIfTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.volumeSinceLastTariffSwitch</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>volumeSinceLastTariffSwitch</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.volumeTariffSwitchInterval</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>volumeTariffSwitchInterval</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.warningPeriod</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>warningPeriod</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>camel.warningToneEnhancements</td>
+  <td>Boolean</td>
+  <td>warningToneEnhancements</td>
+  <td>0.10.14 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

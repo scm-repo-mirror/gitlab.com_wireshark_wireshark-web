@@ -1,0 +1,77 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Web Cache Coordination Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Web Cache Coordination Protocol</h2>
+<div><b>Protocol field name:</b> wccp</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>wccp.cache_ip</td>
+  <td>IPv4 address</td>
+  <td>Web Cache IP address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wccp.change_num</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Change Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wccp.hash_revision</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Hash Revision</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wccp.message</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>WCCP Message Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wccp.recvd_id</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Received ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wccp.version</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>WCCP Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

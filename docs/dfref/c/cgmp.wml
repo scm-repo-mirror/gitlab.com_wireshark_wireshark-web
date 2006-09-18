@@ -1,0 +1,70 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Cisco Group Management Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Cisco Group Management Protocol</h2>
+<div><b>Protocol field name:</b> cgmp</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>cgmp.count</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Count</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cgmp.gda</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Group Destination Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cgmp.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cgmp.usa</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Unicast Source Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cgmp.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

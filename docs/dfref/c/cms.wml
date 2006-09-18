@@ -1,0 +1,616 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Cryptographic Message Syntax">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Cryptographic Message Syntax</h2>
+<div><b>Protocol field name:</b> cms</div>
+<div><b>Versions:</b> 0.10.6 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>cms.algorithm</td>
+  <td>None</td>
+  <td>algorithm</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.attrCert</td>
+  <td>None</td>
+  <td>attrCert</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.attributes</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>attributes</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.attrType</td>
+  <td>Unknown</td>
+  <td>attrType</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.attrValues</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>attrValues</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.attrValues_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.AuthAttributes_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.authenticatedAttributes</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>authenticatedAttributes</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.AuthenticatedData</td>
+  <td>None</td>
+  <td>AuthenticatedData</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.certificate</td>
+  <td>None</td>
+  <td>certificate</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.CertificateRevocationLists_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.certificates</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>certificates</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.CertificateSet_item</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Item</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.certs</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>certs</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.content</td>
+  <td>None</td>
+  <td>content</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.contentEncryptionAlgorithm</td>
+  <td>None</td>
+  <td>contentEncryptionAlgorithm</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.ContentInfo</td>
+  <td>None</td>
+  <td>ContentInfo</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.contentInfo.contentType</td>
+  <td>Unknown</td>
+  <td>contentType</td>
+  <td>0.10.7 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.ContentType</td>
+  <td>Unknown</td>
+  <td>ContentType</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.Countersignature</td>
+  <td>None</td>
+  <td>Countersignature</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.crls</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>crls</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.date</td>
+  <td>String</td>
+  <td>date</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.digest</td>
+  <td>Byte array</td>
+  <td>digest</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.digestAlgorithm</td>
+  <td>None</td>
+  <td>digestAlgorithm</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.DigestAlgorithmIdentifiers_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.digestAlgorithms</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>digestAlgorithms</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.DigestedData</td>
+  <td>None</td>
+  <td>DigestedData</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.eContent</td>
+  <td>Byte array</td>
+  <td>eContent</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.eContentType</td>
+  <td>Unknown</td>
+  <td>eContentType</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.encapContentInfo</td>
+  <td>None</td>
+  <td>encapContentInfo</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.encryptedContent</td>
+  <td>Byte array</td>
+  <td>encryptedContent</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.encryptedContentInfo</td>
+  <td>None</td>
+  <td>encryptedContentInfo</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.EncryptedData</td>
+  <td>None</td>
+  <td>EncryptedData</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.encryptedKey</td>
+  <td>Byte array</td>
+  <td>encryptedKey</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.EnvelopedData</td>
+  <td>None</td>
+  <td>EnvelopedData</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.extendedCertificate</td>
+  <td>None</td>
+  <td>extendedCertificate</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.extendedCertificateInfo</td>
+  <td>None</td>
+  <td>extendedCertificateInfo</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.generalTime</td>
+  <td>String</td>
+  <td>generalTime</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.issuer</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>issuer</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.issuerAndSerialNumber</td>
+  <td>None</td>
+  <td>issuerAndSerialNumber</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.kari</td>
+  <td>None</td>
+  <td>kari</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.kekid</td>
+  <td>None</td>
+  <td>kekid</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.kekri</td>
+  <td>None</td>
+  <td>kekri</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.keyAttr</td>
+  <td>None</td>
+  <td>keyAttr</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.keyAttr_id</td>
+  <td>String</td>
+  <td>keyAttr_id</td>
+  <td>0.10.6 to 0.10.8</td>
+</tr>
+
+<tr>
+  <td>cms.keyAttrId</td>
+  <td>Unknown</td>
+  <td>keyAttrId</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.keyEncryptionAlgorithm</td>
+  <td>None</td>
+  <td>keyEncryptionAlgorithm</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.keyIdentifier</td>
+  <td>Byte array</td>
+  <td>keyIdentifier</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.ktri</td>
+  <td>None</td>
+  <td>ktri</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.mac</td>
+  <td>Byte array</td>
+  <td>mac</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.macAlgorithm</td>
+  <td>None</td>
+  <td>macAlgorithm</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.MessageDigest</td>
+  <td>Byte array</td>
+  <td>MessageDigest</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.originator</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>originator</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.originatorInfo</td>
+  <td>None</td>
+  <td>originatorInfo</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.originatorKey</td>
+  <td>None</td>
+  <td>originatorKey</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.other</td>
+  <td>None</td>
+  <td>other</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.publicKey</td>
+  <td>Byte array</td>
+  <td>publicKey</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.recipientEncryptedKeys</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>recipientEncryptedKeys</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.RecipientEncryptedKeys_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.recipientInfos</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>recipientInfos</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.RecipientInfos_item</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Item</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.rid</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>rid</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.rKeyId</td>
+  <td>None</td>
+  <td>rKeyId</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.serialNumber</td>
+  <td>Signed 32-bit integer</td>
+  <td>serialNumber</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.sid</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>sid</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.signature</td>
+  <td>Byte array</td>
+  <td>signature</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.signatureAlgorithm</td>
+  <td>None</td>
+  <td>signatureAlgorithm</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.SignedAttributes_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.signedAttrs</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>signedAttrs</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.SignedData</td>
+  <td>None</td>
+  <td>SignedData</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.signerInfos</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>signerInfos</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.SignerInfos_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.SigningTime</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>SigningTime</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.subjectKeyIdentifier</td>
+  <td>Byte array</td>
+  <td>subjectKeyIdentifier</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.ukm</td>
+  <td>Byte array</td>
+  <td>ukm</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.UnauthAttributes_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.unauthenticatedAttributes</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>unauthenticatedAttributes</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.UnprotectedAttributes_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.unprotectedAttrs</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>unprotectedAttrs</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.UnsignedAttributes_item</td>
+  <td>None</td>
+  <td>Item</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.unsignedAttrs</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>unsignedAttrs</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.utcTime</td>
+  <td>String</td>
+  <td>utcTime</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>cms.version</td>
+  <td>Signed 32-bit integer</td>
+  <td>version</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

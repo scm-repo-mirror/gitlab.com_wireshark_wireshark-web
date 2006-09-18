@@ -1,0 +1,112 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Internet Group membership Authentication Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Internet Group membership Authentication Protocol</h2>
+<div><b>Protocol field name:</b> igap</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>igap.account</td>
+  <td>String</td>
+  <td>User Account</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>igap.asize</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Account Size</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>igap.challengeid</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Challenge ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>igap.checksum</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Checksum</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>igap.checksum_bad</td>
+  <td>Boolean</td>
+  <td>Bad Checksum</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>igap.maddr</td>
+  <td>IPv4 address</td>
+  <td>Multicast group address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>igap.max_resp</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Max Resp Time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>igap.msize</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Message Size</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>igap.subtype</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Subtype</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>igap.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>igap.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

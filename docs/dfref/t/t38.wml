@@ -1,0 +1,252 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: T.38">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">T.38</h2>
+<div><b>Protocol field name:</b> t38</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>data.fragment</td>
+  <td>Frame number</td>
+  <td>Message fragment</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>data.fragment.error</td>
+  <td>Frame number</td>
+  <td>Message defragmentation error</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>data.fragment.multiple_tails</td>
+  <td>Boolean</td>
+  <td>Message has multiple tail fragments</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>data.fragment.overlap</td>
+  <td>Boolean</td>
+  <td>Message fragment overlap</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>data.fragment.overlap.conflicts</td>
+  <td>Boolean</td>
+  <td>Message fragment overlapping with conflicting data</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>data.fragment.too_long_fragment</td>
+  <td>Boolean</td>
+  <td>Message fragment too long</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>data.fragments</td>
+  <td>None</td>
+  <td>Message fragments</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>data.reassembled.in</td>
+  <td>Frame number</td>
+  <td>Reassembled in</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>h245.fec_npackets</td>
+  <td>Signed 32-bit integer</td>
+  <td>Fec npackets</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.Data_Field</td>
+  <td>None</td>
+  <td>Data Field</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.Data_Field_field_data</td>
+  <td>Byte array</td>
+  <td>Data_Field_field_data</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.Data_Field_field_type</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Data_Field_field_type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.Data_Field_item</td>
+  <td>None</td>
+  <td>Data_Field_item</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.error_recovery</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Error recovery</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.fec_data</td>
+  <td>None</td>
+  <td>Fec data</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.fec_info</td>
+  <td>None</td>
+  <td>Fec info</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.IFPPacket</td>
+  <td>None</td>
+  <td>IFPPacket</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.primary_ifp_packet</td>
+  <td>Byte array</td>
+  <td>Primary IFPPacket</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.primary_ifp_packet_length</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>primary_ifp_packet_length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.secondary_ifp_packets</td>
+  <td>None</td>
+  <td>Secondary IFPPackets</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.secondary_ifp_packets_item</td>
+  <td>Byte array</td>
+  <td>Secondary IFPPackets item</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.secondary_ifp_packets_item_length</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>secondary_ifp_packets_item_length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.seq_number</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Sequence number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.setup</td>
+  <td>String</td>
+  <td>Stream setup</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.setup-frame</td>
+  <td>Frame number</td>
+  <td>Stream frame</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.setup-method</td>
+  <td>String</td>
+  <td>Stream Method</td>
+  <td>0.10.8 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.t30_indicator</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>T30 indicator</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.t38_data</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>data</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.t38_fec_data_item</td>
+  <td>Byte array</td>
+  <td>t38_fec_data_item</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.Type_of_msg_type</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Type of msg</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>t38.UDPTLPacket</td>
+  <td>None</td>
+  <td>UDPTLPacket</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

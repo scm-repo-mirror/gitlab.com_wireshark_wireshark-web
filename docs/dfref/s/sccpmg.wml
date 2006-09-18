@@ -1,0 +1,105 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Signalling Connection Control Part Management">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Signalling Connection Control Part Management</h2>
+<div><b>Protocol field name:</b> sccpmg</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>sccpmg.ansi_pc</td>
+  <td>String</td>
+  <td>Affected Point Code</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sccpmg.chinese_pc</td>
+  <td>String</td>
+  <td>Affected Point Code</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sccpmg.cluster</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Affected PC Cluster</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sccpmg.congestion</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>SCCP Congestionl Level (ITU)</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sccpmg.member</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Affected PC Member</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sccpmg.message_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Message Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sccpmg.network</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Affected PC Network</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sccpmg.pc</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Affected Point Code</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sccpmg.smi</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Subsystem Multiplicity Indicator</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sccpmg.ssn</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Affected SubSystem Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

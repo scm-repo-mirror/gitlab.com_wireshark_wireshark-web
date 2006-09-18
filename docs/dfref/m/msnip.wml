@@ -1,0 +1,112 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: MSNIP: Multicast Source Notification of Interest Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">MSNIP: Multicast Source Notification of Interest Protocol</h2>
+<div><b>Protocol field name:</b> msnip</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>msnip.checksum</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Checksum</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msnip.checksum_bad</td>
+  <td>Boolean</td>
+  <td>Bad Checksum</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msnip.count</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Count</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msnip.genid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Generation ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msnip.groups</td>
+  <td>None</td>
+  <td>Groups</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msnip.holdtime</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Holdtime</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msnip.holdtime16</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Holdtime</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msnip.maddr</td>
+  <td>IPv4 address</td>
+  <td>Multicast group</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msnip.netmask</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Netmask</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msnip.rec_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Record Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msnip.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

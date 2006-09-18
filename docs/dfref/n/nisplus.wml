@@ -1,0 +1,812 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: NIS+">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">NIS+</h2>
+<div><b>Protocol field name:</b> nisplus</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>.nisplus.dummy</td>
+  <td>Byte array</td>
+  <td> </td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.access.mask</td>
+  <td>None</td>
+  <td>access mask</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.aticks</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>aticks</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.attr</td>
+  <td>None</td>
+  <td>Attribute</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.attr.name</td>
+  <td>String</td>
+  <td>name</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.attr.val</td>
+  <td>Byte array</td>
+  <td>val</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.attributes</td>
+  <td>None</td>
+  <td>Attributes</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.callback.status</td>
+  <td>Boolean</td>
+  <td>status</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.checkpoint.dticks</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>dticks</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.checkpoint.status</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>status</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.checkpoint.zticks</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>zticks</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.cookie</td>
+  <td>Byte array</td>
+  <td>cookie</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.cticks</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>cticks</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.ctime</td>
+  <td>Date/Time stamp</td>
+  <td>ctime</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory</td>
+  <td>None</td>
+  <td>directory</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask</td>
+  <td>None</td>
+  <td>mask</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.group_create</td>
+  <td>Boolean</td>
+  <td>GROUP CREATE</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.group_destroy</td>
+  <td>Boolean</td>
+  <td>GROUP DESTROY</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.group_modify</td>
+  <td>Boolean</td>
+  <td>GROUP MODIFY</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.group_read</td>
+  <td>Boolean</td>
+  <td>GROUP READ</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.nobody_create</td>
+  <td>Boolean</td>
+  <td>NOBODY CREATE</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.nobody_destroy</td>
+  <td>Boolean</td>
+  <td>NOBODY DESTROY</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.nobody_modify</td>
+  <td>Boolean</td>
+  <td>NOBODY MODIFY</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.nobody_read</td>
+  <td>Boolean</td>
+  <td>NOBODY READ</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.owner_create</td>
+  <td>Boolean</td>
+  <td>OWNER CREATE</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.owner_destroy</td>
+  <td>Boolean</td>
+  <td>OWNER DESTROY</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.owner_modify</td>
+  <td>Boolean</td>
+  <td>OWNER MODIFY</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.owner_read</td>
+  <td>Boolean</td>
+  <td>OWNER READ</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.world_create</td>
+  <td>Boolean</td>
+  <td>WORLD CREATE</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.world_destroy</td>
+  <td>Boolean</td>
+  <td>WORLD DESTROY</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.world_modify</td>
+  <td>Boolean</td>
+  <td>WORLD MODIFY</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask.world_read</td>
+  <td>Boolean</td>
+  <td>WORLD READ</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.mask_list</td>
+  <td>None</td>
+  <td>mask list</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.name</td>
+  <td>String</td>
+  <td>directory name</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.ttl</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>ttl</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.directory.type</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.dticks</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>dticks</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.dump.dir</td>
+  <td>String</td>
+  <td>directory</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.dump.time</td>
+  <td>Date/Time stamp</td>
+  <td>time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.endpoint</td>
+  <td>None</td>
+  <td>endpoint</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.endpoint.family</td>
+  <td>String</td>
+  <td>family</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.endpoint.proto</td>
+  <td>String</td>
+  <td>proto</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.endpoint.uaddr</td>
+  <td>String</td>
+  <td>addr</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.endpoints</td>
+  <td>None</td>
+  <td>nis endpoints</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.entry</td>
+  <td>None</td>
+  <td>entry</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.entry.col</td>
+  <td>None</td>
+  <td>column</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.entry.cols</td>
+  <td>None</td>
+  <td>columns</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.entry.flags</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.entry.flags.asn</td>
+  <td>Boolean</td>
+  <td>ASN.1</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.entry.flags.binary</td>
+  <td>Boolean</td>
+  <td>BINARY</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.entry.flags.encrypted</td>
+  <td>Boolean</td>
+  <td>ENCRYPTED</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.entry.flags.modified</td>
+  <td>Boolean</td>
+  <td>MODIFIED</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.entry.flags.xdr</td>
+  <td>Boolean</td>
+  <td>XDR</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.entry.type</td>
+  <td>String</td>
+  <td>type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.entry.val</td>
+  <td>String</td>
+  <td>val</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.fd.dir.data</td>
+  <td>Byte array</td>
+  <td>data</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.fd.dirname</td>
+  <td>String</td>
+  <td>dirname</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.fd.requester</td>
+  <td>String</td>
+  <td>requester</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.fd.sig</td>
+  <td>Byte array</td>
+  <td>signature</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.group</td>
+  <td>None</td>
+  <td>Group</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.group.flags</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.group.name</td>
+  <td>String</td>
+  <td>group name</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.grps</td>
+  <td>None</td>
+  <td>Groups</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.ib.bufsize</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>bufsize</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.ib.flags</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.key.data</td>
+  <td>Byte array</td>
+  <td>key data</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.key.type</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.link</td>
+  <td>None</td>
+  <td>link</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.log.entries</td>
+  <td>None</td>
+  <td>log entries</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.log.entry</td>
+  <td>None</td>
+  <td>log entry</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.log.entry.type</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.log.principal</td>
+  <td>String</td>
+  <td>principal</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.log.time</td>
+  <td>Date/Time stamp</td>
+  <td>time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.mtime</td>
+  <td>Date/Time stamp</td>
+  <td>mtime</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.object</td>
+  <td>None</td>
+  <td>NIS Object</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.object.domain</td>
+  <td>String</td>
+  <td>domain</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.object.group</td>
+  <td>String</td>
+  <td>group</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.object.name</td>
+  <td>String</td>
+  <td>name</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.object.oid</td>
+  <td>None</td>
+  <td>Object Identity Verifier</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.object.owner</td>
+  <td>String</td>
+  <td>owner</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.object.private</td>
+  <td>Byte array</td>
+  <td>private</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.object.ttl</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>ttl</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.object.type</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.ping.dir</td>
+  <td>String</td>
+  <td>directory</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.ping.time</td>
+  <td>Date/Time stamp</td>
+  <td>time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.procedure_v3</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>V3 Procedure</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.server</td>
+  <td>None</td>
+  <td>server</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.server.name</td>
+  <td>String</td>
+  <td>name</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.servers</td>
+  <td>None</td>
+  <td>nis servers</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.status</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>status</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table</td>
+  <td>None</td>
+  <td>table</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.col</td>
+  <td>None</td>
+  <td>column</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.col.flags</td>
+  <td>None</td>
+  <td>flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.col.name</td>
+  <td>String</td>
+  <td>column name</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.cols</td>
+  <td>None</td>
+  <td>columns</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.flags.asn</td>
+  <td>Boolean</td>
+  <td>asn</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.flags.binary</td>
+  <td>Boolean</td>
+  <td>binary</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.flags.casesensitive</td>
+  <td>Boolean</td>
+  <td>casesensitive</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.flags.encrypted</td>
+  <td>Boolean</td>
+  <td>encrypted</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.flags.modified</td>
+  <td>Boolean</td>
+  <td>modified</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.flags.searchable</td>
+  <td>Boolean</td>
+  <td>searchable</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.flags.xdr</td>
+  <td>Boolean</td>
+  <td>xdr</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.maxcol</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>max columns</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.path</td>
+  <td>String</td>
+  <td>path</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.separator</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>separator</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.table.type</td>
+  <td>String</td>
+  <td>type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.tag</td>
+  <td>None</td>
+  <td>tag</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.tag.type</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.tag.value</td>
+  <td>String</td>
+  <td>value</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.taglist</td>
+  <td>None</td>
+  <td>taglist</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nisplus.zticks</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>zticks</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

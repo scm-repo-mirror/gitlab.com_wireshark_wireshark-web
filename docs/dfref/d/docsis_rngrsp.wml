@@ -1,0 +1,105 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: DOCSIS Ranging Response">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">DOCSIS Ranging Response</h2>
+<div><b>Protocol field name:</b> docsis_rngrsp</div>
+<div><b>Versions:</b> 0.10.0 to 0.10.3, 0.10.4 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>docsis.rngrsp</td>
+  <td>Byte array</td>
+  <td>RNG-RSP Message</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.rngrsp.chid_override</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Upstream Channel ID Override</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.rngrsp.freq_over</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Downstream Frequency Override (Hz)</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.rngrsp.freqadj</td>
+  <td>Signed 16-bit integer</td>
+  <td>Offset Freq Adjust (Hz)</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.rngrsp.poweradj</td>
+  <td>Signed 8-bit integer</td>
+  <td>Power Level Adjust (0.25dB units)</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.rngrsp.rng_stat</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Ranging Status</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.rngrsp.sid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Service Identifier</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.rngrsp.timingadj</td>
+  <td>Signed 32-bit integer</td>
+  <td>Timing Adjust (6.25us/64)</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.rngrsp.upchid</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Upstream Channel ID</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>docsis.rngrsp.xmit_eq_adj</td>
+  <td>Byte array</td>
+  <td>Transmit Equalisation Adjust</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

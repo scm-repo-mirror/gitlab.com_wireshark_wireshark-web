@@ -1,0 +1,77 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: HyperSCSI">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">HyperSCSI</h2>
+<div><b>Protocol field name:</b> hyperscsi</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>hyperscsi.cmd</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>HyperSCSI Command</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hyperscsi.fragno</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Fragment No</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hyperscsi.lastfrag</td>
+  <td>Boolean</td>
+  <td>Last Fragment</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hyperscsi.reserved</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hyperscsi.tagno</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Tag No</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hyperscsi.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>HyperSCSI Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

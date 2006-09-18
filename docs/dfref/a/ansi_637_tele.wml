@@ -1,0 +1,98 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: ANSI IS-637-A (SMS) Teleservice Layer">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">ANSI IS-637-A (SMS) Teleservice Layer</h2>
+<div><b>Protocol field name:</b> ansi_637_tele</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>ansi_637.bin_addr</td>
+  <td>Byte array</td>
+  <td>Binary Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ansi_637.len</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ansi_637.none</td>
+  <td>None</td>
+  <td>Sub tree</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ansi_637.tele_msg_id</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Message ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ansi_637.tele_msg_rsvd</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ansi_637.tele_msg_type</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Message Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ansi_637.tele_subparam_id</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Teleservice Subparam ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ansi_637.trans_msg_type</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Message Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ansi_637.trans_param_id</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Transport Param ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

@@ -1,0 +1,63 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: AIM Administrative">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">AIM Administrative</h2>
+<div><b>Protocol field name:</b> aim_admin</div>
+<div><b>Versions:</b> 0.10.3 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>admin.confirm_status</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Confirmation status</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>aim.acctinfo.code</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Account Information Request Code</td>
+  <td>0.10.3 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>aim.acctinfo.permissions</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Account Permissions</td>
+  <td>0.10.3 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>aim.acctinfo.tlvcount</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>TLV Count</td>
+  <td>0.10.3 to 0.10.4</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

@@ -1,0 +1,140 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: PPP VJ Compression">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">PPP VJ Compression</h2>
+<div><b>Protocol field name:</b> vj</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>vj.ack_delta</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Ack delta</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.change_mask</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Change mask</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.change_mask_a</td>
+  <td>Boolean</td>
+  <td>Ack number changed</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.change_mask_c</td>
+  <td>Boolean</td>
+  <td>Connection changed</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.change_mask_i</td>
+  <td>Boolean</td>
+  <td>IP ID change != 1</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.change_mask_p</td>
+  <td>Boolean</td>
+  <td>Push bit set</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.change_mask_s</td>
+  <td>Boolean</td>
+  <td>Sequence number changed</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.change_mask_u</td>
+  <td>Boolean</td>
+  <td>Urgent pointer set</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.change_mask_w</td>
+  <td>Boolean</td>
+  <td>Window changed</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.connection_number</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Connection number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.ip_id_delta</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>IP ID delta</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.seq_delta</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Sequence delta</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.tcp_cksum</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>TCP checksum</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.urp</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Urgent pointer</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>vj.win_delta</td>
+  <td>Signed 16-bit integer</td>
+  <td>Window delta</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

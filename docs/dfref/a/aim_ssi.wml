@@ -1,0 +1,105 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: AIM Server Side Info">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">AIM Server Side Info</h2>
+<div><b>Protocol field name:</b> aim_ssi</div>
+<div><b>Versions:</b> 0.10.3 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>aim.fnac.ssi.bid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>SSI Buddy ID</td>
+  <td>0.10.3 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>aim.fnac.ssi.buddyname</td>
+  <td>String</td>
+  <td>Buddy Name</td>
+  <td>0.10.3 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>aim.fnac.ssi.buddyname_len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>SSI Buddy Name length</td>
+  <td>0.10.3 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>aim.fnac.ssi.data</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>SSI Buddy Data</td>
+  <td>0.10.3 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>aim.fnac.ssi.gid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>SSI Buddy Group ID</td>
+  <td>0.10.3 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>aim.fnac.ssi.last_change_time</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>SSI Last Change Time</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>aim.fnac.ssi.numitems</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>SSI Object count</td>
+  <td>0.10.3 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>aim.fnac.ssi.tlvlen</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>SSI TLV Len</td>
+  <td>0.10.3 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>aim.fnac.ssi.type</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>SSI Buddy type</td>
+  <td>0.10.3 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>aim.fnac.ssi.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>SSI Version</td>
+  <td>0.10.3 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

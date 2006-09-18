@@ -1,0 +1,84 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: NetBIOS Datagram Service">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">NetBIOS Datagram Service</h2>
+<div><b>Protocol field name:</b> nbdgm</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>nbdgm.dgram_id</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Datagram ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbdgm.first</td>
+  <td>Boolean</td>
+  <td>This is first fragment</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbdgm.next</td>
+  <td>Boolean</td>
+  <td>More fragments follow</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbdgm.node_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Node Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbdgm.src.ip</td>
+  <td>IPv4 address</td>
+  <td>Source IP</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbdgm.src.port</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Source Port</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbdgm.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Message Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

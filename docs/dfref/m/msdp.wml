@@ -1,0 +1,154 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Multicast Source Discovery Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Multicast Source Discovery Protocol</h2>
+<div><b>Protocol field name:</b> msdp</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>msdp.length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.not.entry_count</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Entry Count</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.not.error</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Error Code</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.not.error_sub</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Error subode</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.not.ipv4</td>
+  <td>IPv4 address</td>
+  <td>IPv4 address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.not.o</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Open-bit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.not.res</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.not.sprefix_len</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Sprefix len</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.sa.entry_count</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Entry Count</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.sa.group_addr</td>
+  <td>IPv4 address</td>
+  <td>Group Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.sa.reserved</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.sa.rp_addr</td>
+  <td>IPv4 address</td>
+  <td>RP Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.sa.sprefix_len</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Sprefix len</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.sa.src_addr</td>
+  <td>IPv4 address</td>
+  <td>Source Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.sa_req.group_addr</td>
+  <td>IPv4 address</td>
+  <td>Group Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.sa_req.res</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>msdp.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

@@ -1,0 +1,126 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: iFCP">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">iFCP</h2>
+<div><b>Protocol field name:</b> ifcp</div>
+<div><b>Versions:</b> 0.10.12 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>ifcp.common_flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Flags</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ifcp.common_flags.crcv</td>
+  <td>Boolean</td>
+  <td>CRCV</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ifcp.encap_flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>iFCP Encapsulation Flags</td>
+  <td>0.10.12 to 0.99.0</td>
+</tr>
+
+<tr>
+  <td>ifcp.encap_flagsc</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>iFCP Encapsulation Flags (1's Complement)</td>
+  <td>0.10.12 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ifcp.eof</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>EOF</td>
+  <td>0.10.12 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ifcp.eof_c</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>EOF Compliment</td>
+  <td>0.10.12 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ifcp.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>iFCP Flags</td>
+  <td>0.99.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ifcp.flags.ses</td>
+  <td>Boolean</td>
+  <td>SES</td>
+  <td>0.10.12 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ifcp.flags.spc</td>
+  <td>Boolean</td>
+  <td>SPC</td>
+  <td>0.10.12 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ifcp.flags.trp</td>
+  <td>Boolean</td>
+  <td>TRP</td>
+  <td>0.10.12 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ifcp.ls_command_acc</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Ls Command Acc</td>
+  <td>0.10.12 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ifcp.sof</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>SOF</td>
+  <td>0.10.12 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ifcp.sof_c</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>SOF Compliment</td>
+  <td>0.10.12 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

@@ -1,0 +1,133 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: LWAPP Encapsulated Packet">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">LWAPP Encapsulated Packet</h2>
+<div><b>Protocol field name:</b> lwapp</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>lwapp.apid</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>AP Identity</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>lwapp.control</td>
+  <td>Byte array</td>
+  <td>Control Data (not dissected yet)</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>lwapp.control.length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Control Length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>lwapp.control.seqno</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Control Sequence Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>lwapp.control.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Control Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>lwapp.flags.fragment</td>
+  <td>Boolean</td>
+  <td>Fragment</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>lwapp.flags.fragmentType</td>
+  <td>Boolean</td>
+  <td>Fragment Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>lwapp.flags.type</td>
+  <td>Boolean</td>
+  <td>Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>lwapp.fragmentId</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Fragment Id</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>lwapp.Length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>lwapp.rssi</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>RSSI</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>lwapp.slotId</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>slotId</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>lwapp.snr</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>SNR</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>lwapp.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

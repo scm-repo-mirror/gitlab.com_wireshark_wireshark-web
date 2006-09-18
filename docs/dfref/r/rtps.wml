@@ -1,0 +1,77 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Real-Time Publish-Subscribe Wire Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Real-Time Publish-Subscribe Wire Protocol</h2>
+<div><b>Protocol field name:</b> rtps</div>
+<div><b>Versions:</b> 0.10.4 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>rtps.issue_data</td>
+  <td>Byte array</td>
+  <td>User Data</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rtps.octets_to_next_header</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Octets to next header</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rtps.parameter_id</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Parameter Id</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rtps.parameter_length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Parameter Length</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rtps.submessage_flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Submessage flags</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rtps.submessage_id</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Submessage Id</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

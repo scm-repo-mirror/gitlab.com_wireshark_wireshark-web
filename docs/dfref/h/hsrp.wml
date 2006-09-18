@@ -1,0 +1,154 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Cisco Hot Standby Router Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Cisco Hot Standby Router Protocol</h2>
+<div><b>Protocol field name:</b> hsrp</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>hsrp.adv.activegrp</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Adv active groups</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.adv.passivegrp</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Adv passive groups</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.adv.reserved1</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Adv reserved1</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.adv.reserved2</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Adv reserved2</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.adv.state</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Adv state</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.adv.tlvlength</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Adv length</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.adv.tlvtype</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Adv type</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.auth_data</td>
+  <td>String</td>
+  <td>Authentication Data</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.group</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Group</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.hellotime</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Hellotime</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.holdtime</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Holdtime</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.opcode</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Op Code</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.priority</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Priority</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.reserved</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.state</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>State</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>hsrp.virt_ip</td>
+  <td>IPv4 address</td>
+  <td>Virtual IP Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

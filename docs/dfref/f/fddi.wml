@@ -1,0 +1,91 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Fiber Distributed Data Interface">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Fiber Distributed Data Interface</h2>
+<div><b>Protocol field name:</b> fddi</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>fddi.addr</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Source or Destination Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>fddi.dst</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Destination</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>fddi.fc</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Frame Control</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>fddi.fc.clf</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Class/Length/Format</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>fddi.fc.mac_subtype</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>MAC Subtype</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>fddi.fc.prio</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Priority</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>fddi.fc.smt_subtype</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>SMT Subtype</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>fddi.src</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Source</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

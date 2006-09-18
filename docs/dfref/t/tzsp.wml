@@ -1,0 +1,154 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Tazmen Sniffer Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Tazmen Sniffer Protocol</h2>
+<div><b>Protocol field name:</b> tzsp</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>tzsp.encap</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Encapsulation</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.original_length</td>
+  <td>Signed 16-bit integer</td>
+  <td>Original Length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.sensormac</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Sensor Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.unknown</td>
+  <td>Byte array</td>
+  <td>Unknown tag</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.wlan.channel</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Channel</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.wlan.rate</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Rate</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.wlan.signal</td>
+  <td>Signed 8-bit integer</td>
+  <td>Signal</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.wlan.silence</td>
+  <td>Signed 8-bit integer</td>
+  <td>Silence</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.wlan.status</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Status</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.wlan.status.fcs_err</td>
+  <td>Boolean</td>
+  <td>FCS</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.wlan.status.mac_port</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Port</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.wlan.status.msg_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.wlan.status.pcf</td>
+  <td>Boolean</td>
+  <td>PCF</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.wlan.status.undecrypted</td>
+  <td>Boolean</td>
+  <td>Undecrypted</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>tzsp.wlan.time</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

@@ -1,0 +1,154 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: DEC Spanning Tree Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">DEC Spanning Tree Protocol</h2>
+<div><b>Protocol field name:</b> dec_stp</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>dec_stp.bridge.mac</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Bridge MAC</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.bridge.pri</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Bridge Priority</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>BPDU flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.flags.short_timers</td>
+  <td>Boolean</td>
+  <td>Use short timers</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.flags.tc</td>
+  <td>Boolean</td>
+  <td>Topology Change</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.flags.tcack</td>
+  <td>Boolean</td>
+  <td>Topology Change Acknowledgment</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.forward</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Forward Delay</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.hello</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Hello Time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.max_age</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Max Age</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.msg_age</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Message Age</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.port</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Port identifier</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.protocol</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Protocol Identifier</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.root.cost</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Root Path Cost</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.root.mac</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Root MAC</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.root.pri</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Root Priority</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>BPDU Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dec_stp.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>BPDU Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

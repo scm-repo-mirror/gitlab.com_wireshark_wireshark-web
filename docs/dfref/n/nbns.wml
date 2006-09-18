@@ -1,0 +1,133 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: NetBIOS Name Service">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">NetBIOS Name Service</h2>
+<div><b>Protocol field name:</b> nbns</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>nbns.count.add_rr</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Additional RRs</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbns.count.answers</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Answer RRs</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbns.count.auth_rr</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Authority RRs</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbns.count.queries</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Questions</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbns.flags</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbns.flags.authoritative</td>
+  <td>Boolean</td>
+  <td>Authoritative</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbns.flags.broadcast</td>
+  <td>Boolean</td>
+  <td>Broadcast</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbns.flags.opcode</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Opcode</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbns.flags.rcode</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reply code</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbns.flags.recavail</td>
+  <td>Boolean</td>
+  <td>Recursion available</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbns.flags.recdesired</td>
+  <td>Boolean</td>
+  <td>Recursion desired</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbns.flags.response</td>
+  <td>Boolean</td>
+  <td>Response</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbns.flags.truncated</td>
+  <td>Boolean</td>
+  <td>Truncated</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>nbns.id</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Transaction ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

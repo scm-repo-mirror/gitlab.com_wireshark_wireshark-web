@@ -1,0 +1,154 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Adaptive Multi-Rate">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Adaptive Multi-Rate</h2>
+<div><b>Protocol field name:</b> amr</div>
+<div><b>Versions:</b> 0.10.9 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>amr.cmr</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>CMR</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.fqi</td>
+  <td>Boolean</td>
+  <td>FQI</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.if1.ft</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Frame Type</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.if1.modereq</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Mode Type request</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.if1.sti</td>
+  <td>Boolean</td>
+  <td>SID Type Indicator</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.if2.ft</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Frame Type</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.reserved</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.sti</td>
+  <td>Boolean</td>
+  <td>SID Type Indicator</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.toc.f</td>
+  <td>Boolean</td>
+  <td>F bit</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.toc.f.ual1</td>
+  <td>Boolean</td>
+  <td>F bit</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.toc.f.ual2</td>
+  <td>Boolean</td>
+  <td>F bit</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.toc.ft</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>FT bits</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.toc.ft.ual1</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>FT bits</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.toc.ft.ual2</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>FT bits</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.toc.q</td>
+  <td>Boolean</td>
+  <td>Q bit</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.toc.ua1.q.ual1</td>
+  <td>Boolean</td>
+  <td>Q bit</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>amr.toc.ua1.q.ual2</td>
+  <td>Boolean</td>
+  <td>Q bit</td>
+  <td>0.10.13 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

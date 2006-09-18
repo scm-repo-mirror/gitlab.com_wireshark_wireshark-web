@@ -1,0 +1,77 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: IrCOMM Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">IrCOMM Protocol</h2>
+<div><b>Protocol field name:</b> ircomm</div>
+<div><b>Versions:</b> 0.10.1 to 0.10.3, 0.10.4 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>ircomm.control</td>
+  <td>None</td>
+  <td>Control Channel</td>
+  <td>0.10.1 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ircomm.control.len</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Clen</td>
+  <td>0.10.1 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ircomm.parameter</td>
+  <td>None</td>
+  <td>IrCOMM Parameter</td>
+  <td>0.10.1 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ircomm.pi</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Parameter Identifier</td>
+  <td>0.10.1 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ircomm.pl</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Parameter Length</td>
+  <td>0.10.1 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ircomm.pv</td>
+  <td>Byte array</td>
+  <td>Parameter Value</td>
+  <td>0.10.1 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

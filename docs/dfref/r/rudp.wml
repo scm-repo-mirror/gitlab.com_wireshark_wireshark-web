@@ -1,0 +1,119 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Reliable UDP">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Reliable UDP</h2>
+<div><b>Protocol field name:</b> rudp</div>
+<div><b>Versions:</b> 0.10.4 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>rudp.ack</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Ack</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rudp.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>RUDP Header flags</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rudp.flags.0</td>
+  <td>Boolean</td>
+  <td>0</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rudp.flags.ack</td>
+  <td>Boolean</td>
+  <td>Ack</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rudp.flags.chk</td>
+  <td>Boolean</td>
+  <td>CHK</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rudp.flags.eak</td>
+  <td>Boolean</td>
+  <td>Eak</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rudp.flags.nul</td>
+  <td>Boolean</td>
+  <td>NULL</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rudp.flags.rst</td>
+  <td>Boolean</td>
+  <td>RST</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rudp.flags.syn</td>
+  <td>Boolean</td>
+  <td>Syn</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rudp.flags.tcs</td>
+  <td>Boolean</td>
+  <td>TCS</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rudp.hlen</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Header Length</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rudp.seq</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Seq</td>
+  <td>0.10.4 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

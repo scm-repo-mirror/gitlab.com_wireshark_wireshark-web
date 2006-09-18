@@ -1,0 +1,154 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: AVS WLAN Capture header">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">AVS WLAN Capture header</h2>
+<div><b>Protocol field name:</b> wlancap</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>wlancap.antenna</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Antenna</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.channel</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Channel</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.datarate</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Data rate</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.drops</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Known Dropped Frames</td>
+  <td>0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.encoding</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Encoding Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.hosttime</td>
+  <td>Unsigned 64-bit integer</td>
+  <td>Host timestamp</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.length</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Header length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.mactime</td>
+  <td>Unsigned 64-bit integer</td>
+  <td>MAC timestamp</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.phytype</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>PHY type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.preamble</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Preamble</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.priority</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Priority</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.sequence</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Receive sequence</td>
+  <td>0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.sniffer_addr</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Sniffer Address</td>
+  <td>0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.ssi_noise</td>
+  <td>Signed 32-bit integer</td>
+  <td>SSI Noise</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.ssi_signal</td>
+  <td>Signed 32-bit integer</td>
+  <td>SSI Signal</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.ssi_type</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>SSI Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wlancap.version</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Header revision</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

@@ -1,0 +1,616 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Microsoft Workstation Service">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Microsoft Workstation Service</h2>
+<div><b>Protocol field name:</b> wkssvc</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>wkssvc.alternate_computer_name</td>
+  <td>String</td>
+  <td>Alternate computer name</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.alternate_operations_account</td>
+  <td>String</td>
+  <td>Account used for alternate name operations</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.buf.files.deny.write</td>
+  <td>Signed 32-bit integer</td>
+  <td>Buffer Files Deny Write</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.buf.files.read.only</td>
+  <td>Signed 32-bit integer</td>
+  <td>Buffer Files Read Only</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.buffer.named.pipes</td>
+  <td>Signed 32-bit integer</td>
+  <td>Buffer Named Pipes</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.cache.file.timeout</td>
+  <td>Signed 32-bit integer</td>
+  <td>Cache File Timeout</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.char.wait</td>
+  <td>Signed 32-bit integer</td>
+  <td>Char Wait</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.collection.time</td>
+  <td>Signed 32-bit integer</td>
+  <td>Collection Time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.crypt_password</td>
+  <td>Byte array</td>
+  <td>Encrypted password</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.dormant.file.limit</td>
+  <td>Signed 32-bit integer</td>
+  <td>Dormant File Limit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.entries.read</td>
+  <td>Signed 32-bit integer</td>
+  <td>Entries Read</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.enum_hnd</td>
+  <td>Byte array</td>
+  <td>Enumeration handle</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.errlog.sz</td>
+  <td>Signed 32-bit integer</td>
+  <td>Error Log Size</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.force.core.create.mode</td>
+  <td>Signed 32-bit integer</td>
+  <td>Force Core Create Mode</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.illegal.datagram.reset.frequency</td>
+  <td>Signed 32-bit integer</td>
+  <td>Illegal Datagram Event Reset Frequency</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.info.platform_id</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Platform ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.info_level</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Info Level</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.join.account_used</td>
+  <td>String</td>
+  <td>Account used for join operations</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.join.computer_account_ou</td>
+  <td>String</td>
+  <td>Organizational Unit (OU) for computer account</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.join.domain</td>
+  <td>String</td>
+  <td>Domain or Workgroup to join</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.join.flags</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Domain join flags</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.join.options.account_create</td>
+  <td>Boolean</td>
+  <td>Computer account creation</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.join.options.defer_spn_set</td>
+  <td>Boolean</td>
+  <td>Defer SPN set</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.join.options.domain_join_if_joined</td>
+  <td>Boolean</td>
+  <td>New domain join if already joined</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.join.options.insecure_join</td>
+  <td>Boolean</td>
+  <td>Unsecure join</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.join.options.join_type</td>
+  <td>Boolean</td>
+  <td>Join type</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.join.options.machine_pwd_passed</td>
+  <td>Boolean</td>
+  <td>Machine pwd passed</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.join.options.win9x_upgrade</td>
+  <td>Boolean</td>
+  <td>Win9x upgrade</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.junk</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Junk</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.keep.connection</td>
+  <td>Signed 32-bit integer</td>
+  <td>Keep Connection</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.lan.root</td>
+  <td>String</td>
+  <td>Lan Root</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.lock.increment</td>
+  <td>Signed 32-bit integer</td>
+  <td>Lock Increment</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.lock.maximum</td>
+  <td>Signed 32-bit integer</td>
+  <td>Lock Maximum</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.lock.quota</td>
+  <td>Signed 32-bit integer</td>
+  <td>Lock Quota</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.log.election.packets</td>
+  <td>Signed 32-bit integer</td>
+  <td>Log Election Packets</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.logged.on.users</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Logged On Users</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.logon.domain</td>
+  <td>String</td>
+  <td>Logon Domain</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.logon.server</td>
+  <td>String</td>
+  <td>Logon Server</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.max.illegal.datagram.events</td>
+  <td>Signed 32-bit integer</td>
+  <td>Max Illegal Datagram Events</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.maximum.collection.count</td>
+  <td>Signed 32-bit integer</td>
+  <td>Maximum Collection Count</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.maximum.commands</td>
+  <td>Signed 32-bit integer</td>
+  <td>Maximum Commands</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.maximum.threads</td>
+  <td>Signed 32-bit integer</td>
+  <td>Maximum Threads</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.netgrp</td>
+  <td>String</td>
+  <td>Net Group</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.num.entries</td>
+  <td>Signed 32-bit integer</td>
+  <td>Num Entries</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.num.mailslot.buffers</td>
+  <td>Signed 32-bit integer</td>
+  <td>Num Mailslot Buffers</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.num.srv.announce.buffers</td>
+  <td>Signed 32-bit integer</td>
+  <td>Num Srv Announce Buffers</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.number.of.vcs</td>
+  <td>Signed 32-bit integer</td>
+  <td>Number Of VCs</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.opnum</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Operation</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.other.domains</td>
+  <td>String</td>
+  <td>Other Domains</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.parm.err</td>
+  <td>Signed 32-bit integer</td>
+  <td>Parameter Error Offset</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.pipe.increment</td>
+  <td>Signed 32-bit integer</td>
+  <td>Pipe Increment</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.pipe.maximum</td>
+  <td>Signed 32-bit integer</td>
+  <td>Pipe Maximum</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.pref.max.len</td>
+  <td>Signed 32-bit integer</td>
+  <td>Preferred Max Len</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.print.buf.time</td>
+  <td>Signed 32-bit integer</td>
+  <td>Print Buf Time</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.qos</td>
+  <td>Signed 32-bit integer</td>
+  <td>Quality Of Service</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.rc</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Return code</td>
+  <td>0.10.1 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.read.ahead.throughput</td>
+  <td>Signed 32-bit integer</td>
+  <td>Read Ahead Throughput</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.rename.flags</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Machine rename flags</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.reserved</td>
+  <td>Signed 32-bit integer</td>
+  <td>Reserved field</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.server</td>
+  <td>String</td>
+  <td>Server</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.session.timeout</td>
+  <td>Signed 32-bit integer</td>
+  <td>Session Timeout</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.size.char.buff</td>
+  <td>Signed 32-bit integer</td>
+  <td>Character Buffer Size</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.total.entries</td>
+  <td>Signed 32-bit integer</td>
+  <td>Total Entries</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.transport.address</td>
+  <td>String</td>
+  <td>Transport Address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.transport.name</td>
+  <td>String</td>
+  <td>Transport Name</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.unjoin.account_used</td>
+  <td>String</td>
+  <td>Account used for unjoin operations</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.unjoin.flags</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Domain unjoin flags</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.unjoin.options.account_delete</td>
+  <td>Boolean</td>
+  <td>Computer account deletion</td>
+  <td>0.10.5 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.use.512.byte.max.transfer</td>
+  <td>Signed 32-bit integer</td>
+  <td>Use 512 Byte Max Transfer</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.use.close.behind</td>
+  <td>Signed 32-bit integer</td>
+  <td>Use Close Behind</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.use.encryption</td>
+  <td>Signed 32-bit integer</td>
+  <td>Use Encryption</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.use.lock.behind</td>
+  <td>Signed 32-bit integer</td>
+  <td>Use Lock Behind</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.use.lock.read.unlock</td>
+  <td>Signed 32-bit integer</td>
+  <td>Use Lock Read Unlock</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.use.oplocks</td>
+  <td>Signed 32-bit integer</td>
+  <td>Use Opportunistic Locking</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.use.raw.read</td>
+  <td>Signed 32-bit integer</td>
+  <td>Use Raw Read</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.use.raw.write</td>
+  <td>Signed 32-bit integer</td>
+  <td>Use Raw Write</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.use.write.raw.data</td>
+  <td>Signed 32-bit integer</td>
+  <td>Use Write Raw Data</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.user.name</td>
+  <td>String</td>
+  <td>User Name</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.utilize.nt.caching</td>
+  <td>Signed 32-bit integer</td>
+  <td>Utilize NT Caching</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.version.major</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Major Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.version.minor</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Minor Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.wan.ish</td>
+  <td>Signed 32-bit integer</td>
+  <td>WAN ish</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>wkssvc.wrk.heuristics</td>
+  <td>Signed 32-bit integer</td>
+  <td>Wrk Heuristics</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

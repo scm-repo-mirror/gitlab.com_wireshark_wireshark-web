@@ -1,0 +1,105 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: ITU-T Recommendation H.261">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">ITU-T Recommendation H.261</h2>
+<div><b>Protocol field name:</b> h261</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>h261.ebit</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>End bit position</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>h261.gobn</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>GOB Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>h261.hmvd</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Horizontal motion vector data</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>h261.i</td>
+  <td>Boolean</td>
+  <td>Intra frame encoded data flag</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>h261.mbap</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Macroblock address predictor</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>h261.quant</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Quantizer</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>h261.sbit</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Start bit position</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>h261.stream</td>
+  <td>Byte array</td>
+  <td>H.261 stream</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>h261.v</td>
+  <td>Boolean</td>
+  <td>Motion vector flag</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>h261.vmvd</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Vertical motion vector data</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

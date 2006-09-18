@@ -1,0 +1,231 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Distributed Checksum Clearinghouse Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Distributed Checksum Clearinghouse Protocol</h2>
+<div><b>Protocol field name:</b> dccp</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>dccp.adminop</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Admin Op</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.adminval</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Admin Value</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.brand</td>
+  <td>String</td>
+  <td>Server Brand</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.checksum.length</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.checksum.sum</td>
+  <td>Byte array</td>
+  <td>Sum</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.checksum.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.clientid</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Client ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.date</td>
+  <td>Date/Time stamp</td>
+  <td>Date</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.floodop</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Flood Control Operation</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet Length</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.max_pkt_vers</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Maximum Packet Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.op</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Operation Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.opnums.host</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Host</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.opnums.pid</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Process ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.opnums.report</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Report</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.opnums.retrans</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Retransmission</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.pkt_vers</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet Version</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.qdelay_ms</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Client Delay</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.signature</td>
+  <td>Byte array</td>
+  <td>Signature</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.target</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Target</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.trace</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Trace Bits</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.trace.admin</td>
+  <td>Boolean</td>
+  <td>Admin Requests</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.trace.anon</td>
+  <td>Boolean</td>
+  <td>Anonymous Requests</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.trace.client</td>
+  <td>Boolean</td>
+  <td>Authenticated Client Requests</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.trace.flood</td>
+  <td>Boolean</td>
+  <td>Input/Output Flooding</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.trace.query</td>
+  <td>Boolean</td>
+  <td>Queries and Reports</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.trace.ridc</td>
+  <td>Boolean</td>
+  <td>RID Cache Messages</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>dccp.trace.rlim</td>
+  <td>Boolean</td>
+  <td>Rate-Limited Requests</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

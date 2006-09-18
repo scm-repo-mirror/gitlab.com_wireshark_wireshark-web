@@ -1,0 +1,119 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Sequenced Packet eXchange">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Sequenced Packet eXchange</h2>
+<div><b>Protocol field name:</b> spx</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>spx.ack</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Acknowledgment Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>spx.alloc</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Allocation Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>spx.ctl</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Connection Control</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>spx.ctl.attn</td>
+  <td>Boolean</td>
+  <td>Attention</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>spx.ctl.eom</td>
+  <td>Boolean</td>
+  <td>End of Message</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>spx.ctl.send_ack</td>
+  <td>Boolean</td>
+  <td>Send Ack</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>spx.ctl.sys</td>
+  <td>Boolean</td>
+  <td>System Packet</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>spx.dst</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Destination Connection ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>spx.rexmt_frame</td>
+  <td>Frame number</td>
+  <td>Retransmitted Frame Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>spx.seq</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Sequence Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>spx.src</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Source Connection ID</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>spx.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Datastream type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

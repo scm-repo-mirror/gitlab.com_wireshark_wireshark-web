@@ -1,0 +1,84 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: AX/4000 Test Block">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">AX/4000 Test Block</h2>
+<div><b>Protocol field name:</b> ax4000</div>
+<div><b>Versions:</b> 0.10.6 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>ax4000.chassis</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Chassis Number</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ax4000.crc</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>CRC (unchecked)</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ax4000.fill</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Fill Type</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ax4000.index</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Index</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ax4000.port</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Port Number</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ax4000.seq</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Sequence Number</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ax4000.timestamp</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Timestamp</td>
+  <td>0.10.6 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

@@ -1,0 +1,294 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Monotone Netsync">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Monotone Netsync</h2>
+<div><b>Protocol field name:</b> netsync</div>
+<div><b>Versions:</b> 0.10.11 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>netsync.checksum</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Checksum</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.anonymous.collection</td>
+  <td>String</td>
+  <td>Collection</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.anonymous.role</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Role</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.auth.collection</td>
+  <td>String</td>
+  <td>Collection</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.auth.id</td>
+  <td>Byte array</td>
+  <td>ID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.auth.nonce1</td>
+  <td>Byte array</td>
+  <td>Nonce 1</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.auth.nonce2</td>
+  <td>Byte array</td>
+  <td>Nonce 2</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.auth.role</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Role</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.auth.sig</td>
+  <td>Byte array</td>
+  <td>Signature</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.confirm.signature</td>
+  <td>Byte array</td>
+  <td>Signature</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.data.compressed</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Compressed</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.data.id</td>
+  <td>Byte array</td>
+  <td>ID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.data.payload</td>
+  <td>Byte array</td>
+  <td>Payload</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.data.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.delta.base_id</td>
+  <td>Byte array</td>
+  <td>Base ID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.delta.compressed</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Compressed</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.delta.ident_id</td>
+  <td>Byte array</td>
+  <td>Ident ID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.delta.payload</td>
+  <td>Byte array</td>
+  <td>Payload</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.delta.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.done.level</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Level</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.done.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.error.msg</td>
+  <td>String</td>
+  <td>Message</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.hello.key</td>
+  <td>Byte array</td>
+  <td>Key</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.hello.keyname</td>
+  <td>String</td>
+  <td>Key Name</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.nonce</td>
+  <td>Byte array</td>
+  <td>Nonce</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.nonexistant.id</td>
+  <td>Byte array</td>
+  <td>ID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.nonexistant.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.refine.tree_node</td>
+  <td>Byte array</td>
+  <td>Tree Node</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.send_data.id</td>
+  <td>Byte array</td>
+  <td>ID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.send_data.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.send_delta.base_id</td>
+  <td>Byte array</td>
+  <td>Base ID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.send_delta.ident_id</td>
+  <td>Byte array</td>
+  <td>Ident ID</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.cmd.send_delta.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.command</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Command</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.data</td>
+  <td>Byte array</td>
+  <td>Data</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.size</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Size</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>netsync.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version</td>
+  <td>0.10.11 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

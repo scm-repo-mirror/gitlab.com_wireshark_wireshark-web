@@ -1,0 +1,119 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: File Transfer Protocol (FTP)">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">File Transfer Protocol (FTP)</h2>
+<div><b>Protocol field name:</b> ftp</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>ftp.active.cip</td>
+  <td>IPv4 address</td>
+  <td>Active IP address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ftp.active.nat</td>
+  <td>Boolean</td>
+  <td>Active IP NAT</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ftp.active.port</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Active port</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ftp.passive.ip</td>
+  <td>IPv4 address</td>
+  <td>Passive IP address</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ftp.passive.nat</td>
+  <td>Boolean</td>
+  <td>Passive IP NAT</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ftp.passive.port</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Passive port</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ftp.request</td>
+  <td>Boolean</td>
+  <td>Request</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ftp.request.arg</td>
+  <td>String</td>
+  <td>Request arg</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ftp.request.command</td>
+  <td>String</td>
+  <td>Request command</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ftp.response</td>
+  <td>Boolean</td>
+  <td>Response</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ftp.response.arg</td>
+  <td>String</td>
+  <td>Response arg</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>ftp.response.code</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Response code</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

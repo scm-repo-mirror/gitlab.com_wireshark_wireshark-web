@@ -1,0 +1,105 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: RDM">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">RDM</h2>
+<div><b>Protocol field name:</b> rdm</div>
+<div><b>Versions:</b> 0.10.0 to 0.10.3, 0.10.4 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>rdm.checksum</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Checksum</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rdm.dest_uid</td>
+  <td>Byte array</td>
+  <td>Dest. UID</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rdm.mdb</td>
+  <td>Byte array</td>
+  <td>MDB</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rdm.msg_count</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Message Count</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rdm.res_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Response Type</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rdm.seq_nr</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Sequence Number</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rdm.slot_count</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Slot Count</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rdm.src_uid</td>
+  <td>Byte array</td>
+  <td>Source UID</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rdm.sub_device</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Sub Device</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>rdm.sub_start_code</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Sub Start Code</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

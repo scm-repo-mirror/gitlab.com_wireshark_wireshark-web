@@ -1,0 +1,84 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: ISO 9542 ESIS Routeing Information Exchange Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">ISO 9542 ESIS Routeing Information Exchange Protocol</h2>
+<div><b>Protocol field name:</b> esis</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>esis.chksum</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Checksum      </td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>esis.htime</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Holding Time  </td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>esis.length</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>PDU Length    </td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>esis.nlpi</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Network Layer Protocol Identifier</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>esis.res</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved(==0) </td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>esis.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>PDU Type      </td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>esis.ver</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version (==1) </td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

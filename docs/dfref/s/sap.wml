@@ -1,0 +1,119 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: Session Announcement Protocol">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">Session Announcement Protocol</h2>
+<div><b>Protocol field name:</b> sap</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>sap.auth</td>
+  <td>None</td>
+  <td>Authentication data</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sap.auth.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Authentication data flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sap.auth.flags.p</td>
+  <td>Boolean</td>
+  <td>Padding Bit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sap.auth.flags.t</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Authentication Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sap.auth.flags.v</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sap.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Flags</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sap.flags.a</td>
+  <td>Boolean</td>
+  <td>Address Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sap.flags.c</td>
+  <td>Boolean</td>
+  <td>Compression Bit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sap.flags.e</td>
+  <td>Boolean</td>
+  <td>Encryption Bit</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sap.flags.r</td>
+  <td>Boolean</td>
+  <td>Reserved</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sap.flags.t</td>
+  <td>Boolean</td>
+  <td>Message Type</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>sap.flags.v</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version Number</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>

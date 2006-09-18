@@ -1,0 +1,210 @@
+#include "stdpage.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<ethereal:front-page-header
+  title="Display Filter Reference: DCOM OXID Resolver">
+
+<ethereal:sitebar>
+
+<div class="navbar">
+<p>
+  <href name="Display Filter Reference" url="../">
+</p>
+</div>
+
+<ethereal:ad-728x90>
+
+<div class="block">
+<h2 class="headerline">DCOM OXID Resolver</h2>
+<div><b>Protocol field name:</b> oxid</div>
+<div><b>Versions:</b> 0.10.0 to 0.99.3</div>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr bgcolor=#cccc99>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>dcom.oxid.address</td>
+  <td>None</td>
+  <td>Address</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid.opnum</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Operation</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid5.aNetworkAddr</td>
+  <td>String</td>
+  <td>Network Address ('aNetworkAddr')</td>
+  <td>0.10.0 to 0.10.9</td>
+</tr>
+
+<tr>
+  <td>oxid5.aPrinceName</td>
+  <td>String</td>
+  <td>aPrinceName</td>
+  <td>0.10.0 to 0.10.9</td>
+</tr>
+
+<tr>
+  <td>oxid5.AuthnSvc</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Authentication Service</td>
+  <td>0.10.0 to 0.10.9</td>
+</tr>
+
+<tr>
+  <td>oxid5.AuthzSvc</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Autherization Service</td>
+  <td>0.10.0 to 0.10.9</td>
+</tr>
+
+<tr>
+  <td>oxid5.com_mjr_ver</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>COM Major Version</td>
+  <td>0.10.0 to 0.10.9</td>
+</tr>
+
+<tr>
+  <td>oxid5.com_mnr_ver</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>COM Minor Version</td>
+  <td>0.10.0 to 0.10.9</td>
+</tr>
+
+<tr>
+  <td>oxid5.NumEntries</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Total Entries length (in 16 bytes blocks)</td>
+  <td>0.10.0 to 0.10.9</td>
+</tr>
+
+<tr>
+  <td>oxid5.SecurityOffset</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Offset of Security Binding (in 16 bytes blocks)</td>
+  <td>0.10.0 to 0.10.9</td>
+</tr>
+
+<tr>
+  <td>oxid5.unknown1</td>
+  <td>Unsigned 64-bit integer</td>
+  <td>unknown 8 bytes 1</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid5.unknown2</td>
+  <td>Unsigned 64-bit integer</td>
+  <td>unknown 8 bytes 2</td>
+  <td>0.10.0 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid5.wTowerId</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Network Protocol ('TowerID')</td>
+  <td>0.10.0 to 0.10.9</td>
+</tr>
+
+<tr>
+  <td>oxid_addtoset</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>AddToSet</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid_authn_hint</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>AuthnHint</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid_bindings</td>
+  <td>None</td>
+  <td>OxidBindings</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid_delfromset</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>DelFromSet</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid_ipid</td>
+  <td>Unknown</td>
+  <td>IPID</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid_oid</td>
+  <td>Unsigned 64-bit integer</td>
+  <td>OID</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid_oxid</td>
+  <td>Unsigned 64-bit integer</td>
+  <td>OXID</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid_ping_backoff_factor</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>PingBackoffFactor</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid_protseqs</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>ProtSeq</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid_requested_protseqs</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>RequestedProtSeq</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid_seqnum</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>SeqNum</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+<tr>
+  <td>oxid_setid</td>
+  <td>Unsigned 64-bit integer</td>
+  <td>SetId</td>
+  <td>0.10.9 to 0.99.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+<wireshark:page-footer>
