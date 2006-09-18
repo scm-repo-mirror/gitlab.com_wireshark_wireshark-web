@@ -19,6 +19,7 @@ LIVE_DEST=$(LIVE_SITE)/docroot/
 SUBDIRS=\
 	css		\
 	docs		\
+	docs/dfref	\
 	docs/man-pages	\
 	docs/relnotes	\
 	image		\
