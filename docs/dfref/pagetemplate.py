@@ -13,7 +13,7 @@
 # index_page_footer
 
 index_header_begin = '''\
-#include "stdpage.wml"
+#include "pageparts.wml"
 # $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
 
 <wireshark:page-header title="Display Filter Reference">
@@ -23,7 +23,7 @@ index_header_begin = '''\
 <wireshark:ad728x90>
 <wireshark:left-navbar>
   <td valign="top">
-    <div class="centerbox_first" style="width: 648px;">
+    <div class="centerbox_first">
       <div id="boxheader">Display Filter Reference</div>
 Wireshark's most powerful feature is its vast array of display filters
 (over %(approx_fields)s as of version  %(latest_version)s).  They let you drill
@@ -79,13 +79,13 @@ index_page_footer = '''
 # proto_page_footer
 
 proto_page_header = '''\
-#include "stdpage.wml"
+#include "pageparts.wml"
 # $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
 
-<ethereal:front-page-header
+<wireshark:page-header
   title="Display Filter Reference: %(proto_descr)s">
 
-<ethereal:sitebar>
+<wireshark:top-navbar>
 
 <div class="navbar">
 <p>
@@ -93,7 +93,7 @@ proto_page_header = '''\
 </p>
 </div>
 
-<ethereal:ad-728x90>
+<wireshark:ad-728x90>
 
 <div class="block">
 <h2 class="headerline">%(proto_descr)s</h2>
