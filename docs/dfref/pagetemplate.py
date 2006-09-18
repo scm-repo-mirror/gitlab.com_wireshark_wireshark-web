@@ -101,7 +101,7 @@ proto_page_header = '''\
 field_section_begin = '''
 <div style="margin-top: 15px;">
 <table cellspacing=1 cellpadding=2 border=0>
-<tr bgcolor=#14698e color=#ffffff>
+<tr style="background-color: #14698e; color: #ffffff;">
   <th>Field name</th>
   <th>Type</th>
   <th>Description</th>
