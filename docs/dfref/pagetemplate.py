@@ -92,17 +92,16 @@ proto_page_header = '''\
     <div class="centerbox_first">
       <div id="boxheader">Display Filter Reference: %(proto_descr)s</div>
 
-    <href name="Back to Display Filter Reference" url="../"><p>
-
-<h3 class="headerline">%(proto_descr)s</h3>
 <div><b>Protocol field name:</b> %(proto_name)s</div>
 <div><b>Versions:</b> %(proto_versions)s</div>
+
+<href name="Back to Display Filter Reference" url="../"><p>
 '''
 
 field_section_begin = '''
 <div style="margin-top: 15px;">
 <table cellspacing=1 cellpadding=2 border=0>
-<tr bgcolor=#cccc99>
+<tr bgcolor=#14698e color=#ffffff>
   <th>Field name</th>
   <th>Type</th>
   <th>Description</th>
