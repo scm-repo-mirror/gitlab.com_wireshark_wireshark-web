@@ -17,6 +17,7 @@ LIVE_DEST=$(LIVE_SITE)/docroot/
 	$(WML) $(WMLFLAGS) -W2,-X3082 $*.wml | sed -e 's/@/ [at] /g' > $*.xml
 
 SUBDIRS=\
+	ads		\
 	css		\
 	docs		\
 	docs/dfref	\
