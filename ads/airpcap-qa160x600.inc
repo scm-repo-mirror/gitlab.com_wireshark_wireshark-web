@@ -1,11 +1,3 @@
-<html><head><title>All ads, all the time!</title>
-
-  <style type="text/css" media="all">
-    @import url("http://www.wireshark.org/css/ws-1.css");
-  </style>
-</head>
-<body style="font-size: 10px;">
-
 <script type="text/javascript">
   function link(){
     window.location.href="http://www.cacetech.com/products/airpcap.htm?utm_source=Wireshark&amp;utm_medium=banner&amp;utm_term=vertical&amp;utm_campaign=Airpcap";
@@ -49,6 +41,3 @@
     </tr>
   </tbody>
 </table>
-
-</body>
-</html>
