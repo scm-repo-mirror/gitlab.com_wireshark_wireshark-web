@@ -3,6 +3,10 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/ads
 INC_FILES=\
 	airpcap-qa160x600.inc	\
 	airpcap-qa728x90.inc	\
+	tnt-random160x600.inc	\
+	training160x600.inc	\
+	tntnames.js		\
+	index.html
 
 
 all:
