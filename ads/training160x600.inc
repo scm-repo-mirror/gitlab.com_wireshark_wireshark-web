@@ -10,18 +10,16 @@
       <td align="center"><b style="font-size: 20px;">Hone Your Wireshark Skills</b>
     </tr>
     <tr>
-      <td align="center">Wireshark training from the experts at CACE Technologies</td>
+      <td align="center"><b style="font-size: 14px;">Wireshark training from the experts at CACE Technologies</b></td>
     </tr>
     <tr>
-      <td align="center">Classes are forming at the following locations:</td>
-    </tr>
-    <tr>
-      <td>
-        <dl>
-          <dt>January 2006 - Davis, CA
-	  <dt>February 2006 - Los Angeles, CA
-	</dl>
-      </td>
+      <td align="center">Classes are forming at the following locations:
+      <br>
+      <br>
+      <span style="text-indent: 5px;">January 2006<br>Davis, CA</span>
+      <br>
+      <br>
+      <span style="text-indent: 5px;">February 2006<br>Los Angeles, CA</span>
     </tr>
     <tr>
       <td align="center"><u><font color="#0000FF">Click

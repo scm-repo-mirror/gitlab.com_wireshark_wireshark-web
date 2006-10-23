@@ -20,8 +20,8 @@ function randGray () {
 }
 
 function randSize() {
-    size = Math.abs((Math.random() * 4) + 10);
-    return size;
+    size = Math.abs((Math.random() * 6) + 9);
+    return size + 'px';
 }
 
 function link(){
