@@ -1,12 +1,3 @@
-<html><head><title>All ads, all the time!</title>
-
-  <style type="text/css" media="all">
-    @import url("http://www.wireshark.org/css/ws-1.css");
-  </style>
-
-  </head>
-<body style="font-size: 10px;">
-
 <script src="tntnames.js"></script>
 <script type="text/javascript">
 
@@ -58,7 +49,10 @@ function showNames() {
   <caption></caption>
   <tbody>
     <tr>
-      <td align="center"><b>All the tools you need on one CD</b></td>
+      <td align="center"><b style="font-size: 20px;">The Network Toolkit</b></td>
+    </tr>
+    <tr>
+      <td align="center"><b style="font-size: 14px;">All the tools you need on one CD</b></td>
     </tr>
     <tr>
       <td align="center">
@@ -70,11 +64,8 @@ function showNames() {
         to find out more</font></u></td>
     </tr>
     <tr>
-      <td><img alt="CACE Logo"
+      <td valign="bottom"><img alt="CACE Logo"
         src="http://www.winpcap.org/images/cace_logo.gif" border="0" /></td>
     </tr>
   </tbody>
 </table>
-
-</body>
-</html>
