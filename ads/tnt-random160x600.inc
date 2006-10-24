@@ -5,26 +5,15 @@ function link(){
     window.location.href="http://www.cacetech.com/products/toolkit.htm?utm_source=Wireshark&amp;utm_medium=banner&amp;utm_term=vertical&amp;utm_campaign=Toolkit";
 }
 
-function randX(string) {
-    // Wiggle room
-    wiggle = 20 - string.length;
-    if (wiggle < 0) { wiggle = 0; }
-    return Math.round(Math.random() * wiggle);
-}
-
-function randY() {
-    return (Math.random() * 100) - 80;
-}
-
-function randGray () {
-    level = (Math.random() * 150) + 40;
+function randGray (weight) {
+    level = ((Math.random() * 150) + 40) / weight;
     hexLvl = (level).toString(16);
     hexLvl = hexLvl.substring(0,2);
-    return '#' + hexLvl + hexLvl + hexLvl + ';'
+    return '#' + hexLvl + hexLvl + hexLvl
 }
 
-function randSize() {
-    size = Math.abs((Math.random() * 6) + 9);
+function randSize(weight) {
+    size = Math.abs((Math.random() * 6) + 9) + weight;
     return size + 'px';
 }
 
@@ -33,8 +22,11 @@ function showNames() {
     var tnContent = "";
 
     for (i = 0; i < tntnames.length; i++) {
-        tnContent += '<span style="color: ' + randGray() + '; font-size: ' +
-	randSize() + ';">' + tntnames[i] + '</span>\n';
+	name = tntnames[i].name
+	weight = tntnames[i].weight
+        tnContent += '<span style="color: ' + randGray(weight) +
+	'; font-size: ' + randSize(weight) + ';">' + name +
+	'</span>\n';
     }
 
     document.write(tnContent);
