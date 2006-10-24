@@ -46,21 +46,11 @@ function showNames() {
   <caption></caption>
   <tbody>
     <tr>
-      <td align="center"><b style="font-size: 20px;">The Network Toolkit</b></td>
-    </tr>
-    <tr>
-      <td align="center"><b style="font-size: 14px;">All the tools you need on one CD</b></td>
-    </tr>
-    <tr>
+      <td align="center"><b style="font-size: 20px;">The<br>Network<br>Toolkit</b></td>
+      <td align="center"><b style="font-size: 14px;">All the tools<br>you need<br>on one CD</b></td>
       <td align="center">
         <script type="text/javascript">showNames();</script>
       </td>
-    </tr>
-    <tr>
-      <td align="center"><u><font color="#0000FF">Click
-        to find out more</font></u></td>
-    </tr>
-    <tr>
       <td valign="bottom"><img alt="CACE Logo"
         src="http://www.winpcap.org/images/cace_logo.gif" border="0" /></td>
     </tr>
