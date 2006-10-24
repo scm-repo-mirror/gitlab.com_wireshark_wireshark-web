@@ -14,7 +14,7 @@
     </tr>
     <tr>
       <td align="center">Classes now forming at the following locations
-      (which are nice and warm in the winter time):
+      (and they're nice and warm in the winter time):
       <br>
       <br>
       <span style="text-indent: 5px;">January 2006<br>Davis, CA</span>
@@ -23,7 +23,7 @@
       <span style="text-indent: 5px;">February 2006<br>Los Angeles, CA</span>
     </tr>
     <tr>
-      <td><i>Ask about on-site training!</i></td>
+      <td align="center"><i>Ask about on-site training!</i></td>
     </tr>
     <tr>
       <td align="center"><u><font color="#0000FF">Click
