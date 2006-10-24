@@ -47,10 +47,10 @@ var tntnames = new Array(
 	{ "name": "WinDump",	"weight": 2 },
 	{ "name": "Winfingerprint",	"weight": 1 },
 	{ "name": "WinInterrogate",	"weight": 1 },
-	{ "name": "WinPcap",	"weight": 2 }
+	{ "name": "WinPcap",	"weight": 2 },
 	{ "name": "WinSCP",	"weight": 1 },
 	{ "name": "WinUpdatesList",	"weight": 1 },
-	{ "name": "Wireshark",	"weight": 2 },
+	{ "name": "Wireshark",	"weight": 2 }
 )
 
 tntnames.sort(randSort);
