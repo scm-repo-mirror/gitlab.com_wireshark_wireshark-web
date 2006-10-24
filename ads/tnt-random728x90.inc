@@ -1,4 +1,4 @@
-<script src="tntnames.js"></script>
+<script src="/ads/tntnames.js"></script>
 <script type="text/javascript">
 
 function link(){
