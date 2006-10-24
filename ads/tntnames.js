@@ -50,7 +50,7 @@ var tntnames = new Array(
 	{ "name": "RegScanner",	"weight": 1 },
 	{ "name": "StartupRun",	"weight": 1 },
 	{ "name": "WinUpdatesList",	"weight": 1 },
-	{ "name": "WinPcap"	"weight": 2 }
+	{ "name": "WinPcap",	"weight": 2 }
 )
 
 tntnames.sort(randSort);

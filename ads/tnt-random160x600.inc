@@ -6,14 +6,20 @@ function link(){
 }
 
 function randGray (weight) {
-    level = ((Math.random() * 150) + 40) / weight;
+    level = Math.round((Math.random() * 150) + 40);
     hexLvl = (level).toString(16);
-    hexLvl = hexLvl.substring(0,2);
-    return '#' + hexLvl + hexLvl + hexLvl
+    if (weight > 1) {
+        return '#00009f'
+    } else {
+        return '#' + hexLvl + hexLvl + hexLvl
+    }
 }
 
 function randSize(weight) {
-    size = Math.abs((Math.random() * 6) + 9) + weight;
+    if (weight > 1) {
+        return '16px; font-weight: bold'
+    }
+    size = Math.round((Math.random() * 6) + 9);
     return size + 'px';
 }
 
