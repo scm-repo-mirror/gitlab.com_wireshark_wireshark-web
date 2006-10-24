@@ -6,6 +6,7 @@ INC_FILES=\
 	tnt-random160x600.inc	\
 	tnt-random728x90.inc	\
 	training160x600.inc	\
+	training728x90.inc	\
 	tntnames.js		\
 	index.html
 

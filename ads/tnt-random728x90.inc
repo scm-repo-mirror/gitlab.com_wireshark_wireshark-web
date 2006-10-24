@@ -7,7 +7,7 @@ function link(){
 
 function randGray (weight) {
     level = Math.round((Math.random() * 150) + 40);
-    hexLvl = (level).toString(16);
+    hexLvl = (level).toString(13);
     if (weight > 1) {
         return '#00009f'
     } else {
@@ -17,9 +17,9 @@ function randGray (weight) {
 
 function randSize(weight) {
     if (weight > 1) {
-        return '16px; font-weight: bold'
+        return '13px; font-weight: bold'
     }
-    size = Math.round((Math.random() * 6) + 9);
+    size = Math.round((Math.random() * 5) + 9);
     return size + 'px';
 }
 
@@ -42,17 +42,16 @@ function showNames() {
 
 
 
-<table width="160" height="600" border="0" onclick="link()" onmouseover="this.style.cursor='pointer'" cellspacing="1" bordercolor="#FFFFCC" bgcolor="#EEEEEE">
+<table width="728" height="90" border="0" onclick="link()" onmouseover="this.style.cursor='pointer'" cellspacing="1" bordercolor="#FFFFCC" bgcolor="#EEEEEE">
   <caption></caption>
   <tbody>
     <tr>
-      <td align="center"><b style="font-size: 20px;">The<br>Network<br>Toolkit</b></td>
-      <td align="center"><b style="font-size: 14px;">All the tools<br>you need<br>on one CD</b></td>
+      <td align="center">
+        <b style="font-size: 20px;">The<br>Network<br>Toolkit</b>
+      </td>
       <td align="center">
         <script type="text/javascript">showNames();</script>
       </td>
-      <td valign="bottom"><img alt="CACE Logo"
-        src="http://www.winpcap.org/images/cace_logo.gif" border="0" /></td>
     </tr>
   </tbody>
 </table>
