@@ -1,6 +1,10 @@
 <script src="tntnames.js"></script>
 <script type="text/javascript">
 
+function link(){
+    window.location.href="http://www.cacetech.com/products/toolkit.htm?utm_source=Wireshark&amp;utm_medium=banner&amp;utm_term=vertical&amp;utm_campaign=Toolkit";
+}
+
 function randX(string) {
     // Wiggle room
     wiggle = 20 - string.length;
@@ -22,11 +26,6 @@ function randGray () {
 function randSize() {
     size = Math.abs((Math.random() * 6) + 9);
     return size + 'px';
-}
-
-function link(){
-    window.location.href="http://www.cacetech.com/products/airpcap.htm?utm_source=Wireshark&amp;utm_medium=banner&amp;utm_term=vertical&amp;utm_campaign=Airpcap";
-
 }
 
 function showNames() {
