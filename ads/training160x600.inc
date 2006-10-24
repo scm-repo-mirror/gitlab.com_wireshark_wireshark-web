@@ -13,14 +13,12 @@
       <td align="center"><b style="font-size: 14px;">Wireshark training from the experts at CACE Technologies</b></td>
     </tr>
     <tr>
-      <td align="center">Classes now forming at the following locations
-      (and they're nice and warm in the winter time):
-      <br>
-      <br>
-      <span style="text-indent: 5px;">January 2006<br>Davis, CA</span>
-      <br>
-      <br>
-      <span style="text-indent: 5px;">February 2006<br>Los Angeles, CA</span>
+      <td align="center">
+      Classes now forming at the following locations
+      <br><br>
+      <font color="#00009f">January 2007<br>Davis, CA</font>
+      <br><br>
+      <font color="#00009f">February 2007<br>Los Angeles, CA</font>
     </tr>
     <tr>
       <td align="center"><i>Ask about on-site training!</i></td>
