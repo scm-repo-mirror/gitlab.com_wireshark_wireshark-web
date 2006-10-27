@@ -49,7 +49,7 @@ function showNames() {
       <td align="center"><b style="font-size: 20px;">The Network Toolkit</b></td>
     </tr>
     <tr>
-      <td align="center"><b style="font-size: 14px;">All the tools you need on one CD</b></td>
+      <td align="center"><b style="font-size: 14px;">All the tools you need in one place</b></td>
     </tr>
     <tr>
       <td align="center">
