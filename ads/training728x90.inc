@@ -7,7 +7,7 @@
   <caption></caption>
   <tbody>
     <tr>
-      <td align="center" colspan=3><b style="font-size: 20px;">Hone Your Wireshark Skills</b>
+      <td align="center" colspan=3><b style="font-size: 20px;">Learn to Sniff Problems a Mile Away</b>
       <td valign="center" width="156" rowspan=3>
         <img alt="CACE Logo" src="http://www.winpcap.org/images/cace_logo.gif" border="0" />
       </td>

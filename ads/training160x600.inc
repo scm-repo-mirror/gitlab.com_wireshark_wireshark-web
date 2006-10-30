@@ -7,7 +7,7 @@
   <caption></caption>
   <tbody>
     <tr>
-      <td align="center"><b style="font-size: 20px;">Hone Your Wireshark Skills</b>
+      <td align="center"><b style="font-size: 20px;">Learn to Sniff Problems a Mile Away</b>
     </tr>
     <tr>
       <td align="center"><b style="font-size: 14px;">Wireshark training from the experts at CACE Technologies</b></td>
