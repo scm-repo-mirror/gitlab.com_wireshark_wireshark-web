@@ -23,6 +23,7 @@ PAGES=\
 	20060823.html	\
 	20060918.html	\
 	20061023.html	\
+	20061031.html	\
 	index.html
 
 index.html: .

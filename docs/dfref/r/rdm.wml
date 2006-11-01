@@ -1,7 +1,7 @@
 #include "pageparts.wml"
 # $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
 
-<wireshark:page-header title="Display Filter Reference: RDM">
+<wireshark:page-header title="Display Filter Reference: Remote Device Management">
 <wireshark:top-navbar>
 
 <table><tr>
@@ -9,10 +9,10 @@
 <wireshark:left-navbar>
   <td valign="top">
     <div class="centerbox_first">
-      <div id="boxheader">Display Filter Reference: RDM</div>
+      <div id="boxheader">Display Filter Reference: Remote Device Management</div>
 
 <div><b>Protocol field name:</b> rdm</div>
-<div><b>Versions:</b> 0.10.0 to 0.10.3, 0.10.4 to 0.99.3</div>
+<div><b>Versions:</b> 0.10.0 to 0.10.3, 0.10.4 to 0.99.4</div>
 
 <href name="Back to Display Filter Reference" url="../"><p>
 
@@ -26,73 +26,178 @@
 </tr>
 
 <tr>
+  <td>rdm.cc</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Command class</td>
+  <td>0.99.4</td>
+</tr>
+
+<tr>
   <td>rdm.checksum</td>
   <td>Unsigned 16-bit integer</td>
   <td>Checksum</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
 </tr>
 
 <tr>
   <td>rdm.dest_uid</td>
   <td>Byte array</td>
   <td>Dest. UID</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.dst</td>
+  <td>Byte array</td>
+  <td>Destination UID</td>
+  <td>0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.intron</td>
+  <td>Byte array</td>
+  <td>Intron</td>
+  <td>0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.len</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Message length</td>
+  <td>0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.mc</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Message count</td>
+  <td>0.99.4</td>
 </tr>
 
 <tr>
   <td>rdm.mdb</td>
   <td>Byte array</td>
   <td>MDB</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
 </tr>
 
 <tr>
   <td>rdm.msg_count</td>
   <td>Unsigned 8-bit integer</td>
   <td>Message Count</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.pd</td>
+  <td>Byte array</td>
+  <td>Parameter data</td>
+  <td>0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.pdl</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Parameter data length</td>
+  <td>0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.pid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Parameter ID</td>
+  <td>0.99.4</td>
 </tr>
 
 <tr>
   <td>rdm.res_type</td>
   <td>Unsigned 8-bit integer</td>
   <td>Response Type</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.rt</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Response type</td>
+  <td>0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.sc</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Start code</td>
+  <td>0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.sd</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Sub-device</td>
+  <td>0.99.4</td>
 </tr>
 
 <tr>
   <td>rdm.seq_nr</td>
   <td>Unsigned 8-bit integer</td>
   <td>Sequence Number</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
 </tr>
 
 <tr>
   <td>rdm.slot_count</td>
   <td>Unsigned 8-bit integer</td>
   <td>Slot Count</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.src</td>
+  <td>Byte array</td>
+  <td>Source UID</td>
+  <td>0.99.4</td>
 </tr>
 
 <tr>
   <td>rdm.src_uid</td>
   <td>Byte array</td>
   <td>Source UID</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.ssc</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Sub-start code</td>
+  <td>0.99.4</td>
 </tr>
 
 <tr>
   <td>rdm.sub_device</td>
   <td>Unsigned 8-bit integer</td>
   <td>Sub Device</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
 </tr>
 
 <tr>
   <td>rdm.sub_start_code</td>
   <td>Unsigned 8-bit integer</td>
   <td>Sub Start Code</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.3</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.tn</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Transaction number</td>
+  <td>0.99.4</td>
+</tr>
+
+<tr>
+  <td>rdm.trailer</td>
+  <td>Byte array</td>
+  <td>Trailer</td>
+  <td>0.99.4</td>
 </tr>
 
 </table>
