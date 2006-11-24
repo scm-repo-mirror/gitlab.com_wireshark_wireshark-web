@@ -23,6 +23,22 @@
 </head>
 
 <body <attributes-extract onload %attributes>>
+
+<script type="text/javascript">
+var searchOpen = 0;
+function toggleSearch() {
+    var searchDiv = document.getElementById("search_popup");
+
+    if (searchOpen) {
+        searchDiv.style.display = '';
+        searchOpen = 0;
+    } else {
+        searchDiv.style.display = 'none';
+        searchOpen = 1;
+    }
+}
+</script>
+
 <div id="body_size">
 <div id="logo_banner">
 <a href="/"><img src="/image/wslogomedblue113.png" id="logo"></a>
