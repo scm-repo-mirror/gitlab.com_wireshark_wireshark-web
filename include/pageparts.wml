@@ -4,7 +4,7 @@
 #use wml::std::href
 
 <define-tag wireshark:page-header>
-<preserve page-title onload>
+<preserve page-title>
 <set-var %attributes>
 <if <var-exists page-title />
   <return />
@@ -22,21 +22,34 @@
   </style>
 </head>
 
-<body <attributes-extract onload %attributes>>
+<body <attributes-extract %attributes> onload="init();">
 
 <script type="text/javascript">
+
+var init_funcs = new Array();
+function init() {
+    for (var i = 0; i < init_funcs.length; i++) {
+        init_funcs[i]();
+    }
+}
+
 var searchOpen = 0;
 function toggleSearch() {
     var searchDiv = document.getElementById("search_popup");
-
+    var searchBtn = document.getElementById("search_button");
     if (searchOpen) {
         searchDiv.style.display = '';
+        searchBtn.innerHTML = '<u>Search</u> &#171;<p>';
         searchOpen = 0;
     } else {
         searchDiv.style.display = 'none';
+        searchBtn.innerHTML = '<u>Search</u> &#187;<p>';
         searchOpen = 1;
     }
 }
+
+init_funcs.push(toggleSearch);
+
 </script>
 
 <div id="body_size">
@@ -44,7 +57,7 @@ function toggleSearch() {
 <a href="/"><img src="/image/wslogomedblue113.png" id="logo"></a>
 <img src="/image/candygram113.png" id="candygram">
 </div>
-<restore page-title onload>
+<restore page-title>
 </define-tag>;;;wireshark:page-header
 
 <define-tag wireshark:top-navbar>
@@ -66,8 +79,9 @@ function toggleSearch() {
       <div class="menuheader_first">Get It</div>
         <href url="/download.html" name="Download"><p>
       <div class="menuheader">Get Help</div>
+        <span id="search_button" onClick="toggleSearch();" onmouseover="this.style.cursor='pointer'"></span>
         <span><href url="" name="Search"></span>
-        <span style="text-align: right">&#187;</span>
+        <span style="text-align: right">&#187;</span><p>
         <href url="/faq.html" name="FAQs"><p>
         <href url="/docs/" name="Documentation"><p>
         <href url="/lists/" name="Mailing Lists"><p>
@@ -80,46 +94,6 @@ function toggleSearch() {
         <href url="http://www.cacetech.com/products/toolkit.htm?utm_source=Wireshark&utm_medium=cpc&utm_term=network_toolkit&utm_content=network_toolkit&utm_campaign=Wireshark_Product" name="Network Toolkit"><p>
         <href url="http://www.cacetech.com/products/winpcap_professional.htm?utm_source=Wireshark&utm_medium=cpc&utm_term=winpcap_pro&utm_content=winpcap_pro&utm_campaign=Wireshark_Product" name="WinPcap Pro"><p>
     </div>
-
-    <!-- Search popup -->
-    <div id="search_popup" style="display:none; postition: absolute; zindex: 50;">
-      <!-- SiteSearch Google -->
-      <form method="get" action="http://www.google.com/custom" target="_top">
-      <table border="0" bgcolor="#ffffff">
-      <tr><td nowrap="nowrap" valign="top" align="left" height="32">
-      <a href="http://www.google.com/">
-      <img src="http://www.google.com/logos/Logo_25wht.gif" border="0" alt="Google" align="middle"></img></a>
-      <br/>
-      <input type="hidden" name="domains" value="wireshark.org"></input>
-      <input type="text" name="q" size="31" maxlength="255" value=""></input>
-      <input type="submit" name="sa" value="Search"></input>
-      </td></tr>
-      <tr>
-      <td nowrap="nowrap">
-      <table>
-      <tr>
-      <td>
-      <input type="radio" name="sitesearch" value="" checked="checked"></input>
-      <font size="-1" color="#000000">Web</font>
-      </td>
-      <td>
-      <input type="radio" name="sitesearch" value="wireshark.org"></input>
-      <font size="-1" color="#000000">wireshark.org</font>
-      </td>
-      </tr>
-      </table>
-      <input type="hidden" name="client" value="pub-8797272874272241"></input>
-      <input type="hidden" name="forid" value="1"></input>
-      <input type="hidden" name="ie" value="ISO-8859-1"></input>
-      <input type="hidden" name="oe" value="ISO-8859-1"></input>
-      <input type="hidden" name="cof" value="GALT:#008000;GL:1;DIV:#14698E;VLC:663399;AH:center;BGC:FFFFFF;LBGC:FFFFFF;ALC:0000FF;LC:0000FF;T:333333;GFNT:0000FF;GIMP:0000FF;LH:50;LW:143;L:http://www.wireshark.org/image/wslogomedblue50.png;S:http://www.wireshakr.org/;FORID:1"></input>
-      <input type="hidden" name="hl" value="en"></input>
-      </td></tr></table>
-      </form>
-      <!-- SiteSearch Google -->
-    </div>
-    <!-- Search popup -->
-
 
 <!--
     <div class="leftmenu">
@@ -250,6 +224,46 @@ function toggleSearch() {
 
 <define-tag wireshark:page-footer>
 </div>
+
+<!-- Search popup -->
+<div id="search_popup" style="display: none; position: absolute;">
+  <!-- SiteSearch Google -->
+  <form method="get" action="http://www.google.com/custom" target="_top">
+  <table border="0" bgcolor="#ffffff">
+  <tr><td nowrap="nowrap" valign="top" align="left" height="32">
+  <a href="http://www.google.com/">
+  <img src="http://www.google.com/logos/Logo_25wht.gif" border="0" alt="Google" align="middle"></img></a>
+  <br/>
+  <input type="hidden" name="domains" value="wireshark.org"></input>
+  <input type="text" name="q" size="31" maxlength="255" value=""></input>
+  <input type="submit" name="sa" value="Search"></input>
+  </td></tr>
+  <tr>
+  <td nowrap="nowrap">
+  <table>
+  <tr>
+  <td>
+  <input type="radio" name="sitesearch" value="" checked="checked"></input>
+  <font size="-1" color="#000000">Web</font>
+  </td>
+  <td>
+  <input type="radio" name="sitesearch" value="wireshark.org"></input>
+  <font size="-1" color="#000000">wireshark.org</font>
+  </td>
+  </tr>
+  </table>
+  <input type="hidden" name="client" value="pub-8797272874272241"></input>
+  <input type="hidden" name="forid" value="1"></input>
+  <input type="hidden" name="ie" value="ISO-8859-1"></input>
+  <input type="hidden" name="oe" value="ISO-8859-1"></input>
+  <input type="hidden" name="cof" value="GALT:#008000;GL:1;DIV:#14698E;VLC:663399;AH:center;BGC:FFFFFF;LBGC:FFFFFF;ALC:0000FF;LC:0000FF;T:333333;GFNT:0000FF;GIMP:0000FF;LH:50;LW:143;L:http://www.wireshark.org/image/wslogomedblue50.png;S:http://www.wireshark.org/;FORID:1"></input>
+  <input type="hidden" name="hl" value="en"></input>
+  </td></tr></table>
+  </form>
+  <!-- SiteSearch Google -->
+</div>
+<!-- Search popup -->
+
 </body>
 </html>
 </define-tag>;;;wireshark:page-footer

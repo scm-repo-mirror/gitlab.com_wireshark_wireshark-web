@@ -1,6 +1,6 @@
 #include "pageparts.wml"
 #include "versions.wml"
-<wireshark:page-header page-title="Download" onload="onLoad()">
+<wireshark:page-header page-title="Download">
 <wireshark:top-navbar>
 
 <script src="/mirrors.js"></script>
@@ -10,7 +10,7 @@ function randSort(a, b) {
     return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
 }
 
-function onLoad() {
+function fillDownloads() {
     var dlDiv = document.getElementById("downloads");
     var dlContent = "";
 
@@ -24,6 +24,8 @@ function onLoad() {
     // dlContent += '<li><href url="http://www.wireshark.org/download/win32/wireshark-setup-<wireshark:stable-version>.exe" name="Main Site (us)">\n';
     dlDiv.innerHTML = dlContent;
 }
+
+init_funcs.push(fillDownloads);
 
 </script>
 
@@ -39,7 +41,7 @@ function onLoad() {
       <table><tr>
       <td>
       <ul class="item_list">
-      <div id="downloads" onLoad="onLoad()">
+      <div id="downloads">
 
 <li><a href="http://prdownloads.sourceforge.net/wireshark/wireshark-setup-<wireshark:stable-version>.exe">SourceForge.net</a></li>
 
