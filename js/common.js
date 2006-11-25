@@ -21,12 +21,17 @@ function findPos(obj) {
 }
 
 var searchOpen = 0;
+var topPos = 0;
 function toggleSearch() {
     var searchDiv = document.getElementById("search_popup");
     var searchBtn = document.getElementById("search_button");
 
-    toppos = findPos(searchBtn)[1] - 7;
-    searchDiv.style.top = toppos + "px";
+    // Do this once; Firefox returns a different value for subsequent
+    // calls.
+    if (topPos < 1) {
+	topPos = findPos(searchBtn)[1] - 10;
+	searchDiv.style.top = topPos + "px";
+    }
 
     if (searchOpen) {
         searchDiv.style.display = '';
