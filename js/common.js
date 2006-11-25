@@ -25,6 +25,10 @@ function toggleSearch() {
     var searchDiv = document.getElementById("search_popup");
     var searchBtn = document.getElementById("search_button");
 
+    toppos = findPos(searchBtn)[1] - 7;
+    searchDiv.style.top = toppos + "px";
+
+
     searchDiv.style.top = findpos(searchBtn)[1] - 10;
 
     if (searchOpen) {
