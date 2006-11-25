@@ -24,33 +24,7 @@
 
 <body <attributes-extract %attributes> onload="init();">
 
-<script type="text/javascript">
-
-var init_funcs = new Array();
-function init() {
-    for (var i = 0; i < init_funcs.length; i++) {
-        init_funcs[i]();
-    }
-}
-
-var searchOpen = 0;
-function toggleSearch() {
-    var searchDiv = document.getElementById("search_popup");
-    var searchBtn = document.getElementById("search_button");
-    if (searchOpen) {
-        searchDiv.style.display = '';
-        searchBtn.innerHTML = '<u>Search</u> &#171;<p>';
-        searchOpen = 0;
-    } else {
-        searchDiv.style.display = 'none';
-        searchBtn.innerHTML = '<u>Search</u> &#187;<p>';
-        searchOpen = 1;
-    }
-}
-
-init_funcs.push(toggleSearch);
-
-</script>
+<script type="text/javascript" src="/js/common.js"></script>
 
 <div id="body_size">
 <div id="logo_banner">

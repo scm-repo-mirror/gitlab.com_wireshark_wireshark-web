@@ -24,6 +24,7 @@ SUBDIRS=\
 	docs/man-pages	\
 	docs/relnotes	\
 	image		\
+	js		\
 	lists		\
 	news		\
 	security	\
