@@ -28,9 +28,6 @@ function toggleSearch() {
     toppos = findPos(searchBtn)[1] - 7;
     searchDiv.style.top = toppos + "px";
 
-
-    searchDiv.style.top = findpos(searchBtn)[1] - 10;
-
     if (searchOpen) {
         searchDiv.style.display = '';
         searchBtn.innerHTML = '<u>Search</u> &#171;<p>';
