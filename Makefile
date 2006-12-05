@@ -29,6 +29,7 @@ SUBDIRS=\
 	news		\
 	security	\
 	templates	\
+	university	\
 
 RSYNC_DIRS=\
 	docroot		\
