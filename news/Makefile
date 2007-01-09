@@ -24,6 +24,7 @@ PAGES=\
 	20060918.html	\
 	20061023.html	\
 	20061031.html	\
+	20061114.html	\
 	index.html
 
 index.html: .
