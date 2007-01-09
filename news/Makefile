@@ -14,18 +14,9 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/news/
 	@ rm -f $@
 	../make-news.py -f apg $*.py | $(WML) $(WMLFLAGS) > $*.html
 
-PAGES=\
-	20060607.html	\
-	20060621.html	\
-	20060704.html	\
-	20060714.html	\
-	20060717.html	\
-	20060823.html	\
-	20060918.html	\
-	20061023.html	\
-	20061031.html	\
-	20061114.html	\
-	index.html
+ARTICLES!=ls *.py
+
+PAGES=$(ARTICLES:.py=.html) index.html
 
 index.html: .
 
