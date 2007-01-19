@@ -9,11 +9,10 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/docs/relnotes
 	@ rm -f $@
 	$(WML) $(WMLFLAGS) $*.wml > $*.html
 
-PAGES=\
-	wireshark-0.99.4.html \
-	wireshark-0.99.3.html \
-	wireshark-0.99.2.html \
-	index.html	\
+# Requires BSD make (pmake)
+NOTES!=ls wireshark-*.wml
+
+PAGES=$(NOTES:.wml=.html) index.html
 
 $(PAGES): ../../include/pageparts.wml
 
