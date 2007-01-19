@@ -9,11 +9,12 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/security
 	@ rm -f $@
 	$(WML) $(WMLFLAGS) $*.wml > $*.html
 
-PAGES=\
-	wnpa-sec-2006-01.html \
-	wnpa-sec-2006-02.html \
-	wnpa-sec-2006-03.html \
-	index.html	\
+# Requires BSD make (pmake)
+NOTES!=ls wnpa-sec-*.wml
+
+PAGES=$(NOTES:.wml=.html) index.html
+
+index.html: .
 
 $(PAGES): ../include/pageparts.wml
 
