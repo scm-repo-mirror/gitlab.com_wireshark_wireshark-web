@@ -8,7 +8,7 @@
   <td valign="top">
         <div class="centerbox_first">
 
-<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id720650"></a>Wireshark 0.99.5 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id720685">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id720861">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id720952">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id720962">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id720971">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id721002">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
+<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id720650"></a>Wireshark 0.99.5 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id720685">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id720862">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id720953">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id720963">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id720972">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id721003">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
       Wireshark is the world's most popular network protocol analyzer.  It
       is used for troubleshooting, analysis, development, and education.
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatsNew"></a>What's New</h2></div></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720685"></a>Bug Fixes</h3></div></div></div><p>
@@ -42,12 +42,12 @@
 
     The following bugs have been fixed:
 
-      </p><div class="itemizedlist"><p>
+      </p><div class="itemizedlist"><ul type="disc"><li><p>
           On Windows systems the packet list scroll bar could sometimes
           disappear or become unusable.
           (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=220" target="_top">Bug
           220</a>)
-        </p><ul type="disc"><li><p>
+        </p></li><li><p>
           The end of HTTP chunked encoding wasn't being displayed.
           (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=646" target="_top">Bug
           646</a>)
@@ -76,7 +76,7 @@
 	</p></li><li><p>
 	  Malformed UDLD packets could cause an exception.
 	</p></li></ul></div><p>
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720861"></a>New and Updated Features</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720862"></a>New and Updated Features</h3></div></div></div><p>
       The following features are new (or have been significantly updated)
       since the last release:
       </p><div class="itemizedlist"><ul type="disc"><li><p>
@@ -90,10 +90,10 @@
         </p></li><li><p>
         64-bit file handling has been improved.
         </p></li><li><p>
-        The <span><strong class="command">Find</strong></span> function now selects the corresponding.
-        packet detail item.
-        <span><strong class="command">Find</strong></span> functionality has been added to the TCP and
-        SSL stream dialogs.
+        The <span class="guimenuitem">Find</span> function now selects the
+        corresponding packet detail item.
+        <span class="guimenuitem">Find</span> functionality has been added to the TCP
+        and SSL stream dialogs.
         </p></li><li><p>
         Main window keyboard navigation has been improved.
         </p></li><li><p>
@@ -112,7 +112,7 @@
         ASN.1 BER-encoded files can now be dissected according to a
         user-specified syntax.
         </p></li></ul></div><p>
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720952"></a>New Protocol Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720953"></a>New Protocol Support</h3></div></div></div><p>
 
 DMP,
 Homeplug (INT51X1),
@@ -123,7 +123,7 @@ RGMP,
 Roofnet,
 STUN v2
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720962"></a>Updated Protocol Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720963"></a>Updated Protocol Support</h3></div></div></div><p>
 
 2dparityfec,
 ACN,
@@ -228,7 +228,7 @@ XML,
 XOT,
 YMSG
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720971"></a>New and Updated Capture File Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720972"></a>New and Updated Capture File Support</h3></div></div></div><p>
 
 Catapult DCT2000, Netttl, Windows Sniffer / NetXray
 
@@ -236,7 +236,7 @@ Catapult DCT2000, Netttl, Windows Sniffer / NetXray
       Wireshark source code and installation packages are available from
       the <a href="http://www.wireshark.org/download.html" target="_top">download
       page</a> on the main web site.
-    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721002"></a>Vendor-supplied Packages</h3></div></div></div><p>
+    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721003"></a>Vendor-supplied Packages</h3></div></div></div><p>
 	Most Linux and Unix vendors supply their own Wireshark packages.
 	You can usually install or upgrade Wireshark using the package management
 	system specific to that platform.  A list of third-party packages
