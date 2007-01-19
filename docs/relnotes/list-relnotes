@@ -1,0 +1,9 @@
+#!/bin/sh
+#
+# List-relnotes - Create an include-able list of release notes.
+
+VERSIONS=`ls wireshark-*.wml | sed -e 's/wireshark-//' -e 's/.wml//'`
+
+for VER in $VERSIONS ; do
+    echo "      <li><href url=\"wireshark-$VER.html\" name=\"Wireshark $VER\">"
+done
