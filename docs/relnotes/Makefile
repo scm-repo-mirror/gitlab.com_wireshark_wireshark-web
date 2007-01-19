@@ -14,6 +14,8 @@ NOTES!=ls wireshark-*.wml
 
 PAGES=$(NOTES:.wml=.html) index.html
 
+index.html: .
+
 $(PAGES): ../../include/pageparts.wml
 
 all: $(PAGES)
