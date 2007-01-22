@@ -1,0 +1,44 @@
+#include "pageparts.wml"
+<wireshark:page-header page-title="Frequently Asked Questions">
+<wireshark:top-navbar>
+
+<script type="text/javascript" src="manuf.js"></script>
+<script type="text/javascript">
+<!--
+    function lookup() {
+        var ffentry = document.getElementById("ffentry");
+        var matches = document.getElementById("matches");
+        var matchContent = "";
+        field.style.backgroundColor = statusColor["valid"];
+
+        matchContent += ffentry.value();
+
+        matches.innerHTML = matchContent;
+    }
+
+//-->
+</script>
+
+<table><tr>
+<wireshark:ad728x90>
+<wireshark:left-navbar>
+  <td valign="top">
+
+    <div class="centerbox_first">
+      <div id="boxheader">OUI Lookup Tool</div>
+
+<form method="POST">
+<h4>OUI search:</h4>
+<input type="text" size="10" id="ffentry" onkeyup="lookup()" onfocus="lookup()">
+<input type="button" value="Find" onclick="lookup()">
+</form>
+
+    <div id="matches">
+    </div>
+
+    </div>
+
+  </td>
+</tr></table>
+
+<wireshark:page-footer>

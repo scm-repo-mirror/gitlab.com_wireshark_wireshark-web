@@ -28,6 +28,7 @@ SUBDIRS=\
 	lists		\
 	news		\
 	security	\
+	tools		\
 	templates	\
 	university	\
 
