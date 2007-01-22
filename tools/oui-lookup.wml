@@ -1,18 +1,86 @@
 #include "pageparts.wml"
-<wireshark:page-header page-title="Frequently Asked Questions">
+<wireshark:page-header page-title="OUI Lookup Tool">
 <wireshark:top-navbar>
 
 <script type="text/javascript" src="manuf.js"></script>
 <script type="text/javascript">
 <!--
+    var hexChars = "0123456789abcdef";
+    var ouiChars = hexChars + ":-.";
+
+    function getMacVal(rawVal) {
+	var rawLower = rawVal.toLowerCase();
+	var macVal = "";
+
+	for (var i = 0; i < rawLower.length; i++) {
+	    // Valid OUI?
+	    if (ouiChars.indexOf(rawLower[i]) < 0) {
+		return "";
+	    }
+
+	    if (hexChars.indexOf(rawLower[i]) >= 0) {
+		macVal += rawLower[i];
+	    }
+	}
+	return macVal;
+    }
+
+    function matchMac(macVal) {
+	var ret = new Array();
+	if (macVal.length < 1) {
+	    return ret;
+	}
+	for (var i in oui) {
+	    maskLen = oui[i]["mask"] / 4;
+	    if (macVal.length < maskLen) {
+		maskLen = macVal.length;
+	    }
+	    if (macVal.substr(0, maskLen) == oui[i]["pfx"].substr(0, maskLen)) {
+		ret.concat(oui[i]);
+	    }
+	}
+	return ret;
+    }
+
+    function matchDesc(rawMatch) {
+	var ret = new Array();
+	var lowerMatch = rawMatch.toLowerCase();
+	if (lowerMatch.length < 1) {
+	    return ret;
+	}
+	for (var i in oui) {
+	    lowerDesc = oui[i]["desc"].toLowerCase();
+	    if (lowerDesc.indexOf(lowerMatch) >= 0) {
+		ret.concat(oui[i]);
+	    }
+	}
+	return ret;
+    }
+
     function lookup() {
         var ffentry = document.getElementById("ffentry");
         var matches = document.getElementById("matches");
+	var matchArray = new Array();
         var matchContent = "";
-        field.style.backgroundColor = statusColor["valid"];
+	var line = "";
+        // field.style.backgroundColor = statusColor["valid"];
+	
+	matchLines = ffentry.value.split("\n");
+	for each (line in matchLines) {
+	    line = line.replace("/^\s*/", "");
+	    line = line.replace("/\s*$/", "");
+	    if (line.length < 1) {
+		continue;
+	    }
+	    macVal = getMacVal(line);
+	    if (macVal.length > 0) {
+		matchArray.concat(matchMac(macVal));
+	    } else {
+		matchArray.concat(matchDesc(line));
+	    }
+	}
 
-        matchContent += ffentry.value();
-
+	matchContent = matchArray.length + " matches";
         matches.innerHTML = matchContent;
     }
 
@@ -29,7 +97,8 @@
 
 <form method="POST">
 <h4>OUI search:</h4>
-<input type="text" size="10" id="ffentry" onkeyup="lookup()" onfocus="lookup()">
+<textarea rows="10" cols="80" id="ffentry" onkeyup="lookup()" onfocus="lookup()">
+</textarea>
 <input type="button" value="Find" onclick="lookup()">
 </form>
 
