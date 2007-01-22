@@ -7,6 +7,8 @@ INC_FILES=\
 	tnt-random728x90.inc	\
 	training160x600.inc	\
 	training728x90.inc	\
+	why-mca160x600.inc	\
+	why-mca728x90.inc	\
 	tntnames.js		\
 	index.html
 
