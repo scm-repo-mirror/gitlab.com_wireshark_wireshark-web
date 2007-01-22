@@ -18,6 +18,7 @@
           <li>Works with Wireshark, Kismet, many others
           <li>Full 802.11 headers
           <li>Management, beacon, and data frames
+	  <li><b>Portable and simple</b>
 	</ul>
       </td>
       <td align="right">
