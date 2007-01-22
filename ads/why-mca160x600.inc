@@ -8,10 +8,13 @@
   <tbody>
     <tr>
       <td>
-        <b style="font-size: 68px;">Why</b>
+        <b style="font-size: 50px;">Why</b>
         <img alt="MCA" src="/ads/mca-small-trans.gif" border="0" />
-        <b style="font-size: 68px;">?</b>
+        <b style="font-size: 50px;">?</b>
       </td>
+    </tr>
+    <tr>
+      <td align="center">The AirPcap MCA USB 2.0 Wi-Fi Multi-Channel Aggregator</td>
     </tr>
     <tr>
       <td>
