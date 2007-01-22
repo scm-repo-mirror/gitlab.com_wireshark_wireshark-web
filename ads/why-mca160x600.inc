@@ -14,7 +14,7 @@
       </td>
     </tr>
     <tr>
-      <td align="center">The AirPcap MCA USB 2.0 Wi-Fi Multi-Channel Aggregator</td>
+      <td align="center">The AirPcap MCA<br>USB 2.0 Wi-Fi<br>Multi-Channel Aggregator</td>
     </tr>
     <tr>
       <td>
