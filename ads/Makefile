@@ -10,6 +10,7 @@ INC_FILES=\
 	why-mca160x600.inc	\
 	why-mca728x90.inc	\
 	tntnames.js		\
+	mca-small-trans.gif	\
 	index.html
 
 

@@ -9,11 +9,11 @@
     <tr>
       <td>
         <b style="font-size: 68px;">Why</b>
-        <img alt="MCA" src="mca-small-trans.gif" border="0" />
+        <img alt="MCA" src="/ads/mca-small-trans.gif" border="0" />
         <b style="font-size: 68px;">?</b>
       </td>
       <td>
-        <ul style="font-size: 11px;">
+        <ul style="font-size: 12px;">
           <li>3 channels, no hopping
           <li>Works with Wireshark, Kismet, many others
           <li>Full 802.11 headers

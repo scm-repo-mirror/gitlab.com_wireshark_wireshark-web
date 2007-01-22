@@ -9,7 +9,7 @@
     <tr>
       <td>
         <b style="font-size: 68px;">Why</b>
-        <img alt="MCA" src="mca-small-trans.gif" border="0" />
+        <img alt="MCA" src="/ads/mca-small-trans.gif" border="0" />
         <b style="font-size: 68px;">?</b>
       </td>
     </tr>
