@@ -1,7 +1,7 @@
 #include "pageparts.wml"
 # $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
 
-<wireshark:page-header title="Display Filter Reference: ACN">
+<wireshark:page-header title="Display Filter Reference: Architecture for Control Networks">
 <wireshark:top-navbar>
 
 <table><tr>
@@ -9,10 +9,10 @@
 <wireshark:left-navbar>
   <td valign="top">
     <div class="centerbox_first">
-      <div id="boxheader">Display Filter Reference: ACN</div>
+      <div id="boxheader">Display Filter Reference: Architecture for Control Networks</div>
 
 <div><b>Protocol field name:</b> acn</div>
-<div><b>Versions:</b> 0.10.0 to 0.10.3, 0.10.4 to 0.99.4</div>
+<div><b>Versions:</b> 0.10.0 to 0.10.3, 0.10.4 to 0.99.5</div>
 
 <href name="Back to Display Filter Reference" url="../"><p>
 
@@ -26,360 +26,745 @@
 </tr>
 
 <tr>
+  <td>acn.acn_reciprocal_channel</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reciprocal Sequence Number</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.acn_refuse_code</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Refuse Code</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.association</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Association</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.channel_number</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Channel Number</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.cid</td>
+  <td>Unknown</td>
+  <td>CID</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.client_protocol_id</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Client Protocol ID</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_address</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Address</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_address_data_pairs</td>
+  <td>Byte array</td>
+  <td>Address-Data Pairs</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_adt</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Address and Data Type</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_adt_a</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Size</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_adt_d</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Data Type</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_adt_r</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Relative</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_adt_v</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Virtual</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_adt_x</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_data</td>
+  <td>Byte array</td>
+  <td>Data</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_data16</td>
+  <td>Signed 16-bit integer</td>
+  <td>Addr</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_data24</td>
+  <td>Signed 24-bit integer</td>
+  <td>Addr</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_data32</td>
+  <td>Signed 32-bit integer</td>
+  <td>Addr</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_data8</td>
+  <td>Signed 8-bit integer</td>
+  <td>Addr</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_reason_code</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reason Code</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmp_vector</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>DMP Vector</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmx.priority</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Priority</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmx.seq_number</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Seq No</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmx.source_name</td>
+  <td>String</td>
+  <td>Source</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmx.universe</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Universe</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.dmx_vector</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Vector</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.expiry</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Expiry</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.first_member_to_ack</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>First Member to ACK</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.first_missed_sequence</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>First Missed Sequence</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.ip_address_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.ipv4</td>
+  <td>IPv4 address</td>
+  <td>IPV4</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.ipv6</td>
+  <td>IPv6 address</td>
+  <td>IPV6</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.last_member_to_ack</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Last Member to ACK</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.last_missed_sequence</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Last Missed Sequence</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.mak_threshold</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>MAK Threshold</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.member_id</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Member ID</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.nak_holdoff</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>NAK holdoff (ms)</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.nak_max_wait</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>NAK Max Wait (ms)</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.nak_modulus</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>NAK Modulus</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.nak_outbound_flag</td>
+  <td>Boolean</td>
+  <td>NAK Outbound Flag</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.oldest_available_wrapper</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Oldest Available Wrapper</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.packet_identifier</td>
+  <td>String</td>
+  <td>Packet Identifier</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
   <td>acn.pdu</td>
   <td>None</td>
-  <td>ACN PDU</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>PDU</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.data</td>
   <td>None</td>
   <td>Data</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.des</td>
   <td>Unsigned 8-bit integer</td>
   <td>des</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.destination_cid</td>
   <td>Byte array</td>
   <td>Destination CID</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.destination_ps</td>
   <td>Unsigned 16-bit integer</td>
   <td>Destination PS</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.ext_length_16</td>
   <td>Unsigned 16-bit integer</td>
   <td>Ext Length 16bit</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.ext_length_32</td>
   <td>Unsigned 32-bit integer</td>
   <td>Ext Length 32bit</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.pdu.flag_d</td>
+  <td>Boolean</td>
+  <td>Data</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.pdu.flag_h</td>
+  <td>Boolean</td>
+  <td>Header</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.pdu.flag_l</td>
+  <td>Boolean</td>
+  <td>Length</td>
+  <td>0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.flag_p</td>
   <td>Unsigned 8-bit integer</td>
   <td>P</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.flag_res</td>
   <td>Unsigned 8-bit integer</td>
   <td>res</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.flag_t</td>
   <td>Unsigned 8-bit integer</td>
   <td>T</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.pdu.flag_v</td>
+  <td>Boolean</td>
+  <td>Vector</td>
+  <td>0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.flag_z</td>
   <td>Unsigned 8-bit integer</td>
   <td>Z</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.flags</td>
   <td>Unsigned 8-bit integer</td>
   <td>Flags</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.length</td>
   <td>Unsigned 8-bit integer</td>
   <td>Length</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.padding</td>
   <td>Unsigned 8-bit integer</td>
   <td>Padding</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.protocol</td>
   <td>Unsigned 16-bit integer</td>
   <td>Protocol</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.source_cid</td>
   <td>Byte array</td>
   <td>Source CID</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.source_ps</td>
   <td>Unsigned 16-bit integer</td>
   <td>Source PS</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.src</td>
   <td>Unsigned 8-bit integer</td>
   <td>src</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.type</td>
   <td>Unsigned 16-bit integer</td>
   <td>Type</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.type_dmp</td>
   <td>Unsigned 16-bit integer</td>
   <td>DMP Type</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.type_sdt</td>
   <td>Unsigned 16-bit integer</td>
   <td>SDT Type</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.pdu.unknown_data</td>
   <td>Byte array</td>
   <td>Unknown Data</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.port</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Port</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.postamble_size</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Size of postamble</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.preamble_size</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Size of preamble</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.protocol_id</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Protocol ID</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.reason_code</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reason Code</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.reliable_sequence_number</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Reliable Sequence Number</td>
+  <td>0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.ack_threshold</td>
   <td>Unsigned 16-bit integer</td>
   <td>SDT ACK threshold</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.downstream_address_type</td>
   <td>Unsigned 8-bit integer</td>
   <td>SDT Downstream address type</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.downstream_ipv4_address</td>
   <td>IPv4 address</td>
   <td>SDT Donwstream IPv4 Address</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.downstream_ipv6_address</td>
   <td>IPv6 address</td>
   <td>SDT Donwstream IPv6 Address</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.downstream_port</td>
   <td>Unsigned 16-bit integer</td>
   <td>SDT Donwstream Port</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.flag_d</td>
   <td>Unsigned 8-bit integer</td>
   <td>D</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.flag_l</td>
   <td>Unsigned 8-bit integer</td>
   <td>L</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.flag_u</td>
   <td>Unsigned 8-bit integer</td>
   <td>U</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.flags</td>
   <td>Unsigned 8-bit integer</td>
   <td>SDT Flags</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.last_rel_seq</td>
   <td>Unsigned 32-bit integer</td>
   <td>SDT Last reliable seq nr</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.last_rel_wrapper</td>
   <td>Unsigned 32-bit integer</td>
   <td>SDT Last reliable Wrapper</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.leader_cid</td>
   <td>Byte array</td>
   <td>SDT Leader CID</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.max_nak_wait_time</td>
   <td>Unsigned 16-bit integer</td>
   <td>SDT Max. NAK wait time</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.member_cid</td>
   <td>Byte array</td>
   <td>SDT Memebr CID</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.mid</td>
   <td>Unsigned 16-bit integer</td>
   <td>SDT Member ID</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.nak_holdoff_interval</td>
   <td>Unsigned 16-bit integer</td>
   <td>SDT NAK holdoff interval</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.nak_modulus</td>
   <td>Unsigned 16-bit integer</td>
   <td>SDT NAK modulus</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.new_rel_seq</td>
   <td>Unsigned 32-bit integer</td>
   <td>SDT reliable seq nr to continue with</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.nr_lost_wrappers</td>
   <td>Unsigned 32-bit integer</td>
   <td>SDT Nr of lost Wrappers</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.refuse_code</td>
   <td>Unsigned 16-bit integer</td>
   <td>SDT Refuse code</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.rel_seq_nr</td>
   <td>Unsigned 32-bit integer</td>
   <td>SDT Rel Seq Nr</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.session_exp_time</td>
   <td>Unsigned 16-bit integer</td>
   <td>SDT Session expire time</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.session_nr</td>
   <td>Unsigned 16-bit integer</td>
   <td>SDT Session Nr</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.tot_seq_nr</td>
   <td>Unsigned 32-bit integer</td>
   <td>SDT Total Sequence Nr</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.unavailable_wrappers</td>
   <td>Unsigned 32-bit integer</td>
   <td>SDT Unavailable Wrappers</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.upstream_address_type</td>
   <td>Unsigned 8-bit integer</td>
   <td>SDT Upstream address type</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.upstream_ipv4_address</td>
   <td>IPv4 address</td>
   <td>SDT Upstream IPv4 Address</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.upstream_ipv6_address</td>
   <td>IPv6 address</td>
   <td>SDT Upstream IPv6 Address</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>acn.sdt.upstream_port</td>
   <td>Unsigned 16-bit integer</td>
   <td>SDT Upstream Port</td>
-  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.4</td>
+  <td>0.10.0 to 0.10.3, 0.10.4 to 0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.sdt_vector</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>STD Vector</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.session_count</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Session Count</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>acn.total_sequence_number</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Total Sequence Number</td>
+  <td>0.99.5</td>
 </tr>
 
 </table>

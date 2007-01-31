@@ -12,7 +12,7 @@
       <div id="boxheader">Display Filter Reference: IEEE 802.11 Radiotap Capture header</div>
 
 <div><b>Protocol field name:</b> radiotap</div>
-<div><b>Versions:</b> 0.10.1 to 0.99.4</div>
+<div><b>Versions:</b> 0.10.1 to 0.99.5</div>
 
 <href name="Back to Display Filter Reference" url="../"><p>
 
@@ -29,7 +29,7 @@
   <td>radiotap.antenna</td>
   <td>Unsigned 32-bit integer</td>
   <td>Antenna</td>
-  <td>0.10.1 to 0.99.4</td>
+  <td>0.10.1 to 0.99.5</td>
 </tr>
 
 <tr>
@@ -47,276 +47,311 @@
 </tr>
 
 <tr>
+  <td>radiotap.channel</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Channel</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
   <td>radiotap.channel.flags</td>
   <td>Unsigned 16-bit integer</td>
   <td>Channel type</td>
-  <td>0.10.1 to 0.99.4</td>
+  <td>0.10.1 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.channel.freq</td>
   <td>Unsigned 32-bit integer</td>
   <td>Channel frequency</td>
-  <td>0.10.1 to 0.99.4</td>
+  <td>0.10.1 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.datarate</td>
   <td>Unsigned 32-bit integer</td>
   <td>Data rate</td>
-  <td>0.10.1 to 0.99.4</td>
+  <td>0.10.1 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.db_antnoise</td>
   <td>Unsigned 32-bit integer</td>
   <td>SSI Noise (dB)</td>
-  <td>0.10.13 to 0.99.4</td>
+  <td>0.10.13 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.db_antsignal</td>
   <td>Unsigned 32-bit integer</td>
   <td>SSI Signal (dB)</td>
-  <td>0.10.13 to 0.99.4</td>
+  <td>0.10.13 to 0.99.5</td>
+</tr>
+
+<tr>
+  <td>radiotap.db_txattenuation</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Transmit attenuation (dB)</td>
+  <td>0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.dbm_antnoise</td>
   <td>Signed 32-bit integer</td>
   <td>SSI Noise (dBm)</td>
-  <td>0.10.13 to 0.99.4</td>
+  <td>0.10.13 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.dbm_antsignal</td>
   <td>Signed 32-bit integer</td>
   <td>SSI Signal (dBm)</td>
-  <td>0.10.13 to 0.99.4</td>
+  <td>0.10.13 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.fcs</td>
   <td>Unsigned 32-bit integer</td>
   <td>802.11 FCS</td>
-  <td>0.99.3 to 0.99.4</td>
+  <td>0.99.3 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.fcs_bad</td>
   <td>Boolean</td>
   <td>Bad FCS</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
+</tr>
+
+<tr>
+  <td>radiotap.fhss.hopset</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>FHSS Hop Set</td>
+  <td>0.99.5</td>
+</tr>
+
+<tr>
+  <td>radiotap.fhss.pattern</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>FHSS Pattern</td>
+  <td>0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.flags</td>
   <td>Unsigned 8-bit integer</td>
   <td>Flags</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.flags.cfp</td>
   <td>Boolean</td>
   <td>CFP</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.flags.datapad</td>
   <td>Boolean</td>
   <td>Data Pad</td>
-  <td>0.99.0 to 0.99.4</td>
+  <td>0.99.0 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.flags.fcs</td>
   <td>Boolean</td>
   <td>FCS at end</td>
-  <td>0.99.0 to 0.99.4</td>
+  <td>0.99.0 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.flags.frag</td>
   <td>Boolean</td>
   <td>Fragmentation</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.flags.preamble</td>
   <td>Boolean</td>
   <td>Preamble</td>
-  <td>0.10.1 to 0.99.4</td>
+  <td>0.10.1 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.flags.wep</td>
   <td>Boolean</td>
   <td>WEP</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.length</td>
   <td>Unsigned 16-bit integer</td>
   <td>Header length</td>
-  <td>0.10.1 to 0.99.4</td>
+  <td>0.10.1 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.mactime</td>
   <td>Unsigned 64-bit integer</td>
   <td>MAC timestamp</td>
-  <td>0.10.1 to 0.99.4</td>
+  <td>0.10.1 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.pad</td>
   <td>Unsigned 8-bit integer</td>
   <td>Header pad</td>
-  <td>0.10.12 to 0.99.4</td>
+  <td>0.10.12 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present</td>
   <td>Unsigned 32-bit integer</td>
   <td>Present flags</td>
-  <td>0.10.12 to 0.99.4</td>
+  <td>0.10.12 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.antenna</td>
   <td>Boolean</td>
   <td>Antenna</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.channel</td>
   <td>Boolean</td>
   <td>Channel</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.db_antnoise</td>
   <td>Boolean</td>
   <td>DB Antenna Noise</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.db_antsignal</td>
   <td>Boolean</td>
   <td>DB Antenna Signal</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.db_tx_attenuation</td>
   <td>Boolean</td>
   <td>DB TX Attenuation</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.dbm_antnoise</td>
   <td>Boolean</td>
   <td>DBM Antenna Noise</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.dbm_antsignal</td>
   <td>Boolean</td>
   <td>DBM Antenna Signal</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.dbm_tx_attenuation</td>
   <td>Boolean</td>
   <td>DBM TX Attenuation</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.ext</td>
   <td>Boolean</td>
   <td>Ext</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.fcs</td>
   <td>Boolean</td>
   <td>FCS in header</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.fhss</td>
   <td>Boolean</td>
   <td>FHSS</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.flags</td>
   <td>Boolean</td>
   <td>Flags</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.lock_quality</td>
   <td>Boolean</td>
   <td>Lock Quality</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.rate</td>
   <td>Boolean</td>
   <td>Rate</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.tsft</td>
   <td>Boolean</td>
   <td>TSFT</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.present.tx_attenuation</td>
   <td>Boolean</td>
   <td>TX Attenuation</td>
-  <td>0.99.4</td>
+  <td>0.99.4 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.quality</td>
   <td>Unsigned 16-bit integer</td>
   <td>Signal Quality</td>
-  <td>0.99.3 to 0.99.4</td>
+  <td>0.99.3 to 0.99.5</td>
+</tr>
+
+<tr>
+  <td>radiotap.txattenuation</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Transmit attenuation</td>
+  <td>0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.txpower</td>
   <td>Signed 32-bit integer</td>
   <td>Transmit power</td>
-  <td>0.10.1 to 0.99.4</td>
+  <td>0.10.1 to 0.99.5</td>
 </tr>
 
 <tr>
   <td>radiotap.version</td>
   <td>Unsigned 8-bit integer</td>
   <td>Header revision</td>
-  <td>0.10.1 to 0.99.4</td>
+  <td>0.10.1 to 0.99.5</td>
 </tr>
 
 </table>
