@@ -6,6 +6,8 @@
 BASEDIR=`dirname $0`
 RELNOTE=release-notes.html
 
+make $RELNOTE || exit 1
+
 if [ ! -s $RELNOTE ] ; then
     echo "Can't find $RELNOTE (or it's empty)"
     exit 1

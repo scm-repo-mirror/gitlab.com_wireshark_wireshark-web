@@ -8,7 +8,7 @@
   <td valign="top">
         <div class="centerbox_first">
 
-<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id720650"></a>Wireshark 0.99.5 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id720685">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id720862">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id720953">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id720963">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id720972">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id721003">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
+<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id720650"></a>Wireshark 0.99.5 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id720685">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id720934">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id721024">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id721034">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id721044">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id721074">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
       Wireshark is the world's most popular network protocol analyzer.  It
       is used for troubleshooting, analysis, development, and education.
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatsNew"></a>What's New</h2></div></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720685"></a>Bug Fixes</h3></div></div></div><p>
@@ -17,26 +17,24 @@
       <a href="http://www.wireshark.org/security/wnpa-sec-2007-01.html" target="_top">security advisory</a> for details and a workaround.
 
       </p><div class="itemizedlist"><ul type="disc"><li><p>
-	  The TCP dissector could hang or crash while reassembling HTTP packets.
-	  
-	  
-	  Versions affected: 0.99.2 to 0.99.4
-        </p></li><li><p>
-	  The HTTP dissector could crash.
-	  
-	  
-	  Versions affected: 0.99.3 to 0.99.4
-        </p></li><li><p>
-	  On some systems, the IEEE 802.11 dissector could crash.
-	  
-	  
-	  Versions affected: 0.10.14 to 0.99.4
-        </p></li><li><p>
-	  On some systems, the LLT dissector could crash.
-	  
-	  
-	  Versions affected: 0.99.3 to 0.99.4
-        </p></li></ul></div><p>
+	    The TCP dissector could hang or crash while reassembling HTTP packets.
+	    
+	    (Bug <a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1200" target="_top">1200</a>
+          </p><p>Versions affected: 0.99.2 to 0.99.4</p><p>
+            <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-0459" target="_top">CVE-2007-0459</a>
+          </p></li><li><p>
+            The HTTP dissector could crash.
+          </p><p>Versions affected: 0.99.3 to 0.99.4</p><p>
+            <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-0458" target="_top">CVE-2007-0458</a>
+          </p></li><li><p>
+	    On some systems, the IEEE 802.11 dissector could crash.
+          </p><p>Versions affected: 0.10.14 to 0.99.4</p><p>
+            <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-0457" target="_top">CVE-2007-0457</a>
+          </p></li><li><p>
+            On some systems, the LLT dissector could crash.
+          </p><p>Versions affected: 0.99.3 to 0.99.4</p><p>
+            <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-0456" target="_top">CVE-2007-0456</a>
+          </p></li></ul></div><p>
 
     </p><p>
 
@@ -75,8 +73,11 @@
 	  On some Windows systems Wireshark could take a long time to start up.
 	</p></li><li><p>
 	  Malformed UDLD packets could cause an exception.
-	</p></li></ul></div><p>
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720862"></a>New and Updated Features</h3></div></div></div><p>
+	</p></li><li><p>
+          The ISUP statistics report could overflow a buffer and crash when
+          displaying IPv6 addresses.
+        </p></li></ul></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720934"></a>New and Updated Features</h3></div></div></div><p>
       The following features are new (or have been significantly updated)
       since the last release:
       </p><div class="itemizedlist"><ul type="disc"><li><p>
@@ -112,7 +113,7 @@
         ASN.1 BER-encoded files can now be dissected according to a
         user-specified syntax.
         </p></li></ul></div><p>
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720953"></a>New Protocol Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721024"></a>New Protocol Support</h3></div></div></div><p>
 
 DMP,
 Homeplug (INT51X1),
@@ -123,7 +124,7 @@ RGMP,
 Roofnet,
 STUN v2
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720963"></a>Updated Protocol Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721034"></a>Updated Protocol Support</h3></div></div></div><p>
 
 2dparityfec,
 ACN,
@@ -228,7 +229,7 @@ XML,
 XOT,
 YMSG
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720972"></a>New and Updated Capture File Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721044"></a>New and Updated Capture File Support</h3></div></div></div><p>
 
 Catapult DCT2000, Netttl, Windows Sniffer / NetXray
 
@@ -236,7 +237,7 @@ Catapult DCT2000, Netttl, Windows Sniffer / NetXray
       Wireshark source code and installation packages are available from
       the <a href="http://www.wireshark.org/download.html" target="_top">download
       page</a> on the main web site.
-    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721003"></a>Vendor-supplied Packages</h3></div></div></div><p>
+    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721074"></a>Vendor-supplied Packages</h3></div></div></div><p>
 	Most Linux and Unix vendors supply their own Wireshark packages.
 	You can usually install or upgrade Wireshark using the package management
 	system specific to that platform.  A list of third-party packages
