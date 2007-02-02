@@ -14,13 +14,14 @@ import sys
 import re
 import urllib
 
-pat = '(.+)\s+<(.+\[AT].+)>'
 maxlen = 0
-authors = []	# Too bad dictionaries don't preserve sequence order
-url_pre = 'http://anonsvn.wireshark.org/wireshark/releases'
+svn_url = 'http://anonsvn.wireshark.org/wireshark/'
 
-try:
-    authfile = urllib.urlopen(url_pre + '/wireshark-' + sys.argv[1] + '/AUTHORS')
+def try_url(url):
+    authors = []	# Too bad dictionaries don't preserve sequence order
+    global maxlen
+    pat = '(.+)\s+<(.+\[AT].+)>'
+    authfile = urllib.urlopen(url)
     for line in authfile.readlines():
        m = re.match(pat, line)
        if m != None:
@@ -28,36 +29,44 @@ try:
            authors.append(m.group(1))
            authors.append(m.group(2))
     authfile.close()
-
-    authors.reverse()
-    maxlen = maxlen
-    fmt_str = '    %%-%ds    &lt;%%s&gt;' % (maxlen)
-
-    print '''
-    Original Author
-    -------- ------'''
-
-    name = authors.pop()
-    addr = authors.pop()
-    print fmt_str % (name, addr)
-
-    print '''
-    Contributors
-    ------------'''
+    return authors
 
 
-    while len(authors) > 1:
-        name = authors.pop()
-        name = name.strip()
-        addr = authors.pop()
-        print fmt_str % (name, addr)
+authors = try_url(svn_url + 'releases/wireshark-' + sys.argv[1] + '/AUTHORS')
 
-except:
+if len(authors) < 300:
+    authors = try_url(svn_url + 'trunk-' + sys.argv[1] + '/AUTHORS')
+
+if len(authors) < 300:
     print >>sys.stderr, '''\
+
 Usage: %s <version>
 
 Where <version> is a valid wireshark version under 
 %s
-    ''' % (sys.argv[0], url_pre)
+    ''' % (sys.argv[0], svn_url)
+    sys.exit(1)
 
+authors.reverse()
+maxlen = maxlen
+fmt_str = '    %%-%ds    &lt;%%s&gt;' % (maxlen)
+
+print '''
+    Original Author
+    -------- ------'''
+
+name = authors.pop()
+addr = authors.pop()
+print fmt_str % (name, addr)
+
+print '''
+    Contributors
+    ------------'''
+
+
+while len(authors) > 1:
+    name = authors.pop()
+    name = name.strip()
+    addr = authors.pop()
+    print fmt_str % (name, addr)
 
