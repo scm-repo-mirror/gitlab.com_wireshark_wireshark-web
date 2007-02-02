@@ -49,11 +49,16 @@
 </define-tag>;;;wireshark:top-navbar
 
 <define-tag wireshark:left-navbar>
+<preserve getit-url>
+<if <var-exists getit-url />
+  <return />
+  <set-var getit-url="/download.html" />
+/>
   <td valign="top">
     <div class="leftmenu_first">
       <div class="menuheader_first">Get It</div>
 	<div id="releasebox">
-        <href url="/download.html" image="/image/wsiconinst80.png"
+        <href url="<get-var getit-url>" image="/image/wsiconinst80.png"
           name="Get <wireshark:stable-version>"><br>
         Latest: <wireshark:stable-version>
         </div>
@@ -79,6 +84,7 @@
     </div>
 -->
   </td>
+<restore getit-url>
 </define-tag>;;;wireshark:left-navbar
 
 #AirPcap static 160x600
