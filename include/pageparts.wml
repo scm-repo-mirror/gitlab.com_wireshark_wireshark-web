@@ -2,6 +2,7 @@
 # $Id: stdpage.wml,v 1.1.1.1 2004/03/07 20:10:54 gerald Exp $
 
 #use wml::std::href
+#include "versions.wml"
 
 <define-tag wireshark:page-header>
 <preserve page-title>
@@ -51,8 +52,8 @@
   <td valign="top">
     <div class="leftmenu_first">
       <div class="menuheader_first">Get It</div>
-        <href url="/download.html" name="Download"><p>
-	<href url="/download.html" image="/image/wsiconinst80.png" hint="Download">
+	<href url="/download.html" image="/image/wsiconinst80.png" hint="Download"><br>
+	<href url="/download.html" name="<wireshark:stable-version" style="text-align: center;">
       <div class="menuheader">Get Help</div>
         <span id="search_button" onClick="toggleSearch();" onmouseover="this.style.cursor='default'"></span>
         <href url="/faq.html" name="FAQs"><p>
