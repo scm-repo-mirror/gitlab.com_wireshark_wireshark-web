@@ -945,7 +945,7 @@ I can set a display filter just fine; why don't capture filters work?
 answer("""
 Capture filters currently use a different syntax than display filters.  Here's
 the corresponding section from the
-<a href="/docs/man-pages/wireshark.1.html">wireshark(1)</a>
+<a href="/docs/man-pages/wireshark.html">wireshark(1)</a>
  man page:<p>
 
 "Display filters in Wireshark are very powerful; more fields are filterable
