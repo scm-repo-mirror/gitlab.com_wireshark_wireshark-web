@@ -20,7 +20,6 @@ SUBDIRS=\
 	ads		\
 	css		\
 	docs		\
-	docs/dfref	\
 	docs/man-pages	\
 	docs/relnotes	\
 	image		\
@@ -31,6 +30,7 @@ SUBDIRS=\
 	tools		\
 	templates	\
 	university	\
+	docs/dfref	\
 
 RSYNC_DIRS=\
 	docroot		\
