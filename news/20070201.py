@@ -4,7 +4,7 @@ headline = "Wireshark 0.99.5 Released"
 
 article = '''\
 
-Wireshark 0.99.4 has been released.  Security-related vulnerabilities in
+Wireshark 0.99.5 has been released.  Security-related vulnerabilities in
 the TCP, HTTP, IEEE 802.11, and LLT dissectors have been fixed.  See the
 <href url="../security/wnpa-sec-2007-01.html" name="advisory"> for
 details.<p>
