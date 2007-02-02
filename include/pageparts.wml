@@ -6,7 +6,7 @@
 
 <define-tag wireshark:page-header>
 <preserve page-title>
-<set-var %attributes>
+<set-var <attributes-extract page-title %attributes>>
 <if <var-exists page-title />
   <return />
   <set-var page-title="The World's Most Popular Network Protocol Analyzer" />
@@ -23,7 +23,7 @@
   </style>
 </head>
 
-<body <attributes-extract %attributes> onload="init();">
+<body onload="init();">
 
 <script type="text/javascript" src="/js/common.js"></script>
 
@@ -50,6 +50,7 @@
 
 <define-tag wireshark:left-navbar>
 <preserve getit-url>
+<set-var <attributes-extract getit-url %attributes>>
 <if <var-exists getit-url />
   <return />
   <set-var getit-url="/download.html" />
@@ -200,7 +201,7 @@
 
 <define-tag wireshark:self-link whitespace=delete>
 <preserve url>
-<set-var %attributes>
+<set-var <attributes-extract url %attributes>>
 <a href="<get-var url>"><get-var url></a>
 <restore url>
 </define-tag>;;;wireshark:self-link
