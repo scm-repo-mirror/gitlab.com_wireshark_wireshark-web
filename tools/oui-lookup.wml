@@ -7,6 +7,8 @@
 <!--
     var hexChars = "0123456789abcdef";
     var ouiChars = hexChars + ":-.";
+    var matchCount = 0;
+    var maxCount = 100;
 
     function getMacVal(rawVal) {
 	var rawLower = rawVal.toLowerCase();
@@ -25,63 +27,74 @@
 	return macVal;
     }
 
-    function matchMac(macVal) {
-	var ret = new Array();
-	if (macVal.length < 1) {
-	    return ret;
-	}
-	for (var i in oui) {
-	    maskLen = oui[i]["mask"] / 4;
-	    if (macVal.length < maskLen) {
-		maskLen = macVal.length;
-	    }
-	    if (macVal.substr(0, maskLen) == oui[i]["pfx"].substr(0, maskLen)) {
-		ret.concat(oui[i]);
-	    }
-	}
-	return ret;
-    }
+    function matchMac(macVal, pfx, mask) {
+	var maskLen = mask / 4;
 
-    function matchDesc(rawMatch) {
-	var ret = new Array();
-	var lowerMatch = rawMatch.toLowerCase();
-	if (lowerMatch.length < 1) {
-	    return ret;
+	if (macVal.length < 1) {
+	    return 0;
 	}
-	for (var i in oui) {
-	    lowerDesc = oui[i]["desc"].toLowerCase();
-	    if (lowerDesc.indexOf(lowerMatch) >= 0) {
-		ret.concat(oui[i]);
+	if (macVal.length > maskLen) {
+	    return 0;
+	}
+	if (macVal.length < maskLen) {
+	    maskLen = macVal.length;
+	}
+
+	for (i = 0 ; i < maskLen; i++) {
+	    if (macVal.charAt(i) != pfx.charAt(i)) {
+		return 0;
 	    }
 	}
-	return ret;
+	return 1;
     }
 
     function lookup() {
         var ffentry = document.getElementById("ffentry");
         var matches = document.getElementById("matches");
-	var matchArray = new Array();
-        var matchContent = "";
+        var matchedContent = "";
 	var line = "";
+	var macFields = new Array();
+	var descFields = new Array();
+	var count = 0;
+	var maxCount = 100;
         // field.style.backgroundColor = statusColor["valid"];
 	
 	matchLines = ffentry.value.split("\n");
 	for each (line in matchLines) {
+	    // Strip whitespace
 	    line = line.replace("/^\s*/", "");
 	    line = line.replace("/\s*$/", "");
 	    if (line.length < 1) {
 		continue;
 	    }
-	    macVal = getMacVal(line);
-	    if (macVal.length > 0) {
-		matchArray.concat(matchMac(macVal));
+	    macTest = getMacVal(line);
+	    if (macTest.length > 0) {
+		macFields.push(macTest);
 	    } else {
-		matchArray.concat(matchDesc(line));
+		descFields.push(new RegExp(line, "i"));
 	    }
 	}
-
-	matchContent = matchArray.length + " matches";
-        matches.innerHTML = matchContent;
+	oui_entries:
+	for each (entry in oui) {
+	    if (count >= maxCount) {
+		break;
+	    }
+	    for each (mac in macFields) {
+		if (matchMac(mac, entry["pfx"], entry["mask"])) {
+		    matchedContent += entry["pfx"] + ' ' + entry["desc"] + '<br>';
+		    count++;
+		    continue oui_entries;
+		}
+	    }
+	    for each (desc in descFields) {
+		if (entry["desc"].match(desc)) {
+		    matchedContent += entry["pfx"] + ' ' + entry["desc"] + '<br>';
+		    count++;
+		    continue oui_entries;
+		}
+	    }
+	}
+        matches.innerHTML = matchedContent;
     }
 
 //-->
@@ -95,18 +108,22 @@
     <div class="centerbox_first">
       <div id="boxheader">OUI Lookup Tool</div>
 
+Example:<br>
+0000.0c<br>
+08:00:20<br>
+01-00-0C-CC-CC-CC<br>
+missouri<br>
+
 <form method="POST">
 <h4>OUI search:</h4>
-<textarea rows="10" cols="80" id="ffentry" onkeyup="lookup()" onfocus="lookup()">
+<textarea rows="10" cols="80" id="ffentry">
 </textarea>
 <input type="button" value="Find" onclick="lookup()">
 </form>
 
-    <div id="matches">
+      <div id="matches">
+      </div>
     </div>
-
-    </div>
-
   </td>
 </tr></table>
 
