@@ -49,8 +49,14 @@
     }
 
     function addSeparators(rawMac) {
-        var re = /([0-9a-f][0-9a-f])([0-9a-f][0-9a-f])/g;
-        return rawMac.replace(re, "$1:$2";
+        var ret = "";
+	for (i = 0; i < rawMac.length; i++) {
+	    ret += rawMac.charAt(i);
+	    if (i % 2 == 1 && i < rawMac.length -1) {
+	        ret += ":";
+	    }
+	}
+	return ret.toUpperCase();
     }
 
     function lookup() {
@@ -99,6 +105,9 @@
 		}
 	    }
 	}
+	if (count < 1) {
+	    matchedContent = "<i>no matches</i>";
+	}
         matches.innerHTML = matchedContent;
     }
 
@@ -113,19 +122,25 @@
     <div class="centerbox_first">
       <div id="boxheader">OUI Lookup Tool</div>
 
-Example:<br>
-0000.0c<br>
-08:00:20<br>
-01-00-0C-CC-CC-CC<br>
-missouri<br>
+      Directions: Type or pasted in a list of OUIs, MAC addresses, or
+      descriptions below.  OUIs and MAC addresses may be colon-, hyphen-, or
+      period-separated.
+      <p>
+
+      Examples:<br>
+      0000.0c<br>
+      08:00:20<br>
+      01-00-0C-CC-CC-CC<br>
+      missouri<br>
 
 <form method="POST">
-<h4>OUI search:</h4>
+<h4>OUI search</h4>
 <textarea rows="10" cols="80" id="ffentry">
 </textarea>
 <input type="button" value="Find" onclick="lookup()">
 </form>
 
+<h4>Results</h4>
       <div id="matches">
       </div>
     </div>
