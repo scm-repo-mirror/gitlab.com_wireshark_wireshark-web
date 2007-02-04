@@ -10,19 +10,32 @@ function randSort(a, b) {
     return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
 }
 
+function liTag(loc, file) {
+    return '<li><a href="' + loc["url"] + file + '">' + loc["name"] + '</a>\n';
+}
+
+
 function fillDownloads() {
-    var dlDiv = document.getElementById("downloads");
-    var dlContent = "";
+    var exeDiv = document.getElementById("winexe");
+    var u3pDiv = document.getElementById("winu3p");
+    var fullDiv = document.getElementById("winfull");
+    var fullContent = "";
+
+    if (locations.length < 1) {
+        return;
+    }
 
     locations.sort(randSort);
 
+    exeDiv.innerHTML = liTag(loc[0], '/wireshark-setup-<wireshark:stable-version>.exe');
+    exeDiv.innerHTML = liTag(loc[0], '/wireshark-<wireshark:stable-version>.u3p');
+
     for (i = 0; i < locations.length; i++) {
-        dlContent += '<li><a href="' + locations[i]["url"] +
-            '">' + locations[i]["name"] + '</a>\n';
+        fullContent += liTag(locations[i], '');
     }
 
-    // dlContent += '<li><href url="http://www.wireshark.org/download/win32/wireshark-setup-<wireshark:stable-version>.exe" name="Main Site (us)">\n';
-    dlDiv.innerHTML = dlContent;
+    // dlContent += '<li><href url="http://www.wireshark.org/download/win32" name="Main Site (us)">\n';
+    fullDiv.innerHTML = dlContent;
 }
 
 init_funcs.push(fillDownloads);
@@ -37,24 +50,42 @@ init_funcs.push(fillDownloads);
       <div id="boxheader">Download A Stable Release (Recommended)</div>
       The current stable release of Wireshark is <wireshark:stable-version>.  You can get it
       at the following locations:<p>
-      <h3>Windows installer</h3>
       <table><tr>
+      <h3>Windows Installer (.exe)</h3>
       <td valign="top">
       <ul class="item_list">
-      <div id="downloads">
+      <div id="winexe">
 
 <li><a href="http://prdownloads.sourceforge.net/wireshark/wireshark-setup-<wireshark:stable-version>.exe">SourceForge.net</a></li>
 
-<li><a href="http://wireshark.osmirror.nl/download/win32/wireshark-setup-<wireshark:stable-version>.exe">OSmirror (nl)</a></li>
+      </div>
+      </ul>
 
-<li><a href="http://wireshark.cs.pu.edu.tw/download/win32/wireshark-setup-<wireshark:stable-version>.exe">Providence University (tw)</a></li>
+      <h3>Windows <a href="http://www.u3.com/">U3</a> Package</h3>
+      <td valign="top">
+      <ul class="item_list">
+      <div id="winu3p">
 
-<li><a href="http://www.winpcap.org/install/bin/wireshark-setup-<wireshark:stable-version>.exe">WinPcap (us)</a></li>
-
-<li><a href="/download/win32/wireshark-setup-<wireshark:stable-version>.exe">Main Site (us)</a></li>
+<li><a href="http://prdownloads.sourceforge.net/wireshark/wireshark-<wireshark:stable-version>.u3p">SourceForge.net</a></li>
 
       </div>
       </ul>
+
+      <h3>Other Download Locations</h3>
+      <td valign="top">
+      <ul class="item_list">
+      <div id="winfull">
+
+<li><a href="http://prdownloads.sourceforge.net/wireshark">Souceforge (many)</a>
+<li><a href="http://wireshark.askapache.com/download/win32/">askApache (us)</a>
+<li><a href="http://wireshark.cs.pu.edu.tw/download/win32/">Providence University (tw)</a>
+<li><a href="http://wireshark.osmirror.nl/download/win32/">OSmirror (nl)</a>
+<li><a href="http://wireshark.dsmirror.nl/download/win32/">DSmirror (nl)</a>
+<li><a href="http://wireshark.zing.org/download/win32/">Zing.org (us)</a>
+
+      </div>
+      </ul>
+
       </td>
       <td align=center valign=top>
       <div id="dlawards">
