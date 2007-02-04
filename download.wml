@@ -28,7 +28,7 @@ function fillDownloads() {
     locations.sort(randSort);
 
     exeDiv.innerHTML = liTag(locations[0], '/wireshark-setup-<wireshark:stable-version>.exe');
-    exeDiv.innerHTML = liTag(locations[0], '/wireshark-<wireshark:stable-version>.u3p');
+    u3pDiv.innerHTML = liTag(locations[0], '/wireshark-<wireshark:stable-version>.u3p');
 
     for (i = 0; i < locations.length; i++) {
         fullContent += liTag(locations[i], '');
