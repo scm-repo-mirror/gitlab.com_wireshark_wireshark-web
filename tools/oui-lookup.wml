@@ -48,6 +48,11 @@
 	return 1;
     }
 
+    function addSeparators(rawMac) {
+        var re = /([0-9a-f][0-9a-f])([0-9a-f][0-9a-f])/g;
+        return rawMac.replace(re, "$1:$2";
+    }
+
     function lookup() {
         var ffentry = document.getElementById("ffentry");
         var matches = document.getElementById("matches");
@@ -58,7 +63,7 @@
 	var count = 0;
 	var maxCount = 100;
         // field.style.backgroundColor = statusColor["valid"];
-	
+
 	matchLines = ffentry.value.split("\n");
 	for each (line in matchLines) {
 	    // Strip whitespace
@@ -81,14 +86,14 @@
 	    }
 	    for each (mac in macFields) {
 		if (matchMac(mac, entry["pfx"], entry["mask"])) {
-		    matchedContent += entry["pfx"] + ' ' + entry["desc"] + '<br>';
+		    matchedContent += addSeparators(entry["pfx"]) + ' ' + entry["desc"] + '<br>';
 		    count++;
 		    continue oui_entries;
 		}
 	    }
 	    for each (desc in descFields) {
 		if (entry["desc"].match(desc)) {
-		    matchedContent += entry["pfx"] + ' ' + entry["desc"] + '<br>';
+		    matchedContent += addSeparators(entry["pfx"]) + ' ' + entry["desc"] + '<br>';
 		    count++;
 		    continue oui_entries;
 		}
