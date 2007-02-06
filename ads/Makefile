@@ -5,6 +5,8 @@ INC_FILES=\
 	airpcap-qa728x90.inc	\
 	tnt-random160x600.inc	\
 	tnt-random728x90.inc	\
+	stop-hopping160x600.inc	\
+	stop-hopping728x90.inc	\
 	training160x600.inc	\
 	training728x90.inc	\
 	why-mca160x600.inc	\
