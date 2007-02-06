@@ -7,8 +7,8 @@
   <caption></caption>
   <tbody>
     <tr>
-      <td>
-        <b style="font-size: 36px;">Stop<br>Hopping.</b>
+      <td align="center">
+        <b style="font-size: 32px;">Stop<br>Hopping.</b>
         <img alt="MCA" src="/ads/mca-small-trans.gif" border="0" />
       </td>
     </tr>

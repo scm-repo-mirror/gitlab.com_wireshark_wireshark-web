@@ -8,8 +8,8 @@
   <tbody>
     <tr>
       <td>
-        <b style="font-size: 36px;">Stop<br>Hopping.</b>
-        <img alt="MCA" src="/ads/mca-small-trans.gif" border="0" />
+        <b style="font-size: 32px;">Stop Hopping.</b><br>
+        <img alt="MCA" src="/ads/mca-small-trans.gif" border="0" style="margin-left: 80px;"/>
       </td>
       <td>
         <ul style="font-size: 12px;">
