@@ -26,9 +26,6 @@ included in the next DAT update.<br>
 <br>
 <i>[ DAT file instructions deleted ]</i><br>
 <br>
-Further information about Extra.DATs can be found at<br>
-<wireshark:self-link url="http://vil.mcafeesecurity.com/vil/systemhelpdocs/extradat.htm">.<br>
-<br>
 Warm Regards,<br>
 <i>[ Name witheld ]</i><br>
 Virus Researcher<br>
