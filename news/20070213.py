@@ -14,6 +14,8 @@ reports.
 
 McAfee has confirmed that this is a false positive:
 <p>
+
+<div class="quote">
 Thank you for submitting your suspicious file. Our Senior Virus Research
 Engineers have examined the file in question and no virus was found.
 
@@ -31,7 +33,6 @@ Warm Regards,
 <i>[ Name witheld ]</i>
 Virus Researcher
 McAfee Avert Labs - Bangalore
-<div class="quote">
 
 </div>
 
