@@ -17,22 +17,22 @@ McAfee has confirmed that this is a false positive:
 
 <div class="quote">
 Thank you for submitting your suspicious file. Our Senior Virus Research
-Engineers have examined the file in question and no virus was found.
-
-Solution -
-
+Engineers have examined the file in question and no virus was found.<br>
+<br>
+Solution -<br>
+<br>
 Attached is an extra.dat with correct detection.  This correction will be
-included in the next DAT update.
-
-<i>[ DAT file instructions deleted ]</i>
-
-Further information about Extra.DATs can be found at
-<selfink url="http://vil.mcafeesecurity.com/vil/systemhelpdocs/extradat.htm">.
-
-Warm Regards,
-<i>[ Name witheld ]</i>
-Virus Researcher
-McAfee Avert Labs - Bangalore
+included in the next DAT update.<br>
+<br>
+<i>[ DAT file instructions deleted ]</i><br>
+<br>
+Further information about Extra.DATs can be found at<br>
+<wireshark:self-link url="http://vil.mcafeesecurity.com/vil/systemhelpdocs/extradat.htm">.<br>
+<br>
+Warm Regards,<br>
+<i>[ Name witheld ]</i><br>
+Virus Researcher<br>
+McAfee Avert Labs - Bangalore<br>
 
 </div>
 
