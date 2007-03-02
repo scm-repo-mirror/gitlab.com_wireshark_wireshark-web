@@ -1,4 +1,4 @@
-<script src="/ads/tntnames.js"></script>
+<script src="http://www.wireshark.org/ads/tntnames.js"></script>
 <script type="text/javascript">
 
 function link(){
