@@ -7,29 +7,26 @@
   <caption></caption>
   <tbody>
     <tr>
-      <td align="center"><b style="font-size: 20px;">Learn to Sniff Problems a Mile Away</b>
+      <td align="center"><b style="font-size: 24px;">Feeling<br>certifialbe?</b>
     </tr>
     <tr>
-      <td align="center"><b style="font-size: 14px;">Wireshark training from the experts at CACE Technologies</b></td>
+      Get
+        Training
+        Knowledge
+        M4d real-world sK1llz
+        Certfification
+      at Wireshark University
     </tr>
     <tr>
-      <td align="center">
-      Classes now forming at the following locations
-      <br><br>
-      <font color="#00009f">January 2007<br>Davis, CA</font>
-      <br><br>
-      <font color="#00009f">February 2007<br>Los Angeles, CA</font>
-    </tr>
-    <tr>
-      <td align="center"><i>Ask about on-site training!</i></td>
+      Self-paced.  Instructor-led.  Your choice.
     </tr>
     <tr>
       <td align="center"><u><font color="#0000FF">Click
         to find out more</font></u></td>
     </tr>
     <tr>
-      <td valign="bottom"><img alt="CACE Logo"
-        src="http://www.winpcap.org/images/cace_logo.gif" border="0" /></td>
+      <td valign="bottom"><img alt="Wireshark University logo"
+        src="http://www.wiresharku.com/images/cace_logo.gif" border="0" /></td>
     </tr>
   </tbody>
 </table>
