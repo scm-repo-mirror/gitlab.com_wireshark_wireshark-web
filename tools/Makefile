@@ -11,7 +11,7 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/tools/
 
 PAGES=\
 	index.html	\
-	helpdesk.html
+	helpdesk.html	\
 	oui-lookup.html
 
 $(PAGES): ../include/pageparts.wml
