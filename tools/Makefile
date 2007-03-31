@@ -1,5 +1,5 @@
 WML=/usr/local/bin/wml
-WMLFLAGS=-I ../include -W 2,-X128
+WMLFLAGS=-I ../include -W 2,-X3242
 
 STAGING_DEST=/web/staging.wireshark.org/docroot/tools/
 
