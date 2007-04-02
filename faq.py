@@ -294,7 +294,7 @@ the word <i>shark</i>.  Exact pronunciation may vary depending on your
 locale (e.g. Arkansas).<p>
 
 It's spelled with a capital <i>W</i>, followed by a lower-case
-<i>ireshark</i>.
+<i>ireshark</i>.  The <i>s</i> is not capitalized.
 """)
 
 question("How much does Wireshark cost?")
