@@ -272,13 +272,30 @@ Subscription information and archives for all of Wireshark's mailing
 lists can be found at %s.  An IRC channel dedicated to Wireshark can
 be found at %s.<p>
 
-Commercial support, training, and development services are available
+Self-paced and instructor-led training is available at 
+<a href="http://www.wiresharku.com">Wireshark University</a>.  A
+certification program will be announced in Q2 2007.<p>
+
+Commercial support and development services are available
 from <a href="http://www.cacetech.com/">CACE Technologies</a>.
 """ % (selflink("http://www.wireshark.org/mailman/listinfo"),
        selflink("irc://irc.freenode.net/wireshark")
        ))
 
+question("What kind of shark is Wireshark?")
+answer("""
+<i>carcharodon photoshopia</i>.
+""")
 
+question("How is Wireshark pronounced, spelled and capitalized?")
+answer("""
+Wireshark is pronounced as the word <i>wire</i> followed immediately by
+the word <i>shark</i>.  Exact pronunciation may vary depending on your
+locale (e.g. Arkansas).<p>
+
+It's spelled with a capital <i>W</i>, followed by a lower-case
+<i>ireshark</i>.
+""")
 
 question("How much does Wireshark cost?")
 answer("""
