@@ -225,14 +225,22 @@ section("General Questions")
 
 question("What is Wireshark?")
 answer("""
-Gerald Combs, the creator of Ethereal&#174;, has initiated
-the Wireshark network protocol analyzer project, a successor to
-Ethereal&#174;.  The Ethereal&#174; core developer team has moved
-with Gerald to the Wireshark project.  It is the world's most popular
-network protocol analyzer.  It has a rich and powerful feature set,
-and runs on most computing platforms including Windows, OS X, and
-Linux. It is freely available as open source, and is released under
-the GNU General Public License.<p>
+Wireshark is the world's most popular network protocol analyzer.  It has
+a rich and powerful feature set and runs on most computing platforms
+including Windows, OS X, and Linux.  Network professionals, security
+experts, developers, and educators around the world use it regularly.
+It is freely available as open source, and is released under the GNU
+General Public License.<p>
+
+It is developed and maintained by a globalteam of protocol experts, and
+it is an example of a
+<a href="http://en.wikipedia.org/wiki/Disruptive_technology">disruptive
+technology</a>.
+
+Wireshark used to be known as Ethereal&#174;.  See the next question
+for details about the name change.  If you're still using Ethereal, it
+is <a href="http://www.ethereal.com/appnotes/enpa-sa-00024.html">strongly
+recommended that you upgrade to Wireshark</a>.<p>
 
 For more information, please see the
 <a href="/about.html">About Wireshark</a>
@@ -241,20 +249,22 @@ page.
 
 question("What's up with the name change?  Is Wireshark a fork?")
 answer("""
-In May of 2006, the original author of Ethereal&#174; went to work for
-CACE Technologies (best known for WinPcap).  Unfortunately, he had to
-leave the Ethereal&#174; trademarks behind.<p>
+In May of 2006, Gerald Combs (the original author of Ethereal&#174;)
+went to work for CACE Technologies (best known for WinPcap).
+Unfortunately, he had to leave the Ethereal&#174; trademarks behind.<p>
 
 This left the project in an awkward position.  The only reasonable way
 to ensure the continued success of the project was to change the name.
 This is how Wireshark was born.<p>
 
-Wireshark is almost (but not quite) a fork. Normally a "fork" of
-an open source project results in two names, web sites, development
-teams, support infrastructures, etc. This is the case with Wireshark
-except for one notable exception -- every member of the core
-development team is now working on Wireshark.  As far as anyone knows,
-there has been no active development on Ethereal since the name change.
+Wireshark is almost (but not quite) a fork.  Normally a "fork" of an
+open source project results in two names, web sites, development teams,
+support infrastructures, etc. This is the case with Wireshark except for
+one notable exception -- every member of the core development team is
+now working on Wireshark.  As far as anyone knows, there has been no
+active development on Ethereal since the name change.  Several parts of
+the Ethereal web site (such as the mailing lists, source code
+repository, and build farm) have gone offline.<p>
 
 More information on the name change can be found here:
 
