@@ -232,7 +232,7 @@ experts, developers, and educators around the world use it regularly.
 It is freely available as open source, and is released under the GNU
 General Public License.<p>
 
-It is developed and maintained by a globalteam of protocol experts, and
+It is developed and maintained by a global team of protocol experts, and
 it is an example of a
 <a href="http://en.wikipedia.org/wiki/Disruptive_technology">disruptive
 technology</a>.
@@ -304,7 +304,8 @@ the word <i>shark</i>.  Exact pronunciation may vary depending on your
 locale (e.g. Arkansas).<p>
 
 It's spelled with a capital <i>W</i>, followed by a lower-case
-<i>ireshark</i>.  The <i>s</i> is not capitalized.
+<i>ireshark</i>.  It is not a CamelCase word, i.e., <i>WireShark</i>.
+is incorrect.
 """)
 
 question("How much does Wireshark cost?")
