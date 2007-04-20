@@ -25,6 +25,8 @@ IMAGE_FILES=\
 	stripes.png		\
 	stripes_blue.png	\
 	top_navbar_bg.png	\
+	wsbadge64.png		\
+	wsbadgebug64.png	\
 	wsiconinst80.png	\
 	wslogoblue100.png	\
 	wslogomedblue50.png	\
