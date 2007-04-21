@@ -12,6 +12,7 @@ IMAGE_FILES=\
 	candygram_fade150.png	\
 	candygram_fade100.png	\
 	cg_fade_bg.png		\
+	dlarrow.png		\
 	front_screen.png	\
 	front_screen_full.png	\
 	logo_banner_bg.png	\
