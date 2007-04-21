@@ -10,8 +10,13 @@ function randSort(a, b) {
     return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
 }
 
-function liTag(loc, file) {
-    return '<li><a href="' + loc["url"] + file + '"><img src="/image/dlarrow.png"> ' + loc["name"] + '</a>\n';
+function liTag(loc, file, showarrow) {
+    var arrowimg = '';
+    if (showarrow) {
+        arrowimg = '<img src="/image/dlarrow.png"> ';
+    }
+    return '<li>' + arrowimg + '<a href="' + loc["url"] + file + '">' +
+        loc["name"] + '</a>\n';
 }
 
 
@@ -27,11 +32,11 @@ function fillDownloads() {
 
     locations.sort(randSort);
 
-    exeDiv.innerHTML = liTag(locations[0], '/wireshark-setup-<wireshark:stable-version>.exe');
-    u3pDiv.innerHTML = liTag(locations[0], '/wireshark-<wireshark:stable-version>.u3p');
+    exeDiv.innerHTML = liTag(locations[0], '/wireshark-setup-<wireshark:stable-version>.exe', true);
+    u3pDiv.innerHTML = liTag(locations[0], '/wireshark-<wireshark:stable-version>.u3p', true);
 
     for (i = 0; i < locations.length; i++) {
-        fullContent += liTag(locations[i], '');
+        fullContent += liTag(locations[i], '', false);
     }
 
     // dlContent += '<li><href url="http://www.wireshark.org/download/win32" name="Main Site (us)">\n';
