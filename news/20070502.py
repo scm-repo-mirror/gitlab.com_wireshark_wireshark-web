@@ -9,6 +9,6 @@ According to eWEEK, we are one of <i>"the applications that have
 moved open-source technologies from corporate curiosities to integral
 enterprise tools."</i>
 <p>
-...although we're not sure why OpenSSH and OpenSSL were forced to share a
+&#8230;although we're not sure why OpenSSH and OpenSSL were forced to share a
 slide.
 '''
