@@ -300,8 +300,8 @@ answer("""
 question("How is Wireshark pronounced, spelled and capitalized?")
 answer("""
 Wireshark is pronounced as the word <i>wire</i> followed immediately by
-the word <i>shark</i>.  Exact pronunciation may vary depending on your
-locale (e.g. Arkansas).<p>
+the word <i>shark</i>.  Exact pronunciation and emphasis may vary
+depending on your locale (e.g. Arkansas).<p>
 
 It's spelled with a capital <i>W</i>, followed by a lower-case
 <i>ireshark</i>.  It is not a CamelCase word, i.e., <i>WireShark</i>
