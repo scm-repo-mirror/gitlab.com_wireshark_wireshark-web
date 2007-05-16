@@ -13,6 +13,7 @@ IMAGE_FILES=\
 	candygram_fade100.png	\
 	cg_fade_bg.png		\
 	dlarrow.png		\
+	fc_award2.jpg 		\
 	front_screen.png	\
 	front_screen_full.png	\
 	logo_banner_bg.png	\
