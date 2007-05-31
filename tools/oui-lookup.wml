@@ -75,8 +75,8 @@
         for (var i = 0; i < matchLines.length; i++) {
             // Strip whitespace
             line = matchLines[i];
-            line = line.replace("/^\s*/", "");
-            line = line.replace("/\s*$/", "");
+            line = line.replace(/^\s*/, '');
+            line = line.replace(/\s*$/, '');
             if (line.length < 1) {
                 continue;
             }
