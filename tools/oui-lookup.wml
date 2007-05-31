@@ -15,13 +15,14 @@
         var macVal = "";
 
         for (var i = 0; i < rawLower.length; i++) {
+            oc = rawLower.charAt(i);
             // Valid OUI?
-            if (ouiChars.indexOf(rawLower[i]) < 0) {
+            if (ouiChars.indexOf(oc) < 0) {
                 return "";
             }
 
-            if (hexChars.indexOf(rawLower[i]) >= 0) {
-                macVal += rawLower[i];
+            if (hexChars.indexOf(oc) >= 0) {
+                macVal += oc;
             }
         }
         return macVal;
