@@ -7,6 +7,6 @@ article = '''\
 <a href="http://www.nostarch.com/frameset.php?startat=packet_cs">Practical
 Packet Analysis: Using Wireshark to Solve Real-World Network Problems</a> by
 <a href="http://www.chrissanders.org/">Chris Sanders</a>.  Chris is known
-for his <a href="http://www.chrissanders.org/?p=47">protocol analysis tutorial
-series</a>.
+for his popular <a href="http://www.chrissanders.org/?p=47">protocol
+analysis tutorial series</a>.
 '''
