@@ -17,6 +17,7 @@ IMAGE_FILES=\
 	front_screen.png	\
 	front_screen_full.png	\
 	logo_banner_bg.png	\
+	practical-analysis-thumbnail.png \
 	products.png		\
 	snapfiles_freedlbut.gif	\
 	softpedia_award.gif	\
