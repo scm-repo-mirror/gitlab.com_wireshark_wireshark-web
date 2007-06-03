@@ -37,14 +37,15 @@ RSYNC_DIRS=\
 	templates	\
 
 PAGES=\
-	about.html	\
-	develop.html	\
-	download.html	\
-	export.html	\
-	faq.html	\
-	faq_plain.html	\
-	index.html	\
-	mirror.html	\
+	about.html		\
+	bibliography.html	\
+	develop.html		\
+	download.html		\
+	export.html		\
+	faq.html		\
+	faq_plain.html		\
+	index.html		\
+	mirror.html		\
 	wireshark-pad.xml	\
 
 $(PAGES): include/pageparts.wml
