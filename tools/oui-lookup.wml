@@ -30,18 +30,19 @@
 
     function matchMac(macVal, pfx, mask) {
         var maskLen = mask / 4;
+        var cmpLen = macVal.length;
 
         if (macVal.length < 1) {
             return 0;
         }
         if (macVal.length > maskLen) {
-            return 0;
+            cmpLen = maskLen;
         }
         if (macVal.length < maskLen) {
             maskLen = macVal.length;
         }
 
-        for (var i = 0 ; i < maskLen; i++) {
+        for (var i = 0 ; i < cmpLen; i++) {
             if (macVal.charAt(i) != pfx.charAt(i)) {
                 return 0;
             }
