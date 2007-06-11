@@ -16,7 +16,7 @@ index_header_begin = '''\
 #include "pageparts.wml"
 # $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
 
-<wireshark:page-header title="Display Filter Reference">
+<wireshark:page-header page-title="Display Filter Reference: Index">
 <wireshark:top-navbar>
 
 <table><tr>
@@ -82,7 +82,7 @@ proto_page_header = '''\
 #include "pageparts.wml"
 # $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
 
-<wireshark:page-header title="Display Filter Reference: %(proto_descr)s">
+<wireshark:page-header page-title="Display Filter Reference: %(proto_descr)s">
 <wireshark:top-navbar>
 
 <table><tr>
