@@ -17,7 +17,7 @@ PAGES=index.html $(DFILTER_PAGES)
 all: $(PAGES)
 	@ echo Local site ready for review
 
-$(PAGES): ../../include/pageparts.wml pagetemplate.py
+$(PAGES): ../../include/pageparts.wml
 
 stage-build: all
 	@ rsync -R $(PAGES) $(STAGING_DEST)/
