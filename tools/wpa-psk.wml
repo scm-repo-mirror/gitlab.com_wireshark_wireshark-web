@@ -1,0 +1,66 @@
+#include "pageparts.wml"
+<wireshark:page-header page-title="WPA PSK Generator">
+<wireshark:top-navbar>
+
+<script type="text/javascript" src="sha1.js"></script>
+<script type="text/javascript" src="pbkdf2.js"></script>
+<script type="text/javascript">
+<!--
+
+var mypbkdf2 = new PBKDF2("mypassword", "saltines", 1000, 16);
+var status_callback = function(percent_done) {
+    document.getElementById("status").innerHTML = "Computed " + percent_done + "%"};
+var result_callback = function(key) {
+    document.getElementById("status").innerHTML = "The derived key is: " + key};
+    mypbkdf2.deriveKey(status_callback, result_callback);
+//-->
+</script>
+
+<table><tr>
+<wireshark:ad728x90>
+<wireshark:left-navbar>
+  <td valign="top">
+
+    <div class="centerbox_first">
+      <div id="boxheader">WPA PSK Generator</div>
+
+      The Wireshark WPA Pre-shared Key Generator provides an easy way to convert
+      a WPA passphrase and SSID to the 128-bit pre-shared key used for key
+      derivation.
+      <p>
+
+      <b>Directions</b>:<br>
+      Type or paste in your WPA passphrase and SSID below.  The PSK will be
+      calculated by your browser.  <strong>None</strong> of this information
+      will be sent over the network.  Run a trace with Wireshark if you don't
+      believe us.
+      <p>
+
+<form name="pskform">
+<table border="0">
+<tr>
+  <td>Passphrase</td>
+  <td><input type="text" id="passphrase" size="30"></td>
+</tr>
+<tr>
+  <td>SSID</td>
+  <td><input type="text" id="ssid" size="30"></td>
+</tr>
+<tr>
+  <td>PSK</td>
+  <td><span id="psk"></span></td>
+</tr>
+</table>
+
+<input type="button" value="Generate PSK" onclick="gen_psk()">
+</form>
+
+<h4>Results</h4>
+      <div id="matches">
+      <i>No matches</i>
+      </div>
+    </div>
+  </td>
+</tr></table>
+
+<wireshark:page-footer>

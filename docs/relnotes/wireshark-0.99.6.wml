@@ -1,0 +1,154 @@
+#include "pageparts.wml"
+<wireshark:page-header page-title="Wireshark 0.99.6 Release Notes">
+<wireshark:top-navbar>
+
+<table><tr>
+<wireshark:ad728x90>
+<wireshark:left-navbar>
+  <td valign="top">
+        <div class="centerbox_first">
+
+<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id720650"></a>Wireshark 0.99.6 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id720685">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id720956">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id721019">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id721028">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id721037">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id721066">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
+      Wireshark is the world's most popular network protocol analyzer.  It
+      is used for troubleshooting, analysis, development, and education.
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatsNew"></a>What's New</h2></div></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720685"></a>Bug Fixes</h3></div></div></div><p>
+
+      The following vulnerabilities have been fixed.  See the
+      <a href="http://www.wireshark.org/security/wnpa-sec-2007-02.html" target="_top">security advisory</a> for details and a workaround.
+
+      </p><div class="itemizedlist"><ul type="disc"><li><p>
+            Wireshark could crash when dissecting an HTTP chunked
+            response.
+            
+            (Bug <a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1394" target="_top">1394</a>)
+          </p><p>Versions affected: 0.99.5</p><p>
+            
+          </p></li><li><p>
+            On some systems, Wireshark could crash while reading
+            iSeries capture files.
+            
+            (Bug <a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1415" target="_top">1415</a>)
+          </p><p>Versions affected: 0.10.14 to 0.99.5</p><p>
+            
+          </p></li><li><p>
+            Wireshark could exhaust system memory while reading a malformed
+            DCP ETSI packet.
+            
+            (Bug <a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1264" target="_top">1264</a>)
+          </p><p>Versions affected: 0.99.5</p><p>
+            
+          </p></li><li><p>
+            Wireshark could loop excessively while reading a malformed SSL
+            packet.
+            
+            (Bug <a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1582" target="_top">1582</a>)
+          </p><p>Versions affected: ?</p><p>
+            
+          </p></li><li><p>
+            The DHCP/BOOTP dissector was susceptible to an off-by-one error.
+            
+            (Bug <a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1416" target="_top">1416</a>)
+          </p><p>Versions affected: ?</p><p>
+            
+          </p></li><li><p>
+            Wireshark could loop excessively while reading a malformed MMS
+            packet.
+            
+            (Bug <a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1382" target="_top">1382</a>)
+          </p><p>Versions affected: ?</p><p>
+            
+          </p></li></ul></div><p>
+
+    </p><p>
+
+    The following bugs have been fixed:
+
+      </p><div class="itemizedlist"><ul type="disc"><li><p>
+          WEP decryption would only work for the first key specified.
+          disappear or become unusable.  WEP and WPA decryption didn't work
+          for QoS frames.  WPA decryption failed if EAPOL handshake packets
+          contained extra data.  Wireshark failed to parse colon-separated
+          WEP keys.
+        </p></li><li><p>
+          Merging files in Wireshark now appends files properly.
+        </p></li><li><p>
+          Wireshark could hang while saving an RTP stream with bad timestamp
+          data.
+        </p></li><li><p>
+          You must now explicitly pass "--disable-wireshark" to the build
+          environment if you only want to build TShark; the configure
+          script will fail, rather than automatically building only
+          TShark, if it's run on a system that doesn't have GTK+ headers
+          and libraries installed.
+        </p></li><li><p>
+	  Capture from named pipes (via "-i
+	  \\&lt;server&gt;\pipe\&lt;pipename&gt;") now works under
+	  Windows.
+        </p></li><li><p>
+          The </p><pre class="screen">frame.time_delta</pre><p> display filter now works as
+          expected, matching the delta time between the current and previous
+          <span class="emphasis"><em>captured</em></span> packet.  A new filter,
+          </p><pre class="screen">frame.time_delta_displayed</pre><p>,
+          matches the delta time between the current and previous
+          <span class="emphasis"><em>displayed</em></span> frame.
+        </p></li></ul></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720956"></a>New and Updated Features</h3></div></div></div><p>
+      The following features are new (or have been significantly updated)
+      since the last release:
+
+      </p><div class="itemizedlist"><ul type="disc"><li><p>
+          You no longer have to restart Wireshark after changing column
+          preferences.
+        </p></li><li><p>
+          You can now export HTTP objects via File&#2192;Export&#2192;Objects&#2192;HTTP.
+        </p></li><li><p>
+          Wireshark now supports display filter macros
+        </p></li><li><p>
+          <a href="http://www.wireshark.org/docs/wsug_html_chunked/ChDisplayFilterMacrosSection.html" target="_top">Display
+          filter macros</a> are now supported.
+        </p></li><li><p>
+          You can now match upper- and lower-case text with the </p><pre class="screen">contains</pre><p> operator, e.g. </p><pre class="programlisting">upper(http.request.method) contains "GET"</pre><p>.
+        </p></li><li><p>
+          A great deal of code has been cleaned up, including fixing many
+          compiler errors.
+        </p></li></ul></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721019"></a>New Protocol Support</h3></div></div></div><p>
+
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721028"></a>Updated Protocol Support</h3></div></div></div><p>
+
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721037"></a>New and Updated Capture File Support</h3></div></div></div><p>
+
+    </p></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="GettingWireshark"></a>Getting Wireshark</h2></div></div></div><p>
+      Wireshark source code and installation packages are available from
+      the <a href="http://www.wireshark.org/download.html" target="_top">download
+      page</a> on the main web site.
+    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721066"></a>Vendor-supplied Packages</h3></div></div></div><p>
+	Most Linux and Unix vendors supply their own Wireshark packages.
+	You can usually install or upgrade Wireshark using the package management
+	system specific to that platform.  A list of third-party packages
+	can be found on the
+	<a href="http://www.wireshark.org/download.html#otherplat" target="_top">download page</a> on the Wireshark web site.
+      </p></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="FileLocations"></a>File Locations</h2></div></div></div><p>
+      Wireshark and TShark look in several different locations for
+      preference files, plugins, SNMP MIBS, and RADIUS dictionaries.
+      These locations vary from platform to platform.  You can use
+      About-&gt;Folders to find the default locations on your system.
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="KnownProblems"></a>Known Problems</h2></div></div></div><p>
+      The <span class="guibutton">Filter</span> button is nonfunctional in the
+      file dialogs under Windows.
+      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=942" target="_top">Bug
+      942</a>)
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="GettingHelp"></a>Getting Help</h2></div></div></div><p>
+    Community support is available on the wireshark-users mailing list.
+    Subscription information and archives for all of Wireshark's mailing
+    lists can be found on <a href="http://www.wireshark.org/lists/" target="_top">the
+    web site</a>.
+    </p><p>
+    Commercial support, training, and development services are available
+    from <a href="http://www.cacetech.com/" target="_top">CACE Technologies</a>.
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="FAQ"></a>Frequently Asked Questions</h2></div></div></div><p>
+    A complete FAQ is available on the
+    <a href="http://www.wireshark.org/faq.html" target="_top">Wireshark web site</a>.
+    </p></div></div>
+
+<wireshark:page-footer>
