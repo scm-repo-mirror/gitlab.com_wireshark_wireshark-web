@@ -7,12 +7,44 @@
 <script type="text/javascript">
 <!--
 
-var mypbkdf2 = new PBKDF2("mypassword", "saltines", 1000, 16);
-var status_callback = function(percent_done) {
-    document.getElementById("status").innerHTML = "Computed " + percent_done + "%"};
-var result_callback = function(key) {
-    document.getElementById("status").innerHTML = "The derived key is: " + key};
-    mypbkdf2.deriveKey(status_callback, result_callback);
+var pct_sfx = Array("00", "10", "20", "30", "40", "50", "60", "70", "80", "90");
+
+function print_psk(key) {
+    document.getElementById("psk").style.visibilty = "visible";
+    document.getElementById("pct").style.visibilty = "hidden";
+
+    document.getElementById("psk").style.innerHTML = key;
+}
+
+function status_cb(done) {
+    document.getElementById("psk").style.visibilty = "hidden";
+    document.getElementById("pct").style.visibilty = "visible";
+
+    for (var i = 0; i < 9; i++) {
+        pct_span = document.getElementById("pct" + pct_sfx[i]);
+        if (done > i * 10) {
+            pct_span.style.background = "#14698e";
+        } else {
+            pct_span.style.background = "#555";
+        }
+    }
+}
+
+function gen_psk() {
+	var password = document.pskform.passphrase.value;
+	var salt = document.pskform.ssid.value;
+
+	// Sanity checks
+	if (!passphrase || !ssid)
+		return print_psk("<i>Please fill in both values</i>");
+
+	var pskgen = new PBKDF2(passphrase, ssid, 4096, 256);
+	pskgen.deriveKey(status_cb, print_psk);
+}
+
+function init() {
+    print_psk("<i>Unknown</i>");
+}
 //-->
 </script>
 
@@ -48,17 +80,31 @@ var result_callback = function(key) {
 </tr>
 <tr>
   <td>PSK</td>
-  <td><span id="psk"></span></td>
+  <td>
+     <span id="psk"></span>
+     <span id="pct">
+       <span id="pct00">&nbsp;</span>
+       <span id="pct10">&nbsp;</span>
+       <span id="pct20">&nbsp;</span>
+       <span id="pct30">&nbsp;</span>
+       <span id="pct40">&nbsp;</span>
+       <span id="pct50">&nbsp;</span>
+       <span id="pct60">&nbsp;</span>
+       <span id="pct70">&nbsp;</span>
+       <span id="pct80">&nbsp;</span>
+       <span id="pct90">&nbsp;</span>
+     </span>
+   </td>
 </tr>
 </table>
 
 <input type="button" value="Generate PSK" onclick="gen_psk()">
 </form>
 
-<h4>Results</h4>
-      <div id="matches">
-      <i>No matches</i>
-      </div>
+<p>
+This page uses <href url="http://anandam.name/pbkdf2/"
+name="pbkdf2.js"> by Parvez Anandam and <href url="http://pajhome.org.uk/crypt/md5/" name="sha1.js"> by Paul Johnston.
+
     </div>
   </td>
 </tr></table>
