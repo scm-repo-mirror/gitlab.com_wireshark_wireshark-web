@@ -10,18 +10,18 @@
 var pct_sfx = Array("00", "10", "20", "30", "40", "50", "60", "70", "80", "90");
 
 function print_psk(key) {
-    document.getElementById("psk").style.innerHTML = key;
+    document.getElementById("psk").innerHTML = key;
 }
 
 function status_cb(done) {
     var progress = '';
 
     for (var i = 0; i < 9; i++) {
-        progress += '<span style="background: ';
-        if (done > i * 10) {
+        progress += '<span style="width: 5px; background: ';
+        if (done - 0.5 > i * 10) {
             progress += '#14698e;';
         } else {
-            progress += '#555;';
+            progress += '#bbb;';
         }
         progress += '">&nbsp</span>\n';
     }
@@ -37,7 +37,7 @@ function gen_psk() {
 	if (!passphrase || !ssid)
 		return print_psk('<i>Please fill in both values</i>');
 
-	var pskgen = new PBKDF2(passphrase, ssid, 4096, 256);
+	var pskgen = new PBKDF2(passphrase, ssid, 4096, 256 / 8);
 	pskgen.deriveKey(status_cb, print_psk);
 }
 
@@ -56,7 +56,7 @@ function init() {
       <div id="boxheader">WPA PSK Generator</div>
 
       The Wireshark WPA Pre-shared Key Generator provides an easy way to convert
-      a WPA passphrase and SSID to the 128-bit pre-shared key used for key
+      a WPA passphrase and SSID to the 256-bit pre-shared key used for key
       derivation.
       <p>
 
