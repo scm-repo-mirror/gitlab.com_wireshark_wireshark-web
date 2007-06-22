@@ -10,24 +10,23 @@
 var pct_sfx = Array("00", "10", "20", "30", "40", "50", "60", "70", "80", "90");
 
 function print_psk(key) {
-    document.getElementById("psk").style.visibilty = "visible";
-    document.getElementById("pct").style.visibilty = "hidden";
-
     document.getElementById("psk").style.innerHTML = key;
 }
 
 function status_cb(done) {
-    document.getElementById("psk").style.visibilty = "hidden";
-    document.getElementById("pct").style.visibilty = "visible";
+    var progress = '';
 
     for (var i = 0; i < 9; i++) {
-        pct_span = document.getElementById("pct" + pct_sfx[i]);
+        progress += '<span style="background: ';
         if (done > i * 10) {
-            pct_span.style.background = "#14698e";
+            progress += '#14698e;';
         } else {
-            pct_span.style.background = "#555";
+            progress += '#555;';
         }
+        progress += '">&nbsp</span>\n';
     }
+
+    print_psk(progress);
 }
 
 function gen_psk() {
@@ -36,14 +35,14 @@ function gen_psk() {
 
 	// Sanity checks
 	if (!passphrase || !ssid)
-		return print_psk("<i>Please fill in both values</i>");
+		return print_psk('<i>Please fill in both values</i>');
 
 	var pskgen = new PBKDF2(passphrase, ssid, 4096, 256);
 	pskgen.deriveKey(status_cb, print_psk);
 }
 
 function init() {
-    print_psk("<i>Unknown</i>");
+    print_psk('<i>Unknown</i>');
 }
 //-->
 </script>
@@ -81,19 +80,7 @@ function init() {
 <tr>
   <td>PSK</td>
   <td>
-     <span id="psk"></span>
-     <span id="pct">
-       <span id="pct00">&nbsp;</span>
-       <span id="pct10">&nbsp;</span>
-       <span id="pct20">&nbsp;</span>
-       <span id="pct30">&nbsp;</span>
-       <span id="pct40">&nbsp;</span>
-       <span id="pct50">&nbsp;</span>
-       <span id="pct60">&nbsp;</span>
-       <span id="pct70">&nbsp;</span>
-       <span id="pct80">&nbsp;</span>
-       <span id="pct90">&nbsp;</span>
-     </span>
+     <div id="psk"></div>
    </td>
 </tr>
 </table>
