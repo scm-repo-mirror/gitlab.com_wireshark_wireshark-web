@@ -31,8 +31,8 @@ function status_cb(done) {
 }
 
 function gen_psk() {
-	var password = document.pskform.passphrase.value;
-	var salt = document.pskform.ssid.value;
+	var passphrase = document.pskform.passphrase.value;
+	var ssid = document.pskform.ssid.value;
 
 	// Sanity checks
 	if (!passphrase || !ssid)

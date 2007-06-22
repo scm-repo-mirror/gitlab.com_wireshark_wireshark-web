@@ -15,10 +15,14 @@ PAGES=\
 	oui-lookup.html	\
 	wpa-psk.html
 
+LIBS=\
+	pbkdf2.js	\
+	sha1.js
+
 $(PAGES): ../include/pageparts.wml
 
-all: $(PAGES)
+all: $(PAGES) $(LIBS)
 	@ echo Local site ready for review
 
 stage-build: all
-	@ rsync $(PAGES) $(STAGING_DEST)
+	@ rsync $(PAGES) $(LIBS) $(STAGING_DEST)
