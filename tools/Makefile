@@ -12,7 +12,8 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/tools/
 PAGES=\
 	index.html	\
 	helpdesk.html	\
-	oui-lookup.html
+	oui-lookup.html	\
+	wpa-psk.html
 
 $(PAGES): ../include/pageparts.wml
 
