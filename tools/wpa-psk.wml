@@ -8,6 +8,7 @@
 <!--
 
 var pct_sfx = Array("00", "10", "20", "30", "40", "50", "60", "70", "80", "90");
+var steps = 25;
 
 function print_psk(key) {
     document.getElementById("psk").innerHTML = key;
@@ -16,9 +17,9 @@ function print_psk(key) {
 function status_cb(done) {
     var progress = '';
 
-    for (var i = 0; i < 9; i++) {
+    for (var i = 0; i < steps; i++) {
         progress += '<span style="width: 5px; background: ';
-        if (done - 4.0 > i * 10) {
+        if (done - 1.5 > (i * 100.0) / steps) {
             progress += '#14698e;';
         } else {
             progress += '#bbb;';
@@ -62,8 +63,8 @@ function init() {
 
       <b>Directions</b>:<br>
       Type or paste in your WPA passphrase and SSID below. <strong>Wait a
-      while</strong>. Javascript isn't known for its blistering crypto speed.
-      The PSK will be calculated by your browser. <strong>None</strong> of this
+      while</strong>. The PSK will be calculated by your browser. Javascript
+      isn't known for its blistering crypto speed. <strong>None</strong> of this
       information will be sent over the network. Run a trace with Wireshark if
       you don't believe us.
       <p>
