@@ -10,7 +10,7 @@ feature two Wireshark sessions:
 
 and
 
-<a href="http://www.linuxworldexpo.com/live/12/events/12SFO07A/conference/tracksessions/Security/QMONYB00129Z">Introduction to Network Forensics Using WireShark</a>.
+<a href="http://www.linuxworldexpo.com/live/12/events/12SFO07A/conference/tracksessions/Security/QMONYB00129Z">Introduction to Network Forensics Using Wireshark</a>.
 
 Both sessions will be taught by Laura Chappell and Gerald Combs.  See you there!
 '''
