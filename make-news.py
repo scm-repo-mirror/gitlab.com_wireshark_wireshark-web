@@ -30,6 +30,7 @@ from types import *
 import time
 import datetime
 import email.Utils
+import cgi
 
 months = {
     '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr',
@@ -63,6 +64,7 @@ def print_article(art_file, out_type='ain'):
         'pubDate': email.Utils.formatdate(time.mktime(pubtime))
     }
     execfile(os.path.join(news_dir(), art_file), parts)
+    parts['escaped'] = cgi.escape(parts['article'])
 
     if out_type == 'ain':
         print '''\
@@ -105,7 +107,7 @@ def print_article(art_file, out_type='ain'):
       <link>http://www.wireshark.org/news/%(path)s</link>
       <pubDate>%(pubDate)s</pubDate>
       <description>
-%(article)s
+%(escaped)s
       </description>
       <guid>http://www.wireshark.org/news/%(path)s</guid>
     </item>
