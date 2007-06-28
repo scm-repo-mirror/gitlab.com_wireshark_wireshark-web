@@ -64,7 +64,7 @@ def print_article(art_file, out_type='ain'):
         'pubDate': email.Utils.formatdate(time.mktime(pubtime))
     }
     execfile(os.path.join(news_dir(), art_file), parts)
-    parts['escaped'] = cgi.escape(parts['article'])
+    parts['escaped'] = '<verbatim>' + parts['article'] + '</verbatim>'
 
     if out_type == 'ain':
         print '''\
