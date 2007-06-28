@@ -29,7 +29,7 @@ import re
 from types import *
 import time
 import datetime
-import email.utils
+import email.Utils
 
 months = {
     '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr',
@@ -60,7 +60,7 @@ def print_article(art_file, out_type='ain'):
     parts = {
         'date': '%s %d, %s' % (month, day, year),
         'path': '/news/%s.html' % art_file.split('.')[0],
-        'pubdate': email.utils.formatdate(time.mktime(pubtime))
+        'pubdate': email.Utils.formatdate(time.mktime(pubtime))
     }
     execfile(os.path.join(news_dir(), art_file), parts)
 
