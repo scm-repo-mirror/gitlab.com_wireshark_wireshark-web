@@ -60,7 +60,7 @@ def print_article(art_file, out_type='ain'):
     parts = {
         'date': '%s %d, %s' % (month, day, year),
         'path': '/news/%s.html' % art_file.split('.')[0],
-        'pubdate': email.Utils.formatdate(time.mktime(pubtime))
+        'pubDate': email.Utils.formatdate(time.mktime(pubtime))
     }
     execfile(os.path.join(news_dir(), art_file), parts)
 
@@ -103,8 +103,10 @@ def print_article(art_file, out_type='ain'):
     <item>
       <title>%(headline)s</title>
       <link>http://www.wireshark.org/news/%(path)s</link>
-      <pubdate>%(pubdate)s</pubdate>
-      <description>%(article)s</description>
+      <pubDate>%(pubDate)s</pubDate>
+      <description>
+%(article)s
+      </description>
       <guid>http://www.wireshark.org/news/%(path)s</guid>
     </item>
 '''     % parts
