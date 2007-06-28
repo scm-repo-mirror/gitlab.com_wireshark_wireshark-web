@@ -6,7 +6,7 @@ STAGING_DEST=$(STAGING_SITE)/docroot/
 LIVE_SITE=/web/www.wireshark.org
 LIVE_DEST=$(LIVE_SITE)/docroot/
 
-.SUFFIXES: .wml .html .xml
+.SUFFIXES: .wml .html .rss .xml
 .wml.html: $(@@:.html=.wml)
 	@ echo making $@
 	@ rm -f $@
