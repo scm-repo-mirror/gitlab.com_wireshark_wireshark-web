@@ -109,7 +109,7 @@ def print_article(art_file, out_type='ain'):
       <description>
 %(escaped)s
       </description>
-      <guid>http://www.wireshark.org/news/%(path)s</guid>
+      <guid>http://www.wireshark.org%(path)s</guid>
     </item>
 '''     % parts
 
