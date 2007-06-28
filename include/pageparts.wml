@@ -11,6 +11,12 @@
   <return />
   <set-var page-title="The World's Most Popular Network Protocol Analyzer" />
 />
+<set-var rss-link="">
+<if <var-exists rss-title />
+  <if <var-exists rss-url />
+<set-var rss-link="<link rel="alternate" type="application/rss+xml"  href="<get-var rss-url>" title="<get-var rss-title>">"
+  />
+/>
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
@@ -21,11 +27,7 @@
   <style type="text/css" media="all">
     @import url("/css/ws-1.css");
   </style>
-<if <var-exists rss-title />
-  <if <var-exists rss-url />
-<link rel="alternate" type="application/rss+xml"  href="<get-var rss-url>" title="<get-var rss-title>">
-  />
-/>
+  <get-var rss-link>
 </head>
 
 <body onload="init();">
