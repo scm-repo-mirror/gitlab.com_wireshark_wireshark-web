@@ -104,7 +104,7 @@ def print_article(art_file, out_type='ain'):
         print '''\
     <item>
       <title>%(headline)s</title>
-      <link>http://www.wireshark.org/news/%(path)s</link>
+      <link>http://www.wireshark.org%(path)s</link>
       <pubDate>%(pubDate)s</pubDate>
       <description>
 %(escaped)s
