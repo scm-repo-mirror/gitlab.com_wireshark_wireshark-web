@@ -5,7 +5,7 @@
 #include "versions.wml"
 
 <define-tag wireshark:page-header>
-<preserve page-title>
+<preserve page-title rss-title rss-url>
 <set-var <attributes-extract page-title %attributes>>
 <if <var-exists page-title />
   <return />
@@ -21,6 +21,11 @@
   <style type="text/css" media="all">
     @import url("/css/ws-1.css");
   </style>
+<if <var-exists rss-title />
+  <if <var-exists rss-url />
+<link rel="alternate" type="application/rss+xml"  href="<get-var rss-url>" title="<get-var rss-title>">
+  />
+/>
 </head>
 
 <body onload="init();">
@@ -32,7 +37,7 @@
 <a href="/"><img src="/image/wslogomedblue113.png" id="logo"></a>
 <img src="/image/candygram113.png" id="candygram">
 </div>
-<restore page-title>
+<restore page-title rss-title rss-url>
 </define-tag>;;;wireshark:page-header
 
 <define-tag wireshark:top-navbar>

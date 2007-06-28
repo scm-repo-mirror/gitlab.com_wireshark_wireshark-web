@@ -3,7 +3,7 @@ sticky = 0
 headline = "New tool: WPA PSK Generator"
 
 article = '''\
-A <a href="/tools/wpa-psk.html">WPA Pre-shared Key Generator</a> has
+A <a href="http://www.wireshark.org/tools/wpa-psk.html">WPA Pre-shared Key Generator</a> has
 been added to the site.  It can be used to convert a WPA passphrase+SSID
 combination to a 256-bit pre-shared key used for encryption and
 decryption.<p>
