@@ -6,7 +6,7 @@
 
 <define-tag wireshark:page-header>
 <preserve page-title rss-title rss-url>
-<set-var <attributes-extract page-title %attributes>>
+<set-var <attributes-extract page-title,rss-title,rss-url %attributes>>
 <if <var-exists page-title />
   <return />
   <set-var page-title="The World's Most Popular Network Protocol Analyzer" />
