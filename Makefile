@@ -11,6 +11,10 @@ LIVE_DEST=$(LIVE_SITE)/docroot/
 	@ echo making $@
 	@ rm -f $@
 	$(WML) $(WMLFLAGS) $*.wml > $*.html
+.wml.rss: $(@@:.rss=.wml)
+	@ echo making $@
+	@ rm -f $@
+	$(WML) $(WMLFLAGS) $*.wml > $*.rss
 .wml.xml: $(@@:.xml=.wml)
 	@ echo making $@
 	@ rm -f $@
@@ -46,6 +50,7 @@ PAGES=\
 	faq_plain.html		\
 	index.html		\
 	mirror.html		\
+	news.rss		\
 	wireshark-pad.xml	\
 
 $(PAGES): include/pageparts.wml

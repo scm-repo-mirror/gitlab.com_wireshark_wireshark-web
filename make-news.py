@@ -9,6 +9,7 @@ make-news.py [-f format] [article|range]
     ain : inline article
     apg : article page
     hld : headline linked to article, plus date
+    rsi : RSS 2.0 <item/>
 
     article specification is a file name (sans path)
     range specification is a python array range
@@ -26,6 +27,9 @@ import os
 import os.path
 import re
 from types import *
+import time
+import datetime
+import email.utils
 
 months = {
     '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr',
@@ -51,10 +55,12 @@ def print_article(art_file, out_type='ain'):
     year = m.group(1)
     month = months[m.group(2)]
     day = int (m.group(3))
+    pubtime = time.strptime('%s-%s-%s' % (year, m.group(2), m.group(3)), '%Y-%m-%d')
 
     parts = {
         'date': '%s %d, %s' % (month, day, year),
-        'path': '/news/%s.html' % art_file.split('.')[0]
+        'path': '/news/%s.html' % art_file.split('.')[0],
+        'pubdate': email.utils.formatdate(time.mktime(pubtime))
     }
     execfile(os.path.join(news_dir(), art_file), parts)
 
@@ -91,6 +97,16 @@ def print_article(art_file, out_type='ain'):
         print '''\
 <a href="%(path)s" class="news_headline">%(headline)s</a> &#8212;
 <span class="news_date">%(date)s</span><p>
+'''     % parts
+    elif out_type == 'rsi':
+        print '''\
+    <item>
+      <title>%(headline)s</title>
+      <link>http://www.wireshark.org/news/%(path)s</link>
+      <pubdate>%(pubdate)s</pubdate>
+      <description>%(article)s</description>
+      <guid>http://www.wireshark.org/news/%(path)s</guid>
+    </item>
 '''     % parts
 
 def main():
