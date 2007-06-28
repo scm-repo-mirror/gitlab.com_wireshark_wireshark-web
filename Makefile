@@ -55,7 +55,7 @@ PAGES=\
 
 $(PAGES): include/pageparts.wml
 faq.html: faq.py
-index.html: make-news.py news
+index.html news.rss: make-news.py news
 include/pageparts.wml: include/versions.wml
 
 EXTRA_FILES=\
