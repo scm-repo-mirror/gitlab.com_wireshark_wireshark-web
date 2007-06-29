@@ -8,7 +8,7 @@
   <td valign="top">
         <div class="centerbox_first">
 
-<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id720650"></a>Wireshark 0.99.6 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id720685">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id720956">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id721022">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id721032">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id721041">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id721074">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
+<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id720650"></a>Wireshark 0.99.6 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id720685">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id720957">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id721024">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id721033">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id721042">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id721075">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
       Wireshark is the world's most popular network protocol analyzer.  It
       is used for troubleshooting, analysis, development, and education.
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatsNew"></a>What's New</h2></div></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720685"></a>Bug Fixes</h3></div></div></div><p>
@@ -42,20 +42,20 @@
             packet.
             
             (Bug <a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1582" target="_top">1582</a>)
-          </p><p>Versions affected: ?</p><p>
+          </p><p>Versions affected: 0.8.20 to 0.99.5</p><p>
             
           </p></li><li><p>
             The DHCP/BOOTP dissector was susceptible to an off-by-one error.
             
             (Bug <a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1416" target="_top">1416</a>)
-          </p><p>Versions affected: ?</p><p>
+          </p><p>Versions affected: 0.10.17 to 0.99.5</p><p>
             
           </p></li><li><p>
             Wireshark could loop excessively while reading a malformed MMS
             packet.
             
-            (Bug <a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1382" target="_top">1382</a>)
-          </p><p>Versions affected: ?</p><p>
+            (Bug <a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1342" target="_top">1342</a>)
+          </p><p>Versions affected: 0.10.12 to 0.99.5</p><p>
             
           </p></li></ul></div><p>
 
@@ -92,7 +92,7 @@
           matches the delta time between the current and previous
           <span class="emphasis"><em>displayed</em></span> packet.
         </p></li></ul></div><p>
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720956"></a>New and Updated Features</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720957"></a>New and Updated Features</h3></div></div></div><p>
       The following features are new (or have been significantly updated)
       since the last release:
 
@@ -113,7 +113,7 @@
           A great deal of code has been cleaned up, including fixing many
           compiler errors.  Many thanks to those who worked on this.
         </p></li></ul></div><p>
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721022"></a>New Protocol Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721024"></a>New Protocol Support</h3></div></div></div><p>
 
 AMQP (Advanced Message Queueing Protocol),
 BCTP Q.1990,
@@ -141,7 +141,7 @@ TAPA (Trapeze Access Point Access Protocol),
 WiMAX,
 WiMAX M2M
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721032"></a>Updated Protocol Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721033"></a>Updated Protocol Support</h3></div></div></div><p>
 
 ACSE,
 AFP,
@@ -277,7 +277,7 @@ X.411,
 X.509,
 YMSG
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721041"></a>New and Updated Capture File Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721042"></a>New and Updated Capture File Support</h3></div></div></div><p>
 
 DCT2000,
 Endace ERF,
@@ -294,7 +294,7 @@ Windows Sniffer (NetXRay)
       Wireshark source code and installation packages are available from
       the <a href="http://www.wireshark.org/download.html" target="_top">download
       page</a> on the main web site.
-    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721074"></a>Vendor-supplied Packages</h3></div></div></div><p>
+    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721075"></a>Vendor-supplied Packages</h3></div></div></div><p>
 	Most Linux and Unix vendors supply their own Wireshark packages.
 	You can usually install or upgrade Wireshark using the package management
 	system specific to that platform.  A list of third-party packages
