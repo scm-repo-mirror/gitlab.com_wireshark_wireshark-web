@@ -30,7 +30,6 @@ from types import *
 import time
 import datetime
 import email.Utils
-import cgi
 
 months = {
     '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr',
@@ -48,6 +47,27 @@ def exit_err(msg=None):
 def news_dir():
     return os.path.join(os.path.dirname(sys.argv[0]), 'news')
 
+def strip_tags(s):
+# Stolen from http://aspn.activestate.com/ASPN/Cookbook/Python/Recipe/440481
+# this list is neccesarry because chk() would otherwise not know
+# that intag in stripTags() is meant, and not a new intag variable in chk().
+    intag = [False]
+    stripped = ''
+        
+    def chk(c):
+        if intag[0]:
+            intag[0] = (c != '>')
+            return False
+        elif c == '<':
+            intag[0] = True
+            return False
+        return True
+        
+    for c in s:
+        if chk(c): stripped = stripped + c
+    return stripped
+
+
 def print_article(art_file, out_type='ain'):
     m = art_re.match(art_file)
     if not m:
@@ -64,7 +84,7 @@ def print_article(art_file, out_type='ain'):
         'pubDate': email.Utils.formatdate(time.mktime(pubtime))
     }
     execfile(os.path.join(news_dir(), art_file), parts)
-    parts['escaped'] = '{: [[s/</&lt;/g]] [[s/>/&gt;/g]] [[s/&/&amp;/g]] ' + parts['article'] + ' :}'
+    parts['stripped'] = strip_tags(parts['article'])
 
     if out_type == 'ain':
         print '''\
@@ -107,7 +127,7 @@ def print_article(art_file, out_type='ain'):
       <link>http://www.wireshark.org%(path)s</link>
       <pubDate>%(pubDate)s</pubDate>
       <description>
-%(escaped)s
+%(stripped)s
       </description>
       <guid>http://www.wireshark.org%(path)s</guid>
     </item>
