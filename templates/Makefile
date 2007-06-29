@@ -17,6 +17,7 @@ STAGING_DEST=/web/staging.wireshark.org/templates/
 PAGES=\
 	archive.mrc	\
 	list-idx.tmpl	\
+	rss.mrc		\
 
 $(PAGES): ../include/pageparts.wml
 

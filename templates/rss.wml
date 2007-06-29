@@ -1,0 +1,78 @@
+<!-- ------------------------------------ -->
+<!-- Section 0: Configuration adjustments -->
+<!-- ------------------------------------ -->
+<!-- From http://www.mail-archive.com/mhonarc-users@mhonarc.org/msg01331.html -->
+
+<!-- How many messages do we want on the RSS index? -->
+<idxsize>
+20
+</idxsize>
+
+<!-- What file shall we write the RSS index to? -->
+<idxfname>
+../../$WS_LISTNAME$.rss
+</idxfname>
+
+<!-- ----------------------------- -->
+<!-- Section 1: Specify RSS markup -->
+<!-- ----------------------------- -->
+
+<ssmarkup>
+<?xml version="1.0"?><rss version="2.0">
+
+</ssmarkup>
+
+<idxpgbegin>
+
+ <channel>
+   <title>$WS_CAPNAME$ mailing list</title>
+   <link>http://www.wireshark.org/lists/</link>
+   <description>Email archive for $WS_CAPNAME$.</description>
+
+   <image>
+     <title>Wireshark</title>
+     <url>http://www.wireshark.org/image/wsbadge30.png</url>
+     <link>http://www.wireshark.org/lists/</link>
+     <width>88</width>
+     <height>30</height>
+   </image>
+
+</idxpgbegin>
+
+<litemplate>
+   <item>
+     <title>$SUBJECTNA:100$</title>
+     <pubDate>$MSGGMTDATE(CUR;%a, %d %h %Y %H:%M:%S GMT)$</pubDate>
+     <link>http://www.wireshark.org/lists/$WS_LISTNAME$/$WS_YYYYMM$/$MSG$</link>
+     <guid>http://www.wireshark.org/lists/$WS_LISTNAME$/$WS_YYYYMM$/$MSG$</guid>
+  </item>
+
+</litemplate>
+
+<idxpgend>
+
+ </channel>
+</rss>
+
+</idxpgend>
+
+<!-- ----------------------------------------------------- -->
+<!-- Section 2: Remove any HTML left from default settings -->
+<!-- ----------------------------------------------------- -->
+
+<listbegin>
+
+</listbegin>
+
+<listend>
+
+</listend>
+
+<nodoc>
+
+<nomultipg>
+<main>
+
+<!-- --- -->
+<!-- End -->
+<!-- --- -->
