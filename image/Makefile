@@ -14,6 +14,7 @@ IMAGE_FILES=\
 	cg_fade_bg.png		\
 	dlarrow.png		\
 	fc_award2.jpg 		\
+	feed16.png		\
 	front_screen.png	\
 	front_screen_full.png	\
 	logo_banner_bg.png	\
