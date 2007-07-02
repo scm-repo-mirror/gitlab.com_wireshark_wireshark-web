@@ -1,6 +1,6 @@
 sticky = 0
 
-headline = "New Book - Practical Packet Analysis"
+headline = "New Book: Practical Packet Analysis"
 
 article = '''\
 <a href="http://www.nostarch.com">No Starch Press</a> has published
