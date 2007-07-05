@@ -1,0 +1,684 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: WiMax REG-REQ/RSP Messages">
+<wireshark:top-navbar>
+
+<table><tr>
+<wireshark:ad728x90>
+<wireshark:left-navbar>
+  <td valign="top">
+    <div class="centerbox_first">
+      <div id="boxheader">Display Filter Reference: WiMax REG-REQ/RSP Messages</div>
+
+<div><b>Protocol field name:</b> reg</div>
+<div><b>Versions:</b> 0.99.6</div>
+
+<href name="Back to Display Filter Reference" url="../"><p>
+
+<div style="margin-top: 15px;">
+<table cellspacing=1 cellpadding=2 border=0>
+<tr style="background-color: #14698e; color: #ffffff;">
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>wimax.macmgtmsgtype.reg_req</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>MAC Management Message Type</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.macmgtmsgtype.reg_rsp</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>MAC Management Message Type</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.alloc_sec_mgmt_dhcp</td>
+  <td>Boolean</td>
+  <td>DHCP</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.alloc_sec_mgmt_dhcpv6</td>
+  <td>Boolean</td>
+  <td>DHCPv6</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.alloc_sec_mgmt_ipv6</td>
+  <td>Boolean</td>
+  <td>IPv6 Stateless Address Autoconfiguration</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.alloc_sec_mgmt_mobile_ipv4</td>
+  <td>Boolean</td>
+  <td>Mobile IPv4</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.alloc_sec_mgmt_rsvd</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.arq</td>
+  <td>Boolean</td>
+  <td>ARQ support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.arq_ack_type_cumulative_ack_entry</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Cumulative ACK entry</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.arq_ack_type_cumulative_ack_with_block_sequence_ack</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Cumulative ACK with Block Sequence ACK</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.arq_ack_type_cumulative_with_selective_ack_entry</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Cumulative with Selective ACK entry</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.arq_ack_type_reserved</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.arq_ack_type_selective_ack_entry</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Selective ACK entry</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.bandwidth_request_cinr_report_header_support</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Bandwidth request and CINR report header support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.bandwidth_request_ul_sleep_control_header_support</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Bandwidth request and uplink sleep control header support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.bandwidth_request_ul_tx_pwr_report_header_support</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Bandwidth request and UL Tx Power Report header support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.cqich_allocation_request_header_support</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>CQICH Allocation Request header support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.dl_cids_supported</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Number of Downlink transport CIDs the SS can support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.dl_sleep_control_extended_subheader</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Downlink sleep control extended subheader</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.dsx_flow_control</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>DSx flow control</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_802_1q</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet, 802.1Q VLAN</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_802_3</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet, 802.3/Ethernet</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_atm</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>ATM</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_ipv4</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet, IPv4</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_ipv4_802_1q</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet, IPv4 over 802.1Q VLAN</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_ipv4_802_3</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet, IPv4 over 802.3/Ethernet</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_ipv6</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet, IPv6</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_ipv6_802_1q</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet, IPv6 over 802.1Q VLAN</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_ipv6_802_3</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet, IPv6 over 802.3/Ethernet</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_packet_802_3_ethernet_and_ecrtp_header_compression</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet, 802.3/Ethernet (with optional 802.1Q VLAN tags) and ECRTP header compression</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_packet_802_3_ethernet_and_rohc_header_compression</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet, 802.3/Ethernet (with optional 802.1Q VLAN tags) and ROHC header compression</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_packet_ip_ecrtp_header_compression</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet, IP (v4 or v6) with ECRTP header compression</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_packet_ip_rohc_header_compression</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Packet, IP (v4 or v6) with ROHC header compression</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.encap_rsvd</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.ext_rtps_support</td>
+  <td>Boolean</td>
+  <td>MAC extended rtPS support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.fbss_mdho_dl_rf_combining</td>
+  <td>Boolean</td>
+  <td>FBSS/MDHO DL RF Combining with monitoring MAPs from active BSs</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.fbss_mdho_ho_disable</td>
+  <td>Boolean</td>
+  <td>MDHO/FBSS HO. BS ignore all other bits when set to 1</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.feedback_header_support</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Feedback header support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.feedback_request_extended_subheader</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Feedback request extended subheader</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.handover_indication_readiness_timer</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Handover indication readiness timer</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.handover_reserved</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.ho_connections_param_processing_time</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>MS HO connections parameters processing time</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.ho_process_opt_ms_timer</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>HO Process Optimization MS Timer</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.ho_tek_processing_time</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>MS HO TEK processing time</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.idle_mode_timeout</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Idle Mode Timeout</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.ip_mgmt_mode</td>
+  <td>Boolean</td>
+  <td>IP management mode</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.ip_version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>IP version</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.mac_address</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>MAC Address of the SS</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.mac_crc_support</td>
+  <td>Boolean</td>
+  <td>MAC CRC</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.max_classifiers</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Maximum number of classification rules</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.max_num_bursts_to_ms</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Maximum number of bursts transmitted concurrently to the MS</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.mca_flow_control</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>MCA flow control</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.mcast_polling_cids</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Multicast polling group CID support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.mdh_ul_multiple</td>
+  <td>Boolean</td>
+  <td>MDHO UL Multiple transmission</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.mdho_dl_monitor_maps</td>
+  <td>Boolean</td>
+  <td>MDHO DL soft combining with monitoring MAPs from active BSs</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.mdho_dl_monitor_single_map</td>
+  <td>Boolean</td>
+  <td>MDHO DL soft Combining with monitoring single MAP from anchor BS</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.mimo_mode_feedback_request_extended_subheader</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>MIMO mode feedback request extended subheader</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.mini_feedback_extended_subheader</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Mini-feedback extended subheader</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.mobility_handover</td>
+  <td>Boolean</td>
+  <td>Mobility (handover)</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.mobility_idle_mode</td>
+  <td>Boolean</td>
+  <td>Idle mode</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.mobility_sleep_mode</td>
+  <td>Boolean</td>
+  <td>Sleep mode</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.packing.support</td>
+  <td>Boolean</td>
+  <td>Packing support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.pdu_sn_long_extended_subheader</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>PDU SN (long) extended subheader</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.pdu_sn_short_extended_subheader</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>PDU SN (short) extended subheader</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.phs</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>PHS support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.phy_channel_report_header_support</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>PHY channel report header support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.reserved</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.sdu_sn_extended_subheader_support</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>SDU_SN extended subheader support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.sdu_sn_parameter</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>SDU_SN parameter</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.sn_report_header_support</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>SN report header support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.sn_request_extended_subheader</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>SN request extended subheader</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.ss_mgmt_support</td>
+  <td>Boolean</td>
+  <td>SS management support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.ul_cids_supported</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Number of Uplink transport CIDs the SS can support</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.ul_tx_power_report_extended_subheader</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>UL Tx power report extended subheader</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg.unknown_tlv_type</td>
+  <td>Byte array</td>
+  <td>Unknown TLV Type</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_req.invalid_tlv</td>
+  <td>Byte array</td>
+  <td>Invalid TLV</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_req.max_mac_dl_data</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Maximum MAC level DL data per frame</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_req.max_mac_ul_data</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Maximum MAC level UL data per frame</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_req.min_time_for_inter_fa</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Minimum time for inter-FA HO, default=3</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_req.min_time_for_intra_fa</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Minimum time for intra-FA HO, default=2</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_req.ms_periodic_ranging_timer_info</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>MS periodic ranging timer information</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_req.ms_prev_ip_addr_v4</td>
+  <td>IPv4 address</td>
+  <td>MS Previous IP address</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_req.ms_prev_ip_addr_v6</td>
+  <td>IPv6 address</td>
+  <td>MS Previous IP address</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_req.secondary_mgmt_cid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Secondary Management CID</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_req.sleep_recovery</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Frames required for the MS to switch from sleep to awake-mode</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_rsp.invalid_tlv</td>
+  <td>Byte array</td>
+  <td>Invalid TLV</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_rsp.new_cid_after_ho</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>New CID after handover to new BS</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_rsp.response</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Response</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_rsp.secondary_mgmt_cid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Secondary Management CID</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_rsp.service_flow_id</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Service flow ID</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_rsp.system_resource_retain_time</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>System Resource Retain Time</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_rsp.tlv_value</td>
+  <td>Byte array</td>
+  <td>Value</td>
+  <td>0.99.6</td>
+</tr>
+
+<tr>
+  <td>wimax.reg_rsp.unknown_tlv_type</td>
+  <td>Byte array</td>
+  <td>Unknown TLV Type</td>
+  <td>0.99.6</td>
+</tr>
+
+</table>
+</div>
+
+  </td>
+</tr></table>
+<wireshark:page-footer>

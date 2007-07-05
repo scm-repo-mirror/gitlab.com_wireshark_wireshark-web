@@ -317,7 +317,7 @@ def main():
 # On with the show
 #
 if __name__ == '__main__':
-    profile = 1
+    profile = 0
     if profile:
         profile.run('main()')
     else:
