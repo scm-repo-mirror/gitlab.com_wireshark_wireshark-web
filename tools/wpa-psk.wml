@@ -42,9 +42,11 @@ function gen_psk() {
 	pskgen.deriveKey(status_cb, print_psk);
 }
 
-function init() {
+function init_psk() {
     print_psk('<i>Unknown</i>');
 }
+
+init_funcs.push(init_psk);
 //-->
 </script>
 
