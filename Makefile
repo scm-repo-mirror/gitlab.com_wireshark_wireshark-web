@@ -49,6 +49,7 @@ PAGES=\
 	faq.html		\
 	faq_plain.html		\
 	index.html		\
+	migration.html		\
 	mirror.html		\
 	news.rss		\
 	wireshark-pad.xml	\
