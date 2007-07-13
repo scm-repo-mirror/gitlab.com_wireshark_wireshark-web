@@ -95,7 +95,7 @@ def print_article(art_file, out_type='ain'):
     elif out_type == 'apg':
         print '''\
 #include "pageparts.wml"
-<wireshark:page-header>
+<wireshark:page-header page-title="%(headline)s">
 <wireshark:top-navbar>
 
 <table><tr>
