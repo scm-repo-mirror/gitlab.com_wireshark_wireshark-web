@@ -1230,11 +1230,11 @@ program from an account with administrator privileges; once you have run
 such a program, you will not need administrator privileges to run any
 such programs until you reboot.<p>
 
-If you are running on Windows 95/98/Me, or if you are running on Windows
-NT 4.0/Windows 2000/Windows XP/Windows Server 2003 and have
-administrator privileges or a WinPcap-based program has been run with
-those privileges since the machine rebooted, this problem <em>might</em>
-clear up if you completely un-install WinPcap and then re-install it.<p>
+If you are running on Windows Windows 2000/Windows XP/Windows Server
+2003 and have administrator privileges or a WinPcap-based program has
+been run with those privileges since the machine rebooted, this problem
+<em>might</em> clear up if you completely un-install WinPcap and then
+re-install it.<p>
 
 If that doesn't work, then note that Wireshark relies on the WinPcap
 library, on the WinPcap device driver, and on the facilities that come
@@ -1256,17 +1256,6 @@ If you are having problems capturing on Token Ring interfaces, and you
 have WinPcap 2.02 or an earlier version of WinPcap installed, you should
 uninstall WinPcap, download and install the current version of WinPcap,
 and then install the latest version of Wireshark.<p>
-
-<li>On Windows 95, 98, or Me, sometimes more than one interface will be
-given the same name; if that is the case, you will only be able to
-capture on one of those interfaces - it's not clear to which one the
-name, when used in a WinPcap-based application, will refer.  For
-example, if you have a PPP serial interface and a VPN interface, they
-might show up with the same name, for example "ppp-mac", and if you try
-to capture on "ppp-mac", it might not capture on the interface you're
-currently using.  In that case, you might, for example, have to remove
-the VPN interface from the system in order to capture on the PPP serial
-interface.<p>
 
 <li>WinPcap 2.3 has problems supporting PPP WAN interfaces on Windows NT
 4.0, Windows 2000, Windows XP, and Windows Server 2003, and, to avoid
@@ -1438,19 +1427,6 @@ Wiki item on PPP capturing</a> for details.<p>
 """)
 
 question("""
-I'm running Wireshark on Windows 95/98/Me, on a machine with more than
-one network adapter of the same type; why does Wireshark show all of
-those adapters with the same name, not letting me use any of those
-adapters other than the first one?""")
-
-answer("""
-Unfortunately, Windows 95/98/Me gives the same name to multiple
-instances of the type of same network adapter.  Therefore, WinPcap
-cannot distinguish between them, so a WinPcap-based application can
-capture only on the first such interface; Wireshark is a
-libpcap/WinPcap-based application.""")
-
-question("""
 I'm running Wireshark on Windows; why am I not seeing any traffic being
 sent by the machine running Wireshark?""")
 
@@ -1480,16 +1456,6 @@ answer("""
 In at least some cases, this appears to be the result of PGPnet running
 on the network interface on which you're capturing; turn it off on that
 interface.
-""")
-
-question("""
-I'm capturing packets on {Windows 95, Windows 98, Windows Me}; why are
-the time stamps on packets wrong?
-""")
-
-answer("""
-This is due to a bug in WinPcap.  The bug should be fixed in WinPcap 3.0
-and later releases.
 """)
 
 question("""
