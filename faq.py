@@ -272,6 +272,7 @@ More information on the name change can be found here:
 
   <li><href url="http://www.prweb.com/releases/2006/6/prweb396098.htm" name="Original press release">
   <li><href url="http://trends.newsforge.com/article.pl?sid=06/06/09/1349255&from=rss" name="NewsForge article">
+  <li>Many other articles in <href url="bibliography.html" name="our bibliography">
 </ul>
 """)
 
@@ -282,7 +283,7 @@ Subscription information and archives for all of Wireshark's mailing
 lists can be found at %s.  An IRC channel dedicated to Wireshark can
 be found at %s.<p>
 
-Self-paced and instructor-led training is available at 
+Self-paced and instructor-led training is available at
 <a href="http://www.wiresharku.com">Wireshark University</a>.  A
 certification program will be announced in Q2 2007.<p>
 
