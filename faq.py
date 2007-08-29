@@ -225,12 +225,12 @@ section("General Questions")
 
 question("What is Wireshark?")
 answer("""
-Wireshark is the world's most popular network protocol analyzer.  It has
-a rich and powerful feature set and runs on most computing platforms
-including Windows, OS X, and Linux.  Network professionals, security
-experts, developers, and educators around the world use it regularly.
-It is freely available as open source, and is released under the GNU
-General Public License.<p>
+Wireshark&#174; is the world's most popular network protocol analyzer. It has a
+rich and powerful feature set and runs on most computing platforms including
+Windows, OS X, Linux, and UNIX. Network professionals, security experts,
+developers, and educators around the world use it regularly. It is freely
+available as open source, and is released under the GNU General Public
+License.<p>
 
 It is developed and maintained by a global team of protocol experts, and
 it is an example of a
@@ -247,24 +247,24 @@ For more information, please see the
 page.
 """)
 
+
 question("What's up with the name change?  Is Wireshark a fork?")
 answer("""
-In May of 2006, Gerald Combs (the original author of Ethereal&#174;)
+In May of 2006, Gerald Combs (the original author of Ethereal)
 went to work for CACE Technologies (best known for WinPcap).
-Unfortunately, he had to leave the Ethereal&#174; trademarks behind.<p>
+Unfortunately, he had to leave the Ethereal trademarks behind.<p>
 
 This left the project in an awkward position.  The only reasonable way
 to ensure the continued success of the project was to change the name.
 This is how Wireshark was born.<p>
 
-Wireshark is almost (but not quite) a fork.  Normally a "fork" of an
-open source project results in two names, web sites, development teams,
-support infrastructures, etc. This is the case with Wireshark except for
-one notable exception -- every member of the core development team is
-now working on Wireshark.  As far as anyone knows, there has been no
-active development on Ethereal since the name change.  Several parts of
-the Ethereal web site (such as the mailing lists, source code
-repository, and build farm) have gone offline.<p>
+Wireshark is almost (but not quite) a fork. Normally a "fork" of an open source
+project results in two names, web sites, development teams, support
+infrastructures, etc. This is the case with Wireshark except for one notable
+exception -- every member of the core development team is now working on
+Wireshark. There has been no active development on Ethereal since the name
+change. Several parts of the Ethereal web site (such as the mailing lists,
+source code repository, and build farm) have gone offline.<p>
 
 More information on the name change can be found here:
 
@@ -276,6 +276,7 @@ More information on the name change can be found here:
 </ul>
 """)
 
+
 question("Where can I get help?")
 answer("""
 Community support is available on the wireshark-users mailing list.
@@ -285,7 +286,7 @@ be found at %s.<p>
 
 Self-paced and instructor-led training is available at
 <a href="http://www.wiresharku.com">Wireshark University</a>.  A
-certification program will be announced in Q2 2007.<p>
+certification program will be announced in Q3 2007.<p>
 
 Commercial support and development services are available
 from <a href="http://www.cacetech.com/">CACE Technologies</a>.
@@ -293,10 +294,12 @@ from <a href="http://www.cacetech.com/">CACE Technologies</a>.
        selflink("irc://irc.freenode.net/wireshark")
        ))
 
+
 question("What kind of shark is Wireshark?")
 answer("""
 <i>carcharodon photoshopia</i>.
 """)
+
 
 question("How is Wireshark pronounced, spelled and capitalized?")
 answer("""
@@ -308,6 +311,7 @@ It's spelled with a capital <i>W</i>, followed by a lower-case
 <i>ireshark</i>.  It is not a CamelCase word, i.e., <i>WireShark</i>
 is incorrect.
 """)
+
 
 question("How much does Wireshark cost?")
 answer("""
@@ -332,6 +336,7 @@ company's networks or in our customer's networks?"<p>
 If you mean "Can I use Wireshark as part of my commercial product?", see
 <a href="#derived_work_gpl">the next entry in the FAQ</a>.
 """)
+
 
 question("Can I use Wireshark as part of my commercial product?",
 "derived_work_gpl")
@@ -359,7 +364,6 @@ program as long as they communicate "at arm's length", as per <a
 href="http://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem">this
 item in the GPL FAQ</a>.
 """)
-
 
 
 question("What protocols are currently supported?")
