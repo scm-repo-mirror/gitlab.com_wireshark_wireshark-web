@@ -1,8 +1,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>editcap - The Wireshark Network Analyzer 0.99.2</title>
-<link rev="made" href="mailto:root@b01.apple.com" />
+<title>editcap - The Wireshark Network Analyzer 0.99.6</title>
+<link rev="made" href="mailto:root@b19.apple.com" />
 </head>
 
 <body style="background-color: white">
@@ -36,6 +36,7 @@
 <p><strong>editcap</strong>
 [&nbsp;<strong>-c</strong>&nbsp;&lt;packets&nbsp;per&nbsp;file&gt;&nbsp;]
 [&nbsp;<strong>-C</strong>&nbsp;&lt;choplen&gt;&nbsp;]
+[&nbsp;<strong>-d</strong>&nbsp;]
 [&nbsp;<strong>-E</strong>&nbsp;&lt;error&nbsp;probability&gt;&nbsp;]
 [&nbsp;<strong>-F</strong>&nbsp;&lt;file&nbsp;format&gt;&nbsp;]
 [&nbsp;<strong>-A</strong>&nbsp;&lt;start&nbsp;time&gt;&nbsp;]
@@ -99,6 +100,14 @@ Each packet is chopped at the packet end by a few &lt;choplen&gt; bytes of data.
 <dd>
 <p>This is useful in the rare case that the conversion between two file 
 formats leaves some random bytes at the end of each packet.</p>
+</dd>
+<p></p>
+<dt><strong><a name="item__2dd">-d</a></strong><br />
+</dt>
+<dd>
+Attempts to remove duplicate packets.  The length and MD5 sum of the 
+current packet are compared to the previous four packets.  If a match 
+is found, the packet is skipped.
 </dd>
 <p></p>
 <dt><strong><a name="item__2de__3cerror_probability_3e">-E  &lt;error probability&gt;</a></strong><br />
@@ -203,7 +212,8 @@ type; the packet headers of the packets will not be translated from the
 encapsulation type of the input capture file to the specified
 encapsulation type (for example, it will not translate an Ethernet
 capture to an FDDI capture if an Ethernet capture is read and '<strong>-T
-fddi</strong>' is specified).</p>
+fddi</strong>' is specified). If you need to remove/add headers from/to a
+packet, you will need od(1)/text2pcap(1).</p>
 </dd>
 <p></p>
 <dt><strong><a name="item__2dv">-v</a></strong><br />
@@ -244,7 +254,8 @@ Causes <strong>editcap</strong> to print verbose messages while it's working.
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p>tcpdump(8), pcap(3), wireshark(1), <code>mergecap(1)</code></p>
+<p>tcpdump(8), pcap(3), wireshark(1), tshark(1), mergecap(1), dumpcap(1),
+capinfos(1), text2pcap(1), <code>od(1)</code></p>
 <p>
 </p>
 <hr />

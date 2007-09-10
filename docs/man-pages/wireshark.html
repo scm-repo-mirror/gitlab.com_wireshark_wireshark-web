@@ -1,8 +1,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>The Wireshark Network Analyzer 0.99.2</title>
-<link rev="made" href="mailto:root@b01.apple.com" />
+<title>The Wireshark Network Analyzer 0.99.6</title>
+<link rev="made" href="mailto:root@b19.apple.com" />
 </head>
 
 <body style="background-color: white">
@@ -48,6 +48,7 @@
 [&nbsp;<strong>-B</strong>&nbsp;&lt;capture&nbsp;buffer&nbsp;size&nbsp;(Win32&nbsp;only)&gt;&nbsp;]&nbsp;
 [&nbsp;<strong>-c</strong>&nbsp;&lt;capture&nbsp;packet&nbsp;count&gt;&nbsp;]
 [&nbsp;<strong>-D</strong>&nbsp;]
+[&nbsp;<strong>--display=</strong>&lt;X&nbsp;display&nbsp;to&nbsp;use&gt;&nbsp;]&nbsp;
 [&nbsp;<strong>-f</strong>&nbsp;&lt;capture&nbsp;filter&gt;&nbsp;]
 [&nbsp;<strong>-g</strong>&nbsp;&lt;packet&nbsp;number&gt;&nbsp;]
 [&nbsp;<strong>-h</strong>&nbsp;]
@@ -61,12 +62,13 @@
 [&nbsp;<strong>-N</strong>&nbsp;&lt;name&nbsp;resolving&nbsp;flags&gt;&nbsp;]&nbsp;
 [&nbsp;<strong>-o</strong>&nbsp;&lt;preference/recent&nbsp;setting&gt;&nbsp;]&nbsp;...
 [&nbsp;<strong>-p</strong>&nbsp;]
+[&nbsp;<strong>-P</strong>&nbsp;&lt;path&nbsp;setting&gt;]
 [&nbsp;<strong>-Q</strong>&nbsp;]
 [&nbsp;<strong>-r</strong>&nbsp;&lt;infile&gt;&nbsp;]
 [&nbsp;<strong>-R</strong>&nbsp;&lt;read&nbsp;(display)&nbsp;filter&gt;&nbsp;]
 [&nbsp;<strong>-S</strong>&nbsp;]
 [&nbsp;<strong>-s</strong>&nbsp;&lt;capture&nbsp;snaplen&gt;&nbsp;]
-[&nbsp;<strong>-t</strong>&nbsp;ad|a|r|d&nbsp;]
+[&nbsp;<strong>-t</strong>&nbsp;ad|a|r|d|dd|e&nbsp;]
 [&nbsp;<strong>-v</strong>&nbsp;]
 [&nbsp;<strong>-w</strong>&nbsp;&lt;outfile&gt;&nbsp;]
 [&nbsp;<strong>-y</strong>&nbsp;&lt;capture&nbsp;link&nbsp;type&gt;&nbsp;]
@@ -267,6 +269,14 @@ example, as root), then, if <strong>Wireshark</strong> is run with the <strong>-
 is not run from such an account, it will not list any interfaces.</p>
 </dd>
 <p></p>
+<dt><strong><a name="item__2d_2ddisplay_3d_3cx_display_to_use_3e">--display=&lt;X display to use&gt;</a></strong><br />
+</dt>
+<dd>
+Specifies the X display to use.  A hostname and screen (otherhost:0.0)
+or just a screen (:0.0) can be specified.  This option is not available
+under Windows.
+</dd>
+<p></p>
 <dt><strong><a name="item__2df__3ccapture_filter_3e">-f  &lt;capture filter&gt;</a></strong><br />
 </dt>
 <dd>
@@ -396,7 +406,7 @@ read from a preference/recent file. The argument to the flag is a string of
 the form <em>prefname</em><strong>:</strong><em>value</em>, where <em>prefname</em> is the name of the
 preference/recent value (which is the same name that would appear in the 
 preference/recent file), and <em>value</em> is the value to which it should be set. 
-Since <strong>Wireshark</strong> 0.10.12, the recent settings replaces the formerly used 
+Since <strong>Ethereal</strong> 0.10.12, the recent settings replaces the formerly used 
 -B, -P and -T flags to manipulate the GUI dimensions.
 </dd>
 <p></p>
@@ -409,6 +419,25 @@ interface might be in promiscuous mode for some other reason; hence,
 traffic sent to or from the machine on which <strong>Wireshark</strong> is running,
 broadcast traffic, and multicast traffic to addresses received by that
 machine.
+</dd>
+<p></p>
+<dt><strong><a name="item__2dp__3cpath_setting_3e">-P &lt;path setting&gt;</a></strong><br />
+</dt>
+<dd>
+Special path settings usually detected automatically. This is used for 
+special cases, e.g. starting Wireshark from a known location on an USB stick.
+</dd>
+<dd>
+<p>The criterion is of the form <em>key</em><strong>:</strong><em>path</em>, where <em>key</em> is one of:</p>
+</dd>
+<dd>
+<p><strong>persconf</strong>:<em>path</em> path of personal configuration files, like the 
+preferences files.</p>
+</dd>
+<dd>
+<p><strong>persdata</strong>:<em>path</em> path of personal data files, it's the folder initially 
+opened. After the very first initilization, the recent file will keep the 
+folder last used.</p>
 </dd>
 <p></p>
 <dt><strong><a name="item__2dq">-Q</a></strong><br />
@@ -450,7 +479,7 @@ No more than <em>snaplen</em> bytes of each network packet will be read into
 memory, or saved to disk.
 </dd>
 <p></p>
-<dt><strong><a name="item__2dt_ad_7ca_7cr_7cd">-t  ad|a|r|d</a></strong><br />
+<dt><strong><a name="item__2dt_ad_7ca_7cr_7cd_7cdd_7ce">-t  ad|a|r|d|dd|e</a></strong><br />
 </dt>
 <dd>
 Set the format of the packet timestamp displayed in the packet list
@@ -471,6 +500,13 @@ and the current packet</p>
 <dd>
 <p><strong>d</strong> delta: The delta time is the time since the previous packet was
 captured</p>
+</dd>
+<dd>
+<p><strong>dd</strong> delta_displayed: The delta_displayed time is the time since the 
+previous displayed packet was captured</p>
+</dd>
+<dd>
+<p><strong>e</strong> epoch: The time in seconds since epoch (Jan 1, 1970 00:00:00)</p>
 </dd>
 <p></p>
 <dt><strong><a name="item__2dv">-v</a></strong><br />
@@ -876,6 +912,20 @@ dialog box popped up by this menu item.</p>
 Exit the application.
 </dd>
 <p></p>
+<dt><strong><a name="item_edit_3acopy_3aas_filter">Edit:Copy:As Filter</a></strong><br />
+</dt>
+<dd>
+Create a display filter based on the data currently highlighted in the
+packet details and copy that filter to the clipboard.
+</dd>
+<dd>
+<p>If that data is a field that can be tested in a display filter
+expression, the display filter will test that field; otherwise, the
+display filter will be based on the absolute offset within the packet.
+Therefore it could be unreliable if the packet contains protocols with
+variable-length headers, such as a source-routed token-ring packet.</p>
+</dd>
+<p></p>
 <dt><strong><a name="item_edit_3afind_packet">Edit:Find Packet</a></strong><br />
 </dt>
 <dd>
@@ -1182,15 +1232,14 @@ changed, or deleted.
 <dt><strong><a name="item_analyze_3aapply_as_filter">Analyze:Apply as Filter</a></strong><br />
 </dt>
 <dd>
-Create a display filter, or add to the display filter strip at the
-bottom, a display filter based on the data currently highlighted in the
-packe details, and apply the filter.
+Create a display filter based on the data currently highlighted in the
+packet details and apply the filter.
 </dd>
 <dd>
 <p>If that data is a field that can be tested in a display filter
 expression, the display filter will test that field; otherwise, the
-display filter will be based on absolute offset within the packet, and
-so could be unreliable if the packet contains protocols with
+display filter will be based on the absolute offset within the packet.
+Therefore it could be unreliable if the packet contains protocols with
 variable-length headers, such as a source-routed token-ring packet.</p>
 </dd>
 <dd>
@@ -1198,16 +1247,16 @@ variable-length headers, such as a source-routed token-ring packet.</p>
 of the data; the <strong>Not Selected</strong> option creates a display filter that
 tests for a non-match of the data.  The <strong>And Selected</strong>, <strong>Or Selected</strong>,
 <strong>And Not Selected</strong>, and <strong>Or Not Selected</strong> options add to the end of
-the display filter in the strip at the bottom an AND or OR operator
-followed by the new display filter expression.</p>
+the display filter in the strip at the top (or bottom) an AND or OR
+operator followed by the new display filter expression.</p>
 </dd>
 <p></p>
 <dt><strong><a name="item_analyze_3aprepare_a_filter">Analyze:Prepare a Filter</a></strong><br />
 </dt>
 <dd>
-Create a display filter, or add to the display filter strip at the
-bottom, a display filter based on the data currently highlighted in the
-packet details, but don't apply the filter.
+Create a display filter based on the data currently highlighted in the
+packet details. The filter strip at the top (or bottom) is updated but 
+it is not yet applied.
 </dd>
 <p></p>
 <dt><strong><a name="item_analyze_3aenabled_protocols">Analyze:Enabled Protocols</a></strong><br />
@@ -1976,7 +2025,7 @@ used when capturing.</p>
 </dd>
 <dd>
 <p>If any of the environment variables SSH_CONNECTION, SSH_CLIENT,
-REMOTEHOST, DISPLAY, or CLIENTNAME are set, Wireshark will create a
+REMOTEHOST, DISPLAY, or SESSIONNAME are set, Wireshark will create a
 default capture filter that excludes traffic from the hosts and ports
 defined in those variables.</p>
 </dd>
@@ -2726,7 +2775,8 @@ See above in the description of the About:Plugins page.
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p>wireshark-filter(4), tshark(1), editcap(1), tcpdump(8), <code>pcap(3)</code></p>
+<p>wireshark-filter(4), tshark(1), editcap(1), tcpdump(8), pcap(3),
+dumpcap(1), mergecap(1), <code>text2pcap(1)</code></p>
 <p>
 </p>
 <hr />
@@ -3043,7 +3093,7 @@ Josef Korelus           &lt;jkor [AT] quick.cz&gt;
 Brian K. Teravskis      &lt;Brian_Teravskis [AT] Cargill.com&gt; 
 Nathan Jennings         &lt;njen [AT] triad.rr.com&gt; 
 Hans Viens              &lt;hviens [AT] mediatrix.com&gt; 
-Kevin A. Noll           &lt;knoll [AT] poss.com&gt; 
+Kevin A. Noll           &lt;kevin.noll [AT] versatile.com&gt; 
 Emanuele Caratti        &lt;wiz [AT] libero.it&gt; 
 Graeme Reid             &lt;graeme.reid [AT] norwoodsystems.com&gt; 
 Lars Ruoff              &lt;lars.ruoff [AT] sxb.bsf.alcatel.fr&gt; 
@@ -3090,7 +3140,7 @@ Thomas Anders           &lt;thomas.anders [AT] blue-cable.de&gt;
 Rich Coe                &lt;Richard.Coe [AT] med.ge.com&gt; 
 Dominic B&eacute;chaz          &lt;bdo [AT] zhwin.ch&gt; 
 Richard van der Hoff	&lt;richardv [AT] mxtelecom.com&gt; 
-Shaun Jackman		&lt;sjackman [AT] telus.net&gt; 
+Shaun Jackman		&lt;sjackman [AT] gmail.com&gt; 
 Jon Oberheide           &lt;jon [AT] oberheide.org&gt; 
 Henry Ptasinski		&lt;henryp [AT] broadcom.com&gt; 
 Roberto Morro		&lt;Roberto.Morro [AT] TILAB.COM&gt; 
@@ -3108,7 +3158,7 @@ Francesco Fondelli	&lt;francesco.fondelli [AT] gmail.com&gt;
 Bill Meier		&lt;wmeier [AT] newsguy.com&gt; 
 Susanne Edlund		&lt;Susanne.Edlund [AT] ericsson.com&gt; 
 Victor Stratan		&lt;hidralisk [AT] yahoo.com&gt; 
-Peter Johansson		&lt;Peter.Johansson [AT] contactor.se&gt; 
+Peter Johansson		&lt;PeterJohansson73 [AT] gmail.com&gt; 
 Stefan Metzmacher	&lt;metze [AT] samba.org&gt; 
 Abhijit Menon-Sen	&lt;ams [AT] oryx.com&gt; 
 James Fields		&lt;jvfields [AT] tds.net&gt; 
@@ -3144,7 +3194,7 @@ Menno Andriesse		&lt;s5066 [AT] nc3a.nato.int&gt;
 Stig Bj&oslash;rlykke		&lt;stig [AT] bjorlykke.org&gt; 
 Kyle J. Harms		&lt;kyle.j.harms [AT] boeing.com&gt; 
 Eric Wedel              &lt;ewedel [AT] bluearc.com&gt; 
-Du Bingyao		&lt;dubingyao[AT]gmail.com&gt; 
+Secfire		&lt;secfire[AT]gmail.com&gt; 
 Eric Hultin		&lt;Eric.Hultin[AT]arrisi.com&gt; 
 Paolo Abeni		&lt;paolo.abeni [AT] email.it&gt; 
 W. Borgert		&lt;debacle [AT] debian.org&gt; 
@@ -3156,6 +3206,36 @@ Thomas Dreibholz	&lt;dreibh [AT] exp-math.uni-essen.de&gt;
 Authesserre Samuel	&lt;sauthess [AT] gmail.com&gt; 
 Balint Reczey		&lt;balint.reczey [AT] ericsson.com&gt; 
 Stephen Fisher		&lt;stephentfisher [AT] yahoo.com&gt; 
+Krzysztof Burghardt	&lt;krzysztof [AT] burghardt.pl&gt; 
+Peter Racz		&lt;racz [AT] ifi.unizh.ch&gt; 
+Jakob Bratkovic		&lt;j.bratkovic [AT] iskratel.si&gt; 
+Mark Lewis		&lt;mlewis [AT] altera.com&gt; 
+Dominic Bechaz		&lt;bdo [AT] zhwin.ch&gt; 
+David Buechi		&lt;bhd [AT] zhwin.ch&gt; 
+Bill Florac		&lt;bill.florac [AT] etcconnect.com&gt; 
+Alex Burlyga		&lt;Alex.Burlyga [AT] netapp.com&gt; 
+Douglas Pratley		&lt;Douglas.pratley [AT] detica.com&gt; 
+Giorgio Tino		&lt;giorgio.tino [AT] cacetech.com&gt; 
+Davide Schiera		&lt;davide.schiera [AT] cacetech.com&gt; 
+Sebastien Tandel	&lt;sebastien [AT] tandel.be&gt; 
+Clay Jones		&lt;clay.jones [AT] email.com&gt; 
+Kriang Lerdsuwanakij	&lt;lerdsuwa [AT] users.sourceforge.net&gt; 
+Abhik Sarkar 		&lt;sarkar.abhik [AT] gmail.com&gt; 
+Robin Seggelmann	&lt;seggelmann [AT] fh-muenster.de&gt; 
+Chris Bontje		&lt;cbontje [AT] gmail.com&gt; 
+Ryan Wamsley		&lt;wamslers [AT] sbcglobal.net&gt; 
+Dave Butt		&lt;davidbutt [AT] mxtelecom.com&gt; 
+Julian Cable		&lt;julian_cable [AT] yahoo.com&gt; 
+Joost Yervante Damad &lt;joost [AT] teluna.org&gt; 
+Martin Sustrik &lt;sustrik [AT] imatix.com&gt;  
+Jon Smirl &lt;jonsmirl [AT] gmail.com&gt; 
+David Kennedy &lt;sgsguy [AT] gmail.com&gt; 
+Matthijs Mekking &lt;matthijs [AT] mlnetlabs.nl&gt; 
+Dustin Johnson &lt;dustin.johnson [AT] cacetech.com&gt; 
+Victor Fajardo &lt;vfajardo [AT] tari.toshiba.com&gt; 
+Tamas Regos &lt;tamas.regos [AT] ericsson.com&gt; 
+M&ocirc;she van der Sterre &lt; moshevds [AT] gmail.com &gt; 
+Rob Casey &lt; rcasey [AT] gmail.com &gt; 
 and by:</p>
 <p>Pavel Roskin            &lt;proski [AT] gnu.org&gt;
 Georgi Guninski         &lt;guninski [AT] guninski.com&gt;
@@ -3221,7 +3301,7 @@ R&eacute;mi Denis-Courmont	&lt;courmisch [AT] via.ecp.fr&gt;
 Thomas Palmer		&lt;tpalmer [AT] elmore.rr.com&gt;
 M&aring;rten Svantesson	&lt;f95-msv [AT] f.kth.se&gt;
 Thomas Boehne		&lt;TBoehne [AT] ADwin.de&gt;
-Steve Sommars		&lt;sommars [AT] lucent.com&gt;
+Steve Sommars		(e-mail address removed at contributor's request)
 Kestutis Kupciunas	&lt;kesha [AT] soften.ktu.lt&gt;
 Ren&eacute; Pilz		&lt;rene.pilz [AT] ftw.at&gt;
 Laurent Constantin	&lt;laurent.constantin [AT] aql.fr&gt;
@@ -3249,10 +3329,9 @@ Vladimir Kondratiev	&lt;vladimir.kondratiev [AT] gmail.com&gt;
 Jaap Keuter		&lt;jaap.keuter [AT] xs4all.nl&gt;
 Frederic Peters		&lt;fpeters [AT] debian.org&gt;
 Anton Ivanov		&lt;anthony_johnson [AT] mail.ru&gt;
-Ilya Konstantinov	&lt;future [AT] shiny.co.il&gt; 
-Neil Kettle 		&lt;njk4 [AT] kent.ac.uk&gt;
+Ilya Konstantinov	&lt;future [AT] shiny.co.il&gt;
+Neil Kettle 		&lt;mu-b [AT] 65535.com&gt;
 Steve Karg		&lt;skarg [AT] users.sourceforge.net&gt;
-Steve Packet		&lt;packetsteve [AT] hotmail.com&gt;
 Javier Acuna		&lt;javier.acuna [AT] sixbell.cl&gt;
 Miklos Szurdi		&lt;szurdimiklos [AT] yahoo.com&gt;
 Cvetan Ivanov		&lt;zezo [AT] spnet.net&gt;
@@ -3280,7 +3359,19 @@ Ravi Valmikam           &lt;rvalmikam [AT] airvananet.com&gt;
 Diego Petten&ograve;		&lt;flameeyes [AT] gentoo.org&gt;
 Daniel Black		&lt;dragonheart [AT] gentoo.org&gt;
 Christoph Werle		&lt;Christoph.Werle [AT] ira.uka.de&gt;
-Aaron Christensen	&lt;aaronmf [AT] gmail.com&gt;</p>
+Aaron Christensen	&lt;aaronmf [AT] gmail.com&gt;
+Ian Abel		&lt;ianabel [AT] mxtelecom.com&gt;
+Bryant Eastham		&lt;beastham [AT] slc.mew.com&gt;
+Taner Kurtulus		&lt;taner.kurtulus [AT] tubitak.gov.tr&gt;
+Joe Breher		&lt;linux [AT] q-music.com&gt;
+Patrick vd Lageweg	&lt;patrick [AT] bitwizard.nl&gt;
+Thomas Sillaber		&lt;Thomas.Sillaber [AT] gmx.de&gt;
+Sake Blok 		&lt;sake [AT] euronet.nl&gt;
+Mike Davies		&lt;m.davies [AT] btinternet.com&gt;
+Boris Misenov		&lt;Boris.Misenov [AT] oktelabs.ru&gt;
+Joe McEachern		&lt;joe [AT] qacafe.com&gt;
+Charles Lepple		&lt;clepple [AT] gmail.com&gt;
+Tuomas Maattanen	&lt;<a href="mailto:maattanen@iki.fi">maattanen@iki.fi</a>&gt;</p>
 <p>Alain Magloire &lt;alainm[AT]rcsm.ece.mcgill.ca&gt; was kind enough to
 give his permission to use his version of snprintf.c.</p>
 <p>Dan Lasley &lt;dlasley[AT]promus.com&gt; gave permission for his

@@ -1,8 +1,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>tshark - The Wireshark Network Analyzer 0.99.2</title>
-<link rev="made" href="mailto:root@b01.apple.com" />
+<title>tshark - The Wireshark Network Analyzer 0.99.6</title>
+<link rev="made" href="mailto:root@b19.apple.com" />
 </head>
 
 <body style="background-color: white">
@@ -42,6 +42,8 @@
 [&nbsp;<strong>-c</strong>&nbsp;&lt;capture&nbsp;packet&nbsp;count&gt;&nbsp;]
 [&nbsp;<strong>-d</strong>&nbsp;&lt;layer&nbsp;type&gt;==&lt;selector&gt;,&lt;decode-as&nbsp;protocol&gt;&nbsp;]
 [&nbsp;<strong>-D</strong>&nbsp;]
+[&nbsp;<strong>-e</strong>&nbsp;&lt;field&gt;&nbsp;]
+[&nbsp;<strong>-E</strong>&nbsp;&lt;field&nbsp;print&nbsp;option&gt;&nbsp;]
 [&nbsp;<strong>-f</strong>&nbsp;&lt;capture&nbsp;filter&gt;&nbsp;]
 [&nbsp;<strong>-F</strong>&nbsp;&lt;file&nbsp;format&gt;&nbsp;]
 [&nbsp;<strong>-h</strong>&nbsp;]
@@ -57,15 +59,16 @@
 [&nbsp;<strong>-R</strong>&nbsp;&lt;read&nbsp;(display)&nbsp;filter&gt;&nbsp;]
 [&nbsp;<strong>-s</strong>&nbsp;&lt;capture&nbsp;snaplen&gt;&nbsp;]
 [&nbsp;<strong>-S</strong>&nbsp;]
-[&nbsp;<strong>-t</strong>&nbsp;ad|a|r|d&nbsp;]
-[&nbsp;<strong>-T</strong>&nbsp;pdml|psml|ps|text&nbsp;]
+[&nbsp;<strong>-t</strong>&nbsp;ad|a|r|d|e&nbsp;]
+[&nbsp;<strong>-T</strong>&nbsp;pdml|psml|ps|text|fields&nbsp;]
 [&nbsp;<strong>-v</strong>&nbsp;]
 [&nbsp;<strong>-V</strong>&nbsp;]
 [&nbsp;<strong>-w</strong>&nbsp;&lt;outfile&gt;|-&nbsp;]
 [&nbsp;<strong>-x</strong>&nbsp;]
 [&nbsp;<strong>-X</strong>&nbsp;&lt;eXtension&nbsp;option&gt;]
 [&nbsp;<strong>-y</strong>&nbsp;&lt;capture&nbsp;link&nbsp;type&gt;&nbsp;]
-[&nbsp;<strong>-z</strong>&nbsp;&lt;statistics&gt;&nbsp;]</p>
+[&nbsp;<strong>-z</strong>&nbsp;&lt;statistics&gt;&nbsp;]
+[&nbsp;&lt;capture&nbsp;filter&gt;&nbsp;]</p>
 <p>
 </p>
 <hr />
@@ -157,8 +160,10 @@ where <em>test</em> is one of:
 <dd>
 <p><strong>filesize</strong>:<em>value</em> Stop writing to a capture file after it reaches a size of <em>value</em>
 kilobytes (where a kilobyte is 1024 bytes). If this option 
-is used together with the -b option, Wireshark will stop writing to the 
-current capture file and switch to the next one if filesize is reached.</p>
+is used together with the -b option, <strong>TShark</strong> will stop writing to the 
+current capture file and switch to the next one if filesize is reached. When reading a capture file,
+<strong>TShark</strong> will stop reading the file after the number of bytes read exceeds this number
+(the complete packet will be read, so more bytes than this number may be read).</p>
 </dd>
 <dd>
 <p><strong>files</strong>:<em>value</em> Stop writing to capture files after <em>value</em> number of files were written.</p>
@@ -213,7 +218,7 @@ disk. If you encounter packet drops while capturing, try to increase this size.
 </dt>
 <dd>
 Set the maximum number of packets to read when capturing live
-data.
+data. If reading a capture file, set the maximum number of packets to read.
 </dd>
 <p></p>
 <dt><strong><a name="item__2dd__3clayer_type_3e_3d_3d_3cselector_3e_2c_3cdec">-d  &lt;layer type&gt;==&lt;selector&gt;,&lt;decode-as protocol&gt;</a></strong><br />
@@ -244,12 +249,54 @@ the number can be useful on Windows 2000 and later systems, where the
 interface name is a somewhat complex string.</p>
 </dd>
 <dd>
-<p>Note that ``can capture'' means that <strong>TShark</strong> was able to open
-that device to do a live capture. Depending on your system you may need to run tshark from an account 
-with special privileges (for example, as root) to be able to capture 
-network traffic.
-If <strong>TShark -D</strong> is not run from such an account, it will not list 
-any interfaces.</p>
+<p>Note that ``can capture'' means that <strong>TShark</strong> was able to open that
+device to do a live capture.  Depending on your system you may need to
+run tshark from an account with special privileges (for example, as
+root) to be able to capture network traffic.  If <strong>TShark -D</strong> is not run
+from such an account, it will not list any interfaces.</p>
+</dd>
+<p></p>
+<dt><strong><a name="item__2de__3cfield_3e">-e  &lt;field&gt;</a></strong><br />
+</dt>
+<dd>
+Add a field to the list of fields to display if <strong>-T fields</strong> is
+selected.  This option can be used multiple times on the command line. 
+At least one field must be provided if the <strong>-T fields</strong> option is
+selected.
+</dd>
+<dd>
+<p>Example: <strong>-e frame.number -e ip.addr -e udp</strong></p>
+</dd>
+<dd>
+<p>Giving a protocol rather than a single field will print multiple items
+of data about the protocol as a single field.  Fields are separated by
+tab characters by default.  <strong>-E</strong> controls the format of the printed
+fields.</p>
+</dd>
+<p></p>
+<dt><strong><a name="item__2de__3cfield_print_option_3e">-E  &lt;field print option&gt;</a></strong><br />
+</dt>
+<dd>
+Set an option controlling the printing of fields when <strong>-T fields</strong> is
+selected.
+</dd>
+<dd>
+<p>Options are:</p>
+</dd>
+<dd>
+<p><strong>header=y|n</strong> If <strong>y</strong>, print a list of the field names given using <strong>-e</strong>
+as the first line of the output; the field name will be separated using
+the same character as the field values.  Defaults to <strong>n</strong>.</p>
+</dd>
+<dd>
+<p><strong>separator=/t|/s|</strong>&lt;character&gt; Set the separator character to
+use for fields.  If <strong>/t</strong> tab will be used (this is the default), if
+<strong>/s</strong>, s single space will be used.  Otherwise any character that can be
+accepted by the command line as part of the option may be used.</p>
+</dd>
+<dd>
+<p><strong>quote=d|s|n</strong> Set the quote character to use to surround fields.  <strong>d</strong>
+uses double-quotes, <strong>s</strong> single-quotes, <strong>n</strong> no quotes (the default).</p>
 </dd>
 <p></p>
 <dt><strong><a name="item__2df__3ccapture_filter_3e">-f  &lt;capture filter&gt;</a></strong><br />
@@ -299,7 +346,7 @@ standard libpcap format.</p>
 </dd>
 <dd>
 <p>Note: the Win32 version of <strong>TShark</strong> doesn't support capturing from
-pipes or stdin!</p>
+pipes!</p>
 </dd>
 <p></p>
 <dt><strong><a name="item__2dl">-l</a></strong><br />
@@ -434,7 +481,7 @@ Decode and display packets even while writing raw packet data using the
 <strong>-w</strong> option.
 </dd>
 <p></p>
-<dt><strong><a name="item__2dt_ad_7ca_7cr_7cd">-t  ad|a|r|d</a></strong><br />
+<dt><strong><a name="item__2dt_ad_7ca_7cr_7cd_7ce">-t  ad|a|r|d|e</a></strong><br />
 </dt>
 <dd>
 Set the format of the packet timestamp printed in summary lines, the default 
@@ -456,8 +503,11 @@ and the current packet</p>
 <p><strong>d</strong> delta: The delta time is the time since the previous packet was
 captured</p>
 </dd>
+<dd>
+<p><strong>e</strong> epoch: The time in seconds since epoch (Jan 1, 1970 00:00:00)</p>
+</dd>
 <p></p>
-<dt><strong><a name="item__2dt_pdml_7cpsml_7cps_7ctext">-T  pdml|psml|ps|text</a></strong><br />
+<dt><strong><a name="item__2dt_pdml_7cpsml_7cps_7ctext_7cfields">-T  pdml|psml|ps|text|fields</a></strong><br />
 </dt>
 <dd>
 Set the format of the output when viewing decoded packet data.  The
@@ -482,6 +532,10 @@ whether the <strong>-V</strong> flag was specified.</p>
 <p><strong>text</strong> Text of a human-readable one-line summary of each of the packets, or a
 multi-line view of the details of each of the packets, depending on
 whether the <strong>-V</strong> flag was specified.  This is the default.</p>
+</dd>
+<dd>
+<p><strong>fields</strong> The values of fields specified with the <strong>-e</strong> option, in a
+form specified by the <strong>-E</strong> option.</p>
 </dd>
 <p></p>
 <dt><strong><a name="item__2dv">-v</a></strong><br />
@@ -1070,7 +1124,8 @@ personal preferences file.</p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p>wireshark-filter(4), wireshark(1), editcap(1), tcpdump(8), <code>pcap(3)</code></p>
+<p>wireshark-filter(4), wireshark(1), editcap(1), tcpdump(8), pcap(3),
+dumpcap(1), <code>text2pcap(1)</code></p>
 <p>
 </p>
 <hr />

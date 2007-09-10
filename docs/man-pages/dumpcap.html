@@ -1,8 +1,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>dumpcap - The Wireshark Network Analyzer 0.99.2</title>
-<link rev="made" href="mailto:root@b01.apple.com" />
+<title>dumpcap - The Wireshark Network Analyzer 0.99.6</title>
+<link rev="made" href="mailto:root@b19.apple.com" />
 </head>
 
 <body style="background-color: white">
@@ -42,6 +42,7 @@
 [&nbsp;<strong>-f</strong>&nbsp;&lt;capture&nbsp;filter&gt;&nbsp;]
 [&nbsp;<strong>-h</strong>&nbsp;]
 [&nbsp;<strong>-i</strong>&nbsp;&lt;capture&nbsp;interface&gt;|-&nbsp;] 
+[&nbsp;<strong>-I</strong>&nbsp;&lt;l|s&gt;&nbsp;]
 [&nbsp;<strong>-L</strong>&nbsp;]
 [&nbsp;<strong>-p</strong>&nbsp;]
 [&nbsp;<strong>-s</strong>&nbsp;&lt;capture&nbsp;snaplen&gt;&nbsp;]
@@ -213,6 +214,17 @@ standard libpcap format.</p>
 pipes or stdin!</p>
 </dd>
 <p></p>
+<dt><strong><a name="item__2di">-I</a></strong><br />
+</dt>
+<dd>
+If run with the <strong>l</strong> argument, print a verbose, machine-readable interface
+list, similar to the <strong>-D</strong> flag.
+</dd>
+<dd>
+<p>If run with the <strong>s</strong> argument, print statistics for each interface every
+second until the program terminates.</p>
+</dd>
+<p></p>
 <dt><strong><a name="item__2dl">-L</a></strong><br />
 </dt>
 <dd>
@@ -270,7 +282,8 @@ reported by <strong>-L</strong> are the values that can be used.
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p>wireshark(1), tshark(1), editcap(1), tcpdump(8), <code>pcap(3)</code></p>
+<p>wireshark(1), tshark(1), editcap(1), mergecap(1), capinfos(1), tcpdump(8),
+<code>pcap(3)</code></p>
 <p>
 </p>
 <hr />
