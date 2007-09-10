@@ -1,6 +1,6 @@
 sticky = 0
 
-headline = "InfoWorld Ways We're \"Extremely Powerful\""
+headline = "Wireshark Wins 2007 InfoWorld BOSSIE Award"
 
 article = '''\
 InfoWorld recently announced their 2007 BOSSIE (Best of Open Source Software)
