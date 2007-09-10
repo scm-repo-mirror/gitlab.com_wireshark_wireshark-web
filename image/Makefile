@@ -4,6 +4,7 @@ IMAGE_FILES=\
 	160x600.gif		\
 	468x60.gif		\
 	728x90.gif		\
+	BOSSIElogo.png		\
 	cacelogo.gif		\
 	candygram.png		\
 	candygram150.png	\
