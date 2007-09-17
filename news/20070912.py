@@ -9,5 +9,5 @@ annual SHARKFEST, the Wireshark User's and Developer's conference hosted
 by CACE Technologies. SHARKFEST will be held March 31 to April 2, 2008
 at Foothill College in Los Altos Hills, CA.<p>
 
-<a href="http://www.cacetech.com/company/sharkfest08.htm">Learn More</a>.
+<a href="http://www.cacetech.com/company/sharkfest08.htm">Learn More</a>
 '''
