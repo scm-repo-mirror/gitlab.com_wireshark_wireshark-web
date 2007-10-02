@@ -18,6 +18,7 @@ IMAGE_FILES=\
 	feed16.png		\
 	front_screen.png	\
 	front_screen_full.png	\
+	icon_comment_good.gif	\
 	logo_banner_bg.png	\
 	practical-analysis-thumbnail.png \
 	products.png		\
