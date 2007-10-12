@@ -19,83 +19,174 @@
 <head>
   <title>Wireshark: <get-var page-title></title>
   <style type="text/css" media="all">
-    @import url("/css/ws-1.css");
+    @import url("/css/ws-2.css");
   </style>
 <when <get-var rss-title />>
   <when <get-var rss-url />>
   <link rel="alternate" type="application/rss+xml"  href="<get-var rss-url>" title="<get-var rss-title>">
   </when>
 </when>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 </head>
 
 <body onload="init();">
 
 <script type="text/javascript" src="/js/common.js"></script>
 
-<div id="body_size">
-<div id="logo_banner">
-<a href="/"><img src="/image/wslogomedblue113.png" id="logo"></a>
-<img src="/image/candygram113.png" id="candygram">
-</div>
+
+<!-- MAIN BODY -->
+<div id="main">
+
+  <!-- BANNER -->
+  <div id="banner">
+    <div id="logo">
+      <a href="#home"><img src="image/clear.png" width="330" height="91" border="0" alt="WireSHARK Home" title="WireSHARK Home" /></a>
+    </div>
+  </div>
+  <!-- BANNER ENDS -->
+
 <restore page-title rss-title rss-url>
 </define-tag>;;;wireshark:page-header
 
 <define-tag wireshark:top-navbar>
-<div id="top_navbar">
-<if <get-var home-page />
-  <return />
-  <a href="/">Home</a>
-/>
-<a href="/about.html">About</a>
-<a href="/news/">What's New</a>
-<a href="/download.html">Download</a>
-<href url="/faq.html" name="FAQ">
-</div>
+
+  <!-- NAV -->
+  <ul id="nav">
+    <li><a class="black" href="#home">Home</a></li>
+    <li><a class="black" href="#download">Download</a></li>
+    <li><a class="black" href="#faq">FAQ</a></li>
+    <li><a class="black" href="#documentation">Documentation</a></li>
+    <li><a class="black" href="#support">Support</a></li>
+    <li><a class="black" href="#development">Development</a></li>
+  </ul>
+  <!-- NAV ENDS -->
+
 </define-tag>;;;wireshark:top-navbar
 
-<define-tag wireshark:left-navbar>
+<define-tag wireshark:left-column>
 <preserve getit-url>
 <set-var <attributes-extract getit-url %attributes>>
 <if <var-exists getit-url />
   <return />
   <set-var getit-url="/download.html" />
 />
-  <td valign="top">
-    <div class="leftmenu_first">
-      <div class="menuheader_first">Get It</div>
-	<div id="releasebox">
-        <href url="<get-var getit-url>" image="/image/wsiconinst80.png"
-          name="Get <wireshark:stable-version>"><br>
-        Latest: <wireshark:stable-version>
-        </div>
-      <div class="menuheader">Tools</div>
-        <span id="search_button" onClick="toggleSearch();" onmouseover="this.style.cursor='default'"></span>
-        <href url="/tools/" name="More Tools">
-      <div class="menuheader">Get Help</div>
-        <href url="/faq.html" name="FAQs"><p>
-        <href url="/docs/" name="Documentation"><p>
-        <href url="/lists/" name="Mailing Lists"><p>
-        <href url="http://wiki.wireshark.org/" name="Wiki"><p>
-        <href url="http://bugs.wireshark.org/" name="Bug tracker"><p>
-      <div class="menuheader">Develop</div>
-        <href url="/develop.html" name="Developer Info"><p>
-      <div class="menuheader">Products</div>
-        <href url="http://www.cacetech.com/products/airpcap_family.htm?utm_source=Wireshark&utm_medium=cpc&utm_term=airpcap&utm_content=airpcap&utm_campaign=Wireshark_Product" name="AirPcap"><p>
-        <href url="http://www.cacetech.com/products/toolkit.htm?utm_source=Wireshark&utm_medium=cpc&utm_term=network_toolkit&utm_content=network_toolkit&utm_campaign=Wireshark_Product" name="Network Toolkit"><p>
-        <href url="http://www.cacetech.com/products/winpcap_professional.htm?utm_source=Wireshark&utm_medium=cpc&utm_term=winpcap_pro&utm_content=winpcap_pro&utm_campaign=Wireshark_Product" name="WinPcap Pro"><p>
-      <div class="menuheader">Training</div>
-        <href url="http://www.wiresharku.com/" name="Wireshark University"><p>
-    </div>
 
-<!--
-    <div class="leftmenu">
-    Sponsored by<p>
-    <a href="http://www.cacetech.com"><img src="/image/cacelogo.gif"></a>
+  <!-- LEFT COLUMN -->
+  <div id="left">
+
+    <!-- DOWNLOAD -->
+    <div id="download_container">
+      <div id="download">
+
+        <!-- BUTTON -->
+        <div id="download_title">
+          <a class="white" href="#download">
+            <h1>Download Wireshark</h1>
+            <p>0.99.6   Windows 2000/XP/2003/Vista</p>
+          </a>
+        </div>
+        <!-- BUTTON END -->
+
+        <!-- OTHER PLATFORMS -->
+        <div id="download_platforms">
+          <p><a class="green" href="#download_other_platforms">Download For Other Platforms</a></p>
+        </div>
+        <!-- OTHER PLATFORMS END -->
+
+        <ul id="download_bullets">
+          <li><h2>Packet Capture For Everyone</h2></li>
+          <li><h2>Powerful</h2></li>
+          <li><h2>Industry Standard</h2></li>
+        </ul>
+      </div>
     </div>
--->
-  </td>
+    <!-- DOWNLOAD ENDS -->
+
+    <!-- HELP -->
+    <div id="help_container">
+      <div id="help">
+        <div id="help_top">
+          <h1>Get Help</h1>
+        </div>
+        <ul id="help_list">
+          <li><a class="dark_grey" href="#support_options">Support Options</a></li>
+          <li><a class="dark_grey" href="#training">Training</a></li>
+          <li><a class="dark_grey" href="#documentation">Documentation</a></li>
+          <li><a class="dark_grey" href="#mailing_lists">Mailing Lists</a></li>
+        </ul>
+        <div id="help_bottom"></div>
+
+      </div>
+    </div>
+    <!-- HELP ENDS -->
+
+    <div class="clear"></div>
+
+    <!-- ADVERTISING -->
+    <div id="advertising">
+      <a href="http://www.cacetech.com" target="_blank"><img src="image/adspace.png" alt="Cace Technologies: Enhancing The WireSHARK Experience" border="0" /></a>
+    </div>
+    <!-- ADVERTISING ENDS -->
+
+  </div>
+  <!-- LEFT COLUMN ENDS -->
+
 <restore getit-url>
-</define-tag>;;;wireshark:left-navbar
+</define-tag>;;;wireshark:left-column
+
+<define-tag wireshark:right-column>
+  <!-- RIGHT COLUMN -->
+  <div id="right">
+
+    <!-- EVENTS -->
+    <div id="events">
+      <h1>Events</h1>
+
+      <!-- EVENT ITEM -->
+      <div class="block">
+        <h2><a class="blue" href="http://www.cacetech.com/company/sharkfest08.htm" target="_blank">SHARKFEST 08</a></h2>
+        <h3 class="medium_grey">March 31 - April 2, 2008</h3>
+        <p class="content">Don’t miss out on the first ever all things WireSHARK fest!</p>
+      </div>
+      <!-- EVEN ITEM ENDS -->
+
+    </div>
+    <!-- EVENT ENDS -->
+
+    <!-- NEWS -->
+    <div id="news">
+      <h1>News</h1>
+
+      <!-- NEWS ITEM -->
+      <div class="block">
+        <h2><a class="blue" href="http://www.cacetech.com/company/sharkfest08.htm" target="_blank">SHARK'o'ween!</a></h2>
+        <h3 class="medium_grey">October 31, 2007</h3>
+        <p class="content">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Morbi commodo, ipsum sed pharetra gravida, orci magna rhoncus neque.</p>
+      </div>
+      <!-- NEWS ITEM ENDS -->
+
+      <!-- NEWS ITEM -->
+      <div class="block">
+        <h2><a class="blue" href="#" target="_blank">New Release</a></h2>
+        <h3 class="medium_grey">October 22, 2007</h3>
+        <p class="content">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Morbi commodo.</p>
+      </div>
+      <!-- NEWS ITEM ENDS -->
+
+      <!-- NEWS ITEM -->
+      <div class="block">
+        <h2><a class="blue" href="#" target="_blank">AirPcap EX</a></h2>
+        <h3 class="medium_grey">September 14, 2007</h3>
+        <p class="content">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Morbi commodo, ipsum sed pharetra gravida, orci magna rhoncus neque, id pulvinar odio lorem non turpis. Nullam sit amet enim. Suspendisse id velit vitae ligula volutpat condimentum. </p>
+      </div>
+      <!-- NEWS ITEM ENDS -->
+
+    </div>
+    <!-- NEWS ENDS -->
+  </div>
+  <!-- RIGHT COLUMN ENDS -->
+
+</define-tag>;;;wireshark:right-column
 
 #AirPcap static 160x600
 <define-tag wireshark:ad160x600>
@@ -216,11 +307,17 @@
 </define-tag>;;;wireshark:self-link
 
 <define-tag wireshark:page-footer>
-</div>
 
-<div id="bottom_banner">
-Wireshark and the "fin" logo are registered trademarks of Gerald Combs.
+  <div class="clear"></div>
+
+  <!-- FOOTER -->
+  <div id="footer">
+          <p class="medium_grey">Wireshark and the "fin" logo are registered trademarks of Gerald Combs</p>
+  </div>
+  <!-- FOOTER ENDS -->
+
 </div>
+<!-- MAIN BODY ENDS -->
 
 <!-- Search popup -->
 <div id="search_popup" style="display: none; position: absolute;">
@@ -263,8 +360,7 @@ Wireshark and the "fin" logo are registered trademarks of Gerald Combs.
 <!-- Search popup -->
 
 <!--
-  "Girl, you're a beautiful animal.
-   I'll put a tag on your ear."
+  "Girl, you're a beautiful animal.  I'll put a tag on your ear."
    - Cracker
 -->
 
