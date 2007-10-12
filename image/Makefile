@@ -9,6 +9,7 @@ IMAGE_FILES=\
 	arrow.on.png		\
 	arrow.png		\
 	banner.png		\
+	cacebox.png		\
 	cacelogo.gif		\
 	candygram.png		\
 	candygram113.png	\

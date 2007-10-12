@@ -71,37 +71,22 @@
   <set-var getit-url="/download.html" />
 />
 
-  <!-- LEFT COLUMN -->
-  <div id="left">
-
-    <!-- DOWNLOAD -->
-    <div id="download_container">
-      <div id="download">
-
-        <!-- BUTTON -->
-        <div id="download_title">
-          <a class="white" href="#download">
-            <h1>Download Wireshark</h1>
-            <p>0.99.6   Windows 2000/XP/2003/Vista</p>
-          </a>
-        </div>
-        <!-- BUTTON END -->
-
-        <!-- OTHER PLATFORMS -->
-        <div id="download_platforms">
-          <p><a class="green" href="#download_other_platforms">Download For Other Platforms</a></p>
-        </div>
-        <!-- OTHER PLATFORMS END -->
-
-        <ul id="download_bullets">
-          <li><h2>Packet Capture For Everyone</h2></li>
-          <li><h2>Powerful</h2></li>
-          <li><h2>Industry Standard</h2></li>
-        </ul>
-      </div>
     </div>
-    <!-- DOWNLOAD ENDS -->
+    <!-- HELP ENDS -->
 
+    <div class="clear"></div>
+
+    <!-- ADVERTISING -->
+    <div id="advertising">
+      <a href="http://www.cacetech.com" target="_blank"><img src="image/adspace.png" alt="Cace Technologies: Enhancing The Wireshark Experience" border="0" /></a>
+    </div>
+    <!-- ADVERTISING ENDS -->
+
+
+<restore getit-url>
+</define-tag>;;;wireshark:left-column
+
+<define-tag wireshark:left-menu>
     <!-- HELP -->
     <div id="help_container">
       <div id="help">
@@ -115,29 +100,10 @@
           <li><a class="dark_grey" href="#mailing_lists">Mailing Lists</a></li>
         </ul>
         <div id="help_bottom"></div>
-
       </div>
-    </div>
-    <!-- HELP ENDS -->
+</define-tag>;;;wireshark:left-menu
 
-    <div class="clear"></div>
-
-    <!-- ADVERTISING -->
-    <div id="advertising">
-      <a href="http://www.cacetech.com" target="_blank"><img src="image/adspace.png" alt="Cace Technologies: Enhancing The Wireshark Experience" border="0" /></a>
-    </div>
-    <!-- ADVERTISING ENDS -->
-
-  </div>
-  <!-- LEFT COLUMN ENDS -->
-
-<restore getit-url>
-</define-tag>;;;wireshark:left-column
-
-<define-tag wireshark:right-column>
-  <!-- RIGHT COLUMN -->
-  <div id="right">
-
+<define-tag wireshark:events-news>
     <!-- EVENTS -->
     <div id="events">
       <h1>Events</h1>
@@ -183,10 +149,62 @@
 
     </div>
     <!-- NEWS ENDS -->
-  </div>
-  <!-- RIGHT COLUMN ENDS -->
 
-</define-tag>;;;wireshark:right-column
+</define-tag>;;;wireshark:events-news
+
+<define-tag wireshark:download-box>
+    <!-- DOWNLOAD -->
+    <div id="download_container">
+      <div id="download">
+
+        <!-- BUTTON -->
+        <div id="download_title">
+          <a class="white" href="#download">
+            <h1>Download Wireshark</h1>
+            <p>0.99.6   Windows 2000/XP/2003/Vista</p>
+          </a>
+        </div>
+        <!-- BUTTON END -->
+
+        <!-- OTHER PLATFORMS -->
+        <div id="download_platforms">
+          <p><a class="green" href="#download_other_platforms">Download For Other Platforms</a></p>
+        </div>
+        <!-- OTHER PLATFORMS END -->
+
+        <ul id="download_bullets">
+          <li><h2>Packet Capture For Everyone</h2></li>
+          <li><h2>Powerful</h2></li>
+          <li><h2>Industry Standard</h2></li>
+        </ul>
+      </div>
+    </div>
+    <!-- DOWNLOAD ENDS -->
+</define-tag>;;;wireshark:download-box
+
+<define-tag wireshark:cace-box>
+    <!-- CACE -->
+    <div id="cace_container">
+      <div id="cace">
+
+        <!-- BUTTON -->
+        <div id="cace_title">
+          <a class="white" href="#cace">
+            <h1>Enhancing Wireshark</h1>
+            <p>CACE Technologies provides plumbing for Wireshark</p>
+          </a>
+        </div>
+        <!-- BUTTON END -->
+
+        <div id="cace_bullets">
+          CACE Technologies makes high-quality products that compliment
+          and enhance your Wireshark experience.  Sales of the product
+          help support Wireshark.
+        </div>
+      </div>
+    </div>
+    <!-- CACE ENDS -->
+</define-tag>;;;wireshark:cace-box
 
 #AirPcap static 160x600
 <define-tag wireshark:ad160x600>

@@ -26,6 +26,10 @@ function toggleSearch() {
     var searchDiv = document.getElementById("search_popup");
     var searchBtn = document.getElementById("search_button");
 
+    if (!searchDiv || !searchBtn) {
+        return;
+    }
+
     // Do this once; Firefox returns a different value for subsequent
     // calls.
     if (topPos < 1) {
@@ -61,29 +65,30 @@ function hlInit() {
     for (var i = 0; i < li_tags.length; i++) {
         li_tags[i].onmouseover = hlMouseGoesOver;
         li_tags[i].onmouseout = hlMouseGoesOut;
+        li_tags[i].onclick = hlMouseGoesClick;
+
+        li_tags[i].style.cursor = 'pointer';
     }
 
-    var a_tags = nav.getElementsByTagName('a');
-    for (var i = 0; i < a_tags.length;i++) {
-        a_tags[i].onmouseover = hlMouseGoesOver;
-        a_tags[i].onmouseout = hlMouseGoesOut;
-    }
 }
 
 function hlMouseGoesOver() {
-    if (this.tagName == 'LI') {
-        this.style.backgroundImage = 'url(../image/help.bg.on.png)';
-    } else { // A
-        this.style.backgroundImage = 'url(../image/arrow.on.png)';
-    }
+    this.style.backgroundImage = 'url(/image/arrow.on.png)';
 }
 
 function hlMouseGoesOut() {
-    if (this.tagName == 'LI') {
-        delete this.style.backgroundImage;
-    } else { // A
-        this.style.backgroundImage = 'url(../image/arrow.on.png)';
-    }
+    this.style.backgroundImage = 'url(/image/arrow.png)';
 }
+
+function hlMouseGoesClick() {
+    var a_tag = this.getElementsByTagName('a')[0];
+
+    if (!a_tag) {
+        return;
+    }
+
+    window.location.href = a_tag.href;
+}
+
 
 init_funcs.push(hlInit);
