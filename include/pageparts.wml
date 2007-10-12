@@ -105,6 +105,7 @@
 
 <define-tag wireshark:events-news>
 <preserve idnum>
+<set-var <attributes-extract idnum %attributes>>
 
     <!-- EVENTS -->
     <div id="events<get-var idnum>">
@@ -157,7 +158,9 @@
 
 <define-tag wireshark:download-box>
 <preserve idnum>
-    <!-- DOWNLOAD -->
+<set-var <attributes-extract idnum %attributes>>
+
+<!-- DOWNLOAD -->
     <div id="download_container">
       <div id="download">
 
