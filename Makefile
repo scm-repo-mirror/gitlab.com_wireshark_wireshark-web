@@ -36,7 +36,7 @@ SUBDIRS=\
 	university	\
 	docs/dfref	\
 
-SUBDIRS=
+SUBDIRS=css
 
 RSYNC_DIRS=\
 	docroot		\
