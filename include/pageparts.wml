@@ -104,8 +104,10 @@
 </define-tag>;;;wireshark:left-menu
 
 <define-tag wireshark:events-news>
+<preserve idnum>
+
     <!-- EVENTS -->
-    <div id="events">
+    <div id="events<get-var idnum>">
       <h1>Events</h1>
 
       <!-- EVENT ITEM -->
@@ -120,7 +122,7 @@
     <!-- EVENT ENDS -->
 
     <!-- NEWS -->
-    <div id="news">
+    <div id="news<get-var idnum>">
       <h1>News</h1>
 
       <!-- NEWS ITEM -->
@@ -150,9 +152,11 @@
     </div>
     <!-- NEWS ENDS -->
 
+<restore idnum>
 </define-tag>;;;wireshark:events-news
 
 <define-tag wireshark:download-box>
+<preserve idnum>
     <!-- DOWNLOAD -->
     <div id="download_container">
       <div id="download">
@@ -180,6 +184,7 @@
       </div>
     </div>
     <!-- DOWNLOAD ENDS -->
+<restore idnum>
 </define-tag>;;;wireshark:download-box
 
 <define-tag wireshark:cace-box>
