@@ -158,7 +158,6 @@
 
 <define-tag wireshark:download-box>
 <preserve idnum>
-<set-var <attributes-extract idnum %attributes>>
 
 <!-- DOWNLOAD -->
     <div id="download_container">
@@ -191,6 +190,7 @@
 </define-tag>;;;wireshark:download-box
 
 <define-tag wireshark:cace-box>
+<set-var <attributes-extract idnum %attributes>>
     <!-- CACE -->
     <div id="cace_container<get-var idnum>">
       <div id="cace<get-var idnum>">
