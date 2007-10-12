@@ -5,21 +5,31 @@ IMAGE_FILES=\
 	468x60.gif		\
 	728x90.gif		\
 	BOSSIElogo.png		\
+	adspace.png		\
+	arrow.on.png		\
+	arrow.png		\
+	banner.png		\
 	cacelogo.gif		\
 	candygram.png		\
-	candygram150.png	\
 	candygram113.png	\
 	candygram119.png	\
-	candygram_fade150.png	\
+	candygram150.png	\
 	candygram_fade100.png	\
+	candygram_fade150.png	\
 	cg_fade_bg.png		\
+	clear.png		\
 	dlarrow.png		\
+	download.bg.png		\
 	fc_award2.jpg 		\
 	feed16.png		\
 	front_screen.png	\
 	front_screen_full.png	\
+	help.bg.on.png		\
+	help.bottom.png		\
+	help.top.png		\
 	icon_comment_good.gif	\
 	logo_banner_bg.png	\
+	nav.bg.png		\
 	practical-analysis-thumbnail.png \
 	products.png		\
 	snapfiles_freedlbut.gif	\
@@ -36,12 +46,12 @@ IMAGE_FILES=\
 	wsbadgebug64.png	\
 	wsiconinst80.png	\
 	wslogoblue100.png	\
-	wslogomedblue50.png	\
-	wslogomedblue64.png	\
 	wslogomedblue100.png	\
 	wslogomedblue113.png	\
 	wslogomedblue119.png	\
 	wslogomedblue150.png	\
+	wslogomedblue50.png	\
+	wslogomedblue64.png	\
 	wslogowhite100.png	\
 
 all:
