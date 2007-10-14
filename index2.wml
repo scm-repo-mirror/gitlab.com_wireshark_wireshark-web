@@ -1,76 +1,79 @@
 #include "pageparts.wml"
-<wireshark:page-header>
-<body id="stripes">
-
-<div id="stripe_banner">
-<img src="/image/wslogowhite100.png" id="stripe_logo">
-</div>
-
+<wireshark:page-header rss-title="Wireshark News" rss-url="http://www.wireshark.org/news.rss">
 <wireshark:top-navbar>
+<set-var idnum="1">
 
-<table>
-  <tr><td>
-    <div class="stripe_box">
-      <div class="stripe_header">Get It</div>
-      <div class="stripe_content">
-      <p>0.99.1 packages
-      <p>Source Code
-      </div>
-      </div>
-    </div>
-    <p>
-    <div class="stripe_box">
-      <div class="stripe_header">Get Help</div>
-      <div class="stripe_content">
-      <p>FAQs
-      <p>Documentation
-      <p>Mailing Lists
-      </div>
-    </div>
-    <p>
-    <div class="stripe_box">
-      <div class="stripe_header">Get Hacking</div>
-      <div class="stripe_content">
-      <p>Source code
-      </div>
-    </div>
-  </td>
-  <td valign="top">
-    <div class="stripe_box">
-      <div class="stripe_header">Sniffing problems a mile away</div>
-      <div class="stripe_content">
-      The name might be new, but the software is the same.  Wireshark's 
-      powerful features make it the protocol analyzer of choice for any
-      environment.
-      </div>
-    </div>
-    <p>
-    <div class="stripe_box">
-      <div class="stripe_header">News</div>
-      <div class="stripe_content">
-      May 23, 2006<p>
- 
-      The world's most popular network protocol analyzer has a new 
-      name!<p>
+  <!-- LEFT COLUMN -->
+  <div id="left">
 
-      Gerald Combs, the creator of the Ethereal<super>&#174;</super>
-      network protocol analyzer, has accepted a position with CACE
-      Technologies.   CACE produces the popular WinPcap packet capture
-      library.<p>
+<!-- DOWNLOAD -->
+    <div id="download_container">
+      <div id="download">
 
-      Along with the move comes a new name for the project: Wireshark.
+        <!-- BUTTON -->
+        <div id="download_title">
+          <a class="white" href="/download.html">
+            <h1>Get Wireshark Now</h1>
+            <p>0.99.6 for Windows</p>
+          </a>
+        </div>
+        <!-- BUTTON END -->
+
+        <!-- OTHER PLATFORMS -->
+        <div id="download_platforms">
+          <p><a class="green" href="/download.html">Get it OS X, Linux, Solaris, and others</a></p>
+        </div>
+        <!-- OTHER PLATFORMS END -->
+
+        <p id="download_bullets">
+	  Wireshark is an award-winning network protocol analyzer developed by an
+	  international team of networking experts.
+        </p>
       </div>
     </div>
-  </td>
-  <td valign="top">
-    <div class="stripe_box">
-      <div class="stripe_header">Next Release</div>
-      <div class="stripe_content">
-      <p>0.99.1pre1
-      <p>May 26
+    <!-- DOWNLOAD ENDS -->
+
+  </div>
+  <!-- LEFT COLUMN ENDS -->
+
+  <!-- RIGHT COLUMN -->
+  <div id="right">
+
+
+    <!-- EVENTS -->
+    <div id="events<get-var idnum>">
+      <h1>Events</h1>
+
+      <!-- EVENT ITEM -->
+      <div class="block">
+        <h2><a class="blue" href="http://www.cacetech.com/SHARKFEST.08/">SHARKFEST &#8217;08</a></h2>
+        <h3 class="medium_grey">March 31 - April 2, 2008</h3>
+        <p class="content">
+	CACE Technologies is hosting the first-ever Wireshark user's and
+	developer's conference March 31 to April 2, 2008 in Los Altos Hills,
+	CA.  <href url="http://www.cacetech.com/SHARKFEST.08/"
+	name="Don't miss out!">
+	</p>
       </div>
+      <!-- EVEN ITEM ENDS -->
+
     </div>
-  </td></tr>
-</table>
+    <!-- EVENT ENDS -->
+
+    <!-- NEWS -->
+    <div id="news<get-var idnum>">
+      <h1>News</h1>
+
+<include command="./make-news.py -f ain 0:3">
+
+    </div>
+    <!-- NEWS ENDS -->
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
+
+
+<wireshark:cace-box idnum="1">
+
 
 <wireshark:page-footer>
