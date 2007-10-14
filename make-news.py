@@ -53,7 +53,7 @@ def strip_tags(s):
 # that intag in stripTags() is meant, and not a new intag variable in chk().
     intag = [False]
     stripped = ''
-        
+
     def chk(c):
         if intag[0]:
             intag[0] = (c != '>')
@@ -62,7 +62,7 @@ def strip_tags(s):
             intag[0] = True
             return False
         return True
-        
+
     for c in s:
         if chk(c): stripped = stripped + c
     return stripped
@@ -86,11 +86,16 @@ def print_article(art_file, out_type='ain'):
     execfile(os.path.join(news_dir(), art_file), parts)
     parts['stripped'] = strip_tags(parts['article'])
 
+    ##### ain
     if out_type == 'ain':
         print '''\
-<a href="%(path)s" class="news_headline"><h3 class="news_headline">%(headline)s</h3></a>
-<div class="news_date">%(date)s</div>
+<div class="block">
+<h2><a href="%(path)s" class="blue">%(headline)s</a></h2>
+<div class="medium_grey">%(date)s</div>
+<p class="content">
 %(article)s
+</p>
+</div>
 '''     % parts
     elif out_type == 'apg':
         print '''\
