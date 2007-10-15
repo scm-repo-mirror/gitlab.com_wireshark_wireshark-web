@@ -2,122 +2,126 @@
 <wireshark:page-header page-title="Develop">
 <wireshark:top-navbar>
 
-<table><tr>
 <wireshark:ad728x90>
-<wireshark:left-navbar>
-  <td valign="top">
-    <div class="centerbox_first">
-      <div id="boxheader">Get the Code</div>
-      <h3>Stay Up-To-Date Using Subversion (Recommended)</h3>
 
-      You can get the latest Wireshark source code using the
-      <href url="http://subversion.tigris.org/" name="Subversion">
-      version control system.<p>
+  <!-- LEFT COLUMN -->
+  <div id="left">
 
-      The main development branch is at:
-      <wireshark:self-link url="http://anonsvn.wireshark.org/wireshark/trunk/">.
-      This has the absolute latest code and features.  Anyone doing development
-      with Wireshark should be using this branch.<p>
+<wireshark:left-menu>
 
-      To check out the trunk, use "svn co", e.g.<p>
+  </div>
+  <!-- LEFT COLUMN ENDS -->
 
-      <tt class="command">
-      svn co http://anonsvn.wireshark.org/wireshark/trunk/ wireshark
-      </tt>
+  <!-- RIGHT COLUMN -->
+  <div id="right">
 
-      Do <b>not</b> check out directly from the root (wireshark) directory
-      unless you want to spend the day downloading every file from every branch
-      and release.<p>
+<div class="body_block">
 
-      <h3>Send Us Your Code</h3>
+  <h2>Get the Code</h2>
+  <h3>Stay Up-To-Date Using Subversion (Recommended)</h3>
 
-      If you have changes you want included in Wireshark, please attach
-      it to a <href url="http://bugs.wireshark.org/" name="bug report">
-      and mark it for review.<p>
+  You can get the latest Wireshark source code using the
+  <href url="http://subversion.tigris.org/" name="Subversion">
+  version control system.<p>
 
-      The easiest way to create a patch is to use "svn diff", e.g.
+  The main development branch is at:
+  <wireshark:self-link url="http://anonsvn.wireshark.org/wireshark/trunk/">.
+  This has the absolute latest code and features.  Anyone doing development
+  with Wireshark should be using this branch.<p>
 
-      <tt class="command">
-      svn diff &gt; my-new-protocol.patch
-      </tt>
+  To check out the trunk, use "svn co", e.g.<p>
 
-      The <href url="http://www.wireshark.org/docs/wsdg_html/#ChSrcSend"
-      name="Developer's Guide has complete documentation"> on preparing and
-      uploading patches.
+  <tt class="command">
+  svn co http://anonsvn.wireshark.org/wireshark/trunk/ wireshark
+  </tt>
+
+  Do <b>not</b> check out directly from the root (wireshark) directory
+  unless you want to spend the day downloading every file from every branch
+  and release.<p>
+
+  <h3>Send Us Your Code</h3>
+
+  If you have changes you want included in Wireshark, please attach
+  it to a <href url="http://bugs.wireshark.org/" name="bug report">
+  and mark it for review.<p>
+
+  The easiest way to create a patch is to use "svn diff", e.g.
+
+  <tt class="command">
+  svn diff &gt; my-new-protocol.patch
+  </tt>
+
+  The <href url="http://www.wireshark.org/docs/wsdg_html/#ChSrcSend"
+  name="Developer's Guide has complete documentation"> on preparing and
+  uploading patches.
 
 <!--
-      <h3>Migrate From The Old Repository</h3>
+  <h3>Migrate From The Old Repository</h3>
 
-      If you were using the Ethereal&#174; code repository and wish
-      to migrate your working copy to Wireshark you can use the
-      <href url="http://svnbook.red-bean.com/en/1.0/re27.html"
-      name="svn switch"> command.<p>
+  If you were using the Ethereal&#174; code repository and wish
+  to migrate your working copy to Wireshark you can use the
+  <href url="http://svnbook.red-bean.com/en/1.0/re27.html"
+  name="svn switch"> command.<p>
 
-      <em>Be sure to back up your working copy first!</em><p>
+  <em>Be sure to back up your working copy first!</em><p>
 
-      <tt class="command">
-      cd <em>/path/to/working/copy</em><p>
-      svn switch &#45;&#45;relocate http://anonsvn.ethereal.com/ethereal/trunk http://anonsvn.wireshark.org/wireshark/trunk<p>
-      svn up
-      </tt><p>
+  <tt class="command">
+  cd <em>/path/to/working/copy</em><p>
+  svn switch &#45;&#45;relocate http://anonsvn.ethereal.com/ethereal/trunk http://anonsvn.wireshark.org/wireshark/trunk<p>
+  svn up
+  </tt><p>
 
-      If you're using <href url="http://tortoisesvn.sourceforge.net/"
-      name="TortoiseSVN"> you can use the
-      <href url="http://tortoisesvn.sourceforge.net/docs/release/TortoiseSVN_en/ch05s23.html"
-      name="relocate feature"> to change your working copy URL.<p>
+  If you're using <href url="http://tortoisesvn.sourceforge.net/"
+  name="TortoiseSVN"> you can use the
+  <href url="http://tortoisesvn.sourceforge.net/docs/release/TortoiseSVN_en/ch05s23.html"
+  name="relocate feature"> to change your working copy URL.<p>
 -->
 
-      <h3>Work From A Source Package</h3>
-      If you cannot use Subversion, you can download a compressed tar
-      archive of the source code from the <href url="download.html" name="download">
-      area of the site.<p>
-      Note that these packages are meant for building binary packages.  If
-      you use them for development it is <em>much</em> harder to keep up to
-      date with the repository.<p>
+  <h3>Work From A Source Package</h3>
+  If you cannot use Subversion, you can download a compressed tar
+  archive of the source code from the <href url="download.html" name="download">
+  area of the site.<p>
+  Note that these packages are meant for building binary packages.  If
+  you use them for development it is <em>much</em> harder to keep up to
+  date with the repository.<p>
 
-      <h3>Browse the Code</h3> You can browse through the source
-      code repository as well as view previous revisions and changes
-      at
-      <wireshark:self-link url="http://anonsvn.wireshark.org/viewvc/viewvc.cgi">.<p>
+  <h3>Browse the Code</h3> You can browse through the source
+  code repository as well as view previous revisions and changes
+  at
+  <wireshark:self-link url="http://anonsvn.wireshark.org/viewvc/viewvc.cgi">.<p>
 
-      You can also browse the latest version of the source code
-      repository at
-      <wireshark:self-link url="http://anonsvn.wireshark.org/wireshark">.<p>
-    </div>
+  You can also browse the latest version of the source code
+  repository at
+  <wireshark:self-link url="http://anonsvn.wireshark.org/wireshark">.<p>
 
-    </div> <div class="centerbox">
-      <a name="buildbot">
-      <div id="boxheader">Watch it Happen</div>
-      </a>
-      We use <href url="http://buildbot.sf.net/" name="Buildbot"> for
-      automated builds and testing.  We currently have one bot up and
-      running:
+  <h2><a name="buildbot">Watch it Happen</a></h2>
+  We use <href url="http://buildbot.sf.net/" name="Buildbot"> for
+  automated builds and testing.  We currently have one bot up and
+  running:
 
-      <ul class="item_list">
+  <ul class="item_list">
 
-        <li><href url="http://buildbot.wireshark.org/trunk/" name="Development (unstable) trunk">
-        <!--
-        <li><href url="http://buildbot.wireshark.org/trunk-1.0/" name="Stable (1.0) trunk">
-        -->
-      </ul>
-    </div>
+    <li><href url="http://buildbot.wireshark.org/trunk/" name="Development (unstable) trunk">
+    <!--
+    <li><href url="http://buildbot.wireshark.org/trunk-1.0/" name="Stable (1.0) trunk">
+    -->
+  </ul>
 
-    </div> <div class="centerbox">
-      <div id="boxheader">Get Help</div>
+  <h2>Get Help</h2>
 
-      There are plenty of places to get help with Wireshark development:
+  There are plenty of places to get help with Wireshark development:
 
-      <ul class="item_list">
+  <ul class="item_list">
 
-        <li><href url="/docs/" name="Developer's Guide">
+    <li><href url="/docs/" name="Developer's Guide">
 
-        <li><href url="http://www.wireshark.org/mailman/listinfo/wireshark-dev" name="Wireshark-dev"> mailing list
+    <li><href url="http://www.wireshark.org/mailman/listinfo/wireshark-dev" name="Wireshark-dev"> mailing list
 
-        <li><href url="http://wiki.wireshark.org/Development" name="Development"> section on the <href url-"http://wiki.wireshark.org" name="Wireshark wiki">
-      <ul>
+    <li><href url="http://wiki.wireshark.org/Development" name="Development"> section on the <href url-"http://wiki.wireshark.org" name="Wireshark wiki">
+  <ul>
 
-    </div>
-  </td>
-</tr></table>
+  </div>
+  <!-- RIGHT COLUMN ENDS-->
+
 
 <wireshark:page-footer>
