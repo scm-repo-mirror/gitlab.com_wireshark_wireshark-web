@@ -59,7 +59,7 @@ var hlMouseOuts = new Array();
 
 function hlInit() {
     if (!W3CDOM) return;
-    var nav = document.getElementById('help_list');
+    var nav = document.getElementById('left_menu_list');
 
     var li_tags = nav.getElementsByTagName('li');
     for (var i = 0; i < li_tags.length; i++) {

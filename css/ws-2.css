@@ -278,26 +278,27 @@ p#download_bullets
 #left_menu
 {
     width:201px;
-    /* height:242px; */
     margin:17px 0px 18px 12px;
-    /* border:1px #ececec solid; */
 }
 
-#left_menu_list, #left_menu_download
+.left_menu_list, #left_menu_download, .left_menu_separator
 {
     background:#f6f6f6;
     margin:0px;
     padding:0px;
 }
 
-#left_menu_download {
+#left_menu_download, .left_menu_separator {
     text-align: center;
-    padding-top: 5px;
     border: 1px #d9d8d9 solid;
     border-bottom: 0px;
 }
 
-#left_menu_list li
+#left_menu_download {
+    padding-top: 5px;
+}
+
+.left_menu_list li
 {
     height:      32px;
     background-image:    url(../image/arrow.png);
@@ -313,7 +314,7 @@ p#download_bullets
     border-bottom: 0px;
 }
 
-#left_menu_list li.on
+.left_menu_list li.on
 {
     background-image: url(../image/help.bg.on.png);
 }
