@@ -29,6 +29,7 @@ IMAGE_FILES=\
 	help.bottom.png		\
 	help.top.png		\
 	icon_comment_good.gif	\
+	left_menu_sep.png	\
 	logo_banner_bg.png	\
 	nav.bg.png		\
 	practical-analysis-thumbnail.png \
