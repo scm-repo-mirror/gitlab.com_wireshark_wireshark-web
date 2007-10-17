@@ -146,7 +146,7 @@ h3
     height:23px;
     padding:8px 17px 0px;
     margin:0px;
-    line-height: 13px;
+    line-height: 12px;
 }
 
 #nav li
@@ -268,28 +268,79 @@ p#download_bullets
 }
 
 
-/* HELP */
+/* Left menu */
 
-#help_container
+#left_menu_container
 {
     float:left;
 }
 
-#help
+#left_menu
 {
     width:201px;
-    height:242px;
+    /* height:242px; */
     margin:17px 0px 18px 12px;
     /* border:1px #ececec solid; */
 }
 
-#help_list
+#left_menu_list
 {
     border-left:1px #d9d8d9 solid;
     border-right:1px #d9d8d9 solid;
     background:#f6f6f6;
     margin:0px;
     padding:0px;
+}
+
+#left_menu_list li
+{
+    height:      32px;
+    background-image:    url(../image/arrow.png);
+    background-repeat:   no-repeat;
+    background-position: right center;
+    line-height: 32px;
+    font-size:   14px;
+    font-weight: bold;
+    padding:     0px 0px 0px 11px;
+    margin:      0px;
+    list-style:  none;
+    border-top:  1px #d9d8d9 solid;
+}
+
+#left_menu_list li.on
+{
+    background-image: url(../image/help.bg.on.png);
+}
+
+
+#left_menu_top
+{
+    height:     25px;
+    padding:    8px 0px 0px;
+    background-image: url(../image/help.top.png);
+    text-align: center;
+}
+
+#left_menu_bottom
+{
+    height:38px;
+    background-image: url(../image/help.bottom.png);
+}
+
+#releasebox {
+    text-align: center;
+    /* margin-top: 7px; */
+    /* color: #555; */
+    /* width: auto; */
+    /* font-weight: normal; */
+}
+
+#help_top
+{
+    height:33px;
+    padding:8px 0px 0px;
+    background-image: url(../image/help.top.png);
+    text-align:center;
 }
 
 #help_list li
@@ -307,27 +358,11 @@ p#download_bullets
     border-top:1px #d9d8d9 solid;
 }
 
-#help_list li.on
-{
-    background-image: url(../image/help.bg.on.png);
-}
-
-
-#help_top
-{
-    height:33px;
-    padding:8px 0px 0px;
-    background-image: url(../image/help.top.png);
-    text-align:center;
-}
-
 #help_bottom
 {
-    height:38px;
+    height: 25px;
     background-image: url(../image/help.bottom.png);
 }
-
-
 
 
 /* EVENTS+NEWS */
@@ -351,7 +386,7 @@ p#download_bullets
     margin:9px 0px 0px 5px;
 }
 
-.content
+.content, .s_block p
 {
     margin:9px 0px 20px;
 }

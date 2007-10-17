@@ -15,13 +15,14 @@
   <h1>Get the Code</h1>
 
   <h2>Using your Browser</h2>
-  <p class="content">
+
+  <p>
   You can browse through the source code repository as well as view previous
   revisions and changes at
   <wireshark:self-link url="http://anonsvn.wireshark.org/viewvc/viewvc.cgi">.
   </p>
 
-  <p class="content">
+  <p>
   You can also browse the latest version of the source code
   repository at
   <wireshark:self-link url="http://anonsvn.wireshark.org/wireshark">.
@@ -29,19 +30,20 @@
 
   <h2>Using Subversion (Recommended)</h2>
 
-  <p class="content">
+  <p>
   You can get the latest Wireshark source code using the
   <href url="http://subversion.tigris.org/" name="Subversion">
   version control system.
   </p>
 
-  <p class="content">
+  <p>
   The main development branch is at:
   <wireshark:self-link url="http://anonsvn.wireshark.org/wireshark/trunk/">.
   This has the absolute latest code and features.  Anyone doing development
   with Wireshark should be using this branch.
   </p>
 
+  <p>
   To check out the trunk, use "svn co", e.g.
   </p>
 
@@ -49,28 +51,31 @@
   svn co http://anonsvn.wireshark.org/wireshark/trunk/ wireshark
   </tt>
 
-  <p class="content">
+  <p>
   Do <b>not</b> check out directly from the root (wireshark) directory
   unless you want to spend the day downloading every file from every branch
   and release.
   </p>
 
-  <h3>Work From A Source Package</h3>
+  <h2>Work From A Source Package</h2>
 
-  <p class="content">
+  <p>
   If you cannot use Subversion, you can download a compressed tar
   archive of the source code from the <href url="download.html" name="download">
   area of the site.<p>
   Note that these packages are meant for building binary packages.  If
   you use them for development it is <em>much</em> harder to keep up to
-  date with the repository.<p>
+  date with the repository.
+  </p>
 
-  <h1><a name="buildbot">Watch it Happen</a></h1>
+  <a name="buildbot"></a>
+  <h1>Watch it Happen</h1>
 
-  <p class="content">
+  <p>
   We use <href url="http://buildbot.sf.net/" name="Buildbot"> for
   automated builds and testing.  We currently have one bot up and
   running:
+  </p>
 
   <ul class="item_list">
 
@@ -82,29 +87,33 @@
 
   <h1>Send Us Your Code</h1>
 
-  <p class="content">
+  <p>
   If you have changes you want included in Wireshark, please attach
   it to a <href url="http://bugs.wireshark.org/" name="bug report">
-  and mark it for review.<p>
+  and mark it for review.
+  </p>
 
-  <p class="content">
+  <p>
   The easiest way to create a patch is to use "svn diff", e.g.
+  </p>
 
   <tt class="command">
   svn diff &gt; my-new-protocol.patch
   </tt>
 
-  <p class="content">
+  <p>
   The <href url="http://www.wireshark.org/docs/wsdg_html/#ChSrcSend"
   name="Developer's Guide has complete documentation"> on preparing and
   uploading patches.
+  </p>
 
   <h1>Get Help</h1>
 
-  <p class="content">
+  <p>
   There are plenty of places to get help with Wireshark development:
+  </p>
 
-  <ul class="item_list">
+  <ul>
 
     <li><href url="/docs/" name="Developer's Guide">
 
@@ -136,10 +145,6 @@
 -->
 
 </div>
-
-
-
-
 
 </div>
   <!-- RIGHT COLUMN ENDS -->
