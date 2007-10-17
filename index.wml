@@ -1,12 +1,37 @@
 #include "pageparts.wml"
 <wireshark:page-header rss-title="Wireshark News" rss-url="http://www.wireshark.org/news.rss">
 <wireshark:top-navbar>
-<set-var idnum="0">
 
   <!-- LEFT COLUMN -->
   <div id="left">
 
-<wireshark:download-box>
+<!-- DOWNLOAD -->
+    <div id="download_container">
+      <div id="download">
+
+        <!-- BUTTON -->
+        <div id="download_title">
+          <a class="white" href="/download.html">
+            <h1>Get Wireshark Now</h1>
+            <p>0.99.6 for Windows</p>
+          </a>
+        </div>
+        <!-- BUTTON END -->
+
+        <!-- OTHER PLATFORMS -->
+        <div id="download_platforms">
+          <p><a class="green" href="/download.html">Get it for OS X, Linux, Solaris, and others</a></p>
+        </div>
+        <!-- OTHER PLATFORMS END -->
+
+        <p id="download_bullets">
+	  Wireshark is an award-winning network protocol analyzer developed by an
+	  international team of networking experts.
+	  <href url="about.html" name="Learn more&#x2026;">
+        </p>
+      </div>
+    </div>
+    <!-- DOWNLOAD ENDS -->
 
   </div>
   <!-- LEFT COLUMN ENDS -->
@@ -14,23 +39,9 @@
   <!-- RIGHT COLUMN -->
   <div id="right">
 
-<wireshark:cace-box idnum="0">
-
-  </div>
-  <!-- RIGHT COLUMN ENDS -->
-
-  <div class="body_block">
-  <p class="content">
-  Wireshark is an award-winning network protocol analyzer developed by an
-  international team of networking experts.
-  <href url="about.html" name="Learn more&#x2026;">
-  </p>
-  </div>
-
-  <div class="clear"></div>
 
     <!-- EVENTS -->
-    <div id="events<get-var idnum>">
+    <div id="events">
       <h1>Events</h1>
 
       <!-- EVENT ITEM -->
@@ -50,13 +61,19 @@
     <!-- EVENT ENDS -->
 
     <!-- NEWS -->
-    <div id="news<get-var idnum>">
+    <div id="news">
       <h1>News</h1>
 
 <include command="./make-news.py -f ain 0:3">
 
     </div>
     <!-- NEWS ENDS -->
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
+
+
+<wireshark:cace-box>
 
 
 <wireshark:page-footer>

@@ -51,8 +51,6 @@ PAGES=\
 	faq.html		\
 	faq_plain.html		\
 	index.html		\
-	index1.html		\
-	index2.html		\
 	migration.html		\
 	mirror.html		\
 	news.rss		\

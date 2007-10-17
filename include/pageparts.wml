@@ -104,7 +104,6 @@
 </define-tag>;;;wireshark:left-menu
 
 <define-tag wireshark:download-box>
-<preserve idnum>
 
 <!-- DOWNLOAD -->
     <div id="download_container">
@@ -134,17 +133,15 @@
       </div>
     </div>
     <!-- DOWNLOAD ENDS -->
-<restore idnum>
 </define-tag>;;;wireshark:download-box
 
 <define-tag wireshark:cace-box>
-<set-var <attributes-extract idnum %attributes>>
     <!-- CACE -->
-    <div id="cace_container<get-var idnum>">
-      <div id="cace<get-var idnum>">
+    <div id="cace_container">
+      <div id="cace">
 
         <!-- BUTTON -->
-        <div id="cace_title<get-var idnum>">
+        <div id="cace_title">
           <a class="white" href="http://www.cacetech.com/">
             <h1>Enhancing Wireshark</h1>
             <p>CACE Technologies provides the plumbing for Wireshark's infrastructure.</p>
