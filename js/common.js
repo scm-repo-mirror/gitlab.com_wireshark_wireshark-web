@@ -59,9 +59,10 @@ var hlMouseOuts = new Array();
 
 function hlInit() {
     if (!W3CDOM) return;
-    var nav = document.getElementById('left_menu_list');
+    var left_menu = document.getElementById('left_menu');
+    if (!left_menu) return;
 
-    var li_tags = nav.getElementsByTagName('li');
+    var li_tags = left_menu.getElementsByTagName('li');
     for (var i = 0; i < li_tags.length; i++) {
         li_tags[i].onmouseover = hlMouseGoesOver;
         li_tags[i].onmouseout = hlMouseGoesOut;
