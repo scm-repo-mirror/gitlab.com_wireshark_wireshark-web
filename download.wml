@@ -3,49 +3,8 @@
 <wireshark:page-header page-title="Download">
 <wireshark:top-navbar>
 
-<script src="/mirrors.js"></script>
-<script type="text/javascript">
-
-function randSort(a, b) {
-    return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
-}
-
-function liTag(loc, file, showarrow) {
-    var arrowimg = '';
-    if (showarrow) {
-        arrowimg = '<img src="/image/dlarrow.png"> ';
-    }
-    return '<li>' + arrowimg + '<a href="' + loc["url"] + file + '">' +
-        loc["name"] + '</a>\n';
-}
-
-
-function fillDownloads() {
-    var exeDiv = document.getElementById("winexe");
-    var u3pDiv = document.getElementById("winu3p");
-    var fullDiv = document.getElementById("winfull");
-    var fullContent = "";
-
-    if (locations.length < 1) {
-        return;
-    }
-
-    locations.sort(randSort);
-
-    exeDiv.innerHTML = liTag(locations[0], '/wireshark-setup-<wireshark:stable-version-win32>.exe', true);
-    u3pDiv.innerHTML = liTag(locations[0], '/wireshark-<wireshark:stable-version>.u3p', true);
-
-    for (i = 0; i < locations.length; i++) {
-        fullContent += liTag(locations[i], '', false);
-    }
-
-    // dlContent += '<li><href url="http://www.wireshark.org/download/win32" name="Main Site (us)">\n';
-    fullDiv.innerHTML = fullContent;
-}
-
-init_funcs.push(fillDownloads);
-
-</script>
+<script type="text/javascript" src="/mirrors.js"></script>
+<script type="text/javascript" src="/js/downloads.js"></script>
 
 <table><tr>
 <wireshark:ad728x90>
