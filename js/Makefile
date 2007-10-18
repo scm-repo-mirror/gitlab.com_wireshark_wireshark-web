@@ -10,6 +10,8 @@ SCRIPTS=\
 	common.js	\
 	downloads.js	\
 
+downloads.js: downloads.wml
+
 all:
 	@ echo Nothing to be done for all.
 
