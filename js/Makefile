@@ -1,5 +1,11 @@
 STAGING_DEST=/web/staging.wireshark.org/docroot/js
 
+.SUFFIXES: .wml .js
+.wml.js: $(@@:.js=.wml)
+        @ echo making $@
+        @ rm -f $@
+        $(WML) $(WMLFLAGS) $*.wml > $*.js
+
 SCRIPTS=\
 	common.js	\
 	downloads.js	\
