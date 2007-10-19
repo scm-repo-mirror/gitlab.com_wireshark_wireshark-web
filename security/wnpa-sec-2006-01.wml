@@ -2,28 +2,37 @@
 <wireshark:page-header page-title="wnpa-sec-2006-01">
 <wireshark:top-navbar>
 
-<table><tr>
 <wireshark:ad728x90>
-<wireshark:left-navbar>
-  <td valign="top">
 
-      <div class="centerbox_first">
-            <div id="boxheader">Summary</div>
+<wireshark:left-menu>
 
+  <!-- RIGHT COLUMN -->
+  <div id="right">
 
-<b>Name:</b> Multiple problems in Ethereal<super>&#174;</super> versions 0.8.16 to 0.99.0<p>
-<b>Docid:</b> wnpa-sec-2006-01<p>
-<b>Date:</b> July 17, 2006<p>
+<div class="s_block">
+
+<h1>Summary</h1>
+
+<p>
+<b>Name:</b> Multiple problems in Ethereal<super>&#174;</super> versions 0.8.16 to 0.99.0
+</p>
+<p>
+<b>Docid:</b> wnpa-sec-2006-01
+</p>
+<p>
+<b>Date:</b> July 17, 2006
+</p>
+<p>
 <b>Versions affected:</b> 0.8.16 up to and including 0.99.0
+</p>
 
-      </div>
+<h1>Details</h1>
 
-      <div class="centerbox">
-            <div id="boxheader">Details</div>
+<h2>Description</h2>
 
-<h3>Description</h3>
-
+<p>
 Wireshark 0.99.2 fixes the following vulnerabilities:
+</p>
 
 <ul class="item_list">
 
@@ -108,19 +117,25 @@ Wireshark 0.99.2 fixes the following vulnerabilities:
 
 </ul>
 
-<h3>Impact</h3>
+<h2>Impact</h2>
 
-	It may be possible to make Ethereal crash, use up available
-	memory, or run arbitrary code by injecting a purposefully
-	malformed packet onto the wire or by convincing someone to read
-	a malformed packet trace file.
+<p>
+It may be possible to make Ethereal crash, use up available
+memory, or run arbitrary code by injecting a purposefully
+malformed packet onto the wire or by convincing someone to read
+a malformed packet trace file.
+</p>
 
-<h3>Resolution</h3>
+<h2>Resolution</h2>
 
-Upgrade to Wireshark 0.99.2.<p>
+<p>
+Upgrade to Wireshark 0.99.2.
+</p>
 
+<p>
 If are running Ethereal 0.99.0 or earlier and cannot upgrade, you can disable
 each of the dissectors listed above by doing the following:
+</p>
 
 <ul class="item_list">
 
@@ -132,10 +147,10 @@ each of the dissectors listed above by doing the following:
 
 </ul>
 
-    </div>
+</div>
 
-  </td>
-</tr></table>
+</div>
+  <!-- RIGHT COLUMN ENDS -->
 
 <wireshark:page-footer>
 

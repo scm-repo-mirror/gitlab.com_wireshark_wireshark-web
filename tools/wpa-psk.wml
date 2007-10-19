@@ -50,26 +50,31 @@ init_funcs.push(init_psk);
 //-->
 </script>
 
-<table><tr>
 <wireshark:ad728x90>
-<wireshark:left-navbar>
-  <td valign="top">
 
-    <div class="centerbox_first">
-      <div id="boxheader">WPA PSK Generator</div>
+<wireshark:left-menu>
 
-      The Wireshark WPA Pre-shared Key Generator provides an easy way to convert
-      a WPA passphrase and SSID to the 256-bit pre-shared key used for key
-      derivation.
-      <p>
+  <!-- RIGHT COLUMN -->
+  <div id="right">
 
-      <b>Directions</b>:<br>
-      Type or paste in your WPA passphrase and SSID below. <strong>Wait a
-      while</strong>. The PSK will be calculated by your browser. Javascript
-      isn't known for its blistering crypto speed. <strong>None</strong> of this
-      information will be sent over the network. Run a trace with Wireshark if
-      you don't believe us.
-      <p>
+<div class="s_block">
+
+<h1>WPA PSK Generator</h1>
+
+<p>
+The Wireshark WPA Pre-shared Key Generator provides an easy way to convert
+a WPA passphrase and SSID to the 256-bit pre-shared key used for key
+derivation.
+</p>
+
+<p>
+<b>Directions</b>:<br>
+Type or paste in your WPA passphrase and SSID below. <strong>Wait a
+while</strong>. The PSK will be calculated by your browser. Javascript
+isn't known for its blistering crypto speed. <strong>None</strong> of this
+information will be sent over the network. Run a trace with Wireshark if
+you don't believe us.
+</p>
 
 <form name="pskform">
 <table border="0">
@@ -95,9 +100,11 @@ init_funcs.push(init_psk);
 <p>
 This page uses <href url="http://anandam.name/pbkdf2/"
 name="pbkdf2.js"> by Parvez Anandam and <href url="http://pajhome.org.uk/crypt/md5/" name="sha1.js"> by Paul Johnston.
+</p>
 
-    </div>
-  </td>
-</tr></table>
+</div>
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
 
 <wireshark:page-footer>
