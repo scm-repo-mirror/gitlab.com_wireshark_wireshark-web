@@ -1,20 +1,21 @@
 #include "versions.wml"
 
-var winDlContent = '';
-
 function randSort(a, b) {
     return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
 }
 
 function fillDownloads() {
+    var winDlContent = '';
+
     if (locations.length < 1) {
         return;
     }
 
     locations.sort(randSort);
 
-    var exe_url = locations[0] + '/wireshark-setup-<wireshark:stable-version-win32>.exe';
-    var u3p_url = locations[0] + '/wireshark-<wireshark:stable-version>.u3p';
+    var exe_url = locations[0]['url'] + '/wireshark-setup-<wireshark:stable-version-win32>.exe';
+    var u3p_url = locations[0]['url'] + '/wireshark-<wireshark:stable-version>.u3p';
+    var loc_name = locations[0]['name'];
 
     // Download link on front page
     var el = document.getElementById('fill_dl_fp');
@@ -32,12 +33,14 @@ function fillDownloads() {
     var el = document.getElementById('fill_dl_winexe');
     if (el) {
         el.href = exe_url;
+        el.innerHTML = loc_name;
     }
 
     // Windows u3p on download page
     var el = document.getElementById('fill_dl_winu3p');
     if (el) {
         el.href = u3p_url;
+        el.innerHTML = loc_name;
     }
 
     // All Windows downloads on download page
@@ -52,4 +55,7 @@ function fillDownloads() {
         el.innerHTML = winDlContent;
     }
 }
+
+init_funcs.push(fillDownloads);
+http://staging.wireshark.org/%5Bobject%20Object%5D/wireshark-setup-0.99.6a.exe
 
