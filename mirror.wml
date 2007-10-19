@@ -2,88 +2,106 @@
 <wireshark:page-header page-title="Mirror This Site">
 <wireshark:top-navbar>
 
-<table><tr>
 <wireshark:ad728x90>
-<wireshark:left-navbar>
-  <td valign="top">
-    <div class="centerbox_first">
-      <div id="boxheader">Mirrors</div>
-      We are grateful to the following for providing mirrors:<p>
 
-      <h3>Web site mirrors</h3>
+<wireshark:left-menu>
 
-      <ul class="item_list">
+  <!-- RIGHT COLUMN -->
+  <div id="right">
 
-      <li><wireshark:self-link url="http://wireshark.askapache.com">: askApache,
-      United States
+<div class="s_block">
 
-      <li><wireshark:self-link url="http://wireshark.dsmirror.nl">: Dsmirror,
-      Netherlands
+<h1>Mirrors</h1>
 
-      <li><wireshark:self-link url="http://wireshark.osmirror.nl">: Open
-      Source Mirror, Netherlands
+  <p>
+  We are grateful to the following for providing mirrors:
+  </p>
 
-      <li><wireshark:self-link url="http://wireshark.cs.pu.edu.tw">: Providence
-      University, Taiwan
+  <h2>Web site mirrors</h2>
 
-      </ul>
+  <ul class="item_list">
 
-      <h3>Download Mirrors</h3>
+    <li><wireshark:self-link url="http://wireshark.askapache.com">: askApache,
+    United States
 
-      <ul class="item_list">
+    <li><wireshark:self-link url="http://wireshark.dsmirror.nl">: Dsmirror,
+    Netherlands
 
-      <li><wireshark:self-link url="http://wireshark.newworldorder.com.es/">: AX mirror, Hungary
+    <li><wireshark:self-link url="http://wireshark.osmirror.nl">: Open
+    Source Mirror, Netherlands
 
-      <li><wireshark:self-link url="http://ftp.uni-kl.de/pub/wireshark/"> /
-      <wireshark:self-link url="ftp://ftp.uni-kl.de/pub/wireshark/">: University
-      of Kaiserslautern (Technische Universität Kaiserslauter), Germany
+    <li><wireshark:self-link url="http://wireshark.cs.pu.edu.tw">: Providence
+    University, Taiwan
 
-      </ul>
+  </ul>
 
-    </div>
+  <h2>Download Mirrors</h2>
 
-    <div class="centerbox">
-      <div id="boxheader">Mirror This Site</div>
+  <ul class="item_list">
 
-      You are welcome to mirror this site using <href
-      url="http://rsync.samba.org/" name="rsync">.  We recommend against
-      using HTTP &#8212; it's horribly inefficient for this sort of
-      thing.<p>
+    <li><wireshark:self-link url="http://wireshark.newworldorder.com.es/">: AX mirror, Hungary
 
-      The site contents can be mirrored using the following URLs:
+    <li><wireshark:self-link url="http://ftp.uni-kl.de/pub/wireshark/"> /
+    <wireshark:self-link url="ftp://ftp.uni-kl.de/pub/wireshark/">: University
+    of Kaiserslautern (Technische Universität Kaiserslauter), Germany
 
-      <ul class="item_list">
+  </ul>
 
-      <li>rsync://rsync.wireshark.org/wsweb <i>(Wireshark web site sans downloads)</i>
-      <li>rsync://rsync.wireshark.org/wsdl  <i>(Wireshark download area)</i>
 
-      </ul>
+  <h1>Mirror This Site</h1>
 
-      To mirror the entire web site you could do something like this:<p>
+  <p>
+  You are welcome to mirror this site using <href
+  url="http://rsync.samba.org/" name="rsync">.  We recommend against
+  using HTTP &#8212; it's horribly inefficient for this sort of
+  thing.
+  </p>
 
-      <tt class="command">
-      mkdir -p wsweb/download<p>
-      rsync -rtlvz --delete --exclude=download \<br>
-      rsync://rsync.wireshark.org/wsweb wsweb<p>
-      rsync -rtlvz --delete rsync://rsync.wireshark.org/wsdl wsweb/download
-      </tt>
+  <p>
+  The site contents can be mirrored using the following URLs:
+  </p>
 
-      (the "--exclude=" bit ensures that the "--delete" flag doesn't
-      clobber the download area each time).<p>
+  <ul class="item_list">
 
-      If you only want to mirror the download area you could do something
-      like this:<p>
+    <li>rsync://rsync.wireshark.org/wsweb <i>(Wireshark web site sans downloads)</i>
+    <li>rsync://rsync.wireshark.org/wsdl  <i>(Wireshark download area)</i>
 
-      <tt class="command">
-      mkdir wsdownload<p>
-      rsync -rtlvz rsync://rsync.wireshark.org/wsdl wsdownload
-      </tt>
+  </ul>
 
-      We recommend updating the mirror between one and four times
-      a day.<p>
+  <p>
+  To mirror the entire web site you could do something like this:
+  </p>
 
-    </div>
-  </td>
-</tr></table>
+  <tt class="command">
+  mkdir -p wsweb/download<p>
+  rsync -rtlvz --delete --exclude=download \<br>
+  rsync://rsync.wireshark.org/wsweb wsweb<p>
+  rsync -rtlvz --delete rsync://rsync.wireshark.org/wsdl wsweb/download
+  </tt>
+
+  <p>
+  (the "--exclude=" bit ensures that the "--delete" flag doesn't
+  clobber the download area each time).
+  </p>
+
+  <p>
+  If you only want to mirror the download area you could do something
+  like this:
+  </p>
+
+  <tt class="command">
+  mkdir wsdownload<p>
+  rsync -rtlvz rsync://rsync.wireshark.org/wsdl wsdownload
+  </tt>
+
+  <p>
+  We recommend updating the mirror between one and four times
+  a day.
+  </p>
+
+</div>
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
 
 <wireshark:page-footer>

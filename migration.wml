@@ -2,104 +2,119 @@
 <wireshark:page-header page-title="Ethereal to Wireshark Migration Guide">
 <wireshark:top-navbar>
 
-<table><tr>
 <wireshark:ad728x90>
-<wireshark:left-navbar>
-  <td valign="top">
-    <div class="centerbox_first">
-      <div id="boxheader">Why Migrate?</div>
 
-      Since Ethereal&#174; was renamed to Wireshark&#174; in May 2006,
-      many new features have been added, and protocol support has
-      continued at its usual breakneck pace.  Several important bugs
-      have been fixed as well.  A complete list of updates for each
-      version of Wireshark can be found in <href url="/docs/relnotes/"
-      name="the release notes">.  The top ten reasons to switch are
-      listed below:
+<wireshark:left-menu>
 
-      <ol>
+  <!-- RIGHT COLUMN -->
+  <div id="right">
 
-        <li>Wireshark is under active development. It receives security
-            updates and new features.
 
-        <li>Wireshark supports full 802.11 capture on Windows when
-          used with <href url="http://www.cacetech.com/products/airpcap.htm"
-            name="AirPcap">.
+<div class="s_block">
 
-        <li><href url="http://wiki.wireshark.org/VoIP_calls"
-          name="VoIP call playback">.
+<h1>Why Migrate?</h1>
 
-        <li>Decryption support has been added and updated for
-          <href url="http://wiki.wireshark.org/HowToDecrypt802.11"
-            name="802.11">,
-          <href url="http://wiki.wireshark.org/SSL" name="SSL">,
-          <href url="http://wiki.wireshark.org/ESP_Preferences" name="ESP">,
-          <href url="http://wiki.wireshark.org/SNMP" name="SNMP">,
-          and <href url="http://wiki.wireshark.org/Kerberos" name="Kerberos">.
+  <p>
+  Since Ethereal&#174; was renamed to Wireshark&#174; in May 2006,
+  many new features have been added, and protocol support has
+  continued at its usual breakneck pace.  Several important bugs
+  have been fixed as well.  A complete list of updates for each
+  version of Wireshark can be found in <href url="/docs/relnotes/"
+  name="the release notes">.  The top ten reasons to switch are
+  listed below:
+  </p>
 
-        <li>Keyboard navigation is much easier, and the packet
-          list context menu has many more features.
+  <ol>
 
-        <li>Wireshark is available as a U3 package.
+    <li>Wireshark is under active development. It receives security
+        updates and new features.
 
-        <li>Windows support has been greatly improved.
+    <li>Wireshark supports full 802.11 capture on Windows when
+      used with <href url="http://www.cacetech.com/products/airpcap.htm"
+        name="AirPcap">.
 
-        <li>Expert analysis has been expanded.
+    <li><href url="http://wiki.wireshark.org/VoIP_calls"
+      name="VoIP call playback">.
 
-        <li>Wireshark lets you export HTTP objects.
+    <li>Decryption support has been added and updated for
+      <href url="http://wiki.wireshark.org/HowToDecrypt802.11"
+        name="802.11">,
+      <href url="http://wiki.wireshark.org/SSL" name="SSL">,
+      <href url="http://wiki.wireshark.org/ESP_Preferences" name="ESP">,
+      <href url="http://wiki.wireshark.org/SNMP" name="SNMP">,
+      and <href url="http://wiki.wireshark.org/Kerberos" name="Kerberos">.
 
-        <li>Display filters are more powerful, with the addition of
-          macros, upper(), and lower().
+    <li>Keyboard navigation is much easier, and the packet
+      list context menu has many more features.
 
-      </ol>
+    <li>Wireshark is available as a U3 package.
 
-    </div>
+    <li>Windows support has been greatly improved.
 
-    <div class="centerbox">
-      <div id="boxheader">Migrating</div>
+    <li>Expert analysis has been expanded.
 
-      Migrating from Ethereal to Wireshark is a long and arduous
-      process.  A typical migration project requires the following
-      resources:
+    <li>Wireshark lets you export HTTP objects.
 
-      <ul>
-        <li>1 (one) project manager (PMP certification preferred)
-        <li>1 (one) assistant project manager
-        <li>2 (two) pirate hats
-        <li>2 (two) system administrators
-        <li>1 (one) duck
-        <li>2 (two) network administrators
-        <li>4 (four) support staff
-        <li>2 (three) bags of hammers
-      </ul>
+    <li>Display filters are more powerful, with the addition of
+      macros, upper(), and lower().
 
-      If you allocate full-time staff to the migration, it can take as
-      little as six weeks for preparation and planning, and four weeks
-      for the migration itself.  Past migrations have resulted in some
-      maiming and blood loss.  A recent survey of human resources
-      directors found that the amounts were within acceptable
-      tolerances.<p>
+  </ol>
 
-      The complete migration procedure is detailed below:<p>
 
-      <ol>
-        <li>Place the pirate hats near the project manager, assistant project
-            manager, and system administrators. Allow time for them to start
-            fighting over the hats (about 3.5 seconds).
-        <li>Place the duck on top of a core switch and allow it to nest.
-        <li>Casually mention to a support person that you heard a quacking
-            noise near the data center. Allow time for word to get to the
-            network administrators, and for the support staff to gather
-            together to watch the spectacle.
-        <li>To ensure that you're not disturbed, keep the bags of hammers
-            nearby and maintain a stern expression.
-        <li><b>Uninstall Ethereal.</b>
-        <li><b>Install Wireshark.</b>
-      </ol>
+  <h1>Migrating</h1>
 
-      <i>Note: Steps 5 and 6 should take about three minutes.</i>
-    </div>
-    </td>
-</tr></table>
+  <p>
+  Migrating from Ethereal to Wireshark is a long and arduous
+  process.  A typical migration project requires the following
+  resources:
+  </p>
+
+  <ul>
+    <li>1 (one) project manager (PMP certification preferred)
+    <li>1 (one) assistant project manager
+    <li>2 (two) pirate hats
+    <li>2 (two) system administrators
+    <li>1 (one) duck
+    <li>2 (two) network administrators
+    <li>4 (four) support staff
+    <li>2 (three) bags of hammers
+  </ul>
+
+  <p>
+  If you allocate full-time staff to the migration, it can take as
+  little as six weeks for preparation and planning, and four weeks
+  for the migration itself.  Past migrations have resulted in some
+  maiming and blood loss.  A recent survey of human resources
+  directors found that the amounts were within acceptable
+  tolerances.
+  </p>
+
+  <p>
+  The complete migration procedure is detailed below:
+  </p>
+
+  <ol>
+    <li>Place the pirate hats near the project manager, assistant project
+        manager, and system administrators. Allow time for them to start
+        fighting over the hats (about 3.5 seconds).
+    <li>Place the duck on top of a core switch and allow it to nest.
+    <li>Casually mention to a support person that you heard a quacking
+        noise near the data center. Allow time for word to get to the
+        network administrators, and for the support staff to gather
+        together to watch the spectacle.
+    <li>To ensure that you're not disturbed, keep the bags of hammers
+        nearby and maintain a stern expression.
+    <li><b>Uninstall Ethereal.</b>
+    <li><b>Install Wireshark.</b>
+  </ol>
+
+  <p>
+  <i>Note: Steps 5 and 6 should take about three minutes.</i>
+  </p>
+
+</div>
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
 
 <wireshark:page-footer>
