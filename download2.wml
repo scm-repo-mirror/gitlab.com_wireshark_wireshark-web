@@ -1,0 +1,190 @@
+#include "pageparts.wml"
+#include "versions.wml"
+<wireshark:page-header page-title="Download">
+<wireshark:top-navbar>
+
+<script type="text/javascript" src="/mirrors.js"></script>
+<script type="text/javascript" src="/js/downloads.js"></script>
+
+  <!-- RIGHT COLUMN -->
+  <div id="right">
+
+
+<div class="s_block">
+
+  <h1>Download A Stable Release (Recommended)</h1>
+
+  <p>
+  The current stable release of Wireshark is <wireshark:stable-version>.
+  It supersedes all previous releases, including
+  <href url="http://www.ethereal.com/appnotes/enpa-sa-00024.html"
+    name="all releases of Ethereal">.  You can get it at the following
+  locations:
+  </p>
+
+  <table><tr>
+  <td valign="top">
+  <h2>Windows 2000/XP/2003/Vista Installer (.exe)</h2>
+  <ul class="item_list">
+    <li><a id="fill_dl_winexe" href="http://prdownloads.sourceforge.net/wireshark/wireshark-setup-<wireshark:stable-version-win32>.exe"><img src="/image/dlarrow.png"> SourceForge.net</a></li>
+  </ul>
+
+  <h2>Windows 2000/XP/2003/Vista <a href="http://www.u3.com/">U3</a> Package</h2>
+
+  <ul class="item_list">
+    <li><a id="fill_dl_winu3p" href="http://prdownloads.sourceforge.net/wireshark/wireshark-<wireshark:stable-version>.u3p"><img src="/image/dlarrow.png"> SourceForge.net</a></li>
+  </ul>
+
+  <h2>All Download Locations</h2>
+
+  <ul class="item_list">
+    <div id="fill_dl_winfull">
+
+    <li><a href="http://prdownloads.sourceforge.net/wireshark">Souceforge (many)</a>
+    <li><a href="http://wireshark.askapache.com/download/win32/">askApache (us)</a>
+    <li><a href="http://wireshark.cs.pu.edu.tw/download/win32/">Providence University (tw)</a>
+    <li><a href="http://wireshark.osmirror.nl/download/win32/">OSmirror (nl)</a>
+    <li><a href="http://wireshark.dsmirror.nl/download/win32/">DSmirror (nl)</a>
+    <li><a href="http://wireshark.zing.org/download/win32/">Zing.org (us)</a>
+
+    </div>
+  </ul>
+
+  </td>
+  <td align=center valign=top>
+    <div id="dlawards">
+      <!-- Apologies to Sally Field.  This isn't even close to what she actually said. -->
+      <b>They like us<br>They really, really like us</b><br>
+      <a href="http://www.infoworld.com/archives/t.jsp?N=s&V=91650"><img src="/image/BOSSIElogo.png"></a>
+      <p>
+      <span style="vertical-align: 4px;"><a href="http://www.siteadvisor.com/sites/wireshark.org">McAfee SiteAdvisor</a></span>
+      <a href="http://www.siteadvisor.com/sites/wireshark.org"><img src="/image/icon_comment_good.gif"></a>
+      <p>
+      <a href="http://sectools.org/">Insecure.Org / Sectools.Org</a>
+      <p>
+      <a href="http://www.safe-install.com/programs/wireshark.html">Safe-Install.com</a>
+      <!--
+      <p>
+      <a href="http://www.snapfiles.com/get/Wireshark.html">SnapFiles</a>
+      <p>
+      <a href="http://en.softonic.com/ie/34498">softonic</a>
+      <p> -->
+      <!-- http://www.softpedia.com/awards/ -->
+      <!--
+      <a href="http://www.softpedia.com/get/Network-Tools/Protocol-Analyzers-Sniffers/Ethereal.shtml">Softpedia</a>
+      <p> -->
+      <!-- http://www.filecluster.com/awards/ -->
+      <!--
+      <a href="http://www.filecluster.com/download-software/network-tools/wireshark/"><img src="/image/fc_award2.jpg"></a> -->
+    </div>
+  </td>
+  </tr></table>
+
+  <h2>Source Code</h2>
+
+    <ul class="item_list">
+      <li><href url="/download/src/wireshark-<wireshark:stable-version>.tar.gz" name="Main Site (us)">
+    </ul>
+
+  <p>
+  For a complete list of system requirements and supported platforms,
+  please consult <href url="/docs/wsug_html_chunked/ChIntroPlatforms.html"
+  name="the User's Guide">.
+  </p>
+
+  <h1>Staying Current</h1>
+
+  <p>
+  You can stay informed about new Wireshark releases by subscribing to
+  the <href url="/lists" name="wireshark-announce mailing list">.  We
+  also provide a <href url="/wireshark-pad.xml" name="PAD file"> to
+  make automated checking easier.
+  </p>
+
+  <h2>Verifying Downloads</h2>
+
+  <p>
+  File hashes for the <wireshark:stable-version> can be found in
+  the <href url="/download/SIGNATURES-<wireshark:stable-version>.txt" name="signatures file">.
+  It is signed with <href url="/download/gerald_at_wireshark_dot_org.gpg" name="key id 0x21F2949A">.
+  </p>
+
+  <h2>Regulatory Compliance</h2>
+
+  <p>
+  Wireshark is subject to
+  <href url="export.html" name="U.S. export regulations">.  Take heed.
+  Consult a lawyer if you have any questions.
+  </p>
+
+  <h1>Download A Development Release</h1>
+
+  <p>
+  Source code packages and Windows installers are automatically created
+  each time code is checked into the <href url="http://anonsvn.wireshark.org/" name="source code repository">.
+  These packages are available in the <href url="/download/automated/" name="automated build section">
+  of our download area.
+  </p>
+
+  <h1>Third-Party Packages</h1>
+
+  <p>
+  Wireshark packages are available for most platforms, including
+  the ones listed below.
+  </p>
+
+  <table class="shaded">
+  <tr><th>Vendor / Platform</th><th>Sources</th></tr>
+
+  <tr><td>Apple / Mac OS X</td>
+  <td>
+    <href name="Andreas Fink"
+      url="http://www.finkconsulting.com/page7.php"><br>
+    <href name="MacPorts" url="http://macports.org/"><br>
+    <href name="Fink"
+      url="http://pdb.finkproject.org/pdb/package.php/wireshark">
+      (no relation to Andreas)
+  </td></tr>
+
+  <tr><td>Debian / Debian GNU/Linux</td> <td>Standard package</td></tr>
+
+  <tr><td>FreeBSD Foundation / FreeBSD</td> <td>Standard package</td></tr>
+
+  <tr><td>Gentoo Foundation / Gentoo Linux</td> <td>Standard package</td></tr>
+
+  <tr><td>HP / HP-UX</td>
+  <td>
+    <href name="Porting And Archive Centre for HP-UX"
+      url="http://hpux.connect.org.uk/">
+  </td></tr>
+
+  <tr><td>Mandriva / Mandriva Linux</td> <td>Standard package</td></tr>
+
+  <tr><td>NetBSD Foundation / NetBSD</td> <td>Standard package</td></tr>
+
+  <tr><td>OpenPKG / OpenPKG Project</td> <td>Standard package</td></tr>
+
+  <tr><td>Red Hat / Fedora Core 5</td> <td>Standard package</td></tr>
+
+  <tr><td>Red Hat / Red Hat Enterprise Linux</td> <td>Standard package</td></tr>
+
+  <tr><td>rPath / rPath Linux</td> <td>Standard package</td></tr>
+
+  <tr><td>Sun Microsystems / Solaris</td>
+  <td>
+    <href name="Blastwave.org" url="http://www.blastwave.org/">
+  </td></tr>
+
+  <tr><td>* / *</td>
+  <td>
+    <href name="The Written Word" url="http://www.thewrittenword.com/">
+  </td></tr>
+
+  </table>
+
+</div>
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
+
+<wireshark:page-footer>

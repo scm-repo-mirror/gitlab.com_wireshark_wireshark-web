@@ -46,7 +46,9 @@ PAGES=\
 	about.html		\
 	bibliography.html	\
 	develop.html		\
+	develop2.html		\
 	download.html		\
+	download2.html		\
 	export.html		\
 	faq.html		\
 	faq_plain.html		\
