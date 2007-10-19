@@ -16,7 +16,6 @@ SCRIPTS=\
 downloads.js: downloads.wml
 
 all: $(SCRIPTS)
-	@ echo Nothing to be done for all.
 
 stage-build: all
 	@ rsync $(SCRIPTS) $(STAGING_DEST)/

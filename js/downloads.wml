@@ -1,21 +1,10 @@
 #include "versions.wml"
 
-var dlUrls = {'exe': '', 'u3p': '', 'full': ''};
 var winDlContent = '';
 
 function randSort(a, b) {
     return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
 }
-
-function fillTag(loc, file, showarrow) {
-    var arrowimg = '';
-    if (showarrow) {
-        arrowimg = '<img src="/image/dlarrow.png"> ';
-    }
-    return '<li>' + arrowimg + '<a href="' + loc["url"] + file + '">' +
-        loc["name"] + '</a>\n';
-}
-
 
 function fillDownloads() {
     if (locations.length < 1) {
@@ -24,17 +13,43 @@ function fillDownloads() {
 
     locations.sort(randSort);
 
-    dlUrls['exe'] = locations[0] + '/wireshark-setup-<wireshark:stable-version-win32>.exe';
-    dlUrls['u3p'] = locations[0] + '/wireshark-<wireshark:stable-version>.u3p';
-    dlUrls['full'] = locations[0];
+    var exe_url = locations[0] + '/wireshark-setup-<wireshark:stable-version-win32>.exe';
+    var u3p_url = locations[0] + '/wireshark-<wireshark:stable-version>.u3p';
 
-    for (i = 0; i < locations.length; i++) {
-        winDlContent += fillTag(locations[i], '', false);
+    // Download link on front page
+    var el = document.getElementById('fill_dl_fp');
+    if (el) {
+        el.href = exe_url;
     }
 
-    // dlContent += '<li><href url="http://www.wireshark.org/download/win32" name="Main Site (us)">\n';
-    // fullDiv.innerHTML = full;
-}
+    // Left menu link on all pages
+    var el = document.getElementById('fill_dl_lm');
+    if (el) {
+        el.href = exe_url;
+    }
 
-init_funcs.push(fillDownloads);
+    // Windows exe on download page
+    var el = document.getElementById('fill_dl_winexe');
+    if (el) {
+        el.href = exe_url;
+    }
+
+    // Windows u3p on download page
+    var el = document.getElementById('fill_dl_winu3p');
+    if (el) {
+        el.href = u3p_url;
+    }
+
+    // All Windows downloads on download page
+    var el = document.getElementById('fill_dl_winfull');
+    if (el) {
+        for (i = 0; i < locations.length; i++) {
+            winDlContent +=
+                '<li><a href="' + locations[i]['url'] + '">' +
+                locations[i]['name'] + '</a></li>';
+
+        }
+        el.innerHTML = winDlContent;
+    }
+}
 
