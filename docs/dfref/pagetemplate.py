@@ -19,37 +19,41 @@ index_header_begin = '''\
 <wireshark:page-header page-title="Display Filter Reference: Index">
 <wireshark:top-navbar>
 
-<table><tr>
 <wireshark:ad728x90>
-<wireshark:left-navbar>
-  <td valign="top">
-    <div class="centerbox_first">
-      <div id="boxheader">Display Filter Reference</div>
+
+<wireshark:left-menu>
+
+  <!-- RIGHT COLUMN -->
+  <div id="right">
+
+<div class="s_block">
+
+<h1>Display Filter Reference</h1>
+
+<p>
 Wireshark's most powerful feature is its vast array of display filters
 (over %(approx_fields)s as of version  %(latest_version)s).  They let you drill
 drill down to the exact traffic you want to see and are the basis of many
 of Wireshark's other features, such as the coloring rules.
-<p>
+</p>
 
+<p>
 This is a reference.  If you need help using display filters, please see
 the <href name="wireshark-filter" url="../man-pages/wireshark-filter.html">
 and the <href name="User's Guide" url="../">.
-<p>
+</p>
 
-<h3>Index</h3>
+<h2>Index</h2>
 '''
 
 section_link = '<a href="#section_%(proto_initial)s">%(proto_uinitial)s</a>\n'
 
 index_header_end = '''\
-</div>
 '''
 
 index_section_begin = '''
-<div class="centerbox">
-  <div id="boxheader">
-    <a name="section_%(proto_linitial)s">%(proto_uinitial)s</a>
-  </div>
+<a name="section_%(proto_linitial)s"></a>
+<h1>%(proto_uinitial)s</h1>
 '''
 
 index_entry = '''
@@ -60,12 +64,14 @@ index_entry = '''
 '''
 
 index_section_end = '''
-</div>
 '''
 
 index_page_footer = '''
-  </td>
-</tr></table>
+</div>
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
+
 <wireshark:page-footer>
 '''
 
@@ -85,17 +91,23 @@ proto_page_header = '''\
 <wireshark:page-header page-title="Display Filter Reference: %(proto_descr)s">
 <wireshark:top-navbar>
 
-<table><tr>
 <wireshark:ad728x90>
-<wireshark:left-navbar>
-  <td valign="top">
-    <div class="centerbox_first">
-      <div id="boxheader">Display Filter Reference: %(proto_descr)s</div>
+
+<wireshark:left-menu>
+
+  <!-- RIGHT COLUMN -->
+  <div id="right">
+
+<div class="s_block">
+
+<h1>Display Filter Reference: %(proto_descr)s</h1>
 
 <div><b>Protocol field name:</b> %(proto_name)s</div>
 <div><b>Versions:</b> %(proto_versions)s</div>
 
-<href name="Back to Display Filter Reference" url="../"><p>
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
 '''
 
 field_section_begin = '''
@@ -123,7 +135,10 @@ field_section_end = '''
 </div>
 '''
 proto_page_footer = '''
-  </td>
-</tr></table>
+</div>
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
+
 <wireshark:page-footer>
 '''

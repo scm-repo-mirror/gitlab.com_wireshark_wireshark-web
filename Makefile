@@ -36,8 +36,6 @@ SUBDIRS=\
 	university	\
 	docs/dfref	\
 
-SUBDIRS=css image js news security tools
-
 RSYNC_DIRS=\
 	docroot		\
 	templates	\
