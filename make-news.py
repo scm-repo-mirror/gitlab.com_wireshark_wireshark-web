@@ -103,20 +103,25 @@ def print_article(art_file, out_type='ain'):
 <wireshark:page-header page-title="%(headline)s">
 <wireshark:top-navbar>
 
-<table><tr>
 <wireshark:ad728x90>
-<wireshark:left-navbar>
-  <td valign="top">
 
-    <div class="centerbox_first">
-      <div id="boxheader">%(headline)s</div>
+<wireshark:left-menu>
+
+  <!-- RIGHT COLUMN -->
+  <div id="right">
+
+<div class="s_block">
+
+<h1>%(headline)s</h1>
+
 <span class="news_date">%(date)s</span>
+
 %(article)s
-    </div>
 
+</div>
 
-  </td>
-</tr></table>
+</div>
+  <!-- RIGHT COLUMN ENDS -->
 
 <wireshark:page-footer>\
 '''     % parts
