@@ -12,6 +12,7 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/js
 SCRIPTS=\
 	common.js	\
 	downloads.js	\
+	menu.js		\
 
 downloads.js: downloads.wml
 
