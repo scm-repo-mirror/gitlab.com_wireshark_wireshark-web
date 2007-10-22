@@ -34,6 +34,8 @@ IMAGE_FILES=\
 	nav.bg.png		\
 	practical-analysis-thumbnail.png \
 	products.png		\
+	rrect-bottom.png	\
+	rrect-top.png		\
 	snapfiles_freedlbut.gif	\
 	softpedia_award.gif	\
 	softpedia_award_2.gif	\
