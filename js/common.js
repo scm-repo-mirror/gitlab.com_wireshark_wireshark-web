@@ -92,4 +92,4 @@ function hlMouseGoesClick() {
 }
 
 
-init_funcs.push(hlInit);
+// init_funcs.push(hlInit);

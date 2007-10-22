@@ -299,11 +299,12 @@ p#download_bullets
 
 #left_menu
 {
-    width:148px;
+    width:163px;
     margin:17px 0px 18px 12px;
 }
 
-.left_menu_list, #left_menu_download
+
+#left_menu h2, .left_menu_list, #left_menu_download
 {
     background:#f6f6f6;
     margin:0px;
@@ -320,9 +321,6 @@ p#download_bullets
 .left_menu_list li
 {
     height:      32px;
-    background-image:    url(../image/arrow.png);
-    background-repeat:   no-repeat;
-    background-position: right center;
     line-height: 32px;
     font-size:   14px;
     font-weight: bold;
@@ -331,22 +329,28 @@ p#download_bullets
     list-style:  none;
     border: 1px #d9d8d9 solid;
     border-bottom: 0px;
+    white-space: nowrap;
 }
 
+#left_menu h2
+{
+    border-left: 1px #d9d8d9 solid;
+    border-right: 1px #d9d8d9 solid;
+    text-align: center;
+}
+
+.left_menu_separator
+{
+    border-top: 1px #d9d8d9 solid;
+}
 
 #left_menu_top
 {
     height:     3px;
     padding:    8px 0px 0px;
     background-image: url(../image/rrect-top.png);
-    text-align: center;
-}
-
-.left_menu_separator
-{
-    height:     33px;
-    padding:    8px 0px 0px;
-    background-image: url(../image/left_menu_sep.png);
+    background-position: bottom center;
+    background-repeat: no-repeat;
     text-align: center;
 }
 
@@ -354,37 +358,9 @@ p#download_bullets
 {
     height:3px;
     background-image: url(../image/rrect-bottom.png);
-}
-
-#help_top
-{
-    height:33px;
-    padding:8px 0px 0px;
-    background-image: url(../image/help.top.png);
-    text-align:center;
-}
-
-#help_list li
-{
-    height: 40px;
-    background-image: url(../image/arrow.png);
+    background-position: top center;
     background-repeat: no-repeat;
-    background-position: right center;
-    line-height:40px;
-    font-size:16px;
-    font-weight:bold;
-    padding:0px 0px 0px 11px;
-    margin:0px;
-    list-style:none;
-    border-top:1px #d9d8d9 solid;
 }
-
-#help_bottom
-{
-    height: 25px;
-    background-image: url(../image/help.bottom.png);
-}
-
 
 /* EVENTS+NEWS */
 
