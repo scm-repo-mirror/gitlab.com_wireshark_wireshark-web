@@ -57,6 +57,7 @@ PAGES=\
 	wireshark-pad.xml	\
 
 $(PAGES): include/pageparts.wml
+about.html: authors.txt getauthors.py
 faq.html: faq.py
 index.html news.rss: make-news.py news
 include/pageparts.wml: include/versions.wml
