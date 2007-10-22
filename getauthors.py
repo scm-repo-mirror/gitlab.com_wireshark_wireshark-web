@@ -60,6 +60,8 @@ print '''
 while len(authors) > 1:
     name = authors.pop()
     name = name.strip()
+    if name == '':
+        name = '<i>Name unknown</i>'
     addr = authors.pop()
     print fmt_str % (name, addr)
 
