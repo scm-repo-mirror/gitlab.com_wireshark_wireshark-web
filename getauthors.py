@@ -45,7 +45,7 @@ authors.reverse()
 fmt_str = '    <tr><td>%s</td><td>&lt;%s&gt;</td></tr>'
 
 print '''
-<tr><td colspan="2">Original Author</td></tr>
+<tr><th colspan="2">Original Author</th></tr>
 '''
 
 name = authors.pop()
@@ -53,7 +53,7 @@ addr = authors.pop()
 print fmt_str % (name, addr)
 
 print '''
-<tr><td colspan="2">Contributors</td></tr>
+<tr><th colspan="2">Contributors</th></tr>
 '''
 
 
