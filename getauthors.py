@@ -2,11 +2,8 @@
 #
 # genauthors.py
 #
-# Given the path to the AUTHORS file in the Ethereal distribution, 
-# generate a list of authors suitable for inclusion in introduction.html.
-#
-# We should probably generate a table at some point instead of using
-# preformatted text.
+# Given the path to the AUTHORS file in the Wireshark distribution, 
+# generate a list of authors suitable for inclusion in about.html.
 #
 # $Id: genauthors.py,v 1.1 2004/02/08 20:08:55 gerald Exp $
 
@@ -14,18 +11,15 @@ import sys
 import re
 import urllib
 
-maxlen = 0
 svn_url = 'http://anonsvn.wireshark.org/wireshark/'
 
 def try_url(url):
     authors = []	# Too bad dictionaries don't preserve sequence order
-    global maxlen
     pat = '(.+)\s+<(.+\[AT].+)>'
     authfile = urllib.urlopen(url)
     for line in authfile.readlines():
        m = re.match(pat, line)
        if m != None:
-           if len(m.group(1)) > maxlen: maxlen = len(m.group(1))
            authors.append(m.group(1))
            authors.append(m.group(2))
     authfile.close()
@@ -48,20 +42,19 @@ Where <version> is a valid wireshark version under
     sys.exit(1)
 
 authors.reverse()
-maxlen = maxlen
-fmt_str = '    %%-%ds    &lt;%%s&gt;' % (maxlen)
+fmt_str = '    <tr><td>%s</td><td>&lt;%s&gt;</td></tr>'
 
 print '''
-    Original Author
-    -------- ------'''
+<tr><td colspan="2">Original Author</td></tr>
+'''
 
 name = authors.pop()
 addr = authors.pop()
 print fmt_str % (name, addr)
 
 print '''
-    Contributors
-    ------------'''
+<tr><td colspan="2">Contributors</td></tr>
+'''
 
 
 while len(authors) > 1:
