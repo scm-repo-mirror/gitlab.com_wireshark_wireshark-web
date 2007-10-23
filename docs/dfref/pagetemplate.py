@@ -21,10 +21,7 @@ index_header_begin = '''\
 
 <wireshark:left-column>
 
-  <!-- RIGHT COLUMN -->
-  <div id="right">
-
-<div class="s_block">
+<wireshark:right-column-start>
 
 <h1>Display Filter Reference</h1>
 
@@ -91,10 +88,7 @@ proto_page_header = '''\
 
 <wireshark:left-column>
 
-  <!-- RIGHT COLUMN -->
-  <div id="right">
-
-<div class="s_block">
+<wireshark:right-column-start>
 
 <h1>Display Filter Reference: %(proto_descr)s</h1>
 

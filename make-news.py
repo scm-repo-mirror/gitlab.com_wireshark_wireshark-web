@@ -105,10 +105,7 @@ def print_article(art_file, out_type='ain'):
 
 <wireshark:left-column>
 
-  <!-- RIGHT COLUMN -->
-  <div id="right">
-
-<div class="s_block">
+<wireshark:right-column-start>
 
 <h1>%(headline)s</h1>
 
