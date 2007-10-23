@@ -100,7 +100,7 @@ class faq_subsection(faq_section):
 		return "%d.%d" % (self.secnum, self.subsecnum)
 
 	def get_header_level(self):
-		return 4
+		return 2
 
 class faq_subsubsection(faq_section):
 	def __init__(self, name, secnum, subsecnum, subsubsecnum):
@@ -115,7 +115,7 @@ class faq_subsubsection(faq_section):
 		return "%d.%d.%d" % (self.secnum, self.subsecnum, self.subsubsecnum)
 
 	def get_header_level(self):
-		return 5
+		return 3
 
 sec_num = 0
 subsec_num = 0
@@ -197,16 +197,14 @@ def answer(text):
 # Create the index
 def create_index():
 	print """
-<div class="block">
   <a name="index">
-    <h2 class="headerline">Index</h2>
+    <h1>Index</h1>
   </a>
 """
 	for sec in sections:
 		sec.print_index()
 
 	print """
-</div>
 """
 
 
