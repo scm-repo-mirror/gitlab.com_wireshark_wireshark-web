@@ -19,9 +19,7 @@ index_header_begin = '''\
 <wireshark:page-header page-title="Display Filter Reference: Index">
 <wireshark:top-navbar>
 
-<wireshark:ad728x90>
-
-<wireshark:left-menu>
+<wireshark:left-column>
 
   <!-- RIGHT COLUMN -->
   <div id="right">
@@ -91,9 +89,7 @@ proto_page_header = '''\
 <wireshark:page-header page-title="Display Filter Reference: %(proto_descr)s">
 <wireshark:top-navbar>
 
-<wireshark:ad728x90>
-
-<wireshark:left-menu>
+<wireshark:left-column>
 
   <!-- RIGHT COLUMN -->
   <div id="right">

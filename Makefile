@@ -28,14 +28,13 @@ SUBDIRS=\
 	docs/relnotes	\
 	image		\
 	js		\
-
-#	lists		\
-#	news		\
-#	security	\
-#	tools		\
-#	templates	\
-#	university	\
-#	docs/dfref	\
+	lists		\
+	news		\
+	security	\
+	tools		\
+	templates	\
+	university	\
+	docs/dfref	\
 
 RSYNC_DIRS=\
 	docroot		\

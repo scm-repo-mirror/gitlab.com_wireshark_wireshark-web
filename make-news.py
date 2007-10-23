@@ -103,9 +103,7 @@ def print_article(art_file, out_type='ain'):
 <wireshark:page-header page-title="%(headline)s">
 <wireshark:top-navbar>
 
-<wireshark:ad728x90>
-
-<wireshark:left-menu>
+<wireshark:left-column>
 
   <!-- RIGHT COLUMN -->
   <div id="right">
