@@ -10,6 +10,8 @@ IMAGE_FILES=\
 	arrow.png		\
 	banner.png		\
 	cacebox.png		\
+	cacebox-top.png		\
+	cacebox-bottom.png	\
 	cacelogo.gif		\
 	candygram.png		\
 	candygram113.png	\
@@ -21,6 +23,8 @@ IMAGE_FILES=\
 	clear.png		\
 	dlarrow.png		\
 	download.bg.png		\
+	download-bottom.png	\
+	download-top.png	\
 	fc_award2.jpg 		\
 	feed16.png		\
 	front_screen.png	\
