@@ -7,20 +7,20 @@ var cssdropdown= {
     disablemenuclick: true, //when user clicks on a menu item with a drop down menu, disable menu item's link?
     enableswipe: 1, //enable swipe effect? 1 for yes, 0 for no
     enableiframeshim: 1, //enable "iframe shim" technique to get drop down menus to correctly appear on top of controls such as form objects in IE5.5/IE6? 1 for yes, 0 for no
-    topAdjustment: 3, // Amount to drop the menu.
 
     //No need to edit beyond here////////////////////////
     dropmenuobj: null, ie: document.all, firefox: document.getElementById&&!document.all, swipetimer: undefined, bottomclip:0,
 
     getposOffset:function(what, offsettype){
-    var totaloffset=(offsettype=="left")? what.offsetLeft : what.offsetTop;
-    var parentEl=what.offsetParent;
-    while (parentEl!=null){
-        totaloffset=(offsettype=="left")? totaloffset+parentEl.offsetLeft : totaloffset+parentEl.offsetTop;
-        parentEl=parentEl.offsetParent + this.topAdjustment;
-    }
-    return totaloffset;
-},
+        var topAdjustment = 3; // Amount to shift the menu.
+        var totaloffset=(offsettype=="left")? what.offsetLeft : what.offsetTop;
+        var parentEl=what.offsetParent;
+        while (parentEl!=null){
+            totaloffset=(offsettype=="left")? totaloffset+parentEl.offsetLeft : totaloffset+parentEl.offsetTop;
+            parentEl=parentEl.offsetParent + topAdjustment;
+        }
+        return totaloffset;
+    },
 
 swipeeffect:function(){
 if (this.bottomclip<parseInt(this.dropmenuobj.offsetHeight)){
