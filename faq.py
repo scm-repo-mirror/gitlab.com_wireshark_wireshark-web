@@ -49,18 +49,19 @@ class faq_section:
 		for qa in self.qa:
 			id = qa[0]
 			question = qa[1]
-			print "<a href=#q%s>%s %s</a><p>\n" % (id, id, question)
+			print '<p class="faq_q">'
+			print '<a class="faq_qnum" href=#q%s>%s %s</a>\n' % (id, id, question)
+			print '</p>'
 		for subsec in self.subsecs:
 			subsec.print_index()
 
 	def print_contents(self):
 		# Table header
 		print """
-<div class="block">
   <a name="sec%s">
-    <h2 class="headerline">%s</h2>
+    <h%d>%s</h%d>
   </a>
-""" % (self.get_num_string(), self.get_num_name())
+""" % (self.get_num_string(), self.get_header_level(), self.get_num_name(), self.get_header_level())
 
 		# Questions and Answers
 		for qa in self.qa:
@@ -76,17 +77,19 @@ class faq_section:
 			print '<span>%s</span>' % (question)
 			if tag is not None:
 				print '</a>'
+			print '</p>'
 
 			print '<p class="faq_a">'
 			print '<span>A:</span>\n'
 			print answer
+			print '</p>'
 
 		# Subsections
 		for subsec in self.subsecs:
 			subsec.print_contents()
 
 		# Table footer
-		print "</div>"
+		print ""
 
 class faq_subsection(faq_section):
 	def __init__(self, name, secnum, subsecnum):
@@ -115,7 +118,7 @@ class faq_subsubsection(faq_section):
 		return "%d.%d.%d" % (self.secnum, self.subsecnum, self.subsubsecnum)
 
 	def get_header_level(self):
-		return 3
+		return 2
 
 sec_num = 0
 subsec_num = 0
@@ -223,47 +226,62 @@ section("General Questions")
 
 question("What is Wireshark?")
 answer("""
+<p>
 Wireshark&#174; is the world's most popular network protocol analyzer. It has a
 rich and powerful feature set and runs on most computing platforms including
 Windows, OS X, Linux, and UNIX. Network professionals, security experts,
 developers, and educators around the world use it regularly. It is freely
 available as open source, and is released under the GNU General Public
-License.<p>
+License.
+</p>
 
+<p>
 It is developed and maintained by a global team of protocol experts, and
 it is an example of a
 <a href="http://en.wikipedia.org/wiki/Disruptive_technology">disruptive
 technology</a>.
+</p>
 
+<p>
 Wireshark used to be known as Ethereal&#174;.  See the next question
 for details about the name change.  If you're still using Ethereal, it
 is <a href="http://www.ethereal.com/appnotes/enpa-sa-00024.html">strongly
-recommended that you upgrade to Wireshark</a>.<p>
+recommended that you upgrade to Wireshark</a>.
+</p>
 
+<p>
 For more information, please see the
 <a href="/about.html">About Wireshark</a>
 page.
+</p>
 """)
 
 
 question("What's up with the name change?  Is Wireshark a fork?")
 answer("""
+<p>
 In May of 2006, Gerald Combs (the original author of Ethereal)
 went to work for CACE Technologies (best known for WinPcap).
-Unfortunately, he had to leave the Ethereal trademarks behind.<p>
+Unfortunately, he had to leave the Ethereal trademarks behind.
+</p>
 
+<p>
 This left the project in an awkward position.  The only reasonable way
 to ensure the continued success of the project was to change the name.
-This is how Wireshark was born.<p>
+This is how Wireshark was born.
+</p>
 
+<p>
 Wireshark is almost (but not quite) a fork. Normally a "fork" of an open source
 project results in two names, web sites, development teams, support
 infrastructures, etc. This is the case with Wireshark except for one notable
 exception -- every member of the core development team is now working on
 Wireshark. There has been no active development on Ethereal since the name
 change. Several parts of the Ethereal web site (such as the mailing lists,
-source code repository, and build farm) have gone offline.<p>
+source code repository, and build farm) have gone offline.
+</p>
 
+<p>
 More information on the name change can be found here:
 
 <ul class="item_list">
@@ -272,22 +290,29 @@ More information on the name change can be found here:
   <li><href url="http://trends.newsforge.com/article.pl?sid=06/06/09/1349255&from=rss" name="NewsForge article">
   <li>Many other articles in <href url="bibliography.html" name="our bibliography">
 </ul>
+</p>
 """)
 
 
 question("Where can I get help?")
 answer("""
+<p>
 Community support is available on the wireshark-users mailing list.
 Subscription information and archives for all of Wireshark's mailing
 lists can be found at %s.  An IRC channel dedicated to Wireshark can
-be found at %s.<p>
+be found at %s.
+</p>
 
+<p>
 Self-paced and instructor-led training is available at
 <a href="http://www.wiresharku.com">Wireshark University</a>.  A
-certification program will be announced in Q3 2007.<p>
+certification program will be announced in Q3 2007.
+</p>
 
+<p>
 Commercial support and development services are available
 from <a href="http://www.cacetech.com/">CACE Technologies</a>.
+</p>
 """ % (selflink("http://www.wireshark.org/mailman/listinfo"),
        selflink("irc://irc.freenode.net/wireshark")
        ))
@@ -295,33 +320,43 @@ from <a href="http://www.cacetech.com/">CACE Technologies</a>.
 
 question("What kind of shark is Wireshark?")
 answer("""
+<p>
 <i>carcharodon photoshopia</i>.
+</p>
 """)
 
 
 question("How is Wireshark pronounced, spelled and capitalized?")
 answer("""
+<p>
 Wireshark is pronounced as the word <i>wire</i> followed immediately by
 the word <i>shark</i>.  Exact pronunciation and emphasis may vary
-depending on your locale (e.g. Arkansas).<p>
+depending on your locale (e.g. Arkansas).
+</p>
 
+<p>
 It's spelled with a capital <i>W</i>, followed by a lower-case
 <i>ireshark</i>.  It is not a CamelCase word, i.e., <i>WireShark</i>
 is incorrect.
+</p>
 """)
 
 
 question("How much does Wireshark cost?")
 answer("""
+<p>
 Wireshark is "free software"; you can download it without paying any
 license fee.  The version of Wireshark you download isn't a "demo"
 version, with limitations not present in a "full" version; it
-<em>is</em> the full version.<p>
+<em>is</em> the full version.
+</p>
 
+<p>
 The license under which Wireshark is issued is <a
 href="http://www.gnu.org/licenses/gpl.html">the GNU General Public
 License</a>.  See <a href="http://www.gnu.org/licenses/gpl-faq.html">the
 GNU GPL FAQ</a> for some more information.
+</p>
 """)
 
 
@@ -339,6 +374,7 @@ If you mean "Can I use Wireshark as part of my commercial product?", see
 question("Can I use Wireshark as part of my commercial product?",
 "derived_work_gpl")
 answer("""
+<p>
 As noted, Wireshark is licensed under <a
 href="http://www.gnu.org/licenses/gpl.html">the GNU General Public
 License</a>.  The GPL imposes conditions on your use of GPL'ed code in
@@ -355,12 +391,15 @@ question about modifying a GPLed program and selling it
 commercially</a>, and <a
 href="http://www.gnu.org/licenses/gpl-faq.html#LinkingWithGPL">the
 question about linking GPLed code with other code to make a proprietary
-program</a>.<p>
+program</a>.
+</p>
 
+<p>
 You can combine a GPLed program such as Wireshark and a commercial
 program as long as they communicate "at arm's length", as per <a
 href="http://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem">this
 item in the GPL FAQ</a>.
+</p>
 """)
 
 
@@ -375,10 +414,11 @@ wireshark(1) man page.<p>
 
 question("Are there any plans to support {your favorite protocol}?")
 answer("""
+<p>
 Support for particular protocols is added to Wireshark as a result of
 people contributing that support; no formal plans for adding support for
 particular protocols in particular future releases exist.
-
+</p>
 """)
 
 
@@ -386,15 +426,20 @@ question("""Can Wireshark read capture files from {your favorite network
 analyzer}?""")
 
 answer("""
+<p>
 Support for particular protocols is added to Wireshark as a result of
 people contributing that support; no formal plans for adding support for
-particular protocols in particular future releases exist.<p>
+particular protocols in particular future releases exist.
+</p>
 
+<p>
 If a network analyzer writes out files in a format already supported by
 Wireshark (e.g., in libpcap format), Wireshark may already be able to read
 them, unless the analyzer has added its own proprietary extensions to
-that format.<p>
+that format.
+</p>
 
+<p>
 If a network analyzer writes out files in its own format, or has added
 proprietary extensions to another format, in order to make Wireshark read
 captures from that network analyzer, we would either have to have a
@@ -404,22 +449,27 @@ Wireshark, or would need at least one capture file in that format
 <strong>AND</strong> a detailed textual analysis of the packets in that
 capture file (showing packet time stamps, packet lengths, and the
 top-level packet header) in order to reverse-engineer the file
-format.<p>
+format.
+</p>
 
+<p>
 Note that there is no guarantee that we will be able to reverse-engineer
-a capture file format.<p>
+a capture file format.
+</p>
 
 """)
 
 
 question("What devices can Wireshark use to capture packets?")
 answer("""
+<p>
 Wireshark can read live data from Ethernet, Token-Ring, FDDI, serial (PPP
 and SLIP) (if the OS on which it's running allows Wireshark to do so),
 802.11 wireless LAN (if the OS on which it's running allows Wireshark to
 do so), ATM connections (if the OS on which it's running allows Wireshark
 to do so), and the "any" device supported on Linux by recent versions of
 libpcap.
+</p>
 
 <!--
 See <a href="/media.html">the list of
@@ -432,7 +482,6 @@ send an update to <wireshark:web-mailto>).
 -->
 
 <p>
-
 It can also read a variety of capture file formats, including:
 
 <ul>
@@ -463,31 +512,28 @@ It can also read a variety of capture file formats, including:
 <li> libpcap, tcpdump and various other tools using tcpdump's capture format
 <li> snoop and atmsnoop output
 
-</ul><p>
+</ul>
+</p>
 
+<p>
 so that it can read traces from various network types, as captured by
 other applications or equipment, even if it cannot itself capture on
-those network types.""")
-
-question("""
-Does Wireshark work on Windows Me?
-""")
-
-answer("""
-Yes, but if you want to capture packets, you will need to install the
-latest version of WinPcap, as 2.02 and earlier versions of WinPcap
-didn't support Windows Me.  You should also install the latest version
-of Wireshark as well.
+those network types.
+</p>
 """)
 
 question("""
-Does Wireshark work on Windows XP?
+Does Wireshark work on Windows Vista?
 """)
 
 answer("""
-Yes, but if you want to capture packets, you will need to install the
-latest version of WinPcap, as 2.2 and earlier versions of WinPcap didn't
-support Windows XP.
+<p>
+Yes, but if you want to capture packets, you must make sure npf.sys is loaded.
+You can do this by selecting <i>Start WinPcap service "NPF" at startup</i> in
+the installer or by running <i>sc config npf start= auto</i> as Administrator
+from the command line.  You can also run Wireshark as Administrator, but this
+is discouraged.  See the <a href="http://wiki.wireshark.org/CaptureSetup/CapturePrivileges#windows">CaputrePrivileges</a> page on the wiki for more details.
+</p>
 """)
 
 #################################################################
@@ -498,9 +544,12 @@ section("Downloading Wireshark")
 question("""Why do I get an error when I try to run the Win32 installer?""")
 
 answer("""
+<p>
 The program you used to download it may have downloaded it incorrectly.
-Web browsers sometimes may do this.<p>
+Web browsers and download accelerators sometimes may do this.
+</p>
 
+<p>
 Try downloading it with, for example:
 <ul>
 <li>Wget, for which Windows binaries are available on <a
@@ -512,11 +561,17 @@ interface that uses wget;
 
 <li>WS_FTP from <a href="http://www.ipswitch.com/">Ipswitch</a>,
 
-<li>the <tt>ftp</tt> command that comes with Windows.</ul><p>
+<li>the <tt>ftp</tt> command that comes with Windows.
 
+</ul>
+</p>
+
+<p>
 If you use the <tt>ftp</tt> command, make sure you do the transfer in
 binary mode rather than ASCII mode, by using the <tt>binary</tt> command
-before transferring the file.""")
+before transferring the file.
+</p>
+""")
 
 
 
@@ -529,11 +584,14 @@ question("""I installed the Wireshark RPM (or other package); why did
 it install TShark but not Wireshark?""")
 
 answer("""
+<p>
 Many distributions have separate Wireshark packages, one for non-GUI
 components such as TShark, editcap, dumpcap, etc. and one for the GUI.
 If this is the case on your system, there's probably a separate package
 named <tt>wireshark-gnome</tt> or <tt>wireshark-gtk+</tt>.  Find it and
-install it.""")
+install it.
+</p>
+""")
 
 
 #################################################################
@@ -545,14 +603,19 @@ question("""I have libpcap installed; why did the configure script not
 find pcap.h or bpf.h?""")
 
 answer("""
+<p>
 Are you sure pcap.h and bpf.h are installed?  The official distribution
 of libpcap only installs the libpcap.a library file when "make install"
 is run.  To install pcap.h and bpf.h, you must run "make install-incl".
 If you're running Debian or Redhat, make sure you have the "libpcap-dev"
-or "libpcap-devel" packages installed.<p>
+or "libpcap-devel" packages installed.
+</p>
 
+<p>
 It's also possible that pcap.h and bpf.h have been installed in a strange
-location.  If this is the case, you may have to tweak aclocal.m4.""")
+location.  If this is the case, you may have to tweak aclocal.m4.
+</p>
+""")
 
 
 question("""
@@ -565,12 +628,13 @@ when I try to build Wireshark from SVN or a SVN snapshot?
 """)
 
 answer("""
-
+<p>
 You probably have automake 1.5 installed on your machine (the command
 <kbd>automake --version</kbd> will report the version of automake on
 your machine).  There is a bug in that version of automake that causes
-this problem; upgrade to a later version of automake (1.6 or later).""")
-
+this problem; upgrade to a later version of automake (1.6 or later).
+</p>
+""")
 
 question("""
 Why does the linker fail with a number of "Output line too long." messages
@@ -578,18 +642,22 @@ followed by linker errors when I try to buil Wireshark?
 """)
 
 answer("""
+<p>
 The version of the <tt>sed</tt> command on your system is incapable of
 handling very long lines.  On Solaris, for example,
 <tt>/usr/bin/sed</tt> has a line length limit too low to allow
 <tt>libtool</tt> to work; <tt>/usr/xpg4/bin/sed</tt> can handle it, as
-can GNU <tt>sed</tt> if you have it installed.<p>
+can GNU <tt>sed</tt> if you have it installed.
+</p>
 
+<p>
 On Solaris, changing your command search path to search
 <tt>/usr/xpg4/bin</tt> before <tt>/usr/bin</tt> should make the problem
 go away; on any platform on which you have this problem, installing GNU
 <tt>sed</tt> and changing your command path to search the directory in
 which it is installed before searching the directory with the version of
 <tt>sed</tt> that came with the OS should make the problem go away.
+</p>
 """)
 
 question("""
@@ -598,6 +666,7 @@ complaining that <tt>plugin_list</tt> is undefined?
 """)
 
 answer("""
+<p>
 This appears to be due to a problem with some versions of the GTK+ and
 GLib packages from www.sunfreeware.org; un-install those packages, and
 try getting the 1.2.10 versions from that site, or the versions from <a
@@ -609,6 +678,7 @@ site</a>.  Then re-run the configuration script, and try rebuilding
 Wireshark.  (If you get the 1.2.10 versions from www.sunfreeware.org, and
 the problem persists, un-install them and try installing one of the
 other versions mentioned.)
+</p>
 """)
 
 question("""
@@ -617,7 +687,7 @@ of conflicts between <tt>winsock.h</tt> and <tt>winsock2.h</tt>?
 """)
 
 answer("""
-
+<p>
 As of Wireshark 0.9.5, you must install WinPcap 2.3 or later, and the
 corresponding version of the developer's pack, in order to be able to
 compile Wireshark; it will not compile with older versions of the
@@ -627,10 +697,14 @@ uses <tt>winsock2.h</tt>, but pre-2.3 versions of the WinPcap
 developer's packet use <tt>winsock.h</tt>.  (2.3 uses
 <tt>winsock2.h</tt>, so if Wireshark were to use <tt>winsock.h</tt>, it
 would not be able to build with current versions of the WinPcap
-developer's pack.)<p>
+developer's pack.)
+</p>
 
+<p>
 Note that the installed version of the developer's pack should be the
-same version as the version of WinPcap you have installed.""")
+same version as the version of WinPcap you have installed.
+</p>
+""")
 
 #################################################################
 section("Starting Wireshark")
@@ -641,6 +715,7 @@ question("""Why does Wireshark crash with a Bus Error when I try to run
 it on Solaris 8?""")
 
 answer("""
+<p>
 Some versions of the GTK+ library from www.sunfreeware.org appear to be
 buggy, causing Wireshark to drop core with a Bus Error.  Un-install those
 packages, and try getting the 1.2.10 version from that site, or the
@@ -651,49 +726,40 @@ or build it from source from <a href="http://www.gtk.org/">the GTK Web
 site</a>.  Update the GLib library to the 1.2.10 version, from the same
 source, as well.  (If you get the 1.2.10 versions from
 www.sunfreeware.org, and the problem persists, un-install them and try
-installing one of the other versions mentioned.)<p>
+installing one of the other versions mentioned.)
+</p>
 
+<p>
 Similar problems may exist with older versions of GTK+ for earlier
-versions of Solaris.""")
+versions of Solaris.
+</p>
+""")
 
 question("""When I run Wireshark on Windows NT, why does it die with a Dr.
 Watson error, reporting an "Integer division by zero" exception, when I
 start it?""")
 
-answer("""In at least some case, this appears to be due to using the
+answer("""
+<p>
+In at least some case, this appears to be due to using the
 default VGA driver; if that's not the correct driver for your video
 card, try running the correct driver for your video card.
+</p>
 """)
 
 question("""When I try to run Wireshark, why does it complain about
 <tt>sprint_realloc_objid</tt> being undefined?""")
 
 answer("""
+<p>
 Wireshark can only be linked with version 4.2.2 or later of UCD SNMP.
 Your version of Wireshark was dynamically linked with such a version of
 UCD SNMP; however, you have an older version of UCD SNMP installed,
 which means that when Wireshark is run, it tries to link to the older
 version, and fails.  You will have to replace that version of UCD SNMP
-with version 4.2.2 or a later version.""")
-
-question("""When I try to run Wireshark on Windows, why does it fail to
-run with a complaint that it can't find <tt>packet.dll</tt>?""")
-
-answer("""
-In older versions of Wireshark, there were two binary distributions
-available for Windows, one that supported capturing packets, and one
-that didn't.  The version that supported capturing packets required that
-you install the WinPcap driver; if you didn't install it, it would fail
-to run because it couldn't find <tt>packet.dll</tt>.<p>
-
-The current version of Wireshark has only one binary distribution for
-Windows; that version will check whether WinPcap is installed and, if
-it's not, will disable support for packet capture.<p>
-
-The WinPcap driver and libraries can be downloaded from <a
-href="http://www.winpcap.org/">the WinPcap Web site</a> or
-<a href="http://www.mirrors.wiretapped.net/security/packet-capture/winpcap/">
-the Wiretapped.net mirror of the WinPcap site</a>.""")
+with version 4.2.2 or a later version.
+</p>
+""")
 
 question("""
 I've installed Wireshark from Fink on Mac OS X; why is it very slow to
@@ -701,22 +767,28 @@ start up?
 """)
 
 answer("""
+<p>
 When an application is installed on OS X, prior to 10.4, it is usually
 "prebound" to speed up launching the application.  (That's what the
 "Optimizing" phase of installation is.)
+</p>
 
+<p>
 Fink normally performs prebinding automatically when you install a
 package. However, in some rare cases, for whatever reason the prebinding
 caches get corrupt, and then not only does prebinding fail, but startup
 actually becomes much slower, because the system tries in vain to
 perform prebinding "on the fly" as you launch the application. This
 fails, causing sometimes huge delays.
+</p>
 
+<p>
 To fix the prebinding caches, run the command
 
 <pre>
 	sudo /sw/var/lib/fink/prebound/update-package-prebinding.pl -f
 </pre>
+</p>
 """)
 
 #################################################################
@@ -730,6 +802,7 @@ does my machine crash or reset itself?
 """)
 
 answer("""
+<p>
 This is almost certainly a problem with one or more of:
 
 <ul>
@@ -750,6 +823,7 @@ some other UNIX-flavored OS, you should report the problem to the
 company or organization that produces the OS (in the case of a Linux
 distribution, report the problem to whoever produces the distribution).
 </ul>
+</p>
 """)
 
 question("""
@@ -758,11 +832,13 @@ Why does my machine crash or reset itself when I select "Start" from the
 """)
 
 answer("""
+<p>
 Both of those operations cause Wireshark to try to build a list of the
 interfaces that it can open; it does so by getting a list of interfaces
 and trying to open them.  There is probably an OS, driver, or, for
 Windows, WinPcap bug that causes the system to crash when this happens;
 see the previous question.
+</p>
 """)
 
 #################################################################
@@ -775,22 +851,29 @@ packets to and from my machine, or not see all the traffic I'm expecting
 to see from or to the machine I'm trying to monitor?""", "promiscsniff")
 
 answer("""
+<p>
 This might be because the interface on which you're capturing is plugged
 into an Ethernet or Token Ring switch; on a switched network, unicast
 traffic between two ports will not necessarily appear on other ports -
-only broadcast and multicast traffic will be sent to all ports.<p>
+only broadcast and multicast traffic will be sent to all ports.
+</p>
 
+<p>
 Note that even if your machine is plugged into a hub, the "hub" may be
-a switched hub, in which case you're still on a switched network.<p>
+a switched hub, in which case you're still on a switched network.
+</p>
 
+<p>
 Note also that on the Linksys Web site, they say that their
 auto-sensing hubs "broadcast the 10Mb packets to the port that operate
 at 10Mb only and broadcast the 100Mb packets to the ports that operate
 at 100Mb only", which would indicate that if you sniff on a 10Mb port,
 you will not see traffic coming sent to a 100Mb port, and <i>vice
 versa</i>.  This problem has also been reported for Netgear dual-speed
-hubs, and may exist for other "auto-sensing" or "dual-speed" hubs.<p>
+hubs, and may exist for other "auto-sensing" or "dual-speed" hubs.
+</p>
 
+<p>
 Some switches have the ability to replicate all traffic on all ports to
 a single port so that you can plug your analyzer into that single port to
 sniff all traffic.  You would have to check the documentation for the
@@ -800,8 +883,9 @@ reference page</a> on <a href="http://wiki.wireshark.org/">the Wireshark
 Wiki</a> for information on some switches.  (Note that it's a Wiki, so
 you can update or fix that information, or add additional information on
 those switches or information on new switches, yourself.)
-<p>
+</p>
 
+<p>
 Note also that many firewall/NAT boxes have a switch built into them;
 this includes many of the "cable/DSL router" boxes.  If you have a box
 of that sort, that has a switch with some number of Ethernet ports into
@@ -811,8 +895,10 @@ between the machines on your network and the Internet by plugging
 the Ethernet port on the router going to the modem, the Ethernet port on
 the modem, and the machine on which you're running Wireshark into a hub
 (make sure it's not a switching hub, and that, if it's a dual-speed hub,
-all three of those ports are running at the same speed.<p>
+all three of those ports are running at the same speed.
+</p>
 
+<p>
 If your machine is <em>not</em> plugged into a switched network or a
 dual-speed hub, or it is plugged into a switched network but the port is
 set up to have all traffic replicated to it, the problem might be that
@@ -835,25 +921,33 @@ the "Capture Options" dialog box, and TShark will try to put the
 interface on which it's capturing into promiscuous mode unless the
 <tt>-p</tt> option was specified.  However, some network interfaces
 don't support promiscuous mode, and some OSes might not allow interfaces
-to be put into promiscuous mode.<p>
+to be put into promiscuous mode.
+</p>
 
+<p>
 If the interface is not running in promiscuous mode, it won't see any
 traffic that isn't intended to be seen by your machine.  It
 <strong>will</strong> see broadcast packets, and multicast packets sent
-to a multicast MAC address the interface is set up to receive.<p>
+to a multicast MAC address the interface is set up to receive.
+</p>
 
+<p>
 You should ask the vendor of your network interface whether it supports
 promiscuous mode.  If it does, you should ask whoever supplied the
 driver for the interface (the vendor, or the supplier of the OS you're
 running on your machine) whether it supports promiscuous mode with that
-network interface.<p>
+network interface.
+</p>
 
+<p>
 In the case of token ring interfaces, the drivers for some of them, on
 Windows, may require you to enable promiscuous mode in order to capture
 in promiscuous mode.  See <a
 href="http://wiki.wireshark.org/CaptureSetup/TokenRing">the Wireshark
-Wiki item on Token Ring capturing</a> for details.<p>
+Wiki item on Token Ring capturing</a> for details.
+</p>
 
+<p>
 In the case of wireless LAN interfaces, it appears that, when those
 interfaces are promiscuously sniffing, they're running in a
 significantly different mode from the mode that they run in when they're
@@ -861,13 +955,16 @@ just acting as network interfaces (to the extent that it would be a
 significant effor for those drivers to support for promiscuously
 sniffing <em>and</em> acting as regular network interfaces at the same
 time), so it may be that Windows drivers for those interfaces don't
-support promiscuous mode.""")
+support promiscuous mode.
+</p>
+""")
 
 question("""When I capture with Wireshark, why can't I see any TCP
 packets other than packets to and from my machine, even though another
 analyzer on the network sees those packets?""")
 
 answer("""
+<p>
 You're probably not seeing <em>any</em> packets other than unicast
 packets to or from your machine, and broadcast and multicast packets; a
 switch will normally send to a port only unicast traffic sent to the MAC
@@ -876,59 +973,80 @@ traffic - it won't send to that port unicast traffic sent to a MAC
 address for some other interface - and a network interface not in
 promiscuous mode will receive only unicast traffic sent to the MAC
 address for that interface, broadcast traffic, and multicast traffic
-sent to a multicast MAC address the interface is set up to receive.<p>
+sent to a multicast MAC address the interface is set up to receive.
+</p>
 
+<p>
 TCP doesn't use broadcast or multicast, so you will only see your own
 TCP traffic, but UDP services may use broadcast or multicast so you'll
 see some UDP traffic - however, this is not a problem with TCP traffic,
 it's a problem with unicast traffic, as you also won't see all UDP
-traffic between other machines.<p>
+traffic between other machines.
+</p>
 
+<p>
 I.e., this is probably <a href="#promiscsniff">the same question
-as this earlier one</a>; see the response to that question.""")
+as this earlier one</a>; see the response to that question.
+</p>
+""")
 
 question("""Why am I only seeing ARP packets when I try to capture
 traffic?""")
 
 answer("""
+<p>
 You're probably on a switched network, and running Wireshark on a machine
 that's not sending traffic to the switch and not being sent any traffic
 from other machines on the switch.  ARP packets are often broadcast
-packets, which are sent to all switch ports.<p>
+packets, which are sent to all switch ports.
+</p>
 
+<p>
 I.e., this is probably <a href="#promiscsniff">the same question
-as this earlier one</a>; see the response to that question.""")
+as this earlier one</a>; see the response to that question.
+</p>
+""")
 
 question("""
 Why am I not seeing any traffic when I try to capture traffic?""")
 
 answer("""
+<p>
 Is the machine running Wireshark sending out any traffic on the network
 interface on which you're capturing, or receiving any traffic on that
 network, or is there any broadcast traffic on the network or multicast
 traffic to a multicast group to which the machine running Wireshark
-belongs?<p>
+belongs?
+</p>
 
+<p>
 If not, this may just be a problem with promiscuous sniffing, either due
 to running on a switched network or a dual-speed hub, or due to problems
 with the interface not supporting promiscuous mode; see the response to
-<a href="#promiscsniff">this earlier question</a>.<p>
+<a href="#promiscsniff">this earlier question</a>.
+</p>
 
+<p>
 Otherwise, on Windows, see the response to <a href="#capprobwin">this
 question</a> and, on a UNIX-flavored OS, see the response to <a
-href="#capprobunix">this question</a>.""")
+href="#capprobunix">this question</a>.
+</p>
+""")
 
 question("""
 Can Wireshark capture on (my T1/E1 line, SS7 links, etc.)?
 """)
 
 answer("""
+<p>
 Wireshark can only capture on devices supported by libpcap/WinPcap.  On
 most OSes, only devices that can act as network interfaces of the type
 that support IP are supported as capture devices for libpcap/WinPcap,
 although the device doesn't necessarily have to be running as an IP
-interface in order to support traffic capture.<p>
+interface in order to support traffic capture.
+</p>
 
+<p>
 On Linux and FreeBSD, libpcap 0.8 and later support the API for <a
 href="http://www.endace.com/products.htm">Endace Measurement Systems'
 DAG cards</a>, so that a system with one of those cards, and its driver
@@ -938,18 +1056,24 @@ Wireshark built with that version of libpcap, or a dynamically-linked
 version of Wireshark and a shared libpcap library with DAG support, in
 order to do so with Wireshark.  You should ask Endace whether that could
 be used to capture traffic on, for example, your T1/E1 link.
+</p>
 
+<p>
 See <a href="http://wiki.wireshark.org/CaptureSetup/SS7">the SS7 capture
 setup page</a> on <a href="http://wiki.wireshark.org/">the Wireshark
 Wiki</a> for current information on capturing SS7 traffic on TDM
 links.
+</p>
 """)
 
 question("""How do I put an interface into promiscuous mode?""")
 
 answer("""
-By not disabling promiscuous mode when running Wireshark or TShark.<p>
+<p>
+By not disabling promiscuous mode when running Wireshark or TShark.
+</p>
 
+<p>
 Note, however, that:
 <ul>
 <li>the form of promiscuous mode that libpcap (the library that
@@ -968,30 +1092,41 @@ question</a> for more information on that.
 </ul>
 
 I.e., this is probably <a href="#promiscsniff">the same question
-as this earlier one</a>; see the response to that question.""")
+as this earlier one</a>; see the response to that question.
+</p>
+""")
 
 question("""
 I can set a display filter just fine; why don't capture filters work?
 """)
 
 answer("""
+<p>
 Capture filters currently use a different syntax than display filters.  Here's
 the corresponding section from the
 <a href="/docs/man-pages/wireshark.html">wireshark(1)</a>
- man page:<p>
+ man page:
+</p>
 
+<p>
 "Display filters in Wireshark are very powerful; more fields are filterable
 in Wireshark than in other protocol analyzers, and the syntax you can
 use to create your filters is richer. As Wireshark progresses, expect
-more and more protocol fields to be allowed in display filters.<p>
+more and more protocol fields to be allowed in display filters.
+</p>
 
+<p>
 Packet capturing is performed with the pcap library. The capture filter
 syntax follows the rules of the pcap library. This syntax is different
-from the display filter syntax."<p>
+from the display filter syntax."
+</p>
 
+<p>
 The capture filter syntax used by libpcap can be found in the
 <a href="tcpdump.8.html">tcpdump(8)</a>
-man page.""")
+man page.
+</p>
+""")
 
 
 question("""I'm entering valid capture filters; why do I still get
