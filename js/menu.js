@@ -1,26 +1,24 @@
 //Chrome Drop Down Menu v2.01- Author: Dynamic Drive (http://www.dynamicdrive.com)
 //Last updated: November 14th 06- added iframe shim technique
 
+var cssdropdown={
+disappeardelay: 250, //set delay in miliseconds before menu disappears onmouseout
+disablemenuclick: false, //when user clicks on a menu item with a drop down menu, disable menu item's link?
+enableswipe: 1, //enable swipe effect? 1 for yes, 0 for no
+enableiframeshim: 1, //enable "iframe shim" technique to get drop down menus to correctly appear on top of controls such as form objects in IE5.5/IE6? 1 for yes, 0 for no
 
-var cssdropdown= {
-    disappeardelay: 250, //set delay in miliseconds before menu disappears onmouseout
-    disablemenuclick: true, //when user clicks on a menu item with a drop down menu, disable menu item's link?
-    enableswipe: 1, //enable swipe effect? 1 for yes, 0 for no
-    enableiframeshim: 1, //enable "iframe shim" technique to get drop down menus to correctly appear on top of controls such as form objects in IE5.5/IE6? 1 for yes, 0 for no
+//No need to edit beyond here////////////////////////
+dropmenuobj: null, ie: document.all, firefox: document.getElementById&&!document.all, swipetimer: undefined, bottomclip:0,
 
-    //No need to edit beyond here////////////////////////
-    dropmenuobj: null, ie: document.all, firefox: document.getElementById&&!document.all, swipetimer: undefined, bottomclip:0,
-
-    getposOffset:function(what, offsettype){
-        var topAdjustment = 3; // Amount to shift the menu.
-        var totaloffset=(offsettype=="left")? what.offsetLeft : what.offsetTop;
-        var parentEl=what.offsetParent;
-        while (parentEl!=null){
-            totaloffset=(offsettype=="left")? totaloffset+parentEl.offsetLeft : totaloffset+parentEl.offsetTop;
-            parentEl=parentEl.offsetParent + topAdjustment;
-        }
-        return totaloffset;
-    },
+getposOffset:function(what, offsettype){
+var totaloffset=(offsettype=="left")? what.offsetLeft : what.offsetTop;
+var parentEl=what.offsetParent;
+while (parentEl!=null){
+totaloffset=(offsettype=="left")? totaloffset+parentEl.offsetLeft : totaloffset+parentEl.offsetTop;
+parentEl=parentEl.offsetParent;
+}
+return totaloffset;
+},
 
 swipeeffect:function(){
 if (this.bottomclip<parseInt(this.dropmenuobj.offsetHeight)){
