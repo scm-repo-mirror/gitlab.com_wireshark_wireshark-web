@@ -1133,34 +1133,46 @@ question("""I'm entering valid capture filters; why do I still get
 "parse error" errors?""")
 
 answer("""
+<p>
 There is a bug in some versions of libpcap/WinPcap that cause it to
 report parse errors even for valid expressions if a previous filter
-expression was invalid and got a parse error.<p>
+expression was invalid and got a parse error.
+</p>
 
+<p>
 Try exiting and restarting Wireshark; if you are using a version of
 libpcap/WinPcap with this bug, this will "erase" its memory of the
 previous parse error.  If the capture filter that got the "parse error"
 now works, the earlier error with that filter was probably due to this
-bug.<p>
+bug.
+</p>
 
+<p>
 The bug was fixed in libpcap 0.6; 0.4[.x] and 0.5[.x] versions of
-libpcap have this bug, but 0.6[.x] and later versions don't.<p>
+libpcap have this bug, but 0.6[.x] and later versions don't.
+</p>
 
+<p>
 Versions of WinPcap prior to 2.3 are based on pre-0.6 versions of
 libpcap, and have this bug; WinPcap 2.3 is based on libpcap 0.6.2, and
-doesn't have this bug.<p>
+doesn't have this bug.
+</p>
 
+<p>
 If you are running Wireshark on a UNIX-flavored platform, run "wireshark
 -v", or select "About Wireshark..." from the "Help" menu in Wireshark, to
 see what version of libpcap it's using.  If it's not 0.6 or later, you
 will need either to upgrade your OS to get a later version of libpcap,
 or will need to build and install a later version of libpcap from <a
 href="http://www.tcpdump.org/">the tcpdump.org Web site</a> and then
-recompile Wireshark from source with that later version of libpcap.<p>
+recompile Wireshark from source with that later version of libpcap.
+</p>
 
+<p>
 If you are running Wireshark on Windows with a pre-2.3 version of
 WinPcap, you will need to un-install WinPcap and then download and
 install WinPcap 2.3.
+</p>
 """)
 
 question("""
@@ -1168,13 +1180,16 @@ How can I capture packets with CRC errors?
 """)
 
 answer("""
+<p>
 Wireshark can capture only the packets that the packet capture library -
 libpcap on UNIX-flavored OSes, and the WinPcap port to Windows of libpcap
 on Windows - can capture, and libpcap/WinPcap can capture only the
 packets that the OS's raw packet capture mechanism (or the WinPcap
 driver, and the underlying OS networking code and network interface
-drivers, on Windows) will allow it to capture.<p>
+drivers, on Windows) will allow it to capture.
+</p>
 
+<p>
 Unless the OS always supplies packets with errors such as invalid CRCs
 to the raw packet capture mechanism, or can be configured to do so,
 invalid CRCs to the raw packet capture mechanism, Wireshark - and other
@@ -1183,15 +1198,19 @@ those packets.  You will have to determine whether your OS needs to be
 so configured and, if so, can be so configured, configure it if
 necessary and possible, and make whatever changes to libpcap and the
 packet capture program you're using are necessary, if any, to support
-capturing those packets.<p>
+capturing those packets.
+</p>
 
+<p>
 Most OSes probably do <strong>not</strong> support capturing packets
 with invalid CRCs on Ethernet, and probably do not support it on most
 other link-layer types.  Some drivers on some OSes do support it, such
 as some Ethernet drivers on FreeBSD; in those OSes, you might always get
 those packets, or you might only get them if you capture in promiscuous
-mode (you'd have to determine which is the case).<p>
+mode (you'd have to determine which is the case).
+</p>
 
+<p>
 Note that libpcap does not currently supply to programs that use it an
 indication of whether the packet's CRC was invalid (because the drivers
 themselves do not supply that information to the raw packet capture
@@ -1199,6 +1218,7 @@ mechanism); therefore, Wireshark will not indicate which packets had CRC
 errors unless the FCS was captured (see the next question) and you're
 using Wireshark 0.9.15 and later, in which case Wireshark will check the
 CRC and indicate whether it's correct or not.
+</p>
 """)
 
 question("""
