@@ -34,7 +34,8 @@ SUBDIRS=\
 	tools		\
 	templates	\
 	university	\
-	docs/dfref	\
+
+#	docs/dfref	\
 
 RSYNC_DIRS=\
 	docroot		\
