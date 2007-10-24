@@ -495,8 +495,6 @@ It can also read a variety of capture file formats, including:
 
 </ul>
 
-<br />
-
 so that it can read traces from various network types, as captured by
 other applications or equipment, even if it cannot itself capture on
 those network types.
@@ -541,8 +539,6 @@ interface that uses wget;
 <li>the <tt>ftp</tt> command that comes with Windows.
 
 </ul>
-
-<br />
 
 If you use the <tt>ftp</tt> command, make sure you do the transfer in
 binary mode rather than ASCII mode, by using the <tt>binary</tt> command
@@ -1241,8 +1237,6 @@ probably does one or more of:
 <li>on UNIX systems, a lookup using NIS;
 <li>on Windows systems, a NetBIOS-over-TCP query.
 </ul>
-
-<br />
 
 If a DNS server that's used in an address lookup is not responding, the
 lookup will fail, but will only fail after a timeout while the system
