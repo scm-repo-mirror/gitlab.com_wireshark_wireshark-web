@@ -363,6 +363,7 @@ If you mean "Can I use Wireshark as part of my commercial product?", see
 
 question("Can I use Wireshark as part of my commercial product?",
 "derived_work_gpl")
+
 answer("""
 As noted, Wireshark is licensed under <a
 href="http://www.gnu.org/licenses/gpl.html">the GNU General Public
@@ -388,7 +389,7 @@ You can combine a GPLed program such as Wireshark and a commercial
 program as long as they communicate "at arm's length", as per <a
 href="http://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem">this
 item in the GPL FAQ</a>.
-"""
+""")
 
 question("What protocols are currently supported?")
 answer("""
