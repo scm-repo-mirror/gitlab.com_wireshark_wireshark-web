@@ -332,7 +332,7 @@ is incorrect.
 """)
 
 
-question("How much does Wireshark cost?", "wiresharkisfree")
+question("How much does Wireshark cost?", "but_thats_not_all")
 answer("""
 Wireshark is "free software"; you can download it without paying any
 license fee.  The version of Wireshark you download isn't a "demo"
