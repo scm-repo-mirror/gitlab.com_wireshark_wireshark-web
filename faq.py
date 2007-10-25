@@ -527,11 +527,10 @@ Web browsers and download accelerators sometimes may do this.
 
 Try downloading it with, for example:
 <ul>
-<li>Wget, for which Windows binaries are available on <a
-href="ftp://sunsite.dk/projects/wget/windows/">the SunSITE FTP server at
-sunsite.tk</a> or <a href="http://space.tin.it/computer/hherold/">Heiko
-Herold's windows wget spot</a> -
-<a href="http://www.jensroesner.de/wgetgui/">wGetGUI</a> offers a GUI
+<li>Wget, for which Windows binaries are available from <a
+href="http://www.christopherlewis.com/WGet/WGetFiles.htm">Christopher Lewis</a>
+or
+<a href="http://www.jensroesner.de/wgetgui/">wGetGUI</a>, which offers a GUI
 interface that uses wget;
 
 <li>WS_FTP from <a href="http://www.ipswitch.com/">Ipswitch</a>,
