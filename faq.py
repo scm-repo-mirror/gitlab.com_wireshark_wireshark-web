@@ -459,7 +459,7 @@ in there say "Unknown", which doesn't mean "Wireshark can't capture on
 them", it means "we don't know whether it can capture on them"; we
 expect that it will be able to capture on many of them, but we haven't
 tried it ourselves - if you try one of those types and it works, please
-send an update to <wireshark:web-mailto>).
+update the wiki page accordingly.
 
 <br />
 
