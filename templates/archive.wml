@@ -151,6 +151,40 @@ date
 <wireshark:page-footer>
 </tidxpgend>
 
+<!-- Remove button decorations. -->
+
+<prevbutton chop>
+<a href="$MSG(PREV)$">Date Prev</a>
+</prevbutton>
+
+<prevbuttonia chop>
+<span>Date Prev</span>
+</prevbuttonia>
+
+<nextbutton chop>
+<a href="$MSG(NEXT)$">Date Next</a>
+</nextbutton>
+
+<nextbuttonia chop>
+<span>Date Next</span>
+</nextbuttonia>
+
+<tprevbutton chop>
+<a href="$MSG(TPREV)$">Thread Prev</a>
+</tprevbutton>
+
+<tprevbuttonia chop>
+<span>Thread Prev</span>
+</tprevbuttonia>
+
+<tnextbutton chop>
+<a href="$MSG(TNEXT)$">Thread Next</a>
+</tnextbutton>
+
+<tnextbuttonia chop>
+<span>Thread Next</span>
+</tnextbuttonia>
+
 <msgpgbegin>
 <wireshark:page-header page-title="$WS_CAPNAME$: $SUBJECTNA:100$" rss-title="$WS_CAPNAME$" rss-url="http://www.wireshark.org/lists/$WS_LISTNAME$.rss">
 <wireshark:top-navbar>
@@ -169,10 +203,12 @@ date
         <a href="..">Other Months</a>
         <a href="/lists/">All Mailing Lists</a>
       </div>
-  $BUTTON(PREV)$ |
-  $BUTTON(NEXT)$ |
-  $BUTTON(TPREV)$ |
-  $BUTTON(TNEXT)$
+      <div class="listmenu">
+        $BUTTON(PREV)$
+        $BUTTON(NEXT)$
+        $BUTTON(TPREV)$
+        $BUTTON(TNEXT)$
+      </div>
 </toplinks>
 
 <subjectheader>
@@ -208,6 +244,8 @@ date
 </msgbodyend>
 
 <msgpgend>
+</div>
+
 </div>
 
 </div>
