@@ -111,7 +111,9 @@ def print_article(art_file, out_type='ain'):
 
 <span class="news_date">%(date)s</span>
 
+<p>
 %(article)s
+</p>
 
 </div>
 
