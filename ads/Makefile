@@ -3,6 +3,10 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/ads
 INC_FILES=\
 	airpcap-qa160x600.inc	\
 	airpcap-qa728x90.inc	\
+	banner.v01.png		\
+	banner.v02.png		\
+	banner.v03.png		\
+	banner.v04.png		\
 	tnt-random160x600.inc	\
 	tnt-random728x90.inc	\
 	stop-hopping160x600.inc	\
