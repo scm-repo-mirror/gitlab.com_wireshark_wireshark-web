@@ -231,7 +231,7 @@ rich and powerful feature set and runs on most computing platforms including
 Windows, OS X, Linux, and UNIX. Network professionals, security experts,
 developers, and educators around the world use it regularly. It is freely
 available as open source, and is released under the GNU General Public
-License.
+License version 2.
 
 <br />
 
