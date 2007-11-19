@@ -1698,7 +1698,7 @@ be able to capture on that device.
 
 On Solaris, note that libpcap 0.6.2 and earlier didn't support Token
 Ring interfaces; the current version, 0.7.2, does support Token Ring,
-and the current version of Wireshark works with libcap 0.7.2 and later.
+and the current version of Wireshark works with libpcap 0.7.2 and later.
 
 <br />
 
