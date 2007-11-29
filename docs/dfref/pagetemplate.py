@@ -58,6 +58,13 @@ index_entry = '''
 </div>
 '''
 
+index_nolink_entry = '''
+<div style="text-indent: 12px;">
+  %(proto_name)s: %(proto_descr)s
+  (%(proto_versions)s, %(num_fields)s field%(plurality)s)
+</div>
+'''
+
 index_section_end = '''
 '''
 

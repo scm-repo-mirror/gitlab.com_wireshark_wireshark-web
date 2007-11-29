@@ -192,6 +192,9 @@ class protocol:
             vals['field_versions'] = version_span(self.fields[field].versions)
         return vals
 
+    def has_fields(self):
+        return len(self.fields) > 0
+
 
 class field:
     '''
@@ -289,8 +292,15 @@ def main():
             initial = pk[0]
             index_f.write(pagetemplate.index_section_begin %
                 protocols[pk].get_values())
-        index_f.write(pagetemplate.index_entry % protocols[pk].get_values())
+        if protocols[pk].has_fields():
+            index_f.write(pagetemplate.index_entry % protocols[pk].get_values())
+        else:
+            index_f.write(pagetemplate.index_nolink_entry % protocols[pk].get_values())
         make_f.write('\\\n\t' + protocols[pk].path() + '\t')
+
+        if not protocols[pk].has_fields():
+            continue
+
         proto_f = open(protocols[pk].path('wml'), 'w')
         proto_f.write(pagetemplate.proto_page_header %
             protocols[pk].get_values())
