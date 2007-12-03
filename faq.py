@@ -395,7 +395,7 @@ question("What protocols are currently supported?")
 answer("""
 There are currently hundreds of supported
 protocols and media.  Details can be found in the
-wireshark(1) man page.
+<a href="/docs/man-pages/wireshark.html">wireshark(1)</a> man page.
 """)
 
 
