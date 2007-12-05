@@ -1057,7 +1057,7 @@ from the display filter syntax."
 <br />
 
 The capture filter syntax used by libpcap can be found in the
-<a href="tcpdump.8.html">tcpdump(8)</a>
+<a href="http://www.tcpdump.org/tcpdump_man.html">tcpdump(8)</a>
 man page.
 """)
 

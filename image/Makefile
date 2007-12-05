@@ -43,6 +43,7 @@ IMAGE_FILES=\
 	rrect-bottom.png	\
 	rrect-top.png		\
 	sharkfest08.sm.gif	\
+	sharkfest08.sm.png	\
 	snapfiles_freedlbut.gif	\
 	softpedia_award.gif	\
 	softpedia_award_2.gif	\
