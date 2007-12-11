@@ -42,6 +42,7 @@ IMAGE_FILES=\
 	products.png		\
 	rrect-bottom.png	\
 	rrect-top.png		\
+	sharkfest08.banner.jpg	\
 	sharkfest08.sm.gif	\
 	sharkfest08.sm.png	\
 	snapfiles_freedlbut.gif	\
