@@ -15,6 +15,7 @@ function fillDownloads() {
 
     var exe_url = locations[0]['url'] + '/wireshark-setup-<wireshark:stable-version-win32>.exe';
     var u3p_url = locations[0]['url'] + '/wireshark-<wireshark:stable-version>.u3p';
+    var paf_url = locations[0]['url'] + '/WiresharkPortable-<wireshark:stable-version>.paf.exe';
     var loc_name = locations[0]['name'];
 
     // Download link on front page
@@ -46,6 +47,13 @@ function fillDownloads() {
     var el = document.getElementById('fill_dl_winu3p');
     if (el) {
         el.href = u3p_url;
+        el.innerHTML = loc_name;
+    }
+
+    // Windows paf on download page
+    var el = document.getElementById('fill_dl_winpaf');
+    if (el) {
+        el.href = paf_url;
         el.innerHTML = loc_name;
     }
 
