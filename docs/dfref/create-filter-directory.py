@@ -296,10 +296,11 @@ def main():
             index_f.write(pagetemplate.index_entry % protocols[pk].get_values())
         else:
             index_f.write(pagetemplate.index_nolink_entry % protocols[pk].get_values())
-        make_f.write('\\\n\t' + protocols[pk].path() + '\t')
 
         if not protocols[pk].has_fields():
             continue
+
+        make_f.write('\\\n\t' + protocols[pk].path() + '\t')
 
         proto_f = open(protocols[pk].path('wml'), 'w')
         proto_f.write(pagetemplate.proto_page_header %
