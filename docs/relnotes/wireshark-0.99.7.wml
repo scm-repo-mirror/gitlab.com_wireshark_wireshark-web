@@ -6,7 +6,7 @@
 
 <wireshark:right-column-start>
 
-<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id720650"></a>Wireshark 0.99.7 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id720685">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id721050">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id721161">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id721174">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id721183">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id721214">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
+<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id720650"></a>Wireshark 0.99.7 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id720685">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id721215">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id721326">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id721340">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id721349">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id721380">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
       Wireshark is the world's most popular network protocol analyzer.  It
       is used for troubleshooting, analysis, development, and education.
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatsNew"></a>What's New</h2></div></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720685"></a>Bug Fixes</h3></div></div></div><p>
@@ -91,6 +91,44 @@
             
           </p><p>Versions affected: 0.8.16 to 0.99.6</p><p>
             
+          </p></li><li><p>
+            The IPv6 dissector could loop excessively.
+            
+            
+          </p><p>Versions affected: 0.99.6</p><p>
+            
+          </p></li><li><p>
+            The USB dissector could loop excessively or crash.
+            
+            
+            
+            
+          </p><p>Versions affected: 0.99.6</p><p>
+            
+          </p></li><li><p>
+            The SMB dissector could crash.
+            
+            
+          </p><p>Versions affected: 0.99.6</p><p>
+            
+          </p></li><li><p>
+            The RPL dissector could go into an infinite loop.
+            
+            
+          </p><p>Versions affected: 0.9.8 to 0.99.6</p><p>
+            
+          </p></li><li><p>
+            The WiMAX dissector could crash due to unaligned access on some
+            platforms.
+            
+            
+          </p><p>Versions affected: 0.99.6</p><p>
+            
+          </p></li><li><p>
+            The CIP dissector could attempt to allocate a huge amount of memory and crash.
+            
+          </p><p>Versions affected: 0.9.14 to 0.99.6</p><p>
+            
           </p></li></ul></div><p>
 
     </p><p>
@@ -98,12 +136,15 @@
     The following bugs have been fixed:
 
       </p><div class="itemizedlist"><ul type="disc"><li><p>
-            Wireshark could crash while editing a coloring rule.
+            Handling of non-ASCII file names and paths has been improved.
+        </p></li><li><p>
+            Wireshark could crash while editing a coloring rule or a UAT
+            table.
         </p></li><li><p>
             The display filter code could crash while bitwise ANDing an IPv4 address.
         </p></li></ul></div><p>
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721050"></a>New and Updated Features</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721215"></a>New and Updated Features</h3></div></div></div><p>
       The following features are new (or have been significantly updated)
       since the last release:
 
@@ -134,7 +175,7 @@
             Optimizations have been applied in some places to make Wireshark start up and run faster.
           </p></li></ul></div><p>
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721161"></a>New Protocol Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721326"></a>New Protocol Support</h3></div></div></div><p>
 
 ANSI TCAP,
 application/xcap-error (MIME type),
@@ -157,7 +198,7 @@ Wake on LAN,
 WiMAX ASN Control Plane,
 X.224,
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721174"></a>Updated Protocol Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721340"></a>Updated Protocol Support</h3></div></div></div><p>
 
 3Com XNS,
 3G A11,
@@ -312,7 +353,7 @@ X.420,
 X.509 SAT,
 XML,
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721183"></a>New and Updated Capture File Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721349"></a>New and Updated Capture File Support</h3></div></div></div><p>
 
 Catapult DCT 2000, Endace ERF, Juniper NetScreen snoop, Visual Networks, Windows Sniffer (NetXRay)
 
@@ -320,7 +361,7 @@ Catapult DCT 2000, Endace ERF, Juniper NetScreen snoop, Visual Networks, Windows
       Wireshark source code and installation packages are available from
       the <a href="http://www.wireshark.org/download.html" target="_top">download
       page</a> on the main web site.
-    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721214"></a>Vendor-supplied Packages</h3></div></div></div><p>
+    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721380"></a>Vendor-supplied Packages</h3></div></div></div><p>
 	Most Linux and Unix vendors supply their own Wireshark packages.
 	You can usually install or upgrade Wireshark using the package management
 	system specific to that platform.  A list of third-party packages
@@ -332,10 +373,19 @@ Catapult DCT 2000, Endace ERF, Juniper NetScreen snoop, Visual Networks, Windows
       These locations vary from platform to platform.  You can use
       About-&gt;Folders to find the default locations on your system.
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="KnownProblems"></a>Known Problems</h2></div></div></div><p>
+      Saving to the currently-open file doesn't work under Windows.
+      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2080" target="_top">Bug
+      2080</a>)
+    </p><p>
       The <span class="guibutton">Filter</span> button is nonfunctional in the
       file dialogs under Windows.
       (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=942" target="_top">Bug
       942</a>)
+    </p><p>
+      GTK+ 2.x <a href="http://bugzilla.gnome.org/show_bug.cgi?id=438652" target="_top">renders
+      white text on 8-bit displays under Windows</a>. You can work around
+      this by installing the GTK+ 1.2 version of Wireshark or by increasing
+      your display depth to 15 bits or more.
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="GettingHelp"></a>Getting Help</h2></div></div></div><p>
     Community support is available on the wireshark-users mailing list.
     Subscription information and archives for all of Wireshark's mailing

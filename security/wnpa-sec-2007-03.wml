@@ -15,7 +15,7 @@
 <b>Docid:</b> wnpa-sec-2007-03
 </p>
 <p>
-<b>Date:</b> December 5, 2007
+<b>Date:</b> December 17, 2007
 </p>
 <p>
 <b>Versions affected:</b> 0.8.16 up to and including 0.99.6
@@ -24,11 +24,6 @@
 <h1>Details</h1>
 
 <h2>Description</h2>
-
-<p>
-<b>Note: This is a preliminary advisory for a product that has not yet
-been released.</b>
-</p>
 
 <p>
 Wireshark 0.99.7 fixes the following vulnerabilities:
@@ -137,6 +132,48 @@ Wireshark 0.99.7 fixes the following vulnerabilities:
   Versions affected: 0.8.16 to 0.99.6
   <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-????">CVE-2007-????</ulink> -->
 
+<li>
+  The IPv6 dissector could loop excessively.
+  <!-- Fixed in r23555 -->
+  (Bug <href url="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2007" name="2007">)
+  Versions affected: 0.99.6
+  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-????">CVE-2007-????</ulink> -->
+
+<li>
+  The USB dissector could loop excessively or crash.
+  <!-- Fixed in r23557 and 23613 -->
+  (Bugs <href url="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2012" name="2012">,
+  <href url="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2013" name="2013">,
+  and <href url="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2021" name="2021">)
+  Versions affected: 0.99.6
+  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-????">CVE-2007-????</ulink> -->
+
+<li>
+  The SMB dissector could crash.
+  <!-- Fixed in r23593 -->
+  (Bug <href url="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2019" name="2019">)
+  Versions affected: 0.99.6
+  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-????">CVE-2007-????</ulink> -->
+
+<li>
+  The RPL dissector could go into an infinite loop.
+  <!-- Fixed in r23687 -->
+  (Bug <href url="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2052" name="2052">)
+  Versions affected: 0.9.8 to 0.99.6
+  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-????">CVE-2007-????</ulink> -->
+
+<li>
+  The WiMAX dissector could crash due to unaligned access on some platforms.
+  <!-- Fixed in r23787 -->
+  (Bug <href url="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2072" name="2072">)
+  Versions affected: 0.99.6
+  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-????">CVE-2007-????</ulink> -->
+
+<li>
+  The CIP dissector could attempt to allocate a huge amount of memory and crash.
+  <!-- Fixed in r23820 -->
+  Versions affected: 0.9.14 to 0.99.6
+  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-????">CVE-2007-????</ulink> -->
 
 </ul>
 

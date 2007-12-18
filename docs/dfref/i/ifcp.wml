@@ -11,7 +11,7 @@
 <h1>Display Filter Reference: iFCP</h1>
 
 <div><b>Protocol field name:</b> ifcp</div>
-<div><b>Versions:</b> 0.10.12 to 0.99.6</div>
+<div><b>Versions:</b> 0.10.12 to 0.99.7</div>
 
 <p>
 <href name="Back to Display Filter Reference" url="../">
@@ -27,17 +27,80 @@
 </tr>
 
 <tr>
+  <td>fcencap.crc</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>CRC</td>
+  <td>0.99.7</td>
+</tr>
+
+<tr>
+  <td>fcencap.framelen</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Frame Length (in Words)</td>
+  <td>0.99.7</td>
+</tr>
+
+<tr>
+  <td>fcencap.framelenc</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Frame Length (1's Complement)</td>
+  <td>0.99.7</td>
+</tr>
+
+<tr>
+  <td>fcencap.proto</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Protocol</td>
+  <td>0.99.7</td>
+</tr>
+
+<tr>
+  <td>fcencap.protoc</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Protocol (1's Complement)</td>
+  <td>0.99.7</td>
+</tr>
+
+<tr>
+  <td>fcencap.tsec</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Time (secs)</td>
+  <td>0.99.7</td>
+</tr>
+
+<tr>
+  <td>fcencap.tusec</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Time (fraction)</td>
+  <td>0.99.7</td>
+</tr>
+
+<tr>
+  <td>fcencap.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version</td>
+  <td>0.99.7</td>
+</tr>
+
+<tr>
+  <td>fcencap.versionc</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version (1's Complement)</td>
+  <td>0.99.7</td>
+</tr>
+
+<tr>
   <td>ifcp.common_flags</td>
   <td>Unsigned 8-bit integer</td>
   <td>Flags</td>
-  <td>0.99.0 to 0.99.6</td>
+  <td>0.99.0 to 0.99.7</td>
 </tr>
 
 <tr>
   <td>ifcp.common_flags.crcv</td>
   <td>Boolean</td>
   <td>CRCV</td>
-  <td>0.99.0 to 0.99.6</td>
+  <td>0.99.0 to 0.99.7</td>
 </tr>
 
 <tr>
@@ -51,70 +114,70 @@
   <td>ifcp.encap_flagsc</td>
   <td>Unsigned 8-bit integer</td>
   <td>iFCP Encapsulation Flags (1's Complement)</td>
-  <td>0.10.12 to 0.99.6</td>
+  <td>0.10.12 to 0.99.7</td>
 </tr>
 
 <tr>
   <td>ifcp.eof</td>
   <td>Unsigned 8-bit integer</td>
   <td>EOF</td>
-  <td>0.10.12 to 0.99.6</td>
+  <td>0.10.12 to 0.99.7</td>
 </tr>
 
 <tr>
   <td>ifcp.eof_c</td>
   <td>Unsigned 8-bit integer</td>
   <td>EOF Compliment</td>
-  <td>0.10.12 to 0.99.6</td>
+  <td>0.10.12 to 0.99.7</td>
 </tr>
 
 <tr>
   <td>ifcp.flags</td>
   <td>Unsigned 8-bit integer</td>
   <td>iFCP Flags</td>
-  <td>0.99.0 to 0.99.6</td>
+  <td>0.99.0 to 0.99.7</td>
 </tr>
 
 <tr>
   <td>ifcp.flags.ses</td>
   <td>Boolean</td>
   <td>SES</td>
-  <td>0.10.12 to 0.99.6</td>
+  <td>0.10.12 to 0.99.7</td>
 </tr>
 
 <tr>
   <td>ifcp.flags.spc</td>
   <td>Boolean</td>
   <td>SPC</td>
-  <td>0.10.12 to 0.99.6</td>
+  <td>0.10.12 to 0.99.7</td>
 </tr>
 
 <tr>
   <td>ifcp.flags.trp</td>
   <td>Boolean</td>
   <td>TRP</td>
-  <td>0.10.12 to 0.99.6</td>
+  <td>0.10.12 to 0.99.7</td>
 </tr>
 
 <tr>
   <td>ifcp.ls_command_acc</td>
   <td>Unsigned 8-bit integer</td>
   <td>Ls Command Acc</td>
-  <td>0.10.12 to 0.99.6</td>
+  <td>0.10.12 to 0.99.7</td>
 </tr>
 
 <tr>
   <td>ifcp.sof</td>
   <td>Unsigned 8-bit integer</td>
   <td>SOF</td>
-  <td>0.10.12 to 0.99.6</td>
+  <td>0.10.12 to 0.99.7</td>
 </tr>
 
 <tr>
   <td>ifcp.sof_c</td>
   <td>Unsigned 8-bit integer</td>
   <td>SOF Compliment</td>
-  <td>0.10.12 to 0.99.6</td>
+  <td>0.10.12 to 0.99.7</td>
 </tr>
 
 </table>
