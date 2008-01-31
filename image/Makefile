@@ -54,6 +54,7 @@ IMAGE_FILES=\
 	stripes.png		\
 	stripes_blue.png	\
 	top_navbar_bg.png	\
+	wireshark-toolkit-thumbnail.jpg \
 	wsbadge30.png		\
 	wsbadge64.png		\
 	wsbadgebug64.png	\
