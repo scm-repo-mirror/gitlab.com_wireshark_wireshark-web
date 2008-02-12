@@ -362,7 +362,9 @@ ripped off. Sorry.
 <br />
 
 Note that at least one eBay seller is claiming to be an "authorized Wireshark
-reseller." There is no such thing.
+reseller." While the GPL certainly allows charging a fee to download GPLed
+software, we've never given anyone permission to use the Wireshark trademarks in
+such a fashion.
 """)
 
 question("Can I use Wireshark commercially?")
