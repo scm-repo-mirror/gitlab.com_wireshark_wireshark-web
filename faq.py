@@ -347,6 +347,23 @@ License</a>.  See <a href="http://www.gnu.org/licenses/gpl-faq.html">the
 GNU GPL FAQ</a> for some more information.
 """)
 
+question("But I just paid someone on eBay for a copy of Wireshark! Did I get ripped off?")
+answer("""
+That depends. Did they provide any sort of value-added product or service, such
+as installation support, installation media, training, trace file analysis, or
+funky-colored shark-themed socks? Probably not.
+
+<br />
+
+Did you pay someone just to <a href="/download.html">download Wireshark,
+which anyone can do absolutely free, at any time</a>? Then yes, you were
+ripped off. Sorry.
+
+<br />
+
+Note that at least one eBay seller is claiming to be an "authorized Wireshark
+reseller." There is no such thing.
+""")
 
 question("Can I use Wireshark commercially?")
 answer("""
