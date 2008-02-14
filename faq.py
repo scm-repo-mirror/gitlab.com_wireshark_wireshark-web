@@ -355,16 +355,9 @@ funky-colored shark-themed socks? Probably not.
 
 <br />
 
-Did you pay someone just to <a href="/download.html">download Wireshark,
-which anyone can do absolutely free, at any time</a>? Then yes, you were
-ripped off. Sorry.
-
-<br />
-
-Note that at least one eBay seller is claiming to be an "authorized Wireshark
-reseller." While the GPL certainly allows charging a fee to download GPLed
-software, we've never given anyone permission to use the Wireshark trademarks in
-such a fashion.
+Wireshark is <a href="/download.html">available for anyone to download,
+absolutely free, at any time</a>. Paying for a copy implies that you should
+get something for your money.
 """)
 
 question("Can I use Wireshark commercially?")
