@@ -1,11 +1,12 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>dumpcap - The Wireshark Network Analyzer 0.99.6</title>
+<title>dumpcap - The Wireshark Network Analyzer 0.99.9</title>
+<link rel="stylesheet" href="ws.css" type="text/css" />
 <link rev="made" href="mailto:root@b19.apple.com" />
 </head>
 
-<body style="background-color: white">
+<body>
 
 <p><a name="__index__"></a></p>
 <!-- INDEX BEGIN -->
@@ -42,8 +43,8 @@
 [&nbsp;<strong>-f</strong>&nbsp;&lt;capture&nbsp;filter&gt;&nbsp;]
 [&nbsp;<strong>-h</strong>&nbsp;]
 [&nbsp;<strong>-i</strong>&nbsp;&lt;capture&nbsp;interface&gt;|-&nbsp;] 
-[&nbsp;<strong>-I</strong>&nbsp;&lt;l|s&gt;&nbsp;]
 [&nbsp;<strong>-L</strong>&nbsp;]
+[&nbsp;<strong>-M</strong>&nbsp;]
 [&nbsp;<strong>-p</strong>&nbsp;]
 [&nbsp;<strong>-s</strong>&nbsp;&lt;capture&nbsp;snaplen&gt;&nbsp;]
 [&nbsp;<strong>-v</strong>&nbsp;]
@@ -214,22 +215,17 @@ standard libpcap format.</p>
 pipes or stdin!</p>
 </dd>
 <p></p>
-<dt><strong><a name="item__2di">-I</a></strong><br />
-</dt>
-<dd>
-If run with the <strong>l</strong> argument, print a verbose, machine-readable interface
-list, similar to the <strong>-D</strong> flag.
-</dd>
-<dd>
-<p>If run with the <strong>s</strong> argument, print statistics for each interface every
-second until the program terminates.</p>
-</dd>
-<p></p>
 <dt><strong><a name="item__2dl">-L</a></strong><br />
 </dt>
 <dd>
 List the data link types supported by the interface and exit. The reported
 link types can be used for the <strong>-y</strong> option.
+</dd>
+<p></p>
+<dt><strong><a name="item__2dm">-M</a></strong><br />
+</dt>
+<dd>
+When used with <strong>-D</strong> and <strong>-L</strong>, print verbose, machine-readable output.
 </dd>
 <p></p>
 <dt><strong><a name="item__2dp">-p</a></strong><br />
@@ -277,13 +273,13 @@ reported by <strong>-L</strong> are the values that can be used.
 </p>
 <hr />
 <h1><a name="capture_filter_syntax">CAPTURE FILTER SYNTAX</a></h1>
-<p>See the manual page of tcpdump(8).</p>
+<p>See the manual page of pcap-filter(4) or, if that doesn't exist, tcpdump(8).</p>
 <p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p>wireshark(1), tshark(1), editcap(1), mergecap(1), capinfos(1), tcpdump(8),
-<code>pcap(3)</code></p>
+<p>wireshark(1), tshark(1), editcap(1), mergecap(1), capinfos(1), pcap-filter(4),
+tcpdump(8), <code>pcap(3)</code></p>
 <p>
 </p>
 <hr />

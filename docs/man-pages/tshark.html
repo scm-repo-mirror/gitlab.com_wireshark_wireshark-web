@@ -1,11 +1,12 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>tshark - The Wireshark Network Analyzer 0.99.6</title>
+<title>tshark - The Wireshark Network Analyzer 0.99.9</title>
+<link rel="stylesheet" href="ws.css" type="text/css" />
 <link rev="made" href="mailto:root@b19.apple.com" />
 </head>
 
-<body style="background-color: white">
+<body>
 
 <p><a name="__index__"></a></p>
 <!-- INDEX BEGIN -->
@@ -40,6 +41,7 @@
 [&nbsp;<strong>-b</strong>&nbsp;&lt;capture&nbsp;ring&nbsp;buffer&nbsp;option&gt;]&nbsp;...
 [&nbsp;<strong>-B</strong>&nbsp;&lt;capture&nbsp;buffer&nbsp;size&nbsp;(Win32&nbsp;only)&gt;&nbsp;]&nbsp;
 [&nbsp;<strong>-c</strong>&nbsp;&lt;capture&nbsp;packet&nbsp;count&gt;&nbsp;]
+[&nbsp;<strong>-C</strong>&nbsp;&lt;configuration&nbsp;profile&gt;&nbsp;]
 [&nbsp;<strong>-d</strong>&nbsp;&lt;layer&nbsp;type&gt;==&lt;selector&gt;,&lt;decode-as&nbsp;protocol&gt;&nbsp;]
 [&nbsp;<strong>-D</strong>&nbsp;]
 [&nbsp;<strong>-e</strong>&nbsp;&lt;field&gt;&nbsp;]
@@ -113,7 +115,8 @@ the file (do <em>not</em> use the <strong>-w</strong> option).</p>
 file in <strong>libpcap</strong> format, and writes all of the packets it sees to the
 output file.  The <strong>-F</strong> option can be used to specify the format in which
 to write the file. This list of available file formats is displayed by 
-the <strong>-h</strong> flag.</p>
+the <strong>-F</strong> flag without a value. However, you can't specify a file format
+for a live capture.</p>
 <p>Read filters in <strong>TShark</strong>, which allow you to select which packets
 are to be decoded or written to a file, are very powerful; more fields
 are filterable in <strong>TShark</strong> than in other protocol analyzers, and the
@@ -221,6 +224,12 @@ Set the maximum number of packets to read when capturing live
 data. If reading a capture file, set the maximum number of packets to read.
 </dd>
 <p></p>
+<dt><strong><a name="item__2dc__3cconfiguration_profile_3e">-C  &lt;configuration profile&gt;</a></strong><br />
+</dt>
+<dd>
+Run with the given configuration profile.
+</dd>
+<p></p>
 <dt><strong><a name="item__2dd__3clayer_type_3e_3d_3d_3cselector_3e_2c_3cdec">-d  &lt;layer type&gt;==&lt;selector&gt;,&lt;decode-as protocol&gt;</a></strong><br />
 </dt>
 <dd>
@@ -310,7 +319,8 @@ Set the capture filter expression.
 <dd>
 Set the file format of the output capture file written using the <strong>-w</strong>
 option.  The output written with the <strong>-w</strong> option is raw packet data, not
-text, so there is no <strong>-F</strong> option to request text output.
+text, so there is no <strong>-F</strong> option to request text output.  The option <strong>-F</strong>
+without a value will list the available formats.
 </dd>
 <p></p>
 <dt><strong><a name="item__2dh">-h</a></strong><br />
@@ -810,6 +820,13 @@ MaxRTT and AvgRTT.
 This option can only be used once on the command line.</p>
 </dd>
 <dd>
+<p><strong>-z</strong> rtp,streams</p>
+</dd>
+<dd>
+<p>Collect statistics for all RTP streams and calculate max. delta, max. and
+mean jitter and packet loss percentages.</p>
+</dd>
+<dd>
 <p><strong>-z</strong> smb,rtt[,<em>filter</em>]</p>
 </dd>
 <dd>
@@ -939,7 +956,7 @@ SIP packets exchanged by the host at IP address 1.2.3.4 .</p>
 </p>
 <hr />
 <h1><a name="capture_filter_syntax">CAPTURE FILTER SYNTAX</a></h1>
-<p>See the manual page of tcpdump(8).</p>
+<p>See the manual page of pcap-filter(4) or, if that doesn't exist, tcpdump(8).</p>
 <p>
 </p>
 <hr />
@@ -1124,8 +1141,8 @@ personal preferences file.</p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p>wireshark-filter(4), wireshark(1), editcap(1), tcpdump(8), pcap(3),
-dumpcap(1), <code>text2pcap(1)</code></p>
+<p>wireshark-filter(4), wireshark(1), editcap(1), pcap-filter(4), tcpdump(8),
+pcap(3), dumpcap(1), <code>text2pcap(1)</code></p>
 <p>
 </p>
 <hr />
