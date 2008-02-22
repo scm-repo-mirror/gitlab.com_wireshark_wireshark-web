@@ -15,10 +15,12 @@ PAGES=\
 	editcap.html	\
 	idl2wrs.html	\
 	mergecap.html	\
+	rawshark.html	\
 	text2pcap.html	\
 	tshark.html	\
 	wireshark-filter.html	\
 	wireshark.html	\
+	ws.css		\
 	index.html
 
 index.html: .
