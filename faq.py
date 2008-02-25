@@ -401,6 +401,12 @@ You can combine a GPLed program such as Wireshark and a commercial
 program as long as they communicate "at arm's length", as per <a
 href="http://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem">this
 item in the GPL FAQ</a>.
+
+<br />
+
+We recommend keeping Wireshark and your product completely separate,
+communicating over sockets or pipes. If you're loading any part of
+Wireshark as a DLL, you're probably doing it wrong.
 """)
 
 question("What protocols are currently supported?")
