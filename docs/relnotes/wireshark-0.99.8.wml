@@ -6,7 +6,7 @@
 
 <wireshark:right-column-start>
 
-<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id752101"></a>Wireshark 0.99.8 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id752136">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id752251">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id752321">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id752338">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id752347">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id752378">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
+<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id752101"></a>Wireshark 0.99.8 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id752136">Bug Fixes</a></span></dt><dt><span class="section"><a href="#NewFeatures">New and Updated Features</a></span></dt><dt><span class="section"><a href="#NewProtocols">New Protocol Support</a></span></dt><dt><span class="section"><a href="#UpdatedProtocols">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#NewCapture">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#VendorPackages">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
       Wireshark is the world's most popular network protocol analyzer.  It
       is used for troubleshooting, analysis, development, and education.
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatsNew"></a>What's New</h2></div></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id752136"></a>Bug Fixes</h3></div></div></div><p>
@@ -15,6 +15,11 @@
       <a href="http://www.wireshark.org/security/wnpa-sec-2008-01.html" target="_top">security advisory</a> for details and a workaround.
 
       </p><div class="itemizedlist"><ul type="disc"><li><p>
+            The SCTP dissector could crash.
+            
+          </p><p>Versions affected: 0.99.5 to 0.99.7</p><p>
+            
+          </p></li><li><p>
             The SNMP dissector could crash.
             
             
@@ -24,7 +29,6 @@
             The TFTP dissector could crash Wireshark on Ubuntu 7.10. (This
             appears to be a bug in the Cairo library on that platform.) Reported
             by Noam Rathaus.
-            
             
           </p><p>Versions affected: 0.6.0 to 0.99.7</p><p>
             
@@ -46,7 +50,7 @@
             Wireshark could crash in Turkish and other locales.
         </p></li></ul></div><p>
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id752251"></a>New and Updated Features</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="NewFeatures"></a>New and Updated Features</h3></div></div></div><p>
       The following features are new (or have been significantly updated)
       since the last release:
 
@@ -69,7 +73,7 @@
             added.
           </p></li></ul></div><p>
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id752321"></a>New Protocol Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="NewProtocols"></a>New Protocol Support</h3></div></div></div><p>
 
 AiroPeek Remote Capture,
 China Mobile Point to Point,
@@ -86,7 +90,7 @@ Societe Internationale de Telecommunications Aeronautiques,
 Unisys Transmittal System,
 Wi-fi Protected Setup,
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id752338"></a>Updated Protocol Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="UpdatedProtocols"></a>Updated Protocol Support</h3></div></div></div><p>
 
 3G A11,
 3GPP,
@@ -204,7 +208,7 @@ X.420,
 X.509if,
 X.509sat
 
-    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id752347"></a>New and Updated Capture File Support</h3></div></div></div><p>
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="NewCapture"></a>New and Updated Capture File Support</h3></div></div></div><p>
 
 Catapult DCT2000,
 DBS Etherwatch,
@@ -216,7 +220,7 @@ Visual Networks
       Wireshark source code and installation packages are available from
       the <a href="http://www.wireshark.org/download.html" target="_top">download
       page</a> on the main web site.
-    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id752378"></a>Vendor-supplied Packages</h3></div></div></div><p>
+    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="VendorPackages"></a>Vendor-supplied Packages</h3></div></div></div><p>
 	Most Linux and Unix vendors supply their own Wireshark packages. You can
 	usually install or upgrade Wireshark using the package management system
 	specific to that platform. A list of third-party packages can be found

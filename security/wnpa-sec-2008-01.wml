@@ -15,7 +15,7 @@
 <b>Docid:</b> wnpa-sec-2008-01
 </p>
 <p>
-<b>Date:</b> February 25, 2008
+<b>Date:</b> February 27, 2008
 </p>
 <p>
 <b>Versions affected:</b> 0.6.0 up to and including 0.99.7
@@ -32,9 +32,16 @@ Wireshark 0.99.8 fixes the following vulnerabilities:
 <ul>
 
 <li>
+  The SCTP dissector could crash.
+  <!-- Fixed in r24471 -->
+  <br />
+  Versions affected: 0.99.5 to 0.99.7
+  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-????">CVE-2007-????</ulink> -->
+
+<li>
   The SNMP dissector could crash.
-  <!-- Fixed in r23962 -->
-  (Bug <ulink url="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2144">2144</ulink>)
+  <!-- Fixed in r23962, r24467 -->
+  (Bugs <href url="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2144" name="2144"> and <href url="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2277" name="2277">)
   <br />
   Versions affected: 0.99.6 to 0.99.7
   <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-????">CVE-2007-????</ulink> -->
@@ -74,13 +81,13 @@ by doing the following:
 
 <ul class="item_list">
 
-  <li>Disable the SNMP and TFTP dissectors.
+  <li>Disable the SCTP, SNMP and TFTP dissectors.
 
     <ul class="item_list">
 
       <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
 
-      <li>Make sure "SNMP" and "TFTP" are un-checked.
+      <li>Make sure "SCTP," "SNMP," and "TFTP" are un-checked.
 
       <li>Click "Save", then click "OK".
 
