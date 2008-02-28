@@ -14,7 +14,7 @@ SCRIPTS=\
 	downloads.js	\
 	menu.js		\
 
-downloads.js: downloads.wml
+downloads.js: downloads.wml ../include/versions.wml
 
 all: $(SCRIPTS)
 
