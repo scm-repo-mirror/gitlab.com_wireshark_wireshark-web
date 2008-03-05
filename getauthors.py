@@ -25,8 +25,12 @@ def try_url(url):
     authfile.close()
     return authors
 
+version = sys.argv[1]
 
-authors = try_url(svn_url + 'releases/wireshark-' + sys.argv[1] + '/AUTHORS')
+if version != 'trunk':
+    authors = try_url(svn_url + 'releases/wireshark-' + sys.argv[1] + '/AUTHORS')
+else:
+    authors = try_url(svn_url + 'trunk/AUTHORS')
 
 if len(authors) < 300:
     authors = try_url(svn_url + 'trunk-' + sys.argv[1] + '/AUTHORS')
@@ -36,7 +40,7 @@ if len(authors) < 300:
 
 Usage: %s <version>
 
-Where <version> is a valid wireshark version under 
+Where <version> is 'trunk' or a valid wireshark version under 
 %s
     ''' % (sys.argv[0], svn_url)
     sys.exit(1)
