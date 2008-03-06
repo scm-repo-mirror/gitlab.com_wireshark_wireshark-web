@@ -68,12 +68,13 @@ useful. The other flags listed above follow the same conventions as
 <strong>Wireshark</strong> and <strong>TShark</strong>.</p>
 <p><strong>Rawshark</strong> expects input records with the following format. Note that this
 matches the pcap_pkthdr struct and packet data used in libpcap.</p>
-<p>struct rawshark_rec_s {
-    struct timeval ts;    /* Time stamp */
-    uint32_t caplen;      /* Length of the packet buffer */
-    uint32_t len;         /* ``On the wire'' length of the packet */
-    uint8_t *data;        /* Packet data */
-};</p>
+<pre>
+    struct rawshark_rec_s {
+        struct timeval ts;    /* Time stamp */
+        uint32_t caplen;      /* Length of the packet buffer */
+        uint32_t len;         /* &quot;On the wire&quot; length of the packet */
+        uint8_t *data;        /* Packet data */
+    };</pre>
 <p>
 </p>
 <hr />
