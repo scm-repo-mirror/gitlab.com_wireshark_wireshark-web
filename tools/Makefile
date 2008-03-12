@@ -15,14 +15,18 @@ PAGES=\
 	oui-lookup.html	\
 	wpa-psk.html
 
-LIBS=\
+JSLIBS=\
 	pbkdf2.js	\
 	sha1.js
 
 $(PAGES): ../include/pageparts.wml
 
-all: $(PAGES) $(LIBS)
+all: $(PAGES) $(JSLIBS)
 	@ echo Local site ready for review
 
 stage-build: all
-	@ rsync $(PAGES) $(LIBS) $(STAGING_DEST)
+	@ rsync $(PAGES) $(STAGING_DEST)
+	@ for jslib in $(JSLIBS) ; do \
+		../js/jsmin.py < $$jslib > $(STAGING_DEST)/$$jslib ; \
+	done
+
