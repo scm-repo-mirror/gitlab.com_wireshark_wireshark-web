@@ -19,5 +19,7 @@ downloads.js: downloads.wml ../include/versions.wml
 all: $(SCRIPTS)
 
 stage-build: all
-	@ rsync $(SCRIPTS) $(STAGING_DEST)/
+	@ for script in $(SCRIPTS) ; do \
+		./jsmin.py < $script > $(STAGING_DEST)/$script ; \
+	done
 
