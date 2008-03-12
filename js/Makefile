@@ -20,6 +20,6 @@ all: $(SCRIPTS)
 
 stage-build: all
 	@ for script in $(SCRIPTS) ; do \
-		./jsmin.py < $script > $(STAGING_DEST)/$script ; \
+		./jsmin.py < $$script > $(STAGING_DEST)/$$script ; \
 	done
 
