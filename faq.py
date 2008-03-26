@@ -523,11 +523,12 @@ Does Wireshark work on Windows Vista?
 """)
 
 answer("""
-Yes, but if you want to capture packets, you must make sure npf.sys is loaded.
-You can do this by selecting <i>Start WinPcap service "NPF" at startup</i> in
-the installer or by running <i>sc config npf start= auto</i> as Administrator
-from the command line.  You can also run Wireshark as Administrator, but this
-is discouraged.  See the <a href="http://wiki.wireshark.org/CaptureSetup/CapturePrivileges#windows">CaputrePrivileges</a> page on the wiki for more details.
+Yes, but if you want to capture packets as a normal user, you must make sure
+npf.sys is loaded. Wireshark's installer enables this by default. This is not a
+concern if you run Wireshark as Administrator, but this is discouraged. See the
+<a
+href="http://wiki.wireshark.org/CaptureSetup/CapturePrivileges#windows">CaputrePrivileges</a>
+page on the wiki for more details.
 """)
 
 #################################################################
