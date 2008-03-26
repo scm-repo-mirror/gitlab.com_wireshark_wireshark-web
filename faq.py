@@ -2040,23 +2040,10 @@ on other platforms, is in the libpcap library.
 
 <br />
 
-In releases prior to 0.9.14, you also can't search for, or filter,
-packets containing a particular string even after you've captured
-them.
-
-<br />
-
-In 0.9.14, you can search for, but not filter, packets that have a
-particular string; this has been added to the "Find Frame" dialog ("Find
-Frame" under the "Edit" menu, or control-F).
-
-<br />
-
-In 0.9.15 and later, you can search for those packets using either the
-mechanism introduced in 0.9.14 or using the new "contains" operator in
-filter expressions, which lets you search the entire packet or text
-string or byte string fields in the packet; the "contains" operator can
-also be used in expressions used to filter the display.
+After capture, you can search for text by selecting <i>Edit&#8594;Find
+Packet...</i> and making sure <i>String</i> is selected. Alternately, you can
+use the "contains" display filter operator or "matches" operator if it's
+supported on your system.
 """)
 
 question("""
