@@ -50,7 +50,9 @@
       since the last release:
 
       </p><div class="itemizedlist"><ul type="disc"><li><p>
-            The "About" box now displays version 1.0.
+            The "About" box finally displays version 1.0.
+          </p></li><li><p>
+            This release includes an experimental Mac OS X packge.
           </p></li></ul></div><p>
 
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="NewProtocols"></a>New Protocol Support</h3></div></div></div><p>
@@ -112,7 +114,7 @@ XML
 
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="NewCapture"></a>New and Updated Capture File Support</h3></div></div></div><p>
 
-Hilscher Analyzer,
+Hilscher Analyzer
 
     </p></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="GettingWireshark"></a>Getting Wireshark</h2></div></div></div><p>
       Wireshark source code and installation packages are available from
@@ -130,10 +132,52 @@ Hilscher Analyzer,
       These locations vary from platform to platform.  You can use
       About-&gt;Folders to find the default locations on your system.
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="KnownProblems"></a>Known Problems</h2></div></div></div><p>
-      The <span class="guibutton">Filter</span> button is nonfunctional in the
-      file dialogs under Windows.
-      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=942" target="_top">Bug
-      942</a>)
+      Wireshark may appear offscreen on multi-monitor Windows systems.
+      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=553" target="_top">Bug
+      553</a>)
+    </p><p>
+      Wireshark might make your system disassociate from a wireless network
+      on OS X.
+      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1315" target="_top">Bug
+      1315</a>)
+    </p><p>
+      Dumpcap might not quit if Wireshark or TShark crashes.
+      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1419" target="_top">Bug
+      1419</a>)
+    </p><p>
+      Wireshark is unable to decrypt WPA group keys.
+      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1420" target="_top">Bug
+      1420</a>)
+    </p><p>
+      Wireshark is unable to decrypt WPA group keys.
+      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1420" target="_top">Bug
+      1420</a>)
+    </p><p>
+      The BER dissector might infinitely loop.
+      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1516" target="_top">Bug
+      1516</a>)
+    </p><p>
+      Wireshark can't dynamically update the packet list. This means that host
+      name resolutions above a certain response time threshold won't show up in
+      the packet list.
+      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1605" target="_top">Bug
+      1605</a>)
+    </p><p>
+      Capture filters aren't applied when capturing from named pipes.
+      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1814" target="_top">Bug
+      1814</a>)
+    </p><p>
+      Wireshark might freeze when reading from a pipe.
+      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2082" target="_top">Bug
+      2082</a>)
+    </p><p>
+      Capturing from named pipes might be delayed on Windows.
+      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2200" target="_top">Bug
+      2200</a>)
+    </p><p>
+      Filtering tshark captures with display filters (-R) no longer works.
+      (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2234" target="_top">Bug
+      2234</a>)
     </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="GettingHelp"></a>Getting Help</h2></div></div></div><p>
     Community support is available on the wireshark-users mailing list.
     Subscription information and archives for all of Wireshark's mailing
