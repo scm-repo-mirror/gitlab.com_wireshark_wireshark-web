@@ -14,7 +14,7 @@ NOTES!=ls wnpa-sec-*.wml
 
 PAGES=$(NOTES:.wml=.html) index.html
 
-index.html: .
+index.html: $(NOTES)
 
 $(PAGES): ../include/pageparts.wml
 
