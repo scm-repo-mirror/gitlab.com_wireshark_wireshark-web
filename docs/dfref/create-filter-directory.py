@@ -237,9 +237,12 @@ def main():
             if version not in all_versions:
                 all_versions.append(version)
                 all_versions.sort(version_cmp)
+                print 'Added version ' + version
 
+            line_num = 0
             dump_f = open(filename, 'r')
             for line in dump_f.readlines():
+                line_num += 1
                 line = line.strip()
                 parts = line.split('\t')
                 if parts[0] == 'P':
@@ -251,6 +254,9 @@ def main():
                     else:
                         protocols[pkey].add_version(descr, name, version)
                 else:	# We're assuming 'F'
+                    if len(parts) < 5:
+                        print 'Error in %s:%d: %s' % (filename, line_num, line)
+                        return 1
                     descr = parts[1]
                     name = parts[2]
                     fkey = name.lower()
