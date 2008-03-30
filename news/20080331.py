@@ -4,10 +4,18 @@ headline = "Wireshark 1.0 Released"
 
 article = '''\
 
-After nine years of development, we are proud to announce the release of
-Wireshark 1.0.
+I'm proud to announce the release of Wireshark 1.0. This is the culmination of
+nearly ten years of hard work by a team of brilliant and talented developers. It
+is an honor to be able to work with these people.
 
 <br />
+
+On behalf of the development team, I would like to thank Wireshark's user
+community for all of your enthusiasm and support over the years. Wireshark
+development will continue, and we have lots of great features to offer in the
+coming years.
+
+<h4>In this release</h4>
 
 Security-related vulnerabilities
 in the X.509sat, Roofnet, LDAP, and SCCP dissectors have been fixed. See the
