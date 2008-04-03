@@ -527,7 +527,7 @@ Yes, but if you want to capture packets as a normal user, you must make sure
 npf.sys is loaded. Wireshark's installer enables this by default. This is not a
 concern if you run Wireshark as Administrator, but this is discouraged. See the
 <a
-href="http://wiki.wireshark.org/CaptureSetup/CapturePrivileges#windows">CaputrePrivileges</a>
+href="http://wiki.wireshark.org/CaptureSetup/CapturePrivileges#windows">CapturePrivileges</a>
 page on the wiki for more details.
 """)
 
