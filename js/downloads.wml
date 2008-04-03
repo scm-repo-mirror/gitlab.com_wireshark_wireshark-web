@@ -6,6 +6,7 @@ function randSort(a, b) {
 
 function fillDownloads() {
     var winDlContent = '';
+    var dlArrow = '<img src="/image/dlarrow.png">';
 
     if (locations.length < 1) {
         return;
@@ -16,7 +17,7 @@ function fillDownloads() {
     var exe_url = locations[0]['url'] + '/wireshark-setup-<wireshark:stable-version-win32>.exe';
     var u3p_url = locations[0]['url'] + '/wireshark-<wireshark:stable-version>.u3p';
     var paf_url = locations[0]['url'] + '/WiresharkPortable-<wireshark:stable-version>.paf.exe';
-    var loc_name = locations[0]['name'];
+    var loc_name = dlArrow + ' ' + locations[0]['name'];
 
     // Download link on front page
     var el = document.getElementById('fill_dl_fp');
