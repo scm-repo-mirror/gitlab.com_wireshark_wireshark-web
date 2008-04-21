@@ -1,4 +1,4 @@
-WML=/usr/local/bin/wml
+WML=/usr/bin/wml
 WMLFLAGS=-I ./include
 
 STAGING_SITE=/web/staging.wireshark.org

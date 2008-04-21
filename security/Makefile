@@ -1,4 +1,4 @@
-WML=/usr/local/bin/wml
+WML=/usr/bin/wml
 WMLFLAGS=-I ../include
 
 STAGING_DEST=/web/staging.wireshark.org/docroot/security
