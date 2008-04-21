@@ -79,8 +79,8 @@ stage-build: all
 		echo "Making $@ in $$dir"; \
 		(cd $$dir && $(MAKE) $@) || exit; \
 	done;
-	@ chgrp -R wsweb $(STAGING_DEST)
-	@ chmod -R g+w $(STAGING_DEST)
+	@ chgrp -R wsweb $(STAGING_DEST)/*
+	@ chmod -R g+w $(STAGING_DEST)/*
 	@ echo Staging site ready for review
 
 live:
