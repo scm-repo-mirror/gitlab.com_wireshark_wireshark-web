@@ -14,8 +14,8 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/news/
 	@ rm -f $@
 	../make-news.py -f apg $*.py | $(WML) $(WMLFLAGS) > $*.html
 
-# Requires BSD make (pmake)
-ARTICLES!=ls *.py
+# Requires GNU make
+ARTICLES=$(wildcard *.py)
 
 PAGES=$(ARTICLES:.py=.html) index.html
 
