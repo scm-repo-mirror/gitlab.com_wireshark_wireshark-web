@@ -9,8 +9,8 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/security
 	@ rm -f $@
 	$(WML) $(WMLFLAGS) $*.wml > $*.html
 
-# Requires BSD make (pmake)
-NOTES!=ls wnpa-sec-*.wml
+# Requires GNU make
+NOTES=$(wildcard wnpa-sec-*.wml)
 
 PAGES=$(NOTES:.wml=.html) index.html
 

@@ -9,8 +9,8 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/docs/relnotes
 	@ rm -f $@
 	$(WML) $(WMLFLAGS) $*.wml > $*.html
 
-# Requires BSD make (pmake)
-NOTES!=ls wireshark-*.wml
+# Requires GNU make
+NOTES=$(wildcard wireshark-*.wml)
 
 PAGES=$(NOTES:.wml=.html) index.html
 
