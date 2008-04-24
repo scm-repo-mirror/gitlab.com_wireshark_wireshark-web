@@ -7,6 +7,8 @@ INC_FILES=\
 	banner.v02.png		\
 	banner.v03.png		\
 	banner.v04.png		\
+	banner.v05.png		\
+	banner.v06.png		\
 	tnt-random160x600.inc	\
 	tnt-random728x90.inc	\
 	stop-hopping160x600.inc	\
