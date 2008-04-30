@@ -20,6 +20,7 @@ IMAGE_FILES=\
 	candygram150.png	\
 	candygram_fade100.png	\
 	candygram_fade150.png	\
+	cat-powered.gif		\
 	cg_fade_bg.png		\
 	clear.png		\
 	dlarrow.png		\
