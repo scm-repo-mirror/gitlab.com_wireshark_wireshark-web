@@ -15,43 +15,36 @@
 <!-- ----------------------------- -->
 
 <ssmarkup>
-<?xml version="1.0" encoding="utf-8"?><rss version="2.0">
-
 </ssmarkup>
+<!--	Specify date sorting.  "sort" is a WML function, so we escape it
+        out with an asterisk.
+  -->
+<*Sort>
 
 <idxpgbegin>
+[channel]
+title: $WS_CAPNAME$ mailing list
+link: http://www.wireshark.org/lists/
+description: Email archive for $WS_CAPNAME$.
+language: en-us
 
- <channel>
-   <title>$WS_CAPNAME$ mailing list</title>
-   <link>http://www.wireshark.org/lists/</link>
-   <description>Email archive for $WS_CAPNAME$.</description>
-   <language>en-us</language>
-
-   <image>
-     <title>Wireshark</title>
-     <url>http://www.wireshark.org/image/wsbadge30.png</url>
-     <link>http://www.wireshark.org/lists/</link>
-     <width>88</width>
-     <height>30</height>
-   </image>
-
+[image]
+title: Wireshark
+url: http://www.wireshark.org/image/wsbadge30.png
+link: http://www.wireshark.org/lists/
+width: 88
+height: 30
 </idxpgbegin>
 
 <litemplate>
-   <item>
-     <title>$SUBJECTNA:100$</title>
-     <pubDate>$MSGGMTDATE(CUR;%a, %d %h %Y %H:%M:%S GMT)$</pubDate>
-     <link>http://www.wireshark.org/lists/$WS_LISTNAME$/$MSGGMTDATE(CUR;%Y%m)$/$MSG$</link>
-     <guid>http://www.wireshark.org/lists/$WS_LISTNAME$/$MSGGMTDATE(CUR;%Y%m)$/$MSG$</guid>
-  </item>
-
+[msg$MSGNUM$]
+title: $SUBJECTNA:100$
+pubDate: $MSGGMTDATE(CUR;%a, %d %h %Y %H:%M:%S GMT)$
+link: http://www.wireshark.org/lists/$WS_LISTNAME$/$MSGGMTDATE(CUR;%Y%m)$/$MSG$
+guid: http://www.wireshark.org/lists/$WS_LISTNAME$/$MSGGMTDATE(CUR;%Y%m)$/$MSG$
 </litemplate>
 
 <idxpgend>
-
- </channel>
-</rss>
-
 </idxpgend>
 
 <!-- ----------------------------------------------------- -->
