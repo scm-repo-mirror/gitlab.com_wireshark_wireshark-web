@@ -3,11 +3,6 @@
 <!-- ------------------------------------ -->
 <!-- From http://www.mail-archive.com/mhonarc-users@mhonarc.org/msg01331.html -->
 
-<!-- How many messages do we want on the RSS index? -->
-<idxsize>
-20
-</idxsize>
-
 <nothread>
 
 <!-- ----------------------------- -->
@@ -37,7 +32,7 @@ height: 30
 </idxpgbegin>
 
 <litemplate>
-[msg$MSGNUM$]
+[msg.$MSGGMTDATE(CUR;%Y%m)$.$MSGNUM$]
 title: $SUBJECTNA:100$
 pubDate: $MSGGMTDATE(CUR;%a, %d %h %Y %H:%M:%S GMT)$
 link: http://www.wireshark.org/lists/$WS_LISTNAME$/$MSGGMTDATE(CUR;%Y%m)$/$MSG$
