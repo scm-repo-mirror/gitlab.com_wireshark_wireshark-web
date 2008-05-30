@@ -1778,7 +1778,7 @@ to whoever produces the distribution).
 You may also want to ask the <a
 href="mailto:wireshark-users@wireshark.org">wireshark-users@wireshark.org</a>
 and the <a
-href="mailto:tcpdump-workers@tcpdump.org">tcpdump-workers@tcpdump.org</a>
+href="mailto:tcpdump-workers@lists.tcpdump.org">tcpdump-workers@lists.tcpdump.org</a>
 mailing lists to see if anybody happens to know about the problem and
 know a workaround or fix for the problem.  In your mail, please give
 full details of the problem, as described above, and also indicate that
