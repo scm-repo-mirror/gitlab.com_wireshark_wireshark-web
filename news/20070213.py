@@ -5,7 +5,7 @@ headline = "McAfee VirusScan False Positive"
 article = '''\
 
 Since the release of Wireshark 0.99.5, several users
-<href url="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1368"
+<href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1368"
 name="have reported"> that McAfee VirusScan detected adware
 (Adware-Softomate.dll) in the version of WinPcap that comes with the
 Wireshark installer.  The WinPcap project has been receiving similar
