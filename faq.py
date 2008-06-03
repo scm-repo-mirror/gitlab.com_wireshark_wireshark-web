@@ -307,7 +307,7 @@ certification program will be announced in Q3 2007.
 
 Commercial support and development services are available
 from <a href="http://www.cacetech.com/">CACE Technologies</a>.
-""" % (selflink("http://www.wireshark.org/mailman/listinfo"),
+""" % (selflink("https://www.wireshark.org/mailman/listinfo"),
        selflink("irc://irc.freenode.net/wireshark")
        ))
 
