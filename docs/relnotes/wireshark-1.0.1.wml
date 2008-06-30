@@ -6,13 +6,6 @@
 
 <wireshark:right-column-start>
 
-<div id="motd_yellow">
-This advisory refers to Wireshark 1.0.1, which has not been released yet.
-If you need to update your copy immediately, you can
-<href url="http://www.wireshark.org/download/prerelease/"
-name="download Wireshark 1.0.1pre1">.
-</div><br />
-
 <div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id862553"></a>Wireshark 1.0.1 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#BugFixes">Bug Fixes</a></span></dt><dt><span class="section"><a href="#NewFeatures">New and Updated Features</a></span></dt><dt><span class="section"><a href="#NewProtocols">New Protocol Support</a></span></dt><dt><span class="section"><a href="#UpdatedProtocols">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#NewCapture">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#VendorPackages">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
       Wireshark is the world's most popular network protocol analyzer.  It
       is used for troubleshooting, analysis, development, and education.
@@ -23,22 +16,34 @@ name="download Wireshark 1.0.1pre1">.
 
       </p><div class="itemizedlist"><ul type="disc"><li><p>
             The GSM SMS dissector could crash.
-
+            
           </p><p>Versions affected: 0.99.2 to 1.0.0</p><p>
-
+            
           </p></li><li><p>
             The PANA and KISMET dissectors could force Wireshark to quit
 	    unexpectedly.
-
-
+            
+	    
           </p><p>Versions affected: 0.99.3 to 1.0.0</p><p>
-
+            
           </p></li><li><p>
-            The RTMTP dissector could crash.
-
-
+            The RTMPT dissector could crash.
+            
+	    
           </p><p>Versions affected: 0.99.8 to 1.0.0</p><p>
-
+            
+          </p></li><li><p>
+            The RMI dissector could disclose system memory. Discovered by
+	    Noam Rathus.
+            
+          </p><p>Versions affected: 0.9.5 to 1.0.0</p><p>
+            
+          </p></li><li><p>
+            The syslog dissector could crash.
+            
+	    
+          </p><p>Versions affected: 1.0.0</p><p>
+            
           </p></li></ul></div><p>
 
     </p><p>
@@ -69,6 +74,10 @@ name="download Wireshark 1.0.1pre1">.
           Window scaling bug.
           (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2378" target="_top">Bug
           2378</a>)
+        </p></li><li><p>
+          Bugs in the EIGRP dissector.
+          (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2381" target="_top">Bug
+          2381</a>)
         </p></li><li><p>
           E212 Mobile network code 3rd digit is not correctly decoded.
           (<a href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2393" target="_top">Bug
@@ -198,13 +207,16 @@ BACnet BVLC,
 BOOTP,
 E212,
 iSCSI,
+IUA,
 LDAP,
 MGCP,
 MIKEY,
 MSMMS,
+RMI,
 RPC,
 RTCP,
 RTP,
+SIP,
 SNMP,
 TCP,
 UNIStim,

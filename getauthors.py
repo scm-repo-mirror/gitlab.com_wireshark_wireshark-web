@@ -27,10 +27,10 @@ def try_url(url):
 
 version = sys.argv[1]
 
-if version != 'trunk':
-    authors = try_url(svn_url + 'releases/wireshark-' + sys.argv[1] + '/AUTHORS')
-else:
+if version.startswith('trunk'):
     authors = try_url(svn_url + 'trunk/AUTHORS')
+else:
+    authors = try_url(svn_url + 'releases/wireshark-' + sys.argv[1] + '/AUTHORS')
 
 if len(authors) < 300:
     authors = try_url(svn_url + 'trunk-' + sys.argv[1] + '/AUTHORS')
