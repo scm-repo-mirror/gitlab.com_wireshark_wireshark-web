@@ -1,18 +1,10 @@
 STAGING_DEST=/web/staging.wireshark.org/docroot/ads
 
+BANNERS=$(wildcard banner.*.png)
 INC_FILES=\
 	airpcap-qa160x600.inc	\
 	airpcap-qa728x90.inc	\
-	banner.v01.png		\
-	banner.v02.png		\
-	banner.v03.png		\
-	banner.v04.png		\
-	banner.v05.png		\
-	banner.v06.png		\
-	banner.v07.png		\
-	banner.fp01.png		\
-	banner.fp02.png		\
-	banner.fp03.png		\
+	$(BANNERS)		\
 	tnt-random160x600.inc	\
 	tnt-random728x90.inc	\
 	stop-hopping160x600.inc	\
