@@ -25,6 +25,6 @@ stage-build: all
 		./jsmin.py < $$script > $(STAGING_DEST)/$$script ; \
 	done
 	cd $(STAGING_DEST)
-	rm downloads-$(CUR_WIN32_VERSION).js
+	rm -f downloads-$(CUR_WIN32_VERSION).js
 	ln -s ./downloads.js downloads-$(CUR_WIN32_VERSION).js
 
