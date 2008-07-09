@@ -14,6 +14,8 @@ SCRIPTS=\
 	downloads.js	\
 	menu.js		\
 
+CUR_WIN32_VERSION=$(shell ../include/cur_version win32)
+
 downloads.js: downloads.wml ../include/versions.wml
 
 all: $(SCRIPTS)
@@ -22,4 +24,7 @@ stage-build: all
 	@ for script in $(SCRIPTS) ; do \
 		./jsmin.py < $$script > $(STAGING_DEST)/$$script ; \
 	done
+	cd $(STAGING_DEST)
+	rm downloads-$(CUR_WIN32_VERSION).js
+	ln -s ./downloads.js downloads-$(CUR_WIN32_VERSION).js
 

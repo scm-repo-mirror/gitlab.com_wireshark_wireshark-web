@@ -1,0 +1,23 @@
+#!/usr/bin/env python
+#
+# Cur-version. Prints the current Wireshark version.
+
+import sys, os.path
+
+ver_tag = '<define-tag wireshark:stable-version '
+
+if len(sys.argv) > 1 and sys.argv[1] == 'win32':
+    ver_tag = '<define-tag wireshark:stable-version-win32 '
+
+inc_dir = os.path.dirname(sys.argv[0])
+
+vwf = open(os.path.join(inc_dir, 'versions.wml'), 'r')
+
+doit = False
+for line in vwf.readlines():
+    if doit:
+        sys.stdout.write(line.strip())
+	sys.exit(0)
+    if line.startswith(ver_tag):
+        doit = True
+
