@@ -14,7 +14,8 @@ SCRIPTS=\
 	downloads.js	\
 	menu.js		\
 
-CUR_WIN32_VERSION=$(shell ../include/cur_version win32)
+# Requires GNU make
+CUR_WIN32_VERSION=$(shell $(STAGING_DEST)/include/cur_version win32)
 
 downloads.js: downloads.wml ../include/versions.wml
 
