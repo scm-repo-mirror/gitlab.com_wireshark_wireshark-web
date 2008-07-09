@@ -15,7 +15,7 @@ SCRIPTS=\
 	menu.js		\
 
 # Requires GNU make
-CUR_WIN32_VERSION=$(shell $(STAGING_DEST)/include/cur_version win32)
+CUR_WIN32_VERSION=$(shell ../include/cur_version win32)
 
 downloads.js: downloads.wml ../include/versions.wml
 
@@ -25,7 +25,7 @@ stage-build: all
 	@ for script in $(SCRIPTS) ; do \
 		./jsmin.py < $$script > $(STAGING_DEST)/$$script ; \
 	done
-	cd $(STAGING_DEST)
-	rm -f downloads-$(CUR_WIN32_VERSION).js
-	ln -s ./downloads.js downloads-$(CUR_WIN32_VERSION).js
+	rm -f $(STAGING_DEST)/downloads-$(CUR_WIN32_VERSION).js
+	ln -s $(STAGING_DEST)/downloads.js \
+		$(STAGING_DEST)/downloads-$(CUR_WIN32_VERSION).js
 
