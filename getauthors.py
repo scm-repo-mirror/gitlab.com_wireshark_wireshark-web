@@ -25,7 +25,9 @@ def try_url(url):
     authfile.close()
     return authors
 
-version = sys.argv[1]
+version = 'trunk'
+if len(sys.argv) < 1:
+    version = sys.argv[1]
 
 if version.startswith('trunk'):
     authors = try_url(svn_url + 'trunk/AUTHORS')

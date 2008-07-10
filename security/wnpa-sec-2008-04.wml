@@ -1,0 +1,65 @@
+#include "pageparts.wml"
+<wireshark:page-header page-title="wnpa-sec-2008-04">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Summary</h1>
+
+<p>
+<b>Name:</b> Multiple problems in Wireshark<super>&#174;</super> versions 0.8.19 to 1.0.1
+</p>
+<p>
+<b>Docid:</b> wnpa-sec-2008-03
+</p>
+<p>
+<b>Date:</b> June 30, 2008
+</p>
+<p>
+<b>Versions affected:</b> 0.8.19 up to and including 1.0.1
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+Wireshark 1.0.2 fixes the following vulnerability:
+</p>
+
+<ul>
+
+<li>
+  Wireshark could crash while reassembling packets.
+  <!-- Fixed in r25343 -->
+  (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2470" name="2470">)
+  <br />
+  Versions affected: 0.8.19 to 1.0.1
+  <!-- <href url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????" name="CVE-2008-????"> -->
+
+</ul>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash by injecting a series of malformed
+packets onto the wire or by convincing someone to read a malformed packet trace
+file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.0.2 or later. Due to the nature of this bug, there is
+no workaround for previous versions.
+</p>
+
+</div>
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
+
+<wireshark:page-footer>
+
