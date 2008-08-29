@@ -9,6 +9,7 @@ IMAGE_FILES=\
 	arrow.on.png		\
 	arrow.png		\
 	banner.png		\
+	bossie_logo_08.png	\
 	cacebox.png		\
 	cacebox-bottom.png	\
 	cacebox-middle.png	\
