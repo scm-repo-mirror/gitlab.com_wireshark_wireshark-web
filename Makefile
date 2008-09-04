@@ -59,7 +59,7 @@ $(PAGES): include/pageparts.wml
 about.html: authors.txt getauthors.py
 faq.html: faq.py
 index.html news.rss: make-news.py news
-index.html download.html include/pageparts.wml: include/versions.wml
+index.html download.html include/pageparts.wml wireshark-pad.xml: include/versions.wml
 
 EXTRA_FILES=\
 	favicon.ico	\
