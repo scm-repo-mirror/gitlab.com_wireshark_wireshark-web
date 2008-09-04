@@ -1,0 +1,79 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: PPP Bridging Control Protocol">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: PPP Bridging Control Protocol</h1>
+
+<div><b>Protocol field name:</b> bcp</div>
+<div><b>Versions:</b> 0.99.0 to 1.0.3</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>bcp.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Flags</td>
+  <td>1.0.3</td>
+</tr>
+
+<tr>
+  <td>bcp.flags.bcontrol</td>
+  <td>Boolean</td>
+  <td>Bridge control</td>
+  <td>1.0.3</td>
+</tr>
+
+<tr>
+  <td>bcp.flags.fcs_present</td>
+  <td>Boolean</td>
+  <td>LAN FCS present</td>
+  <td>1.0.3</td>
+</tr>
+
+<tr>
+  <td>bcp.flags.zeropad</td>
+  <td>Boolean</td>
+  <td>802.3 pad zero-filled</td>
+  <td>1.0.3</td>
+</tr>
+
+<tr>
+  <td>bcp.mac_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>MAC Type</td>
+  <td>1.0.3</td>
+</tr>
+
+<tr>
+  <td>bcp.pads</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Pads</td>
+  <td>1.0.3</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
+
+<wireshark:page-footer>

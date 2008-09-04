@@ -275,7 +275,7 @@ def main():
     tmpl_data['approx_fields'] = (tmpl_data['num_fields'] / 1000) * 1000
     tmpl_data['latest_version'] = all_versions[len(all_versions) - 1]
 
-    locale.setlocale(locale.LC_NUMERIC, 'en_US')
+    locale.setlocale(locale.LC_NUMERIC, 'en_US.UTF-8')
     index_f = open('index.wml', 'w')
     index_f.write(pagetemplate.index_header_begin % tmpl_data)
 
