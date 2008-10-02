@@ -16,11 +16,15 @@ If you wish to try 1.1.0, you can download the following packages:
 
 <ul class="item_list">
 
-  <li><href url="http://www.wireshark.org/download/win32/wireshark-win32-1.1.0.exe" name="Windows 32-bit installer">
-  <li><href url="http://www.wireshark.org/download/win32/wireshark-1.1.0.u3p" name="Windows U3 package">
-  <li><href url="http://www.wireshark.org/download/win32/WiresharkPortable-1.1.0.paf.exe" name="Windows PortableApps package">
+  <li><span class="st">Windows 32-bit installer"</span>
+  <li><span class="st">Windows U3 package"</span>
+  <li><span class="st">Windows PortableApps package"</span>
   <li><href url="http://www.wireshark.org/download/osx/Wireshark%201.1.0%20Intel.dmg" name="Mac OS X 10.5 Intel .dmg">
   <li><href url="http://www.wireshark.org/download/src/wireshark-1.1.0.tar.gz" name="Source code">
 
 </ul>
+
+Update: There was a problem with the Windows versions. We're working on
+a new release.
+
 '''
