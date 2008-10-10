@@ -17,7 +17,7 @@ issue that kept Wireshark from running on many Windows machines.
 
 <p>
 
-If you wish to try 1.1.1, you can download the following packages:
+If you'd like to try 1.1.1, you can download the following packages:
 <br />
 
 <ul class="item_list">
