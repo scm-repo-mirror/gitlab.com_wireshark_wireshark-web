@@ -42,6 +42,7 @@ RSYNC_DIRS=\
 
 PAGES=\
 	about.html		\
+	aifooter.html		\
 	bibliography.html	\
 	develop.html		\
 	dl404.html		\
