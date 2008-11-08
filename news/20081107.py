@@ -20,10 +20,11 @@ Specialists</a>' own Mike Penacchi.
 </p>
 <p>
 
-In december Chris Sanders, author of <a
+In December Chris Sanders, author of <a
 href="http://www.nostarch.com/frameset.php?startat=packet_cs">Practical
-Packet Analysis</a> will hold an online course <a
-href="http://www.chrissanders.org/?p=137">with the same name</a>.
+Packet Analysis</a> will hold an online <a
+href="http://www.chrissanders.org/?p=137">Practical Packet Analysis</a>
+course.
 
 </p>
 <p>
