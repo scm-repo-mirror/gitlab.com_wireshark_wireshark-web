@@ -1,6 +1,6 @@
 sticky = 0
 
-headline = "Wireshark classes from Mike Penacchi and Chris Sanders"
+headline = "Wireshark classes from Mike Pennacchi and Chris Sanders"
 
 article = '''\
 
@@ -15,7 +15,7 @@ This month we have <a
 href="http://www.lovemytool.com/blog/2008/11/mike_pennacchi.html">Wireshark
 Quick Start</a> &#8212; three online sessions from <a
 href="http://www.nps-llc.com/index.htm">Network Protocol
-Specialists</a>' own Mike Penacchi.
+Specialists</a>' own Mike Pennacchi.
 
 </p>
 <p>
