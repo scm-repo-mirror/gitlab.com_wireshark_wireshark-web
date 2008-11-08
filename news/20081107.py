@@ -29,6 +29,6 @@ course.
 </p>
 <p>
 
-There's no need to choose. You can attend both!
+No need to choose. Attend both!
 
 '''
