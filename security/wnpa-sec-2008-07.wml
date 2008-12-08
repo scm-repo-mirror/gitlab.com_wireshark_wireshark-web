@@ -1,8 +1,13 @@
 #include "pageparts.wml"
 <define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
+<set-var fileinfo=<get-file-properties <__file__>>>
+<define-tag wireshark:filedate whitespace=delete>
+<date time="<get-var fileinfo[2]>" format="%B %d, %Y">
+</define-tag>
+
 <define-tag wireshark:startver>0.99.0</define-tag>
 <define-tag wireshark:endver>1.0.4</define-tag>
-<define-tag wireshark:fixedver>1.0.5</define-tag>
+<define-tag wireshark:fixver>1.0.5</define-tag>
 
 <wireshark:page-header page-title="<wireshark:docid />">
 <wireshark:top-navbar>
@@ -21,7 +26,7 @@
 <b>Docid:</b> <wireshark:docid />
 </p>
 <p>
-<b>Date:</b> October 20, 2008
+<b>Date:</b> <wireshark:filedate />
 </p>
 <p>
 <b>Versions affected:</b> <wireshark:startver /> up to and including
@@ -33,7 +38,7 @@
 <h2>Description</h2>
 
 <p>
-Wireshark <wireshark:fixedver /> fixes the following vulnerabilities:
+Wireshark <wireshark:fixver /> fixes the following vulnerabilities:
 </p>
 
 <ul>
@@ -64,7 +69,7 @@ file.
 <h2>Resolution</h2>
 
 <p>
-Upgrade to Wireshark <wireshark:fixedver /> or later.
+Upgrade to Wireshark <wireshark:fixver /> or later.
 </p>
 
 <p>
