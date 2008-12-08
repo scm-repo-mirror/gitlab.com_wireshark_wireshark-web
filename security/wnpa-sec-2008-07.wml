@@ -1,7 +1,5 @@
 #include "pageparts.wml"
-<set-var docid=<__file__>>
-<subst-in-var <get-var docid> ".wml$">
-<define-tag wireshark:docid><get-var docid></define-tag>
+<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
 <define-tag wireshark:startver>0.99.0</define-tag>
 <define-tag wireshark:endver>1.0.4</define-tag>
 <define-tag wireshark:fixedver>1.0.5</define-tag>
