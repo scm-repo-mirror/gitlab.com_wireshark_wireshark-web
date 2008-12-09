@@ -2,32 +2,35 @@
 
 #use wml::std::href
 
+<mp4h-output-radix 2>
+<set-var stable_win32inst_bytes=22253761>
+
 <define-tag wireshark:stable-version whitespace=delete>
-1.0.4
+1.0.5
 </define-tag>;;;wireshark:stable-version
 
 <define-tag wireshark:stable-version-win32 whitespace=delete>
-1.0.4
+1.0.5
 </define-tag>;;;wireshark:stable-version-win32
 
 <define-tag wireshark:stable-win32inst-b whitespace=delete>
-22253761
+<get-var stable_win32inst_bytes>
 </define-tag>;;;wireshark:stable-win32inst-b
 
 <define-tag wireshark:stable-win32inst-kb whitespace=delete>
-21732
+<divide <get-var stable_win32inst_bytes> 1024>
 </define-tag>;;;wireshark:stable-win32inst-kb
 
 <define-tag wireshark:stable-win32inst-mb whitespace=delete>
-21.22
+<divide <get-var stable_win32inst_bytes> 1024 1024>
 </define-tag>;;;wireshark:stable-win32inst-mb
 
 <define-tag wireshark:stable-relday whitespace=delete>
-20
+8
 </define-tag>;;;wireshark:stable-relday
 
 <define-tag wireshark:stable-relmonth whitespace=delete>
-10
+12
 </define-tag>;;;wireshark:stable-relmonth
 
 <define-tag wireshark:stable-relyear whitespace=delete>
