@@ -519,7 +519,7 @@ those network types.
 """)
 
 question("""
-Does Wireshark work on Windows Vista?
+Does Wireshark work on Windows Vista or Windows Server 2008?
 """)
 
 answer("""
