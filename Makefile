@@ -23,6 +23,7 @@ FAQ_URL=http://anonsvn.wireshark.org/wireshark/trunk/help/faq.py
 
 fetch_faq:
 	wget $(FAQ_URL) || curl -O $(FAQ_URL)
+	chmod 755 faq.py
 
 SUBDIRS=\
 	ads		\
