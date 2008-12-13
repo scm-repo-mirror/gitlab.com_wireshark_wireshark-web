@@ -20,6 +20,9 @@ LIVE_DEST=$(LIVE_SITE)/docroot/
 	@ rm -f $@
 	$(WML) $(WMLFLAGS) -W2,-X3082 $*.wml | sed -e 's/@/ [at] /g' > $*.xml
 
+fetch_faq:
+	curl -O http://anonsvn.wireshark.org/wireshark/trunk/help/faq.py
+
 SUBDIRS=\
 	ads		\
 	css		\
@@ -58,7 +61,7 @@ PAGES=\
 
 $(PAGES): include/pageparts.wml
 about.html: authors.txt getauthors.py
-faq.html: faq.py
+faq.html: fetch_faq
 index.html news.rss: make-news.py news
 index.html download.html include/pageparts.wml wireshark-pad.xml: include/versions.wml
 
