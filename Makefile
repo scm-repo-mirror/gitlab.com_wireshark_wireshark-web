@@ -5,6 +5,7 @@ STAGING_SITE=/web/staging.wireshark.org
 STAGING_DEST=$(STAGING_SITE)/docroot/
 LIVE_SITE=/web/www.wireshark.org
 LIVE_DEST=$(LIVE_SITE)/docroot/
+FAQ_URL=http://anonsvn.wireshark.org/wireshark/trunk/help/faq.py
 
 .SUFFIXES: .wml .html .rss .xml
 .wml.html: $(@@:.html=.wml)
@@ -21,7 +22,7 @@ LIVE_DEST=$(LIVE_SITE)/docroot/
 	$(WML) $(WMLFLAGS) -W2,-X3082 $*.wml | sed -e 's/@/ [at] /g' > $*.xml
 
 fetch_faq:
-	curl -O http://anonsvn.wireshark.org/wireshark/trunk/help/faq.py
+	wget $(FAQ_URL) || curl -O $(FAQ_URL)
 
 SUBDIRS=\
 	ads		\
