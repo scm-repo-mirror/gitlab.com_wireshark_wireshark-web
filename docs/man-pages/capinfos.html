@@ -1,9 +1,11 @@
+<?xml version="1.0" ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>capinfos - The Wireshark Network Analyzer 0.99.9</title>
+<title>capinfos - The Wireshark Network Analyzer 1.1.2</title>
 <link rel="stylesheet" href="ws.css" type="text/css" />
-<link rev="made" href="mailto:root@b19.apple.com" />
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
@@ -45,6 +47,7 @@
 [&nbsp;<strong>-y</strong>&nbsp;]
 [&nbsp;<strong>-i</strong>&nbsp;]
 [&nbsp;<strong>-z</strong>&nbsp;]
+[&nbsp;<strong>-x</strong>&nbsp;]
 [&nbsp;<strong>-h</strong>&nbsp;]
 &lt;<em>infile</em>&gt;
 <em>...</em></p>
@@ -70,95 +73,102 @@ the same way <strong>Capinfos</strong> handles this.</p>
 <hr />
 <h1><a name="options">OPTIONS</a></h1>
 <dl>
-<dt><strong><a name="item__2dt">-t</a></strong><br />
-</dt>
+<dt><strong><a name="item__2dt">-t</a></strong>
+
 <dd>
-Displays the capture type of the capture file.
+<p>Displays the capture type of the capture file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2de">-E</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2de">-E</a></strong>
+
 <dd>
-Displays the per-file encapsulation of the capture file.
+<p>Displays the per-file encapsulation of the capture file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dc">-c</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dc">-c</a></strong>
+
 <dd>
-Counts the number of packets in the capture file.
+<p>Counts the number of packets in the capture file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2ds">-s</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2ds">-s</a></strong>
+
 <dd>
-Displays the size of the file, in bytes.  This reports
-the size of the capture file itself.
+<p>Displays the size of the file, in bytes.  This reports
+the size of the capture file itself.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dd">-d</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dd">-d</a></strong>
+
 <dd>
-Displays the total length of all packets in the file, in
+<p>Displays the total length of all packets in the file, in
 bytes.  This counts the size of the packets as they appeared
 in their original form, not as they appear in this file.
 For example, if a packet was originally 1514 bytes and only
 256 of those bytes were saved to the capture file (if packets
 were captured with a snaplen or other slicing option),
-<strong>Capinfos</strong> will consider the packet to have been 1514 bytes.
+<strong>Capinfos</strong> will consider the packet to have been 1514 bytes.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2du">-u</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2du">-u</a></strong>
+
 <dd>
-Displays the capture duration, in seconds.  This is the
+<p>Displays the capture duration, in seconds.  This is the
 difference in time between the earliest packet seen and
-latest packet seen.
+latest packet seen.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2da">-a</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2da">-a</a></strong>
+
 <dd>
-Displays the start time of the capture.  <strong>Capinfos</strong> considers
+<p>Displays the start time of the capture.  <strong>Capinfos</strong> considers
 the earliest timestamp seen to be the start time, so the
 first packet in the capture is not necessarily the earliest -
 if packets exist ``out-of-order'', time-wise, in the capture,
-<strong>Capinfos</strong> detects this.
+<strong>Capinfos</strong> detects this.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2de">-e</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2de">-e</a></strong>
+
 <dd>
-Displays the end time of the capture.  <strong>Capinfos</strong> considers
+<p>Displays the end time of the capture.  <strong>Capinfos</strong> considers
 the latest timestamp seen to be the end time, so the
 last packet in the capture is not necessarily the latest -
 if packets exist ``out-of-order'', time-wise, in the capture,
-<strong>Capinfos</strong> detects this.
+<strong>Capinfos</strong> detects this.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dy">-y</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dy">-y</a></strong>
+
 <dd>
-Displays the average data rate, in bytes
+<p>Displays the average data rate, in bytes</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2di">-i</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2di">-i</a></strong>
+
 <dd>
-Displays the average data rate, in bits
+<p>Displays the average data rate, in bits</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dz">-z</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dz">-z</a></strong>
+
 <dd>
-displays the average packet size, in bytes
+<p>displays the average packet size, in bytes</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dh">-h</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dx">-x</a></strong>
+
 <dd>
-Prints the help listing and exits.
+<p>displays the average packet rate, in packets</p>
 </dd>
-<p></p></dl>
+</li>
+<dt><strong><a name="item__2dh">-h</a></strong>
+
+<dd>
+<p>Prints the help listing and exits.</p>
+</dd>
+</li>
+</dl>
 <p>
 </p>
 <hr />

@@ -1,9 +1,11 @@
+<?xml version="1.0" ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>dumpcap - The Wireshark Network Analyzer 0.99.9</title>
+<title>dumpcap - The Wireshark Network Analyzer 1.1.2</title>
 <link rel="stylesheet" href="ws.css" type="text/css" />
-<link rev="made" href="mailto:root@b19.apple.com" />
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
@@ -73,12 +75,12 @@ syntax follows the rules of the pcap library.</p>
 <hr />
 <h1><a name="options">OPTIONS</a></h1>
 <dl>
-<dt><strong><a name="item__2da__3ccapture_autostop_condition_3e">-a  &lt;capture autostop condition&gt;</a></strong><br />
-</dt>
+<dt><strong><a name="item__2da__3ccapture_autostop_condition_3e">-a  &lt;capture autostop condition&gt;</a></strong>
+
 <dd>
-Specify a criterion that specifies when <strong>Dumpcap</strong> is to stop writing
+<p>Specify a criterion that specifies when <strong>Dumpcap</strong> is to stop writing
 to a capture file.  The criterion is of the form <em>test</em><strong>:</strong><em>value</em>,
-where <em>test</em> is one of:
+where <em>test</em> is one of:</p>
 </dd>
 <dd>
 <p><strong>duration</strong>:<em>value</em> Stop writing to a capture file after <em>value</em> seconds have elapsed.</p>
@@ -92,13 +94,13 @@ current capture file and switch to the next one if filesize is reached.</p>
 <dd>
 <p><strong>files</strong>:<em>value</em> Stop writing to capture files after <em>value</em> number of files were written.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2db__3ccapture_ring_buffer_option_3e">-b  &lt;capture ring buffer option&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2db__3ccapture_ring_buffer_option_3e">-b  &lt;capture ring buffer option&gt;</a></strong>
+
 <dd>
-Cause <strong>Dumpcap</strong> to run in ``multiple files'' mode.  In ``multiple files'' mode, 
+<p>Cause <strong>Dumpcap</strong> to run in ``multiple files'' mode.  In ``multiple files'' mode, 
 <strong>Dumpcap</strong> will write to several capture files. When the first capture file 
-fills up, <strong>Dumpcap</strong> will switch writing to the next file and so on.
+fills up, <strong>Dumpcap</strong> will switch writing to the next file and so on.</p>
 </dd>
 <dd>
 <p>The created filenames are based on the filename given with the <strong>-w</strong> option, the number of 
@@ -129,30 +131,30 @@ elapsed, even if the current file is not completely filled up.</p>
 <p><strong>files</strong>:<em>value</em> begin again with the first file after <em>value</em> number of 
 files were written (form a ring buffer).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_size">-B  &lt;capture buffer size (Win32 only)&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_size">-B  &lt;capture buffer size (Win32 only)&gt;</a></strong>
+
 <dd>
-Win32 only: set capture buffer size (in MB, default is 1MB). This is used by the
+<p>Win32 only: set capture buffer size (in MB, default is 1MB). This is used by the
 the capture driver to buffer packet data until that data can be written to 
-disk. If you encounter packet drops while capturing, try to increase this size.
+disk. If you encounter packet drops while capturing, try to increase this size.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dc__3ccapture_packet_count_3e">-c  &lt;capture packet count&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dc__3ccapture_packet_count_3e">-c  &lt;capture packet count&gt;</a></strong>
+
 <dd>
-Set the maximum number of packets to read when capturing live
-data.
+<p>Set the maximum number of packets to read when capturing live
+data.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dd">-D</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dd">-D</a></strong>
+
 <dd>
-Print a list of the interfaces on which <strong>Dumpcap</strong> can capture, and
+<p>Print a list of the interfaces on which <strong>Dumpcap</strong> can capture, and
 exit.  For each network interface, a number and an
 interface name, possibly followed by a text description of the
 interface, is printed.  The interface name or the number can be supplied
-to the <strong>-i</strong> option to specify an interface on which to capture.
+to the <strong>-i</strong> option to specify an interface on which to capture.</p>
 </dd>
 <dd>
 <p>This can be useful on systems that don't have a command to list them  
@@ -168,28 +170,28 @@ to be able to capture network traffic.
 If ``<strong>dumpcap -D</strong>'' is not run from such an account, it will not list 
 any interfaces.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2df__3ccapture_filter_3e">-f  &lt;capture filter&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2df__3ccapture_filter_3e">-f  &lt;capture filter&gt;</a></strong>
+
 <dd>
-Set the capture filter expression.
+<p>Set the capture filter expression.</p>
 </dd>
 <dd>
 <p>The entire filter expression must be specified as a single argument (which means 
 that if it contains spaces, it must be quoted).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dh">-h</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dh">-h</a></strong>
+
 <dd>
-Print the version and options and exits.
+<p>Print the version and options and exits.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2di__3ccapture_interface_3e_7c_2d">-i  &lt;capture interface&gt;|-</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2di__3ccapture_interface_3e_7c_2d">-i  &lt;capture interface&gt;|-</a></strong>
+
 <dd>
-Set the name of the network interface or pipe to use for live packet
-capture.
+<p>Set the name of the network interface or pipe to use for live packet
+capture.</p>
 </dd>
 <dd>
 <p>Network interface names should match one of the names listed in
@@ -214,61 +216,62 @@ standard libpcap format.</p>
 <p>Note: the Win32 version of <strong>Dumpcap</strong> doesn't support capturing from
 pipes or stdin!</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dl">-L</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dl">-L</a></strong>
+
 <dd>
-List the data link types supported by the interface and exit. The reported
-link types can be used for the <strong>-y</strong> option.
+<p>List the data link types supported by the interface and exit. The reported
+link types can be used for the <strong>-y</strong> option.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dm">-M</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dm">-M</a></strong>
+
 <dd>
-When used with <strong>-D</strong> and <strong>-L</strong>, print verbose, machine-readable output.
+<p>When used with <strong>-D</strong> and <strong>-L</strong>, print verbose, machine-readable output.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dp">-p</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dp">-p</a></strong>
+
 <dd>
-<em>Don't</em> put the interface into promiscuous mode.  Note that the
+<p><em>Don't</em> put the interface into promiscuous mode.  Note that the
 interface might be in promiscuous mode for some other reason; hence,
 <strong>-p</strong> cannot be used to ensure that the only traffic that is captured is
 traffic sent to or from the machine on which <strong>Dumpcap</strong> is running,
 broadcast traffic, and multicast traffic to addresses received by that
-machine.
+machine.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2ds__3ccapture_snaplen_3e">-s  &lt;capture snaplen&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2ds__3ccapture_snaplen_3e">-s  &lt;capture snaplen&gt;</a></strong>
+
 <dd>
-Set the default snapshot length to use when capturing live data. 
+<p>Set the default snapshot length to use when capturing live data. 
 No more than <em>snaplen</em> bytes of each network packet will be read into
-memory, or saved to disk.
+memory, or saved to disk.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dv">-v</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dv">-v</a></strong>
+
 <dd>
-Print the version and exit.
+<p>Print the version and exit.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dw__3coutfile_3e">-w  &lt;outfile&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dw__3coutfile_3e">-w  &lt;outfile&gt;</a></strong>
+
 <dd>
-Write raw packet data to <em>outfile</em>.
+<p>Write raw packet data to <em>outfile</em>.</p>
 </dd>
 <dd>
 <p>NOTE: The usage of ``-'' for stdout is not allowed here!</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dy__3ccapture_link_type_3e">-y  &lt;capture link type&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dy__3ccapture_link_type_3e">-y  &lt;capture link type&gt;</a></strong>
+
 <dd>
-Set the data link type to use while capturing packets.  The values
-reported by <strong>-L</strong> are the values that can be used.
+<p>Set the data link type to use while capturing packets.  The values
+reported by <strong>-L</strong> are the values that can be used.</p>
 </dd>
-<p></p></dl>
+</li>
+</dl>
 <p>
 </p>
 <hr />

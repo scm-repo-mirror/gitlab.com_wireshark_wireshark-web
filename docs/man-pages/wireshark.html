@@ -1,9 +1,11 @@
+<?xml version="1.0" ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>The Wireshark Network Analyzer 0.99.9</title>
+<title>The Wireshark Network Analyzer 1.1.2</title>
 <link rel="stylesheet" href="ws.css" type="text/css" />
-<link rev="made" href="mailto:root@b19.apple.com" />
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
@@ -57,6 +59,7 @@
 [&nbsp;<strong>-H</strong>&nbsp;]
 [&nbsp;<strong>-i</strong>&nbsp;&lt;capture&nbsp;interface&gt;|-&nbsp;]
 [&nbsp;<strong>-k</strong>&nbsp;]
+[&nbsp;<strong>-K</strong>&nbsp;&lt;keytab&gt;&nbsp;] 
 [&nbsp;<strong>-l</strong>&nbsp;]
 [&nbsp;<strong>-L</strong>&nbsp;]
 [&nbsp;<strong>-m</strong>&nbsp;&lt;font&gt;&nbsp;]
@@ -88,62 +91,62 @@ is <strong>libpcap</strong> format, which is also the format used by <strong>tcp
 various other tools.</p>
 <p><strong>Wireshark</strong> can read / import the following file formats:</p>
 <ul>
-<li><strong><a name="item_libpcap_2c_tcpdump_and_various_other_tools_using_t">libpcap, tcpdump and various other tools using tcpdump's capture format</a></strong><br />
-</li>
-<li><strong><a name="item_b_3csnoop_3e_and_b_3catmsnoop_3e"><strong>snoop</strong> and <strong>atmsnoop</strong></a></strong><br />
-</li>
-<li><strong><a name="item_shomiti_2ffinisar_b_3csurveyor_3e_captures">Shomiti/Finisar <strong>Surveyor</strong> captures</a></strong><br />
-</li>
-<li><strong><a name="item_novell_b_3clanalyzer_3e_captures">Novell <strong>LANalyzer</strong> captures</a></strong><br />
-</li>
-<li><strong><a name="item_microsoft_b_3cnetwork_monitor_3e_captures">Microsoft <strong>Network Monitor</strong> captures</a></strong><br />
-</li>
-<li><strong><a name="item_aix_27s_b_3ciptrace_3e_captures">AIX's <strong>iptrace</strong> captures</a></strong><br />
-</li>
-<li><strong><a name="item_cinco_networks_b_3cnetxray_3e_captures">Cinco Networks <strong>NetXRay</strong> captures</a></strong><br />
-</li>
-<li><strong><a name="item_network_associates_windows_2dbased_b_3csniffer_3e_">Network Associates Windows-based <strong>Sniffer</strong> captures</a></strong><br />
-</li>
-<li><strong><a name="item_network_general_2fnetwork_associates_dos_2dbased_b">Network General/Network Associates DOS-based <strong>Sniffer</strong> (compressed or uncompressed) captures</a></strong><br />
-</li>
-<li><strong><a name="item_ag_group_2fwildpackets_b_3cetherpeek_3e_2fb_3ctoke">AG Group/WildPackets <strong>EtherPeek</strong>/<strong>TokenPeek</strong>/<strong>AiroPeek</strong>/<strong>EtherHelp</strong>/<strong>PacketGrabber</strong> captures</a></strong><br />
-</li>
-<li><strong><a name="item_b_3cradcom_3e_27s_wan_2flan_analyzer_captures"><strong>RADCOM</strong>'s WAN/LAN analyzer captures</a></strong><br />
-</li>
-<li><strong><a name="item_network_instruments_b_3cobserver_3e_version_9_capt">Network Instruments <strong>Observer</strong> version 9 captures</a></strong><br />
-</li>
-<li><strong><a name="item_b_3clucent_2fascend_3e_router_debug_output"><strong>Lucent/Ascend</strong> router debug output</a></strong><br />
-</li>
-<li><strong><a name="item_files_from_hp_2dux_27s_b_3cnettl_3e">files from HP-UX's <strong>nettl</strong></a></strong><br />
-</li>
-<li><strong><a name="item_b_3ctoshiba_27s_3e_isdn_routers_dump_output"><strong>Toshiba's</strong> ISDN routers dump output</a></strong><br />
-</li>
-<li><strong><a name="item_the_output_from_b_3ci4btrace_3e_from_the_isdn4bsd_">the output from <strong>i4btrace</strong> from the ISDN4BSD project</a></strong><br />
-</li>
-<li><strong><a name="item_traces_from_the_b_3ceyesdn_3e_usb_s0_2e">traces from the <strong>EyeSDN</strong> USB S0.</a></strong><br />
-</li>
-<li><strong><a name="item_the_output_in_b_3ciplog_3e_format_from_the_cisco_s">the output in <strong>IPLog</strong> format from the Cisco Secure Intrusion Detection System</a></strong><br />
-</li>
-<li><strong><a name="item_b_3cpppd_logs_3e__28pppdump_format_29"><strong>pppd logs</strong> (pppdump format)</a></strong><br />
-</li>
-<li><strong><a name="item_the_output_from_vms_27s_b_3ctcpiptrace_3e_2fb_3ctc">the output from VMS's <strong>TCPIPtrace</strong>/<strong>TCPtrace</strong>/<strong>UCX$TRACE</strong> utilities</a></strong><br />
-</li>
-<li><strong><a name="item_the_text_output_from_the_b_3cdbs_etherwatch_3e_vms">the text output from the <strong>DBS Etherwatch</strong> VMS utility</a></strong><br />
-</li>
-<li><strong><a name="item_visual_networks_27_b_3cvisual_uptime_3e_traffic_ca">Visual Networks' <strong>Visual UpTime</strong> traffic capture</a></strong><br />
-</li>
-<li><strong><a name="item_the_output_from_b_3ccosine_3e_l2_debug">the output from <strong>CoSine</strong> L2 debug</a></strong><br />
-</li>
-<li><strong><a name="item_the_output_from_accellent_27s_b_3c5views_3e_lan_ag">the output from Accellent's <strong>5Views</strong> LAN agents</a></strong><br />
-</li>
-<li><strong><a name="item_endace_measurement_systems_27_erf_format_captures">Endace Measurement Systems' ERF format captures</a></strong><br />
-</li>
-<li><strong><a name="item_linux_bluez_bluetooth_stack_b_3chcidump__2dw_3e_tr">Linux Bluez Bluetooth stack <strong>hcidump -w</strong> traces</a></strong><br />
-</li>
-<li><strong><a name="item_catapult_dct2000__2eout_files">Catapult DCT2000 .out files</a></strong><br />
-</li>
-<li><strong><a name="item_tamosoft_commview_files">TamoSoft CommView files</a></strong><br />
-</li>
+<li><strong><a name="item_libpcap_2c_tcpdump_and_various_other_tools_using_t">libpcap, tcpdump and various other tools using tcpdump's capture format</a></strong>
+
+<li><strong><a name="item_b_3csnoop_3e_and_b_3catmsnoop_3e"><strong>snoop</strong> and <strong>atmsnoop</strong></a></strong>
+
+<li><strong><a name="item_shomiti_2ffinisar_b_3csurveyor_3e_captures">Shomiti/Finisar <strong>Surveyor</strong> captures</a></strong>
+
+<li><strong><a name="item_novell_b_3clanalyzer_3e_captures">Novell <strong>LANalyzer</strong> captures</a></strong>
+
+<li><strong><a name="item_microsoft_b_3cnetwork_monitor_3e_captures">Microsoft <strong>Network Monitor</strong> captures</a></strong>
+
+<li><strong><a name="item_aix_27s_b_3ciptrace_3e_captures">AIX's <strong>iptrace</strong> captures</a></strong>
+
+<li><strong><a name="item_cinco_networks_b_3cnetxray_3e_captures">Cinco Networks <strong>NetXRay</strong> captures</a></strong>
+
+<li><strong><a name="item_network_associates_windows_2dbased_b_3csniffer_3e_">Network Associates Windows-based <strong>Sniffer</strong> captures</a></strong>
+
+<li><strong><a name="item_network_general_2fnetwork_associates_dos_2dbased_b">Network General/Network Associates DOS-based <strong>Sniffer</strong> (compressed or uncompressed) captures</a></strong>
+
+<li><strong><a name="item_ag_group_2fwildpackets_b_3cetherpeek_3e_2fb_3ctoke">AG Group/WildPackets <strong>EtherPeek</strong>/<strong>TokenPeek</strong>/<strong>AiroPeek</strong>/<strong>EtherHelp</strong>/<strong>PacketGrabber</strong> captures</a></strong>
+
+<li><strong><a name="item_b_3cradcom_3e_27s_wan_2flan_analyzer_captures"><strong>RADCOM</strong>'s WAN/LAN analyzer captures</a></strong>
+
+<li><strong><a name="item_network_instruments_b_3cobserver_3e_version_9_capt">Network Instruments <strong>Observer</strong> version 9 captures</a></strong>
+
+<li><strong><a name="item_b_3clucent_2fascend_3e_router_debug_output"><strong>Lucent/Ascend</strong> router debug output</a></strong>
+
+<li><strong><a name="item_files_from_hp_2dux_27s_b_3cnettl_3e">files from HP-UX's <strong>nettl</strong></a></strong>
+
+<li><strong><a name="item_b_3ctoshiba_27s_3e_isdn_routers_dump_output"><strong>Toshiba's</strong> ISDN routers dump output</a></strong>
+
+<li><strong><a name="item_the_output_from_b_3ci4btrace_3e_from_the_isdn4bsd_">the output from <strong>i4btrace</strong> from the ISDN4BSD project</a></strong>
+
+<li><strong><a name="item_traces_from_the_b_3ceyesdn_3e_usb_s0_2e">traces from the <strong>EyeSDN</strong> USB S0.</a></strong>
+
+<li><strong><a name="item_the_output_in_b_3ciplog_3e_format_from_the_cisco_s">the output in <strong>IPLog</strong> format from the Cisco Secure Intrusion Detection System</a></strong>
+
+<li><strong><a name="item_b_3cpppd_logs_3e__28pppdump_format_29"><strong>pppd logs</strong> (pppdump format)</a></strong>
+
+<li><strong><a name="item_the_output_from_vms_27s_b_3ctcpiptrace_3e_2fb_3ctc">the output from VMS's <strong>TCPIPtrace</strong>/<strong>TCPtrace</strong>/<strong>UCX$TRACE</strong> utilities</a></strong>
+
+<li><strong><a name="item_the_text_output_from_the_b_3cdbs_etherwatch_3e_vms">the text output from the <strong>DBS Etherwatch</strong> VMS utility</a></strong>
+
+<li><strong><a name="item_visual_networks_27_b_3cvisual_uptime_3e_traffic_ca">Visual Networks' <strong>Visual UpTime</strong> traffic capture</a></strong>
+
+<li><strong><a name="item_the_output_from_b_3ccosine_3e_l2_debug">the output from <strong>CoSine</strong> L2 debug</a></strong>
+
+<li><strong><a name="item_the_output_from_accellent_27s_b_3c5views_3e_lan_ag">the output from Accellent's <strong>5Views</strong> LAN agents</a></strong>
+
+<li><strong><a name="item_endace_measurement_systems_27_erf_format_captures">Endace Measurement Systems' ERF format captures</a></strong>
+
+<li><strong><a name="item_linux_bluez_bluetooth_stack_b_3chcidump__2dw_3e_tr">Linux Bluez Bluetooth stack <strong>hcidump -w</strong> traces</a></strong>
+
+<li><strong><a name="item_catapult_dct2000__2eout_files">Catapult DCT2000 .out files</a></strong>
+
+<li><strong><a name="item_tamosoft_commview_files">TamoSoft CommView files</a></strong>
+
 </ul>
 <p>There is no need to tell <strong>Wireshark</strong> what type of
 file you are reading; it will determine the file type by itself.
@@ -178,12 +181,12 @@ be unable to read compressed files.</p>
 <p>Most users will want to start <strong>Wireshark</strong> without options and configure
 it from the menus instead. Those users may just skip this section.</p>
 <dl>
-<dt><strong><a name="item__2da__3ccapture_autostop_condition_3e">-a  &lt;capture autostop condition&gt;</a></strong><br />
-</dt>
+<dt><strong><a name="item__2da__3ccapture_autostop_condition_3e">-a  &lt;capture autostop condition&gt;</a></strong>
+
 <dd>
-Specify a criterion that specifies when <strong>Wireshark</strong> is to stop writing
+<p>Specify a criterion that specifies when <strong>Wireshark</strong> is to stop writing
 to a capture file.  The criterion is of the form <em>test</em><strong>:</strong><em>value</em>,
-where <em>test</em> is one of:
+where <em>test</em> is one of:</p>
 </dd>
 <dd>
 <p><strong>duration</strong>:<em>value</em> Stop writing to a capture file after <em>value</em> seconds have elapsed.</p>
@@ -197,13 +200,13 @@ current capture file and switch to the next one if filesize is reached.</p>
 <dd>
 <p><strong>files</strong>:<em>value</em> Stop writing to capture files after <em>value</em> number of files were written.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2db__3ccapture_ring_buffer_option_3e">-b  &lt;capture ring buffer option&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2db__3ccapture_ring_buffer_option_3e">-b  &lt;capture ring buffer option&gt;</a></strong>
+
 <dd>
-Cause <strong>Wireshark</strong> to run in ``multiple files'' mode.  In ``multiple files'' mode,
+<p>Cause <strong>Wireshark</strong> to run in ``multiple files'' mode.  In ``multiple files'' mode,
 <strong>Wireshark</strong> will write to several capture files. When the first capture file
-fills up, <strong>Wireshark</strong> will switch writing to the next file and so on.
+fills up, <strong>Wireshark</strong> will switch writing to the next file and so on.</p>
 </dd>
 <dd>
 <p>The created filenames are based on the filename given with the <strong>-w</strong> flag, the number of
@@ -234,36 +237,36 @@ elapsed, even if the current file is not completely filled up.</p>
 <p><strong>files</strong>:<em>value</em> begin again with the first file after <em>value</em> number of
 files were written (form a ring buffer).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_size">-B  &lt;capture buffer size (Win32 only)&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_size">-B  &lt;capture buffer size (Win32 only)&gt;</a></strong>
+
 <dd>
-Win32 only: set capture buffer size (in MB, default is 1MB). This is used by the
+<p>Win32 only: set capture buffer size (in MB, default is 1MB). This is used by the
 the capture driver to buffer packet data until that data can be written to
-disk. If you encounter packet drops while capturing, try to increase this size.
+disk. If you encounter packet drops while capturing, try to increase this size.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dc__3ccapture_packet_count_3e">-c  &lt;capture packet count&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dc__3ccapture_packet_count_3e">-c  &lt;capture packet count&gt;</a></strong>
+
 <dd>
-Set the maximum number of packets to read when capturing live
-data.
+<p>Set the maximum number of packets to read when capturing live
+data.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dc__3cconfiguration_profile_3e">-C  &lt;configuration profile&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dc__3cconfiguration_profile_3e">-C  &lt;configuration profile&gt;</a></strong>
+
 <dd>
-Start with the given configuration profile.
+<p>Start with the given configuration profile.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dd">-D</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dd">-D</a></strong>
+
 <dd>
-Print a list of the interfaces on which <strong>Wireshark</strong> can capture, and
+<p>Print a list of the interfaces on which <strong>Wireshark</strong> can capture, and
 exit.  For each network interface, a number and an
 interface name, possibly followed by a text description of the
 interface, is printed.  The interface name or the number can be supplied
-to the <strong>-i</strong> flag to specify an interface on which to capture.
+to the <strong>-i</strong> flag to specify an interface on which to capture.</p>
 </dd>
 <dd>
 <p>This can be useful on systems that don't have a command to list them
@@ -278,44 +281,44 @@ network capture must be run from an account with special privileges (for
 example, as root), then, if <strong>Wireshark</strong> is run with the <strong>-D</strong> flag and
 is not run from such an account, it will not list any interfaces.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2d_2ddisplay_3d_3cx_display_to_use_3e">--display=&lt;X display to use&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2d_2ddisplay_3d_3cx_display_to_use_3e">--display=&lt;X display to use&gt;</a></strong>
+
 <dd>
-Specifies the X display to use.  A hostname and screen (otherhost:0.0)
+<p>Specifies the X display to use.  A hostname and screen (otherhost:0.0)
 or just a screen (:0.0) can be specified.  This option is not available
-under Windows.
+under Windows.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2df__3ccapture_filter_3e">-f  &lt;capture filter&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2df__3ccapture_filter_3e">-f  &lt;capture filter&gt;</a></strong>
+
 <dd>
-Set the capture filter expression.
+<p>Set the capture filter expression.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dg__3cpacket_number_3e">-g  &lt;packet number&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dg__3cpacket_number_3e">-g  &lt;packet number&gt;</a></strong>
+
 <dd>
-After reading in a capture file using the <strong>-r</strong> flag, go to the given <em>packet number</em>.
+<p>After reading in a capture file using the <strong>-r</strong> flag, go to the given <em>packet number</em>.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dh">-h</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dh">-h</a></strong>
+
 <dd>
-Print the version and options and exit.
+<p>Print the version and options and exit.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dh">-H</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dh">-H</a></strong>
+
 <dd>
-Hide the capture info dialog during live packet capture.
+<p>Hide the capture info dialog during live packet capture.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2di__3ccapture_interface_3e_7c_2d">-i  &lt;capture interface&gt;|-</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2di__3ccapture_interface_3e_7c_2d">-i  &lt;capture interface&gt;|-</a></strong>
+
 <dd>
-Set the name of the network interface or pipe to use for live packet
-capture.
+<p>Set the name of the network interface or pipe to use for live packet
+capture.</p>
 </dd>
 <dd>
 <p>Network interface names should match one of the names listed in
@@ -340,57 +343,67 @@ standard libpcap format.</p>
 <p>Note: the Win32 version of <strong>Wireshark</strong> doesn't support capturing from
 pipes or stdin!</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dk">-k</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dk">-k</a></strong>
+
 <dd>
-Start the capture session immediately.  If the <strong>-i</strong> flag was
+<p>Start the capture session immediately.  If the <strong>-i</strong> flag was
 specified, the capture uses the specified interface.  Otherwise,
 <strong>Wireshark</strong> searches the list of interfaces, choosing the first
 non-loopback interface if there are any non-loopback interfaces, and
 choosing the first loopback interface if there are no non-loopback
 interfaces; if there are no interfaces, <strong>Wireshark</strong> reports an error and
-doesn't start the capture.
+doesn't start the capture.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dl">-l</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dk__3ckeytab_3e">-K  &lt;keytab&gt;</a></strong>
+
 <dd>
-Turn on automatic scrolling if the packet display is being updated
+<p>Load kerberos crypto keys from the specified keytab file.
+This option can be used multiple times to load keys from several files.</p>
+</dd>
+<dd>
+<p>Example: <strong>-K krb5.keytab</strong></p>
+</dd>
+</li>
+<dt><strong><a name="item__2dl">-l</a></strong>
+
+<dd>
+<p>Turn on automatic scrolling if the packet display is being updated
 automatically as packets arrive during a capture (as specified by the
-<strong>-S</strong> flag).
+<strong>-S</strong> flag).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dl">-L</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dl">-L</a></strong>
+
 <dd>
-List the data link types supported by the interface and exit.
+<p>List the data link types supported by the interface and exit.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dm__3cfont_3e">-m  &lt;font&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dm__3cfont_3e">-m  &lt;font&gt;</a></strong>
+
 <dd>
-Set the name of the font used by <strong>Wireshark</strong> for most text.  <strong>Wireshark</strong>
+<p>Set the name of the font used by <strong>Wireshark</strong> for most text.  <strong>Wireshark</strong>
 will construct the name of the bold font used for the data in the byte
 view pane that corresponds to the field selected in the packet details
-pane from the name of the main text font.
+pane from the name of the main text font.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dn">-n</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dn">-n</a></strong>
+
 <dd>
-Disable network object name resolution (such as hostname, TCP and UDP port
-names), the <strong>-N</strong> flag might override this one.
+<p>Disable network object name resolution (such as hostname, TCP and UDP port
+names), the <strong>-N</strong> flag might override this one.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dn__3cname_resolving_flags_3e">-N  &lt;name resolving flags&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dn__3cname_resolving_flags_3e">-N  &lt;name resolving flags&gt;</a></strong>
+
 <dd>
-Turn on name resolving only for particular types of addresses and port
+<p>Turn on name resolving only for particular types of addresses and port
 numbers, with name resolving for other types of addresses and port
 numbers turned off. This flag overrides <strong>-n</strong> if both <strong>-N</strong> and <strong>-n</strong> are
 present. If both <strong>-N</strong> and <strong>-n</strong> flags are not present, all name resolutions are
-turned on.
+turned on.</p>
 </dd>
 <dd>
 <p>The argument is a string that may contain the letters:</p>
@@ -407,17 +420,17 @@ turned on.
 <dd>
 <p><strong>C</strong> to enable concurrent (asynchronous) DNS lookups</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2do__3cpreference_2frecent_setting_3e">-o  &lt;preference/recent setting&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2do__3cpreference_2frecent_setting_3e">-o  &lt;preference/recent setting&gt;</a></strong>
+
 <dd>
-Set a preference or recent value, overriding the default value and any value
+<p>Set a preference or recent value, overriding the default value and any value
 read from a preference/recent file. The argument to the flag is a string of
 the form <em>prefname</em><strong>:</strong><em>value</em>, where <em>prefname</em> is the name of the
 preference/recent value (which is the same name that would appear in the
 preference/recent file), and <em>value</em> is the value to which it should be set.
 Since <strong>Ethereal</strong> 0.10.12, the recent settings replaces the formerly used
--B, -P and -T flags to manipulate the GUI dimensions.
+-B, -P and -T flags to manipulate the GUI dimensions.</p>
 </dd>
 <dd>
 <p>If <em>prefname</em> is ``uat'', you can override settings in various user access
@@ -427,22 +440,22 @@ the form of a valid record for that file, including quotes. For instance, to
 specify a user DLT from the command line, you would use</p>
 </dd>
 <p>-o ``uat:user_dlts:\''User 0 (DLT=147)\``,\''cops\``,\''0\``,\''\``,\''0\``,\''\``''</p>
-<dt><strong><a name="item__2dp">-p</a></strong><br />
-</dt>
+<dt><strong><a name="item__2dp">-p</a></strong>
+
 <dd>
-<em>Don't</em> put the interface into promiscuous mode.  Note that the
+<p><em>Don't</em> put the interface into promiscuous mode.  Note that the
 interface might be in promiscuous mode for some other reason; hence,
 <strong>-p</strong> cannot be used to ensure that the only traffic that is captured is
 traffic sent to or from the machine on which <strong>Wireshark</strong> is running,
 broadcast traffic, and multicast traffic to addresses received by that
-machine.
+machine.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dp__3cpath_setting_3e">-P &lt;path setting&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dp__3cpath_setting_3e">-P &lt;path setting&gt;</a></strong>
+
 <dd>
-Special path settings usually detected automatically. This is used for
-special cases, e.g. starting Wireshark from a known location on an USB stick.
+<p>Special path settings usually detected automatically. This is used for
+special cases, e.g. starting Wireshark from a known location on an USB stick.</p>
 </dd>
 <dd>
 <p>The criterion is of the form <em>key</em><strong>:</strong><em>path</em>, where <em>key</em> is one of:</p>
@@ -456,51 +469,51 @@ preferences files.</p>
 opened. After the very first initilization, the recent file will keep the
 folder last used.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dq">-Q</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dq">-Q</a></strong>
+
 <dd>
-Cause <strong>Wireshark</strong> to exit after the end of capture session (useful in
+<p>Cause <strong>Wireshark</strong> to exit after the end of capture session (useful in
 batch mode with <strong>-c</strong> option for instance); this option requires the
-<strong>-i</strong> and <strong>-w</strong> parameters.
+<strong>-i</strong> and <strong>-w</strong> parameters.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dr__3cinfile_3e">-r  &lt;infile&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dr__3cinfile_3e">-r  &lt;infile&gt;</a></strong>
+
 <dd>
-Read packet data from <em>infile</em>, can be any supported capture file format
+<p>Read packet data from <em>infile</em>, can be any supported capture file format
 (including gzipped files). It's not possible to use named pipes or stdin
-here!
+here!</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_read">-R  &lt;read (display) filter&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_read">-R  &lt;read (display) filter&gt;</a></strong>
+
 <dd>
-When reading a capture file specified with the <strong>-r</strong> flag, causes the
+<p>When reading a capture file specified with the <strong>-r</strong> flag, causes the
 specified filter (which uses the syntax of display filters, rather than
 that of capture filters) to be applied to all packets read from the
-capture file; packets not matching the filter are discarded.
+capture file; packets not matching the filter are discarded.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2ds">-S</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2ds">-S</a></strong>
+
 <dd>
-Automatically update the packet display as packets are coming in.
+<p>Automatically update the packet display as packets are coming in.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2ds__3ccapture_snaplen_3e">-s  &lt;capture snaplen&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2ds__3ccapture_snaplen_3e">-s  &lt;capture snaplen&gt;</a></strong>
+
 <dd>
-Set the default snapshot length to use when capturing live data.
+<p>Set the default snapshot length to use when capturing live data.
 No more than <em>snaplen</em> bytes of each network packet will be read into
-memory, or saved to disk.
+memory, or saved to disk.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dt_ad_7ca_7cr_7cd_7cdd_7ce">-t  ad|a|r|d|dd|e</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dt_ad_7ca_7cr_7cd_7cdd_7ce">-t  ad|a|r|d|dd|e</a></strong>
+
 <dd>
-Set the format of the packet timestamp displayed in the packet list
-window, the default is relative. The format can be one of:
+<p>Set the format of the packet timestamp displayed in the packet list
+window, the default is relative. The format can be one of:</p>
 </dd>
 <dd>
 <p><strong>ad</strong> absolute with date: The absolute date and time is the actual time and
@@ -525,44 +538,44 @@ previous displayed packet was captured</p>
 <dd>
 <p><strong>e</strong> epoch: The time in seconds since epoch (Jan 1, 1970 00:00:00)</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dv">-v</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dv">-v</a></strong>
+
 <dd>
-Print the version and exit.
+<p>Print the version and exit.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dw__3coutfile_3e">-w  &lt;outfile&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dw__3coutfile_3e">-w  &lt;outfile&gt;</a></strong>
+
 <dd>
-Set the default capture file name.
+<p>Set the default capture file name.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dy__3ccapture_link_type_3e">-y  &lt;capture link type&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dy__3ccapture_link_type_3e">-y  &lt;capture link type&gt;</a></strong>
+
 <dd>
-If a capture is started from the command line with <strong>-k</strong>, set the data
+<p>If a capture is started from the command line with <strong>-k</strong>, set the data
 link type to use while capturing packets.  The values reported by <strong>-L</strong>
-are the values that can be used.
+are the values that can be used.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dx__3cextension_options_3e">-X &lt;eXtension options&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dx__3cextension_options_3e">-X &lt;eXtension options&gt;</a></strong>
+
 <dd>
-Specify an option to be passed to an <strong>Wireshark</strong> module. The eXtension option
-is in the form <em>extension_key</em><strong>:</strong><em>value</em>, where <em>extension_key</em> can be:
+<p>Specify an option to be passed to an <strong>Wireshark</strong> module. The eXtension option
+is in the form <em>extension_key</em><strong>:</strong><em>value</em>, where <em>extension_key</em> can be:</p>
 </dd>
 <dd>
 <p><strong>lua_script</strong>:<em>lua_script_filename</em> tells <strong>Wireshark</strong> to load the given script in addition to the
 default Lua scripts.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dz__3cstatistics_3e">-z  &lt;statistics&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dz__3cstatistics_3e">-z  &lt;statistics&gt;</a></strong>
+
 <dd>
-Get <strong>Wireshark</strong> to collect various types of statistics and display the result
+<p>Get <strong>Wireshark</strong> to collect various types of statistics and display the result
 in a window that updates in semi-real time.
-Currently implemented statistics are:
+Currently implemented statistics are:</p>
 </dd>
 <dd>
 <p><strong>-z</strong> dcerpc,srt,<em>uuid</em>,<em>major</em>.<em>minor</em>[,<em>filter</em>]</p>
@@ -850,7 +863,8 @@ VoIP Calls.</p>
 <dd>
 <p>Example: use <strong>-z voip,calls</strong></p>
 </dd>
-<p></p></dl>
+</li>
+</dl>
 <p>
 </p>
 <hr />
@@ -859,92 +873,92 @@ VoIP Calls.</p>
 </p>
 <h2><a name="menu_items">MENU ITEMS</a></h2>
 <dl>
-<dt><strong><a name="item_file_3aopen">File:Open</a></strong><br />
-</dt>
-<dt><strong><a name="item_file_3aopen_recent">File:Open Recent</a></strong><br />
-</dt>
-<dt><strong><a name="item_file_3aclose">File:Close</a></strong><br />
-</dt>
+<dt><strong><a name="item_file_3aopen">File:Open</a></strong>
+
+<dt><strong><a name="item_file_3aopen_recent">File:Open Recent</a></strong>
+
+<dt><strong><a name="item_file_3aclose">File:Close</a></strong>
+
 <dd>
-Open or close a capture file.  The <em>File:Open</em> dialog box
+<p>Open or close a capture file.  The <em>File:Open</em> dialog box
 allows a filter to be specified; when the capture file is read, the
 filter is applied to all packets read from the file, and packets not
 matching the filter are discarded. The <em>File:Open Recent</em> is a submenu
-and will show a list of previously opened files.
+and will show a list of previously opened files.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_file_3amerge">File:Merge</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_file_3amerge">File:Merge</a></strong>
+
 <dd>
-Merge another capture file to the currently loaded one. The <em>File:Merge</em>
+<p>Merge another capture file to the currently loaded one. The <em>File:Merge</em>
 dialog box allows the merge ``Prepended'', ``Chronologically'' or ``Appended'',
-relative to the already loaded one.
+relative to the already loaded one.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_file_3asave">File:Save</a></strong><br />
-</dt>
-<dt><strong><a name="item_file_3asave_as">File:Save As</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_file_3asave">File:Save</a></strong>
+
+<dt><strong><a name="item_file_3asave_as">File:Save As</a></strong>
+
 <dd>
-Save the current capture, or the packets currently displayed from that
+<p>Save the current capture, or the packets currently displayed from that
 capture, to a file.  Check boxes let you select whether to save all
 packets, or just those that have passed the current display filter and/or
 those that are currently marked, and an option menu lets you select (from
 a list of file formats in which at particular capture, or the packets
 currently displayed from that capture, can be saved), a file format in
-which to save it.
+which to save it.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_file_3afile_set_3alist_files">File:File Set:List Files</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_file_3afile_set_3alist_files">File:File Set:List Files</a></strong>
+
 <dd>
-Show a dialog box that list all files of the file set matching the currently
+<p>Show a dialog box that lists all files of the file set matching the currently
 loaded file. A file set is a compound of files resulting from a capture using
 the ``multiple files'' / ``ringbuffer'' mode, recognizable by the filename pattern,
-e.g.: Filename_00001_20050604101530.pcap.
+e.g.: Filename_00001_20050604101530.pcap.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_file_3afile_set_3anext_file">File:File Set:Next File</a></strong><br />
-</dt>
-<dt><strong><a name="item_file_3afile_set_3aprevious_file">File:File Set:Previous File</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_file_3afile_set_3anext_file">File:File Set:Next File</a></strong>
+
+<dt><strong><a name="item_file_3afile_set_3aprevious_file">File:File Set:Previous File</a></strong>
+
 <dd>
-If the currently loaded file is part of a file set (see above), open the
-next / previous file in that set.
+<p>If the currently loaded file is part of a file set (see above), open the
+next / previous file in that set.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_file_3aexport">File:Export</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_file_3aexport">File:Export</a></strong>
+
 <dd>
-Export captured data into an external format. Note: the data cannot be
-imported back into Wireshark, so be sure to keep the capture file.
+<p>Export captured data into an external format. Note: the data cannot be
+imported back into Wireshark, so be sure to keep the capture file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_file_3aprint">File:Print</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_file_3aprint">File:Print</a></strong>
+
 <dd>
-Print packet data from the current capture. You can select the range of
+<p>Print packet data from the current capture. You can select the range of
 packets to be printed (which packets are printed), and the output format of
 each packet (how each packet is printed). The output format will be similar
 to the displayed values, so a summary line, the packet details view, and/or
-the hex dump of the packet can be printed.
+the hex dump of the packet can be printed.</p>
 </dd>
 <dd>
 <p>Printing options can be set with the <em>Edit:Preferences</em> menu item, or in the
 dialog box popped up by this menu item.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_file_3aquit">File:Quit</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_file_3aquit">File:Quit</a></strong>
+
 <dd>
-Exit the application.
+<p>Exit the application.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_edit_3acopy_3aas_filter">Edit:Copy:As Filter</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_edit_3acopy_3aas_filter">Edit:Copy:As Filter</a></strong>
+
 <dd>
-Create a display filter based on the data currently highlighted in the
-packet details and copy that filter to the clipboard.
+<p>Create a display filter based on the data currently highlighted in the
+packet details and copy that filter to the clipboard.</p>
 </dd>
 <dd>
 <p>If that data is a field that can be tested in a display filter
@@ -953,14 +967,14 @@ display filter will be based on the absolute offset within the packet.
 Therefore it could be unreliable if the packet contains protocols with
 variable-length headers, such as a source-routed token-ring packet.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_edit_3afind_packet">Edit:Find Packet</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_edit_3afind_packet">Edit:Find Packet</a></strong>
+
 <dd>
-Search forward or backward, starting with the currently selected packet
+<p>Search forward or backward, starting with the currently selected packet
 (or the most recently selected packet, if no packet is selected).  Search
 criteria can be a display filter expression, a string of hexadecimal
-digits, or a text string.
+digits, or a text string.</p>
 </dd>
 <dd>
 <p>When searching for a text string, you can search the packet data, or you
@@ -972,26 +986,26 @@ packet details pane.</p>
 Text string searches can be ASCII or Unicode (or both), and may be
 case insensitive.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_edit_3afind_next">Edit:Find Next</a></strong><br />
-</dt>
-<dt><strong><a name="item_edit_3afind_previous">Edit:Find Previous</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_edit_3afind_next">Edit:Find Next</a></strong>
+
+<dt><strong><a name="item_edit_3afind_previous">Edit:Find Previous</a></strong>
+
 <dd>
-Search forward / backward for a packet matching the filter from the previous
+<p>Search forward / backward for a packet matching the filter from the previous
 search, starting with the currently selected packet (or the most recently
-selected packet, if no packet is selected).
+selected packet, if no packet is selected).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_reference">Edit:Time Reference:Set Time Reference (toggle)</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_reference">Edit:Time Reference:Set Time Reference (toggle)</a></strong>
+
 <dd>
-Set (or unset if currently set) the selected packet as a Time Reference packet.
+<p>Set (or unset if currently set) the selected packet as a Time Reference packet.
 When a packet is set as a Time Reference packet, the timestamps in the packet
 list pane will be replaced with the string ``*REF*''.
 The relative time timestamp in later packets will then be calculated relative
 to the timestamp of this Time Reference packet and not the first packet in
-the capture.
+the capture.</p>
 </dd>
 <dd>
 <p>Packets that have been selected as Time Reference packets will always be
@@ -1002,151 +1016,151 @@ hide these packets.</p>
 <p>If there is a column displayed for ``Culmulative Bytes'' this counter will
 be reset at every Time Reference packet.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_edit_3atime_reference_3afind_next">Edit:Time Reference:Find Next</a></strong><br />
-</dt>
-<dt><strong><a name="item_edit_3atime_reference_3afind_previous">Edit:Time Reference:Find Previous</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_edit_3atime_reference_3afind_next">Edit:Time Reference:Find Next</a></strong>
+
+<dt><strong><a name="item_edit_3atime_reference_3afind_previous">Edit:Time Reference:Find Previous</a></strong>
+
 <dd>
-Search forward / backward for a time referenced packet.
+<p>Search forward / backward for a time referenced packet.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_packet">Edit:Mark Packet (toggle)</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_packet">Edit:Mark Packet (toggle)</a></strong>
+
 <dd>
-Mark (or unmark if currently marked) the selected packet.  The field
+<p>Mark (or unmark if currently marked) the selected packet.  The field
 ``frame.marked'' is set for packets that are marked, so that, for example,
 a display filters can be used to display only marked packets, and so that
 the <a href="#item_edit_3afind_packet">Edit:Find Packet</a> dialog can be used to find the next or previous
-marked packet.
+marked packet.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_edit_3amark_all_packets">Edit:Mark All Packets</a></strong><br />
-</dt>
-<dt><strong><a name="item_edit_3aunmark_all_packets">Edit:Unmark All Packets</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_edit_3amark_all_packets">Edit:Mark All Packets</a></strong>
+
+<dt><strong><a name="item_edit_3aunmark_all_packets">Edit:Unmark All Packets</a></strong>
+
 <dd>
-Mark / Unmark all packets that are currently displayed.
+<p>Mark / Unmark all packets that are currently displayed.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_edit_3aconfiguration_profiles">Edit:Configuration Profiles</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_edit_3aconfiguration_profiles">Edit:Configuration Profiles</a></strong>
+
 <dd>
-Manage configuration profiles to be able to use more than one set of
-preferences and configurations.
+<p>Manage configuration profiles to be able to use more than one set of
+preferences and configurations.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_edit_3apreferences">Edit:Preferences</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_edit_3apreferences">Edit:Preferences</a></strong>
+
 <dd>
-Set the GUI, capture, printing and protocol options
-(see <a href="#item_preferences">Preferences</a> dialog below).
+<p>Set the GUI, capture, printing and protocol options
+(see <a href="#item_preferences">Preferences</a> dialog below).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3amain_toolbar">View:Main Toolbar</a></strong><br />
-</dt>
-<dt><strong><a name="item_view_3afilter_toolbar">View:Filter Toolbar</a></strong><br />
-</dt>
-<dt><strong><a name="item_view_3astatusbar">View:Statusbar</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3amain_toolbar">View:Main Toolbar</a></strong>
+
+<dt><strong><a name="item_view_3afilter_toolbar">View:Filter Toolbar</a></strong>
+
+<dt><strong><a name="item_view_3astatusbar">View:Statusbar</a></strong>
+
 <dd>
-Show or hide the main window controls.
+<p>Show or hide the main window controls.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3apacket_list">View:Packet List</a></strong><br />
-</dt>
-<dt><strong><a name="item_view_3apacket_details">View:Packet Details</a></strong><br />
-</dt>
-<dt><strong><a name="item_view_3apacket_bytes">View:Packet Bytes</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3apacket_list">View:Packet List</a></strong>
+
+<dt><strong><a name="item_view_3apacket_details">View:Packet Details</a></strong>
+
+<dt><strong><a name="item_view_3apacket_bytes">View:Packet Bytes</a></strong>
+
 <dd>
-Show or hide the main window panes.
+<p>Show or hide the main window panes.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3atime_display_format">View:Time Display Format</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3atime_display_format">View:Time Display Format</a></strong>
+
 <dd>
-Set the format of the packet timestamp displayed in the packet list window.
+<p>Set the format of the packet timestamp displayed in the packet list window.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3aname_resolution_3aresolve_name">View:Name Resolution:Resolve Name</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3aname_resolution_3aresolve_name">View:Name Resolution:Resolve Name</a></strong>
+
 <dd>
-Try to resolve a name for the currently seleted item.
+<p>Try to resolve a name for the currently seleted item.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3aname_resolution_3aenable_for__2e_2e_2e_laye">View:Name Resolution:Enable for ... Layer</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3aname_resolution_3aenable_for__2e_2e_2e_laye">View:Name Resolution:Enable for ... Layer</a></strong>
+
 <dd>
-Enable or disable translation of addresses to names in the display.
+<p>Enable or disable translation of addresses to names in the display.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3acolorize_packet_list">View:Colorize Packet List</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3acolorize_packet_list">View:Colorize Packet List</a></strong>
+
 <dd>
-Enable or disable the coloring rules. Disabling will improve performance.
+<p>Enable or disable the coloring rules. Disabling will improve performance.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3aauto_scroll_in_live_capture">View:Auto Scroll in Live Capture</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3aauto_scroll_in_live_capture">View:Auto Scroll in Live Capture</a></strong>
+
 <dd>
-Enable or disable the automatic scrolling of the
-packet list while a live capture is in progress.
+<p>Enable or disable the automatic scrolling of the
+packet list while a live capture is in progress.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3azoom_in">View:Zoom In</a></strong><br />
-</dt>
-<dt><strong><a name="item_view_3azoom_out">View:Zoom Out</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3azoom_in">View:Zoom In</a></strong>
+
+<dt><strong><a name="item_view_3azoom_out">View:Zoom Out</a></strong>
+
 <dd>
-Zoom into / out of the main window data (by changing the font size).
+<p>Zoom into / out of the main window data (by changing the font size).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3anormal_size">View:Normal Size</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3anormal_size">View:Normal Size</a></strong>
+
 <dd>
-Reset the zoom factor of zoom in / zoom out back to normal font size.
+<p>Reset the zoom factor of zoom in / zoom out back to normal font size.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3aresize_all_columns">View:Resize All Columns</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3aresize_all_columns">View:Resize All Columns</a></strong>
+
 <dd>
-Resize all columns to best fit the current packet display.
+<p>Resize all columns to best fit the current packet display.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3aexpand_subtrees">View:Expand Subtrees</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3aexpand_subtrees">View:Expand Subtrees</a></strong>
+
 <dd>
-Expands the currently selected item and it's subtrees in the packet details.
+<p>Expands the currently selected item and it's subtrees in the packet details.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3aexpand_all">View:Expand All</a></strong><br />
-</dt>
-<dt><strong><a name="item_view_3acollapse_all">View:Collapse All</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3aexpand_all">View:Expand All</a></strong>
+
+<dt><strong><a name="item_view_3acollapse_all">View:Collapse All</a></strong>
+
 <dd>
-Expand / Collapse all branches of the packet details.
+<p>Expand / Collapse all branches of the packet details.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3acoloring_rules">View:Coloring Rules</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3acoloring_rules">View:Coloring Rules</a></strong>
+
 <dd>
-Change the foreground and background colors of the packet information in
+<p>Change the foreground and background colors of the packet information in
 the list of packets, based upon display filters.  The list of display
 filters is applied to each packet sequentially.  After the first display
 filter matches a packet, any additional display filters in the list are
 ignored.  Therefore, if you are filtering on the existence of protocols,
 you should list the higher-level protocols first, and the lower-level
-protocols last.
+protocols last.</p>
 </dd>
 <dl>
-<dt><strong><a name="item_how_colorization_works">How Colorization Works</a></strong><br />
-</dt>
+<dt><strong><a name="item_how_colorization_works">How Colorization Works</a></strong>
+
 <dd>
-Packets are colored according to a list of color filters. Each filter
+<p>Packets are colored according to a list of color filters. Each filter
 consists of a name, a filter expression and a coloration. A packet is
 colored according to the first filter that it matches. Color filter
-expressions use exactly the same syntax as display filter expressions.
+expressions use exactly the same syntax as display filter expressions.</p>
 </dd>
 <dd>
 <p>When Wireshark starts, the color filters are loaded from:</p>
@@ -1155,120 +1169,120 @@ expressions use exactly the same syntax as display filter expressions.
 <p>2. The global color filters file.</p>
 <p>If neither of these exist then the packets will not be colored.</p>
 </dl>
-<dt><strong><a name="item_view_3ashow_packet_in_new_window">View:Show Packet In New Window</a></strong><br />
-</dt>
+<dt><strong><a name="item_view_3ashow_packet_in_new_window">View:Show Packet In New Window</a></strong>
+
 <dd>
-Create a new window containing a packet details view and a hex dump
+<p>Create a new window containing a packet details view and a hex dump
 window of the currently selected packet; this window will continue to
 display that packet's details and data even if another packet is
-selected.
+selected.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_view_3areload">View:Reload</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_view_3areload">View:Reload</a></strong>
+
 <dd>
-Reload a capture file.  Same as <em>File:Close</em> and <em>File:Open</em> the same
-file again.
+<p>Reload a capture file.  Same as <em>File:Close</em> and <em>File:Open</em> the same
+file again.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_go_3aback">Go:Back</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_go_3aback">Go:Back</a></strong>
+
 <dd>
-Go back in previously visited packets history.
+<p>Go back in previously visited packets history.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_go_3aforward">Go:Forward</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_go_3aforward">Go:Forward</a></strong>
+
 <dd>
-Go forward in previously visited packets history.
+<p>Go forward in previously visited packets history.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_go_3ago_to_packet">Go:Go To Packet</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_go_3ago_to_packet">Go:Go To Packet</a></strong>
+
 <dd>
-Go to a particular numbered packet.
+<p>Go to a particular numbered packet.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_go_3ago_to_corresponding_packet">Go:Go To Corresponding Packet</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_go_3ago_to_corresponding_packet">Go:Go To Corresponding Packet</a></strong>
+
 <dd>
-If a field in the packet details pane containing a packet number is
+<p>If a field in the packet details pane containing a packet number is
 selected, go to the packet number specified by that field.  (This works
 only if the dissector that put that entry into the packet details put it
 into the details as a filterable field rather than just as text.) This
 can be used, for example, to go to the packet for the request
 corresponding to a reply, or the reply corresponding to a request, if
-that packet number has been put into the packet details.
+that packet number has been put into the packet details.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_go_3afirst_packet">Go:First Packet</a></strong><br />
-</dt>
-<dt><strong><a name="item_go_3alast_packet">Go:Last Packet</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_go_3afirst_packet">Go:First Packet</a></strong>
+
+<dt><strong><a name="item_go_3alast_packet">Go:Last Packet</a></strong>
+
 <dd>
-Go to the first / last packet in the capture.
+<p>Go to the first / last packet in the capture.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_capture_3ainterfaces">Capture:Interfaces</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_capture_3ainterfaces">Capture:Interfaces</a></strong>
+
 <dd>
-Shows a dialog box with all currently known interfaces and displaying the
+<p>Shows a dialog box with all currently known interfaces and displaying the
 current network traffic amount. Capture sessions can be started from here.
-Beware: keeping this box open results in high system load!
+Beware: keeping this box open results in high system load!</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_capture_3aoptions">Capture:Options</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_capture_3aoptions">Capture:Options</a></strong>
+
 <dd>
-Initiate a live packet capture (see <a href="#item_capture_options">Capture Options</a>
+<p>Initiate a live packet capture (see <a href="#item_capture_options">Capture Options</a>
 dialog below). If no filename is specified, a temporary file will be created
 to hold the capture. The location of the file can be chosen by setting your
 TMPDIR environment variable before starting <strong>Wireshark</strong>. Otherwise, the
 default TMPDIR location is system-dependent, but is likely either <em>/var/tmp</em>
-or <em>/tmp</em>.
+or <em>/tmp</em>.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_capture_3astart">Capture:Start</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_capture_3astart">Capture:Start</a></strong>
+
 <dd>
-Start a live packet capture with the previously seleted options. This won't
+<p>Start a live packet capture with the previously seleted options. This won't
 open the options dialog box, and can be convenient for repeatingly capturing
-with the same options.
+with the same options.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_capture_3astop">Capture:Stop</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_capture_3astop">Capture:Stop</a></strong>
+
 <dd>
-Stop a running live capture.
+<p>Stop a running live capture.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_capture_3arestart">Capture:Restart</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_capture_3arestart">Capture:Restart</a></strong>
+
 <dd>
-While a live capture is running, stop it and restart with the same options
+<p>While a live capture is running, stop it and restart with the same options
 again. This can be convenient to remove unrelevant packets, if no valuable
-packets were captured so far.
+packets were captured so far.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_capture_3acapture_filters">Capture:Capture Filters</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_capture_3acapture_filters">Capture:Capture Filters</a></strong>
+
 <dd>
-Edit the saved list of capture filters, allowing filters to be added,
-changed, or deleted.
+<p>Edit the saved list of capture filters, allowing filters to be added,
+changed, or deleted.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_analyze_3adisplay_filters">Analyze:Display Filters</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_analyze_3adisplay_filters">Analyze:Display Filters</a></strong>
+
 <dd>
-Edit the saved list of display filters, allowing filters to be added,
-changed, or deleted.
+<p>Edit the saved list of display filters, allowing filters to be added,
+changed, or deleted.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_analyze_3aapply_as_filter">Analyze:Apply as Filter</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_analyze_3aapply_as_filter">Analyze:Apply as Filter</a></strong>
+
 <dd>
-Create a display filter based on the data currently highlighted in the
-packet details and apply the filter.
+<p>Create a display filter based on the data currently highlighted in the
+packet details and apply the filter.</p>
 </dd>
 <dd>
 <p>If that data is a field that can be tested in a display filter
@@ -1285,23 +1299,23 @@ tests for a non-match of the data.  The <strong>And Selected</strong>, <strong>O
 the display filter in the strip at the top (or bottom) an AND or OR
 operator followed by the new display filter expression.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_analyze_3aprepare_a_filter">Analyze:Prepare a Filter</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_analyze_3aprepare_a_filter">Analyze:Prepare a Filter</a></strong>
+
 <dd>
-Create a display filter based on the data currently highlighted in the
+<p>Create a display filter based on the data currently highlighted in the
 packet details. The filter strip at the top (or bottom) is updated but
-it is not yet applied.
+it is not yet applied.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_analyze_3aenabled_protocols">Analyze:Enabled Protocols</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_analyze_3aenabled_protocols">Analyze:Enabled Protocols</a></strong>
+
 <dd>
-Allow protocol dissection to be enabled or disabled for a specific
+<p>Allow protocol dissection to be enabled or disabled for a specific
 protocol.  Individual protocols can be enabled or disabled by clicking
 on them in the list or by highlighting them and pressing the space bar.
 The entire list can be enabled, disabled, or inverted using the buttons
-below the list.
+below the list.</p>
 </dd>
 <dd>
 <p>When a protocol is disabled, dissection in a particular packet stops
@@ -1315,82 +1329,83 @@ dependent on TCP.</p>
 <p>The list of protocols can be saved, so that Wireshark will start up with
 the protocols in that list disabled.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_analyze_3adecode_as">Analyze:Decode As</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_analyze_3adecode_as">Analyze:Decode As</a></strong>
+
 <dd>
-If you have a packet selected, present a dialog allowing you to change
+<p>If you have a packet selected, present a dialog allowing you to change
 which dissectors are used to decode this packet.  The dialog has one
 panel each for the link layer, network layer and transport layer
 protocol/port numbers, and will allow each of these to be changed
 independently.  For example, if the selected packet is a TCP packet to
 port 12345, using this dialog you can instruct Wireshark to decode all
-packets to or from that TCP port as HTTP packets.
+packets to or from that TCP port as HTTP packets.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_analyze_3auser_specified_decodes">Analyze:User Specified Decodes</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_analyze_3auser_specified_decodes">Analyze:User Specified Decodes</a></strong>
+
 <dd>
-Create a new window showing whether any protocol ID to dissector
+<p>Create a new window showing whether any protocol ID to dissector
 mappings have been changed by the user.  This window also allows the
-user to reset all decodes to their default values.
+user to reset all decodes to their default values.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_analyze_3afollow_tcp_stream">Analyze:Follow TCP Stream</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_analyze_3afollow_tcp_stream">Analyze:Follow TCP Stream</a></strong>
+
 <dd>
-If you have a TCP packet selected, display the contents of the data
+<p>If you have a TCP packet selected, display the contents of the data
 stream for the TCP connection to which that packet belongs, as text, in
 a separate window, and leave the list of packets in a filtered state,
 with only those packets that are part of that TCP connection being
 displayed.  You can revert to your old view by pressing ENTER in the
 display filter text box, thereby invoking your old display filter (or
-resetting it back to no display filter).
+resetting it back to no display filter).</p>
 </dd>
 <dd>
 <p>The window in which the data stream is displayed lets you select:</p>
 </dd>
 <ul>
-<li></li>
-whether to display the entire conversation, or one or the other side of
-it;
-<p></p>
-<li></li>
-whether the data being displayed is to be treated as ASCII or EBCDIC
-text or as raw hex data;
-<p></p></ul>
+<li>
+<p>whether to display the entire conversation, or one or the other side of
+it;</p>
+</li>
+<li>
+<p>whether the data being displayed is to be treated as ASCII or EBCDIC
+text or as raw hex data;</p>
+</li>
+</ul>
 <p>and lets you print what's currently being displayed, using the same
 print options that are used for the <em>File:Print Packet</em> menu item, or
 save it as text to a file.</p>
-<dt><strong><a name="item_statistics_3asummary">Statistics:Summary</a></strong><br />
-</dt>
+<dt><strong><a name="item_statistics_3asummary">Statistics:Summary</a></strong>
+
 <dd>
-Show summary information about the capture, including elapsed time,
+<p>Show summary information about the capture, including elapsed time,
 packet counts, byte counts, and the like.  If a display filter is in
 effect, summary information will be shown about the capture and about
-the packets currently being displayed.
+the packets currently being displayed.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_statistics_3aprotocol_hierarchy">Statistics:Protocol Hierarchy</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_statistics_3aprotocol_hierarchy">Statistics:Protocol Hierarchy</a></strong>
+
 <dd>
-Show the number of packets, and the number of bytes in those packets,
+<p>Show the number of packets, and the number of bytes in those packets,
 for each protocol in the trace.  It organizes the protocols in the same
 hierarchy in which they were found in the trace.  Besides counting the
 packets in which the protocol exists, a count is also made for packets
 in which the protocol is the last protocol in the stack.  These
 last-protocol counts show you how many packets (and the byte count
 associated with those packets) <strong>ended</strong> in a particular protocol.  In
-the table, they are listed under ``End Packets'' and ``End Bytes''.
+the table, they are listed under ``End Packets'' and ``End Bytes''.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_statistics_3aio_graphs">Statistics:IO Graphs</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_statistics_3aio_graphs">Statistics:IO Graphs</a></strong>
+
 <dd>
-Open a window where up to 5 graphs in different colors can be displayed
+<p>Open a window where up to 5 graphs in different colors can be displayed
 to indicate number of packets or number of bytes per second for all packets
 matching the specified filter.
-By default only one graph will be displayed showing number of packets per second.
+By default only one graph will be displayed showing number of packets per second.</p>
 </dd>
 <dd>
 <p>The top part of the window contains the graphs and scales for the X and
@@ -1566,14 +1581,14 @@ Below the graph are the LOAD values for each interval that would be calculated.<
   --------------------------------------------------&gt; Time
    500   1500   500  750   1000   500    0     0</pre>
 </dd>
-<p></p>
-<dt><strong><a name="item_statistics_3aconversation_list">Statistics:Conversation List</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_statistics_3aconversation_list">Statistics:Conversation List</a></strong>
+
 <dd>
-This option will open a new window that displays a list of all
+<p>This option will open a new window that displays a list of all
 conversations between two endpoints.  The list has one row for each
 unique conversation and displays total number of packets/bytes seen as
-well as number of packets/bytes in each direction.
+well as number of packets/bytes in each direction.</p>
 </dd>
 <dd>
 <p>By default the list is sorted according to the number of packets but by
@@ -1590,17 +1605,17 @@ filter operations to apply to the capture.</p>
 <p>These statistics windows can also be invoked from the Wireshark command
 line using the <strong>-z conv</strong> argument.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_statistics_3aservice_response_time_3adce_2drpc">Statistics:Service Response Time:DCE-RPC</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_statistics_3aservice_response_time_3adce_2drpc">Statistics:Service Response Time:DCE-RPC</a></strong>
+
 <dd>
-Open a window to display Service Response Time statistics for an
+<p>Open a window to display Service Response Time statistics for an
 arbitrary DCE-RPC program
 interface and display <strong>Procedure</strong>, <strong>Number of Calls</strong>, <strong>Minimum SRT</strong>,
 <strong>Maximum SRT</strong> and <strong>Average SRT</strong> for all procedures for that
 program/version.  These windows opened will update in semi-real time to
 reflect changes when doing live captures or when reading new capture
-files into <strong>Wireshark</strong>.
+files into <strong>Wireshark</strong>.</p>
 </dd>
 <dd>
 <p>This dialog will also allow an optional filter string to be used.
@@ -1608,18 +1623,18 @@ If an optional filter string is used only such DCE-RPC request/response pairs
 that match that filter will be used to calculate the statistics. If no filter
 string is specified all request/response pairs will be used.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_statistics_3aservice_response_time_3afibre_channel">Statistics:Service Response Time:Fibre Channel</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_statistics_3aservice_response_time_3afibre_channel">Statistics:Service Response Time:Fibre Channel</a></strong>
+
 <dd>
-Open a window to display Service Response Time statistics for Fibre Channel
+<p>Open a window to display Service Response Time statistics for Fibre Channel
 and display <strong>FC Type</strong>, <strong>Number of Calls</strong>, <strong>Minimum SRT</strong>,
 <strong>Maximum SRT</strong> and <strong>Average SRT</strong> for all FC types.
 These windows opened will update in semi-real time to
 reflect changes when doing live captures or when reading new capture
 files into <strong>Wireshark</strong>.
 The Service Response Time is calculated as the time delta between the
-First packet of the exchange and the Last packet of the exchange.
+First packet of the exchange and the Last packet of the exchange.</p>
 </dd>
 <dd>
 <p>This dialog will also allow an optional filter string to be used.
@@ -1627,14 +1642,14 @@ If an optional filter string is used only such FC first/last exchange pairs
 that match that filter will be used to calculate the statistics. If no filter
 string is specified all request/response pairs will be used.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_statistics_3aservice_response_time_3aonc_2drpc">Statistics:Service Response Time:ONC-RPC</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_statistics_3aservice_response_time_3aonc_2drpc">Statistics:Service Response Time:ONC-RPC</a></strong>
+
 <dd>
-Open a window to display statistics for an arbitrary ONC-RPC program interface
+<p>Open a window to display statistics for an arbitrary ONC-RPC program interface
 and display <strong>Procedure</strong>, <strong>Number of Calls</strong>, <strong>Minimum SRT</strong>, <strong>Maximum SRT</strong> and <strong>Average SRT</strong> for all procedures for that program/version.
 These windows opened will update in semi-real time to reflect changes when
-doing live captures or when reading new capture files into <strong>Wireshark</strong>.
+doing live captures or when reading new capture files into <strong>Wireshark</strong>.</p>
 </dd>
 <dd>
 <p>This dialog will also allow an optional filter string to be used.
@@ -1648,12 +1663,12 @@ right mouse button (on those platforms that have a right
 mouse button) wireshark will display a popup menu offering several different
 filter operations to apply to the capture.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_statistics_3aservice_response_time_3asmb">Statistics:Service Response Time:SMB</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_statistics_3aservice_response_time_3asmb">Statistics:Service Response Time:SMB</a></strong>
+
 <dd>
-Collect call/reply SRT (Service Response Time) data for SMB.  Data collected
-is number of calls for each SMB command, MinSRT, MaxSRT and AvgSRT.
+<p>Collect call/reply SRT (Service Response Time) data for SMB.  Data collected
+is number of calls for each SMB command, MinSRT, MaxSRT and AvgSRT.</p>
 </dd>
 <dd>
 <p>The data will be presented as separate tables for all normal SMB commands,
@@ -1676,61 +1691,61 @@ right mouse button (on those platforms that have a right
 mouse button) wireshark will display a popup menu offering several different
 filter operations to apply to the capture.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_statistics_3aservice_response_time_3amgcp">Statistics:Service Response Time:MGCP</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_statistics_3aservice_response_time_3amgcp">Statistics:Service Response Time:MGCP</a></strong>
+
 <dd>
-Collect requests/response SRT (Service Response Time) data for MGCP.
+<p>Collect requests/response SRT (Service Response Time) data for MGCP.
 Data collected is <strong>number of calls</strong> for each known MGCP Type,
 <strong>Minimum SRT</strong>, <strong>Maximum SRT</strong>, <strong>Average SRT</strong>, <strong>Minimum in Packet</strong>, and <strong>Maximum in Packet</strong>.
 These windows opened will update in semi-real time to reflect changes when
-doing live captures or when reading new capture files into <strong>Wireshark</strong>.
+doing live captures or when reading new capture files into <strong>Wireshark</strong>.</p>
 </dd>
 <dd>
 <p>You can apply an optional filter string in a dialog box, before starting
 the calculation. The statistics will only be calculated
 on those calls matching that filter.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_statistics_3aservice_response_time_3aitu_2dt_h_2e2">Statistics:Service Response Time:ITU-T H.225 RAS</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_statistics_3aservice_response_time_3aitu_2dt_h_2e2">Statistics:Service Response Time:ITU-T H.225 RAS</a></strong>
+
 <dd>
-Collect requests/response SRT (Service Response Time) data for ITU-T H.225 RAS.
+<p>Collect requests/response SRT (Service Response Time) data for ITU-T H.225 RAS.
 Data collected is <strong>number of calls</strong> for each known ITU-T H.225 RAS Message Type,
 <strong>Minimum SRT</strong>, <strong>Maximum SRT</strong>, <strong>Average SRT</strong>, <strong>Minimum in Packet</strong>, and <strong>Maximum in Packet</strong>.
 You will also get the number of <strong>Open Requests</strong> (Unresponded Requests),
 <strong>Discarded Responses</strong> (Responses without matching request) and Duplicate Messages.
 These windows opened will update in semi-real time to reflect changes when
-doing live captures or when reading new capture files into <strong>Wireshark</strong>.
+doing live captures or when reading new capture files into <strong>Wireshark</strong>.</p>
 </dd>
 <dd>
 <p>You can apply an optional filter string in a dialog box, before starting
 the calculation. The statistics will only be calculated
 on those calls matching that filter.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_statistics_3aitu_2dt_h_2e225">Statistics:ITU-T H.225</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_statistics_3aitu_2dt_h_2e225">Statistics:ITU-T H.225</a></strong>
+
 <dd>
-Count ITU-T H.225 messages and their reasons. In the first column you get a
+<p>Count ITU-T H.225 messages and their reasons. In the first column you get a
 list of H.225 messages and H.225 message reasons, which occur in the current
 capture file. The number of occurences of each message or reason will be displayed
 in the second column.
 This window opened will update in semi-real time to reflect changes when
-doing live captures or when reading new capture files into <strong>Wireshark</strong>.
+doing live captures or when reading new capture files into <strong>Wireshark</strong>.</p>
 </dd>
 <dd>
 <p>You can apply an optional filter string in a dialog box, before starting
 the counter. The statistics will only be calculated
 on those calls matching that filter.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_statistics_3asip">Statistics:SIP</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_statistics_3asip">Statistics:SIP</a></strong>
+
 <dd>
-Activate a counter for SIP messages. You will get the number of occurences of each
+<p>Activate a counter for SIP messages. You will get the number of occurences of each
 SIP Method and of each SIP Status-Code. Additionally you also get the number of
-resent SIP Messages (only for SIP over UDP).
+resent SIP Messages (only for SIP over UDP).</p>
 </dd>
 <dd>
 <p>This window opened will update in semi-real time to reflect changes when
@@ -1741,56 +1756,57 @@ doing live captures or when reading new capture files into <strong>Wireshark</st
 the counter. The statistics will only be calculated
 on those calls matching that filter.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_statistics_3aonc_2drpc_programs">Statistics:ONC-RPC Programs</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_statistics_3aonc_2drpc_programs">Statistics:ONC-RPC Programs</a></strong>
+
 <dd>
-This dialog will open a window showing aggregated RTT statistics for all
-ONC-RPC Programs/versions that exist in the capture file.
+<p>This dialog will open a window showing aggregated RTT statistics for all
+ONC-RPC Programs/versions that exist in the capture file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_help_3acontents">Help:Contents</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_help_3acontents">Help:Contents</a></strong>
+
 <dd>
-Some help texts.
+<p>Some help texts.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_help_3asupported_protocols">Help:Supported Protocols</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_help_3asupported_protocols">Help:Supported Protocols</a></strong>
+
 <dd>
-List of supported protocols and display filter protocol fields.
+<p>List of supported protocols and display filter protocol fields.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_help_3amanual_pages">Help:Manual Pages</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_help_3amanual_pages">Help:Manual Pages</a></strong>
+
 <dd>
-Display locally installed HTML versions of these manual pages in a web browser.
+<p>Display locally installed HTML versions of these manual pages in a web browser.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_help_3awireshark_online">Help:Wireshark Online</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_help_3awireshark_online">Help:Wireshark Online</a></strong>
+
 <dd>
-Various links to online resources to be open in a web browser, like
-<a href="http://www.wireshark.org">http://www.wireshark.org</a>.
+<p>Various links to online resources to be open in a web browser, like
+<a href="http://www.wireshark.org">http://www.wireshark.org</a>.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_help_3aabout_wireshark">Help:About Wireshark</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_help_3aabout_wireshark">Help:About Wireshark</a></strong>
+
 <dd>
-See various information about Wireshark (see <a href="#item_about">About</a> dialog below), like the
-version, the folders used, the available plugins, ...
+<p>See various information about Wireshark (see <a href="#item_about">About</a> dialog below), like the
+version, the folders used, the available plugins, ...</p>
 </dd>
-<p></p></dl>
+</li>
+</dl>
 <p>
 </p>
 <h2><a name="windows">WINDOWS</a></h2>
 <dl>
-<dt><strong><a name="item_main_window">Main Window</a></strong><br />
-</dt>
+<dt><strong><a name="item_main_window">Main Window</a></strong>
+
 <dd>
-The main window contains the usual things like the menu, some toolbars, the
+<p>The main window contains the usual things like the menu, some toolbars, the
 main area and a statusbar. The main area is split into three panes, you can
-resize each pane using a ``thumb'' at the right end of each divider line.
+resize each pane using a ``thumb'' at the right end of each divider line.</p>
 </dd>
 <dd>
 <p>The main window is much more flexible than before. The layout of the main
@@ -1799,19 +1815,19 @@ up by <em>Edit:Preferences</em>, the following will describe the layout with the
 default settings.</p>
 </dd>
 <dl>
-<dt><strong><a name="item_main_toolbar">Main Toolbar</a></strong><br />
-</dt>
+<dt><strong><a name="item_main_toolbar">Main Toolbar</a></strong>
+
 <dd>
-Some menu items are available for quick access here. There is no way to
+<p>Some menu items are available for quick access here. There is no way to
 customize the items in the toolbar, however the toolbar can be hidden by
-<em>View:Main Toolbar</em>.
+<em>View:Main Toolbar</em>.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_filter_toolbar">Filter Toolbar</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_filter_toolbar">Filter Toolbar</a></strong>
+
 <dd>
-A display filter can be entered into the filter toolbar.
-A filter for HTTP, HTTPS, and DNS traffic might look like this:
+<p>A display filter can be entered into the filter toolbar.
+A filter for HTTP, HTTPS, and DNS traffic might look like this:</p>
 </dd>
 <dd>
 <pre>
@@ -1828,17 +1844,17 @@ clears the display filter so that all packets are displayed (again).</p>
 <p>There is no way to customize the items in the toolbar, however the toolbar
 can be hidden by <em>View:Filter Toolbar</em>.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_packet_list_pane">Packet List Pane</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_packet_list_pane">Packet List Pane</a></strong>
+
 <dd>
-The top pane contains the list of network packets that you can scroll
+<p>The top pane contains the list of network packets that you can scroll
 through and select.  By default, the packet number, packet timestamp,
 source and destination addresses, protocol, and description are
 displayed for each packet; the <em>Columns</em> page in the dialog box popped
 up by <em>Edit:Preferences</em> lets you change this (although, unfortunately,
 you currently have to save the preferences, and exit and restart
-Wireshark, for those changes to take effect).
+Wireshark, for those changes to take effect).</p>
 </dd>
 <dd>
 <p>If you click on the heading for a column, the display will be sorted by
@@ -1856,169 +1872,186 @@ MAC layer address is displayed for unknown packet types.</p>
 <dd>
 <p>The middle mouse button can be used to mark a packet.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_packet_details_pane">Packet Details Pane</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_packet_details_pane">Packet Details Pane</a></strong>
+
 <dd>
-The middle pane contains a display of the details of the
+<p>The middle pane contains a display of the details of the
 currently-selected packet.  The display shows each field and its value
 in each protocol header in the stack.  The right mouse button can be
-used to pop up a menu of operations.
+used to pop up a menu of operations.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_packet_bytes_pane">Packet Bytes Pane</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_packet_bytes_pane">Packet Bytes Pane</a></strong>
+
 <dd>
-The lowest pane contains a hex and ASCII dump of the actual packet data.
+<p>The lowest pane contains a hex and ASCII dump of the actual packet data.
 Selecting a field in the packet details highlights the corresponding
-bytes in this section.
+bytes in this section.</p>
 </dd>
 <dd>
 <p>The right mouse button can be used to pop up a menu of operations.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_statusbar">Statusbar</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_statusbar">Statusbar</a></strong>
+
 <dd>
-The statusbar is divided into three parts, on the left some context dependant
+<p>The statusbar is divided into three parts, on the left some context dependant
 things are shown, like information about the loaded file, in the center the
 number of packets are displayed, and on the right the current configuration
-profile.
+profile.</p>
 </dd>
 <dd>
 <p>The statusbar can be hidden by <em>View:Statusbar</em>.</p>
 </dd>
-<p></p></dl>
-<dt><strong><a name="item_preferences">Preferences</a></strong><br />
-</dt>
+</li>
+</dl>
+<dt><strong><a name="item_preferences">Preferences</a></strong>
+
 <dd>
-The <em>Preferences</em> dialog lets you control various personal preferences
-for the behavior of <strong>Wireshark</strong>.
+<p>The <em>Preferences</em> dialog lets you control various personal preferences
+for the behavior of <strong>Wireshark</strong>.</p>
 </dd>
 <dl>
-<dt><strong><a name="item_user_interface_preferences">User Interface Preferences</a></strong><br />
-</dt>
+<dt><strong><a name="item_user_interface_preferences">User Interface Preferences</a></strong>
+
 <dd>
-The <em>User Interface</em> page is used to modify small aspects of the GUI to
-your own personal taste:
+<p>The <em>User Interface</em> page is used to modify small aspects of the GUI to
+your own personal taste:</p>
 </dd>
 <dl>
-<dt><strong><a name="item_selection_bars">Selection Bars</a></strong><br />
-</dt>
+<dt><strong><a name="item_selection_bars">Selection Bars</a></strong>
+
 <dd>
-The selection bar in the packet list and packet details can have either
+<p>The selection bar in the packet list and packet details can have either
 a ``browse'' or ``select'' behavior.  If the selection bar has a ``browse''
 behavior, the arrow keys will move an outline of the selection bar,
 allowing you to browse the rest of the list or details without changing
 the selection until you press the space bar.  If the selection bar has a
 ``select'' behavior, the arrow keys will move the selection bar and change
-the selection to the new item in the packet list or packet details.
+the selection to the new item in the packet list or packet details.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_style">Tree Line Style (GTK1 only)</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_save_window_position">Save Window Position</a></strong>
+
 <dd>
-Trees can be drawn with no lines, solid lines, or dotted lines between
-items, or can be drawn with ``tab'' headings.
+<p>If this item is selected, the position of the main Wireshark window will
+be saved when Wireshark exits, and used when Wireshark is started again.</p>
 </dd>
-<p></p>
-<dt><strong>Tree Expander Style (GTK1 only)</strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_save_window_size">Save Window Size</a></strong>
+
 <dd>
-The expander item that can be clicked to show or hide items under a tree
-item can be omitted (note that this will prevent you from changing
-whether those items are shown or hidden!), or can be drawn as squares,
-triangles, or circles.
+<p>If this item is selected, the size of the main Wireshark window will
+be saved when Wireshark exits, and used when Wireshark is started again.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_save_window_position">Save Window Position</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_save_window_maximized_state">Save Window Maximized state</a></strong>
+
 <dd>
-If this item is selected, the position of the main Wireshark window will
-be saved when Wireshark exits, and used when Wireshark is started again.
+<p>If this item is selected the maximize state of the main Wireshark window
+will be saved when Wireshark exists, and used when Wireshark is started again.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_save_window_size">Save Window Size</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_file_open_dialog_behavior">File Open Dialog Behavior</a></strong>
+
 <dd>
-If this item is selected, the size of the main Wireshark window will
-be saved when Wireshark exits, and used when Wireshark is started again.
-</dd>
-<p></p>
-<dt><strong><a name="item_save_window_maximized_state">Save Window Maximized state</a></strong><br />
-</dt>
-<dd>
-If this item is selected the maximize state of the main Wireshark window
-will be saved when Wireshark exists, and used when Wireshark is started again.
-</dd>
-<p></p>
-<dt><strong><a name="item_file_open_dialog_behavior">File Open Dialog Behavior</a></strong><br />
-</dt>
-<dd>
-This item allows the user to select how Wireshark handles the listing
+<p>This item allows the user to select how Wireshark handles the listing
 of the ``File Open'' Dialog when opening trace files.  ``Remember Last
 Directory'' causes Wireshark to automatically position the dialog in the
 directory of the most recently opened file, even between launches of Wireshark.
 ``Always Open in Directory'' allows the user to define a persistent directory
-that the dialog will always default to.
+that the dialog will always default to.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_directory">Directory</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_directory">Directory</a></strong>
+
 <dd>
-Allows the user to specify a persistent File Open directory.  Trailing
-slashes or backslashes will automatically be added.
+<p>Allows the user to specify a persistent File Open directory.  Trailing
+slashes or backslashes will automatically be added.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_file_open_preview_timeout">File Open Preview timeout</a></strong><br />
-</dt>
-<dt><strong><a name="item_open_recent_maximum_list_entries">Open Recent maximum list entries</a></strong><br />
-</dt>
-<dt><strong><a name="item_ask_for_unsaved_capture_files">Ask for unsaved capture files</a></strong><br />
-</dt>
-<dt><strong><a name="item_wrap_during_find">Wrap during find</a></strong><br />
-</dt>
-<dt><strong><a name="item_settings_dialogs_show_a_save_button">Settings dialogs show a save button</a></strong><br />
-</dt>
-<dt><strong><a name="item_web_browser_command">Web browser command</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_file_open_preview_timeout">File Open Preview timeout</a></strong>
+
+<dd>
+<p>This items allows the user to define how much time is spend reading the
+capture file to present preview data in the File Open dialog.</p>
+</dd>
+</li>
+<dt><strong><a name="item_open_recent_maximum_list_entries">Open Recent maximum list entries</a></strong>
+
+<dd>
+<p>The File menu supports a recent file list. This items allows the user to
+specify how many files are kept track of in this list.</p>
+</dd>
+</li>
+<dt><strong><a name="item_ask_for_unsaved_capture_files">Ask for unsaved capture files</a></strong>
+
+<dd>
+<p>When closing a capture file or Wireshark itself if the file isn't saved yet
+the user is presented the option to save the file when this item is set.</p>
+</dd>
+</li>
+<dt><strong><a name="item_wrap_during_find">Wrap during find</a></strong>
+
+<dd>
+<p>This items determines the behaviour when reaching the beginning or the end
+of a capture file. When set the search wraps around and continues, otherwise
+it stops.</p>
+</dd>
+</li>
+<dt><strong><a name="item_settings_dialogs_show_a_save_button">Settings dialogs show a save button</a></strong>
+
+<dd>
+<p>This item determines if the various dialogs sport an explicit Save button
+or that save is implicit in Ok / Apply.</p>
+</dd>
+</li>
+<dt><strong><a name="item_web_browser_command">Web browser command</a></strong>
+
+<dd>
+<p>This entry specifies the command line to launch a web browser. It is used
+to access online content, like the Wiki and user guide. Use '%s' to place
+the request URL in the command line.</p>
+</dd>
+</li>
 </dl>
-<dt><strong><a name="item_layout_preferences">Layout Preferences</a></strong><br />
-</dt>
+<dt><strong><a name="item_layout_preferences">Layout Preferences</a></strong>
+
 <dd>
-The <em>Layout</em> page lets you specify the general layout of the main window.
+<p>The <em>Layout</em> page lets you specify the general layout of the main window.
 You can choose from six different layouts and fill the three panes with the
-contents you like.
+contents you like.</p>
 </dd>
 <dl>
-<dt><strong><a name="item_scrollbars">Scrollbars</a></strong><br />
-</dt>
+<dt><strong><a name="item_scrollbars">Scrollbars</a></strong>
+
 <dd>
-The vertical scrollbars in the three panes can be set to be either on
-the left or the right.
+<p>The vertical scrollbars in the three panes can be set to be either on
+the left or the right.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_alternating_row_colors">Alternating row colors</a></strong><br />
-</dt>
-<dt><strong><a name="item_hex_display">Hex Display</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_alternating_row_colors">Alternating row colors</a></strong>
+
+<dt><strong><a name="item_hex_display">Hex Display</a></strong>
+
 <dd>
-The highlight method in the hex dump display for the selected protocol
-item can be set to use either inverse video, or bold characters.
+<p>The highlight method in the hex dump display for the selected protocol
+item can be set to use either inverse video, or bold characters.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_toolbar_style">Toolbar style</a></strong><br />
-</dt>
-<dt><strong><a name="item_filter_toolbar_placement">Filter toolbar placement</a></strong><br />
-</dt>
-<dt><strong><a name="item_custom_window_title">Custom window title</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_toolbar_style">Toolbar style</a></strong>
+
+<dt><strong><a name="item_filter_toolbar_placement">Filter toolbar placement</a></strong>
+
+<dt><strong><a name="item_custom_window_title">Custom window title</a></strong>
+
 </dl>
-<dt><strong><a name="item_column_preferences">Column Preferences</a></strong><br />
-</dt>
+<dt><strong><a name="item_column_preferences">Column Preferences</a></strong>
+
 <dd>
-The <em>Columns</em> page lets you specify the number, title, and format
-of each column in the packet list.
+<p>The <em>Columns</em> page lets you specify the number, title, and format
+of each column in the packet list.</p>
 </dd>
 <dd>
 <p>The <em>Column title</em> entry is used to specify the title of the column
@@ -2027,44 +2060,45 @@ displays can be specified using the <em>Column format</em> option menu.
 The row of buttons on the left perform the following actions:</p>
 </dd>
 <dl>
-<dt><strong><a name="item_new">New</a></strong><br />
-</dt>
+<dt><strong><a name="item_new">New</a></strong>
+
 <dd>
-Adds a new column to the list.
+<p>Adds a new column to the list.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_delete">Delete</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_delete">Delete</a></strong>
+
 <dd>
-Deletes the currently selected list item.
+<p>Deletes the currently selected list item.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_up__2f_down">Up / Down</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_up__2f_down">Up / Down</a></strong>
+
 <dd>
-Moves the selected list item up or down one position.
+<p>Moves the selected list item up or down one position.</p>
 </dd>
-<p></p></dl>
-<dt><strong><a name="item_font_preferences">Font Preferences</a></strong><br />
-</dt>
+</li>
+</dl>
+<dt><strong><a name="item_font_preferences">Font Preferences</a></strong>
+
 <dd>
-The <em>Font</em> page lets you select the font to be used for most text.
+<p>The <em>Font</em> page lets you select the font to be used for most text.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_color_preferences">Color Preferences</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_color_preferences">Color Preferences</a></strong>
+
 <dd>
-The <em>Colors</em> page can be used to change the color of the text
+<p>The <em>Colors</em> page can be used to change the color of the text
 displayed in the TCP stream window and for marked packets. To change a color,
 simply select an attribute from the ``Set:'' menu and use the color selector to
-get the desired color.  The new text colors are displayed as a sample text.
+get the desired color.  The new text colors are displayed as a sample text.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_capture_preferences">Capture Preferences</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_capture_preferences">Capture Preferences</a></strong>
+
 <dd>
-The <em>Capture</em> page lets you specify various parameters for capturing
-live packet data; these are used the first time a capture is started.
+<p>The <em>Capture</em> page lets you specify various parameters for capturing
+live packet data; these are used the first time a capture is started.</p>
 </dd>
 <dd>
 <p>The <em>Interface:</em> combo box lets you specify the interface from which to
@@ -2107,27 +2141,27 @@ whether, in an ``Update list of packets in real time'' capture, the packet
 list pane should automatically scroll to show the most recently captured
 packets.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_printing_preferences">Printing Preferences</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_printing_preferences">Printing Preferences</a></strong>
+
 <dd>
-The radio buttons at the top of the <em>Printing</em> page allow you choose
+<p>The radio buttons at the top of the <em>Printing</em> page allow you choose
 between printing packets with the <em>File:Print Packet</em> menu item as text
 or PostScript, and sending the output directly to a command or saving it
 to a file.  The <em>Command:</em> text entry box, on UNIX-compatible systems,
 is the command to send files to (usually <strong>lpr</strong>), and the <em>File:</em> entry
 box lets you enter the name of the file you wish to save to.
 Additionally, you can select the <em>File:</em> button to browse the file
-system for a particular save file.
+system for a particular save file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_name_resolution_preferences">Name Resolution Preferences</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_name_resolution_preferences">Name Resolution Preferences</a></strong>
+
 <dd>
-The <em>Enable MAC name resolution</em>, <em>Enable network name resolution</em> and
+<p>The <em>Enable MAC name resolution</em>, <em>Enable network name resolution</em> and
 <em>Enable transport name resolution</em> check boxes let you specify whether
 MAC addresses, network addresses, and transport-layer port numbers
-should be translated to names.
+should be translated to names.</p>
 </dd>
 <dd>
 <p>The <em>Enable concurrent DNS name resolution</em> allows Wireshark to send out
@@ -2142,38 +2176,39 @@ requests can be set here as well.</p>
 <dd>
 <p><em>SMI modules</em></p>
 </dd>
-<p></p>
-<dt><strong><a name="item_rtp_player_preferences">RTP Player Preferences</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_rtp_player_preferences">RTP Player Preferences</a></strong>
+
 <dd>
-This page allows you to select the number of channels visible in the
+<p>This page allows you to select the number of channels visible in the
 RTP player window. It determines the height of the window, more channels
-are possible and visible by means of a scroll bar.
+are possible and visible by means of a scroll bar.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_protocol_preferences">Protocol Preferences</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_protocol_preferences">Protocol Preferences</a></strong>
+
 <dd>
-There are also pages for various protocols that Wireshark dissects,
-controlling the way Wireshark handles those protocols.
+<p>There are also pages for various protocols that Wireshark dissects,
+controlling the way Wireshark handles those protocols.</p>
 </dd>
-<p></p></dl>
-<dt><strong><a name="item_edit_capture_filter_list">Edit Capture Filter List</a></strong><br />
-</dt>
-<dt><strong><a name="item_edit_display_filter_list">Edit Display Filter List</a></strong><br />
-</dt>
-<dt><strong><a name="item_capture_filter">Capture Filter</a></strong><br />
-</dt>
-<dt><strong><a name="item_display_filter">Display Filter</a></strong><br />
-</dt>
-<dt><strong><a name="item_read_filter">Read Filter</a></strong><br />
-</dt>
-<dt><strong><a name="item_search_filter">Search Filter</a></strong><br />
-</dt>
+</li>
+</dl>
+<dt><strong><a name="item_edit_capture_filter_list">Edit Capture Filter List</a></strong>
+
+<dt><strong><a name="item_edit_display_filter_list">Edit Display Filter List</a></strong>
+
+<dt><strong><a name="item_capture_filter">Capture Filter</a></strong>
+
+<dt><strong><a name="item_display_filter">Display Filter</a></strong>
+
+<dt><strong><a name="item_read_filter">Read Filter</a></strong>
+
+<dt><strong><a name="item_search_filter">Search Filter</a></strong>
+
 <dd>
-The <em>Edit Capture Filter List</em> dialog lets you create, modify, and
+<p>The <em>Edit Capture Filter List</em> dialog lets you create, modify, and
 delete capture filters, and the <em>Edit Display Filter List</em> dialog lets
-you create, modify, and delete display filters.
+you create, modify, and delete display filters.</p>
 </dd>
 <dd>
 <p>The <em>Capture Filter</em> dialog lets you do all of the editing operations
@@ -2203,42 +2238,42 @@ action to take, as described above.The dialog buttons perform the
 following actions:</p>
 </dd>
 <dl>
-<dt><strong>New</strong><br />
-</dt>
+<dt><strong>New</strong>
+
 <dd>
-If there is text in the two entry boxes, creates a new associated list
-item.
+<p>If there is text in the two entry boxes, creates a new associated list
+item.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_edit">Edit</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_edit">Edit</a></strong>
+
 <dd>
-Modifies the currently selected list item to match what's in the entry
-boxes.
+<p>Modifies the currently selected list item to match what's in the entry
+boxes.</p>
 </dd>
-<p></p>
-<dt><strong>Delete</strong><br />
-</dt>
+</li>
+<dt><strong>Delete</strong>
+
 <dd>
-Deletes the currently selected list item.
+<p>Deletes the currently selected list item.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_add_expression_2e_2e_2e">Add Expression...</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_add_expression_2e_2e_2e">Add Expression...</a></strong>
+
 <dd>
-For display filter expressions, pops up a dialog box to allow you to
+<p>For display filter expressions, pops up a dialog box to allow you to
 construct a filter expression to test a particular field; it offers
 lists of field names, and, when appropriate, lists from which to select
 tests to perform on the field and values with which to compare it.  In
 that dialog box, the OK button will cause the filter expression you
 constructed to be entered into the <em>Filter string</em> entry at the current
-cursor position.
+cursor position.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_ok">OK</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_ok">OK</a></strong>
+
 <dd>
-In the <em>Capture Filter</em> dialog, closes the dialog box and makes the
+<p>In the <em>Capture Filter</em> dialog, closes the dialog box and makes the
 filter in the <em>Filter string</em> entry the filter in the <em>Capture
 Preferences</em> dialog.  In the <em>Display Filter</em> dialog, closes the dialog
 box and makes the filter in the <em>Filter string</em> entry the current
@@ -2247,160 +2282,162 @@ Filter</em> dialog, closes the dialog box and makes the filter in the
 <em>Filter string</em> entry the filter in the <em>Open Capture File</em> dialog.
 In the <em>Search Filter</em> dialog, closes the dialog box and makes the
 filter in the <em>Filter string</em> entry the filter in the <em>Find Packet</em>
-dialog.
+dialog.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_apply">Apply</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_apply">Apply</a></strong>
+
 <dd>
-Makes the filter in the <em>Filter string</em> entry the current display
-filter, and applies it to the current capture.
+<p>Makes the filter in the <em>Filter string</em> entry the current display
+filter, and applies it to the current capture.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_save">Save</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_save">Save</a></strong>
+
 <dd>
-If the list of filters being edited is the list of
+<p>If the list of filters being edited is the list of
 capture filters, saves the current filter list to the personal capture
 filters file, and if the list of filters being edited is the list of
 display filters, saves the current filter list to the personal display
-filters file.
+filters file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_close">Close</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_close">Close</a></strong>
+
 <dd>
-Closes the dialog without doing anything with the filter in the <em>Filter
-string</em> entry.
+<p>Closes the dialog without doing anything with the filter in the <em>Filter
+string</em> entry.</p>
 </dd>
-<p></p></dl>
-<dt><strong><a name="item_the_color_filters_dialog">The Color Filters Dialog</a></strong><br />
-</dt>
+</li>
+</dl>
+<dt><strong><a name="item_the_color_filters_dialog">The Color Filters Dialog</a></strong>
+
 <dd>
-This dialog displays a list of color filters and allows it to be
-modified.
+<p>This dialog displays a list of color filters and allows it to be
+modified.</p>
 </dd>
 <dl>
-<dt><strong><a name="item_the_filter_list">THE FILTER LIST</a></strong><br />
-</dt>
+<dt><strong><a name="item_the_filter_list">THE FILTER LIST</a></strong>
+
 <dd>
-Single rows may be selected by clicking. Multiple rows may be selected
-by using the ctrl and shift keys in combination with the mouse button.
+<p>Single rows may be selected by clicking. Multiple rows may be selected
+by using the ctrl and shift keys in combination with the mouse button.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_new">NEW</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_new">NEW</a></strong>
+
 <dd>
-Adds a new filter at the bottom of the list and opens the Edit Color
+<p>Adds a new filter at the bottom of the list and opens the Edit Color
 Filter dialog box. You will have to alter the filter expression at
 least before the filter will be accepted. The format of color filter
 expressions is identical to that of display filters. The new filter is
 selected, so it may immediately be moved up and down, deleted or edited.
 To avoid confusion all filters are unselected before the new filter is
-created.
+created.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_edit">EDIT</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_edit">EDIT</a></strong>
+
 <dd>
-Opens the Edit Color Filter dialog box for the selected filter. (If this
+<p>Opens the Edit Color Filter dialog box for the selected filter. (If this
 button is disabled you may have more than one filter selected, making it
-ambiguous which is to be edited.)
+ambiguous which is to be edited.)</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_enable">ENABLE</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_enable">ENABLE</a></strong>
+
 <dd>
-Enables the selected color filter(s).
+<p>Enables the selected color filter(s).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_disable">DISABLE</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_disable">DISABLE</a></strong>
+
 <dd>
-Disables the selected color filter(s).
+<p>Disables the selected color filter(s).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_delete">DELETE</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_delete">DELETE</a></strong>
+
 <dd>
-Deletes the selected color filter(s).
+<p>Deletes the selected color filter(s).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_export">EXPORT</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_export">EXPORT</a></strong>
+
 <dd>
-Allows you to choose a file in which to save the current list of color
+<p>Allows you to choose a file in which to save the current list of color
 filters. You may also choose to save only the selected filters. A
 button is provided to save the filters in the global color filters file
-(you must have sufficient permissions to write this file, of course).
+(you must have sufficient permissions to write this file, of course).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_import">IMPORT</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_import">IMPORT</a></strong>
+
 <dd>
-Allows you to choose a file containing color filters which are then
+<p>Allows you to choose a file containing color filters which are then
 added to the bottom of the current list. All the added filters are
 selected, so they may be moved to the correct position in the list as a
 group. To avoid confusion, all filters are unselected before the new
 filters are imported. A button is provided to load the filters from the
-global color filters file.
+global color filters file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_clear">CLEAR</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_clear">CLEAR</a></strong>
+
 <dd>
-Deletes your personal color filters file, reloads the global
-color filters file, if any, and closes the dialog.
+<p>Deletes your personal color filters file, reloads the global
+color filters file, if any, and closes the dialog.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_up">UP</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_up">UP</a></strong>
+
 <dd>
-Moves the selected <code>filter(s)</code> up the list, making it more likely that
-they will be used to color packets.
+<p>Moves the selected <code>filter(s)</code> up the list, making it more likely that
+they will be used to color packets.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_down">DOWN</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_down">DOWN</a></strong>
+
 <dd>
-Moves the selected <code>filter(s)</code> down the list, making it less likely that
-they will be used to color packets.
+<p>Moves the selected <code>filter(s)</code> down the list, making it less likely that
+they will be used to color packets.</p>
 </dd>
-<p></p>
-<dt><strong>OK</strong><br />
-</dt>
+</li>
+<dt><strong>OK</strong>
+
 <dd>
-Closes the dialog and uses the color filters as they stand.
+<p>Closes the dialog and uses the color filters as they stand.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_apply">APPLY</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_apply">APPLY</a></strong>
+
 <dd>
-Colors the packets according to the current list of color filters, but
-does not close the dialog.
+<p>Colors the packets according to the current list of color filters, but
+does not close the dialog.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_save">SAVE</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_save">SAVE</a></strong>
+
 <dd>
-Saves the current list of color filters in your personal color filters
+<p>Saves the current list of color filters in your personal color filters
 file. Unless you do this they will not be used the next time you start
-Wireshark.
+Wireshark.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_close">CLOSE</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_close">CLOSE</a></strong>
+
 <dd>
-Closes the dialog without changing the coloration of the packets. Note
+<p>Closes the dialog without changing the coloration of the packets. Note
 that changes you have made to the current list of color filters are not
-undone.
+undone.</p>
 </dd>
-<p></p></dl>
-<dt><strong><a name="item_capture_options">Capture Options</a></strong><br />
-</dt>
+</li>
+</dl>
+<dt><strong><a name="item_capture_options">Capture Options</a></strong>
+
 <dd>
-The <em>Capture Options</em> dialog lets you specify various parameters for
-capturing live packet data.
+<p>The <em>Capture Options</em> dialog lets you specify various parameters for
+capturing live packet data.</p>
 </dd>
 <dd>
 <p>The <em>Interface:</em> field lets you specify the interface from which to
@@ -2494,38 +2531,38 @@ show the most recently captured packets as new packets arrive.</p>
 MAC addresses, network addresses, and transport-layer port numbers
 should be translated to names.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_about">About</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_about">About</a></strong>
+
 <dd>
-The <em>About</em> dialog lets you view various information about Wireshark.
+<p>The <em>About</em> dialog lets you view various information about Wireshark.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_about_3awireshark">About:Wireshark</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_about_3awireshark">About:Wireshark</a></strong>
+
 <dd>
-The <em>Wireshark</em> page lets you view general information about Wireshark,
-like the installed version, licensing information and such.
+<p>The <em>Wireshark</em> page lets you view general information about Wireshark,
+like the installed version, licensing information and such.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_about_3aauthors">About:Authors</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_about_3aauthors">About:Authors</a></strong>
+
 <dd>
-The <em>Authors</em> page shows the author and all contributors.
+<p>The <em>Authors</em> page shows the author and all contributors.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_about_3afolders">About:Folders</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_about_3afolders">About:Folders</a></strong>
+
 <dd>
-The <em>Folders</em> page lets you view the directory names where Wireshark is
-searching it's various configuration and other files.
+<p>The <em>Folders</em> page lets you view the directory names where Wireshark is
+searching it's various configuration and other files.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_about_3aplugins">About:Plugins</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_about_3aplugins">About:Plugins</a></strong>
+
 <dd>
-The <em>Plugins</em> page lets you view the dissector plugin modules
-available on your system.
+<p>The <em>Plugins</em> page lets you view the dissector plugin modules
+available on your system.</p>
 </dd>
 <dd>
 <p>The <em>Plugins List</em> shows the name and version of each dissector plugin
@@ -2554,7 +2591,8 @@ and protocols.  Protocols supported by a dissector plugin module are
 enabled and disabled using the <em>Edit:Protocols</em> dialog box, just as
 protocols built into Wireshark are.</p>
 </dd>
-<p></p></dl>
+</li>
+</dl>
 <p>
 </p>
 <hr />
@@ -2572,15 +2610,15 @@ in <strong>Wireshark</strong> see the wireshark-filter(4) manual page.</p>
 <h1><a name="files">FILES</a></h1>
 <p>These files contains various <strong>Wireshark</strong> configuration settings.</p>
 <dl>
-<dt><strong>Preferences</strong><br />
-</dt>
+<dt><strong>Preferences</strong>
+
 <dd>
-The <em>preferences</em> files contain global (system-wide) and personal
+<p>The <em>preferences</em> files contain global (system-wide) and personal
 preference settings. If the system-wide preference file exists, it is
 read first, overriding the default settings. If the personal preferences
 file exists, it is read next, overriding any previous values. Note: If
 the command line flag <strong>-o</strong> is used (possibly more than once), it will
-in turn override values from the preferences files.
+in turn override values from the preferences files.</p>
 </dd>
 <dd>
 <p>The preferences settings are in the form <em>prefname</em><strong>:</strong><em>value</em>,
@@ -2617,14 +2655,14 @@ in the <em>Edit:Preferences</em> dialog box, your personal preferences file
 will be overwritten with the new settings, destroying any comments and
 unknown/obsolete settings that were in the file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_recent">Recent</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_recent">Recent</a></strong>
+
 <dd>
-The <em>recent</em> file contains personal settings (mostly GUI related) such
+<p>The <em>recent</em> file contains personal settings (mostly GUI related) such
 as the current <strong>Wireshark</strong> window size. The file is saved at program exit and
 read in at program start automatically. Note: The command line flag <strong>-o</strong>
-may be used to override settings from this file.
+may be used to override settings from this file.</p>
 </dd>
 <dd>
 <p>The settings in this file have the same format as in the <em>preferences</em>
@@ -2636,15 +2674,15 @@ used.</p>
 will be overwritten with the new settings, destroying any comments and
 unknown/obsolete settings that were in the file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_disabled">Disabled (Enabled) Protocols</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_disabled">Disabled (Enabled) Protocols</a></strong>
+
 <dd>
-The <em>disabled_protos</em> files contain system-wide and personal lists of
+<p>The <em>disabled_protos</em> files contain system-wide and personal lists of
 protocols that have been disabled, so that their dissectors are never
 called.  The files contain protocol names, one per line, where the
 protocol name is the same name that would be used in a display filter
-for the protocol:
+for the protocol:</p>
 </dd>
 <dd>
 <pre>
@@ -2670,23 +2708,23 @@ button in the <em>Analyze:Enabled Protocols</em> dialog box, your personal
 disabled protocols file will be overwritten with the new settings,
 destroying any comments that were in the file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_resolution">Name Resolution (hosts)</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_resolution">Name Resolution (hosts)</a></strong>
+
 <dd>
-If the personal <em>hosts</em> file exists, it is
+<p>If the personal <em>hosts</em> file exists, it is
 used to resolve IPv4 and IPv6 addresses before any other
 attempts are made to resolve them.  The file has the standard <em>hosts</em>
 file syntax; each line contains one IP address and name, separated by
-whitespace. The same directory as for the personal preferences file is used.
+whitespace. The same directory as for the personal preferences file is used.</p>
 </dd>
-<p></p>
-<dt><strong>Name Resolution (ethers)</strong><br />
-</dt>
+</li>
+<dt><strong>Name Resolution (ethers)</strong>
+
 <dd>
-The <em>ethers</em> files are consulted to correlate 6-byte hardware addresses to
+<p>The <em>ethers</em> files are consulted to correlate 6-byte hardware addresses to
 names. First the personal <em>ethers</em> file is tried and if an address is not
-found there the global <em>ethers</em> file is tried next.
+found there the global <em>ethers</em> file is tried next.</p>
 </dd>
 <dd>
 <p>Each line contains one hardware address and name, separated by
@@ -2710,14 +2748,14 @@ example, <em>C:\Program Files\Wireshark</em>) on Windows systems.</p>
 <p>The personal <em>ethers</em> file is looked for in the same directory as the personal
 preferences file.</p>
 </dd>
-<p></p>
-<dt><strong>Name Resolution (manuf)</strong><br />
-</dt>
+</li>
+<dt><strong>Name Resolution (manuf)</strong>
+
 <dd>
-The <em>manuf</em> file is used to match the 3-byte vendor portion of a 6-byte
+<p>The <em>manuf</em> file is used to match the 3-byte vendor portion of a 6-byte
 hardware address with the manufacturer's name; it can also contain well-known
 MAC addresses and address ranges specified with a netmask.  The format of the
-file is the same as the <em>ethers</em> files, except that entries such as:
+file is the same as the <em>ethers</em> files, except that entries such as:</p>
 </dd>
 <dd>
 <pre>
@@ -2742,13 +2780,13 @@ multiple of 8.</p>
 <p>The <em>manuf</em> file is looked for in the same directory as the global
 preferences file.</p>
 </dd>
-<p></p>
-<dt><strong>Name Resolution (ipxnets)</strong><br />
-</dt>
+</li>
+<dt><strong>Name Resolution (ipxnets)</strong>
+
 <dd>
-The <em>ipxnets</em> files are used to correlate 4-byte IPX network numbers to
+<p>The <em>ipxnets</em> files are used to correlate 4-byte IPX network numbers to
 names. First the global <em>ipxnets</em> file is tried and if that address is not
-found there the personal one is tried next.
+found there the personal one is tried next.</p>
 </dd>
 <dd>
 <p>The format is the same as the <em>ethers</em>
@@ -2773,13 +2811,13 @@ example, <em>C:\Program Files\Wireshark</em>) on Windows systems.</p>
 <p>The personal <em>ipxnets</em> file is looked for in the same directory as the
 personal preferences file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_capture_filters">Capture Filters</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_capture_filters">Capture Filters</a></strong>
+
 <dd>
-The <em>cfilters</em> files contain system-wide and personal capture filters.
+<p>The <em>cfilters</em> files contain system-wide and personal capture filters.
 Each line contains one filter, starting with the string displayed in the
-dialog box in quotation marks, followed by the filter string itself:
+dialog box in quotation marks, followed by the filter string itself:</p>
 </dd>
 <dd>
 <pre>
@@ -2800,13 +2838,13 @@ dialog.</p>
 <em>cfilters</em> file does not exist; global and personal capture filters are
 not merged.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_display_filters">Display Filters</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_display_filters">Display Filters</a></strong>
+
 <dd>
-The <em>dfilters</em> files contain system-wide and personal display filters.
+<p>The <em>dfilters</em> files contain system-wide and personal display filters.
 Each line contains one filter, starting with the string displayed in the
-dialog box in quotation marks, followed by the filter string itself:
+dialog box in quotation marks, followed by the filter string itself:</p>
 </dd>
 <dd>
 <pre>
@@ -2827,14 +2865,14 @@ Filters dialog.</p>
 <em>dfilters</em> file does not exist; global and personal display filters are
 not merged.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_filters">Color Filters (Coloring Rules)</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_filters">Color Filters (Coloring Rules)</a></strong>
+
 <dd>
-The <em>colorfilters</em> files contain system-wide and personal color filters.
+<p>The <em>colorfilters</em> files contain system-wide and personal color filters.
 Each line contains one filter, starting with the string displayed in the
 dialog box, followed by the corresponding display filter. Then the
-background and foreground colors are appended:
+background and foreground colors are appended:</p>
 </dd>
 <dd>
 <pre>
@@ -2856,11 +2894,11 @@ dialog.</p>
 <em>colorfilters</em> file does not exist; global and personal color filters are
 not merged.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_gtk_rc_files">GTK rc files</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_gtk_rc_files">GTK rc files</a></strong>
+
 <dd>
-The <em>gtkrc</em> files contain system-wide and personal GTK theme settings.
+<p>The <em>gtkrc</em> files contain system-wide and personal GTK theme settings.</p>
 </dd>
 <dd>
 <p>The global <em>gtkrc</em> file uses the same directory as the
@@ -2870,13 +2908,14 @@ global preferences file.</p>
 <p>The personal <em>gtkrc</em> file uses the same directory as the personal
 preferences file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_plugins">Plugins</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_plugins">Plugins</a></strong>
+
 <dd>
-See above in the description of the About:Plugins page.
+<p>See above in the description of the About:Plugins page.</p>
 </dd>
-<p></p></dl>
+</li>
+</dl>
 <p>
 </p>
 <hr />
@@ -3014,7 +3053,7 @@ Jean-Christian Pennetier &lt;jeanchristian.pennetier[AT]rd.francetelecom.fr&gt;
 Jian Yu                 &lt;bgp4news[AT]yahoo.com&gt; 
 Eran Mann               &lt;emann[AT]opticalaccess.com&gt; 
 Andy Hood               &lt;ajhood [AT] fl.net.au&gt; 
-Randy McEoin            &lt;rmceoin[AT]pe.net&gt; 
+Randy McEoin            &lt;rmceoin[AT]ahbelo.com&gt; 
 Edgar Iglesias          &lt;edgar.iglesias[AT]axis.com&gt; 
 Martina Obermeier       &lt;Martina.Obermeier[AT]icn.siemens.de&gt; 
 Javier Achirica         &lt;achirica[AT]ttd.net&gt; 
@@ -3219,7 +3258,7 @@ Felix Fei               &lt;felix.fei [AT] utstar.com&gt;
 Christoph Neusch        &lt;christoph.neusch [AT] nortelnetworks.com&gt; 
 Jan Kiszka              &lt;jan.kiszka [AT] web.de&gt; 
 Joshua Craig Douglas    &lt;jdouglas [AT] enterasys.com&gt; 
-Dick Gooris             &lt;gooris [AT] lucent.com&gt; 
+Dick Gooris             &lt;gooris [AT] alcatel-lucent.com&gt; 
 Michael Shuldman        &lt;michaels [AT] inet.no&gt; 
 Tadaaki Nagao           &lt;nagao [AT] iij.ad.jp&gt; 
 Aaron Woo               &lt;woo [AT] itd.nrl.navy.mil&gt; 
@@ -3337,7 +3376,7 @@ Martin Sustrik		&lt;sustrik [AT] imatix.com&gt;
 Jon Smirl		&lt;jonsmirl [AT] gmail.com&gt; 
 David Kennedy		&lt;sgsguy [AT] gmail.com&gt; 
 Matthijs Mekking	&lt;matthijs [AT] mlnetlabs.nl&gt; 
-Dustin Johnson		&lt;dustin.johnson [AT] cacetech.com&gt; 
+Dustin Johnson		&lt;dustin [AT] dustinj.us&gt; 
 Victor Fajardo		&lt;vfajardo [AT] tari.toshiba.com&gt; 
 Tamas Regos		&lt;tamas.regos [AT] ericsson.com&gt; 
 M&ocirc;she van der Sterre	&lt;moshevds [AT] gmail.com&gt; 
@@ -3350,10 +3389,27 @@ Stephen Croll		&lt;croll [AT] mobilemetrics.net&gt;
 Jens Br&auml;uer		&lt;jensb [AT] cs.tu-berlin.de&gt; 
 Sake Blok               &lt;sake [AT] euronet.nl&gt; 
 Fulko Hew		&lt;fulko.hew [AT] gmail.com&gt; 
+Yukiyo Akisada		&lt;Yukiyo.Akisada [AT] jp.yokogawa.com&gt; 
 Andy Chu		&lt;chu.dev [AT] gmail.com&gt; 
 Shane Kearns		&lt;shane.kearns [AT] symbian.com&gt; 
 Thomas Dreibholz	&lt;dreibh [AT] iem.uni-due.de&gt; 
 Loris Degioanni		&lt;loris.degioanni [AT] cacetech.com&gt; 
+Sven Meier		&lt;msv [AT] zhwin.ch&gt; 
+Holger Pfrommer		&lt;hpfrommer [AT] hilscher.com&gt; 
+Hariharan Ananthakrishnan &lt;hariharan.a [AT] gmail.com&gt; 
+Hannes K&auml;lber		&lt;hannes.kaelber--wireshark [AT] x2e.de&gt; 
+Stephen Donnelly	&lt;stephen [AT] endace.com&gt; 
+Philip Frey		&lt;frey.philip [AT] gmail.com&gt; 
+Shigeo Nakamura		&lt;naka_shigeo [AT] yahoo.co.jp&gt; 
+Sven Eckelmann		&lt;lazhur [AT] gmx.de&gt; 
+Edward J. Paradise		&lt;pdice [AT] cisco.com&gt; 
+Brian Stormont		&lt;nospam [AT] stormyprods.com&gt; 
+Vincent Helfre           &lt;vincent.helfre [AT] ericsson.com&gt; 
+Brooss			&lt;brooss.teambb [AT] gmail.com&gt; 
+Joan Rami&oacute;		&lt;joan[AT]ramio.cat&gt; 
+David Castleford			&lt;david.castleford [AT] orange-ftgroup.com&gt; 
+Martin Lutz			&lt;MartinL [AT] copadata.at&gt; 
+Johnny Mitrevski		&lt;mitrevj [AT] hotmail.com&gt; 
 and by:</p>
 <p>Pavel Roskin            &lt;proski [AT] gnu.org&gt;
 Georgi Guninski         &lt;guninski [AT] guninski.com&gt;
@@ -3500,7 +3556,18 @@ Timo Ter&auml;s		&lt;timo.teras [AT] iki.fi&gt;
 M&aacute;rton N&eacute;meth		&lt;nm127 [AT] freemail.hu&gt;
 Kai Blin		&lt;kai [AT] samba.org&gt;
 Olivier Montanuy	&lt;olivier.montanuy [AT] orange-ftgroup.com&gt;
-Thomas Morin            &lt;thomas.morin [AT] orange-ftgroup.com&gt;</p>
+Thomas Morin		&lt;thomas.morin [AT] orange-ftgroup.com&gt;
+Jesus Roman		&lt;jroman [AT] teldat.com&gt;
+Giodi Giorgi		&lt;g.giorgi [AT] gmail.com&gt;
+Peter Hertting		&lt;Peter.Hertting [AT] gmx.net&gt;
+Jess Balint		&lt;jbalint [AT] gmail.com&gt;
+Bahaa Naamneh		&lt;b.naamneh [AT] gmail.com&gt;
+David Aggeler		&lt;david_aggeler [AT] hispeed.ch&gt;
+Magnus S&ouml;rman		&lt;magnus.sorman [AT] ericsson.com
+Pascal Quantin		&lt;pascal.quantin [AT] gmail.com&gt;
+Roy Marples		&lt;roy [AT] marples.name&gt;
+Ward van Wanrooij	&lt;ward [AT] ward.nu&gt;
+Federico Mena Quintero	&lt;federico [AT] novell.com&gt;</p>
 <p>Alain Magloire &lt;alainm[AT]rcsm.ece.mcgill.ca&gt; was kind enough to
 give his permission to use his version of snprintf.c.</p>
 <p>Dan Lasley &lt;dlasley[AT]promus.com&gt; gave permission for his

@@ -1,9 +1,11 @@
+<?xml version="1.0" ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>editcap - The Wireshark Network Analyzer 0.99.9</title>
+<title>editcap - The Wireshark Network Analyzer 1.1.2</title>
 <link rel="stylesheet" href="ws.css" type="text/css" />
-<link rev="made" href="mailto:root@b19.apple.com" />
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
@@ -83,91 +85,91 @@ file, <strong>editcap -F</strong> provides a list of the available output format
 <hr />
 <h1><a name="options">OPTIONS</a></h1>
 <dl>
-<dt><strong><a name="item__2dc__3cpackets_per_file_3e">-c  &lt;packets per file&gt;</a></strong><br />
-</dt>
+<dt><strong><a name="item__2dc__3cpackets_per_file_3e">-c  &lt;packets per file&gt;</a></strong>
+
 <dd>
-Sets the maximum number of packets per output file. Each output file will 
+<p>Sets the maximum number of packets per output file. Each output file will 
 be created with a suffix -nnnnn, starting with 00000. If the specified 
 number of packets are written to the output file, the next output file is 
-opened. The default is to use a single output file.
+opened. The default is to use a single output file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dc__3cchoplen_3e">-C  &lt;choplen&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dc__3cchoplen_3e">-C  &lt;choplen&gt;</a></strong>
+
 <dd>
-Sets the chop length to use when writing the packet data.
-Each packet is chopped at the packet end by a few &lt;choplen&gt; bytes of data.
+<p>Sets the chop length to use when writing the packet data.
+Each packet is chopped at the packet end by a few &lt;choplen&gt; bytes of data.</p>
 </dd>
 <dd>
 <p>This is useful in the rare case that the conversion between two file 
 formats leaves some random bytes at the end of each packet.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dd">-d</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dd">-d</a></strong>
+
 <dd>
-Attempts to remove duplicate packets.  The length and MD5 sum of the 
+<p>Attempts to remove duplicate packets.  The length and MD5 sum of the 
 current packet are compared to the previous four packets.  If a match 
-is found, the packet is skipped.
+is found, the packet is skipped.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2de__3cerror_probability_3e">-E  &lt;error probability&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2de__3cerror_probability_3e">-E  &lt;error probability&gt;</a></strong>
+
 <dd>
-Sets the probabilty that bytes in the output file are randomly changed.
+<p>Sets the probabilty that bytes in the output file are randomly changed.
 <strong>Editcap</strong> uses that probability (between 0.0 and 1.0 inclusive) 
 to apply errors to each data byte in the file.  For instance, a 
-probability of 0.02 means that each byte has a 2% chance of having an error.
+probability of 0.02 means that each byte has a 2% chance of having an error.</p>
 </dd>
 <dd>
 <p>This option is meant to be used for fuzz-testing protocol dissectors.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2df__3cfile_format_3e">-F  &lt;file format&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2df__3cfile_format_3e">-F  &lt;file format&gt;</a></strong>
+
 <dd>
-Sets the file format of the output capture file.
+<p>Sets the file format of the output capture file.
 <strong>Editcap</strong> can write the file in several formats, <strong>editcap -F</strong> 
 provides a list of the available output formats. The default
-is the <strong>libpcap</strong> format.
+is the <strong>libpcap</strong> format.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2da__3cstart_time_3e">-A  &lt;start time&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2da__3cstart_time_3e">-A  &lt;start time&gt;</a></strong>
+
 <dd>
-Saves only the packets whose timestamp is on or after start time.
-The time is given in the following format YYYY-MM-DD HH:MM:SS
+<p>Saves only the packets whose timestamp is on or after start time.
+The time is given in the following format YYYY-MM-DD HH:MM:SS</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2db__3cstop_time_3e">-B  &lt;stop time&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2db__3cstop_time_3e">-B  &lt;stop time&gt;</a></strong>
+
 <dd>
-Saves only the packets whose timestamp is on or before stop time.
-The time is given in the following format YYYY-MM-DD HH:MM:SS
+<p>Saves only the packets whose timestamp is on or before stop time.
+The time is given in the following format YYYY-MM-DD HH:MM:SS</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dh">-h</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dh">-h</a></strong>
+
 <dd>
-Prints the version and options and exits.
+<p>Prints the version and options and exits.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dr">-r</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dr">-r</a></strong>
+
 <dd>
-Reverse the packet selection.
+<p>Reverse the packet selection.
 Causes the packets whose packet numbers are specified on the command
-line to be written to the output capture file, instead of discarding them.
+line to be written to the output capture file, instead of discarding them.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2ds__3csnaplen_3e">-s  &lt;snaplen&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2ds__3csnaplen_3e">-s  &lt;snaplen&gt;</a></strong>
+
 <dd>
-Sets the snapshot length to use when writing the data.
+<p>Sets the snapshot length to use when writing the data.
 If the <strong>-s</strong> flag is used to specify a snapshot length, packets in the
 input file with more captured data than the specified snapshot length
 will have only the amount of data specified by the snapshot length
-written to the output file.
+written to the output file.</p>
 </dd>
 <dd>
 <p>This may be useful if the program that is
@@ -177,34 +179,34 @@ appear to reject Ethernet packets larger than the standard Ethernet MTU,
 making them incapable of handling gigabit Ethernet captures if jumbo
 packets were used).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dt__3ctime_adjustment_3e">-t  &lt;time adjustment&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dt__3ctime_adjustment_3e">-t  &lt;time adjustment&gt;</a></strong>
+
 <dd>
-Sets the time adjustment to use on selected packets.
+<p>Sets the time adjustment to use on selected packets.
 If the <strong>-t</strong> flag is used to specify a time adjustment, the specified
 adjustment will be applied to all selected packets in the capture file.
 The adjustment is specified as [-]<em>seconds</em>[<em>.fractional seconds</em>].
 For example, <strong>-t</strong> 3600 advances the timestamp on selected packets by one
 hour while <strong>-t</strong> -0.5 reduces the timestamp on selected packets by
-one-half second.
+one-half second.</p>
 </dd>
 <dd>
 <p>This feature is useful when synchronizing dumps
 collected on different machines where the time difference between the
 two machines is known or can be estimated.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dt__3cencapsulation_type_3e">-T  &lt;encapsulation type&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dt__3cencapsulation_type_3e">-T  &lt;encapsulation type&gt;</a></strong>
+
 <dd>
-Sets the packet encapsulation type of the output capture file.
+<p>Sets the packet encapsulation type of the output capture file.
 If the <strong>-T</strong> flag is used to specify an encapsulation type, the
 encapsulation type of the output capture file will be forced to the
 specified type. 
 <strong>editcap -T</strong> provides a list of the available types. The default
 type is the one appropriate to the encapsulation type of the input 
-capture file.
+capture file.</p>
 </dd>
 <dd>
 <p>Note: this merely
@@ -216,13 +218,14 @@ capture to an FDDI capture if an Ethernet capture is read and '<strong>-T
 fddi</strong>' is specified). If you need to remove/add headers from/to a
 packet, you will need od(1)/text2pcap(1).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dv">-v</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dv">-v</a></strong>
+
 <dd>
-Causes <strong>editcap</strong> to print verbose messages while it's working.
+<p>Causes <strong>editcap</strong> to print verbose messages while it's working.</p>
 </dd>
-<p></p></dl>
+</li>
+</dl>
 <p>
 </p>
 <hr />

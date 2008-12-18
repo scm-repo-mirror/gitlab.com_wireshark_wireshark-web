@@ -1,9 +1,11 @@
+<?xml version="1.0" ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>rawshark - The Wireshark Network Analyzer 0.99.9</title>
+<title>rawshark - The Wireshark Network Analyzer 1.1.2</title>
 <link rel="stylesheet" href="ws.css" type="text/css" />
-<link rev="made" href="mailto:root@b19.apple.com" />
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
@@ -107,11 +109,11 @@ fields might be displayed.</p>
 <hr />
 <h1><a name="options">OPTIONS</a></h1>
 <dl>
-<dt><strong><a name="item__2dd__3cencapsulation_3e">-d  &lt;encapsulation&gt;</a></strong><br />
-</dt>
+<dt><strong><a name="item__2dd__3cencapsulation_3e">-d  &lt;encapsulation&gt;</a></strong>
+
 <dd>
-Specify how the packet data should be dissected. The encapsulation is of the
-form <em>type</em><strong>:</strong><em>value</em>, where <em>type</em> is one of:
+<p>Specify how the packet data should be dissected. The encapsulation is of the
+form <em>type</em><strong>:</strong><em>value</em>, where <em>type</em> is one of:</p>
 </dd>
 <dd>
 <p><strong>encap</strong>:<em>name</em> Packet data should be dissected using the libpcap data
@@ -131,26 +133,26 @@ can be found in pcap-bpf.h in the libpcap sources.</p>
 <p><strong>proto</strong>:<em>protocol</em> Packet data should be passed to the specified Wireshark
 protocol dissector, e.g. <strong>proto:http</strong> for HTTP data.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2df__3cfield_to_display_3e">-F  &lt;field to display&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2df__3cfield_to_display_3e">-F  &lt;field to display&gt;</a></strong>
+
 <dd>
-Add the matching field to the output. Fields are any valid display filter
+<p>Add the matching field to the output. Fields are any valid display filter
 field. More than one <strong>-F</strong> flag may be specified, and each field can match
 multiple times in a given packet. A single field may be specified per <strong>-F</strong>
-flag. If you want to apply a display filter, use the <strong>-R</strong> flag.
+flag. If you want to apply a display filter, use the <strong>-R</strong> flag.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dh">-h</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dh">-h</a></strong>
+
 <dd>
-Print the version and options and exits.
+<p>Print the version and options and exits.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dl">-l</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dl">-l</a></strong>
+
 <dd>
-Flush the standard output after the information for each packet is
+<p>Flush the standard output after the information for each packet is
 printed.  (This is not, strictly speaking, line-buffered if <strong>-V</strong>
 was specified; however, it is the same as line-buffered if <strong>-V</strong> wasn't
 specified, as only one line is printed for each packet, and, as <strong>-l</strong> is
@@ -158,7 +160,7 @@ normally used when piping a live capture to a program or script, so that
 output for a packet shows up as soon as the packet is seen and
 dissected, it should work just as well as true line-buffering.  We do
 this as a workaround for a deficiency in the Microsoft Visual C++ C
-library.)
+library.)</p>
 </dd>
 <dd>
 <p>This may be useful when piping the output of <strong>TShark</strong> to another
@@ -167,22 +169,22 @@ see the dissected data for a packet as soon as <strong>TShark</strong> sees the
 packet and generates that output, rather than seeing it only when the
 standard output buffer containing that data fills up.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dn">-n</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dn">-n</a></strong>
+
 <dd>
-Disable network object name resolution (such as hostname, TCP and UDP port
-names), the <strong>-N</strong> flag might override this one.
+<p>Disable network object name resolution (such as hostname, TCP and UDP port
+names), the <strong>-N</strong> flag might override this one.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dn__3cname_resolving_flags_3e">-N  &lt;name resolving flags&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dn__3cname_resolving_flags_3e">-N  &lt;name resolving flags&gt;</a></strong>
+
 <dd>
-Turn on name resolving only for particular types of addresses and port
+<p>Turn on name resolving only for particular types of addresses and port
 numbers, with name resolving for other types of addresses and port
 numbers turned off. This flag overrides <strong>-n</strong> if both <strong>-N</strong> and <strong>-n</strong> are
 present. If both <strong>-N</strong> and <strong>-n</strong> flags are not present, all name resolutions are
-turned on.
+turned on.</p>
 </dd>
 <dd>
 <p>The argument is a string that may contain the letters:</p>
@@ -199,56 +201,56 @@ turned on.
 <dd>
 <p><strong>C</strong> to enable concurrent (asynchronous) DNS lookups</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2do__3cpreference_3e_3a_3cvalue_3e">-o  &lt;preference&gt;:&lt;value&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2do__3cpreference_3e_3a_3cvalue_3e">-o  &lt;preference&gt;:&lt;value&gt;</a></strong>
+
 <dd>
-Set a preference value, overriding the default value and any value read
+<p>Set a preference value, overriding the default value and any value read
 from a preference file.  The argument to the option is a string of the
 form <em>prefname</em><strong>:</strong><em>value</em>, where <em>prefname</em> is the name of the
 preference (which is the same name that would appear in the preference
-file), and <em>value</em> is the value to which it should be set.
+file), and <em>value</em> is the value to which it should be set.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dr__3cinput_file_or_pipe_3e">-r  &lt;input file or pipe&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dr__3cinput_file_or_pipe_3e">-r  &lt;input file or pipe&gt;</a></strong>
+
 <dd>
-Read packet data from <em>input source</em>. It can be a regular file or pipe,
-and must be have the record format specified above.
+<p>Read packet data from <em>input source</em>. It can be a regular file or pipe,
+and must be have the record format specified above.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_read">-R  &lt;read (display) filter&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_read">-R  &lt;read (display) filter&gt;</a></strong>
+
 <dd>
-Cause the specified filter (which uses the syntax of read/display filters,
+<p>Cause the specified filter (which uses the syntax of read/display filters,
 rather than that of capture filters) to be applied before printing the output. Packets not
-matching the filter are discarded rather than being printed or written.
+matching the filter are discarded rather than being printed or written.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2ds__3ccapture_snaplen_3e">-s  &lt;capture snaplen&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2ds__3ccapture_snaplen_3e">-s  &lt;capture snaplen&gt;</a></strong>
+
 <dd>
-Set the default snapshot length to use when capturing live data.
+<p>Set the default snapshot length to use when capturing live data.
 No more than <em>snaplen</em> bytes of each network packet will be read into
-memory, or saved to disk.
+memory, or saved to disk.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2ds">-S</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2ds">-S</a></strong>
+
 <dd>
-Use the specified format string to print each field. The following formats
-are supported:
+<p>Use the specified format string to print each field. The following formats
+are supported:</p>
 </dd>
 <p><strong>%D</strong> Field name or description, e.g. ``Type'' for dns.qry.type
 <strong>%N</strong> Base 10 numeric value of the field.
 <strong>%S</strong> String value of the field.</p>
 <p>For something similar to Wireshark's standard display (``Type: A (1)'') you
 could use <strong>%D: %S (%N)</strong>.</p>
-<dt><strong><a name="item__2dt_ad_7ca_7cr_7cd_7ce">-t  ad|a|r|d|e</a></strong><br />
-</dt>
+<dt><strong><a name="item__2dt_ad_7ca_7cr_7cd_7ce">-t  ad|a|r|d|e</a></strong>
+
 <dd>
-Set the format of the packet timestamp printed in summary lines, the default
-is relative. The format can be one of:
+<p>Set the format of the packet timestamp printed in summary lines, the default
+is relative. The format can be one of:</p>
 </dd>
 <dd>
 <p><strong>ad</strong> absolute with date: The absolute date and time is the actual time and
@@ -269,13 +271,14 @@ captured</p>
 <dd>
 <p><strong>e</strong> epoch: The time in seconds since epoch (Jan 1, 1970 00:00:00)</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dv">-v</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dv">-v</a></strong>
+
 <dd>
-Print the version and exit.
+<p>Print the version and exit.</p>
 </dd>
-<p></p></dl>
+</li>
+</dl>
 <p>
 </p>
 <hr />
@@ -288,15 +291,15 @@ in <strong>TShark</strong> see the wireshark-filter(4) manual page.</p>
 <h1><a name="files">FILES</a></h1>
 <p>These files contains various <strong>Wireshark</strong> configuration values.</p>
 <dl>
-<dt><strong><a name="item_preferences">Preferences</a></strong><br />
-</dt>
+<dt><strong><a name="item_preferences">Preferences</a></strong>
+
 <dd>
-The <em>preferences</em> files contain global (system-wide) and personal
+<p>The <em>preferences</em> files contain global (system-wide) and personal
 preference settings. If the system-wide preference file exists, it is
 read first, overriding the default settings. If the personal preferences
 file exists, it is read next, overriding any previous values. Note: If
 the command line option <strong>-o</strong> is used (possibly more than once), it will
-in turn override values from the preferences files.
+in turn override values from the preferences files.</p>
 </dd>
 <dd>
 <p>The preferences settings are in the form <em>prefname</em><strong>:</strong><em>value</em>,
@@ -328,15 +331,15 @@ UNIX-compatible systems and <em>%APPDATA%\Wireshark\preferences</em> (or, if
 %APPDATA% isn't defined, <em>%USERPROFILE%\Application
 Data\Wireshark\preferences</em>) on Windows systems.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_disabled">Disabled (Enabled) Protocols</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_disabled">Disabled (Enabled) Protocols</a></strong>
+
 <dd>
-The <em>disabled_protos</em> files contain system-wide and personal lists of
+<p>The <em>disabled_protos</em> files contain system-wide and personal lists of
 protocols that have been disabled, so that their dissectors are never
 called.  The files contain protocol names, one per line, where the
 protocol name is the same name that would be used in a display filter
-for the protocol:
+for the protocol:</p>
 </dd>
 <dd>
 <pre>
@@ -351,24 +354,24 @@ preferences file.</p>
 <p>The personal <em>disabled_protos</em> file uses the same directory as the
 personal preferences file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_resolution">Name Resolution (hosts)</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_resolution">Name Resolution (hosts)</a></strong>
+
 <dd>
-If the personal <em>hosts</em> file exists, it is
+<p>If the personal <em>hosts</em> file exists, it is
 used to resolve IPv4 and IPv6 addresses before any other
 attempts are made to resolve them.  The file has the standard <em>hosts</em>
 file syntax; each line contains one IP address and name, separated by
 whitespace. The same directory as for the personal preferences file is
-used.
+used.</p>
 </dd>
-<p></p>
-<dt><strong>Name Resolution (ethers)</strong><br />
-</dt>
+</li>
+<dt><strong>Name Resolution (ethers)</strong>
+
 <dd>
-The <em>ethers</em> files are consulted to correlate 6-byte hardware addresses to
+<p>The <em>ethers</em> files are consulted to correlate 6-byte hardware addresses to
 names. First the personal <em>ethers</em> file is tried and if an address is not
-found there the global <em>ethers</em> file is tried next.
+found there the global <em>ethers</em> file is tried next.</p>
 </dd>
 <dd>
 <p>Each line contains one hardware address and name, separated by
@@ -392,14 +395,14 @@ example, <em>C:\Program Files\Wireshark</em>) on Windows systems.</p>
 <p>The personal <em>ethers</em> file is looked for in the same directory as the personal
 preferences file.</p>
 </dd>
-<p></p>
-<dt><strong>Name Resolution (manuf)</strong><br />
-</dt>
+</li>
+<dt><strong>Name Resolution (manuf)</strong>
+
 <dd>
-The <em>manuf</em> file is used to match the 3-byte vendor portion of a 6-byte
+<p>The <em>manuf</em> file is used to match the 3-byte vendor portion of a 6-byte
 hardware address with the manufacturer's name; it can also contain well-known
 MAC addresses and address ranges specified with a netmask.  The format of the
-file is the same as the <em>ethers</em> files, except that entries of the form:
+file is the same as the <em>ethers</em> files, except that entries of the form:</p>
 </dd>
 <dd>
 <pre>
@@ -424,13 +427,13 @@ multiple of 8.</p>
 <p>The <em>manuf</em> file is looked for in the same directory as the global
 preferences file.</p>
 </dd>
-<p></p>
-<dt><strong>Name Resolution (ipxnets)</strong><br />
-</dt>
+</li>
+<dt><strong>Name Resolution (ipxnets)</strong>
+
 <dd>
-The <em>ipxnets</em> files are used to correlate 4-byte IPX network numbers to
+<p>The <em>ipxnets</em> files are used to correlate 4-byte IPX network numbers to
 names. First the global <em>ipxnets</em> file is tried and if that address is not
-found there the personal one is tried next.
+found there the personal one is tried next.</p>
 </dd>
 <dd>
 <p>The format is the same as the <em>ethers</em>
@@ -455,7 +458,8 @@ example, <em>C:\Program Files\Wireshark</em>) on Windows systems.</p>
 <p>The personal <em>ipxnets</em> file is looked for in the same directory as the
 personal preferences file.</p>
 </dd>
-<p></p></dl>
+</li>
+</dl>
 <p>
 </p>
 <hr />

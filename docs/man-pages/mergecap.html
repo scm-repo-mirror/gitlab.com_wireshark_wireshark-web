@@ -1,9 +1,11 @@
+<?xml version="1.0" ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>mergecap - The Wireshark Network Analyzer 0.99.9</title>
+<title>mergecap - The Wireshark Network Analyzer 1.1.2</title>
 <link rel="stylesheet" href="ws.css" type="text/css" />
-<link rev="made" href="mailto:root@b19.apple.com" />
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
@@ -82,38 +84,38 @@ This combination will cause the output file creation to fail.</p>
 <hr />
 <h1><a name="options">OPTIONS</a></h1>
 <dl>
-<dt><strong><a name="item__2da">-a</a></strong><br />
-</dt>
+<dt><strong><a name="item__2da">-a</a></strong>
+
 <dd>
-Causes the frame timestamps to be ignored, writing all packets from the
+<p>Causes the frame timestamps to be ignored, writing all packets from the
 first input file followed by all packets from the second input file.  By
 default, when <strong>-a</strong> is not specified, the contents of the input files
-are merged in chronological order based on each frame's timestamp.
+are merged in chronological order based on each frame's timestamp.</p>
 </dd>
 <dd>
 <p>Note: when merging, <strong>mergecap</strong> assumes that packets within a capture
 file are already in chronological order.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2df__3cfile_format_3e">-F  &lt;file format&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2df__3cfile_format_3e">-F  &lt;file format&gt;</a></strong>
+
 <dd>
-Sets the file format of the output capture file. <strong>Mergecap</strong> can write 
+<p>Sets the file format of the output capture file. <strong>Mergecap</strong> can write 
 the file in several formats, <strong>mergecap -F</strong> provides a list of the 
 available output formats. The default is to use the file format of the 
-first input file.
+first input file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dh">-h</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dh">-h</a></strong>
+
 <dd>
-Prints the version and options and exits.
+<p>Prints the version and options and exits.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2ds__3csnaplen_3e">-s  &lt;snaplen&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2ds__3csnaplen_3e">-s  &lt;snaplen&gt;</a></strong>
+
 <dd>
-Sets the snapshot length to use when writing the data.
+<p>Sets the snapshot length to use when writing the data.
 If the <strong>-s</strong> flag is used to specify a snapshot length, frames in the
 input file with more captured data than the specified snapshot length
 will have only the amount of data specified by the snapshot length
@@ -122,30 +124,30 @@ to read the output file cannot handle packets larger than a certain size
 (for example, the versions of snoop in Solaris 2.5.1 and Solaris 2.6
 appear to reject Ethernet frames larger than the standard Ethernet MTU,
 making them incapable of handling gigabit Ethernet captures if jumbo
-frames were used).
+frames were used).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dv">-v</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dv">-v</a></strong>
+
 <dd>
-Causes <strong>mergecap</strong> to print a number of messages while it's working.
+<p>Causes <strong>mergecap</strong> to print a number of messages while it's working.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dw__3coutfile_3e_7c_2d">-w  &lt;outfile&gt;|-</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dw__3coutfile_3e_7c_2d">-w  &lt;outfile&gt;|-</a></strong>
+
 <dd>
-Sets the output filename. If the name is '<strong>-</strong>', stdout will be used.
-This setting is mandatory.
+<p>Sets the output filename. If the name is '<strong>-</strong>', stdout will be used.
+This setting is mandatory.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dt__3cencapsulation_type_3e">-T  &lt;encapsulation type&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dt__3cencapsulation_type_3e">-T  &lt;encapsulation type&gt;</a></strong>
+
 <dd>
-Sets the packet encapsulation type of the output capture file.
+<p>Sets the packet encapsulation type of the output capture file.
 If the <strong>-T</strong> flag is used to specify a frame encapsulation type, the
 encapsulation type of the output capture file will be forced to the
 specified type, rather than being the type appropriate to the
-encapsulation type of the input capture files.
+encapsulation type of the input capture files.</p>
 </dd>
 <dd>
 <p>Note that this merely
@@ -156,7 +158,8 @@ encapsulation type (for example, it will not translate an Ethernet
 capture to an FDDI capture if an Ethernet capture is read and '<strong>-T
 fddi</strong>' is specified).</p>
 </dd>
-<p></p></dl>
+</li>
+</dl>
 <p>
 </p>
 <hr />

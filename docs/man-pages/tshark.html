@@ -1,9 +1,11 @@
+<?xml version="1.0" ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>tshark - The Wireshark Network Analyzer 0.99.9</title>
+<title>tshark - The Wireshark Network Analyzer 1.1.2</title>
 <link rel="stylesheet" href="ws.css" type="text/css" />
-<link rev="made" href="mailto:root@b19.apple.com" />
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
@@ -50,6 +52,7 @@
 [&nbsp;<strong>-F</strong>&nbsp;&lt;file&nbsp;format&gt;&nbsp;]
 [&nbsp;<strong>-h</strong>&nbsp;]
 [&nbsp;<strong>-i</strong>&nbsp;&lt;capture&nbsp;interface&gt;|-&nbsp;] 
+[&nbsp;<strong>-K</strong>&nbsp;&lt;keytab&gt;&nbsp;] 
 [&nbsp;<strong>-l</strong>&nbsp;]
 [&nbsp;<strong>-L</strong>&nbsp;]
 [&nbsp;<strong>-n</strong>&nbsp;]
@@ -150,12 +153,12 @@ read (i.e., if a <strong>-r</strong> option was specified).</p>
 <hr />
 <h1><a name="options">OPTIONS</a></h1>
 <dl>
-<dt><strong><a name="item__2da__3ccapture_autostop_condition_3e">-a  &lt;capture autostop condition&gt;</a></strong><br />
-</dt>
+<dt><strong><a name="item__2da__3ccapture_autostop_condition_3e">-a  &lt;capture autostop condition&gt;</a></strong>
+
 <dd>
-Specify a criterion that specifies when <strong>TShark</strong> is to stop writing
+<p>Specify a criterion that specifies when <strong>TShark</strong> is to stop writing
 to a capture file.  The criterion is of the form <em>test</em><strong>:</strong><em>value</em>,
-where <em>test</em> is one of:
+where <em>test</em> is one of:</p>
 </dd>
 <dd>
 <p><strong>duration</strong>:<em>value</em> Stop writing to a capture file after <em>value</em> seconds have elapsed.</p>
@@ -171,13 +174,13 @@ current capture file and switch to the next one if filesize is reached. When rea
 <dd>
 <p><strong>files</strong>:<em>value</em> Stop writing to capture files after <em>value</em> number of files were written.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2db__3ccapture_ring_buffer_option_3e">-b  &lt;capture ring buffer option&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2db__3ccapture_ring_buffer_option_3e">-b  &lt;capture ring buffer option&gt;</a></strong>
+
 <dd>
-Cause <strong>TShark</strong> to run in ``multiple files'' mode.  In ``multiple files'' mode, 
+<p>Cause <strong>TShark</strong> to run in ``multiple files'' mode.  In ``multiple files'' mode, 
 <strong>TShark</strong> will write to several capture files. When the first capture file 
-fills up, <strong>TShark</strong> will switch writing to the next file and so on.
+fills up, <strong>TShark</strong> will switch writing to the next file and so on.</p>
 </dd>
 <dd>
 <p>The created filenames are based on the filename given with the <strong>-w</strong> option, the number of 
@@ -208,48 +211,48 @@ elapsed, even if the current file is not completely filled up.</p>
 <p><strong>files</strong>:<em>value</em> begin again with the first file after <em>value</em> number of 
 files were written (form a ring buffer).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_size">-B  &lt;capture buffer size (Win32 only)&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_size">-B  &lt;capture buffer size (Win32 only)&gt;</a></strong>
+
 <dd>
-Win32 only: set capture buffer size (in MB, default is 1MB). This is used by the
+<p>Win32 only: set capture buffer size (in MB, default is 1MB). This is used by the
 the capture driver to buffer packet data until that data can be written to 
-disk. If you encounter packet drops while capturing, try to increase this size.
+disk. If you encounter packet drops while capturing, try to increase this size.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dc__3ccapture_packet_count_3e">-c  &lt;capture packet count&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dc__3ccapture_packet_count_3e">-c  &lt;capture packet count&gt;</a></strong>
+
 <dd>
-Set the maximum number of packets to read when capturing live
-data. If reading a capture file, set the maximum number of packets to read.
+<p>Set the maximum number of packets to read when capturing live
+data. If reading a capture file, set the maximum number of packets to read.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dc__3cconfiguration_profile_3e">-C  &lt;configuration profile&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dc__3cconfiguration_profile_3e">-C  &lt;configuration profile&gt;</a></strong>
+
 <dd>
-Run with the given configuration profile.
+<p>Run with the given configuration profile.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dd__3clayer_type_3e_3d_3d_3cselector_3e_2c_3cdec">-d  &lt;layer type&gt;==&lt;selector&gt;,&lt;decode-as protocol&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dd__3clayer_type_3e_3d_3d_3cselector_3e_2c_3cdec">-d  &lt;layer type&gt;==&lt;selector&gt;,&lt;decode-as protocol&gt;</a></strong>
+
 <dd>
-Specify that if the layer type in question (for example, <strong>tcp.port</strong> or
+<p>Specify that if the layer type in question (for example, <strong>tcp.port</strong> or
 <strong>udp.port</strong> for a TCP or UDP port number) has the specified selector
-value, packets should be dissected as the specified protocol.
+value, packets should be dissected as the specified protocol.</p>
 </dd>
 <dd>
 <p>Example: <strong>-d tcp.port==8888,http</strong> will decode any traffic running over
 TCP port 8888 as HTTP.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dd">-D</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dd">-D</a></strong>
+
 <dd>
-Print a list of the interfaces on which <strong>TShark</strong> can capture, and
+<p>Print a list of the interfaces on which <strong>TShark</strong> can capture, and
 exit.  For each network interface, a number and an
 interface name, possibly followed by a text description of the
 interface, is printed.  The interface name or the number can be supplied
-to the <strong>-i</strong> option to specify an interface on which to capture.
+to the <strong>-i</strong> option to specify an interface on which to capture.</p>
 </dd>
 <dd>
 <p>This can be useful on systems that don't have a command to list them  
@@ -264,14 +267,14 @@ run tshark from an account with special privileges (for example, as
 root) to be able to capture network traffic.  If <strong>TShark -D</strong> is not run
 from such an account, it will not list any interfaces.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2de__3cfield_3e">-e  &lt;field&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2de__3cfield_3e">-e  &lt;field&gt;</a></strong>
+
 <dd>
-Add a field to the list of fields to display if <strong>-T fields</strong> is
+<p>Add a field to the list of fields to display if <strong>-T fields</strong> is
 selected.  This option can be used multiple times on the command line. 
 At least one field must be provided if the <strong>-T fields</strong> option is
-selected.
+selected.</p>
 </dd>
 <dd>
 <p>Example: <strong>-e frame.number -e ip.addr -e udp</strong></p>
@@ -282,12 +285,12 @@ of data about the protocol as a single field.  Fields are separated by
 tab characters by default.  <strong>-E</strong> controls the format of the printed
 fields.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2de__3cfield_print_option_3e">-E  &lt;field print option&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2de__3cfield_print_option_3e">-E  &lt;field print option&gt;</a></strong>
+
 <dd>
-Set an option controlling the printing of fields when <strong>-T fields</strong> is
-selected.
+<p>Set an option controlling the printing of fields when <strong>-T fields</strong> is
+selected.</p>
 </dd>
 <dd>
 <p>Options are:</p>
@@ -307,33 +310,33 @@ accepted by the command line as part of the option may be used.</p>
 <p><strong>quote=d|s|n</strong> Set the quote character to use to surround fields.  <strong>d</strong>
 uses double-quotes, <strong>s</strong> single-quotes, <strong>n</strong> no quotes (the default).</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2df__3ccapture_filter_3e">-f  &lt;capture filter&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2df__3ccapture_filter_3e">-f  &lt;capture filter&gt;</a></strong>
+
 <dd>
-Set the capture filter expression.
+<p>Set the capture filter expression.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2df__3cfile_format_3e">-F  &lt;file format&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2df__3cfile_format_3e">-F  &lt;file format&gt;</a></strong>
+
 <dd>
-Set the file format of the output capture file written using the <strong>-w</strong>
+<p>Set the file format of the output capture file written using the <strong>-w</strong>
 option.  The output written with the <strong>-w</strong> option is raw packet data, not
 text, so there is no <strong>-F</strong> option to request text output.  The option <strong>-F</strong>
-without a value will list the available formats.
+without a value will list the available formats.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dh">-h</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dh">-h</a></strong>
+
 <dd>
-Print the version and options and exits.
+<p>Print the version and options and exits.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2di__3ccapture_interface_3e_7c_2d">-i  &lt;capture interface&gt;|-</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2di__3ccapture_interface_3e_7c_2d">-i  &lt;capture interface&gt;|-</a></strong>
+
 <dd>
-Set the name of the network interface or pipe to use for live packet
-capture.
+<p>Set the name of the network interface or pipe to use for live packet
+capture.</p>
 </dd>
 <dd>
 <p>Network interface names should match one of the names listed in
@@ -358,11 +361,21 @@ standard libpcap format.</p>
 <p>Note: the Win32 version of <strong>TShark</strong> doesn't support capturing from
 pipes!</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dl">-l</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dk__3ckeytab_3e">-K  &lt;keytab&gt;</a></strong>
+
 <dd>
-Flush the standard output after the information for each packet is
+<p>Load kerberos crypto keys from the specified keytab file.
+This option can be used multiple times to load keys from several files.</p>
+</dd>
+<dd>
+<p>Example: <strong>-K krb5.keytab</strong></p>
+</dd>
+</li>
+<dt><strong><a name="item__2dl">-l</a></strong>
+
+<dd>
+<p>Flush the standard output after the information for each packet is
 printed.  (This is not, strictly speaking, line-buffered if <strong>-V</strong>
 was specified; however, it is the same as line-buffered if <strong>-V</strong> wasn't
 specified, as only one line is printed for each packet, and, as <strong>-l</strong> is
@@ -370,7 +383,7 @@ normally used when piping a live capture to a program or script, so that
 output for a packet shows up as soon as the packet is seen and
 dissected, it should work just as well as true line-buffering.  We do
 this as a workaround for a deficiency in the Microsoft Visual C++ C
-library.)
+library.)</p>
 </dd>
 <dd>
 <p>This may be useful when piping the output of <strong>TShark</strong> to another
@@ -379,29 +392,29 @@ see the dissected data for a packet as soon as <strong>TShark</strong> sees the
 packet and generates that output, rather than seeing it only when the
 standard output buffer containing that data fills up.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dl">-L</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dl">-L</a></strong>
+
 <dd>
-List the data link types supported by the interface and exit. The reported
-link types can be used for the <strong>-y</strong> option.
+<p>List the data link types supported by the interface and exit. The reported
+link types can be used for the <strong>-y</strong> option.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dn">-n</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dn">-n</a></strong>
+
 <dd>
-Disable network object name resolution (such as hostname, TCP and UDP port
-names), the <strong>-N</strong> flag might override this one.
+<p>Disable network object name resolution (such as hostname, TCP and UDP port
+names), the <strong>-N</strong> flag might override this one.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dn__3cname_resolving_flags_3e">-N  &lt;name resolving flags&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dn__3cname_resolving_flags_3e">-N  &lt;name resolving flags&gt;</a></strong>
+
 <dd>
-Turn on name resolving only for particular types of addresses and port
+<p>Turn on name resolving only for particular types of addresses and port
 numbers, with name resolving for other types of addresses and port
 numbers turned off. This flag overrides <strong>-n</strong> if both <strong>-N</strong> and <strong>-n</strong> are 
 present. If both <strong>-N</strong> and <strong>-n</strong> flags are not present, all name resolutions are 
-turned on.
+turned on.</p>
 </dd>
 <dd>
 <p>The argument is a string that may contain the letters:</p>
@@ -418,39 +431,39 @@ turned on.
 <dd>
 <p><strong>C</strong> to enable concurrent (asynchronous) DNS lookups</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2do__3cpreference_3e_3a_3cvalue_3e">-o  &lt;preference&gt;:&lt;value&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2do__3cpreference_3e_3a_3cvalue_3e">-o  &lt;preference&gt;:&lt;value&gt;</a></strong>
+
 <dd>
-Set a preference value, overriding the default value and any value read
+<p>Set a preference value, overriding the default value and any value read
 from a preference file.  The argument to the option is a string of the
 form <em>prefname</em><strong>:</strong><em>value</em>, where <em>prefname</em> is the name of the
 preference (which is the same name that would appear in the preference
-file), and <em>value</em> is the value to which it should be set.
+file), and <em>value</em> is the value to which it should be set.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dp">-p</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dp">-p</a></strong>
+
 <dd>
-<em>Don't</em> put the interface into promiscuous mode.  Note that the
+<p><em>Don't</em> put the interface into promiscuous mode.  Note that the
 interface might be in promiscuous mode for some other reason; hence,
 <strong>-p</strong> cannot be used to ensure that the only traffic that is captured is
 traffic sent to or from the machine on which <strong>TShark</strong> is running,
 broadcast traffic, and multicast traffic to addresses received by that
-machine.
+machine.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dq">-q</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dq">-q</a></strong>
+
 <dd>
-When capturing packets, don't display the continuous count of packets
+<p>When capturing packets, don't display the continuous count of packets
 captured that is normally shown when saving a capture to a file;
 instead, just display, at the end of the capture, a count of packets
 captured.  On systems that support the SIGINFO signal, such as various
 BSDs, you can cause the current count to be displayed by typing your 
 ``status'' character (typically control-T, although it
 might be set to ``disabled'' by default on at least some BSDs, so you'd
-have to explicitly set it to use it).
+have to explicitly set it to use it).</p>
 </dd>
 <dd>
 <p>When reading a capture file, or when capturing and not saving to a file,
@@ -458,44 +471,44 @@ don't print packet information; this is useful if you're using a <strong>-z</str
 option to calculate statistics and don't want the packet information
 printed, just the statistics.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dr__3cinfile_3e">-r  &lt;infile&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dr__3cinfile_3e">-r  &lt;infile&gt;</a></strong>
+
 <dd>
-Read packet data from <em>infile</em>, can be any supported capture file format 
+<p>Read packet data from <em>infile</em>, can be any supported capture file format 
 (including gzipped files). It's <strong>not</strong> possible to use named pipes 
-or stdin here!
+or stdin here!</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_read">-R  &lt;read (display) filter&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_read">-R  &lt;read (display) filter&gt;</a></strong>
+
 <dd>
-Cause the specified filter (which uses the syntax of read/display filters,
+<p>Cause the specified filter (which uses the syntax of read/display filters,
 rather than that of capture filters) to be applied before printing a
 decoded form of packets or writing packets to a file; packets not
-matching the filter are discarded rather than being printed or written.
+matching the filter are discarded rather than being printed or written.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2ds__3ccapture_snaplen_3e">-s  &lt;capture snaplen&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2ds__3ccapture_snaplen_3e">-s  &lt;capture snaplen&gt;</a></strong>
+
 <dd>
-Set the default snapshot length to use when capturing live data. 
+<p>Set the default snapshot length to use when capturing live data. 
 No more than <em>snaplen</em> bytes of each network packet will be read into
-memory, or saved to disk.
+memory, or saved to disk.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2ds">-S</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2ds">-S</a></strong>
+
 <dd>
-Decode and display packets even while writing raw packet data using the
-<strong>-w</strong> option.
+<p>Decode and display packets even while writing raw packet data using the
+<strong>-w</strong> option.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dt_ad_7ca_7cr_7cd_7ce">-t  ad|a|r|d|e</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dt_ad_7ca_7cr_7cd_7ce">-t  ad|a|r|d|e</a></strong>
+
 <dd>
-Set the format of the packet timestamp printed in summary lines, the default 
-is relative. The format can be one of:
+<p>Set the format of the packet timestamp printed in summary lines, the default 
+is relative. The format can be one of:</p>
 </dd>
 <dd>
 <p><strong>ad</strong> absolute with date: The absolute date and time is the actual time and 
@@ -516,12 +529,12 @@ captured</p>
 <dd>
 <p><strong>e</strong> epoch: The time in seconds since epoch (Jan 1, 1970 00:00:00)</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dt_pdml_7cpsml_7cps_7ctext_7cfields">-T  pdml|psml|ps|text|fields</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dt_pdml_7cpsml_7cps_7ctext_7cfields">-T  pdml|psml|ps|text|fields</a></strong>
+
 <dd>
-Set the format of the output when viewing decoded packet data.  The
-options are one of:
+<p>Set the format of the output when viewing decoded packet data.  The
+options are one of:</p>
 </dd>
 <dd>
 <p><strong>pdml</strong> Packet Details Markup Language, an XML-based format for the details of
@@ -547,64 +560,64 @@ whether the <strong>-V</strong> flag was specified.  This is the default.</p>
 <p><strong>fields</strong> The values of fields specified with the <strong>-e</strong> option, in a
 form specified by the <strong>-E</strong> option.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dv">-v</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dv">-v</a></strong>
+
 <dd>
-Print the version and exit.
+<p>Print the version and exit.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dv">-V</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dv">-V</a></strong>
+
 <dd>
-Cause <strong>TShark</strong> to print a view of the packet details rather
-than a one-line summary of the packet.
+<p>Cause <strong>TShark</strong> to print a view of the packet details rather
+than a one-line summary of the packet.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dw__3coutfile_3e_7c_2d">-w  &lt;outfile&gt;|-</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dw__3coutfile_3e_7c_2d">-w  &lt;outfile&gt;|-</a></strong>
+
 <dd>
-Write raw packet data to <em>outfile</em> or to the standard output if
-<em>outfile</em> is '-'.
+<p>Write raw packet data to <em>outfile</em> or to the standard output if
+<em>outfile</em> is '-'.</p>
 </dd>
 <dd>
 <p>NOTE: -w provides raw packet data, not text. If you want text output 
 you need to redirect stdout (e.g. using '&gt;'), don't use the <strong>-w</strong> 
 option for this.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dx">-x</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dx">-x</a></strong>
+
 <dd>
-Cause <strong>TShark</strong> to print a hex and ASCII dump of the packet data
-after printing the summary or details.
+<p>Cause <strong>TShark</strong> to print a hex and ASCII dump of the packet data
+after printing the summary or details.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dx__3cextension_options_3e">-X &lt;eXtension options&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dx__3cextension_options_3e">-X &lt;eXtension options&gt;</a></strong>
+
 <dd>
-Specify an option to be passed to a <strong>TShark</strong> module. The eXtension option
-is in the form <em>extension_key</em><strong>:</strong><em>value</em>, where <em>extension_key</em> can be:
+<p>Specify an option to be passed to a <strong>TShark</strong> module. The eXtension option
+is in the form <em>extension_key</em><strong>:</strong><em>value</em>, where <em>extension_key</em> can be:</p>
 </dd>
 <dd>
 <p><strong>lua_script</strong>:<em>lua_script_filename</em> tells <strong>Wireshark</strong> to load the given script in addition to the
 default Lua scripts.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dy__3ccapture_link_type_3e">-y  &lt;capture link type&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dy__3ccapture_link_type_3e">-y  &lt;capture link type&gt;</a></strong>
+
 <dd>
-Set the data link type to use while capturing packets.  The values
-reported by <strong>-L</strong> are the values that can be used.
+<p>Set the data link type to use while capturing packets.  The values
+reported by <strong>-L</strong> are the values that can be used.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item__2dz__3cstatistics_3e">-z  &lt;statistics&gt;</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item__2dz__3cstatistics_3e">-z  &lt;statistics&gt;</a></strong>
+
 <dd>
-Get <strong>TShark</strong> to collect various types of statistics and display the result
+<p>Get <strong>TShark</strong> to collect various types of statistics and display the result
 after finishing reading the capture file.  Use the <strong>-q</strong> flag if you're
 reading a capture file and only want the statistics printed, not any
-per-packet information.
+per-packet information.</p>
 </dd>
 <dd>
 <p>Note that the <strong>-z proto</strong> option is different - it doesn't cause
@@ -951,7 +964,8 @@ on those calls that match that filter.
 Example: use <strong>-z ``sip,stat,ip.addr==1.2.3.4''</strong> to only collect stats for
 SIP packets exchanged by the host at IP address 1.2.3.4 .</p>
 </dd>
-<p></p></dl>
+</li>
+</dl>
 <p>
 </p>
 <hr />
@@ -969,15 +983,15 @@ in <strong>TShark</strong> see the wireshark-filter(4) manual page.</p>
 <h1><a name="files">FILES</a></h1>
 <p>These files contains various <strong>Wireshark</strong> configuration values.</p>
 <dl>
-<dt><strong><a name="item_preferences">Preferences</a></strong><br />
-</dt>
+<dt><strong><a name="item_preferences">Preferences</a></strong>
+
 <dd>
-The <em>preferences</em> files contain global (system-wide) and personal
+<p>The <em>preferences</em> files contain global (system-wide) and personal
 preference settings. If the system-wide preference file exists, it is
 read first, overriding the default settings. If the personal preferences
 file exists, it is read next, overriding any previous values. Note: If
 the command line option <strong>-o</strong> is used (possibly more than once), it will
-in turn override values from the preferences files.
+in turn override values from the preferences files.</p>
 </dd>
 <dd>
 <p>The preferences settings are in the form <em>prefname</em><strong>:</strong><em>value</em>,
@@ -1009,15 +1023,15 @@ UNIX-compatible systems and <em>%APPDATA%\Wireshark\preferences</em> (or, if
 %APPDATA% isn't defined, <em>%USERPROFILE%\Application
 Data\Wireshark\preferences</em>) on Windows systems.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_disabled">Disabled (Enabled) Protocols</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_disabled">Disabled (Enabled) Protocols</a></strong>
+
 <dd>
-The <em>disabled_protos</em> files contain system-wide and personal lists of
+<p>The <em>disabled_protos</em> files contain system-wide and personal lists of
 protocols that have been disabled, so that their dissectors are never
 called.  The files contain protocol names, one per line, where the
 protocol name is the same name that would be used in a display filter
-for the protocol:
+for the protocol:</p>
 </dd>
 <dd>
 <pre>
@@ -1032,24 +1046,24 @@ preferences file.</p>
 <p>The personal <em>disabled_protos</em> file uses the same directory as the
 personal preferences file.</p>
 </dd>
-<p></p>
-<dt><strong><a name="item_resolution">Name Resolution (hosts)</a></strong><br />
-</dt>
+</li>
+<dt><strong><a name="item_resolution">Name Resolution (hosts)</a></strong>
+
 <dd>
-If the personal <em>hosts</em> file exists, it is
+<p>If the personal <em>hosts</em> file exists, it is
 used to resolve IPv4 and IPv6 addresses before any other
 attempts are made to resolve them.  The file has the standard <em>hosts</em>
 file syntax; each line contains one IP address and name, separated by
 whitespace. The same directory as for the personal preferences file is
-used.
+used.</p>
 </dd>
-<p></p>
-<dt><strong>Name Resolution (ethers)</strong><br />
-</dt>
+</li>
+<dt><strong>Name Resolution (ethers)</strong>
+
 <dd>
-The <em>ethers</em> files are consulted to correlate 6-byte hardware addresses to
+<p>The <em>ethers</em> files are consulted to correlate 6-byte hardware addresses to
 names. First the personal <em>ethers</em> file is tried and if an address is not
-found there the global <em>ethers</em> file is tried next.
+found there the global <em>ethers</em> file is tried next.</p>
 </dd>
 <dd>
 <p>Each line contains one hardware address and name, separated by
@@ -1073,14 +1087,14 @@ example, <em>C:\Program Files\Wireshark</em>) on Windows systems.</p>
 <p>The personal <em>ethers</em> file is looked for in the same directory as the personal
 preferences file.</p>
 </dd>
-<p></p>
-<dt><strong>Name Resolution (manuf)</strong><br />
-</dt>
+</li>
+<dt><strong>Name Resolution (manuf)</strong>
+
 <dd>
-The <em>manuf</em> file is used to match the 3-byte vendor portion of a 6-byte 
+<p>The <em>manuf</em> file is used to match the 3-byte vendor portion of a 6-byte 
 hardware address with the manufacturer's name; it can also contain well-known 
 MAC addresses and address ranges specified with a netmask.  The format of the 
-file is the same as the <em>ethers</em> files, except that entries of the form:
+file is the same as the <em>ethers</em> files, except that entries of the form:</p>
 </dd>
 <dd>
 <pre>
@@ -1105,13 +1119,13 @@ multiple of 8.</p>
 <p>The <em>manuf</em> file is looked for in the same directory as the global
 preferences file.</p>
 </dd>
-<p></p>
-<dt><strong>Name Resolution (ipxnets)</strong><br />
-</dt>
+</li>
+<dt><strong>Name Resolution (ipxnets)</strong>
+
 <dd>
-The <em>ipxnets</em> files are used to correlate 4-byte IPX network numbers to 
+<p>The <em>ipxnets</em> files are used to correlate 4-byte IPX network numbers to 
 names. First the global <em>ipxnets</em> file is tried and if that address is not 
-found there the personal one is tried next.
+found there the personal one is tried next.</p>
 </dd>
 <dd>
 <p>The format is the same as the <em>ethers</em>
@@ -1136,7 +1150,8 @@ example, <em>C:\Program Files\Wireshark</em>) on Windows systems.</p>
 <p>The personal <em>ipxnets</em> file is looked for in the same directory as the
 personal preferences file.</p>
 </dd>
-<p></p></dl>
+</li>
+</dl>
 <p>
 </p>
 <hr />
