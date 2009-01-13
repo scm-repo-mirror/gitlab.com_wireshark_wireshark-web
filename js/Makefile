@@ -10,9 +10,12 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/js
 	$(WML) $(WMLFLAGS) $*.wml > $*.js
 
 SCRIPTS=\
-	common.js	\
-	downloads.js	\
-	menu.js		\
+	common.js		\
+	dl_box.js		\
+	downloads.js		\
+	menu.js			\
+	jquery-1.2.6.min.js	\
+
 
 # Requires GNU make
 CUR_WIN32_VERSION=$(shell ../include/cur-version win32)
