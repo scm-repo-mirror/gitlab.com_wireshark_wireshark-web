@@ -42,7 +42,7 @@ var rarrow2_html = '<img src="image/dlarrow.png">';
 function fill_l1() {
   var l1list = '<table>\n';
   $.each(dl_tree, function(l1key, l1val){
-    l1list += '<tr>\n';
+    l1list += '<tr id="' + l1key + '_row1">\n';
     l1list += '  <td class="dl_arrow1" id="' + l1key + '_larrow1"> </td>\n';
     l1list += '  <td><div class="dl_level1_link" id="' + l1key + '">' + l1val.name + '</div></td>\n';
     l1list += '  <td class="dl_arrow1" id="' + l1key + '_rarrow1"> </td>\n';
@@ -65,6 +65,7 @@ function select_l1(item) {
     }
     $('#' + l1key + '_larrow1').text('');
     $('#' + l1key + '_rarrow1').text('');
+    $('#' + l1key + '_row1').removeClass('dl_selected');
   });
     
   // Arrows:
@@ -73,6 +74,7 @@ function select_l1(item) {
   // Pointer: 25ba / 25c4
   $('#' + sel_id1 + '_larrow1').html('&#x25ba;');
   $('#' + sel_id1 + '_rarrow1').html('&#x25c4;');
+  $('#' + sel_id1 + '_row1').addClass('dl_selected');
   
   // Fill in level2
   sel_id2 = 'DEFAULT';
