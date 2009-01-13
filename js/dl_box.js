@@ -42,7 +42,7 @@ var rarrow2_html = '<img src="image/dlarrow.png">';
 function fill_l1() {
   var l1list = '<table>\n';
   $.each(dl_tree, function(l1key, l1val){
-    l1list += '<tr id="' + l1key + '_row1">\n';
+    l1list += '<tr>\n';
     l1list += '  <td class="dl_arrow1" id="' + l1key + '_larrow1"> </td>\n';
     l1list += '  <td><div class="dl_level1_link" id="' + l1key + '">' + l1val.name + '</div></td>\n';
     l1list += '  <td class="dl_arrow1" id="' + l1key + '_rarrow1"> </td>\n';
@@ -65,7 +65,6 @@ function select_l1(item) {
     }
     $('#' + l1key + '_larrow1').text('');
     $('#' + l1key + '_rarrow1').text('');
-    $('#' + l1key + '_row1').removeClass('dl_selected');
   });
     
   // Arrows:
@@ -74,19 +73,24 @@ function select_l1(item) {
   // Pointer: 25ba / 25c4
   $('#' + sel_id1 + '_larrow1').html('&#x25ba;');
   $('#' + sel_id1 + '_rarrow1').html('&#x25c4;');
-  $('#' + sel_id1 + '_row1').addClass('dl_selected');
   
   // Fill in level2
   sel_id2 = 'DEFAULT';
-  l2list = '    <ul class="item_list">\n';
+  l2list = '<table>\n';
   $.each(dl_tree[sel_id1].level2, function(l2key, l2val) {
-    l2list += '      <li class="dl_level2_link"><a href="' + l2val.url + '">' + l2val.name + '</a>\n';
-    l2list += '        <span id="' + l2key + '_rarrow2"></span>\n';
+    l2list += '<tr>\n';
+    l2list += '  <td class="dl_arrow2" id="' + l2key + '_larrow2"> </td>\n';
+    l2list += '  <td><div class="dl_level2_link"><a href="' + l2val.url + '">' + l2val.name + '</a></div></td>\n';
+    l2list += '  <td class="dl_arrow2" id="' + l2key + '_rarrow2"> </td>\n';
+    l2list += '</tr>\n';
     if (platform == l2key) {
       sel_id2 = platform;
     }
   });  
-  l2list += '    </ul>\n';
+  l2list += '</table>\n';
+
+  $('#' + sel_id2 + '_larrow2').html('&#x25ba;');
+  $('#' + sel_id2 + '_rarrow2').html('&#x25c4;');
 
   $("#dl_level2").wsFadeOut(100, update_l2);
   if(jQuery.browser.msie)
