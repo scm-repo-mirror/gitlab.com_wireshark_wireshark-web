@@ -147,15 +147,15 @@ function fillDownloads() {
     }
 
     // Windows download list on download page
-    var el = document.getElementById('fill_dl_winfull');
+    var el = document.getElementById('fill_dl_full');
     if (el) {
         for (i = 0; i < locations.length; i++) {
-            winDlContent +=
+            DLContent +=
                 '<li><a href="' + locations[i]['url'] + '">' +
                 locations[i]['name'] + '</a></li>';
 
         }
-        el.innerHTML = winDlContent;
+        el.innerHTML = DLContent;
     }
 }
 
