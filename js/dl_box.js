@@ -44,7 +44,7 @@ function fill_l1() {
   $.each(dl_tree, function(l1key, l1val){
     l1list += '<tr>\n';
     l1list += '  <td class="dl_arrow1" id="' + l1key + '_larrow1"> </td>\n';
-    l1list += '  <td><div class="dl_level1_link" id="' + l1key + '">' + l1val.name + '</div></td>\n';
+    l1list += '  <td><a class="dl_level1_link" id="' + l1key + '">' + l1val.name + '</a></td>\n';
     l1list += '  <td class="dl_arrow1" id="' + l1key + '_rarrow1"> </td>\n';
     l1list += '</tr>\n';
   });
@@ -82,7 +82,7 @@ function select_l1(item) {
   $.each(dl_tree[sel_id1].level2, function(l2key, l2val) {
     l2list += '<tr>\n';
     l2list += '  <td class="dl_arrow2" id="' + l2key + '_larrow2"> </td>\n';
-    l2list += '  <td><div class="dl_level2_link"><a href="' + l2val.url + '">' + l2val.name + '</a></div></td>\n';
+    l2list += '  <td><a class="dl_level2_link" href="' + l2val.url + '">' + l2val.name + '</a></td>\n';
     l2list += '  <td class="dl_arrow2" id="' + l2key + '_rarrow2"> </td>\n';
     l2list += '</tr>\n';
     if (platform == l2key) {
