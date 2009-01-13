@@ -20,6 +20,7 @@ SCRIPTS=\
 # Requires GNU make
 CUR_WIN32_VERSION=$(shell ../include/cur-version win32)
 
+dl_box.js: dl_box.wml ../include/versions.wml
 downloads.js: downloads.wml ../include/versions.wml
 
 all: $(SCRIPTS)
@@ -31,4 +32,7 @@ stage-build: all
 	rm -f $(STAGING_DEST)/downloads-$(CUR_WIN32_VERSION).js
 	cp $(STAGING_DEST)/downloads.js \
 		$(STAGING_DEST)/downloads-$(CUR_WIN32_VERSION).js
+	rm -f $(STAGING_DEST)/dl_box-$(CUR_WIN32_VERSION).js
+	cp $(STAGING_DEST)/dl_box.js \
+		$(STAGING_DEST)/dl_box-$(CUR_WIN32_VERSION).js
 

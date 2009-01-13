@@ -1,26 +1,32 @@
+#include "versions.wml"
+
 var dl_tree = {
   'DEFAULT': {
     'name': 'Stable Release',
     'level2': {
       'DEFAULT': {
         'name': 'Windows Installer',
-        'url': '/downloads/win32',
+        'url': '/downloads/win32/wireshark-setup-<wireshark:stable-version-win32>.exe',
       },
       'win32u3p': {
         'name': 'Windows U3',
-        'url': '/downloads/win32',
+        'url': '/downloads/win32/wireshark-<wireshark:stable-version>.u3p',
       },
       'win32papps': {
         'name': 'Windows PortableApps',
-        'url': '/downloads/win32',
+        'url': '/downloads/win32/WiresharkPortable-<wireshark:stable-version>.paf.exe',
       },
       'macintel': {
         'name': 'OS X Intel .dmg',
-        'url': '/downloads/osx',
+        'url': '/downloads/osx/Wireshark <wireshark:stable-version> Intel.dmg',
+      },
+      'macppc': {
+        'name': 'OS X PPC .dmg',
+        'url': '/downloads/osx/Wireshark <wireshark:stable-version> PPC.dmg',
       },
       'source': {
         'name': 'Source Code',
-        'url': '/downloads/source',
+        'url': '/downloads/src/wireshark-<wireshark:stable-version>.tar.bz2',
       },
     }
   },
@@ -30,27 +36,23 @@ var dl_tree = {
     'level2': {
       'DEFAULT': {
         'name': 'Windows Installer',
-        'url': '/downloads/win32',
+        'url': '/downloads/win32/wireshark-setup-<wireshark:development-version>.exe',
       },
       'win32u3p': {
         'name': 'Windows U3',
-        'url': '/downloads/win32',
+        'url': '/downloads/win32/wireshark-<wireshark:development-version>.u3p',
       },
       'win32papps': {
         'name': 'Windows PortableApps',
-        'url': '/downloads/win32',
+        'url': '/downloads/win32/WiresharkPortable-<wireshark:development-version>.paf.exe',
       },
       'macintel': {
         'name': 'OS X Intel',
-        'url': '/downloads/osx',
-      },
-      'macppc': {
-        'name': 'OS X PPC',
-        'url': '/downloads/osx',
+        'url': '/downloads/osx/Wireshark <wireshark:development-version> Intel.dmg',
       },
       'source': {
         'name': 'Source Code',
-        'url': '/downloads/source',
+        'url': '/downloads/src/wireshark-<wireshark:development-version>.tar.bz2',
       },
     }
   },
@@ -60,12 +62,12 @@ var dl_tree = {
     'level2': {
       'DEFAULT': {
         'name': 'User\'s Guide, multiple pages',
-        'url': '/docs/wsug_html_chunked',
+        'url': '/docs/wsug_html_chunked/',
       },
       'wsug_html_single': {
         'name': 'User\'s Guide, single page',
-        'url': '/docs/wsug_html',
-      },
+        'url': '/docs/wsug_html/',
+      }
       'wsug_pdf_us': {
         'name': 'User\'s Guide, U.S. PDF',
         'url': '/docs/user-guide-us.pdf',
