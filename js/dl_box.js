@@ -16,7 +16,7 @@ function find_platform() {
 var l2list;
 var sel_id2;
 //var rarrow2_html = '&#x25c0;';
-var rarrow2_html = '<img src="image/dlarrow.png">';
+//var rarrow2_html = '<img src="image/dlarrow.png">';
 
 // Today's IE workaround is brought to you by the words "ClearType" and "filter."
 // http://blog.bmn.name/2008/03/jquery-fadeinfadeout-ie-cleartype-glitch/
@@ -54,7 +54,9 @@ function fill_l1() {
 
 function update_l2() {
   $("#dl_level2").html(l2list);
-  $('#' + sel_id2 + '_rarrow2').html(rarrow2_html);
+  $('#' + sel_id2 + '_larrow2').html('&#x25ba;');
+  $('#' + sel_id2 + '_rarrow2').html('&#x25c4;');
+
 }
 
 function select_l1(item) {
@@ -88,9 +90,6 @@ function select_l1(item) {
     }
   });  
   l2list += '</table>\n';
-
-  $('#' + sel_id2 + '_larrow2').html('&#x25ba;');
-  $('#' + sel_id2 + '_rarrow2').html('&#x25c4;');
 
   $("#dl_level2").wsFadeOut(100, update_l2);
   if(jQuery.browser.msie)
