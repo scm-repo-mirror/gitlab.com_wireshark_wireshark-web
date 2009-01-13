@@ -76,20 +76,21 @@ function select_l1(item) {
   
   // Fill in level2
   sel_id2 = 'DEFAULT';
-  l2list = '<table>\n';
+  l2list = '    <ul class="item_list">\n';
   $.each(dl_tree[sel_id1].level2, function(l2key, l2val) {
-    l2list += '<tr>\n';
-    l2list += '  <td><div class="dl_level2_link"><a href="' + l2val.url + '">' + l2val.name + '</a></div></td>\n';
-    l2list += '  <td class="dl_arrow2" id="' + l2key + '_rarrow2"> </td>\n';
-    l2list += '</tr>\n';
+    l2list += '      <li class="dl_level2_link"><a href="' + l2val.url + '">' + l2val.name + '</a>\n';
+    l2list += '        <span id="' + l2key + '_rarrow2"></span>\n';
     if (platform == l2key) {
       sel_id2 = platform;
     }
   });  
-  l2list += '</table>\n';
+  l2list += '    </ul>\n';
 
   $("#dl_level2").wsFadeOut(100, update_l2);
-  $("#dl_level2").wsFadeIn(200);
+  if(jQuery.browser.msie)
+    $("#dl_level2").wsFadeIn(200, update_l2);
+  else
+    $("#dl_level2").wsFadeIn(200);
 };
 
 // The browser handles click_l2.
