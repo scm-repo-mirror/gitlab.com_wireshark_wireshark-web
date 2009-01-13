@@ -4,15 +4,12 @@
 <wireshark:top-navbar>
 
 <script type="text/javascript" src="/mirrors.js"></script>
-<script type="text/javascript" src="/js/downloads.js"></script>
+<script type="text/javascript" src="/js/downloads-<wireshark:stable-version-win32>.js"></script>
+<script type="text/javascript" src="/js/dl_box.js"></script>
 
-  <!-- RIGHT COLUMN -->
-  <div id="right">
+<wireshark:left-column>
 
-
-<div class="s_block2">
-
-<wireshark:searchbox>
+<wireshark:right-column-start>
 
   <h1>Download A Stable Release (Recommended)</h1>
 
@@ -20,21 +17,43 @@
   The current stable release of Wireshark is <wireshark:stable-version>.
   It supersedes all previous releases, including
   <href url="http://www.ethereal.com/appnotes/enpa-sa-00024.html"
-    name="all releases of Ethereal">.  You can get it at the following
+    name="all releases of Ethereal">. You can get it at the following
   locations:
   </p>
 
+  <div id="dl_box">
+  <table><tr>
+    <td><div id="dl_level1">
+    </div></td>
+    <td><div id="dl_level2">
+    </div></td>
+  </tr></table>
+  </div>
+
+
   <table><tr>
   <td valign="top">
-  <h2>Windows 2000/XP/2003/Vista Installer (.exe)</h2>
+  <h2>Windows 2000/XP/2003/Vista/2008 Installer (.exe)</h2>
   <ul class="item_list">
     <li><a id="fill_dl_winexe" href="http://prdownloads.sourceforge.net/wireshark/wireshark-setup-<wireshark:stable-version-win32>.exe"><img src="/image/dlarrow.png"> SourceForge.net</a></li>
   </ul>
 
-  <h2>Windows 2000/XP/2003/Vista <a href="http://www.u3.com/">U3</a> Package</h2>
+  <h2>Windows 2000/XP/2003/Vista/2008 <a href="http://www.portableapps.com/">PortableApps</a> Package</h2>
+
+  <ul class="item_list">
+    <li><a id="fill_dl_winpaf" href="http://prdownloads.sourceforge.net/wireshark/WiresharkPortable-<wireshark:stable-version>.paf.exe"><img src="/image/dlarrow.png"> SourceForge.net</a></li>
+  </ul>
+
+  <h2>Windows 2000/XP/2003/Vista/2008 <a href="http://www.u3.com/">U3</a> Package</h2>
 
   <ul class="item_list">
     <li><a id="fill_dl_winu3p" href="http://prdownloads.sourceforge.net/wireshark/wireshark-<wireshark:stable-version>.u3p"><img src="/image/dlarrow.png"> SourceForge.net</a></li>
+  </ul>
+
+  <h2>Macintosh OS X Intel Package</h2>
+
+  <ul class="item_list">
+    <li><a id="fill_dl_osxintel" href="http://prdownloads.sourceforge.net/wireshark/Wireshark_<wireshark:stable-version>_Intel.dmg"><img src="/image/dlarrow.png"> SourceForge.net</a></li>
   </ul>
 
   <h2>All Download Locations</h2>
@@ -43,28 +62,44 @@
     <div id="fill_dl_winfull">
 
     <li><a href="http://prdownloads.sourceforge.net/wireshark">Souceforge (many)</a>
-    <li><a href="http://wireshark.askapache.com/download/win32/">askApache (us)</a>
-    <li><a href="http://wireshark.cs.pu.edu.tw/download/win32/">Providence University (tw)</a>
-    <li><a href="http://wireshark.osmirror.nl/download/win32/">OSmirror (nl)</a>
-    <li><a href="http://wireshark.dsmirror.nl/download/win32/">DSmirror (nl)</a>
-    <li><a href="http://wireshark.zing.org/download/win32/">Zing.org (us)</a>
+    <li><a href="http://wireshark.askapache.com/download/">askApache (us)</a>
+    <li><a href="http://wireshark.cs.pu.edu.tw/download/">Providence University (tw)</a>
+    <li><a href="http://wireshark.osmirror.nl/download/">OSmirror (nl)</a>
+    <li><a href="http://wireshark.dsmirror.nl/download/">DSmirror (nl)</a>
+    <li><a href="http://wireshark.zing.org/download/">Zing.org (us)</a>
 
     </div>
   </ul>
 
+  <p>
+  Each Windows package comes with the latest stable release of
+  <a href="http://www.winpcap.org/">WinPcap</a>, which is required for live
+  packet capture. If needed you can install the latest development release
+  from the
+  <a href="http://www.winpcap.org/install/default.htm">WinPcap download page</a>.
+  </p>
+
   </td>
   <td align=center valign=top>
     <div id="dlawards">
-      <!-- Apologies to Sally Field.  This isn't even close to what she actually said. -->
-      <b>They like us<br>They really, really like us</b><br>
-      <a href="http://www.infoworld.com/archives/t.jsp?N=s&V=91650"><img src="/image/BOSSIElogo.png"></a>
+      <h3>Awards and Accolades</h3>
       <p>
-      <span style="vertical-align: 4px;"><a href="http://www.siteadvisor.com/sites/wireshark.org">McAfee SiteAdvisor</a></span>
+      <a href="http://www.infoworld.com/slideshow/2008/08/170-best_of_open_so-8.html"><img src="/image/bossie_logo_08.png"></a>
+      <br />
+      <a href="http://www.infoworld.com/slideshow/2008/08/170-best_of_open_so-8.html">2008 - VoIP Monitoring</a>
+      <br />
+      <a href="http://www.infoworld.com/archives/t.jsp?N=s&V=91650">2007 - Network Protocol Analysis</a>
+      </p>
+      <p>
+      <a style="vertical-align: 4px;" href="http://www.siteadvisor.com/sites/wireshark.org">McAfee SiteAdvisor</a>
       <a href="http://www.siteadvisor.com/sites/wireshark.org"><img src="/image/icon_comment_good.gif"></a>
+      </p>
       <p>
       <a href="http://sectools.org/">Insecure.Org / Sectools.Org</a>
+      </p>
       <p>
       <a href="http://www.safe-install.com/programs/wireshark.html">Safe-Install.com</a>
+      </p>
       <!--
       <p>
       <a href="http://www.snapfiles.com/get/Wireshark.html">SnapFiles</a>
@@ -94,6 +129,27 @@
   name="the User's Guide">.
   </p>
 
+  <p>
+  Past releases can be found by browsing the <i>all-versions</i> directories
+  in <href url="/download/" name="our download area">.
+  </p>
+
+  <h1>Download A Development Release (If you're adventurous)</h1>
+
+  <p>
+  The current development release of Wireshark is <wireshark:development-version>. If you want to try out Wireshark's newest
+  features and don't mind a few bugs, you can get it from <href url="https://sourceforge.net/project/showfiles.php?group_id=255" name="SourceForge"> or <href url="/download/" name="this web site">.
+  </p>
+
+  <p>
+  If you <b>really</b> want to live on the bleeding edge, you can download
+  source code packages and Windows installers which are automatically created
+  each time code is checked into the <href url="http://anonsvn.wireshark.org/"
+  name="source code repository">. These packages are available in the <href
+  url="/download/automated/" name="automated build section"> of our download
+  area.
+  </p>
+
   <h1>Staying Current</h1>
 
   <p>
@@ -103,7 +159,7 @@
   make automated checking easier.
   </p>
 
-  <h2>Verifying Downloads</h2>
+  <h1>Verifying Downloads</h1>
 
   <p>
   File hashes for the <wireshark:stable-version> can be found in
@@ -111,21 +167,12 @@
   It is signed with <href url="/download/gerald_at_wireshark_dot_org.gpg" name="key id 0x21F2949A">.
   </p>
 
-  <h2>Regulatory Compliance</h2>
+  <h1>Regulatory Compliance</h1>
 
   <p>
   Wireshark is subject to
   <href url="export.html" name="U.S. export regulations">.  Take heed.
   Consult a lawyer if you have any questions.
-  </p>
-
-  <h1>Download A Development Release</h1>
-
-  <p>
-  Source code packages and Windows installers are automatically created
-  each time code is checked into the <href url="http://anonsvn.wireshark.org/" name="source code repository">.
-  These packages are available in the <href url="/download/automated/" name="automated build section">
-  of our download area.
   </p>
 
   <h1>Third-Party Packages</h1>
@@ -148,11 +195,33 @@
       (no relation to Andreas)
   </td></tr>
 
-  <tr><td>Debian / Debian GNU/Linux</td> <td>Standard package</td></tr>
+  <tr>
+    <td>Canonical / Ubuntu</td>
+    <td>
+      <href name="Standard package" url="http://packages.ubuntu.com/search?suite=all&searchon=names&keywords=wireshark">
+    </td>
+  </tr>
 
-  <tr><td>FreeBSD Foundation / FreeBSD</td> <td>Standard package</td></tr>
+  <tr>
+    <td>Debian / Debian GNU/Linux</td>
+    <td>
+      <href name="Standard package" url="http://packages.debian.org/search?keywords=wireshark&searchon=names&suite=all&section=all">
+    </td>
+  </tr>
 
-  <tr><td>Gentoo Foundation / Gentoo Linux</td> <td>Standard package</td></tr>
+  <tr>
+    <td>FreeBSD Foundation / FreeBSD</td>
+    <td>
+      <href name="Standard package" url="http://www.freshports.org/net/wireshark/">
+    </td>
+  </tr>
+
+  <tr>
+    <td>Gentoo Foundation / Gentoo Linux</td>
+    <td>
+      <href name="Standard package" url="http://packages.gentoo.org/package/net-analyzer/wireshark">
+    </td>
+  </tr>
 
   <tr><td>HP / HP-UX</td>
   <td>
@@ -162,11 +231,30 @@
 
   <tr><td>Mandriva / Mandriva Linux</td> <td>Standard package</td></tr>
 
-  <tr><td>NetBSD Foundation / NetBSD</td> <td>Standard package</td></tr>
+  <tr>
+    <td>NetBSD Foundation / NetBSD</td>
+    <td>
+      <href name="Standard package" url="ftp://ftp.netbsd.org/pub/pkgsrc/current/pkgsrc/net/wireshark/">
+    </td>
+  </tr>
 
-  <tr><td>OpenPKG / OpenPKG Project</td> <td>Standard package</td></tr>
+  <tr><td>Novell / openSUSE, SUSE Linux</td> <td>Standard package</td></tr>
 
-  <tr><td>Red Hat / Fedora Core 5</td> <td>Standard package</td></tr>
+  <tr>
+    <td>OpenPKG / OpenPKG Project</td>
+    <td>
+      <href name="Standard package" url="http://www.openpkg.org/product/packages/?package=wireshark">
+    </td>
+  </tr>
+
+  <tr><td>PCLinuxOS / PCLinuxOS</td> <td>Standard package</td></tr>
+
+  <tr>
+    <td>Red Hat / Fedora</td>
+    <td>
+      <href name="Standard package" url="https://admin.fedoraproject.org/pkgdb/packages/name/wireshark">
+    </td>
+  </tr>
 
   <tr><td>Red Hat / Red Hat Enterprise Linux</td> <td>Standard package</td></tr>
 
@@ -174,7 +262,8 @@
 
   <tr><td>Sun Microsystems / Solaris</td>
   <td>
-    <href name="Blastwave.org" url="http://www.blastwave.org/">
+    <href name="Blastwave.org" url="http://www.blastwave.org/"><br>
+    <href name="Sunfreeware.com" url="http://www.sunfreeware.com/">
   </td></tr>
 
   <tr><td>* / *</td>
@@ -183,6 +272,9 @@
   </td></tr>
 
   </table>
+
+  "Standard package" means that Wireshark is available via that distribution's
+  packaging system.
 
 </div>
 
