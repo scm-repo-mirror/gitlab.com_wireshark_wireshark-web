@@ -52,7 +52,6 @@ PAGES=\
 	develop.html		\
 	dl404.html		\
 	download.html		\
-	download2.html		\
 	export.html		\
 	faq.html		\
 	faq_plain.html		\
