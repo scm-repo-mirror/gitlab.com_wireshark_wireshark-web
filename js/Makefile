@@ -11,7 +11,6 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/js
 
 SCRIPTS=\
 	common.js		\
-	dl_box.js		\
 	downloads.js		\
 	menu.js			\
 	jquery-1.2.6.min.js	\
