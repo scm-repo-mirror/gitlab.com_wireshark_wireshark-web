@@ -106,8 +106,6 @@ $(document).ready(function(){
   fill_l1();
   select_l1();
 
-  //$('.dl_box').css({'display': 'block'});
-
   $(".dl_level1_link,.dl_level2_link").hover(
     function(){
       $(this).addClass('dl_hover');
