@@ -3,6 +3,7 @@
 // Downloads
 // Requires jQuery
 
+<dnl> Start WML substitutions
 // Download page menu tree
 var dl_tree = {
   'DEFAULT': {
@@ -167,6 +168,8 @@ function fillDownloads() {
 init_funcs.push(fillDownloads);
 
 
+<dnl> Stop WML substitutions
+<protect>
 
 // Figure out the client platform
 // http://msdn.microsoft.com/en-us/library/ms537503.aspx
@@ -290,3 +293,5 @@ $(document).ready(function(){
   );
 
 });
+
+</protect>
