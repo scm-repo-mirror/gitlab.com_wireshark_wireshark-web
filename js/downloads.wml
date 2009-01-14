@@ -99,7 +99,7 @@ function randSort(a, b) {
 }
 
 function fillDownloads() {
-    var DlContent = '';
+    var dlContent = '';
     var dlArrow = '<img src="/image/dlarrow.png">';
 
     if (locations.length < 1) {
@@ -156,12 +156,11 @@ function fillDownloads() {
     var el = document.getElementById('fill_dl_full');
     if (el) {
         for (i = 0; i < locations.length; i++) {
-            DLContent +=
-                '<li><a href="' + locations[i]['url'] + '">' +
+            dlContent += '<li><a href="' + locations[i]['url'] + '">' +
                 locations[i]['name'] + '</a></li>';
 
         }
-        el.innerHTML = DLContent;
+        el.innerHTML = dlContent;
     }
 }
 
