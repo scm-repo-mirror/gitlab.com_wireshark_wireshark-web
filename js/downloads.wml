@@ -11,28 +11,28 @@ var dl_tree = {
     'level2': {
       'DEFAULT': {
         'name': 'Windows Installer',
-        'url': '/downloads/win32/wireshark-setup-<wireshark:stable-version-win32>.exe',
+        'url': '/downloads/win32/wireshark-setup-<wireshark:stable-version-win32>.exe'
       },
       'win32u3p': {
         'name': 'Windows U3',
-        'url': '/downloads/win32/wireshark-<wireshark:stable-version>.u3p',
+        'url': '/downloads/win32/wireshark-<wireshark:stable-version>.u3p'
       },
       'win32papps': {
         'name': 'Windows PortableApps',
-        'url': '/downloads/win32/WiresharkPortable-<wireshark:stable-version>.paf.exe',
+        'url': '/downloads/win32/WiresharkPortable-<wireshark:stable-version>.paf.exe'
       },
       'macintel': {
         'name': 'OS X Intel .dmg',
-        'url': '/downloads/osx/Wireshark <wireshark:stable-version> Intel.dmg',
+        'url': '/downloads/osx/Wireshark <wireshark:stable-version> Intel.dmg'
       },
       'macppc': {
         'name': 'OS X PPC .dmg',
-        'url': '/downloads/osx/Wireshark <wireshark:stable-version> PPC.dmg',
+        'url': '/downloads/osx/Wireshark <wireshark:stable-version> PPC.dmg'
       },
       'source': {
         'name': 'Source Code',
-        'url': '/downloads/src/wireshark-<wireshark:stable-version>.tar.bz2',
-      },
+        'url': '/downloads/src/wireshark-<wireshark:stable-version>.tar.bz2'
+      }
     }
   },
 
@@ -41,24 +41,24 @@ var dl_tree = {
     'level2': {
       'DEFAULT': {
         'name': 'Windows Installer',
-        'url': '/downloads/win32/wireshark-setup-<wireshark:development-version>.exe',
+        'url': '/downloads/win32/wireshark-setup-<wireshark:development-version>.exe'
       },
       'win32u3p': {
         'name': 'Windows U3',
-        'url': '/downloads/win32/wireshark-<wireshark:development-version>.u3p',
+        'url': '/downloads/win32/wireshark-<wireshark:development-version>.u3p'
       },
       'win32papps': {
         'name': 'Windows PortableApps',
-        'url': '/downloads/win32/WiresharkPortable-<wireshark:development-version>.paf.exe',
+        'url': '/downloads/win32/WiresharkPortable-<wireshark:development-version>.paf.exe'
       },
       'macintel': {
         'name': 'OS X Intel .dmg',
-        'url': '/downloads/osx/Wireshark <wireshark:development-version> Intel.dmg',
+        'url': '/downloads/osx/Wireshark <wireshark:development-version> Intel.dmg'
       },
       'source': {
         'name': 'Source Code',
-        'url': '/downloads/src/wireshark-<wireshark:development-version>.tar.bz2',
-      },
+        'url': '/downloads/src/wireshark-<wireshark:development-version>.tar.bz2'
+      }
     }
   },
 
@@ -67,30 +67,30 @@ var dl_tree = {
     'level2': {
       'DEFAULT': {
         'name': 'Online (Multiple Pages)',
-        'url': '/docs/wsug_html_chunked/',
+        'url': '/docs/wsug_html_chunked/'
       },
       'wsug_html_single': {
         'name': 'Online (Single Page)',
-        'url': '/docs/wsug_html/',
+        'url': '/docs/wsug_html/'
       },
       'wsug_pdf_us': {
         'name': 'U.S. PDF',
-        'url': '/docs/user-guide-us.pdf',
+        'url': '/docs/user-guide-us.pdf'
       },
       'wsug_pdf_a4': {
         'name': 'A4 PDF',
-        'url': '/docs/user-guide-a4.pdf',
+        'url': '/docs/user-guide-a4.pdf'
       },
       'wsug_chm': {
         'name': 'Windows HTML Help',
-        'url': '/docs/user-guide.chm',
+        'url': '/docs/user-guide.chm'
       },
       'all': {
         'name': 'All Documentation',
-        'url': '/docs/',
-      },
+        'url': '/docs/'
+      }
     }
-  },
+  }
 };
 
 
@@ -99,7 +99,7 @@ function randSort(a, b) {
 }
 
 function fillDownloads() {
-    var winDlContent = '';
+    var DlContent = '';
     var dlArrow = '<img src="/image/dlarrow.png">';
 
     if (locations.length < 1) {
