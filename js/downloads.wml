@@ -7,7 +7,7 @@
 // Download page menu tree
 var dl_tree = {
   'DEFAULT': {
-    'name': 'Stable Release (<wireshark:stable-version-win32>)',
+    'name': 'Stable Release (<wireshark:stable-version>)',
     'tbcontent': {
       'DEFAULT': {
         'name': 'Windows Installer',
@@ -37,7 +37,7 @@ var dl_tree = {
   },
 
   'development_rel': {
-    'name':   'Development Release (<wireshark:development-version-win32>)',
+    'name':   'Development Release (<wireshark:development-version>)',
     'tbcontent': {
       'DEFAULT': {
         'name': 'Windows Installer',
@@ -223,7 +223,7 @@ function fill_dl_box() {
             }
         });  
         acc_html += '  </table></div>\n';
-        acc_html += '</li>\n';
+        acc_html += '  </li>\n';
     });
     acc_html += '</ul>\n';
 
