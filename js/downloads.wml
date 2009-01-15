@@ -220,16 +220,18 @@ function fill_dl_box() {
         acc_html += '  <div id="' + acc_id + '"><table>\n';
         $.each(acc_val.tbcontent, function(tc_key, tc_val){
             if (tc_key == platform) {
-                left_arrow = '&#x25ba;';
-                right_arrow = '&#x25c4;';
+                //left_arrow = '&#x25ba;';
+                //right_arrow = '&#x25c4;';
+                left_arrow = dl_arrow;
+                //right_arrow = '&#x25c4;';
             } else {
                 left_arrow = ' ';
                 right_arrow = ' ';
             }
             acc_html += '    <tr>\n';
             acc_html += '      <td class="dl_arrow">' + left_arrow + '</td>\n';
-            acc_html += '      <td><a class="dl_tab_link" href="' + tc_val.url + '">' + tc_val.name + '</a></td>\n';
-            acc_html += '      <td class="dl_arrow">' + right_arrow + '</td>\n';
+            acc_html += '      <td><a class="dl_link" href="' + tc_val.url + '">' + tc_val.name + '</a></td>\n';
+            //acc_html += '      <td class="dl_arrow">' + right_arrow + '</td>\n';
             acc_html += '    </tr>\n';
             if (platform == tc_key) {
                 sel_id = platform;
