@@ -8,7 +8,7 @@
 var dl_tree = {
   'DEFAULT': {
     'name': 'Stable Release',
-    'level2': {
+    'tbcontent': {
       'DEFAULT': {
         'name': 'Windows Installer',
         'url': '/downloads/win32/wireshark-setup-<wireshark:stable-version-win32>.exe'
@@ -38,7 +38,7 @@ var dl_tree = {
 
   'development_rel': {
     'name':   "Development Release",
-    'level2': {
+    'tbcontent': {
       'DEFAULT': {
         'name': 'Windows Installer',
         'url': '/downloads/win32/wireshark-setup-<wireshark:development-version>.exe'
@@ -64,7 +64,7 @@ var dl_tree = {
 
   'documentation': {
     'name':   'User\'s Guide',
-    'level2': {
+    'tbcontent': {
       'DEFAULT': {
         'name': 'Online (Multiple Pages)',
         'url': '/docs/wsug_html_chunked/'
@@ -92,15 +92,15 @@ var dl_tree = {
     }
   }
 };
+var dl_arrow = '<img src="/image/dlarrow.png">';
 
 
 function randSort(a, b) {
     return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
 }
 
-function fillDownloads() {
-    var dlContent = '';
-    var dlArrow = '<img src="/image/dlarrow.png">';
+function fill_mirrors() {
+    var mirrorContent = '';
 
     if (locations.length < 1) {
         return;
@@ -111,7 +111,7 @@ function fillDownloads() {
     var exe_url = locations[0]['url'] + '/wireshark-setup-<wireshark:stable-version-win32>.exe';
     var u3p_url = locations[0]['url'] + '/wireshark-<wireshark:stable-version>.u3p';
     var paf_url = locations[0]['url'] + '/WiresharkPortable-<wireshark:stable-version>.paf.exe';
-    var loc_name = dlArrow + ' ' + locations[0]['name'];
+    var loc_name = dl_arrow + ' ' + locations[0]['name'];
 
     // Download link on front page
     var el = document.getElementById('fill_dl_fp');
@@ -156,15 +156,14 @@ function fillDownloads() {
     var el = document.getElementById('fill_dl_full');
     if (el) {
         for (i = 0; i < locations.length; i++) {
-            dlContent += '<li><a href="' + locations[i]['url'] + '">' +
+            mirrorContent += '<li><a href="' + locations[i]['url'] + '">' +
                 locations[i]['name'] + '</a></li>';
 
         }
-        el.innerHTML = dlContent;
+        el.innerHTML = mirrorContent;
     }
 }
 
-init_funcs.push(fillDownloads);
 
 
 <dnl> Stop WML substitutions
@@ -207,17 +206,28 @@ var sel_id2;
   };
 })(jQuery);
 
-function fill_l1() {
-  var l1list = '<table>\n';
-  $.each(dl_tree, function(l1key, l1val){
-    l1list += '<tr>\n';
-    l1list += '  <td class="dl_arrow1" id="' + l1key + '_larrow1"> </td>\n';
-    l1list += '  <td><a class="dl_level1_link" id="' + l1key + '">' + l1val.name + '</a></td>\n';
-    l1list += '  <td class="dl_arrow1" id="' + l1key + '_rarrow1"> </td>\n';
-    l1list += '</tr>\n';
-  });
-  l1list += '</table>\n';
-  $("#dl_level1").html(l1list);
+function fill_dl_tabbox() {
+    var tb_html = '<ul>\n';
+    $.each(dl_tree, function(tb_key, tb_val){
+        var tb_id = tb_key + '_tab'
+        tb_html += '  <li><a href="#' + tb_id + '"><span>One</span></a>\n';
+        tb_html += '  <div id="' + tb_id + '"><table>\n';
+        $.each(tb_key.tbcontent, function(tc_key, tc_val){
+            tb_html += '    <tr>\n';
+            tb_html += '      <td class="dl_arrow" id="' + tc_key + '_larrow"> </td>\n';
+            tb_html += '      <td><a class="dl_tab_link" href="' + tc_val.url + '">' + tc_val.name + '</a></td>\n';
+            tb_html += '      <td class="dl_arrow" id="' + tc_key + '_rarrow"> </td>\n';
+            tb_html += '    </tr>\n';
+            if (platform == tc_key) {
+                sel_id = platform;
+            }
+        });  
+        tb_html += '</table></div>\n';
+        tb_html += '</li>\n';
+      });
+
+    tb_html += '</ul>\n';
+    $("#dl_tabbox").html(tb_html);
 };
 
 function update_l2() {
@@ -269,27 +279,29 @@ function select_l1(item) {
 // The browser handles click_l2.
 
 $(document).ready(function(){
+  fill_mirrors;
+
   find_platform();
   
-  fill_l1();
-  select_l1();
+  fill_dl_tabbox();
+  //select_dl_tab();
 
-  $(".dl_level1_link,.dl_level2_link").hover(
-    function(){
-      $(this).addClass('dl_hover');
-      $(this).wsFadeOut(100);
-      $(this).wsFadeIn(200);
-    },
-    function(){
-      $(this).removeClass('dl_hover');
-    }
-  );
-
-  $(".dl_level1_link").click(
-    function(){
-      select_l1(this.id);
-    }
-  );
+  //$(".dl_level1_link,.dl_level2_link").hover(
+  //  function(){
+  //    $(this).addClass('dl_hover');
+  //    $(this).wsFadeOut(100);
+  //    $(this).wsFadeIn(200);
+  //  },
+  //  function(){
+  //    $(this).removeClass('dl_hover');
+  //  }
+  //);
+  //
+  //$(".dl_level1_link").click(
+  //  function(){
+  //    select_l1(this.id);
+  //  }
+  //);
 
 });
 
