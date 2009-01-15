@@ -207,28 +207,28 @@ var sel_id2;
 })(jQuery);
 
 function fill_dl_box() {
-    var tb_html = '<ul>\n';
-    $.each(dl_tree, function(tb_key, tb_val){
-        var tb_id = tb_key + '_tab'
-        tb_html += '  <li><a href="#' + tb_id + '"><span>' + tb_val.name +'</span></a>\n';
-        tb_html += '  <div id="' + tb_id + '"><table>\n';
-        $.each(tb_val.tbcontent, function(tc_key, tc_val){
-            tb_html += '    <tr>\n';
-            tb_html += '      <td class="dl_arrow" id="' + tc_key + '_larrow"> </td>\n';
-            tb_html += '      <td><a class="dl_tab_link" href="' + tc_val.url + '">' + tc_val.name + '</a></td>\n';
-            tb_html += '      <td class="dl_arrow" id="' + tc_key + '_rarrow"> </td>\n';
-            tb_html += '    </tr>\n';
+    var acc_html = '<ul id="dl_accordion" class="ui-accordion-container">\n';
+    $.each(dl_tree, function(acc_key, acc_val){
+        var acc_id = acc_key + '_acc'
+        acc_html += '  <li><a href="#' + acc_id + '">' + acc_val.name +'</a>\n';
+        acc_html += '  <div id="' + acc_id + '"><table>\n';
+        $.each(acc_val.tbcontent, function(tc_key, tc_val){
+            acc_html += '    <tr>\n';
+            acc_html += '      <td class="dl_arrow" id="' + tc_key + '_larrow"> </td>\n';
+            acc_html += '      <td><a class="dl_tab_link" href="' + tc_val.url + '">' + tc_val.name + '</a></td>\n';
+            acc_html += '      <td class="dl_arrow" id="' + tc_key + '_rarrow"> </td>\n';
+            acc_html += '    </tr>\n';
             if (platform == tc_key) {
                 sel_id = platform;
             }
         });  
-        tb_html += '  </table></div>\n';
-        tb_html += '  </li>\n';
+        acc_html += '  </table></div>\n';
+        acc_html += '</li>\n';
     });
-    tb_html += '</ul>\n';
+    acc_html += '</ul>\n';
 
-    $("#dl_box").html(tb_html);
-    $("#dl_box > ul").accordion();
+    $("#dl_box").html(acc_html);
+    $("#dl_accordion").accordion();
 };
 
 function update_l2() {
