@@ -7,7 +7,7 @@
 // Download page menu tree
 var dl_tree = {
   'DEFAULT': {
-    'name': 'Stable Release',
+    'name': 'Stable (<wireshark:stable-version-win32>)',
     'tbcontent': {
       'DEFAULT': {
         'name': 'Windows Installer',
@@ -37,7 +37,7 @@ var dl_tree = {
   },
 
   'development_rel': {
-    'name':   "Development Release",
+    'name':   'Development (<wireshark:stable-version-win32>)',
     'tbcontent': {
       'DEFAULT': {
         'name': 'Windows Installer',
@@ -63,7 +63,7 @@ var dl_tree = {
   },
 
   'documentation': {
-    'name':   'User\'s Guide',
+    'name':   'Docs',
     'tbcontent': {
       'DEFAULT': {
         'name': 'Online (Multiple Pages)',
@@ -213,6 +213,7 @@ function fill_dl_tabbox() {
         tb_html += '  <li><a href="#' + tb_id + '"><span>' + tb_val.name +'</span></a></li>\n';
         tb_html += '  <div id="' + tb_id + '"><table>\n';
     });
+    tb_html += '</ul>\n';
     $.each(dl_tree, function(tb_key, tb_val){
         $.each(tb_val.tbcontent, function(tc_key, tc_val){
             tb_html += '    <tr>\n';
@@ -227,7 +228,6 @@ function fill_dl_tabbox() {
         tb_html += '</table></div>\n';
     });
 
-    tb_html += '</ul>\n';
     $("#dl_tabbox").html(tb_html);
     $("#dl_tabbox > ul").tabs();
 };
