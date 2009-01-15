@@ -211,16 +211,16 @@ function fill_dl_tabbox() {
     $.each(dl_tree, function(tb_key, tb_val){
         var tb_id = tb_key + '_tab'
         tb_html += '  <li><a href="#' + tb_id + '"><span>' + tb_val.name +'</span></a></li>\n';
-        tb_html += '  <div id="' + tb_id + '"><table>\n';
     });
     tb_html += '</ul>\n';
     $.each(dl_tree, function(tb_key, tb_val){
+        tb_html += '<div id="' + tb_id + '"><table>\n';
         $.each(tb_val.tbcontent, function(tc_key, tc_val){
-            tb_html += '    <tr>\n';
-            tb_html += '      <td class="dl_arrow" id="' + tc_key + '_larrow"> </td>\n';
-            tb_html += '      <td><a class="dl_tab_link" href="' + tc_val.url + '">' + tc_val.name + '</a></td>\n';
-            tb_html += '      <td class="dl_arrow" id="' + tc_key + '_rarrow"> </td>\n';
-            tb_html += '    </tr>\n';
+            tb_html += '  <tr>\n';
+            tb_html += '    <td class="dl_arrow" id="' + tc_key + '_larrow"> </td>\n';
+            tb_html += '    <td><a class="dl_tab_link" href="' + tc_val.url + '">' + tc_val.name + '</a></td>\n';
+            tb_html += '    <td class="dl_arrow" id="' + tc_key + '_rarrow"> </td>\n';
+            tb_html += '  </tr>\n';
             if (platform == tc_key) {
                 sel_id = platform;
             }
