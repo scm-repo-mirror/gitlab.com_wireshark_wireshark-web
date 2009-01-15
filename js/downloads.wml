@@ -6,10 +6,10 @@
 <dnl> Start WML substitutions
 // Download page menu tree
 var dl_tree = {
-  'DEFAULT': {
+  'stable_rel': {
     'name': 'Stable Release (<wireshark:stable-version>)',
     'tbcontent': {
-      'DEFAULT': {
+      'win32': {
         'name': 'Windows Installer',
         'url': '/downloads/win32/wireshark-setup-<wireshark:stable-version-win32>.exe'
       },
@@ -39,7 +39,7 @@ var dl_tree = {
   'development_rel': {
     'name':   'Development Release (<wireshark:development-version>)',
     'tbcontent': {
-      'DEFAULT': {
+      'win32': {
         'name': 'Windows Installer',
         'url': '/downloads/win32/wireshark-setup-<wireshark:development-version>.exe'
       },
@@ -65,7 +65,7 @@ var dl_tree = {
   'documentation': {
     'name':   'Documentation',
     'tbcontent': {
-      'DEFAULT': {
+      'wsug_html_multi': {
         'name': 'Online (Multiple Pages)',
         'url': '/docs/wsug_html_chunked/'
       },
