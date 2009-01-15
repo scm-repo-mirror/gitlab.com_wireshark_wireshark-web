@@ -208,15 +208,28 @@ var sel_id2;
 
 function fill_dl_box() {
     var acc_html = '<ul id="dl_accordion" class="ui-accordion-container">\n';
+    // Arrows:
+    // Triangle: 25b6 / 25c0
+    // Small triangle: 25b8 / 25c2
+    // Pointer: 25ba / 25c4
+    var left_arrow;
+    var right_arrow;
     $.each(dl_tree, function(acc_key, acc_val){
         var acc_id = acc_key + '_acc'
         acc_html += '  <li><h3><a href="#">' + acc_val.name +'</a></h3>\n';
         acc_html += '  <div id="' + acc_id + '"><table>\n';
         $.each(acc_val.tbcontent, function(tc_key, tc_val){
+            if (tc_key == platform) {
+                left_arrow = '&#x25ba;';
+                right_arrow = '&#x25c4;';
+            } else {
+                left_arrow = ' ';
+                right_arrow = ' ';
+            }
             acc_html += '    <tr>\n';
-            acc_html += '      <td class="dl_arrow" id="' + tc_key + '_larrow"> </td>\n';
+            acc_html += '      <td class="dl_arrow">' + left_arrow + '</td>\n';
             acc_html += '      <td><a class="dl_tab_link" href="' + tc_val.url + '">' + tc_val.name + '</a></td>\n';
-            acc_html += '      <td class="dl_arrow" id="' + tc_key + '_rarrow"> </td>\n';
+            acc_html += '      <td class="dl_arrow">' + right_arrow + '</td>\n';
             acc_html += '    </tr>\n';
             if (platform == tc_key) {
                 sel_id = platform;
@@ -248,12 +261,6 @@ function select_l1(item) {
     $('#' + l1key + '_rarrow1').text('');
   });
     
-  // Arrows:
-  // Triangle: 25b6 / 25c0
-  // Small triangle: 25b8 / 25c2
-  // Pointer: 25ba / 25c4
-  $('#' + sel_id1 + '_larrow1').html('&#x25ba;');
-  $('#' + sel_id1 + '_rarrow1').html('&#x25c4;');
   
   // Fill in level2
   sel_id2 = 'DEFAULT';
