@@ -244,48 +244,7 @@ function fill_dl_box() {
     $("#dl_accordion").accordion({header: 'h3', navigation: true});
 };
 
-function update_l2() {
-  $("#dl_level2").html(l2list);
-  $('#' + sel_id2 + '_larrow2').html('&#x25ba;');
-  $('#' + sel_id2 + '_rarrow2').html('&#x25c4;');
-
-}
-
-function select_l1(item) {
-  var sel_id1 = 'DEFAULT';
-  $.each(dl_tree, function(l1key, l1val){
-    if (item == l1key) {
-      sel_id1 = item;
-    }
-    $('#' + l1key + '_larrow1').text('');
-    $('#' + l1key + '_rarrow1').text('');
-  });
-    
-  
-  // Fill in level2
-  sel_id2 = 'DEFAULT';
-  l2list = '<table>\n';
-  $.each(dl_tree[sel_id1].level2, function(l2key, l2val) {
-    l2list += '<tr>\n';
-    l2list += '  <td class="dl_arrow2" id="' + l2key + '_larrow2"> </td>\n';
-    l2list += '  <td><a class="dl_level2_link" href="' + l2val.url + '">' + l2val.name + '</a></td>\n';
-    l2list += '  <td class="dl_arrow2" id="' + l2key + '_rarrow2"> </td>\n';
-    l2list += '</tr>\n';
-    if (platform == l2key) {
-      sel_id2 = platform;
-    }
-  });  
-  l2list += '</table>\n';
-
-  $("#dl_level2").wsFadeOut(100, update_l2);
-  if(jQuery.browser.msie)
-    $("#dl_level2").wsFadeIn(200, update_l2);
-  else
-    $("#dl_level2").wsFadeIn(200);
-};
-
-// The browser handles click_l2.
-
+// ...and away we go!
 $(document).ready(function(){
   fill_mirrors;
 
