@@ -10,10 +10,11 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/js
 	$(WML) $(WMLFLAGS) $*.wml > $*.js
 
 SCRIPTS=\
-	common.js		\
-	downloads.js		\
-	menu.js			\
-	jquery-1.2.6.min.js	\
+	common.js			\
+	downloads.js			\
+	menu.js				\
+	jquery-1.2.6.min.js		\
+	jquery-ui-core+tabs-1.6r4.js	\
 
 
 # Requires GNU make
