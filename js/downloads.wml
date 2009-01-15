@@ -210,9 +210,9 @@ function fill_dl_tabbox() {
     var tb_html = '<ul>\n';
     $.each(dl_tree, function(tb_key, tb_val){
         var tb_id = tb_key + '_tab'
-        tb_html += '  <li><a href="#' + tb_id + '"><span>One</span></a>\n';
+        tb_html += '  <li><a href="#' + tb_id + '"><span>' + tb_val.name +'</span></a>\n';
         tb_html += '  <div id="' + tb_id + '"><table>\n';
-        $.each(tb_key.tbcontent, function(tc_key, tc_val){
+        $.each(tb_val.tbcontent, function(tc_key, tc_val){
             tb_html += '    <tr>\n';
             tb_html += '      <td class="dl_arrow" id="' + tc_key + '_larrow"> </td>\n';
             tb_html += '      <td><a class="dl_tab_link" href="' + tc_val.url + '">' + tc_val.name + '</a></td>\n';
@@ -228,6 +228,7 @@ function fill_dl_tabbox() {
 
     tb_html += '</ul>\n';
     $("#dl_tabbox").html(tb_html);
+    $("#dl_tabbox > ul").tabs();
 };
 
 function update_l2() {
@@ -284,6 +285,7 @@ $(document).ready(function(){
   find_platform();
   
   fill_dl_tabbox();
+  
   //select_dl_tab();
 
   //$(".dl_level1_link,.dl_level2_link").hover(
