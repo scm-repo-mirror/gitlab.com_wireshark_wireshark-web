@@ -4,20 +4,25 @@
 
 import sys, os.path
 
-ver_tag = '<define-tag wireshark:stable-version '
+stable_tag = '<define-tag wireshark:stable-version '
+development_tag = '<define-tag wireshark:development-version '
 
 if len(sys.argv) > 1 and sys.argv[1] == 'win32':
-    ver_tag = '<define-tag wireshark:stable-version-win32 '
+    stable_tag = '<define-tag wireshark:stable-version-win32 '
 
 inc_dir = os.path.dirname(sys.argv[0])
 
 vwf = open(os.path.join(inc_dir, 'versions.wml'), 'r')
 
-doit = False
+stable_ver = None
+development_ver = None
+last_line = ''
 for line in vwf.readlines():
-    if doit:
-        sys.stdout.write(line.strip())
+    if stable_ver and development_ver:
+        sys.stdout.write(stable_ver + '-' + development_ver)
 	sys.exit(0)
-    if line.startswith(ver_tag):
-        doit = True
-
+    if last_line.startswith(stable_tag):
+        stable_ver = line.strip()
+    if last_line.startswith(development_tag):
+        development_ver = line.strip()
+    last_line = line
