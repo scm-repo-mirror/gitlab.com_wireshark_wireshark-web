@@ -44,7 +44,21 @@
   </style>
 </head>
 
+<style type="text/css" media="screen">
+<dnl>http://ui.jquery.com/applications/themeroller/download.php?href=/applications/themeroller/css/parseTheme.css.php?ctl=themeroller&tr=&ffDefault=Verdana%2CArial%2Csans-serif&fwDefault=normal&fsDefault=1.1em&cornerRadius=5px&bgColorHeader=2191c0&bgTextureHeader=12_gloss_wave.png&bgImgOpacityHeader=75&borderColorHeader=4297d7&fcHeader=eaf5f7&iconColorHeader=d8e7f3&bgColorContent=fcfdfd&bgTextureContent=06_inset_hard.png&bgImgOpacityContent=100&borderColorContent=a6c9e2&fcContent=222222&iconColorContent=0078ae&bgColorDefault=0078ae&bgTextureDefault=02_glass.png&bgImgOpacityDefault=45&borderColorDefault=77d5f7&fcDefault=ffffff&iconColorDefault=e0fdff&bgColorHover=79c9ec&bgTextureHover=02_glass.png&bgImgOpacityHover=75&borderColorHover=448dae&fcHover=026890&iconColorHover=056b93&bgColorActive=6eac2c&bgTextureActive=12_gloss_wave.png&bgImgOpacityActive=50&borderColorActive=acdd4a&fcActive=ffffff&iconColorActive=f5e175&bgColorHighlight=f8da4e&bgTextureHighlight=02_glass.png&bgImgOpacityHighlight=55&borderColorHighlight=fcd113&fcHighlight=915608&iconColorHighlight=f7a50d&bgColorError=e14f1c&bgTextureError=12_gloss_wave.png&bgImgOpacityError=45&borderColorError=cd0a0a&fcError=ffffff&iconColorError=fcd113&bgColorOverlay=aaaaaa&bgTextureOverlay=01_flat.png&bgImgOpacityOverlay=75&opacityOverlay=30&bgColorShadow=999999&bgTextureShadow=01_flat.png&bgImgOpacityShadow=55&opacityShadow=45&thicknessShadow=0px&offsetTopShadow=5px&offsetLeftShadow=5px&cornerRadiusShadow=5px
+  @import url("/css/jqui/ui.all.css");
+</style>
+
 <body>
+
+<protect>
+<script type="text/javascript">
+$(document).ready(function(){
+  fill_dl_box();
+});
+</script>
+</protect>
+  
 <div id="main">
 
 <a href="http://www.wireshark.org/"><img src="/image/wsbadge64.png"></img></a>
@@ -59,8 +73,111 @@ We couldn't find the file you requested.
 
 <p>
 If you're looking for the latest version of Wireshark, try
-<a href="/download.html">the download page</a>.
+<a href="/download.html">the download page</a> or one of the links below.
 </p>
+
+  <div id="dl_box">
+
+<ul role="tablist" id="dl_accordion" class="ui-accordion-container ui-accordion ui-widget ui-helper-reset">
+  <li class="ui-accordion-group selected"><h3 tabindex="0" aria-expanded="true" role="tab" class="ui-accordion-header ui-helper-reset ui-state-active ui-corner-top"><span class="ui-icon ui-icon-triangle-1-s"></span><a tabindex="-1" href="#">Stable Release (<wireshark:stable-version>)</a></h3>
+  <div role="tabpanel" style="overflow: visible; height: 174px; display: block;" class="ui-accordion-content-wrap ui-helper-reset ui-widget-content ui-corner-bottom"><div class="ui-accordion-content" id="stable_rel_acc"><table>
+    <tbody><tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win32/wireshark-setup-<wireshark:stable-version-win32>.exe">Windows Installer</a></td>
+
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win32/wireshark-<wireshark:stable-version-win32>.u3p">Windows U3</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+
+      <td><a class="dl_link" href="/download/win32/WiresharkPortable-<wireshark:stable-version-win32>.paf.exe">Windows PortableApps</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"><img src="/image/dlarrow.png" alt=""></td>
+      <td><a class="dl_link" href="/download/osx/Wireshark%20<wireshark:stable-version>%20Intel.dmg">OS X Intel .dmg</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+
+      <td><a class="dl_link" href="/download/osx/Wireshark%20<wireshark:stable-version>%20PPC.dmg">OS X PPC .dmg</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/src/wireshark-<wireshark:stable-version>.tar.bz2">Source Code</a></td>
+    </tr>
+  </tbody></table></div></div>
+
+  </li>
+  <li class="ui-accordion-group"><h3 tabindex="-1" aria-expanded="false" role="tab" class="ui-accordion-header ui-helper-reset ui-state-default ui-corner-all"><span class="ui-icon ui-icon-triangle-1-e"></span><a tabindex="-1" href="#">Development Release (<wireshark:development-version>)</a></h3>
+  <div role="tabpanel" style="height: 174px; display: none;" class="ui-accordion-content-wrap ui-helper-reset ui-widget-content ui-corner-bottom"><div class="ui-accordion-content" id="development_rel_acc"><table>
+    <tbody><tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win32/wireshark-setup-<wireshark:development-version-win32>.exe">Windows Installer</a></td>
+    </tr>
+
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win32/wireshark-<wireshark:development-version-win32>.u3p">Windows U3</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win32/WiresharkPortable-<wireshark:development-version-win32>.paf.exe">Windows PortableApps</a></td>
+
+    </tr>
+    <tr>
+      <td class="dl_arrow"><img src="/image/dlarrow.png" alt=""></td>
+      <td><a class="dl_link" href="/download/osx/Wireshark%20<wireshark:development-version-win32>%20Intel.dmg">OS X Intel .dmg</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/osx/Wireshark%20<wireshark:development-version-win32>%20PPC.dmg">OS X PPC .dmg</a></td>
+
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/src/wireshark-<wireshark:development-version-win32>.tar.bz2">Source Code</a></td>
+    </tr>
+  </tbody></table></div></div>
+  </li>
+  <li class="ui-accordion-group"><h3 tabindex="-1" aria-expanded="false" role="tab" class="ui-accordion-header ui-helper-reset ui-state-default ui-corner-all"><span class="ui-icon ui-icon-triangle-1-e"></span><a tabindex="-1" href="#">Documentation</a></h3>
+
+  <div role="tabpanel" style="height: 174px; display: none;" class="ui-accordion-content-wrap ui-helper-reset ui-widget-content ui-corner-bottom"><div class="ui-accordion-content" id="documentation_acc"><table>
+    <tbody><tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/docs/wsug_html_chunked/">Online (Multiple Pages)</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+
+      <td><a class="dl_link" href="/docs/wsug_html/">Online (Single Page)</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/docs/user-guide-us.pdf">U.S. PDF</a></td>
+    </tr>
+    <tr>
+
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/docs/user-guide-a4.pdf">A4 PDF</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/docs/user-guide.chm">Windows HTML Help</a></td>
+    </tr>
+
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/docs/">All Documentation</a></td>
+    </tr>
+  </tbody></table></div></div>
+  </li>
+</ul>
+
+  </div>
+
 
 <p>
 If you're looking for an automated build, an older release, or another file, try
