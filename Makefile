@@ -46,6 +46,7 @@ RSYNC_DIRS=\
 	templates	\
 
 PAGES=\
+	404.html		\
 	about.html		\
 	aifooter.html		\
 	bibliography.html	\
