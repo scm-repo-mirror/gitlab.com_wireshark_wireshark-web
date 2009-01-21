@@ -8,66 +8,69 @@
 var dl_tree = {
   'stable_rel': {
     'name': 'Stable Release (<wireshark:stable-version>)',
+    'add_prefix': true,
     'tbcontent': {
       'win32': {
         'name': 'Windows Installer',
-        'url': '/download/win32/wireshark-setup-<wireshark:stable-version-win32>.exe'
+        'url': '/win32/wireshark-setup-<wireshark:stable-version-win32>.exe'
       },
       'win32u3p': {
         'name': 'Windows U3',
-        'url': '/download/win32/wireshark-<wireshark:stable-version>.u3p'
+        'url': '/win32/wireshark-<wireshark:stable-version>.u3p'
       },
       'win32papps': {
         'name': 'Windows PortableApps',
-        'url': '/download/win32/WiresharkPortable-<wireshark:stable-version>.paf.exe'
+        'url': '/win32/WiresharkPortable-<wireshark:stable-version>.paf.exe'
       },
       'macintel': {
         'name': 'OS X Intel .dmg',
-        'url': '/download/osx/Wireshark <wireshark:stable-version> Intel.dmg'
+        'url': '/osx/Wireshark <wireshark:stable-version> Intel.dmg'
       },
       'macppc': {
         'name': 'OS X PPC .dmg',
-        'url': '/download/osx/Wireshark <wireshark:stable-version> PPC.dmg'
+        'url': '/osx/Wireshark <wireshark:stable-version> PPC.dmg'
       },
       'source': {
         'name': 'Source Code',
-        'url': '/download/src/wireshark-<wireshark:stable-version>.tar.bz2'
+        'url': '/src/wireshark-<wireshark:stable-version>.tar.bz2'
       }
     }
   },
 
   'development_rel': {
     'name':   'Development Release (<wireshark:development-version>)',
+    'add_prefix': true,
     'tbcontent': {
       'win32': {
         'name': 'Windows Installer',
-        'url': '/download/win32/wireshark-win32-<wireshark:development-version>.exe'
+        'url': '/win32/wireshark-win32-<wireshark:development-version>.exe'
       },
       'win32u3p': {
         'name': 'Windows U3',
-        'url': '/download/win32/wireshark-<wireshark:development-version>.u3p'
+        'url': '/win32/wireshark-<wireshark:development-version>.u3p'
       },
       'win32papps': {
         'name': 'Windows PortableApps',
-        'url': '/download/win32/WiresharkPortable-<wireshark:development-version>.paf.exe'
+        'url': '/win32/WiresharkPortable-<wireshark:development-version>.paf.exe'
       },
       'macintel': {
         'name': 'OS X Intel .dmg',
-        'url': '/download/osx/Wireshark <wireshark:development-version> Intel.dmg'
+        'url': '/osx/Wireshark <wireshark:development-version> Intel.dmg'
       },
       'macppc': {
         'name': 'OS X PPC .dmg',
-        'url': '/download/osx/Wireshark <wireshark:development-version> PPC.dmg'
+        'url': '/osx/Wireshark <wireshark:development-version> PPC.dmg'
       },
       'source': {
         'name': 'Source Code',
-        'url': '/download/src/wireshark-<wireshark:development-version>.tar.gz'
+        'url': '/src/wireshark-<wireshark:development-version>.tar.gz'
       }
     }
   },
 
   'documentation': {
     'name':   'Documentation',
+    'add_prefix': false,
     'tbcontent': {
       'wsug_html_multi': {
         'name': 'Online (Multiple Pages)',
@@ -112,9 +115,9 @@ function fill_mirrors() {
 
     locations.sort(randSort);
 
-    var exe_url = locations[0]['url'] + '/wireshark-setup-<wireshark:stable-version-win32>.exe';
-    var u3p_url = locations[0]['url'] + '/wireshark-<wireshark:stable-version>.u3p';
-    var paf_url = locations[0]['url'] + '/WiresharkPortable-<wireshark:stable-version>.paf.exe';
+    var exe_url = locations[0]['url'] + '/win32/wireshark-setup-<wireshark:stable-version-win32>.exe';
+    var u3p_url = locations[0]['url'] + '/win32/wireshark-<wireshark:stable-version>.u3p';
+    var paf_url = locations[0]['url'] + '/win32/WiresharkPortable-<wireshark:stable-version>.paf.exe';
     var loc_name = dl_arrow + ' ' + locations[0]['name'];
 
     // Download link on front page
@@ -186,6 +189,10 @@ function find_platform() {
 };
 
 function fill_dl_box() {
+  
+    locations.sort(randSort);
+    url_pfx = locations[0]['url'];
+  
     var acc_html = '<ul id="dl_accordion" class="ui-accordion-container">\n';
     // Arrows:
     // Triangle: 25b6 / 25c0
@@ -203,6 +210,10 @@ function fill_dl_box() {
 
     $.each(dl_tree, function(acc_key, acc_val){
         var acc_id = acc_key + '_acc'
+        var prefix = '';
+        if (acc_key.add_prefix) {
+          prefix = url_pfx + '/';
+        }
         acc_html += '  <li><h3><a href="#">' + acc_val.name +'</a></h3>\n';
         acc_html += '  <div id="' + acc_id + '"><table>\n';
         $.each(acc_val.tbcontent, function(tc_key, tc_val){
@@ -217,7 +228,7 @@ function fill_dl_box() {
             }
             acc_html += '    <tr>\n';
             acc_html += '      <td class="dl_arrow">' + left_arrow + '</td>\n';
-            acc_html += '      <td><a class="dl_link" href="' + tc_val.url + '">' + tc_val.name + '</a></td>\n';
+            acc_html += '      <td><a class="dl_link" href="' + prefix + tc_val.url + '">' + tc_val.name + '</a></td>\n';
             //acc_html += '      <td class="dl_arrow">' + right_arrow + '</td>\n';
             acc_html += '    </tr>\n';
             if (platform == tc_key) {
@@ -232,6 +243,14 @@ function fill_dl_box() {
     $("#dl_box").html(acc_html);
     $("#dl_accordion").accordion({active: false, header: 'h3', navigation: true});    
     $("#dl_accordion").accordion("activate", activate_header);
+};
+
+function fill_dl_mirrors() {
+  var mirr_html = '';
+  $.each(location, function(loc) {
+    mirrorContent += '<li><a href="' + loc.url + '">' + loc.name + '</a></li>';
+  });
+  $("#dl_mirrors").html(mirr_html);
 };
 
 // ...and away we go!
