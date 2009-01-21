@@ -248,8 +248,8 @@ function fill_dl_box() {
 function fill_dl_mirrors() {
   var mirr_html = '';
   $.each(locations, function(loc) {
-    alert('loc: ' + loc);
-    mirr_html += '<li><a href="' + loc.url + '">' + loc.name + '</a></li>';
+    alert('loc: ' + locations[loc]);
+    mirr_html += '<li><a href="' + locations[loc].url + '">' + locations[loc].name + '</a></li>';
   });
   $("#dl_mirrors").html(mirr_html);
 };
