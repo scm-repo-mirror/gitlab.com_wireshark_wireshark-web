@@ -220,7 +220,7 @@ function fill_dl_box() {
         acc_html += '  <li><h3><a href="#">' + acc_val.name +'</a></h3>\n';
         acc_html += '  <div id="' + acc_id + '"><table>\n';
         $.each(acc_val.tbcontent, function(tc_key, tc_val){
-            if (prefix.match('sourceforge')) {
+            if (prefix.toLowerCase().match('sourceforge')) {
               tc_val.url.replace(/^\/[a-z0-9]+\//i, '');
             }
             if (tc_key == platform) {
