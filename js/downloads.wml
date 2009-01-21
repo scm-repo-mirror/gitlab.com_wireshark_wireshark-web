@@ -222,7 +222,7 @@ function fill_dl_box() {
         $.each(acc_val.tbcontent, function(tc_key, tc_val){
             var url_path = tc_val.url;
             if (prefix.toLowerCase().match('sourceforge')) {
-              url_path = tc_val.url.replace(/^\/[a-z0-9]+\//i, '');
+              url_path = tc_val.url.replace(/^\/[a-z0-9]+\//i, '/');
             }
             if (tc_key == platform) {
                 //left_arrow = '&#x25ba;';
