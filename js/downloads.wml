@@ -220,8 +220,9 @@ function fill_dl_box() {
         acc_html += '  <li><h3><a href="#">' + acc_val.name +'</a></h3>\n';
         acc_html += '  <div id="' + acc_id + '"><table>\n';
         $.each(acc_val.tbcontent, function(tc_key, tc_val){
+            var url_path = tc_val.url;
             if (prefix.toLowerCase().match('sourceforge')) {
-              tc_val.url.replace(/^\/[a-z0-9]+\//i, '');
+              url_path = tc_val.url.replace(/^\/[a-z0-9]+\//i, '');
             }
             if (tc_key == platform) {
                 //left_arrow = '&#x25ba;';
@@ -234,7 +235,7 @@ function fill_dl_box() {
             }
             acc_html += '    <tr>\n';
             acc_html += '      <td class="dl_arrow">' + left_arrow + '</td>\n';
-            acc_html += '      <td><a class="dl_link" href="' + prefix + tc_val.url + '">' + tc_val.name + '</a></td>\n';
+            acc_html += '      <td><a class="dl_link" href="' + prefix + url_path + '">' + tc_val.name + '</a></td>\n';
             //acc_html += '      <td class="dl_arrow">' + right_arrow + '</td>\n';
             acc_html += '    </tr>\n';
             if (platform == tc_key) {
