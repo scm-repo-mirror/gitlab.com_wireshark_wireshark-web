@@ -210,9 +210,9 @@ function fill_dl_box() {
 
     $.each(dl_tree, function(acc_key, acc_val){
         var acc_id = acc_key + '_acc'
-        var prefix = '/download/';
+        var prefix = '/download';
         if (acc_key.add_prefix) {
-          prefix = url_pfx + '/';
+          prefix = url_pfx;
         }
         acc_html += '  <li><h3><a href="#">' + acc_val.name +'</a></h3>\n';
         acc_html += '  <div id="' + acc_id + '"><table>\n';
@@ -248,7 +248,7 @@ function fill_dl_box() {
 function fill_dl_mirrors() {
   var mirr_html = '';
   $.each(locations, function(loc) {
-    dump('loc: ' + loc);
+    alert('loc: ' + loc);
     mirr_html += '<li><a href="' + loc.url + '">' + loc.name + '</a></li>';
   });
   $("#dl_mirrors").html(mirr_html);
