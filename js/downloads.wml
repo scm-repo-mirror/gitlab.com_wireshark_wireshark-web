@@ -248,7 +248,7 @@ function fill_dl_box() {
 function fill_dl_mirrors() {
   var mirr_html = '';
   $.each(location, function(loc) {
-    mirrorContent += '<li><a href="' + loc.url + '">' + loc.name + '</a></li>';
+    mirr_html += '<li><a href="' + loc.url + '">' + loc.name + '</a></li>';
   });
   $("#dl_mirrors").html(mirr_html);
 };
