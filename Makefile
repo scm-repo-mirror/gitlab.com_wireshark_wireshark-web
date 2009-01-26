@@ -19,6 +19,7 @@ FAQ_URL=http://anonsvn.wireshark.org/wireshark/trunk/help/faq.py
 .wml.xml: $(@@:.xml=.wml)
 	@ echo making $@
 	@ rm -f $@
+	# 3082 = 2048 + 1024 + 8 + 2
 	$(WML) $(WMLFLAGS) -W2,-X3082 $*.wml | sed -e 's/@/ [at] /g' > $*.xml
 
 fetch_faq:
