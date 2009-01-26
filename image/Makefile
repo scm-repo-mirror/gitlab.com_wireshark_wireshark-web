@@ -45,6 +45,7 @@ IMAGE_FILES=\
 	products.png		\
 	rrect-bottom.png	\
 	rrect-top.png		\
+	shadow.png		\
 	sharkfest08.banner.jpg	\
 	sharkfest08.sm.gif	\
 	sharkfest08.sm.png	\
