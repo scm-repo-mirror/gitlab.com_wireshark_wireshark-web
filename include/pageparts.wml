@@ -34,6 +34,10 @@
 
 <body onload="init();">
 
+<script type="text/javascript" src="/js/jquery-1.2.6.min.js"></script>
+<script type="text/javascript" src="/js/jquery-ui-core+tabs+accordion-1.6r4.js"></script>
+<script type="text/javascript" src="/js/jquery.hoverIntent.minified.js"></script>
+<script type="text/javascript" src="/js/superfish.js"></script>
 <script type="text/javascript" src="/js/common.js"></script>
 
 
@@ -56,52 +60,52 @@
 <script type="text/javascript" src="/js/menu.js"></script>
 
   <!-- NAV -->
-  <ul id="nav">
-    <li><a class="black"     href="/#" rel="wireshark_menu" >Wireshark</a></li>
-    <li><a class="black"     href="/#" rel="help_menu"      >Get Help</a></li>
-    <li><a class="black"     href="/#" rel="develop_menu"   >Develop</a></li>
-    <li><a class="black"     href="/#" rel="tools_menu"     >Tools</a></li>
-    <li><a class="dark_blue" href="/#" rel="buy_menu"       >Buy</a></li>
+  <ul id="nav" class="sf-menu sf-js-enabled sf-shadow">
+    <li><a class="sf-with-ul black"     href="/#" rel="wireshark_menu" >Wireshark</a>
+      <ul>
+        <li><a class="sf-with-ul black" href="/about.html">About</a></li>
+        <li><a class="sf-with-ul black" href="/download.html">Download</a></li>
+        <li><a class="sf-with-ul black" href="/">Home</a></li>
+      </ul>
+    </li>
+
+    <li><a class="sf-with-ul black"     href="/#" rel="help_menu"      >Get Help</a>
+      <ul>
+        <li><a class="sf-with-ul black" href="/faq.html">FAQs</a></li>
+        <li><a class="sf-with-ul black" href="/docs/">Documentation</a></li>
+        <li><a class="sf-with-ul black" href="/lists/">Mailing Lists</a></li>
+        <li><a class="sf-with-ul black" href="http://wiki.wireshark.org/">Wiki</a></li>
+        <li><a class="sf-with-ul black" href="https://bugs.wireshark.org/">Bug tracker</a></li>
+        <li><a class="sf-with-ul dark_blue" href="http://www.wiresharku.com/">Training</a></li>
+      </ul>
+    </li>
+
+    <li><a class="sf-with-ul black"     href="/#" rel="develop_menu"   >Develop</a>
+      <ul>
+        <li><a class="sf-with-ul black" href="/develop.html">Overview</a></li>
+        <li><a class="sf-with-ul black" href="/docs/wsdg_html_chunked">Developer's Guide</a></li>
+        <li><a class="sf-with-ul black" href="http://anonsvn.wireshark.org/viewvc/viewvc.cgi">Browse the Code</a></li>
+        <li><a class="sf-with-ul black" href="/download/automated">Latest Builds</a></li>
+      </ul>
+    </li>
+
+    <li><a class="sf-with-ul black"     href="/#" rel="tools_menu"     >Tools</a>
+      <ul>
+        <li><a class="sf-with-ul black" href="/tools/oui-lookup.html">OUI Lookup</a></li>
+        <li><a class="sf-with-ul black" href="/tools/wpa-psk.html">WPA-PSK Generator</a></li>
+      </ul>
+    </li>
+
+    <li><a class="sf-with-ul dark_blue" href="/#" rel="buy_menu"       >Buy</a>
+      <ul>
+        <li><a class="sf-with-ul black" href="/faq.html#but_thats_not_all">Wireshark? It's free!</a></li>
+        <li><a class="sf-with-ul dark_blue" href="http://www.cacetech.com/products/pilot.htm?utm_source=Wireshark&amp;utm_medium=cpc&amp;utm_term=pilot&amp;utm_content=pilot&amp;utm_campaign=Wireshark_Product">CACE Pilot</a></li>
+        <li><a class="sf-with-ul dark_blue" href="http://www.cacetech.com/products/airpcap_family.htm?utm_source=Wireshark&amp;utm_medium=cpc&amp;utm_term=airpcap&amp;utm_content=airpcap&amp;utm_campaign=Wireshark_Product">AirPcap Family</a></li>
+        <li><a class="sf-with-ul dark_blue" href="http://www.cacetech.com/support/sharknet-support.htm">SharkNet Support</a></li>
+        <li><a class="sf-with-ul dark_blue" href="http://www.wiresharku.com/">Wireshark University</a></li>
+      </ul>
+    </li>
   </ul>
-
-  <div id="wireshark_menu" class="dropmenudiv">
-    <a class="black" href="/about.html">About</a>
-    <a class="black" href="/download.html">Download</a>
-    <a class="black" href="/">Home</a>
-  </div>
-
-  <div id="help_menu" class="dropmenudiv">
-    <a class="black" href="/faq.html">FAQs</a>
-    <a class="black" href="/docs/">Documentation</a>
-    <a class="black" href="/lists/">Mailing Lists</a>
-    <a class="black" href="http://wiki.wireshark.org/">Wiki</a>
-    <a class="black" href="https://bugs.wireshark.org/">Bug tracker</a>
-    <a class="dark_blue" href="http://www.wiresharku.com/">Training</a>
-  </div>
-
-  <div id="develop_menu" class="dropmenudiv">
-    <a class="black" href="/develop.html">Overview</a>
-    <a class="black" href="/docs/wsdg_html_chunked">Developer's Guide</a>
-    <a class="black" href="http://anonsvn.wireshark.org/viewvc/viewvc.cgi">Browse the Code</a>
-    <a class="black" href="/download/automated">Latest Builds</a>
-  </div>
-
-  <div id="tools_menu" class="dropmenudiv">
-    <a class="black" href="/tools/oui-lookup.html">OUI Lookup</a>
-    <a class="black" href="/tools/wpa-psk.html">WPA-PSK Generator</a>
-  </div>
-
-  <div id="buy_menu" class="dropmenudiv">
-    <a class="black" href="/faq.html#but_thats_not_all">Wireshark? It's free!</a>
-    <a class="dark_blue" href="http://www.cacetech.com/products/pilot.htm?utm_source=Wireshark&amp;utm_medium=cpc&amp;utm_term=pilot&amp;utm_content=pilot&amp;utm_campaign=Wireshark_Product">CACE Pilot</a>
-    <a class="dark_blue" href="http://www.cacetech.com/products/airpcap_family.htm?utm_source=Wireshark&amp;utm_medium=cpc&amp;utm_term=airpcap&amp;utm_content=airpcap&amp;utm_campaign=Wireshark_Product">AirPcap Family</a>
-    <a class="dark_blue" href="http://www.cacetech.com/support/sharknet-support.htm">SharkNet Support</a>
-    <a class="dark_blue" href="http://www.wiresharku.com/">Wireshark University</a>
-  </div>
-
-  <script type="text/javascript">
-  cssdropdown.startchrome("nav");
-  </script>
   <!-- NAV ENDS -->
 
 </define-tag>;;;wireshark:top-navbar

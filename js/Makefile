@@ -12,10 +12,12 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/js
 SCRIPTS=\
 	common.js			\
 	downloads.js			\
-	menu.js				\
 	jquery-1.2.6.min.js		\
 	jquery-ui-core+tabs+accordion-1.6r4.js	\
 	jquery-ui-core+tabs-1.6r4.js	\
+	menu.js				\
+        jquery.hoverIntent.minified.js  \
+        superfish.js                    \
 
 
 # Requires GNU make
