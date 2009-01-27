@@ -86,6 +86,12 @@ def print_article(art_file, out_type='ain'):
     }
     execfile(os.path.join(news_dir(), art_file), parts)
     parts['stripped'] = strip_tags(parts['article'])
+    if len(parts['headline']) > 20:
+        parts['headline25'] = parts['headline'][0:19]
+        parts['headline25'].rstrip()
+        parts['headline25'] += '&#x2026;'
+    else:
+        parts['headline25'] = parts['headline']
 
     ##### ain
     if out_type == 'ain':
@@ -144,7 +150,7 @@ def print_article(art_file, out_type='ain'):
 '''     % parts
     elif out_type == 'mnu':
         print '''\
-        <li><a class="black" href="%(path)s">%(headline)s</a></li>
+        <li><a class="black" href="%(path)s">%(headline25)s</a></li>
 '''     % parts
 
 def main():
