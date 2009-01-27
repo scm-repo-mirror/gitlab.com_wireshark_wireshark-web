@@ -10,6 +10,7 @@ make-news.py [-f format] [article|range]
     apg : article page
     hld : headline linked to article, plus date
     rsi : RSS 2.0 <item/>
+    mnu : Main menu li
 
     article specification is a file name (sans path)
     range specification is a python array range
@@ -140,6 +141,10 @@ def print_article(art_file, out_type='ain'):
       </description>
       <guid>http://www.wireshark.org%(path)s</guid>
     </item>
+'''     % parts
+    elif out_type == 'mnu':
+        print '''\
+        <li><a class="black" href="%(path)s">%(headline)s</a></li>
 '''     % parts
 
 def main():
