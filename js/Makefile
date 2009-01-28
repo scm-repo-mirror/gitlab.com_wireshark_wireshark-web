@@ -15,7 +15,7 @@ SCRIPTS=\
 	jquery-1.2.6.min.js		\
 	jquery-ui-core+tabs+accordion-1.6r4.js	\
 	jquery-ui-core+tabs-1.6r4.js	\
-	menu.js				\
+	news.js				\
         jquery.hoverIntent.minified.js  \
         superfish.js                    \
 
@@ -24,6 +24,7 @@ SCRIPTS=\
 CUR_WIN32_VERSION=$(shell ../include/cur-version win32)
 
 downloads.js: downloads.wml ../include/versions.wml
+news.js: news.wml
 
 all: $(SCRIPTS)
 
