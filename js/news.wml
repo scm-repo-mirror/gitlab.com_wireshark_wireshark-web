@@ -16,7 +16,7 @@ function fill_news() {
 <include command="../make-news.py -f mnu 0:5">
 <protect>
 
-    $.each(news_items, function(item){
+    $.each(news_items, function(num, item){
         headlines += item + '\n';
     });
 
