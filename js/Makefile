@@ -24,7 +24,7 @@ SCRIPTS=\
 CUR_WIN32_VERSION=$(shell ../include/cur-version win32)
 
 downloads.js: downloads.wml ../include/versions.wml
-news.js: news.wml
+news.js: news.wml ../make-news.py
 
 all: $(SCRIPTS)
 
