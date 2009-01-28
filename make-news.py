@@ -86,8 +86,8 @@ def print_article(art_file, out_type='ain'):
     }
     execfile(os.path.join(news_dir(), art_file), parts)
     parts['stripped'] = strip_tags(parts['article'])
-    if len(parts['headline']) > 35:
-        parts['headline25'] = parts['headline'][0:34]
+    if len(parts['headline']) > 40:
+        parts['headline25'] = parts['headline'][0:39]
         parts['headline25'].rstrip()
         parts['headline25'] += '&#x2026;'
     else:
