@@ -19,6 +19,9 @@ function fill_news() {
     $.each(news_items, function(num, item){
         headlines += item + '\n';
     });
+    
+    headlines += '<li><i><a href="/news/">More news&#x2026;</a></i></li>\n';
+
 
     $("#news_menu").html(headlines);
 }
