@@ -40,6 +40,8 @@ months = {
 
 art_re = re.compile(r'([12][90]\d\d)(\d\d)(\d\d)[a-z]?.py')
 
+news_trunc_width = 45
+
 def exit_err(msg=None):
     if msg: print >>sys.stderr, msg
     print >>sys.stderr, __doc__
@@ -86,8 +88,8 @@ def print_article(art_file, out_type='ain'):
     }
     execfile(os.path.join(news_dir(), art_file), parts)
     parts['stripped'] = strip_tags(parts['article'])
-    if len(parts['headline']) > 40:
-        parts['headline25'] = parts['headline'][0:39]
+    if len(parts['headline']) > news_trunc_width:
+        parts['headline25'] = parts['headline'][0:news_trunc_width-1]
         parts['headline25'].rstrip()
         parts['headline25'] += '&#x2026;'
     else:
