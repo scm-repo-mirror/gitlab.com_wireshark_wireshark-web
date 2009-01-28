@@ -51,6 +51,7 @@ PAGES=\
 	about.html		\
 	aifooter.html		\
 	bibliography.html	\
+	cacetech.html		\
 	develop.html		\
 	dl404.html		\
 	download.html		\
