@@ -3,68 +3,70 @@
 <wireshark:page-header rss-title="Wireshark News" rss-url="http://www.wireshark.org/news.rss">
 <wireshark:top-navbar>
 
-  <!-- LEFT COLUMN -->
-  <div id="left">
+<wireshark:search-box>
 
-    <!-- DOWNLOAD -->
-    <div id="download_container">
-      <div id="download">
-        <div id="download_top">
+<table id="fp-layout"><tr> <!-- That's right. A table. -->
 
-          <div id="download_icon">
-            <a href="/download.html"><img src="/image/clear.png" width="75" height="75" alt="Download Wireshark for Windows" title="Download Wireshark for Windows" /></a>
-          </div>
+<td id="fp-left"> <!-- Left column -->
 
-          <!-- BUTTON -->
-          <div id="download_title">
-            <a class="white" href="/download.html">
-              <h1>Get Wireshark Now</h1>
-              <p><wireshark:stable-version-win32> for Windows</p>
-            </a>
-          </div>
-          <!-- BUTTON END -->
+  <!-- DOWNLOAD -->
+  <div id="download_container">
+    <div id="download">
+      <div id="download_top">
 
-          <!-- OTHER PLATFORMS -->
-          <div class="clear"></div>
-          <div id="download_platforms">
-            <p><a href="/download.html">Get it for OS X, Linux, Solaris, and others</a></p>
-          </div>
-          <!-- OTHER PLATFORMS END -->
+        <div id="download_icon">
+          <a href="/download.html"><img src="/image/clear.png" width="75" height="75" alt="Download Wireshark for Windows" title="Download Wireshark for Windows" /></a>
         </div>
 
-        <p id="download_descr">
-          Wireshark is an <a href="http://www.infoworld.com/archives/t.jsp?N=s&V=91650">award-winning</a> network protocol analyzer developed by
-          an international team of networking experts.
-          <br />
-          <br />
-          <a href="about.html">Learn more&#x2026;</a>
-        </p>
+        <!-- BUTTON -->
+        <div id="download_title">
+          <a class="white" href="/download.html">
+            <h1>Get Wireshark Now</h1>
+            <p><wireshark:stable-version-win32> for Windows</p>
+          </a>
+        </div>
+        <!-- BUTTON END -->
 
-        <div id="download_bottom"></div>
+        <!-- OTHER PLATFORMS -->
+        <div class="clear"></div>
+        <div id="download_platforms">
+          <p><a href="/download.html">Get it for OS X, Linux, Solaris, and others</a></p>
+        </div>
+        <!-- OTHER PLATFORMS END -->
       </div>
-    </div>
-    <!-- DOWNLOAD ENDS -->
 
+      <p id="download_descr">
+        Wireshark is an <a href="http://www.infoworld.com/archives/t.jsp?N=s&V=91650">award-winning</a> network protocol analyzer developed by
+        an international team of networking experts.
+        <br />
+        <br />
+        <a href="about.html">Learn more&#x2026;</a>
+      </p>
+
+      <div id="download_bottom"></div>
+    </div>
   </div>
-  <!-- LEFT COLUMN ENDS -->
+  <!-- DOWNLOAD ENDS -->
+  
+  <div id="pilot_box"> <!-- Shameless Pilot promotion begins -->
+    <h3>Want To&#x2026;</h3>
+    <ul>
+      <li>Open large files quickly?</li>
+      <li>Create professional reports?</li>
+      <li>Drill down and filter lots of traffic?</li>
+    </ul>
+    <p>
+    <b>&#x2026;then you need CACE Pilot!</b>
+    </p>
+    <a href="http://www.cacetech.com/products/pilot.htm"><h3>Download an evaluation today!</h3></a>
+  </div> <!-- Shameless Pilot promotion ends -->    
 
-  <!-- RIGHT COLUMN -->
-  <div id="right">
+<td> <!-- Left column ends -->
 
-    <!-- EVENTS -->
-    <div id="events">
+<td id="fp-middle"> <!-- Middle column -->
 
-    <wireshark:search-box>
-
-    <!-- ADVERTISING -->
-    <div id="ad380x72">
-
-<a href="http://www.cacetech.com/?utm_source=Wireshark&amp;utm_medium=banner&amp;utm_term=frontpage&amp;utm_campaign=Frontpage"><img src="/ads/banner.380x72.png" width="380" height="72" title="CACE Technologies" alt="CACE Technologies"></img></a>
-
-    </div>
-    <!-- ADVERTISING ENDS -->
-      <!-- EVENT ITEM -->
-      <div class="block">
+  <div id="event_box"> <!-- Events begins -->
+    <div class="block">
       <div class="content">
         <h1>Sharkfest '09 Is Approaching</h1>
         <p>
@@ -81,33 +83,30 @@
         </ul>
         </p>
       </div>
-      </div>
-      <!-- EVEN ITEM ENDS -->
-
     </div>
-    <!-- EVENT ENDS -->
+  </div> <!-- Events ends -->    
 
-    <!-- NEWS -->
-    <div id="news">
-      <h1>News
-        <a type="application/rss+xml" href="news.rss"><img src="/image/feed16.png" alt=""></a>
-      </h1>
-
-<include command="./make-news.py -f ain 0:3">
-
-    <div class="block">
-    <p class="content">
-    <a href="/news/">More news&#x2026;</a>
+  <div id="wsu_box"> <!-- WSU begins -->
+    <h3>Wireshark University</h3>
+    <p>
+      Wireshark University helps you understand what's happening on your
+      network and helps you use Wireshark more effectively.
+      You can also advance your career through certification.
     </p>
-    </div>
+  </div> <!-- WSU ends -->    
 
-    </div>
-    <!-- NEWS ENDS -->
+  <div id="sharknet_box"> <!-- SharkNet begins -->
+    <h3>SharkNet Support</h3>
+    <p>
+      If you need professional assistance with Wireshark, SharkNet is for you!
+    </p>
+  </div> <!-- SharkNet ends -->    
 
-  </div>
-  <!-- RIGHT COLUMN ENDS -->
+<td> <!-- Middle column ends -->
 
-  <!-- CACE -->
+<td id="fp-right"> <!-- Right column -->
+
+  <div id="cace_box"> <!-- CACE begins -->
   <div id="cace_container">
     <div id="cace">
       <div id="cace_top">
@@ -138,7 +137,26 @@
       <div id="cace_bottom"></div>
     </div>
   </div>
-  <!-- CACE ENDS -->
+  </div> <!-- CACE ends -->    
+
+  <!-- NEWS -->
+  <div id="news">
+    <h1>News
+      <a type="application/rss+xml" href="news.rss"><img src="/image/feed16.png" alt=""></a>
+    </h1>
+
+<include command="./make-news.py -f ain 0:1">
+
+  <div class="block">
+  <p class="content">
+  <a href="/news/">More news&#x2026;</a>
+  </p>
+  </div>
+
+  </div>
+  <!-- NEWS ENDS -->
+
+<td> <!-- Right column ends -->
 
 
 <wireshark:page-footer>
