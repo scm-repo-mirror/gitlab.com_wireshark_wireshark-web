@@ -5,14 +5,14 @@
 
 <dnl> Start WML substitutions
 // Download page menu tree
-var news_items = {
-<include command="../make-news.py -f mnu 0:5">
-};
+var news_items = new Array();
 
 
 <protect>
 function fill_news() {
     var headlines = '';
+
+<include command="../make-news.py -f mnu 0:5">
 
     $.each(news_items, function(item){
         headines += item + '\n';

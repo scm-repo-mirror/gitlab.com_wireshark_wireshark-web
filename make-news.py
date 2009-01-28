@@ -150,7 +150,7 @@ def print_article(art_file, out_type='ain'):
 '''     % parts
     elif out_type == 'mnu':
         print '''\
-        '<li><a class="black" href="%(path)s">%(headline25)s</a></li>',
+        news_items.push('<li><a class="black" href="%(path)s">%(headline25)s</a></li>');
 '''     % parts
 
 def main():
