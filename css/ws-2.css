@@ -747,6 +747,11 @@ a.black:visited:hover, a.dark_blue:visited:hover {
 	top:			-999em;
 	width:			11em; /* left offset of submenus need to match (see below) */
 }
+.sf-menu ul.menu25 {
+	position:		absolute;
+	top:			-999em;
+	width:			25em; /* left offset of submenus need to match (see below) */
+}
 .sf-menu ul li {
 	width:			100%;
 }
@@ -783,6 +788,11 @@ ul.sf-menu li li.sfHover li ul {
 ul.sf-menu li li li:hover ul,
 ul.sf-menu li li li.sfHover ul {
 	left:			11em; /* match ul width */
+	top:			0;
+}
+ul.sf-menu li ul.menu25 li:hover ul,
+ul.sf-menu li ul.menu25 li.sfHover ul {
+	left:			25em; /* match ul width */
 	top:			0;
 }
 
