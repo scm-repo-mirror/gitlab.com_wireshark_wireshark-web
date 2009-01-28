@@ -12,7 +12,9 @@ var news_items = new Array();
 function fill_news() {
     var headlines = '';
 
+</protect>
 <include command="../make-news.py -f mnu 0:5">
+<protect>
 
     $.each(news_items, function(item){
         headines += item + '\n';
