@@ -10,12 +10,14 @@
 <td id="fp-left"> <!-- Left column -->
 
   <!-- DOWNLOAD -->
-  <div id="fp-download">
+  <div id="fp-download" class="block">
     <div id="fp-download-top">
 
+      <!--
       <div id="fp-download-icon">
         <a href="/download.html"><img src="/image/clear.png" alt="Download Wireshark for Windows" title="Download Wireshark for Windows" /></a>
       </div>
+      -->
 
       <!-- BUTTON -->
       <div id="fp-download-title">
@@ -43,7 +45,7 @@
   </div>
   <!-- DOWNLOAD ENDS -->
   
-  <div id="fp-pilot"> <!-- Shameless Pilot promotion begins -->
+  <div id="fp-pilot" class="block"> <!-- Shameless Pilot promotion begins -->
     <h3>Want To&#x2026;</h3>
     <ul>
       <li>Open large files quickly?</li>
@@ -60,28 +62,24 @@
 
 <td id="fp-middle"> <!-- Middle column -->
 
-  <div id="fp-events"> <!-- Events begins -->
-    <div class="block">
-      <div class="content">
-        <h1>Sharkfest '09 Is Approaching</h1>
-        <p>
-        The second annual Wireshark users and developers conference will be held
-        at Stanford University from June 15 to 18 2009. See the <a
-        href="http://www.cacetech.com/sharkfest.09/">official sharkfest page</a>
-        for more information. Don't miss out!
-        </p>
-        <p>
-        Want to experience Sharkfest '08?
-        <ul class="compact_list">
-          <li><a href="http://www.lovemytool.com/blog/sharkfest.html">Videos at Love My Tool</a></li>
-          <li><a href="http://www.cacetech.com/SHARKFEST.08/">Presentations at CACE Technologies</a></li>
-        </ul>
-        </p>
-      </div>
-    </div>
+  <div id="fp-events" class="block"> <!-- Events begins -->
+    <h1>Sharkfest '09 Is Approaching</h1>
+    <p>
+    The second annual Wireshark users and developers conference will be held
+    at Stanford University from June 15 to 18 2009. See the <a
+    href="http://www.cacetech.com/sharkfest.09/">official sharkfest page</a>
+    for more information. Don't miss out!
+    </p>
+    <p>
+    Want to experience Sharkfest '08?
+    <ul class="compact_list">
+      <li><a href="http://www.lovemytool.com/blog/sharkfest.html">Videos at Love My Tool</a></li>
+      <li><a href="http://www.cacetech.com/SHARKFEST.08/">Presentations at CACE Technologies</a></li>
+    </ul>
+    </p>
   </div> <!-- Events ends -->    
 
-  <div id="fp-wsu"> <!-- WSU begins -->
+  <div id="fp-wsu" class="block"> <!-- WSU begins -->
     <h3>Wireshark University</h3>
     <p>
       Wireshark University helps you understand what's happening on your
@@ -90,7 +88,7 @@
     </p>
   </div> <!-- WSU ends -->    
 
-  <div id="fp-sharknet"> <!-- SharkNet begins -->
+  <div id="fp-sharknet" class="block"> <!-- SharkNet begins -->
     <h3>SharkNet Support</h3>
     <p>
       If you need professional assistance with Wireshark, SharkNet is for you!
@@ -101,11 +99,14 @@
 
 <td id="fp-right"> <!-- Right column -->
 
-  <div id="fp-cace"> <!-- CACE begins -->
+  <div id="fp-cace" class="block"> <!-- CACE begins -->
     <div id="fp-cace-top">
+
+      <!--
       <div id="fp-cace-icon">
         <a href="http://www.cacetech.com"><img src="/image/clear.png" alt="CACE Technologies" title="CACE Technologies" /></a>
       </div>
+      -->
 
       <!-- BUTTON -->
       <div id="fp-cace-title">
@@ -131,18 +132,16 @@
   </div> <!-- CACE ends -->    
 
   <!-- NEWS -->
-  <div id="fp-news">
+  <div id="fp-news" class="block">
     <h1>News
       <a type="application/rss+xml" href="news.rss"><img src="/image/feed16.png" alt=""></a>
     </h1>
 
 <include command="./make-news.py -f ain 0:1">
 
-  <div class="block">
-  <p class="content">
-  <a href="/news/">More news&#x2026;</a>
-  </p>
-  </div>
+    <p class="content">
+    <a href="/news/">More news&#x2026;</a>
+    </p>
 
   </div>
   <!-- NEWS ENDS -->
