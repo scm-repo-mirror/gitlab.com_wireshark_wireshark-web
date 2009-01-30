@@ -15,6 +15,7 @@ SCRIPTS=\
 	jquery-1.2.6.min.js		\
 	jquery-ui-core+tabs+accordion-1.6r4.js	\
 	jquery-ui-core+tabs-1.6r4.js	\
+	jquery.pngFix.js 		\
 	news.js				\
         jquery.hoverIntent.minified.js  \
         superfish.js                    \
