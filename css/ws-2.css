@@ -207,21 +207,13 @@ img {
     margin-bottom: 1em;
 }
 
-#fp-download, #fp-events, #fp-news, #fp-cace, #fp-pilot, #fp-wsu, #fp-sharknet {
+#fp-events, #fp-news, #fp-cace, #fp-wsu, #fp-sharknet {
     padding: 0.5em 0.5em 0.5em 0.5em;
     -moz-border-radius: 5px;
     -webkit-border-radius: 5px;
     -khtml-border-radius: 5px;
     border-radius: 5px;
 }    
-
-#fp-download {
-   margin-left: 25px;
-}
-
-#fp-cace {
-   margin-left: 25px;
-}
 
 #fp-sharknet {
    margin-left: 15px;
@@ -231,31 +223,42 @@ img {
    margin-left: 11px;
 }
 
-#fp-download, #fp-pilot {
-   width: 350px;
-   height: 150px;
-}
-
 #fp-cace, #fp-sharknet, #fp-events, #fp-wsu, #fp-news {
     width: 230px;
 }
 
+#fp-download, #fp-pilot {
+  width: 350px;
+  height: 150px;
+  padding: 0.5em 0.5em 0.5em 1em;
+}
+
+#fp-download ul, #fp-pilot ul {
+  list-style-type: none;
+}
+
 #fp-download {
-    height: 120px;
-    background-image:  url(../image/fp-download-bg.png);
-    background-repeat: no-repeat;
+   background-image:  url(../image/fp-download-bg.png);
+   background-repeat: no-repeat;
+   margin-left: 25px;
 }
 
 #fp-pilot {
-    height: 120px;
-    background-image:  url(../image/fp-pilot-bg.png);
-    background-repeat: no-repeat;
+   background-image:  url(../image/fp-pilot-bg.png);
+   background-repeat: no-repeat;
+   margin-left: 25px;
 }
 
 #fp-download-icon, #fp-pilot-icon {
     position: relative;
     float: left;
+    padding-right: 1em;
 }
+
+#fp-download ul, #fp-pilot ul {
+  list-style-type: none;
+}
+
 
 /*
 #download_container, #cace_container
