@@ -4,7 +4,7 @@
 <wireshark:top-navbar>
 
 <protect>
-<script type="text/javascript" src="jquery.pngFix.js"></script>
+<script type="text/javascript" src="/js/jquery.pngFix.js"></script>
 <script type="text/javascript">
   $(document).ready(function(){ 
     $(document).pngFix(); 
@@ -27,7 +27,8 @@
 
     <a href="/download.html">
       <h1>Get Wireshark Now</h1>
-      <p>Latest version: <wireshark:stable-version></p>
+      <p>Latest version: <wireshark:stable-version> It's free!</p>
+      <p>Windows &#183; OS X &#183; Linux &#183; Everything else</p>
     </a>
       
     <div class="clear"></div>
@@ -35,8 +36,8 @@
     <p>
       Wireshark is an <a href="http://www.infoworld.com/archives/t.jsp?N=s&V=91650">award-winning</a> network protocol analyzer developed by
       an international team of networking experts.
-      <br />
-      <br />
+    </p>
+    <p>
       <a href="about.html">Learn more&#x2026;</a>
     </p>
 
@@ -65,9 +66,11 @@
     <div class="clear"></div>
 
     <p>
-    <h3>&#x2026;then you need CACE Pilot!</h3>
+      &#x2026;then you need CACE Pilot, the amazing analytics package from CACE!
     </p>
-    <a href="http://www.cacetech.com/products/pilot.htm"><h3>Download an evaluation today!</h3></a>
+    <p>
+      <a href="http://www.cacetech.com/products/pilot.htm">Try it today!</a>
+    </p>
   </div> <!-- Shameless Pilot promotion ends -->    
 
 </td>
@@ -78,25 +81,10 @@
 <td colspan="2" width="33%"> <!-- Left column -->
 
   <div id="fp-cace" class="block"> <!-- CACE begins -->
-    <div id="fp-cace-top">
+    <h1>CACE Technologies</h1>
+    <p>Enriching your Wireshark experience</p>
 
-      <!--
-      <div id="fp-cace-icon">
-        <a href="http://www.cacetech.com"><img src="/image/clear.png" alt="CACE Technologies" title="CACE Technologies" /></a>
-      </div>
-      -->
-
-      <!-- BUTTON -->
-      <div id="fp-cace-title">
-        <a href="http://www.cacetech.com/">
-          <h1>Enriching</h1>
-          your Wireshark experience
-        </a>
-      </div>
-      <!-- BUTTON END -->
-    </div>
-
-    <div id="fp-cace-bullets">
+    <p>
       CACE Technologies sponsors Wireshark and <a  href="http://www.winpcap.org">WinPcap</a>, and offers
       products and services that complement them:
       <ul>
@@ -105,8 +93,7 @@
         <li><a href="http://www.cacetech.com/support/sharknet-support.htm">SharkNet Support</a></li>
         <li><a href="http://www.wiresharku.com/">Wireshark University</a></li>
       </ul>
-    </div>
-    <div id="fp-cace-bottom"></div>
+    </p>
   </div> <!-- CACE ends -->    
 
   <div id="fp-sharknet" class="block"> <!-- SharkNet begins -->
@@ -121,7 +108,7 @@
 <td colspan="2" width="33%"> <!-- Middle column -->
 
   <div id="fp-events" class="block"> <!-- Events begins -->
-    <h1>Sharkfest '09 &#183; June </h1>
+    <h1>Sharkfest '09 &#183; Join Us</h1>
     <p>
     The second annual Wireshark users and developers conference will be held
     at Stanford University from June 15 to 18 2009. See the <a
@@ -158,6 +145,7 @@
     </h1>
 
 <include command="./make-news.py -f ain 0:1">
+<include command="./make-news.py -f hld 1:3">
 
     <p class="content">
     <a href="/news/">More news&#x2026;</a>

@@ -197,24 +197,29 @@ img {
 
 /* DOWNLOAD / CACE */
 
-#fp-events, #fp-news {
-    border: 1px solid #1f3b5e;
-    margin-bottom: 1em;
-}
-
-#fp-cace, #fp-wsu, #fp-sharknet {
-    border: 1px solid #82191b;
-    margin-bottom: 1em;
-}
 
 #fp-events, #fp-news, #fp-cace, #fp-wsu, #fp-sharknet {
-    padding: 0.5em 0.5em 0.5em 0.5em;
-    -moz-border-radius: 5px;
-    -webkit-border-radius: 5px;
-    -khtml-border-radius: 5px;
-    border-radius: 5px;
+    padding: 0.5em 0.5em 1.5em 0.5em;
+}
+
+#fp-events h1, #fp-news h1, #fp-cace h1, #fp-wsu h1, #fp-sharknet h1 {
+    -moz-border-radius-topright: 5px;
+    -webkit-border-top-right-radius: 5px;
+    -khtml-border-radius-topright: 5px;
+    border-top-right-radius: 5px;
+
+    -moz-border-radius-topleft: 5px;
+    -webkit-border-top-right-radius: 5px;
+    -khtml-border-radius-topleft: 5px;
+    border-top-right-radius: 5px;
 }    
 
+#fp-events h1, #fp-news h1 {
+    background-color: #1f3b5e;
+}
+#fp-cace h1, #fp-wsu h1, #fp-sharknet h1 {
+    background-color: #82191b;
+}
 #fp-cace, #fp-sharknet {
    margin-left: 15px;
 }
@@ -230,7 +235,7 @@ img {
 #fp-download, #fp-pilot {
   width: 350px;
   height: 150px;
-  padding: 0.5em 0.5em 0.5em 1em;
+  padding: 0.7em 0.5em 0.5em 1em;
 }
 
 #fp-download ul, #fp-pilot ul {
@@ -241,19 +246,19 @@ img {
 #fp-download {
    background-image:  url(../image/fp-download-bg.png);
    background-repeat: no-repeat;
-   margin-left: 30px;
+   margin-left: 33px;
 }
 
 #fp-pilot {
    background-image:  url(../image/fp-pilot-bg.png);
    background-repeat: no-repeat;
-   margin-left: 22px;
+   margin-left: 19px;
 }
 
 #fp-download-icon, #fp-pilot-icon {
     position: relative;
     float: left;
-    padding-right: 1em;
+    padding: 0 1em 0.5em 0;
 }
 
 #fp-download ul, #fp-pilot ul {
