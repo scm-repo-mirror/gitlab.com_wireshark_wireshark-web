@@ -31,6 +31,8 @@ IMAGE_FILES=\
 	download-top.png	\
 	fc_award2.jpg 		\
 	feed16.png		\
+	fp-download-bg.png	\
+	fp-pilog-bg.png		\
 	front_screen.png	\
 	front_screen_full.png	\
 	help.bg.on.png		\
