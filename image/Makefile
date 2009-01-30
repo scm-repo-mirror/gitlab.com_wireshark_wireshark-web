@@ -65,6 +65,7 @@ IMAGE_FILES=\
 	wsbadge30.png		\
 	wsbadge64.png		\
 	wsbadgebug64.png	\
+	wsiconinst72.png	\
 	wsiconinst80.png	\
 	wslogoblue100.png	\
 	wslogomedblue100.png	\
