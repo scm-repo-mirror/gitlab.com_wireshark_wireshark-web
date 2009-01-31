@@ -10,6 +10,7 @@ IMAGE_FILES=\
 	arrow.png		\
 	banner.png		\
 	bossie_logo_08.png	\
+	cace-logo-72.png	\
 	cace-pilot-icon-72.png	\
 	cacebox.png		\
 	cacebox-bottom.png	\
