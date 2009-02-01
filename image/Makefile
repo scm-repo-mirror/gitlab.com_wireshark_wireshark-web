@@ -54,6 +54,7 @@ IMAGE_FILES=\
 	sharkfest08.sm.gif	\
 	sharkfest08.sm.png	\
 	sharkfest-09-72.png	\
+	sharknet-72.png		\
 	snapfiles_freedlbut.gif	\
 	softpedia_award.gif	\
 	softpedia_award_2.gif	\
