@@ -98,15 +98,11 @@ def print_article(art_file, out_type='ain'):
     ##### ain
     if out_type == 'ain':
         print '''\
-<div class="block">
 <h2><a href="%(path)s" class="blue">%(headline)s</a></h2>
 <h3 class="medium_grey">%(date)s</h3>
-<div class="content">
 <p>
 %(article)s
 </p>
-</div>
-</div>
 '''     % parts
     elif out_type == 'apg':
         print '''\
