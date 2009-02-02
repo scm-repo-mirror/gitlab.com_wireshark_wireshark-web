@@ -78,6 +78,7 @@ IMAGE_FILES=\
 	wslogomedblue50.png	\
 	wslogomedblue64.png	\
 	wslogowhite100.png	\
+	wsu-logo-black-72.png	\
 
 all:
 	@ echo Nothing to be done for all.
