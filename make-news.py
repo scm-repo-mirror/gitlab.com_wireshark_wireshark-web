@@ -131,8 +131,8 @@ def print_article(art_file, out_type='ain'):
 '''     % parts
     elif out_type == 'hld':
         print '''\
-<a href="%(path)s" class="news_headline">%(headline)s</a> &#8212;
-<span class="news_date">%(date)s</span><p>
+<a href="%(path)s" class="news-headline">%(headline)s</a> &#183;
+<span class="news-date">%(date)s</span><p>
 '''     % parts
     elif out_type == 'rsi':
         print '''\
