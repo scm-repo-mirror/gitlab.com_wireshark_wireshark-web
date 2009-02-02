@@ -98,8 +98,8 @@ def print_article(art_file, out_type='ain'):
     ##### ain
     if out_type == 'ain':
         print '''\
-<a class="news-headline" href="%(path)s">%(headline)s</a> &#183;
-<span class="news-date">%(date)s</span>
+<h3><a class="news-headline" href="%(path)s">%(headline)s</a></h3>
+<div class="news-date">%(date)s</div>
 <p>
 %(article)s
 </p>
@@ -114,9 +114,9 @@ def print_article(art_file, out_type='ain'):
 
 <wireshark:right-column-start>
 
-<span class="news-headline">%(headline)s</span>
+<h1 class="news-headline">%(headline)s</h1>
 
-<span class="news-date">%(date)s</span>
+<div class="news-date">%(date)s</div>
 
 <p>
 %(article)s
@@ -131,8 +131,8 @@ def print_article(art_file, out_type='ain'):
 '''     % parts
     elif out_type == 'hld':
         print '''\
-<a href="%(path)s" class="news-headline">%(headline)s</a> &#183;
-<span class="news-date">%(date)s</span><p>
+<h3 class="news-headline"><a href="%(path)s">%(headline)s</a></h3>
+<div class="news-date">%(date)s</div>
 '''     % parts
     elif out_type == 'rsi':
         print '''\
