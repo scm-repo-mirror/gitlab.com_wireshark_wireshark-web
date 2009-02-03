@@ -8,6 +8,7 @@ IMAGE_FILES=\
 	adspace.png		\
 	arrow.on.png		\
 	arrow.png		\
+	arrows-ffffff.png	\
 	banner.png		\
 	bossie_logo_08.png	\
 	cace-logo-72.png	\
