@@ -792,41 +792,6 @@ table.shaded td, table.shaded th {
 
 /* MENUS */
 
-/* ######### Style for Drop Down Menu ######### */
-
-.dropmenudiv {
-    position:absolute;
-    top: 0;
-    border: 1px solid #ccc; /*THEME CHANGE HERE*/
-    border-bottom-width: 0;
-    font-size:14px;
-    line-height:20px;
-    z-index:100;
-    background-color: white;
-    width: 180px;
-    visibility: hidden;
-    filter: progid:DXImageTransform.Microsoft.Shadow(color=#CACACA,direction=135,strength=4); /*Add Shadow in IE. Remove if desired*/
-}
-
-.dropmenudiv a {
-    width: auto;
-    display: block;
-    text-indent: 12px;
-    border-bottom: 1px solid #ccc; /*THEME CHANGE HERE*/
-    padding: 2px 0;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-* html .dropmenudiv a { /*IE only hack*/
-    width: 100%;
-}
-
-.dropmenudiv a:hover, .dropmenudiv a:visited:hover { /*THEME CHANGE HERE*/
-    background-color: #F6F6F6;
-    color: #11b6f3;
-}
-
 a.black:visited { /*THEME CHANGE HERE*/
     color: #000;
 }
@@ -908,6 +873,7 @@ ul.sf-menu li ul.menu25 li.sfHover ul {
 	/* float:			left; */
 	margin-bottom:	1em;
 }
+
 .sf-menu a {
     /*
 	border-left:	1px solid #fff;
@@ -961,7 +927,7 @@ ul.sf-menu li ul.menu25 li.sfHover ul {
 	height:			10px;
 	text-indent: 	-999em;
 	overflow:		hidden;
-	background:		url('../image/arrows-ffffff.png') no-repeat -10px -100px; /* 8-bit indexed alpha png. IE6 gets solid image only */
+/*	background:		url('../image/arrows-ffffff.png') no-repeat -10px -100px; *//* 8-bit indexed alpha png. IE6 gets solid image only */
 }
 a > .sf-sub-indicator {  /* give all except IE6 the correct values */
 	top:			.8em;
@@ -992,10 +958,6 @@ li.sfHover > a > .sf-sub-indicator {
 .sf-shadow ul {
 	background:	url('../image/shadow.png') no-repeat bottom right;
 	padding: 0 8px 9px 0;
-/*	-moz-border-radius-bottomleft: 17px;
-	-moz-border-radius-topright: 17px;
-	-webkit-border-top-right-radius: 17px;
-	-webkit-border-bottom-left-radius: 17px; */
 }
 .sf-shadow ul.sf-shadow-off {
 	background: transparent;
