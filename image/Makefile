@@ -11,6 +11,7 @@ IMAGE_FILES=\
 	arrows-ffffff.png	\
 	banner.png		\
 	bossie_logo_08.png	\
+	cace-icon-72.png	\
 	cace-logo-72.png	\
 	cace-pilot-icon-72.png	\
 	cacebox.png		\
