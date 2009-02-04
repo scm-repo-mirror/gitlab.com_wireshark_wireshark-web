@@ -1,0 +1,197 @@
+#include "pageparts.wml"
+#include "versions.wml"
+<wireshark:page-header rss-title="Wireshark News" rss-url="http://www.wireshark.org/news.rss">
+<wireshark:top-navbar>
+
+<protect>
+<script type="text/javascript" src="/js/jquery.pngFix.js"></script>
+<script type="text/javascript">
+  $(document).ready(function(){ 
+    $(".pngfix").pngFix(); 
+  }); 
+</script> 
+</protect>
+
+<wireshark:search-box>
+
+<table id="fp-layout"> <!-- That's right. A table. -->
+<tr valign="top">
+
+<td colspan="3" width="50%"> <!-- Upper left -->
+
+  <!-- DOWNLOAD -->
+  <div id="fp-download-wrap">
+  <div id="fp-download">
+    <div id="fp-download-icon" class="pngfix">
+      <a href="/download.html"><img src="/image/wsiconinst72.png" width="72" height="72" alt="Download Wireshark" title="Download Wireshark" /></a>
+    </div>
+
+    <a href="/download.html">
+      <h1>Get Wireshark Now</h1>
+      <p>Latest version: <wireshark:stable-version> &#183; It's free!</p>
+      <p>Windows &#183; OS X &#183; Linux &#183; Others</p>
+    </a>
+      
+    <div class="clear"></div>
+
+    <p>
+      Wireshark is an <a href="http://www.infoworld.com/archives/t.jsp?N=s&V=91650">award-winning</a> network protocol analyzer developed by
+      an international team of experts.
+    </p>
+    <h3>
+      <a href="about.html">Learn more&#x2026;</a>
+    </h3>
+
+  </div></div>
+  <!-- DOWNLOAD ENDS -->
+
+</td>
+
+<td colspan="3" width="50%"> <!-- Upper right -->
+
+  <div id="fp-pilot-wrap"> <!-- Shameless Pilot promotion begins -->
+  <div id="fp-pilot">
+
+    <div id="fp-pilot-icon" class="pngfix">
+      <a href="http://www.cacetech.com/products/pilot.htm"><img src="/image/cace-pilot-icon-72.png" width="72" height="72" alt="CACE Pilot" title="CACE Pilot" /></a>
+    </div>
+
+    <a href="http://www.cacetech.com/products/pilot.htm">
+      <h1>Want To&#x2026;</h1>
+    </a>
+    <ul>
+      <li>Open large files quickly?</li>
+      <li>Create professional reports?</li>
+      <li>Drill down and filter lots of traffic?</li>
+    </ul>
+
+    <div class="clear"></div>
+
+    <p>
+      &#x2026;then you need CACE Pilot, the amazing analytics package from CACE!
+    </p>
+    <h3>
+      <a href="http://www.cacetech.com/products/pilot.htm">Try it today!</a>
+    </h3>
+
+  </div></div> <!-- Shameless Pilot promotion ends -->    
+
+</td>
+
+</tr>
+<tr valign="top">
+
+<td colspan="2" width="33%"> <!-- Left column -->
+
+  <div id="fp-cace"> <!-- CACE begins -->
+    <h1>CACE Technologies</h1>
+    
+    <div id="fp-cace-icon">
+      <a href="http://www.cacetech.com/"><img src="/image/cace-logo-72.png" width="72" height="45" alt="CACE Technologies" title="CACE Technologies" /></a>
+    </div>
+
+    <p>
+      CACE Technologies sponsors Wireshark and <a  href="http://www.winpcap.org">WinPcap</a>, and offers
+      products and services that complement them both.
+    </p>
+
+    <h3>
+      <a href="http://www.cacetech.com/">Learn more&#x2026;</a>
+    </h3>
+
+  </div> <!-- CACE ends -->    
+
+  <div id="fp-sharknet"> <!-- SharkNet begins -->
+    <h1>SharkNet Support</h1>
+
+    <div id="fp-sharknet-icon">
+      <a href="http://www.cacetech.com/support/sharknet-support.htm"><img src="/image/sharknet-72.png" width="72" height="80" alt="SharkNet Support" title="SharkNet Support" /></a>
+    </div>
+
+    <p>
+      The SharkNet Enterprise Maintenance and Support Program provides
+      Wireshark users with a readily-accessible channel for Wireshark
+      maintenance and technical support.
+    </p>
+
+    <h3>
+      <a href="http://www.cacetech.com/support/sharknet-support.htm">Learn more&#x2026;</a>
+    </h3>
+
+  </div> <!-- SharkNet ends -->    
+  
+</td> <!-- Left column ends -->
+
+<td colspan="2" width="33%"> <!-- Middle column -->
+
+  <div id="fp-events"> <!-- Events begins -->
+
+    <h1>Sharkfest '09 &#183; Join Us</h1>
+
+    <div id="fp-sharkfest-icon">
+      <a href="http://www.cacetech.com/sharkfest.09/"><img src="/image/sharkfest-09-72.png" width="72" height="72" alt="Sharkfest '09" title="Sharkfest '09" /></a>
+    </div>
+
+    <p>
+    The second annual Wireshark users and developers conference will be held
+    at Stanford University from June 15 to 18 2009. Don't miss out!
+    </p>
+
+    <h3>
+      <a href="http://www.cacetech.com/sharkfest.09/">Learn more&#x2026;</a>
+    </h3>
+
+    <p>
+    <h3>Sharkfest '08 Coverage</h3>
+    <ul class="compact_list">
+      <li><a href="http://www.lovemytool.com/blog/sharkfest.html">Videos at Love My Tool</a></li>
+      <li><a href="http://www.cacetech.com/SHARKFEST.08/">Presentations at CACE Technologies</a></li>
+    </ul>
+    </p>
+  </div> <!-- Events ends -->    
+
+  <div id="fp-wsu"> <!-- WSU begins -->
+    <h1>Wireshark University</h1>
+
+    <div id="fp-wsu-icon">
+      <a href="http://www.wiresharktraining.com/"><img src="/image/wsu-logo-black-72.png" width="72" height="28" alt="Wireshark University" title="Wireshark University" /></a>
+    </div>
+
+    <p>
+      Wireshark University helps you understand what's happening on your
+      network and helps you use Wireshark more effectively.
+      You can also advance your career through certification.
+    </p>
+    
+    <h3>
+      <a href="http://www.wiresharktraining.com/">Learn more&#x2026;</a>
+    </h3>
+
+  </div> <!-- WSU ends -->    
+
+</td> <!-- Middle column ends -->
+
+<td colspan="2" width="33%"> <!-- Right column -->
+
+
+  <!-- NEWS -->
+  <div id="fp-news">
+    <h1>News
+      <a type="application/rss+xml" href="news.rss"><img src="/image/feed16.png" width="16" height="16" alt="Wireshark RSS Feed"></a>
+    </h1>
+
+<include command="./make-news.py -f ain 0:1">
+<include command="./make-news.py -f hld 1:3">
+
+    <h3>
+      <a href="/news/">More news&#x2026;</a>
+    </h3>
+
+  </div>
+  <!-- NEWS ENDS -->
+
+</td> <!-- Right column ends -->
+
+</tr></table>
+
+<wireshark:page-footer>
