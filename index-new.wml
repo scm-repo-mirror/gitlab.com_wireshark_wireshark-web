@@ -14,11 +14,8 @@
 
 <wireshark:search-box>
 
-<table id="fp-layout"> <!-- That's right. A table. -->
-<tr valign="top">
-
-<td colspan="3" width="50%"> <!-- Upper left -->
-
+<div id="left">
+  
   <!-- DOWNLOAD -->
   <div id="fp-download-wrap">
   <div id="fp-download">
@@ -45,9 +42,25 @@
   </div></div>
   <!-- DOWNLOAD ENDS -->
 
-</td>
+  <!-- NEWS -->
+  <div id="fp-news">
+    <h1>News
+      <a type="application/rss+xml" href="news.rss"><img src="/image/feed16.png" width="16" height="16" alt="Wireshark RSS Feed"></a>
+    </h1>
 
-<td colspan="3" width="50%"> <!-- Upper right -->
+<include command="./make-news.py -f ain 0:1">
+<include command="./make-news.py -f hld 1:3">
+
+    <h3>
+      <a href="/news/">More news&#x2026;</a>
+    </h3>
+
+  </div>
+  <!-- NEWS ENDS -->
+
+</div>;;; Left
+
+<div id="right">
 
   <div id="fp-pilot-wrap"> <!-- Shameless Pilot promotion begins -->
   <div id="fp-pilot">
@@ -76,54 +89,6 @@
 
   </div></div> <!-- Shameless Pilot promotion ends -->    
 
-</td>
-
-</tr>
-<tr valign="top">
-
-<td colspan="2" width="33%"> <!-- Left column -->
-
-  <div id="fp-cace"> <!-- CACE begins -->
-    <h1>CACE Technologies</h1>
-    
-    <div id="fp-cace-icon">
-      <a href="http://www.cacetech.com/"><img src="/image/cace-logo-72.png" width="72" height="45" alt="CACE Technologies" title="CACE Technologies" /></a>
-    </div>
-
-    <p>
-      CACE Technologies sponsors Wireshark and <a  href="http://www.winpcap.org">WinPcap</a>, and offers
-      products and services that complement them both.
-    </p>
-
-    <h3>
-      <a href="http://www.cacetech.com/">Learn more&#x2026;</a>
-    </h3>
-
-  </div> <!-- CACE ends -->    
-
-  <div id="fp-sharknet"> <!-- SharkNet begins -->
-    <h1>SharkNet Support</h1>
-
-    <div id="fp-sharknet-icon">
-      <a href="http://www.cacetech.com/support/sharknet-support.htm"><img src="/image/sharknet-72.png" width="72" height="80" alt="SharkNet Support" title="SharkNet Support" /></a>
-    </div>
-
-    <p>
-      The SharkNet Enterprise Maintenance and Support Program provides
-      Wireshark users with a readily-accessible channel for Wireshark
-      maintenance and technical support.
-    </p>
-
-    <h3>
-      <a href="http://www.cacetech.com/support/sharknet-support.htm">Learn more&#x2026;</a>
-    </h3>
-
-  </div> <!-- SharkNet ends -->    
-  
-</td> <!-- Left column ends -->
-
-<td colspan="2" width="33%"> <!-- Middle column -->
-
   <div id="fp-events"> <!-- Events begins -->
 
     <h1>Sharkfest '09 &#183; Join Us</h1>
@@ -150,6 +115,25 @@
     </p>
   </div> <!-- Events ends -->    
 
+  <div id="fp-sharknet"> <!-- SharkNet begins -->
+    <h1>SharkNet Support</h1>
+
+    <div id="fp-sharknet-icon">
+      <a href="http://www.cacetech.com/support/sharknet-support.htm"><img src="/image/sharknet-72.png" width="72" height="80" alt="SharkNet Support" title="SharkNet Support" /></a>
+    </div>
+
+    <p>
+      The SharkNet Enterprise Maintenance and Support Program provides
+      Wireshark users with a readily-accessible channel for Wireshark
+      maintenance and technical support.
+    </p>
+
+    <h3>
+      <a href="http://www.cacetech.com/support/sharknet-support.htm">Learn more&#x2026;</a>
+    </h3>
+
+  </div> <!-- SharkNet ends -->    
+  
   <div id="fp-wsu"> <!-- WSU begins -->
     <h1>Wireshark University</h1>
 
@@ -169,29 +153,6 @@
 
   </div> <!-- WSU ends -->    
 
-</td> <!-- Middle column ends -->
-
-<td colspan="2" width="33%"> <!-- Right column -->
-
-
-  <!-- NEWS -->
-  <div id="fp-news">
-    <h1>News
-      <a type="application/rss+xml" href="news.rss"><img src="/image/feed16.png" width="16" height="16" alt="Wireshark RSS Feed"></a>
-    </h1>
-
-<include command="./make-news.py -f ain 0:1">
-<include command="./make-news.py -f hld 1:3">
-
-    <h3>
-      <a href="/news/">More news&#x2026;</a>
-    </h3>
-
-  </div>
-  <!-- NEWS ENDS -->
-
-</td> <!-- Right column ends -->
-
-</tr></table>
+</div>;;; Right
 
 <wireshark:page-footer>
