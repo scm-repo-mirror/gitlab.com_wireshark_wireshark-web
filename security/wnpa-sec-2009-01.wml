@@ -92,17 +92,11 @@ following:
 
 <ul class="item_list">
 
-  <li>Disable the SMTP and WLCCP dissectors.
-
-    <ul class="item_list">
-
-      <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
-
-      <li>Make sure "SMTP" and "WLCCP" are un-checked.
-
-      <li>Click "Save", then click "OK".
-
-    </ul>
+  <li>For each user that will run Wireshark (including root if you're running
+  Wireshark as a privileged user), make sure the HOME environment variable
+  doesnt' contain any "%" characters.</li>
+  
+  <li>Don't open any Tektronix K12 text or NetScreen capture files.</li>
 
 </ul>
 
