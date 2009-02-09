@@ -6,9 +6,11 @@ article = '''\
 
 Wireshark 1.0.6 has been released. Installers for Windows, Mac OS X
 10.5.5 and above (Intel and PPC), and source code is now available.
+</p>
 
 <h4>In this release</h4>
 
+<p>
 Security-related bugs in the Tektronix K12 and NetScreen file formats
 have been fixed.  See the <a
 href="../security/wnpa-sec-2009-01.html">advisory</a> for details.
