@@ -267,11 +267,12 @@ function fill_dl_box() {
 };
 
 function fill_dl_mirrors() {
-  var mirr_html = '';
+  var mirr_html = '<ul>\n';
   locations.sort(name_sort);
   $.each(locations, function(loc) {
     mirr_html += '<li><a href="' + locations[loc].url + '">' + locations[loc].name + '</a></li>';
   });
+  mirr_html += '</ul>\n';
   $("#dl_mirrors").html(mirr_html);
 };
 
