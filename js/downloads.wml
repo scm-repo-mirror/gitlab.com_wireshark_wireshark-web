@@ -106,22 +106,41 @@ function rand_sort(a, b) {
     return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
 }
 
+function weighted_random_location() {
+  var rand_weight = 0;
+  var cur_weight = 0;
+  
+  for (i = 0; i < locations.length; i++) {
+    rand_weight += locations[i]['weight'];
+  }
+  rand_weight = Math.floor(rand_weight * Math.random());
+  
+  for (i = 0; i < locations.length; i++) {
+    cur_weight += locations[i]['weight'];
+    
+    if (cur_weight > rand_weight) {
+      break;
+    }
+  }
+  
+  return locations[i];
+}
+
 function name_sort(a, b) {
     return ( a.name.toLowerCase() > b.name.toLowerCase() );
 }
 function fill_mirrors() {
     var mirrorContent = '';
+    var wr_loc = weighted_random_location();
 
     if (locations.length < 1) {
         return;
     }
 
-    locations.sort(rand_sort);
-
-    var exe_url = locations[0]['url'] + '/win32/wireshark-setup-<wireshark:stable-version-win32>.exe';
-    var u3p_url = locations[0]['url'] + '/win32/wireshark-<wireshark:stable-version>.u3p';
-    var paf_url = locations[0]['url'] + '/win32/WiresharkPortable-<wireshark:stable-version>.paf.exe';
-    var loc_name = dl_arrow + ' ' + locations[0]['name'];
+    var exe_url = wr_loc['url'] + '/win32/wireshark-setup-<wireshark:stable-version-win32>.exe';
+    var u3p_url = wr_loc['url'] + '/win32/wireshark-<wireshark:stable-version>.u3p';
+    var paf_url = wr_loc['url'] + '/win32/WiresharkPortable-<wireshark:stable-version>.paf.exe';
+    var loc_name = dl_arrow + ' ' + wr_loc['name'];
 
     // Download link on front page
     var el = document.getElementById('fill_dl_fp');
