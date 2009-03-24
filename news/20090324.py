@@ -13,4 +13,6 @@ Sharkfest '09 will feature the folloing keynotes:
 
 For more information about the keynotes, schedule, and registration see
 <a href="http://www.cacetech.com/sharkfest.09/">the Sharkfest '09 page</a>.
+
+</p>
 '''
