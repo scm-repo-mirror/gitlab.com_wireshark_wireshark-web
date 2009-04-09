@@ -4,6 +4,7 @@
 # to WML.
 
 BASEDIR=`dirname $0`
+WSDIR=`pwd`
 RELNOTE=release-notes.html
 
 make $RELNOTE || exit 1
@@ -26,7 +27,9 @@ fi
 
 WMLFILE="wireshark-$VERSION.wml"
 
-cat > "$BASEDIR/$WMLFILE" <<FIN
+cd $BASEDIR
+
+cat > "$WMLFILE" <<FIN
 #include "pageparts.wml"
 <wireshark:page-header page-title="Wireshark $VERSION Release Notes">
 <wireshark:top-navbar>
@@ -37,7 +40,7 @@ cat > "$BASEDIR/$WMLFILE" <<FIN
 
 FIN
 
-cat $RELNOTE | \
+cat $WSDIR/$RELNOTE | \
     sed -e 's/^<html>.*alink="#0000FF">//' | \
     sed -e 's:</body></html>::' \
     >> $WMLFILE
@@ -49,5 +52,5 @@ cat >> $WMLFILE <<FIN
 <wireshark:page-footer>
 FIN
 
-( cd $BASEDIR ; svn add $WMLFILE )
+svn add $WMLFILE
 
