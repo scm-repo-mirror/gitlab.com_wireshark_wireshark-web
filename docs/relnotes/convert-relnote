@@ -24,9 +24,9 @@ if [ -z "$VERSION" ] ; then
     exit 1
 fi
 
-WMLFILE="$BASEDIR/wireshark-$VERSION.wml"
+WMLFILE="wireshark-$VERSION.wml"
 
-cat > $WMLFILE <<FIN
+cat > "$BASEDIR/$WMLFILE" <<FIN
 #include "pageparts.wml"
 <wireshark:page-header page-title="Wireshark $VERSION Release Notes">
 <wireshark:top-navbar>
