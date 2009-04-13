@@ -58,6 +58,7 @@ PAGES=\
 	export.html		\
 	faq.html		\
 	faq_plain.html		\
+	google793ba3072197916a.html \
 	index.html		\
 	index-new.html		\
 	migration.html		\
