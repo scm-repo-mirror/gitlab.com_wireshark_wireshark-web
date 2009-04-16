@@ -55,6 +55,7 @@ IMAGE_FILES=\
 	sharkfest08.banner.jpg	\
 	sharkfest08.sm.gif	\
 	sharkfest08.sm.png	\
+	sharkfest09.png		\
 	sharkfest-09-72.png	\
 	sharknet-72.png		\
 	snapfiles_freedlbut.gif	\
