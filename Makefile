@@ -64,6 +64,7 @@ PAGES=\
 	migration.html		\
 	mirror.html		\
 	news.rss		\
+	sitemap.xml.gz		\
 	wireshark-pad.xml	\
 
 $(PAGES): include/pageparts.wml
