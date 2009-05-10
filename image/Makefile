@@ -37,12 +37,14 @@ IMAGE_FILES=\
 	feed16.png		\
 	fp-download-bg.png	\
 	fp-pilot-bg.png		\
+	fp-wifi-pilot-bg.png	\
 	front_screen.png	\
 	front_screen_full.png	\
 	help.bg.on.png		\
 	help.bottom.png		\
 	help.top.png		\
 	icon_comment_good.gif	\
+        info.png                \
 	im-in-ur-servr-sniffin-ur-paketz.jpg \
 	left_menu_sep.png	\
 	logo_banner_bg.png	\
@@ -67,6 +69,8 @@ IMAGE_FILES=\
 	stripes.png		\
 	stripes_blue.png	\
 	top_navbar_bg.png	\
+        video.png               \
+        wifi-pilot-logo-120x45.png \
 	wireshark-toolkit-thumbnail.jpg \
 	wsbadge30.png		\
 	wsbadge64.png		\
