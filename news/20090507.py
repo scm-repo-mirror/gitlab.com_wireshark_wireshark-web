@@ -28,9 +28,5 @@ and Wireshark into one complete package Take a look!
 </p>
 
 <p>
-<a href="http://www.cacetech.com/media/wifi_pilot_begin/">WiFi Pilot in 3 minutes</a>
-</p>
-
-<p>
 <a href="http://www.cacetech.com/documents/WIFIPILOT%20PR%20FINAL50409.pdf">Press release</a>
 '''
