@@ -21,12 +21,4 @@ a complete wireless network analysis and troubleshooting solution that combines
 <a href="http://www.cacetech.com/products/cace_pilot.html">CACE Pilot</a>,
 
 and Wireshark into one complete package Take a look!
-</p>
-
-<p>
-<a href="http://www.cacetech.com/products/wifi_pilot.html">WiFi Pilot home page</a>
-</p>
-
-<p>
-<a href="http://www.cacetech.com/documents/WIFIPILOT%20PR%20FINAL50409.pdf">Press release</a>
 '''
