@@ -36,6 +36,7 @@ IMAGE_FILES=\
 	fc_award2.jpg 		\
 	feed16.png		\
 	fp-download-bg.png	\
+	fp-lcu-bg.png		\
 	fp-pilot-bg.png		\
 	fp-wifi-pilot-bg.png	\
 	front_screen.png	\
@@ -46,6 +47,7 @@ IMAGE_FILES=\
 	icon_comment_good.gif	\
         info.png                \
 	im-in-ur-servr-sniffin-ur-paketz.jpg \
+	LCU_logo_72x72.png	\
 	left_menu_sep.png	\
 	logo_banner_bg.png	\
 	nav.bg.png		\
