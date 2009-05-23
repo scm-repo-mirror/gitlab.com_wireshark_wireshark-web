@@ -182,6 +182,17 @@ function setModes(indentWidth, tabWidth, doExpand, commentType) {
       break;
   }
   
+  switch (commentType) {
+    case "C":
+    case "CPP":
+    case "Script":
+    case "Sql":
+    case "VB":
+    case "XML":
+      $("#ct" + doExpand).attr("checked", "checked");
+      break;
+  }
+
   getModes();
 }
 
@@ -380,49 +391,49 @@ Place this at the end of your file:<br>
       <td>?</td>
       <td>Spaces</td>
     </tr>
-    <tr onClick="setModes(8, 8, 'No', 'c');">
+    <tr onClick="setModes(8, 8, 'No', 'C');">
       <td><a href="http://lxr.linux.no/source/Documentation/CodingStyle">Linux</a></td>
       <td>8</td>
       <td>8</td>
       <td>Tabs</td>
     </tr>
-    <tr onClick="setModes(4, 8, '?', 'c');">
+    <tr onClick="setModes(4, 8, '?', 'C');">
       <td><a href="http://java.sun.com/docs/codeconv/html/CodeConventions.doc3.html#262">Java</a></td>
       <td>4</td>
       <td>8</td>
       <td>?</td>
     </tr>
-    <tr onClick="setModes(4, 4, 'No', 'c++');">
+    <tr onClick="setModes(4, 4, 'No', 'CPP');">
       <td>Microsoft Visual C++</td>
       <td>4</td>
       <td>4</td>
       <td>Tabs</td>
     </tr>
-    <tr onClick="setModes(4, 4, 'Yes', 'c');">
+    <tr onClick="setModes(4, 4, 'Yes', 'C');">
       <td>Microsoft Visual C#</td>
       <td>4</td>
       <td>4</td>
       <td>Spaces</td>
     </tr>
-    <tr onClick="setModes(4, 4, 'Yes', 'vb');">
+    <tr onClick="setModes(4, 4, 'Yes', 'VB');">
       <td>Microsoft Visual Basic</td>
       <td>4</td>
       <td>4</td>
       <td>Spaces</td>
     </tr>
-    <tr onClick="setModes(4, ?, '?', 'script');">
+    <tr onClick="setModes(4, ?, '?', 'Script');">
       <td><a href="http://www.perl.com/doc/manual/html/pod/perlstyle.html">Perl</a></td>
       <td>4</td>
       <td>?</td>
       <td>?</td>
     </tr>
-    <tr onClick="setModes(4, -1, 'Yes', 'script');">
+    <tr onClick="setModes(4, -1, 'Yes', 'Script');">
       <td><a href="http://framework.zend.com/manual/en/coding-standard.php-file-formatting.html">PHP (Zend)</a></td>
       <td>4</td>
       <td>?</td>
       <td>Spaces</td>
     </tr>
-    <tr onClick="setModes(2, -1, 'Yes', 'script');">
+    <tr onClick="setModes(2, -1, 'Yes', 'Script');">
       <td><a href="http://www.caliban.org/ruby/rubyguide.shtml#indentation">Ruby</a></td>
       <td>2</td>
       <td>?</td>
