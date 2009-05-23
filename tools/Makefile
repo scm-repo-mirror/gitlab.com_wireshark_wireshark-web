@@ -13,6 +13,7 @@ PAGES=\
 	index.html	\
 	helpdesk.html	\
 	oui-lookup.html	\
+	modelines.html	\
 	wpa-psk.html
 
 JSLIBS=\
