@@ -10,7 +10,7 @@ Troubleshooting</a> on the following dates:
 
 <ul class="item_list">
 
-  <li>May 26, 2009 @ 10:00am PDT (GMT-7)</li>
+  <li><span style="text-decoration: line-through;"May 26, 2009 @ 10:00am PDT (GMT-7)</span></li>
   <li>June 2, 2009 @ 10:00am PDT (GMT-7)</li>
   <li>June 23, 2009 @ 10:00am PDT (GMT-7)</li>
 
