@@ -42,7 +42,7 @@ FIN
 
 cat $WSDIR/$RELNOTE | \
     sed -e '1,2d' | \
-    sed -e 's/^<html>.*<body>//' | \
+    sed -e 's/^<html.*<body>//' | \
     sed -e 's:</body></html>::' \
     >> $WMLFILE
 
