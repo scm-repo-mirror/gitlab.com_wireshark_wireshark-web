@@ -41,7 +41,8 @@ cat > "$WMLFILE" <<FIN
 FIN
 
 cat $WSDIR/$RELNOTE | \
-    sed -e 's/^<html>.*alink="#0000FF">//' | \
+    sed -e '1,2d' | \
+    sed -e 's/^<html>.*<body>//' | \
     sed -e 's:</body></html>::' \
     >> $WMLFILE
 
@@ -52,5 +53,5 @@ cat >> $WMLFILE <<FIN
 <wireshark:page-footer>
 FIN
 
-svn add $WMLFILE
+svn info $WMLFILE > /dev/null 2>&1 || svn add $WMLFILE
 
