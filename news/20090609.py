@@ -22,8 +22,9 @@ from the following locations:
 </ul>
 
 <p>
-The final Wireshark 1.2.0 release will be available on June 15 and announced at
-<a href="http://www.cacetech.com/sharkfest.09/">Sharkfest</a>.
+Version 1.2.0 is scheduled to be released during
+<a href="http://www.cacetech.com/sharkfest.09/">Sharkfest</a>
+on Tuesday, June 16th.
 </p>
 
 <p>
