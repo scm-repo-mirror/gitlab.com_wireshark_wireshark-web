@@ -23,7 +23,7 @@ function getModes() {
     var botModePfx = "";
     var botModeLast = "";
     var eolComment = true;
-    
+
     var emacsModes = new Array();
     var vimModes = new Array();
     var jEditModes = new Array();
@@ -65,14 +65,14 @@ function getModes() {
             botModePfx ="REM";
             break;
     }
-    
+
     if (eolComment) {
         botMode += botModePfx + "\n";
         botModeLast = botModePfx + "\n";
     }
 
     topMode += " ";
-    
+
     botMode += botModePfx +
         " Editor modelines  -  http://www.wireshark.org/tools/modelines.html\n" +
         botModePfx + "\n";
@@ -93,7 +93,7 @@ function getModes() {
         }
         break;
     }
-    
+
     switch(tabWidth) {
       case "2":
       case "4":
@@ -110,7 +110,7 @@ function getModes() {
         }
         break;
     }
-    
+
     switch(doExpand.toLowerCase()) {
       case "yes":
         emacsModes.push("indent-tabs-mode: nil");
@@ -123,7 +123,7 @@ function getModes() {
         jEditModes.push("noTabs=false");
         break;
     }
-    
+
     if (emacsModes.length > 0) {
       topMode += emacsModes.join("; ") + "\n";
       emacsModes.push("");
@@ -133,23 +133,23 @@ function getModes() {
     }
 
     if (vimModes.length > 0) {
-      vimMode = botModePfx + " ex: set " + vimModes.join(" ") + "\n";
+      vimMode = botModePfx + " vi: set " + vimModes.join(" ") + "\n";
       topMode += vimMode;
       botMode += vimMode;
     }
-    
+
     if (jEditModes.length > 0) {
       jEditMode = botModePfx + " :" + jEditModes.join(":") + ":\n";
       topMode += jEditMode;
       botMode += jEditMode;
     }
-    
+
     topEntry.innerHTML = topMode + topModeLast;
     botEntry.innerHTML = botMode + botModeLast;
 }
 
 function setModes(indentWidth, tabWidth, doExpand, commentType) {
-  
+
   switch(indentWidth) {
     case 2:
     case 4:
@@ -181,7 +181,7 @@ function setModes(indentWidth, tabWidth, doExpand, commentType) {
       $("#deDontCare").attr("checked", "checked");
       break;
   }
-  
+
   switch (commentType) {
     case "C":
     case "CPP":
@@ -220,7 +220,7 @@ $(document).ready(function(){
   editors and coding style preferences. As discussed by <a
   href="http://www.jwz.org/doc/tabs-vs-spaces.html">Jamie Zawinski</a>,
   indentation width, tab width, and indentation behavior can vary widely and can
-  often be a religious (and in the case of Python, sanity) issue. 
+  often be a religious (and in the case of Python, sanity) issue.
 </p>
 
 <p>
@@ -343,7 +343,7 @@ character (U+0009) should advance the cursor to the next multiple of...</h4>
     <input type="radio" name="commentType" id="ctXml" value="xml" onChange="getModes();" />
     <label for="ctXml">&lt;!-- --&gt; (XML)</label>
   </li>
-  
+
   <li>
     <input type="radio" name="commentType" id="ctSql" value="sql" onChange="getModes();" />
     <label for="ctSql">-- (SQL)</label>
