@@ -11,7 +11,7 @@ released.
 
 <h4>In this release</h4>
 
-<ul class="item_list">
+<ul>
 
   <li>Wireshark has a spiffy new start page.</li>
   
