@@ -11,15 +11,19 @@ var dl_tree = {
     'add_prefix': true,
     'tbcontent': {
       'win32': {
-        'name': 'Windows Installer',
-        'url': '/win32/wireshark-setup-<wireshark:stable-version-win32>.exe'
+        'name': 'Windows Installer (32-bit)',
+        'url': '/win32/wireshark-win32-<wireshark:stable-version>.exe'
+      },
+      'win64': {
+        'name': 'Windows Installer (64-bit)',
+        'url': '/win64/wireshark-win64-<wireshark:stable-version>.exe'
       },
       'win32u3p': {
-        'name': 'Windows U3',
+        'name': 'Windows U3 (32-bit)',
         'url': '/win32/wireshark-<wireshark:stable-version>.u3p'
       },
       'win32papps': {
-        'name': 'Windows PortableApps',
+        'name': 'Windows PortableApps (32-bit)',
         'url': '/win32/WiresharkPortable-<wireshark:stable-version>.paf.exe'
       },
       'macintel': {
@@ -137,7 +141,8 @@ function fill_mirrors() {
         return;
     }
 
-    var exe_url = wr_loc['url'] + '/win32/wireshark-setup-<wireshark:stable-version-win32>.exe';
+    var exe_url = wr_loc['url'] + '/win32/wireshark-win32-<wireshark:stable-version>.exe';
+    var exe64_url = wr_loc['url'] + '/win64/wireshark-win64-<wireshark:stable-version>.exe';
     var u3p_url = wr_loc['url'] + '/win32/wireshark-<wireshark:stable-version>.u3p';
     var paf_url = wr_loc['url'] + '/win32/WiresharkPortable-<wireshark:stable-version>.paf.exe';
     var loc_name = dl_arrow + ' ' + wr_loc['name'];
@@ -164,6 +169,13 @@ function fill_mirrors() {
     var el = document.getElementById('fill_dl_winexe');
     if (el) {
         el.href = exe_url;
+        el.innerHTML = loc_name;
+    }
+
+    // Windows64 exe on download page
+    var el = document.getElementById('fill_dl_win64exe');
+    if (el) {
+        el.href = exe64_url;
         el.innerHTML = loc_name;
     }
 
