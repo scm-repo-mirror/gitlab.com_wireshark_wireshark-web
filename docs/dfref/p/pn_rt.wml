@@ -11,7 +11,7 @@
 <h1>Display Filter Reference: PROFINET Real-Time Protocol</h1>
 
 <div><b>Protocol field name:</b> pn_rt</div>
-<div><b>Versions:</b> 0.99.0 to 1.0.8</div>
+<div><b>Versions:</b> 0.99.0 to 1.2.0</div>
 
 <p>
 <href name="Back to Display Filter Reference" url="../">
@@ -30,28 +30,28 @@
   <td>pn.padding</td>
   <td>String</td>
   <td>Padding</td>
-  <td>0.99.6 to 1.0.8</td>
+  <td>0.99.6 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>pn.undecoded</td>
   <td>String</td>
   <td>Undecoded Data</td>
-  <td>0.99.6 to 1.0.8</td>
+  <td>0.99.6 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>pn.user_data</td>
   <td>String</td>
   <td>User Data</td>
-  <td>0.99.6 to 1.0.8</td>
+  <td>0.99.6 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>pn_rt.cycle_counter</td>
   <td>Unsigned 16-bit integer</td>
   <td>CycleCounter</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
@@ -65,77 +65,119 @@
   <td>pn_rt.ds</td>
   <td>Unsigned 8-bit integer</td>
   <td>DataStatus</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>pn_rt.ds_ok</td>
   <td>Unsigned 8-bit integer</td>
   <td>StationProblemIndicator (1:Ok/0:Problem)</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>pn_rt.ds_operate</td>
   <td>Unsigned 8-bit integer</td>
   <td>ProviderState (1:Run/0:Stop)</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>pn_rt.ds_primary</td>
   <td>Unsigned 8-bit integer</td>
   <td>State (1:Primary/0:Backup)</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>pn_rt.ds_res1</td>
   <td>Unsigned 8-bit integer</td>
   <td>Reserved (should be zero)</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>pn_rt.ds_res3</td>
   <td>Unsigned 8-bit integer</td>
   <td>Reserved (should be zero)</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>pn_rt.ds_res67</td>
   <td>Unsigned 8-bit integer</td>
   <td>Reserved (should be zero)</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>pn_rt.ds_valid</td>
   <td>Unsigned 8-bit integer</td>
   <td>DataValid (1:Valid/0:Invalid)</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>pn_rt.frame_id</td>
   <td>Unsigned 16-bit integer</td>
   <td>FrameID</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>pn_rt.malformed</td>
   <td>Byte array</td>
   <td>Malformed</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
+</tr>
+
+<tr>
+  <td>pn_rt.sf</td>
+  <td>None</td>
+  <td>SubFrame</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>pn_rt.sf.crc16</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>CRC16</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>pn_rt.sf.cycle_counter</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>CycleCounter</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>pn_rt.sf.data_length</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>DataLength</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>pn_rt.sf.position</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Position</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>pn_rt.sf.position_control</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Control</td>
+  <td>1.2.0</td>
 </tr>
 
 <tr>
   <td>pn_rt.transfer_status</td>
   <td>Unsigned 8-bit integer</td>
   <td>TransferStatus</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 </table>

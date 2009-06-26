@@ -11,7 +11,7 @@
 <h1>Display Filter Reference: Aggregate Server Access Protocol</h1>
 
 <div><b>Protocol field name:</b> asap</div>
-<div><b>Versions:</b> 0.99.0 to 1.0.8</div>
+<div><b>Versions:</b> 0.99.0 to 1.2.0</div>
 
 <p>
 <href name="Back to Display Filter Reference" url="../">
@@ -29,295 +29,400 @@
 <tr>
   <td>asap.cause_code</td>
   <td>Unsigned 16-bit integer</td>
-  <td>Cause code</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>Cause Code</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.cause_info</td>
   <td>Byte array</td>
-  <td>Cause info</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>Cause Info</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.cause_length</td>
   <td>Unsigned 16-bit integer</td>
-  <td>Cause length</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>Cause Length</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.cause_padding</td>
   <td>Byte array</td>
   <td>Padding</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.cookie</td>
   <td>Byte array</td>
   <td>Cookie</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.dccp_transport_port</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Port</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.dccp_transport_reserved</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.dccp_transport_service_code</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Service Code</td>
+  <td>1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.h_bit</td>
   <td>Boolean</td>
-  <td>H bit</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>H Bit</td>
+  <td>0.99.0 to 1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.hropt_items</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Items</td>
+  <td>1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.ipv4_address</td>
   <td>IPv4 address</td>
-  <td>IP Version 4 address</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>IP Version 4 Address</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.ipv6_address</td>
   <td>IPv6 address</td>
-  <td>IP Version 6 address</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>IP Version 6 Address</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.message_flags</td>
   <td>Unsigned 8-bit integer</td>
   <td>Flags</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.message_length</td>
   <td>Unsigned 16-bit integer</td>
   <td>Length</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.message_type</td>
   <td>Unsigned 8-bit integer</td>
   <td>Type</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.parameter_length</td>
   <td>Unsigned 16-bit integer</td>
-  <td>Parameter length</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>Parameter Length</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.parameter_padding</td>
   <td>Byte array</td>
   <td>Padding</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.parameter_type</td>
   <td>Unsigned 16-bit integer</td>
   <td>Parameter Type</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.parameter_value</td>
   <td>Byte array</td>
-  <td>Parameter value</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>Parameter Value</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.pe_checksum</td>
   <td>Unsigned 32-bit integer</td>
-  <td>PE checksum</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>PE Checksum</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.pe_checksum_reserved</td>
   <td>Unsigned 16-bit integer</td>
   <td>Reserved</td>
-  <td>0.99.0 to 0.99.8</td>
+  <td>0.99.0 to 0.99.7</td>
 </tr>
 
 <tr>
   <td>asap.pe_identifier</td>
   <td>Unsigned 32-bit integer</td>
-  <td>PE identifier</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>PE Identifier</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.pool_element_home_enrp_server_identifier</td>
   <td>Unsigned 32-bit integer</td>
-  <td>Home ENRP server identifier</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>Home ENRP Server Identifier</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.pool_element_pe_identifier</td>
   <td>Unsigned 32-bit integer</td>
-  <td>PE identifier</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>PE Identifier</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.pool_element_registration_life</td>
   <td>Signed 32-bit integer</td>
-  <td>Registration life</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>Registration Life</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.pool_handle_pool_handle</td>
   <td>Byte array</td>
-  <td>Pool handle</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>Pool Handle</td>
+  <td>0.99.0 to 1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.pool_member_selection_policy_degradation</td>
+  <td>Double-precision floating point</td>
+  <td>Policy Degradation</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.pool_member_selection_policy_distance</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Policy Distance</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.pool_member_selection_policy_load</td>
+  <td>Double-precision floating point</td>
+  <td>Policy Load</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.pool_member_selection_policy_load_dpf</td>
+  <td>Double-precision floating point</td>
+  <td>Policy Load DPF</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.pool_member_selection_policy_priority</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Policy Priority</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.pool_member_selection_policy_type</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Policy Type</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.pool_member_selection_policy_value</td>
+  <td>Byte array</td>
+  <td>Policy Value</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.pool_member_selection_policy_weight</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Policy Weight</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.pool_member_selection_policy_weight_dpf</td>
+  <td>Double-precision floating point</td>
+  <td>Policy Weight DPF</td>
+  <td>1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.pool_member_slection_policy_degradation</td>
   <td>Unsigned 32-bit integer</td>
   <td>Policy degradation</td>
-  <td>0.99.6 to 1.0.8</td>
+  <td>0.99.6 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.pool_member_slection_policy_load</td>
   <td>Unsigned 32-bit integer</td>
   <td>Policy load</td>
-  <td>0.99.6 to 1.0.8</td>
+  <td>0.99.6 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.pool_member_slection_policy_priority</td>
   <td>Unsigned 32-bit integer</td>
   <td>Policy priority</td>
-  <td>0.99.6 to 1.0.8</td>
+  <td>0.99.6 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.pool_member_slection_policy_type</td>
   <td>Unsigned 32-bit integer</td>
   <td>Policy type</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.pool_member_slection_policy_value</td>
   <td>Byte array</td>
   <td>Policy value</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.pool_member_slection_policy_weight</td>
   <td>Unsigned 32-bit integer</td>
   <td>Policy weight</td>
-  <td>0.99.6 to 1.0.8</td>
+  <td>0.99.6 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.r_bit</td>
   <td>Boolean</td>
-  <td>R bit</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>R Bit</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.sctp_transport_port</td>
   <td>Unsigned 16-bit integer</td>
   <td>Port</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.server_identifier</td>
   <td>Unsigned 32-bit integer</td>
-  <td>Server identifier</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>Server Identifier</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.server_information_m_bit</td>
   <td>Boolean</td>
   <td>M-Bit</td>
-  <td>0.99.0 to 0.99.8</td>
+  <td>0.99.0 to 0.99.7</td>
 </tr>
 
 <tr>
   <td>asap.server_information_reserved</td>
   <td>Unsigned 32-bit integer</td>
   <td>Reserved</td>
-  <td>0.99.0 to 0.99.8</td>
+  <td>0.99.0 to 0.99.7</td>
 </tr>
 
 <tr>
   <td>asap.tcp_transport_port</td>
   <td>Unsigned 16-bit integer</td>
   <td>Port</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.transport_use</td>
   <td>Unsigned 16-bit integer</td>
-  <td>Transport use</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>Transport Use</td>
+  <td>0.99.0 to 1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.udp_lite_transport_port</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Port</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>asap.udp_lite_transport_reserved</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.udp_transport_port</td>
   <td>Unsigned 16-bit integer</td>
   <td>Port</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>asap.udp_transport_reserved</td>
   <td>Unsigned 16-bit integer</td>
   <td>Reserved</td>
-  <td>0.99.0 to 1.0.8</td>
+  <td>0.99.0 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>enrp.dccp_transport_port</td>
   <td>Unsigned 16-bit integer</td>
   <td>Port</td>
-  <td>0.99.8 to 1.0.8</td>
+  <td>0.99.7 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>enrp.dccp_transport_reserved</td>
   <td>Unsigned 16-bit integer</td>
   <td>Reserved</td>
-  <td>0.99.8 to 1.0.8</td>
+  <td>0.99.7 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>enrp.dccp_transport_service_code</td>
   <td>Unsigned 16-bit integer</td>
   <td>Service code</td>
-  <td>0.99.8 to 1.0.8</td>
+  <td>0.99.7 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>enrp.udp_lite_transport_port</td>
   <td>Unsigned 16-bit integer</td>
   <td>Port</td>
-  <td>0.99.8 to 1.0.8</td>
+  <td>0.99.7 to 1.2.0</td>
 </tr>
 
 <tr>
   <td>enrp.udp_lite_transport_reserved</td>
   <td>Unsigned 16-bit integer</td>
   <td>Reserved</td>
-  <td>0.99.8 to 1.0.8</td>
+  <td>0.99.7 to 1.2.0</td>
 </tr>
 
 </table>

@@ -1,0 +1,296 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: SIMULCRYPT Protocol">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: SIMULCRYPT Protocol</h1>
+
+<div><b>Protocol field name:</b> simulcrypt</div>
+<div><b>Versions:</b> 1.2.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>simulcrypt.ac_delay_start</td>
+  <td>Signed 16-bit integer</td>
+  <td>AC delay start</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.ac_delay_stop</td>
+  <td>Signed 16-bit integer</td>
+  <td>AC delay stop</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.access_criteria</td>
+  <td>Byte array</td>
+  <td>Access criteria</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.access_criteria_transfer_mode</td>
+  <td>Boolean</td>
+  <td>AC transfer mode</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.cp_cw_combination</td>
+  <td>Byte array</td>
+  <td>CP CW combination</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.cp_duration</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>CP duration</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.cp_number</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>CP number</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.cw_encryption</td>
+  <td>None</td>
+  <td>CW encryption</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.cw_per_msg</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>CW per msg</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.delay_start</td>
+  <td>Signed 16-bit integer</td>
+  <td>Delay start</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.delay_stop</td>
+  <td>Signed 16-bit integer</td>
+  <td>Delay stop</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.ecm_channel_id</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>ECM channel ID</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.ecm_datagram</td>
+  <td>Byte array</td>
+  <td>ECM datagram</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.ecm_id</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>ECM ID</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.ecm_rep_period</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>ECM repetition period</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.ecm_stream_id</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>ECM stream ID</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.error_information</td>
+  <td>None</td>
+  <td>Error information</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.error_status</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Error status</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.header</td>
+  <td>None</td>
+  <td>Header</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.lead_cw</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Lead CW</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.max_comp_time</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Max comp time</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.max_streams</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Max streams</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.message</td>
+  <td>None</td>
+  <td>Message</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.message.len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Message Length</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.message.type</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Message Type</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.min_cp_duration</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Min CP duration</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.nominal_cp_duration</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Nominal CP duration</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.parameter</td>
+  <td>None</td>
+  <td>Parameter</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.parameter.ca_subsystem_id</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>CA Subsystem ID</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.parameter.ca_system_id</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>CA System ID</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.parameter.len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Parameter Length</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.parameter.type</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Parameter Type</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.section_tspkt_flag</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Section TS pkt flag</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.super_cas_id</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>SuperCAS ID</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.transition_delay_start</td>
+  <td>Signed 16-bit integer</td>
+  <td>Transition delay start</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.transition_delay_stop</td>
+  <td>Signed 16-bit integer</td>
+  <td>Transition delay stop</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>simulcrypt.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version</td>
+  <td>1.2.0</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
+
+<wireshark:page-footer>

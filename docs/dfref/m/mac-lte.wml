@@ -1,0 +1,443 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: MAC-LTE">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: MAC-LTE</h1>
+
+<div><b>Protocol field name:</b> mac-lte</div>
+<div><b>Versions:</b> 1.2.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>mac-lte.bch-transport-channel</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Transport channel</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.bch.pdu</td>
+  <td>Byte array</td>
+  <td>BCH PDU</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.control.buffer-size</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Buffer Size</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.control.buffer-size-1</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Buffer Size 1</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.control.buffer-size-2</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Buffer Size 2</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.control.buffer-size-3</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Buffer Size 3</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.control.buffer-size-4</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Buffer Size 4</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.control.crnti</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>C-RNTI</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.control.lcg-id</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Logical Channel Group ID</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.control.padding</td>
+  <td>None</td>
+  <td>Padding</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.control.power-headroom</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Power Headroom</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.control.power-headroom.reserved</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.control.timing-advance</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Timing Advance</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.control.ue-contention-resoluation-identity</td>
+  <td>Byte array</td>
+  <td>UE Contention Resoluation Identity</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.crc-status</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>CRC Status</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.direction</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Direction</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.dlsch.header</td>
+  <td>String</td>
+  <td>DL-SCH Header</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.dlsch.lcid</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>LCID</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.is-predefined-frame</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Predefined frame</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.length</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Length of frame</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.padding-data</td>
+  <td>Byte array</td>
+  <td>Padding data</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.padding-length</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Padding length</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.pch.pdu</td>
+  <td>Byte array</td>
+  <td>PCH PDU</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.predefined-data</td>
+  <td>Byte array</td>
+  <td>Predefined data</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.radio-type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Radio Type</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar</td>
+  <td>None</td>
+  <td>RAR</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.bi</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>BI</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.body</td>
+  <td>String</td>
+  <td>RAR Body</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.e</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Extension</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.header</td>
+  <td>String</td>
+  <td>RAR Header</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.headers</td>
+  <td>String</td>
+  <td>RAR Headers</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.rapid</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>RAPID</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.reserved</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.reserved2</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.t</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Type</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.ta</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Timing Advance</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.temporary-crnti</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Temporary C-RNTI</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.ul-grant</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>UL Grant</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.ul-grant.hopping</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Hopping Flag</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.ul.cqi-request</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>CQI Request</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.ul.fsrba</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Fixed sized resource block assignment</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.ul.tcsp</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>TPC command for scheduled PUSCH</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.ul.tmcs</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Truncated Modulation and coding scheme</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rar.ul.ul-delay</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>UL Delay</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.retx-count</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>ReTX count</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rnti</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>RNTI</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.rnti-type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>RNTI Type</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.sch.extended</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Extension</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.sch.format</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Format</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.sch.header-only</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>MAC PDU Header only</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.sch.length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Length</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.sch.reserved</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>SCH reserved bits</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.sch.sdu</td>
+  <td>Byte array</td>
+  <td>SDU</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.sch.subheader</td>
+  <td>String</td>
+  <td>SCH sub-header</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.subframe</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Subframe</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.ueid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>UEId</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.ulsch.header</td>
+  <td>String</td>
+  <td>UL-SCH Header</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>mac-lte.ulsch.lcid</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>LCID</td>
+  <td>1.2.0</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
+
+<wireshark:page-footer>

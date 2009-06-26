@@ -1,0 +1,93 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: Zipped Inter-ORB Protocol">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: Zipped Inter-ORB Protocol</h1>
+
+<div><b>Protocol field name:</b> ziop</div>
+<div><b>Versions:</b> 1.2.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>ziop.compressor_id</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Header compressor id</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>ziop.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Header flags</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>ziop.giop_version_major</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Header major version</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>ziop.giop_version_minor</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Header minor version</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>ziop.magic</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Header magic</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>ziop.message_size</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Header size</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>ziop.message_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Header type</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>ziop.original_length</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Header original length</td>
+  <td>1.2.0</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
+
+<wireshark:page-footer>

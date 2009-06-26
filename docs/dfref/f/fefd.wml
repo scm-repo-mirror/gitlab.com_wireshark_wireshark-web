@@ -1,0 +1,93 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: Far End Failure Detection">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: Far End Failure Detection</h1>
+
+<div><b>Protocol field name:</b> fefd</div>
+<div><b>Versions:</b> 1.2.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>fefd.checksum</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Checksum</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>fefd.flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Flags</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>fefd.flags.rsy</td>
+  <td>Boolean</td>
+  <td>ReSynch</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>fefd.flags.rt</td>
+  <td>Boolean</td>
+  <td>Recommended timeout</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>fefd.opcode</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Opcode</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>fefd.tlv.len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Length</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>fefd.tlv.type</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Type</td>
+  <td>1.2.0</td>
+</tr>
+
+<tr>
+  <td>fefd.version</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version</td>
+  <td>1.2.0</td>
+</tr>
+
+</table>
+</div>
+
+</div>
+
+</div>
+  <!-- RIGHT COLUMN ENDS -->
+
+<wireshark:page-footer>
