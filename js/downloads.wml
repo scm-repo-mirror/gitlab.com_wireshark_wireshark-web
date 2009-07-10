@@ -215,12 +215,16 @@ function fill_mirrors() {
 // http://www.useragentstring.com
 // http://www.tech-archive.net/Archive/Scripting/microsoft.public.scripting.jscript/2004-11/0404.html
 // http://owenbrady.net/browsercaps/default.aspx
+// http://blogs.msdn.com/askie/archive/2007/05/11/understanding-the-ie-user-agent-string.aspx
 var platform = 'Unknown';
 function find_platform() {
-  if (navigator.platform) {
+  ua = navigator.userAgent;
+  
+  if (ua.search(/Win64; x64;/i) >= 0 || ua.search(/WOW64;/i) >= 0) {
+    platform = 'win64';
+  } else if (navigator.platform) {
     platform = navigator.platform.toLowerCase();
   }
-  // XXX - Win64 requires more work.
 };
 
 function fill_dl_box() {
