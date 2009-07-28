@@ -48,24 +48,36 @@
 
 <body onload="init();">
 
-<script type="text/javascript" src="/js/jquery-1.2.6.min.js"></script>
-<script type="text/javascript" src="/js/jquery-ui-core+tabs+accordion-1.6r4.js"></script>
-<script type="text/javascript" src="/js/jquery.hoverIntent.minified.js"></script>
-<script type="text/javascript" src="/js/superfish.js"></script>
-<script type="text/javascript" src="/js/news.js"></script>
-<script type="text/javascript" src="/js/common.js"></script>
-
-<script type="text/javascript">
-<wireshark:dollar>(document).ready(function(){
-  $("ul#nav").superfish({ delay: 500 });
-});
-</script>
-
 <!-- MAIN BODY -->
 <div id="main">
 
   <!-- BANNER -->
   <div id="banner">
+        
+    <define-tag wireshark:search-box>
+    <!-- Search box -->
+    <div id="searchbox">
+    <!-- SiteSearch Google -->
+    <form method="get" action="http://www.google.com/custom" target="_top">
+    <table border="0">
+    <td nowrap>
+    <input type="hidden" name="domains" value="www.wireshark.org"></input>
+    <label for="sbi" style="display: none">Enter your search terms</label>
+    <input type="text" name="q" size="25" maxlength="255" value="" id="sbi"></input>
+    <label for="sbb" style="display: none">Submit search form</label>
+    <input type="submit" name="sa" value="Google Search" id="sbb"></input>
+    <input type="hidden" name="sitesearch" value="www.wireshark.org"></input>
+    <input type="hidden" name="client" value="pub-8797272874272241"></input>
+    <input type="hidden" name="forid" value="1"></input>
+    <input type="hidden" name="ie" value="UTF-8"></input>
+    <input type="hidden" name="oe" value="UTF-8"></input>
+    <input type="hidden" name="cof" value="GALT:#008000;GL:1;DIV:#14698E;VLC:663399;AH:center;BGC:FFFFFF;LBGC:FFFFFF;ALC:0000FF;LC:0000FF;T:333333;GFNT:0000FF;GIMP:0000FF;LH:34;LW:100;L:http://www.wireshark.org/image/wsbadge64.png;S:http://www.wireshark.org/;LP:1;FORID:1"></input>
+    <input type="hidden" name="hl" value="en"></input>
+    </td></tr></table>
+    </form>
+    <!-- SiteSearch Google -->
+    </div>
+
     <div id="logo">
       <a href="/"><img src="/image/clear.png" width="330" height="91" alt="Wireshark Home" title="Wireshark Home" /></a>
     </div>
@@ -158,29 +170,6 @@
 
 </define-tag>;;;wireshark:left-column
 
-<define-tag wireshark:search-box>
-<!-- Search box -->
-<div id="searchbox">
-<!-- SiteSearch Google -->
-<form method="get" action="http://www.google.com/custom" target="_top">
-<table border="0">
-<td nowrap>
-<input type="hidden" name="domains" value="www.wireshark.org"></input>
-<label for="sbi" style="display: none">Enter your search terms</label>
-<input type="text" name="q" size="25" maxlength="255" value="" id="sbi"></input>
-<label for="sbb" style="display: none">Submit search form</label>
-<input type="submit" name="sa" value="Google Search" id="sbb"></input>
-<input type="hidden" name="sitesearch" value="www.wireshark.org"></input>
-<input type="hidden" name="client" value="pub-8797272874272241"></input>
-<input type="hidden" name="forid" value="1"></input>
-<input type="hidden" name="ie" value="UTF-8"></input>
-<input type="hidden" name="oe" value="UTF-8"></input>
-<input type="hidden" name="cof" value="GALT:#008000;GL:1;DIV:#14698E;VLC:663399;AH:center;BGC:FFFFFF;LBGC:FFFFFF;ALC:0000FF;LC:0000FF;T:333333;GFNT:0000FF;GIMP:0000FF;LH:34;LW:100;L:http://www.wireshark.org/image/wsbadge64.png;S:http://www.wireshark.org/;LP:1;FORID:1"></input>
-<input type="hidden" name="hl" value="en"></input>
-</td></tr></table>
-</form>
-<!-- SiteSearch Google -->
-</div>
 <div style="clear: right;"></div>
 
 </define-tag>;;;wireshark:search-box>
@@ -403,6 +392,19 @@
     <p class="medium_grey">Wireshark and the "fin" logo are registered trademarks of the Wireshark Foundation</p>
   </div>
   <!-- FOOTER ENDS -->
+
+  <script type="text/javascript" src="/js/jquery-1.2.6.min.js"></script>
+  <script type="text/javascript" src="/js/jquery-ui-core+tabs+accordion-1.6r4.js"></script>
+  <script type="text/javascript" src="/js/jquery.hoverIntent.minified.js"></script>
+  <script type="text/javascript" src="/js/superfish.js"></script>
+  <script type="text/javascript" src="/js/news.js"></script>
+  <script type="text/javascript" src="/js/common.js"></script>
+  
+  <script type="text/javascript">
+  <wireshark:dollar>(document).ready(function(){
+    $("ul#nav").superfish({ delay: 500 });
+  });
+  </script>
 
 </div>
 <!-- MAIN BODY ENDS -->
