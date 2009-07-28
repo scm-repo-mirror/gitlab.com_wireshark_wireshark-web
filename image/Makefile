@@ -14,6 +14,7 @@ IMAGE_FILES=\
 	cace-icon-72.png	\
 	cace-logo-72.png	\
 	cace-pilot-icon-72.png	\
+	cace-pilot-2.0.png	\
 	cacebox.png		\
 	cacebox-bottom.png	\
 	cacebox-middle.png	\
