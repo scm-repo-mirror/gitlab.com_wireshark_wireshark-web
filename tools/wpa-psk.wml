@@ -46,9 +46,17 @@ function init_psk() {
     print_psk('<i>Unknown</i>');
 }
 
-init_funcs.push(init_psk);
 //-->
 </script>
+
+<protect>
+<script type="text/javascript">
+$(document).ready(function(){
+  init_psk();
+});
+</script>
+</protect>
+
 
 <wireshark:left-column>
 
