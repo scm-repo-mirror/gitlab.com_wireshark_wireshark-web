@@ -5,10 +5,6 @@ IMAGE_FILES=\
 	468x60.gif		\
 	728x90.gif		\
 	BOSSIElogo.png		\
-	adspace.png		\
-	arrow.on.png		\
-	arrow.png		\
-	arrows-ffffff.png	\
 	banner.png		\
 	bossie_logo_08.png	\
 	cace-icon-72.png	\
@@ -47,7 +43,6 @@ IMAGE_FILES=\
 	logo_banner_bg.png	\
 	nav.bg.png		\
 	practical-analysis-thumbnail.png \
-	products.png		\
 	rrect-bottom.png	\
 	rrect-top.png		\
 	shadow.png		\
