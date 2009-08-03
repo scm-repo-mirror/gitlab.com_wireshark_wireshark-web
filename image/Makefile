@@ -20,12 +20,6 @@ IMAGE_FILES=\
 	cacebox-middle.png	\
 	cacebox-top.png		\
 	cacelogo.gif		\
-	candygram.png		\
-	candygram113.png	\
-	candygram119.png	\
-	candygram150.png	\
-	candygram_fade100.png	\
-	candygram_fade150.png	\
 	cat-powered.gif		\
 	cg_fade_bg.png		\
 	clear.png		\
