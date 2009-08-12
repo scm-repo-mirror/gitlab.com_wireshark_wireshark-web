@@ -22,7 +22,7 @@ SCRIPTS=\
 
 
 # Requires GNU make
-CUR_WIN32_VERSION=$(shell ../include/cur-version win32)
+CUR_WIN32_VERSION=$(shell ../include/cur-version)
 
 downloads.js: downloads.wml ../include/versions.wml
 news.js: news.wml ../make-news.py
