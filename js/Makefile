@@ -22,7 +22,7 @@ SCRIPTS=\
 
 
 # Requires GNU make
-CUR_WIN32_VERSION=$(shell ../include/cur-version)
+CUR_VERSION=$(shell ../include/cur-version)
 
 downloads.js: downloads.wml ../include/versions.wml
 news.js: news.wml ../make-news.py
@@ -33,6 +33,6 @@ stage-build: all
 	@ for script in $(SCRIPTS) ; do \
 		./jsmin.py < $$script > $(STAGING_DEST)/$$script ; \
 	done
-	rm -f $(STAGING_DEST)/downloads-$(CUR_WIN32_VERSION).js
+	rm -f $(STAGING_DEST)/downloads-$(CUR_VERSION).js
 	cp $(STAGING_DEST)/downloads.js \
-		$(STAGING_DEST)/downloads-$(CUR_WIN32_VERSION).js
+		$(STAGING_DEST)/downloads-$(CUR_VERSION).js
