@@ -41,14 +41,53 @@ var dl_tree = {
     }
   },
 
+  'oldstable_rel': {
+    'name': 'Old Stable Release (<wireshark:oldstable-version>)',
+    'add_prefix': true,
+    'tbcontent': {
+      'win32': {
+        'name': 'Windows Installer (32-bit)',
+        'url': '/win32/wireshark-win32-<wireshark:stable-version>.exe'
+      },
+//      'win64': {
+//        'name': 'Windows Installer (64-bit)',
+//        'url': '/win64/wireshark-win64-<wireshark:stable-version>.exe'
+//      },
+      'win32u3p': {
+        'name': 'Windows U3 (32-bit)',
+        'url': '/win32/wireshark-<wireshark:oldstable-version>.u3p'
+      },
+      'win32papps': {
+        'name': 'Windows PortableApps (32-bit)',
+        'url': '/win32/WiresharkPortable-<wireshark:oldstable-version>.paf.exe'
+      },
+      'macintel': {
+        'name': 'OS X 10.5 (Leopard) Intel .dmg',
+        'url': '/osx/Wireshark <wireshark:oldstable-version> Intel.dmg'
+      },
+      'macppc': {
+        'name': 'OS X 10.5 (Leopard) PPC .dmg',
+        'url': '/osx/Wireshark <wireshark:oldstable-version> PPC.dmg'
+      },
+      'source': {
+        'name': 'Source Code',
+        'url': '/src/wireshark-<wireshark:oldstable-version>.tar.bz2'
+      }
+    }
+  },
+
   'development_rel': {
     'name':   'Development Release (<wireshark:development-version>)',
     'add_prefix': true,
     'tbcontent': {
       'win32': {
-        'name': 'Windows Installer',
+        'name': 'Windows Installer (32-bit)',
         'url': '/win32/wireshark-win32-<wireshark:development-version>.exe'
       },
+//      'win64': {
+//        'name': 'Windows Installer (64-bit',
+//        'url': '/win32/wireshark-win64-<wireshark:development-version>.exe'
+//      },
       'win32u3p': {
         'name': 'Windows U3',
         'url': '/win32/wireshark-<wireshark:development-version>.u3p'
