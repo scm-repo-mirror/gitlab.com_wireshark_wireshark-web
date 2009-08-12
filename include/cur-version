@@ -13,6 +13,7 @@ inc_dir = os.path.dirname(sys.argv[0])
 vwf = open(os.path.join(inc_dir, 'versions.wml'), 'r')
 
 stable_ver = None
+oldstable_ver = None
 development_ver = None
 last_line = ''
 for line in vwf.readlines():
