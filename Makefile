@@ -71,7 +71,8 @@ $(PAGES): include/pageparts.wml
 about.html: authors.txt getauthors.py
 faq.html: fetch_faq
 index.html index-new.html news.rss include/pageparts.wml: make-news.py news
-index.html index-new.html download.html include/pageparts.wml wireshark-pad.xml dl404.html: include/versions.wml
+index.html index-new.html include/pageparts.wml wireshark-pad.xml: include/versions.wml
+download.html dl404.html: include/versions.wml include/cur-version
 
 EXTRA_FILES=\
 	favicon.ico	\
