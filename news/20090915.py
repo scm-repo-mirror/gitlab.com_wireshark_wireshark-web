@@ -47,12 +47,8 @@ For a complete list of changes, please refer to the
 
 <p>
 The packet list internals are being rewritten to be much more efficient.
-Support for Python scripting has been added.
-</p>
-
-<p>
-For a complete list of changes, please refer to the
-<a href="../docs/relnotes/wireshark-1.0.9.html">1.0.9 release notes</a>.
+Support for <a href="http://wiki.wireshark.org/Python">Python scripting</a>
+has been added. 
 </p>
 
 <p>
