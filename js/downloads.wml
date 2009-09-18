@@ -284,9 +284,9 @@ function fill_dl_box() {
     var autoHeight = jQuery.browser.safari ? false : true;
 
     if (document.location.hash == "#development_release") {
-        activate_header = 1;
-    } else if (document.location.hash == "#documentation") {
         activate_header = 2;
+    } else if (document.location.hash == "#documentation") {
+        activate_header = 3;
     }
 
     $.each(dl_tree, function(acc_key, acc_val){
