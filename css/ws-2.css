@@ -160,19 +160,26 @@ img {
 {
     background-image: url(../image/nav.bg.png);
     background-repeat: repeat-x;
-    height:23px;
-    padding:8px 17px 0;
-    margin:0 0 11px;
+    height:31px;
+    padding: 0 5px 0 17px;
+    margin: 0 0 11px 0;
 }
 
 #nav li
 {
-    list-style:none;
-    margin:0 1.8em 0 0;
-    display:inline;
+    list-style: none;
+    margin: 0 1.8em 0 0;
+    padding-top: 8px;
+    display: inline;
     font-size: 16px;
-    font-weight:bold;
+    font-weight: bold;
     padding-bottom: 2px;
+}
+
+#nav li#searchbox {
+    margin: 0 5px 0 0;
+    padding-top: 4px;
+    float: right;
 }
 
 #nav li#local-end {
@@ -640,11 +647,6 @@ table.shaded caption {
 
 tr.hilite td {
     background-color: #ffff9f;
-}
-
-#searchbox {
-    float:  right;
-    margin: 4px 8px 0 0;
 }
 
 #searchbox form {

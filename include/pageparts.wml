@@ -13,8 +13,6 @@
 
 <define-tag wireshark:search-box>
 <!-- Search box -->
-<div id="searchbox">
-
 <form action="http://www.google.com/cse" id="cse-search-box">
   <div>
     <input type="hidden" name="cx" value="partner-pub-8797272874272241:rr0bun-xdwz" />
@@ -23,9 +21,8 @@
     <input type="submit" name="sa" value="Search" />
   </div>
 </form>
+<!-- Search box ends -->
 <script type="text/javascript" src="/cse-search-box.js"></script>
-
-</div>
 </define-tag>;;;wireshark:search-box>
 
 <define-tag wireshark:page-header>
@@ -73,8 +70,6 @@
 
   <!-- BANNER -->
   <div id="banner">
-
-<wireshark:search-box>
 
     <div id="logo">
       <a href="/"><img src="/image/clear.png" width="330" height="91" alt="Wireshark Home" title="Wireshark Home" /></a>
@@ -130,6 +125,10 @@
         <li><a class="dark_blue" href="http://www.cacetech.com/products/sharknet.html">SharkNet Support</a></li>
         <li><a class="dark_blue" href="http://www.wiresharku.com/">Wireshark University</a></li>
       </ul>
+    </li>
+
+    <li id="searchbox">
+      <wireshark:search-box>
     </li>
 
   </ul>
