@@ -2,29 +2,35 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>mergecap - The Wireshark Network Analyzer 1.1.2</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>mergecap - The Wireshark Network Analyzer 1.3.1</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
 
-<p><a name="__index__"></a></p>
+
 <!-- INDEX BEGIN -->
+<div name="index">
+<p><a name="__index__"></a></p>
 <!--
 
 <ul>
 
 	<li><a href="#name">NAME</a></li>
-	<li><a href="#synopsys">SYNOPSYS</a></li>
+	<li><a href="#synopsis">SYNOPSIS</a></li>
 	<li><a href="#description">DESCRIPTION</a></li>
 	<li><a href="#options">OPTIONS</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
 	<li><a href="#notes">NOTES</a></li>
 	<li><a href="#authors">AUTHORS</a></li>
 </ul>
+
 -->
+
+
+</div>
 <!-- INDEX END -->
 
 <p>
@@ -34,7 +40,7 @@
 <p>
 </p>
 <hr />
-<h1><a name="synopsys">SYNOPSYS</a></h1>
+<h1><a name="synopsis">SYNOPSIS</a></h1>
 <p><strong>mergecap</strong>
 [&nbsp;<strong>-a</strong>&nbsp;]
 [&nbsp;<strong>-F</strong>&nbsp;&lt;<em>file&nbsp;format</em>&gt;&nbsp;]
@@ -53,8 +59,8 @@
 a single output file specified by the <strong>-w</strong> argument.  <strong>Mergecap</strong> knows
 how to read <strong>libpcap</strong> capture files, including those of <strong>tcpdump</strong>,
 <strong>Wireshark</strong>, and other tools that write captures in that format.</p>
-<p>By default, it writes the capture file in <strong>libpcap</strong> format, and writes
-all of the packets in both input capture files to the output file.</p>
+<p>By default, <strong>Mergecap</strong> writes the capture file in <strong>libpcap</strong> format, and writes
+all of the packets from the input capture files to the output file.</p>
 <p><strong>Mergecap</strong> is able to detect, read and write the same capture files that 
 are supported by <strong>Wireshark</strong>.
 The input files don't need a specific filename extension; the file 
@@ -74,7 +80,7 @@ chronological order.  When the <strong>-a</strong> flag is specified, packets ar
 copied directly from each input file to the output file, independent of
 each frame's timestamp.</p>
 <p>The output file frame encapsulation type is set to the type of the input
-files, if all input files have the same type.  If not all of the input
+files if all input files have the same type.  If not all of the input
 files have the same frame encapsulation type, the output file type is
 set to WTAP_ENCAP_PER_PACKET.  Note that some capture file formats, most
 notably <strong>libpcap</strong>, do not currently support WTAP_ENCAP_PER_PACKET.
@@ -84,35 +90,30 @@ This combination will cause the output file creation to fail.</p>
 <hr />
 <h1><a name="options">OPTIONS</a></h1>
 <dl>
-<dt><strong><a name="item__2da">-a</a></strong>
+<dt><strong><a name="a" class="item">-a</a></strong></dt>
 
 <dd>
 <p>Causes the frame timestamps to be ignored, writing all packets from the
 first input file followed by all packets from the second input file.  By
 default, when <strong>-a</strong> is not specified, the contents of the input files
 are merged in chronological order based on each frame's timestamp.</p>
-</dd>
-<dd>
 <p>Note: when merging, <strong>mergecap</strong> assumes that packets within a capture
 file are already in chronological order.</p>
 </dd>
-</li>
-<dt><strong><a name="item__2df__3cfile_format_3e">-F  &lt;file format&gt;</a></strong>
+<dt><strong><a name="f_file_format" class="item">-F  &lt;file format&gt;</a></strong></dt>
 
 <dd>
 <p>Sets the file format of the output capture file. <strong>Mergecap</strong> can write 
-the file in several formats, <strong>mergecap -F</strong> provides a list of the 
+the file in several formats; <strong>mergecap -F</strong> provides a list of the 
 available output formats. The default is to use the file format of the 
 first input file.</p>
 </dd>
-</li>
-<dt><strong><a name="item__2dh">-h</a></strong>
+<dt><strong><a name="h" class="item">-h</a></strong></dt>
 
 <dd>
 <p>Prints the version and options and exits.</p>
 </dd>
-</li>
-<dt><strong><a name="item__2ds__3csnaplen_3e">-s  &lt;snaplen&gt;</a></strong>
+<dt><strong><a name="s_snaplen" class="item">-s  &lt;snaplen&gt;</a></strong></dt>
 
 <dd>
 <p>Sets the snapshot length to use when writing the data.
@@ -126,21 +127,18 @@ appear to reject Ethernet frames larger than the standard Ethernet MTU,
 making them incapable of handling gigabit Ethernet captures if jumbo
 frames were used).</p>
 </dd>
-</li>
-<dt><strong><a name="item__2dv">-v</a></strong>
+<dt><strong><a name="v" class="item">-v</a></strong></dt>
 
 <dd>
 <p>Causes <strong>mergecap</strong> to print a number of messages while it's working.</p>
 </dd>
-</li>
-<dt><strong><a name="item__2dw__3coutfile_3e_7c_2d">-w  &lt;outfile&gt;|-</a></strong>
+<dt><strong><a name="w_outfile" class="item">-w  &lt;outfile&gt;|-</a></strong></dt>
 
 <dd>
 <p>Sets the output filename. If the name is '<strong>-</strong>', stdout will be used.
 This setting is mandatory.</p>
 </dd>
-</li>
-<dt><strong><a name="item__2dt__3cencapsulation_type_3e">-T  &lt;encapsulation type&gt;</a></strong>
+<dt><strong><a name="t_encapsulation_type" class="item">-T  &lt;encapsulation type&gt;</a></strong></dt>
 
 <dd>
 <p>Sets the packet encapsulation type of the output capture file.
@@ -148,8 +146,6 @@ If the <strong>-T</strong> flag is used to specify a frame encapsulation type, t
 encapsulation type of the output capture file will be forced to the
 specified type, rather than being the type appropriate to the
 encapsulation type of the input capture files.</p>
-</dd>
-<dd>
 <p>Note that this merely
 forces the encapsulation type of the output file to be the specified
 type; the packet headers of the packets will not be translated from the
@@ -158,14 +154,13 @@ encapsulation type (for example, it will not translate an Ethernet
 capture to an FDDI capture if an Ethernet capture is read and '<strong>-T
 fddi</strong>' is specified).</p>
 </dd>
-</li>
 </dl>
 <p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p>tcpdump(8), pcap(3), wireshark(1), tshark(1), dumpcap(1), editcap(1),
-<code>text2pcap(1)</code></p>
+<p><code>tcpdump(8)</code>, <code>pcap(3)</code>, <code>wireshark(1)</code>, <code>tshark(1)</code>, <code>dumpcap(1)</code>, <code>editcap(1)</code>,
+text2pcap(1)</p>
 <p>
 </p>
 <hr />

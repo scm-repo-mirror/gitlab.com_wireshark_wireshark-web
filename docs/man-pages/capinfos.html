@@ -2,29 +2,35 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>capinfos - The Wireshark Network Analyzer 1.1.2</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>capinfos - The Wireshark Network Analyzer 1.3.1</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
 
-<p><a name="__index__"></a></p>
+
 <!-- INDEX BEGIN -->
+<div name="index">
+<p><a name="__index__"></a></p>
 <!--
 
 <ul>
 
 	<li><a href="#name">NAME</a></li>
-	<li><a href="#synopsys">SYNOPSYS</a></li>
+	<li><a href="#synopsis">SYNOPSIS</a></li>
 	<li><a href="#description">DESCRIPTION</a></li>
 	<li><a href="#options">OPTIONS</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
 	<li><a href="#notes">NOTES</a></li>
 	<li><a href="#authors">AUTHORS</a></li>
 </ul>
+
 -->
+
+
+</div>
 <!-- INDEX END -->
 
 <p>
@@ -34,7 +40,7 @@
 <p>
 </p>
 <hr />
-<h1><a name="synopsys">SYNOPSYS</a></h1>
+<h1><a name="synopsis">SYNOPSIS</a></h1>
 <p><strong>capinfos</strong>
 [&nbsp;<strong>-t</strong>&nbsp;]
 [&nbsp;<strong>-E</strong>&nbsp;]
@@ -73,32 +79,28 @@ the same way <strong>Capinfos</strong> handles this.</p>
 <hr />
 <h1><a name="options">OPTIONS</a></h1>
 <dl>
-<dt><strong><a name="item__2dt">-t</a></strong>
+<dt><strong><a name="t" class="item">-t</a></strong></dt>
 
 <dd>
 <p>Displays the capture type of the capture file.</p>
 </dd>
-</li>
-<dt><strong><a name="item__2de">-E</a></strong>
+<dt><strong><a name="e" class="item">-E</a></strong></dt>
 
 <dd>
 <p>Displays the per-file encapsulation of the capture file.</p>
 </dd>
-</li>
-<dt><strong><a name="item__2dc">-c</a></strong>
+<dt><strong><a name="c" class="item">-c</a></strong></dt>
 
 <dd>
 <p>Counts the number of packets in the capture file.</p>
 </dd>
-</li>
-<dt><strong><a name="item__2ds">-s</a></strong>
+<dt><strong><a name="s" class="item">-s</a></strong></dt>
 
 <dd>
 <p>Displays the size of the file, in bytes.  This reports
 the size of the capture file itself.</p>
 </dd>
-</li>
-<dt><strong><a name="item__2dd">-d</a></strong>
+<dt><strong><a name="d" class="item">-d</a></strong></dt>
 
 <dd>
 <p>Displays the total length of all packets in the file, in
@@ -109,71 +111,62 @@ For example, if a packet was originally 1514 bytes and only
 were captured with a snaplen or other slicing option),
 <strong>Capinfos</strong> will consider the packet to have been 1514 bytes.</p>
 </dd>
-</li>
-<dt><strong><a name="item__2du">-u</a></strong>
+<dt><strong><a name="u" class="item">-u</a></strong></dt>
 
 <dd>
 <p>Displays the capture duration, in seconds.  This is the
 difference in time between the earliest packet seen and
 latest packet seen.</p>
 </dd>
-</li>
-<dt><strong><a name="item__2da">-a</a></strong>
+<dt><strong><a name="a" class="item">-a</a></strong></dt>
 
 <dd>
 <p>Displays the start time of the capture.  <strong>Capinfos</strong> considers
 the earliest timestamp seen to be the start time, so the
 first packet in the capture is not necessarily the earliest -
-if packets exist ``out-of-order'', time-wise, in the capture,
+if packets exist &quot;out-of-order&quot;, time-wise, in the capture,
 <strong>Capinfos</strong> detects this.</p>
 </dd>
-</li>
-<dt><strong><a name="item__2de">-e</a></strong>
+<dt><strong><a name="e" class="item">-e</a></strong></dt>
 
 <dd>
 <p>Displays the end time of the capture.  <strong>Capinfos</strong> considers
 the latest timestamp seen to be the end time, so the
 last packet in the capture is not necessarily the latest -
-if packets exist ``out-of-order'', time-wise, in the capture,
+if packets exist &quot;out-of-order&quot;, time-wise, in the capture,
 <strong>Capinfos</strong> detects this.</p>
 </dd>
-</li>
-<dt><strong><a name="item__2dy">-y</a></strong>
+<dt><strong><a name="y" class="item">-y</a></strong></dt>
 
 <dd>
-<p>Displays the average data rate, in bytes</p>
+<p>Displays the average data rate, in bytes/sec</p>
 </dd>
-</li>
-<dt><strong><a name="item__2di">-i</a></strong>
+<dt><strong><a name="i" class="item">-i</a></strong></dt>
 
 <dd>
-<p>Displays the average data rate, in bits</p>
+<p>Displays the average data rate, in bits/sec</p>
 </dd>
-</li>
-<dt><strong><a name="item__2dz">-z</a></strong>
+<dt><strong><a name="z" class="item">-z</a></strong></dt>
 
 <dd>
 <p>displays the average packet size, in bytes</p>
 </dd>
-</li>
-<dt><strong><a name="item__2dx">-x</a></strong>
+<dt><strong><a name="x" class="item">-x</a></strong></dt>
 
 <dd>
-<p>displays the average packet rate, in packets</p>
+<p>displays the average packet rate, in packets/sec</p>
 </dd>
-</li>
-<dt><strong><a name="item__2dh">-h</a></strong>
+<dt><strong><a name="h" class="item">-h</a></strong></dt>
 
 <dd>
 <p>Prints the help listing and exits.</p>
 </dd>
-</li>
 </dl>
 <p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p>tcpdump(8), pcap(3), wireshark(1)&gt;, mergecap(1), editcap(1), tshark(1),
+<p><code>tcpdump(8)</code>, <code>pcap(3)</code>, <code>wireshark(1)</code>, <code>mergecap(1)</code>, <code>editcap(1)</code>, <code>tshark(1)</code>,
 <code>dumpcap(1)</code></p>
 <p>
 </p>
