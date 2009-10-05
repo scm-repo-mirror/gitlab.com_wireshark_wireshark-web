@@ -12,9 +12,8 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/js
 SCRIPTS=\
 	common.js			\
 	downloads.js			\
-	jquery-1.2.6.min.js		\
-	jquery-ui-core+tabs+accordion-1.6r4.js	\
-	jquery-ui-core+tabs-1.6r4.js	\
+	jquery-1.3.2.min.js		\
+	jquery-ui-1.7.2.custom.min.js	\
 	jquery.pngFix.js 		\
 	news.js				\
         jquery.hoverIntent.minified.js  \

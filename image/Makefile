@@ -4,27 +4,40 @@ IMAGE_FILES=\
 	160x600.gif		\
 	468x60.gif		\
 	728x90.gif		\
-	BOSSIElogo.png		\
+	AirPcap_device.png	\
+	arrows-ffffff.png	\
 	banner.png		\
+	BOSSIElogo.png		\
 	bossie_logo_08.png	\
+	btn_demo.gif		\
+	btn_learn.gif		\
+	btn_search.png		\
 	cace-icon-72.png	\
 	cace-logo-72.png	\
-	cace-pilot-icon-72.png	\
 	cace-pilot-2.0.png	\
 	cace-pilot-2.1.png	\
-	cacebox.png		\
+	cace-pilot-icon-72.png	\
 	cacebox-bottom.png	\
 	cacebox-middle.png	\
 	cacebox-top.png		\
+	cacebox.png		\
 	cacelogo.gif		\
+	CACE_PILOT_screen.png	\
+	CACE_PILOT_screen2.png	\
 	cat-powered.gif		\
 	cg_fade_bg.png		\
 	clear.png		\
+	clip.png		\
+	cols_2_1_end.png	\
+	cols_2_1_repeat.png	\
+	cols_thirds_end.png	\
+	cols_thirds_repeat.png	\
+	col_third_break.png	\
 	dlarrow.png		\
-	download.bg.png		\
 	download-bottom.png	\
 	download-middle.png	\
 	download-top.png	\
+	download.bg.png		\
 	fc_award2.jpg 		\
 	feed16.png		\
 	fp-download-bg.png	\
@@ -33,26 +46,52 @@ IMAGE_FILES=\
 	fp-wifi-pilot-bg.png	\
 	front_screen.png	\
 	front_screen_full.png	\
+	header.png		\
 	help.bg.on.png		\
 	help.bottom.png		\
 	help.top.png		\
+	h_aboutwireshark.png	\
+	h_devdocs.png		\
+	h_download.png		\
+	h_enhancements.png	\
+	h_faq.png		\
+	h_getinvolved.png	\
+	h_latestrelease.png	\
+	h_mailinglist.png	\
+	h_moreresoures.png	\
+	h_newsandevents.png	\
+	h_onlinetools.png	\
+	h_thirdparty.png	\
+	h_userdocs.png		\
+	h_videos.png		\
+	h_wiresharkblog.png	\
+	icons.png		\
 	icon_comment_good.gif	\
-        info.png                \
 	im-in-ur-servr-sniffin-ur-paketz.jpg \
 	LCU_logo_72x72.png	\
 	left_menu_sep.png	\
 	logo_banner_bg.png	\
+	mag_glass.png		\
 	nav.bg.png		\
+	nav_1.png		\
+	nav_1_separator.png	\
+	nav_2.png		\
+	nav_icon_back.png	\
+	nav_icon_left.png	\
+	nav_icon_right.png	\
+	pin.png			\
 	practical-analysis-thumbnail.png \
 	rrect-bottom.png	\
 	rrect-top.png		\
+	rss.gif			\
 	shadow.png		\
+	sharkfest-09-72.png	\
 	sharkfest08.banner.jpg	\
 	sharkfest08.sm.gif	\
 	sharkfest08.sm.png	\
 	sharkfest09.png		\
-	sharkfest-09-72.png	\
 	sharknet-72.png		\
+	slogan.png		\
 	snapfiles_freedlbut.gif	\
 	softpedia_award.gif	\
 	softpedia_award_2.gif	\
@@ -62,9 +101,13 @@ IMAGE_FILES=\
 	stripes.png		\
 	stripes_blue.png	\
 	top_navbar_bg.png	\
-        video.png               \
-        wifi-pilot-logo-120x45.png \
+	turbocap_card.png	\
+	video1.png		\
+	video2.png		\
+	video_MissingDownload_264.png	\
+	video_MissingDownload_90.png	\
 	wireshark-toolkit-thumbnail.jpg \
+	wireshark.png		\
 	wsbadge30.png		\
 	wsbadge64.png		\
 	wsbadgebug64.png	\
@@ -80,6 +123,9 @@ IMAGE_FILES=\
 	wslogowhite100.png	\
 	wsu-logo-black-72.png	\
 	wsu_180x68.png		\
+        info.png                \
+        video.png               \
+        wifi-pilot-logo-120x45.png \
 
 all:
 	@ echo Nothing to be done for all.

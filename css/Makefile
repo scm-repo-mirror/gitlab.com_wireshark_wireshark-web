@@ -3,7 +3,8 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/css
 CSS_FILES=\
 	aistyle.css	\
 	jqui		\
-	print-2.css	\
+	print.css	\
+	superfish.css	\
 	ws-1.css	\
 	ws-2.css	\
 
