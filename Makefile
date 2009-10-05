@@ -42,6 +42,15 @@ SUBDIRS=\
 	university	\
 	docs/dfref	\
 
+
+SUBDIRS=\
+	ads		\
+	css		\
+	image		\
+	js		\
+	templates	\
+
+
 RSYNC_DIRS=\
 	docroot		\
 	templates	\
