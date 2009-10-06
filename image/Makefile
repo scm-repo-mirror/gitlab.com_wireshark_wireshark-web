@@ -34,10 +34,6 @@ IMAGE_FILES=\
 	cols_thirds_repeat.png	\
 	col_third_break.png	\
 	dlarrow.png		\
-	download-bottom.png	\
-	download-middle.png	\
-	download-top.png	\
-	download.bg.png		\
 	fc_award2.jpg 		\
 	feed16.png		\
 	fp-download-bg.png	\
