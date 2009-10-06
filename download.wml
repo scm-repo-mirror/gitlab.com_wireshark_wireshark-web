@@ -2,16 +2,11 @@
 #include "versions.wml"
 <wireshark:page-header
   page-title="Download"
-  style-screen-urls="/css/jqui/ui.all.css"
+  style-screen-urls="/css/jqui/jquery-ui-1.7.2.custom.css"
 >
 <wireshark:top-navbar>
 
-<script type="text/javascript" src="/mirrors.js"></script>
-<script type="text/javascript" src="/js/downloads-<include command="include/cur-version">.js"></script>
-
-<wireshark:left-column>
-
-<wireshark:right-column-start>
+<wireshark:main-start>
 
   <h1>Get Wireshark</h1>
 
@@ -246,8 +241,10 @@ in order to run.
   <!-- RIGHT COLUMN ENDS -->
 
 
-<protect>
+<script type="text/javascript" src="/mirrors.js"></script>
+<script type="text/javascript" src="/js/downloads-<include command="include/cur-version">.js"></script>
 <script type="text/javascript" src="js/jquery-ui-1.7.2.all.min.js"></script>
+<protect>
 <script type="text/javascript">
 $(document).ready(function(){
   fill_dl_box();
