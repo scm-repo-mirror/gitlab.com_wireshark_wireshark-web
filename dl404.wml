@@ -96,14 +96,16 @@ If you're looking for an automated build, an older release, or another file, try
 
 </div>
 
-<script type="text/javascript" src="/js/jquery.hoverIntent.minified.js"></script>
-<script type="text/javascript" src="/js/superfish.js"></script>
+<script type="text/javascript" src="/mirrors.js"></script>
+<script type="text/javascript" src="/js/downloads-1.2.2-1.0.9-1.3.0.js"></script>
+<script type="text/javascript" src="js/jquery-ui-1.7.2.all.min.js"></script>
 
 <script type="text/javascript">
-  // initialise plugins
-  jQuery(function(){
-    jQuery('ul.sf-menu').superfish({ delay: 500 });
-  });
+jQuery(document).ready(function(){
+  fill_dl_box();
+  fill_dl_mirrors();
+});
+
 </script>
 </body>
 </html>
