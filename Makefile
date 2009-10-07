@@ -46,6 +46,7 @@ SUBDIRS=\
 SUBDIRS=\
 	ads		\
 	css		\
+	docs		\
 	image		\
 	js		\
 	lists		\
