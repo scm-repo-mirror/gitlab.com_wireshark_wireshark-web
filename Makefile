@@ -48,6 +48,7 @@ SUBDIRS=\
 	css		\
 	image		\
 	js		\
+	lists		\
 	templates	\
 
 
