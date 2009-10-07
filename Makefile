@@ -50,6 +50,7 @@ SUBDIRS=\
 	js		\
 	lists		\
 	templates	\
+	tools		\
 
 
 RSYNC_DIRS=\
