@@ -5,6 +5,7 @@ IMAGE_FILES=\
 	468x60.gif		\
 	728x90.gif		\
 	AirPcap_device.png	\
+	announcement.png	\
 	arrows-ffffff.png	\
 	banner.png		\
 	BOSSIElogo.png		\
@@ -33,7 +34,9 @@ IMAGE_FILES=\
 	cols_thirds_end.png	\
 	cols_thirds_repeat.png	\
 	col_third_break.png	\
+	default.png		\
 	dlarrow.png		\
+	entertainment.png	\
 	fc_award2.jpg 		\
 	feed16.png		\
 	fp-download-bg.png	\
@@ -64,6 +67,9 @@ IMAGE_FILES=\
 	icons.png		\
 	icon_comment_good.gif	\
 	im-in-ur-servr-sniffin-ur-paketz.jpg \
+	info.png		\
+	infrastructure.png	\
+	investigate.png		\
 	LCU_logo_72x72.png	\
 	left_menu_sep.png	\
 	logo_banner_bg.png	\
@@ -77,6 +83,7 @@ IMAGE_FILES=\
 	nav_icon_right.png	\
 	pin.png			\
 	practical-analysis-thumbnail.png \
+	protocols.png		\
 	rrect-bottom.png	\
 	rrect-top.png		\
 	rss.gif			\
@@ -96,8 +103,11 @@ IMAGE_FILES=\
 	softpedia_award_5.gif	\
 	stripes.png		\
 	stripes_blue.png	\
+	tip.png			\
+	tools.png		\
 	top_navbar_bg.png	\
 	turbocap_card.png	\
+	video.png		\
 	video1.png		\
 	video2.png		\
 	video_MissingDownload_264.png	\
