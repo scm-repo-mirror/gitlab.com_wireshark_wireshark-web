@@ -43,17 +43,6 @@ SUBDIRS=\
 	docs/dfref	\
 
 
-SUBDIRS=\
-	ads		\
-	css		\
-	docs		\
-	image		\
-	js		\
-	lists		\
-	templates	\
-	tools		\
-
-
 RSYNC_DIRS=\
 	docroot		\
 	templates	\
