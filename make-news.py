@@ -122,10 +122,7 @@ def print_article(art_file, out_type='ain'):
 %(article)s
 </p>
 
-</div>
-
-</div>
-  <!-- RIGHT COLUMN ENDS -->
+<wireshark:right-column-end>
 
 <wireshark:page-footer>\
 '''     % parts
