@@ -132,10 +132,8 @@ field_section_end = '''
 </div>
 '''
 proto_page_footer = '''
-</div>
 
-</div>
-  <!-- RIGHT COLUMN ENDS -->
+<wireshark:right-column-end>
 
 <wireshark:page-footer>
 '''
