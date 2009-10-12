@@ -206,8 +206,7 @@
     </div>
   </div>
   
-<if <var-exists no-break />
-  <return />
+<ifneq <get-var no-break /> "true"
   <div class="break"></div>
 />
 <restore no-break>
