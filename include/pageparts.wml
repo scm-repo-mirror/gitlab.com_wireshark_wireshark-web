@@ -9,8 +9,6 @@
 ;;; http://hsivonen.iki.fi/doctype/
 ;;; http://www.w3.org/QA/2002/04/valid-dtd-list.html
 
-<define-tag wireshark:dollar>$</define-tag>;;; Kludge to get around IPP parsing.
-
 <define-tag wireshark:search-box>
 <!-- Search box -->
 <div id="searchBar">
@@ -183,6 +181,7 @@
 
 
 <define-tag wireshark:enhancements>
+<preserve no-break>
   <div class="module enhancements">
     <div class="heading"><span>Enhancements</span></div>
     <div class="content">
@@ -207,7 +206,11 @@
     </div>
   </div>
   
+<if <var-exists no-break />
+  <return />
   <div class="break"></div>
+/>
+<restore no-break>
 </define-tag>;;;wireshark:enhancements
 
 
