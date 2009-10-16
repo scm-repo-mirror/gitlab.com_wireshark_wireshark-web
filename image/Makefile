@@ -23,6 +23,7 @@ IMAGE_FILES=\
 	cacebox-top.png		\
 	cacebox.png		\
 	cacelogo.gif		\
+	CACELogo.png		\
 	CACE_PILOT_screen.png	\
 	CACE_PILOT_screen2.png	\
 	cat-powered.gif		\
