@@ -26,6 +26,7 @@ IMAGE_FILES=\
 	CACELogo.png		\
 	CACE_PILOT_screen.png	\
 	CACE_PILOT_screen2.png	\
+	CACE_PILOT_screens.gif	\
 	cat-powered.gif		\
 	cg_fade_bg.png		\
 	clear.png		\
