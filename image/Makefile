@@ -8,6 +8,7 @@ IMAGE_FILES=\
 	announcement.png	\
 	arrows-ffffff.png	\
 	banner.png		\
+	blank.gif		\
 	BOSSIElogo.png		\
 	bossie_logo_08.png	\
 	btn_demo.gif		\
