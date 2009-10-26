@@ -1,0 +1,109 @@
+#include "pageparts.wml"
+<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
+<set-var fileinfo=<get-file-properties <__file__>>>
+
+<define-tag wireshark:filedate>October 26, 2009</define-tag>
+<define-tag wireshark:startver>0.10.10</define-tag>
+<define-tag wireshark:endver>1.0.9</define-tag>
+<define-tag wireshark:fixver>1.0.10</define-tag>
+
+<wireshark:page-header page-title="<wireshark:docid />">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Summary</h1>
+
+<p>
+<b>Name:</b>Multiple vulnerabilities in Wireshark<super>&#174;</super> version
+<wireshark:startver /> to <wireshark:endver />
+</p>
+<p>
+<b>Docid:</b> <wireshark:docid />
+</p>
+<p>
+<b>Date:</b> <wireshark:filedate />
+</p>
+<p>
+<b>Versions affected:</b> <wireshark:startver /> up to and including
+<wireshark:endver />
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+Wireshark <wireshark:fixver /> fixes the following vulnerabilities:
+</p>
+
+<ul>
+
+<li>
+  The RADIUS dissector could crash.
+  <!-- Fixed in trunk: r28891 -->
+  <!-- Fixed in trunk-1.0: r30219 -->
+  <!-- Fixed in trunk-1.2: r29101 -->
+  (<ulink url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=3578">Bug
+  3578</ulink>)
+  <br>
+  Versions affected: 0.10.13 to 1.0.9, 1.2.0
+  <br>
+  <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-2560">CVE-2009-2560</ulink>
+
+<li>
+  The DCERPC/NT dissector could crash.
+  <!-- Fixed in trunk: r30208 -->
+  <!-- Fixed in trunk-1.2: r30658 -->
+  <br>
+  Versions affected: 0.10.10 1.0.9, 1.2.0 to 1.2.2
+  <br>
+  <!--
+    <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-????">CVE-2009-????</ulink>
+  -->
+
+
+</ul>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash remotely or by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark <wireshark:fixver /> or later.
+</p>
+
+<p>
+If are running Wireshark <wireshark:endver /> or earlier (including Ethereal)
+and cannot upgrade, you can work around each of the problems listed above by
+doing the following:
+</p>
+
+<ul class="item_list">
+
+  <li>Disable the affected dissectors:
+
+    <ul>
+
+      <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
+
+      <li>Make sure "RADIUS" and "DCERPC" are all un-checked.
+
+      <li>Click "Save", then click "OK".
+
+    </ul>
+
+</ul>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>
+
