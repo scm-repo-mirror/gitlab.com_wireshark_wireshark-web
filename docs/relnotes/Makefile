@@ -14,7 +14,7 @@ NOTES=$(wildcard wireshark-*.wml)
 
 PAGES=$(NOTES:.wml=.html) index.html
 
-index.html: .
+index.html: . list-relnotes
 
 $(PAGES): ../../include/pageparts.wml
 
