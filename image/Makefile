@@ -64,6 +64,7 @@ IMAGE_FILES=\
 	h_newsandevents.png	\
 	h_onlinetools.png	\
 	h_thirdparty.png	\
+	h_training.png		\
 	h_userdocs.png		\
 	h_videos.png		\
 	h_wiresharkblog.png	\
