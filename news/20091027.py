@@ -19,7 +19,8 @@ href="../security/wnpa-sec-2009-07.html">advisory</a> for details.
 </p>
 
 <p>
-Many other bugs have been fixed, including several memory leaks.
+This release includes WinPcap 4.1.1, which has full support for Windows 7. Many
+other bugs have been fixed, including several memory leaks.
 </p>
 
 <p>
