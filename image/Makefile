@@ -116,6 +116,8 @@ IMAGE_FILES=\
 	video2.png		\
 	video_MissingDownload_264.png	\
 	video_MissingDownload_90.png	\
+	video_SlowNetwork_264.png	\
+	video_SlowNetwork_90.png	\
 	video_SolvingMysteries_264.png	\
 	video_SolvingMysteries_90.png	\
 	wireshark-toolkit-thumbnail.jpg \
