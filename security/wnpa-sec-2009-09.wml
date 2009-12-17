@@ -87,30 +87,9 @@ someone to read a malformed packet trace file.
 <h2>Resolution</h2>
 
 <p>
-Upgrade to Wireshark <wireshark:fixver /> or later.
+Upgrade to Wireshark <wireshark:fixver /> or later. Due to the nature of the
+Daintree SNA vulnerability, there is no workaround.
 </p>
-
-<p>
-If are running Wireshark <wireshark:endver /> or earlier (including Ethereal)
-and cannot upgrade, you can work around each of the problems listed above by
-doing the following:
-</p>
-
-<ul class="item_list">
-
-  <li>Disable the affected dissectors:
-
-    <ul>
-
-      <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
-
-      <li>Make sure "RADIUS" and "DCERPC" are all un-checked.
-
-      <li>Click "Save", then click "OK".
-
-    </ul>
-
-</ul>
 
 
 <wireshark:right-column-end>
