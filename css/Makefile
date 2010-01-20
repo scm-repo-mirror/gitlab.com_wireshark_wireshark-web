@@ -5,8 +5,8 @@ CSS_FILES=\
 	jqui		\
 	print.css	\
 	superfish.css	\
-	ws-1.css	\
 	ws-2.css	\
+	ws-2010-01.css
 
 all:
 	@ echo Nothing to be done for all.
