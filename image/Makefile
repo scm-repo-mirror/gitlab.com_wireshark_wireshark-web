@@ -92,6 +92,7 @@ IMAGE_FILES=\
 	rrect-top.png		\
 	rss.gif			\
 	shadow.png		\
+	sharkfest10site-ad1.png	\
 	sharkfest-09-72.png	\
 	sharkfest08.banner.jpg	\
 	sharkfest08.sm.gif	\
