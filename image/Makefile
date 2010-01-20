@@ -114,6 +114,7 @@ IMAGE_FILES=\
 	video.png		\
 	video1.png		\
 	video2.png		\
+	video_DNS_balancer_90.png	\
 	video_MissingDownload_264.png	\
 	video_MissingDownload_90.png	\
 	video_SlowNetwork_264.png	\
