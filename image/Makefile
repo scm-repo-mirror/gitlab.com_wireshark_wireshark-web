@@ -92,12 +92,14 @@ IMAGE_FILES=\
 	rrect-top.png		\
 	rss.gif			\
 	shadow.png		\
-	sharkfest10site-ad1.png	\
+	shark_appliance.png	\
+	shark_appliance_kit.png	\
 	sharkfest-09-72.png	\
 	sharkfest08.banner.jpg	\
 	sharkfest08.sm.gif	\
 	sharkfest08.sm.png	\
 	sharkfest09.png		\
+	sharkfest10site-ad1.png	\
 	sharknet-72.png		\
 	slogan.png		\
 	snapfiles_freedlbut.gif	\
