@@ -42,27 +42,36 @@ Wireshark <wireshark:fixver /> fixes the following vulnerabilities:
 <ul>
 
 <li>
-  The RADIUS dissector could crash.
-  <!-- Fixed in trunk: r28891 -->
-  <!-- Fixed in trunk-1.0: r30219 -->
-  <!-- Fixed in trunk-1.2: r29101 -->
-  (<ulink url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=3578">Bug
-  3578</ulink>)
+  The SMB and SMB2 dissectors could crash.
+  <!-- Fixed in trunk: r31187 -->
+  <!-- Fixed in trunk-1.2: r31211 -->
+  <!-- Fixed in trunk-1.0: r31671 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4301">Bug
+  4301</a>)
   <br>
-  Versions affected: 0.10.13 to 1.0.9, 1.2.0
+  Versions affected: 0.9.0 to 1.0.10, 1.2.0 to 1.2.4
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-4377">CVE-2009-4377</a>
+  
+  The Infiniband dissector could crash on some platforms.
+  <!-- Fixed in trunk: r28839 -->
+  <!-- Fixed in trunk-1.2: r29099 -->
+  <!-- Fixed in trunk-1.0: r31671 -->
   <br>
-  <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-2560">CVE-2009-2560</ulink>
+  Versions affected: 1.0.6 to 1.0.10, 1.2.0
+  <br>
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-2563">CVE-2009-2563</a>
 
 <li>
-  The DCERPC/NT dissector could crash.
-  <!-- Fixed in trunk: r30208 -->
-  <!-- Fixed in trunk-1.0: r30715 -->
-  <!-- Fixed in trunk-1.2: r30658 -->
+  Babi discovered several buffer overflows in the LWRES dissector.
+  <!-- Fixed in trunk: r31524 -->
+  <!-- Fixed in trunk-1.2: r31596 -->
+  <!-- Fixed in trunk-1.0: r31671 -->
   <br>
-  Versions affected: 0.10.10 to 1.0.9, 1.2.0 to 1.2.2
+  Versions affected: 0.9.15 to 1.0.10, 1.2.0 to 1.2.5
+  <!--
   <br>
-  <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-3550">CVE-2009-3550</ulink>
-
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-????">CVE-2010-????</>
+  -->
 
 </ul>
 
