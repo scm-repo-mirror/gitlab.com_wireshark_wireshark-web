@@ -74,6 +74,9 @@ IMAGE_FILES=\
 	info.png		\
 	infrastructure.png	\
 	investigate.png		\
+	ipv4.gif		\
+	ipv6.gif		\
+	ipv6_test_results.gif	\
 	LCU_logo_72x72.png	\
 	left_menu_sep.png	\
 	logo_banner_bg.png	\

@@ -12,6 +12,7 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/js
 SCRIPTS=\
 	common.js			\
 	downloads.js			\
+	ipv6wwwtest.js			\
 	jquery-1.3.2.min.js		\
 	jquery-ui-1.7.2.all.min.js	\
 	jquery.pngFix.js 		\
