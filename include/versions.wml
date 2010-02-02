@@ -45,7 +45,7 @@
 </define-tag>;;;wireshark:stable-relyear
 
 <define-tag wireshark:stable-relfulldate whitespace=delete>
-<include command="date -d <get-var stable_win32inst_date> +%B %-d, %Y">
+<include command="date -d <get-var stable_win32inst_date> '+%B %-d, %Y'">
 </define-tag>;;;wireshark:stable-relfulldate
 
 <define-tag wireshark:oldstable-relday whitespace=delete>
@@ -61,7 +61,7 @@
 </define-tag>;;;wireshark:oldstable-relyear
 
 <define-tag wireshark:oldstable-relfulldate whitespace=delete>
-<include command="date -d <get-var oldstable_win32inst_date> +%B %-d, %Y">
+<include command="date -d <get-var oldstable_win32inst_date> '+%B %-d, %Y'">
 </define-tag>;;;wireshark:oldstable-relfulldate
 
 <define-tag wireshark:development-relday whitespace=delete>
@@ -77,7 +77,7 @@
 </define-tag>;;;wireshark:development-relyear
 
 <define-tag wireshark:development-relfulldate whitespace=delete>
-<include command="date -d <get-var development_win32inst_date> +%B %-d, %Y">
+<include command="date -d <get-var development_win32inst_date> '+%B %-d, %Y'">
 </define-tag>;;;wireshark:development-relfulldate
 
 <define-tag wireshark:download-box>
