@@ -4,6 +4,9 @@
 
 <mp4h-output-radix 2>
 <set-var stable_win32inst_bytes=18457660>
+<set-var stable_win32inst_date=2010-01-27>
+<set-var oldstable_win32inst_date=2010-01-27>
+<set-var development_win32inst_date=2009-11-24>
 
 <define-tag wireshark:stable-version whitespace=delete>
 1.2.6
@@ -30,16 +33,52 @@
 </define-tag>;;;wireshark:stable-win32inst-mb
 
 <define-tag wireshark:stable-relday whitespace=delete>
-27
+<include command="date -d <get-var stable_win32inst_date> +%-d">
 </define-tag>;;;wireshark:stable-relday
 
 <define-tag wireshark:stable-relmonth whitespace=delete>
-1
+<include command="date -d <get-var stable_win32inst_date> +%-m">
 </define-tag>;;;wireshark:stable-relmonth
 
 <define-tag wireshark:stable-relyear whitespace=delete>
-2010
+<substring <get-var stable_win32inst_date 0 4> >
 </define-tag>;;;wireshark:stable-relyear
+
+<define-tag wireshark:stable-relfulldate whitespace=delete>
+<include command="date -d <get-var stable_win32inst_date> +%B %-d, %Y">
+</define-tag>;;;wireshark:stable-relfulldate
+
+<define-tag wireshark:oldstable-relday whitespace=delete>
+<include command="date -d <get-var oldstable_win32inst_date> +%-d">
+</define-tag>;;;wireshark:oldstable-relday
+
+<define-tag wireshark:oldstable-relmonth whitespace=delete>
+<include command="date -d <get-var oldstable_win32inst_date> +%-m">
+</define-tag>;;;wireshark:oldstable-relmonth
+
+<define-tag wireshark:oldstable-relyear whitespace=delete>
+<substring <get-var oldstable_win32inst_date 0 4> >
+</define-tag>;;;wireshark:oldstable-relyear
+
+<define-tag wireshark:oldstable-relfulldate whitespace=delete>
+<include command="date -d <get-var oldstable_win32inst_date> +%B %-d, %Y">
+</define-tag>;;;wireshark:oldstable-relfulldate
+
+<define-tag wireshark:development-relday whitespace=delete>
+<include command="date -d <get-var development_win32inst_date> +%-d">
+</define-tag>;;;wireshark:development-relday
+
+<define-tag wireshark:development-relmonth whitespace=delete>
+<include command="date -d <get-var development_win32inst_date> +%-m">
+</define-tag>;;;wireshark:development-relmonth
+
+<define-tag wireshark:development-relyear whitespace=delete>
+<substring <get-var development_win32inst_date 0 4> >
+</define-tag>;;;wireshark:development-relyear
+
+<define-tag wireshark:development-relfulldate whitespace=delete>
+<include command="date -d <get-var development_win32inst_date> +%B %-d, %Y">
+</define-tag>;;;wireshark:development-relfulldate
 
 <define-tag wireshark:download-box>
   <div id="dl_box">
@@ -192,6 +231,6 @@ document.write("<p><span class=\"loading\">Loading…</span></p>");
   </li>
 </ul>
 </noscript>
-  
+
   </div>
 </define-tag>;;; wireshark:download-box
