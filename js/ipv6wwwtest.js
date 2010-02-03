@@ -7,16 +7,18 @@ var __ipv6wwwtest_pageLoadTime;
 var __ipv6wwwtest_timeout = false;
 var __ipv6wwwtest_ipv4LoadTime = false;
 var __ipv6wwwtest_ipv6LoadTime = false;
-var __ipv6wwwtest_id = Math.floor(Math.random()*(2^31));
+var __ipv6wwwtest_ipv6and4LoadTime = false;
+var __ipv6wwwtest_id = Math.floor(Math.random()*Math.pow(2,31));
 
 function __ipv6wwwtest_startTest() {
 	__ipv6wwwtest_pageLoadTime = new Date();
 	document.getElementById("__ipv6wwwtest_ipv4Img").src = "http://ipv4" + __ipv6wwwtest_hostSuffix +"/ipv4.gif?site=" + __ipv6wwwtest_site + "&id=" + __ipv6wwwtest_id;
 	document.getElementById("__ipv6wwwtest_ipv6Img").src = "http://ipv6" + __ipv6wwwtest_hostSuffix +"/ipv6.gif?site=" + __ipv6wwwtest_site + "&id=" + __ipv6wwwtest_id;
+	document.getElementById("__ipv6wwwtest_ipv6and4Img").src = "http://wiki.wireshark.org/mm/ipv6and4.gif?site=" + __ipv6wwwtest_site + "&id=" + __ipv6wwwtest_id;
 }
 
 function __ipv6wwwtest_sendResults(stage) {
-	document.getElementById("__ipv6wwwtest_resultsImg").src = "/image/ipv6_test_results.gif?site=" + __ipv6wwwtest_site + "&id=" + __ipv6wwwtest_id + "&stage=" + stage + "&timeout=" + __ipv6wwwtest_timeoutMsec + "&stop_at_timeout=" + __ipv6wwwtest_stopAtTimeout + "&ipv4=" + __ipv6wwwtest_getLoadTime(__ipv6wwwtest_ipv4LoadTime) + "&ipv6=" + __ipv6wwwtest_getLoadTime(__ipv6wwwtest_ipv6LoadTime);
+	document.getElementById("__ipv6wwwtest_resultsImg").src = "/image/ipv6_test_results.gif?site=" + __ipv6wwwtest_site + "&id=" + __ipv6wwwtest_id + "&stage=" + stage + "&timeout=" + __ipv6wwwtest_timeoutMsec + "&stop_at_timeout=" + __ipv6wwwtest_stopAtTimeout + "&ipv4=" + __ipv6wwwtest_getLoadTime(__ipv6wwwtest_ipv4LoadTime) + "&ipv6=" + __ipv6wwwtest_getLoadTime(__ipv6wwwtest_ipv6LoadTime) + "&ipv6and4=" + __ipv6wwwtest_getLoadTime(__ipv6wwwtest_ipv6and4LoadTime);
 };
 
 function __ipv6wwwtest_getLoadTime(item) {
@@ -28,7 +30,7 @@ function __ipv6wwwtest_getLoadTime(item) {
 }
 
 function __ipv6wwwtest_checkFinished() {
-	if ( (! __ipv6wwwtest_ipv6LoadTime) || (! __ipv6wwwtest_ipv4LoadTime)) {
+	if ( (! __ipv6wwwtest_ipv6LoadTime) || (! __ipv6wwwtest_ipv4LoadTime) || (! __ipv6wwwtest_ipv6and4LoadTime)) {
 		if (!__ipv6wwwtest_timeout) {
 			__ipv6wwwtest_timeout = window.setTimeout('__ipv6wwwtest_sendFinalResults()',__ipv6wwwtest_timeoutMsec);
 		}
@@ -47,6 +49,7 @@ function __ipv6wwwtest_sendFinalResults() {
 	if (__ipv6wwwtest_stopAtTimeout) {
 		document.getElementById("__ipv6wwwtest_ipv4Img").src = "";
 		document.getElementById("__ipv6wwwtest_ipv6Img").src = "";
+		document.getElementById("__ipv6wwwtest_ipv6and4Img").src = "";
 	}
 }
 
