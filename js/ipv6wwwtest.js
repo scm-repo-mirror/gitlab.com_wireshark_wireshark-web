@@ -14,7 +14,7 @@ function __ipv6wwwtest_startTest() {
 	__ipv6wwwtest_pageLoadTime = new Date();
 	document.getElementById("__ipv6wwwtest_ipv4Img").src = "http://ipv4" + __ipv6wwwtest_hostSuffix +"/ipv4.gif?site=" + __ipv6wwwtest_site + "&id=" + __ipv6wwwtest_id;
 	document.getElementById("__ipv6wwwtest_ipv6Img").src = "http://ipv6" + __ipv6wwwtest_hostSuffix +"/ipv6.gif?site=" + __ipv6wwwtest_site + "&id=" + __ipv6wwwtest_id;
-	document.getElementById("__ipv6wwwtest_ipv6and4Img").src = "http://wiki.wireshark.org/mm/ipv6and4.gif?site=" + __ipv6wwwtest_site + "&id=" + __ipv6wwwtest_id;
+	document.getElementById("__ipv6wwwtest_ipv6and4Img").src = "http://wiki.wireshark.org/mm/image/ipv6and4.gif?site=" + __ipv6wwwtest_site + "&id=" + __ipv6wwwtest_id;
 }
 
 function __ipv6wwwtest_sendResults(stage) {
