@@ -74,6 +74,7 @@ faq.html: fetch_faq
 index.html index-new.html news.rss include/pageparts.wml: make-news.py news
 index.html index-new.html include/pageparts.wml wireshark-pad.xml: include/versions.wml
 download.html dl404.html: include/versions.wml include/cur-version
+index.html download.html: include/ipv6test.wml
 
 EXTRA_FILES=\
 	favicon.ico	\
