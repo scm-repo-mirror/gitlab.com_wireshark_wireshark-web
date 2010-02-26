@@ -1,5 +1,5 @@
 var __ipv6wwwtest_site = "wireshark.org";					// Textual description of your site, must be OK in a URL
-var __ipv6wwwtest_timeoutMsec = 7000;					// Timeout for 'final' result message in milliseconds
+var __ipv6wwwtest_timeoutMsec = 15000;					// Timeout for 'final' result message in milliseconds
 var __ipv6wwwtest_hostSuffix = ".wireshark.org/image";		// Suffix to go on the IMG hostnames
 var __ipv6wwwtest_stopAtTimeout = true;					// Whether to stop when the timeout is reached or not
 
