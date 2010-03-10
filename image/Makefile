@@ -97,7 +97,6 @@ IMAGE_FILES=\
 	shadow.png		\
 	shark_appliance.png	\
 	shark_appliance_kit.png	\
-	sharkfest09.png		\
 	sharkfest10site-ad1.png	\
 	sharkfest10site-ad2.png \
 	sharknet-72.png		\
