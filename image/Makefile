@@ -140,6 +140,8 @@ IMAGE_FILES=\
 	wslogowhite100.png	\
 	wsu-logo-black-72.png	\
 	wsu_180x68.png		\
+	wsu_logo_black_175.png	\
+	wsu_logo_blue_175.png	\
         info.png                \
         video.png               \
         wifi-pilot-logo-120x45.png \
