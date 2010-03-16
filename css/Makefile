@@ -6,7 +6,7 @@ CSS_FILES=\
 	print.css	\
 	superfish.css	\
 	ws-2.css	\
-	ws-2010-01.css
+	ws-201?-??.css
 
 all:
 	@ echo Nothing to be done for all.
