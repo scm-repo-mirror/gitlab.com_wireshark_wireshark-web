@@ -62,6 +62,7 @@ PAGES=\
 	google793ba3072197916a.html \
 	index.html		\
 	index-new.html		\
+	LiveSearchSiteAuth.xml	\
 	migration.html		\
 	mirror.html		\
 	news.rss		\
