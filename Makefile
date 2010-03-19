@@ -68,6 +68,7 @@ PAGES=\
 	news.rss		\
 	sitemap.xml.gz		\
 	wireshark-pad.xml	\
+	y_key_0c22289b6bee39f0.html \
 
 $(PAGES): include/pageparts.wml
 about.html: authors.txt getauthors.py
