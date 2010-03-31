@@ -145,10 +145,6 @@ var dl_tree = {
 var dl_arrow = '<img src="/image/dlarrow.png">';
 
 
-function rand_sort(a, b) {
-    return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
-}
-
 function weighted_random_location() {
   var rand_weight = 0;
   var cur_weight = 0;
@@ -269,6 +265,10 @@ function find_platform() {
     platform = navigator.platform.toLowerCase();
   }
 };
+
+function rand_sort(a, b) {
+    return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
+}
 
 function fill_dl_box() {
 
