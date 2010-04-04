@@ -4,6 +4,7 @@ CSS_FILES=\
 	aistyle.css	\
 	jqui		\
 	print.css	\
+	small.css	\
 	superfish.css	\
 	ws-2.css	\
 	ws-201?-??.css
