@@ -1,11 +1,16 @@
+WML=/usr/bin/wml
+
 STAGING_DEST=/web/staging.wireshark.org/docroot/css
+
+.SUFFIXES: .wml .css
+.wml.css: $(@@:.css=.wml)
+	@ echo making $@
+	@ rm -f $@
+	$(WML) $(WMLFLAGS) $*.wml > $*.css
 
 CSS_FILES=\
 	aistyle.css	\
 	jqui		\
-	print.css	\
-	small.css	\
-	superfish.css	\
 	ws-2.css	\
 	ws-201?-??.css
 
