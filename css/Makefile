@@ -15,8 +15,8 @@ CSS_FILES=\
 	ws-2010-01.css	\
 	ws-2010-03.css
 
-all:
-	@ echo Nothing to be done for all.
+all: $(CSS_FILES)
+	@ echo Ready.
 
 stage-build:
 	@ rsync -a $(CSS_FILES) $(STAGING_DEST)/
