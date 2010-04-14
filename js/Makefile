@@ -17,9 +17,10 @@ SCRIPTS=\
 	jquery-ui-1.7.2.all.min.js	\
 	jquery.pngFix.js 		\
 	news.js				\
-        jquery.hoverIntent.minified.js  \
-        superfish.js                    \
+	superfish+hoverintent.js
 
+superfish+hoverintent.js: jquery.hoverIntent.minified.js superfish.js
+	cat $^ > $@
 
 # Requires GNU make
 CUR_VERSION=$(shell ../include/cur-version)
