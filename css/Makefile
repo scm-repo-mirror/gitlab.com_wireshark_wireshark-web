@@ -18,6 +18,6 @@ CSS_FILES=\
 all: $(CSS_FILES)
 	@ echo Ready.
 
-stage-build:
+stage-build: all
 	@ rsync -a $(CSS_FILES) $(STAGING_DEST)/
 
