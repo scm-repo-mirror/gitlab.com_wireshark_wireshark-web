@@ -12,7 +12,8 @@ CSS_FILES=\
 	aistyle.css	\
 	jqui		\
 	ws-2.css	\
-	ws-201?-??.css
+	ws-2010-01.css	\
+	ws-2010-03.css
 
 all:
 	@ echo Nothing to be done for all.
