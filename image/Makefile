@@ -120,7 +120,7 @@ IMAGE_FILES=\
 	video_DNS_balancer_90.png	\
 	video_MissingDownload_264.png	\
 	video_MissingDownload_90.png	\
-	video_Slow_iSCSI_SAN_90		\
+	video_Slow_iSCSI_SAN_90.png	\
 	video_SlowNetwork_264.png	\
 	video_SlowNetwork_90.png	\
 	video_SolvingMysteries_264.png	\
