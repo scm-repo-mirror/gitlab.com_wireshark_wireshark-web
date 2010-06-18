@@ -1,6 +1,7 @@
 STAGING_DEST=/web/staging.wireshark.org/docroot/image
 
 IMAGE_FILES=\
+	10GbE_rocket.gif	\
 	160x600.gif		\
 	468x60.gif		\
 	728x90.gif		\
