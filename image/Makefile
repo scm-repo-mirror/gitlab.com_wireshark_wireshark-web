@@ -124,6 +124,7 @@ IMAGE_FILES=\
 	video_Slow_iSCSI_SAN_90.png	\
 	video_SlowNetwork_264.png	\
 	video_SlowNetwork_90.png	\
+	video_SlowWebServer_90.png	\
 	video_SolvingMysteries_264.png	\
 	video_SolvingMysteries_90.png	\
 	wireshark-toolkit-thumbnail.jpg \
