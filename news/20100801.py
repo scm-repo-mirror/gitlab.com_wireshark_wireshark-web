@@ -8,6 +8,6 @@ Wireshark is featured as the <a
 href="https://sourceforge.net/blog/potm-201008/">August 2010 SourceForge.net
 Project of the Month</a>!
 
-Many thanks to SourceForge for hosting various bits of the project over they years.
+Many thanks to SourceForge for hosting various bits of the project over the years.
 
 '''
