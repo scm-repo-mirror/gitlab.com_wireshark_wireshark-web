@@ -16,6 +16,12 @@ We are investigating the issue and will keep updating this news item as more
 information comes in. If you have any info, please <a
 href="http://www.cacetech.com/contact/">contact CACE Technologies</a>.
 
+<h4>Update 2:15 PDT</h4>
+<p>
+There are reports that you can kill "Wireshark Antivirus.exe" using the Windows task manager,
+then remove the trojan using standard malware removal tools.
+</p>
+
 <h4>If you are infected</h4>
 <p>
 Please look for the file <b>C:\Program Files\Wireshark Antivirus\Wireshark Antivirus.exe</b>.
