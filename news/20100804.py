@@ -5,7 +5,7 @@ headline = "\"Wireshark Antivirus\" Malware"
 article = '''\
 
 We have received reports about a piece of malware calling itself "Wireshark
-Antivirus". To be clear, both CACE Technologies and the Wireshark development
+Antivirus". To be clear, CACE Technologies and the Wireshark development
 team <b>does not and has never made antivirus software</b>. So far we don't have
 much information about this, other than that it tries to get you to buy some
 sort of antivirus software and renders parts of your computer unusable. 
