@@ -16,4 +16,12 @@ We are investigating the issue and will keep updating this news item as more
 information comes in. If you have any info, please <a
 href="http://www.cacetech.com/contact/">contact CACE Technologies</a>.
 
+<h4>If you are infected</h4>
+<p>
+Please look for the file <b>C:\Program Files\Wireshark Antivirus\Wireshark Antivirus.exe</b>.
+If this is present on your system, please submit it for analysis to a malware protection
+vendor such as
+<a href="https://www.microsoft.com/security/portal/Submission/Submit.aspx">Microsoft</a> or
+<a href="http://www.safer-networking.org/en/contact/detections.html">Spybot S&D</a>.
+
 '''
