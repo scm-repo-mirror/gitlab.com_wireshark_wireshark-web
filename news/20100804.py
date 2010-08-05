@@ -11,10 +11,12 @@ much information about this, other than that it tries to get you to buy some
 sort of antivirus software and renders parts of your computer unusable. 
 </p>
 
+<h4>Update August 5</h4>
 <p>
-We are investigating the issue and will keep updating this news item as more
-information comes in. If you have any info, please <a
-href="http://www.cacetech.com/contact/">contact CACE Technologies</a>.
+We have received reports from mutliple sources that the
+<a href="http://www.malwarebytes.org/">Malwarebytes Anti-Malware</a> utility
+will remove the trojan. We have no way to verify this ourselves.
+</p>
 
 <h4>Update 3:10 PDT</h4>
 <p>
@@ -32,13 +34,5 @@ It looks like this might be a new version of a trojan that has been around a whi
 There are reports that you can kill "Wireshark Antivirus.exe" using the Windows task manager,
 then remove the trojan using standard malware removal tools.
 </p>
-
-<h4>If you are infected</h4>
-<p>
-Please look for the file <b>C:\Program Files\Wireshark Antivirus\Wireshark Antivirus.exe</b>.
-If this is present on your system, please submit it for analysis to a malware protection
-vendor such as
-<a href="https://www.microsoft.com/security/portal/Submission/Submit.aspx">Microsoft</a> or
-<a href="http://www.safer-networking.org/en/contact/detections.html">Spybot S&D</a>.
 
 '''
