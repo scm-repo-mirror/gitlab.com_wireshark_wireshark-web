@@ -4,11 +4,27 @@ headline = "\"Wireshark Antivirus\" Malware"
 
 article = '''\
 
-We have received reports about a piece of malware calling itself "Wireshark
-Antivirus". To be clear, CACE Technologies and the Wireshark development
-team <b>do not and have never made antivirus software</b>. So far we don't have
-much information about this, other than that it tries to get you to buy some
-sort of antivirus software and renders parts of your computer unusable. 
+A piece of malware calling itself "Wireshark Antivirus"
+<a href="http://techblog.avira.com/2010/08/06/fake-antivirus-abuses-regular-software-names/en/">has been infecting
+computers recently</a>. It attempts to get you to pay for fake antivirus software.
+To be clear, CACE Technologies and the Wireshark development team <b>do not and
+have never made antivirus software</b>. Someone is fraudulenlty using our name.
+</p>
+
+<h4>Update August 6</h4>
+
+<h3>If you are infected</h3>
+<p>
+If you have a real anti-virus or anti-malware package installed, make sure it is
+up to date and run a scan. If that doesn't work you can remove it manually using
+the instructions at
+<a href="http://www.bleepingcomputer.com/virus-removal/remove-wireshark-antivirus">Bleeping
+Computer</a>.
+</p>
+
+<h3>If you paid for Wireshark Antivirus</h3>
+<p>
+Contact your credit card company's fraud department immediately.
 </p>
 
 <h4>Update August 5</h4>
