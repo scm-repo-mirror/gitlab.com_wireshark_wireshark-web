@@ -22,6 +22,10 @@ the instructions at
 Computer</a>.
 </p>
 
+<p>
+According to security researcher S!Ri you can use "significantother" (without quotes) as a serial number.
+</p>
+
 <h3>If you paid for Wireshark Antivirus</h3>
 <p>
 Contact your credit card company's fraud department immediately.
