@@ -31,7 +31,7 @@ Contact your credit card company's fraud department immediately.
 <h3>More Information</h3>
 
 <p>
-<a href="http://www.microsoft.com/security/portal/Threat/Encyclopedia/Entry.aspx?Name=Trojan:Win32/FakeScanti">Trojan:Win32/FakeScanti</a><br/>
+<a href="http://www.microsoft.com/security/portal/Threat/Encyclopedia/Entry.aspx?Name=Trojan:Win32/FakeScanti">Microsoft Malware Protection Center</a><br/>
 <a href="http://techblog.avira.com/2010/08/06/fake-antivirus-abuses-regular-software-names/en/">Avira TechBlog</a><br/>
 </p>
 
