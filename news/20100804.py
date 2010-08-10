@@ -14,6 +14,8 @@ If you have a real anti-virus or anti-malware package installed, make sure it is
 </p>
 
 <p>
+<a href="http://free-pc-guides.com/virus-removal-guides/how-to-remove-wireshark-antivirus-virus-removal-guide-03452">Free PC Guides</a><br/>
+
 <a href="http://www.bleepingcomputer.com/virus-removal/remove-wireshark-antivirus">Bleeping
 Computer</a><br/>
 
