@@ -143,6 +143,7 @@ IMAGE_FILES=\
 	wslogomedblue64.png	\
 	wslogowhite100.png	\
 	wsna-cover.png		\
+	wsna-epg-cover.png	\
 	wsna-thumbnail.png	\
 	wsna-epg-thumbnail.png	\
 	wsu-logo-black-72.png	\
