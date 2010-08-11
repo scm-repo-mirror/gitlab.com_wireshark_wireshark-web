@@ -144,6 +144,7 @@ IMAGE_FILES=\
 	wslogowhite100.png	\
 	wsna-cover.png		\
 	wsna-thumbnail.png	\
+	wsna-epg-thumbnail.png	\
 	wsu-logo-black-72.png	\
 	wsu_180x68.png		\
 	wsu_logo_black_175.png	\
