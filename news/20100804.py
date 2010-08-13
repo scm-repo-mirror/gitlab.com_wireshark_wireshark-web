@@ -5,7 +5,7 @@ headline = "\"Wireshark Antivirus\" Malware"
 article = '''\
 
 A piece of malware calling itself "Wireshark Antivirus"
-<a href="http://techblog.avira.com/2010/08/06/fake-antivirus-abuses-regular-software-names/en/">has been infecting computers recently</a>. It attempts to get you to pay for fake antivirus software. To be clear, CACE Technologies and the Wireshark development team <b>do not and have never made antivirus software</b>. Someone is fraudulenlty using our name.
+<a href="http://techblog.avira.com/2010/08/06/fake-antivirus-abuses-regular-software-names/en/">has been infecting computers recently</a>. It attempts to get you to pay for fake antivirus software. To be clear, CACE Technologies and the Wireshark development team <b>do not and have never made antivirus software</b>. Someone is fraudulently using our name.
 </p>
 
 <h3>If you are infected</h3>
