@@ -86,14 +86,15 @@ Mac OS X 10.5.5 and above (Intel and PPC), and source code are now available.
 
 <p>
 For a complete list of changes, please refer to the
-<a href="../docs/relnotes/wireshark-1.4.0.html">1.4.0 release notes</a>.
+<a href="/docs/relnotes/wireshark-1.4.0.html">1.4.0 release notes</a>.
 </p>
 
 <h4>In 1.2.11 and 1.0.16</h4>
 
 A DLL hijacking bug described in
 <ulink url="http://www.microsoft.com/technet/security/advisory/2269637.mspx">Microsoft
-Security Advisory 2269637</ulink> has been fixed.
+Security Advisory 2269637</ulink> has been fixed. See the <a href="/security/">security
+advisories</a> and <a href="/docs/relontes/">release notes</a> for more details.
 
 <p>
 
