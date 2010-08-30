@@ -1,0 +1,84 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: MPLS PW ATM Cell Header">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: MPLS PW ATM Cell Header</h1>
+
+<div><b>Protocol field name:</b> mplspwatmcellheader</div>
+<div><b>Versions:</b> 1.4.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>atm.clp</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Cell Loss Priority</td>
+  <td>1.4.0</td>
+</tr>
+
+<tr>
+  <td>atm.pti</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Payload Type</td>
+  <td>1.4.0</td>
+</tr>
+
+<tr>
+  <td>atm.pw_control_byte.efci</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>EFCI</td>
+  <td>1.4.0</td>
+</tr>
+
+<tr>
+  <td>atm.pw_control_byte.m</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Transport Mode</td>
+  <td>1.4.0</td>
+</tr>
+
+<tr>
+  <td>atm.pw_control_byte.rsv</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved bits</td>
+  <td>1.4.0</td>
+</tr>
+
+<tr>
+  <td>atm.pw_control_byte.u</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>U bit</td>
+  <td>1.4.0</td>
+</tr>
+
+<tr>
+  <td>atm.pw_control_byte.v</td>
+  <td>Boolean</td>
+  <td>VCI Present</td>
+  <td>1.4.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>
