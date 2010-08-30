@@ -94,7 +94,7 @@ For a complete list of changes, please refer to the
 A DLL hijacking bug described in
 <ulink url="http://www.microsoft.com/technet/security/advisory/2269637.mspx">Microsoft
 Security Advisory 2269637</ulink> has been fixed. See the <a href="/security/">security
-advisories</a> and <a href="/docs/relontes/">release notes</a> for more details.
+advisories</a> and <a href="/docs/relnotes/">release notes</a> for more details.
 
 <p>
 
