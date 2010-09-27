@@ -281,83 +281,83 @@ function rand_sort(a, b) {
 function fill_dl_box() {
 
     locations.sort(rand_sort);
-    url_pfx = locations[0]['url'];
-    dl_box_contents = $("#dl_box").html();
+    var url_pfx = locations[0]['url'];
+    var dl_box_contents = $("#dl_box").html();
 
     dl_box_contents.replace(/http:\/\/www.wireshark.org\/download/gi, url_pfx);
     $("#dl_box").html(dl_box_contents);
 
     return();
 
-    var acc_html = '<ul id="dl_accordion" class="ui-accordion-container">\n';
-    // Arrows:
-    // Triangle: 25b6 / 25c0
-    // Small triangle: 25b8 / 25c2
-    // Pointer: 25ba / 25c4
-    var left_arrow;
-    var right_arrow;
-    var bold_o;
-    var bold_c;
-    var activate_header = 0;
-    var autoHeight = jQuery.browser.safari ? false : true;
-
-    if (document.location.hash == "#oldstable_release") {
-        activate_header = 1;
-    } else if (document.location.hash == "#development_release") {
-        activate_header = 2;
-    } else if (document.location.hash == "#documentation") {
-        activate_header = 3;
-    }
-
-    $.each(dl_tree, function(acc_key, acc_val){
-        var acc_id = acc_key + '_acc'
-        var prefix = '';
-        if (acc_val.add_prefix) {
-          prefix = url_pfx;
-        }
-        acc_html += '  <li><h3><a href="#">' + acc_val.name +'</a></h3>\n';
-        acc_html += '  <div id="' + acc_id + '"><table>\n';
-        $.each(acc_val.tbcontent, function(tc_key, tc_val){
-            var url_path = tc_val.url;
-            if (prefix.toLowerCase().match('sourceforge')) {
-              url_path = tc_val.url.replace(/^\/[a-z0-9]+\//i, '/');
-            }
-            if (tc_key == platform) {
-                //left_arrow = '&#x25ba;';
-                //right_arrow = '&#x25c4;';
-                left_arrow = dl_arrow;
-                //right_arrow = '&#x25c4;';
-                bold_o = '<b>';
-                bold_c = '</b>';
-            } else {
-                left_arrow = ' ';
-                right_arrow = ' ';
-                bold_o = '';
-                bold_c = ''
-            }
-            acc_html += '    <tr>\n';
-            acc_html += '      <td class="dl_arrow">' + left_arrow + '</td>\n';
-            acc_html += '      <td><a class="dl_link" href="' + prefix + url_path + '">' +
-                bold_o + tc_val.name + bold_c + '</a></td>\n';
-            //acc_html += '      <td class="dl_arrow">' + right_arrow + '</td>\n';
-            acc_html += '    </tr>\n';
-            if (platform == tc_key) {
-                sel_id = platform;
-            }
-        });
-        acc_html += '  </table></div>\n';
-        acc_html += '  </li>\n';
-    });
-    acc_html += '</ul>\n';
-
-    $("#dl_box").html(acc_html);
-    $("#dl_accordion").accordion({
-        active: false,
-        autoHeight: autoHeight,
-        header: 'h3',
-        navigation: true
-        });
-    $("#dl_accordion").accordion("activate", activate_header);
+    //var acc_html = '<ul id="dl_accordion" class="ui-accordion-container">\n';
+    //// Arrows:
+    //// Triangle: 25b6 / 25c0
+    //// Small triangle: 25b8 / 25c2
+    //// Pointer: 25ba / 25c4
+    //var left_arrow;
+    //var right_arrow;
+    //var bold_o;
+    //var bold_c;
+    //var activate_header = 0;
+    //var autoHeight = jQuery.browser.safari ? false : true;
+    //
+    //if (document.location.hash == "#oldstable_release") {
+    //    activate_header = 1;
+    //} else if (document.location.hash == "#development_release") {
+    //    activate_header = 2;
+    //} else if (document.location.hash == "#documentation") {
+    //    activate_header = 3;
+    //}
+    //
+    //$.each(dl_tree, function(acc_key, acc_val){
+    //    var acc_id = acc_key + '_acc'
+    //    var prefix = '';
+    //    if (acc_val.add_prefix) {
+    //      prefix = url_pfx;
+    //    }
+    //    acc_html += '  <li><h3><a href="#">' + acc_val.name +'</a></h3>\n';
+    //    acc_html += '  <div id="' + acc_id + '"><table>\n';
+    //    $.each(acc_val.tbcontent, function(tc_key, tc_val){
+    //        var url_path = tc_val.url;
+    //        if (prefix.toLowerCase().match('sourceforge')) {
+    //          url_path = tc_val.url.replace(/^\/[a-z0-9]+\//i, '/');
+    //        }
+    //        if (tc_key == platform) {
+    //            //left_arrow = '&#x25ba;';
+    //            //right_arrow = '&#x25c4;';
+    //            left_arrow = dl_arrow;
+    //            //right_arrow = '&#x25c4;';
+    //            bold_o = '<b>';
+    //            bold_c = '</b>';
+    //        } else {
+    //            left_arrow = ' ';
+    //            right_arrow = ' ';
+    //            bold_o = '';
+    //            bold_c = ''
+    //        }
+    //        acc_html += '    <tr>\n';
+    //        acc_html += '      <td class="dl_arrow">' + left_arrow + '</td>\n';
+    //        acc_html += '      <td><a class="dl_link" href="' + prefix + url_path + '">' +
+    //            bold_o + tc_val.name + bold_c + '</a></td>\n';
+    //        //acc_html += '      <td class="dl_arrow">' + right_arrow + '</td>\n';
+    //        acc_html += '    </tr>\n';
+    //        if (platform == tc_key) {
+    //            sel_id = platform;
+    //        }
+    //    });
+    //    acc_html += '  </table></div>\n';
+    //    acc_html += '  </li>\n';
+    //});
+    //acc_html += '</ul>\n';
+    //
+    //$("#dl_box").html(acc_html);
+    //$("#dl_accordion").accordion({
+    //    active: false,
+    //    autoHeight: autoHeight,
+    //    header: 'h3',
+    //    navigation: true
+    //    });
+    //$("#dl_accordion").accordion("activate", activate_header);
 };
 
 function fill_dl_mirrors() {
