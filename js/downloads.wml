@@ -282,6 +282,12 @@ function fill_dl_box() {
 
     locations.sort(rand_sort);
     url_pfx = locations[0]['url'];
+    dl_box_contents = $("#dl_box").html();
+
+    dl_box_contents.replace(/http:\/\/www.wireshark.org\/download/gi, url_pfx);
+    $("#dl_box").html(dl_box_contents);
+
+    return();
 
     var acc_html = '<ul id="dl_accordion" class="ui-accordion-container">\n';
     // Arrows:
