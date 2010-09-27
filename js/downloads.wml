@@ -278,7 +278,7 @@ function rand_sort(a, b) {
     return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
 }
 
-function fill_dl_box() {
+function update_dl_box() {
 
     locations.sort(rand_sort);
     var url_pfx = locations[0]['url'];
@@ -287,7 +287,7 @@ function fill_dl_box() {
     dl_box_contents.replace(/http:\/\/www.wireshark.org\/download/gi, url_pfx);
     $("#dl_box").html(dl_box_contents);
 
-    return();
+    return;
 
     //var acc_html = '<ul id="dl_accordion" class="ui-accordion-container">\n';
     //// Arrows:
