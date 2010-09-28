@@ -127,6 +127,7 @@ IMAGE_FILES=\
 	video_SlowWebServer_90.png	\
 	video_SolvingMysteries_264.png	\
 	video_SolvingMysteries_90.png	\
+	video_disappearing_sales_calls_90.png \
 	wireshark-toolkit-thumbnail.jpg \
 	wireshark.png		\
 	wsbadge30.png		\
