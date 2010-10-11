@@ -10,8 +10,8 @@ Mac OS X 10.5.5 and above (Intel and PPC), and source code are now available.
 
 <p>
 The Wireshark 1.0 branch has reached End of Life. No further official
-1.0.<i>x</i> releases will be made. If you are using Wireshark 1.0 we urge you
-to upgrade to 1.4.
+1.0.<i>x</i> releases will be made. If you are using Wireshark 1.0 we encourage
+you to upgrade to 1.4.
 </p>
 
 <h4>In 1.4.1</h4>
