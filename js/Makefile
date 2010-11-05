@@ -17,7 +17,8 @@ SCRIPTS=\
 	jquery-ui-1.7.2.all.min.js	\
 	jquery.pngFix.js 		\
 	news.js				\
-	superfish+hoverintent.js
+	superfish+hoverintent.js	\
+	v46status.js
 
 superfish+hoverintent.js: jquery.hoverIntent.minified.js superfish.js
 	cat $^ > $@
