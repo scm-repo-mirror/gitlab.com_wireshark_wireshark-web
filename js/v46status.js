@@ -11,7 +11,8 @@ var cur_ms = 0;
 var interval_id;
 var v4_ok = false;
 var v6_ok = false;
-
+var v4_err = false;
+var v6_err = false;
 
 $.fn.fill_table = function() {
 	$(this).html(
@@ -55,6 +56,7 @@ function set_bg_range(el) {
 
 function set_bg(el, ver, distance) {
 	var ok = (ver == 4) ? v4_ok : v6_ok;
+	var error = (ver == 4) ? v4_err : v6_err;
 	if (ok) {
 		$(el).css("background-color",
 			  "rgb(" +
@@ -64,7 +66,9 @@ function set_bg(el, ver, distance) {
 				);
 		$(el).html("IPv" + ver + " ✔");
 	} else {
-		if (distance > 1) { distance = 1; }
+		if (distance > 1 || error) {
+			distance = 1;
+		}
 		cur_r = (1 - distance) * $(el).data('start_r') + distance * $(el).data('end_f_r');
 		cur_g = (1 - distance) * $(el).data('start_g') + distance * $(el).data('end_f_g');
 		cur_b = (1 - distance) * $(el).data('start_b') + distance * $(el).data('end_f_b');
@@ -82,15 +86,12 @@ function set_bg(el, ver, distance) {
 
 function show_status() {
 	var distance = cur_ms / timeout_ms;
-
-	//if ($("#v4img").length > 0) { v4_ok = true; }
-	//if ($("#v6img").length > 0) { v6_ok = true; }
 	
 	$(".v4status").each(function(idx, el) {set_bg(el, 4, distance)});
 	$(".v6status").each(function(idx, el) {set_bg(el, 6, distance)});
 
 	cur_ms += interval_ms;
-	if (cur_ms >= timeout_ms) {
+	if (cur_ms >= timeout_ms && (v4_ok || v4_err) && (v6_ok ||v6_err)) {
 		clearInterval(interval_id);
 		$(".v4status").each(function(idx, el) {set_bg(el, 4, 1)});
 		$(".v6status").each(function(idx, el) {set_bg(el, 6, 1)});
@@ -117,9 +118,11 @@ function v46_init() {
 	$("#v6img").load(function() {
 		v6_ok = true;
 	});
+	$("#v4img").error(function() {
+		v4_error = true;
+	});
 	$("#v6img").error(function() {
-		$(".v6status").append(" oops");
-		alert('v6oops');
+		v6_error = true;
 	});
 
 	interval_id = setInterval(show_status, interval_ms);
