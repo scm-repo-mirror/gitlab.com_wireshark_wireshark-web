@@ -5,11 +5,10 @@ CSS_FILES=\
 	jqui		\
 	ws-2.css	\
 	ws-2010-01.css	\
-	ws-2010-03.css	\
-	ws-wiki-2010-03.css \
-	ws-wiki-2010-11.css
+	ws-2010-11.css	\
+	ws-wiki-2010-07.css
 
-ws-2010-03.css ws-2010-11.css: screen.css superfish.css
+ws-2010-11.css: screen.css superfish.css
 	cat $^ > $@
 
 all: $(CSS_FILES)
