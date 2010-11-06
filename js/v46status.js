@@ -117,6 +117,10 @@ function v46_init() {
 	$("#v6img").load(function() {
 		v6_ok = true;
 	});
+	$("#v6img").error(function() {
+		$("#v6img").append(" oops");
+		alert('v6oops');
+	});
 
 	interval_id = setInterval(show_status, interval_ms);
 }
