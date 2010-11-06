@@ -14,6 +14,7 @@ PAGES=\
 	helpdesk.html	\
 	oui-lookup.html	\
 	modelines.html	\
+	v46status.html	\
 	wpa-psk.html
 
 JSLIBS=\
