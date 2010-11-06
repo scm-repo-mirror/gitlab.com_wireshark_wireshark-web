@@ -118,7 +118,7 @@ function v46_init() {
 		v6_ok = true;
 	});
 	$("#v6img").error(function() {
-		$("#v6img").append(" oops");
+		$(".v6status").append(" oops");
 		alert('v6oops');
 	});
 
