@@ -119,10 +119,10 @@ function v46_init() {
 		v6_ok = true;
 	});
 	$("#v4img").error(function() {
-		v4_error = true;
+		v4_err = true;
 	});
 	$("#v6img").error(function() {
-		v6_error = true;
+		v6_err = true;
 	});
 
 	interval_id = setInterval(show_status, interval_ms);
