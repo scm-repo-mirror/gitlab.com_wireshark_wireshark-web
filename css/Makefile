@@ -9,7 +9,7 @@ CSS_FILES=\
 	ws-wiki-2010-03.css \
 	ws-wiki-2010-11.css
 
-ws-2010-11.css: screen.css superfish.css
+ws-2010-03.css ws-2010-11.css: screen.css superfish.css
 	cat $^ > $@
 
 all: $(CSS_FILES)
