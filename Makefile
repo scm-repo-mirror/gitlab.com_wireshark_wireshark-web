@@ -23,6 +23,7 @@ FAQ_URL=http://anonsvn.wireshark.org/wireshark/trunk/help/faq.py
 	$(WML) $(WMLFLAGS) -W2,-X3082 $*.wml | sed -e 's/@/ [at] /g' > $*.xml
 
 fetch_faq:
+	rm faq.py
 	wget -nc $(FAQ_URL) || curl -O $(FAQ_URL)
 	chmod 755 faq.py
 
