@@ -269,7 +269,7 @@ function find_platform() {
   
   if (ua.search(/Win64; x64;/i) >= 0 || ua.search(/WOW64;/i) >= 0) {
     platform = 'win64';
-  } else if (ua.search(/Intel Mac OS X 10.[6789]/i) >= 0) >= 0) {
+  } else if (ua.search(/Intel Mac OS X 10.[6789]/i) >= 0) {
     platform = 'macintel64';
   } else if (navigator.platform) {
     platform = navigator.platform.toLowerCase();
