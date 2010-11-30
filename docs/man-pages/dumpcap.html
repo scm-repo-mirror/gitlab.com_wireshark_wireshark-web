@@ -2,8 +2,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>dumpcap - The Wireshark Network Analyzer 1.3.1</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>dumpcap - The Wireshark Network Analyzer 1.5.0</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
@@ -45,16 +45,19 @@
 <p><strong>dumpcap</strong>
 [&nbsp;<strong>-a</strong>&nbsp;&lt;capture&nbsp;autostop&nbsp;condition&gt;&nbsp;]&nbsp;...
 [&nbsp;<strong>-b</strong>&nbsp;&lt;capture&nbsp;ring&nbsp;buffer&nbsp;option&gt;]&nbsp;...
-[&nbsp;<strong>-B</strong>&nbsp;&lt;capture&nbsp;buffer&nbsp;size&nbsp;(Win32&nbsp;only)&gt;&nbsp;]&nbsp;
+[&nbsp;<strong>-B</strong>&nbsp;&lt;capture&nbsp;buffer&nbsp;size&gt;&nbsp;]&nbsp;
 [&nbsp;<strong>-c</strong>&nbsp;&lt;capture&nbsp;packet&nbsp;count&gt;&nbsp;]
+[&nbsp;<strong>-d</strong>&nbsp;]
 [&nbsp;<strong>-D</strong>&nbsp;]
 [&nbsp;<strong>-f</strong>&nbsp;&lt;capture&nbsp;filter&gt;&nbsp;]
 [&nbsp;<strong>-h</strong>&nbsp;]
-[&nbsp;<strong>-i</strong>&nbsp;&lt;capture&nbsp;interface&gt;|-&nbsp;] 
+[&nbsp;<strong>-i</strong>&nbsp;&lt;capture&nbsp;interface&gt;|-&nbsp;]
+[&nbsp;<strong>-I</strong>&nbsp;]
 [&nbsp;<strong>-L</strong>&nbsp;]
 [&nbsp;<strong>-n</strong>&nbsp;]
 [&nbsp;<strong>-M</strong>&nbsp;]
 [&nbsp;<strong>-p</strong>&nbsp;]
+[&nbsp;<strong>-q</strong>&nbsp;]
 [&nbsp;<strong>-s</strong>&nbsp;&lt;capture&nbsp;snaplen&gt;&nbsp;]
 [&nbsp;<strong>-S</strong>&nbsp;]
 [&nbsp;<strong>-v</strong>&nbsp;]
@@ -65,17 +68,17 @@
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
 <p><strong>Dumpcap</strong> is a network traffic dump tool.  It lets you capture packet
-data from a live network and write the packets to a file.  <strong>Dumpcap</strong>'s 
-native capture file format is <strong>libpcap</strong> format, which is also the format 
-used by <strong>Wireshark</strong>, <strong>tcpdump</strong> and various other tools.  
+data from a live network and write the packets to a file.  <strong>Dumpcap</strong>'s
+native capture file format is <strong>libpcap</strong> format, which is also the format
+used by <strong>Wireshark</strong>, <strong>tcpdump</strong> and various other tools.
 When the <strong>-n</strong> option is specified, the output file is written in the
 new <strong>pcapng</strong> format.</p>
-<p>Without any options set it will 
-use the pcap library to capture traffic from the first available network 
+<p>Without any options set it will
+use the pcap library to capture traffic from the first available network
 interface and writes the received raw packet data, along with the packets'
 time stamps into a libpcap file.</p>
-<p>If the <strong>-w</strong> option is not specified, <strong>Dumpcap</strong> writes to a newly 
-created libpcap file with a randomly chosen name. 
+<p>If the <strong>-w</strong> option is not specified, <strong>Dumpcap</strong> writes to a newly
+created libpcap file with a randomly chosen name.
 If the <strong>-w</strong> option is specified, <strong>Dumpcap</strong> writes to the file
 specified by that option.</p>
 <p>Packet capturing is performed with the pcap library.  The capture filter
@@ -91,49 +94,72 @@ syntax follows the rules of the pcap library.</p>
 <p>Specify a criterion that specifies when <strong>Dumpcap</strong> is to stop writing
 to a capture file.  The criterion is of the form <em>test</em><strong>:</strong><em>value</em>,
 where <em>test</em> is one of:</p>
-<p><strong>duration</strong>:<em>value</em> Stop writing to a capture file after <em>value</em> seconds have elapsed.</p>
-<p><strong>filesize</strong>:<em>value</em> Stop writing to a capture file after it reaches a size of <em>value</em>
-kilobytes (where a kilobyte is 1024 bytes). If this option 
-is used together with the -b option, dumpcap will stop writing to the 
-current capture file and switch to the next one if filesize is reached.</p>
-<p><strong>files</strong>:<em>value</em> Stop writing to capture files after <em>value</em> number of files were written.</p>
+<p><strong>duration</strong>:<em>value</em> Stop writing to a capture file after <em>value</em> seconds have
+elapsed.</p>
+<p><strong>filesize</strong>:<em>value</em> Stop writing to a capture file after it reaches a size of
+<em>value</em> kilobytes (where a kilobyte is 1024 bytes). If this option is used
+together with the -b option, dumpcap will stop writing to the current capture
+file and switch to the next one if filesize is reached.</p>
+<p><strong>files</strong>:<em>value</em> Stop writing to capture files after <em>value</em> number of files
+were written.</p>
 </dd>
 <dt><strong><a name="b_capture_ring_buffer_option" class="item">-b  &lt;capture ring buffer option&gt;</a></strong></dt>
 
 <dd>
-<p>Cause <strong>Dumpcap</strong> to run in &quot;multiple files&quot; mode.  In &quot;multiple files&quot; mode, 
-<strong>Dumpcap</strong> will write to several capture files. When the first capture file 
+<p>Cause <strong>Dumpcap</strong> to run in &quot;multiple files&quot; mode.  In &quot;multiple files&quot; mode,
+<strong>Dumpcap</strong> will write to several capture files. When the first capture file
 fills up, <strong>Dumpcap</strong> will switch writing to the next file and so on.</p>
-<p>The created filenames are based on the filename given with the <strong>-w</strong> option, the number of 
-the file and on the creation date and time, 
-e.g. outfile_00001_20050604120117.pcap, outfile_00001_20050604120523.pcap, ...</p>
-<p>With the <em>files</em> option it's also possible to form a &quot;ring buffer&quot;. 
-This will fill up new files until the number of files specified, 
-at which point <strong>Dumpcap</strong> will discard the data in the first file and start 
+<p>The created filenames are based on the filename given with the <strong>-w</strong> option,
+the number of the file and on the creation date and time,
+e.g. outfile_00001_20050604120117.pcap, outfile_00002_20050604120523.pcap, ...</p>
+<p>With the <em>files</em> option it's also possible to form a &quot;ring buffer&quot;.
+This will fill up new files until the number of files specified,
+at which point <strong>Dumpcap</strong> will discard the data in the first file and start
 writing to that file and so on. If the <em>files</em> option is not set,
-new files filled up until one of the capture stop conditions match (or 
-until the disk if full).</p>
+new files filled up until one of the capture stop conditions match (or
+until the disk is full).</p>
 <p>The criterion is of the form <em>key</em><strong>:</strong><em>value</em>,
 where <em>key</em> is one of:</p>
-<p><strong>duration</strong>:<em>value</em> switch to the next file after <em>value</em> seconds have 
+<p><strong>duration</strong>:<em>value</em> switch to the next file after <em>value</em> seconds have
 elapsed, even if the current file is not completely filled up.</p>
-<p><strong>filesize</strong>:<em>value</em> switch to the next file after it reaches a size of 
+<p><strong>filesize</strong>:<em>value</em> switch to the next file after it reaches a size of
 <em>value</em> kilobytes (where a kilobyte is 1024 bytes).</p>
-<p><strong>files</strong>:<em>value</em> begin again with the first file after <em>value</em> number of 
-files were written (form a ring buffer).</p>
+<p><strong>files</strong>:<em>value</em> begin again with the first file after <em>value</em> number of
+files were written (form a ring buffer).  This value must be less than 100000.
+Caution should be used when using large numbers of files: some filesystems do
+not handle many files in a single directory well.  The <strong>files</strong> criterion
+requires either <strong>duration</strong> or <strong>filesize</strong> to be specified to control when to
+go to the next file.  It should be noted that each <strong>-b</strong> parameter takes exactly
+one criterion; to specify two criterion, each must be preceded by the <strong>-b</strong>
+option.</p>
+<p>Example: <strong>-b filesize:1024 -b files:5</strong> results in a ring buffer of five files
+of size one megabyte.</p>
 </dd>
-<dt><strong><a name="size" class="item">-B  &lt;capture buffer size (Win32 only)&gt;</a></strong></dt>
+<dt><strong><a name="b_capture_buffer_size" class="item">-B  &lt;capture buffer size&gt;</a></strong></dt>
 
 <dd>
-<p>Win32 only: set capture buffer size (in MB, default is 1MB). This is used by the
-the capture driver to buffer packet data until that data can be written to 
-disk. If you encounter packet drops while capturing, try to increase this size.</p>
+<p>Set capture buffer size (in MB, default is 1MB).  This is used by the
+the capture driver to buffer packet data until that data can be written
+to disk.  If you encounter packet drops while capturing, try to increase
+this size.  Note that, while <strong>Dumpcap</strong> attempts to set the buffer size
+to 1MB by default, and can be told to set it to a larger value, the
+system or interface on which you're capturing might silently limit the
+capture buffer size to a lower value or raise it to a higher value.</p>
+<p>This is available on UNIX systems with libpcap 1.0.0 or later and on
+Windows.  It is not available on UNIX systems with earlier versions of
+libpcap.</p>
 </dd>
 <dt><strong><a name="c_capture_packet_count" class="item">-c  &lt;capture packet count&gt;</a></strong></dt>
 
 <dd>
 <p>Set the maximum number of packets to read when capturing live
 data.</p>
+</dd>
+<dt><strong><a name="d" class="item">-d</a></strong></dt>
+
+<dd>
+<p>Dump the code generated for the capture filter in a human-readable form,
+and exit.</p>
 </dd>
 <dt><strong><a name="d" class="item">-D</a></strong></dt>
 
@@ -143,22 +169,22 @@ exit.  For each network interface, a number and an
 interface name, possibly followed by a text description of the
 interface, is printed.  The interface name or the number can be supplied
 to the <strong>-i</strong> option to specify an interface on which to capture.</p>
-<p>This can be useful on systems that don't have a command to list them  
+<p>This can be useful on systems that don't have a command to list them
 (e.g., Windows systems, or UNIX systems lacking <strong>ifconfig -a</strong>);
 the number can be useful on Windows 2000 and later systems, where the
 interface name is a somewhat complex string.</p>
 <p>Note that &quot;can capture&quot; means that <strong>Dumpcap</strong> was able to open
-that device to do a live capture. Depending on your system you may need to 
-run dumpcap from an account with special privileges (for example, as root) 
+that device to do a live capture. Depending on your system you may need to
+run dumpcap from an account with special privileges (for example, as root)
 to be able to capture network traffic.
-If &quot;<strong>dumpcap -D</strong>&quot; is not run from such an account, it will not list 
+If &quot;<strong>dumpcap -D</strong>&quot; is not run from such an account, it will not list
 any interfaces.</p>
 </dd>
 <dt><strong><a name="f_capture_filter" class="item">-f  &lt;capture filter&gt;</a></strong></dt>
 
 <dd>
 <p>Set the capture filter expression.</p>
-<p>The entire filter expression must be specified as a single argument (which means 
+<p>The entire filter expression must be specified as a single argument (which means
 that if it contains spaces, it must be quoted).</p>
 </dd>
 <dt><strong><a name="h" class="item">-h</a></strong></dt>
@@ -187,6 +213,18 @@ standard libpcap format.</p>
 <p>Note: the Win32 version of <strong>Dumpcap</strong> doesn't support capturing from
 pipes or stdin!</p>
 </dd>
+<dt><strong><a name="i" class="item">-I</a></strong></dt>
+
+<dd>
+<p>Put the interface in &quot;monitor mode&quot;; this is supported only on IEEE
+802.11 Wi-Fi interfaces, and supported only on some operating systems.</p>
+<p>Note that in monitor mode the adapter might disassociate from the
+network with which it's associated, so that you will not be able to use
+any wireless networks with that adapter.  This could prevent accessing
+files on a network server, or resolving host names or network addresses,
+if you are capturing in monitor mode and are not connected to another
+network with another adapter.</p>
+</dd>
 <dt><strong><a name="l" class="item">-L</a></strong></dt>
 
 <dd>
@@ -196,12 +234,15 @@ link types can be used for the <strong>-y</strong> option.</p>
 <dt><strong><a name="m" class="item">-M</a></strong></dt>
 
 <dd>
-<p>When used with <strong>-D</strong>, <strong>-L</strong> and <strong>-S</strong>, print verbose, machine-readable output.</p>
+<p>When used with <strong>-D</strong>, <strong>-L</strong> and <strong>-S</strong>, print machine-readable output.
+The machine-readable output is intended to be read by <strong>Wireshark</strong> and
+<strong>TShark</strong>; its format is subject to change from release to release.</p>
 </dd>
 <dt><strong><a name="n" class="item">-n</a></strong></dt>
 
 <dd>
-<p>Write the output file in the pcapng format instead of the default pcap format.</p>
+<p>Write the output file in the pcap-ng format instead of the default pcap
+format.</p>
 </dd>
 <dt><strong><a name="p" class="item">-p</a></strong></dt>
 
@@ -213,10 +254,22 @@ traffic sent to or from the machine on which <strong>Dumpcap</strong> is running
 broadcast traffic, and multicast traffic to addresses received by that
 machine.</p>
 </dd>
+<dt><strong><a name="q" class="item">-q</a></strong></dt>
+
+<dd>
+<p>When capturing packets, don't display the continuous count of packets
+captured that is normally shown when saving a capture to a file;
+instead, just display, at the end of the capture, a count of packets
+captured.  On systems that support the SIGINFO signal, such as various
+BSDs, you can cause the current count to be displayed by typing your
+&quot;status&quot; character (typically control-T, although it
+might be set to &quot;disabled&quot; by default on at least some BSDs, so you'd
+have to explicitly set it to use it).</p>
+</dd>
 <dt><strong><a name="s_capture_snaplen" class="item">-s  &lt;capture snaplen&gt;</a></strong></dt>
 
 <dd>
-<p>Set the default snapshot length to use when capturing live data. 
+<p>Set the default snapshot length to use when capturing live data.
 No more than <em>snaplen</em> bytes of each network packet will be read into
 memory, or saved to disk.  A value of 0 specifies a snapshot length of
 65535, so that the full packet is captured; this is the default.</p>
@@ -248,7 +301,8 @@ reported by <strong>-L</strong> are the values that can be used.</p>
 </p>
 <hr />
 <h1><a name="capture_filter_syntax">CAPTURE FILTER SYNTAX</a></h1>
-<p>See the manual page of pcap-filter(4) or, if that doesn't exist, <code>tcpdump(8)</code>.</p>
+<p>See the manual page of pcap-filter(4) or, if that doesn't exist, <code>tcpdump(8)</code>,
+or, if that doesn't exist, <a href="http://wiki.wireshark.org/CaptureFilters">http://wiki.wireshark.org/CaptureFilters</a>.</p>
 <p>
 </p>
 <hr />
@@ -267,7 +321,7 @@ of <strong>Wireshark</strong> can be found at <a href="http://www.wireshark.org"
 </p>
 <hr />
 <h1><a name="authors">AUTHORS</a></h1>
-<p><strong>Dumpcap</strong> is derived from the <strong>Wireshark</strong> capturing engine code; 
+<p><strong>Dumpcap</strong> is derived from the <strong>Wireshark</strong> capturing engine code;
 see the list of
 authors in the <strong>Wireshark</strong> man page for a list of authors of that code.</p>
 

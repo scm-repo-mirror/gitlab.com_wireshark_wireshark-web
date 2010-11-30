@@ -2,8 +2,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>text2pcap - The Wireshark Network Analyzer 1.3.1</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>text2pcap - The Wireshark Network Analyzer 1.5.0</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
@@ -92,9 +92,12 @@ a hex number longer than two characters. Any text after the bytes is
 ignored (e.g. the character dump). Any hex numbers in this text are
 also ignored. An offset of zero is indicative of starting a new
 packet, so a single text file with a series of hexdumps can be
-converted into a packet capture with multiple packets. Multiple
-packets are read in with timestamps differing by one second each. In
-general, short of these restrictions, <strong>text2pcap</strong> is pretty liberal
+converted into a packet capture with multiple packets. Packets may be
+preceded by a timestamp. These are interpreted according to the format
+given on the command line (see <strong>-t</strong>). If not, the first packet
+is timestamped with the current time the conversion takes place. Multiple
+packets are written with timestamps differing by one microsecond each.
+In general, short of these restrictions, <strong>text2pcap</strong> is pretty liberal
 about reading in hexdumps and has been tested with a variety of
 mangled outputs (including being forwarded through email multiple
 times, with limited line wrap etc.)</p>
@@ -109,7 +112,7 @@ type etc.</p>
 <p><strong>Text2pcap</strong> also allows the user to read in dumps of
 application-level data, by inserting dummy L2, L3 and L4 headers
 before each packet. The user can elect to insert Ethernet headers,
-Ethernet and IP, or Ethernet, IP and UDP/TCP headers before each
+Ethernet and IP, or Ethernet, IP and UDP/TCP/SCTP headers before each
 packet. This allows Wireshark or any other full-packet decoder to
 handle these dumps.</p>
 <p>
@@ -220,8 +223,8 @@ packet, and prepend a dummy SCTP DATA chunk header with a payload
 protocol identifier if <em>ppi</em>.  Use this option if your dump is the SCTP
 payload of a packet but does not include any SCTP, IP or Ethernet
 headers.  Note that appropriate Ethernet and IP headers are 
-automatcally included with each packet.  A CRC32C checksum will be put into the
-SCTP header.</p>
+automatically included with each packet.  A CRC32C checksum will be put
+into the SCTP header.</p>
 </dd>
 <dt><strong><a name="t_timefmt" class="item">-t &lt;timefmt&gt;</a></strong></dt>
 

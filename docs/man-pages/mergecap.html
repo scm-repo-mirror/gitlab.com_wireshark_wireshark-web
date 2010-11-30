@@ -2,8 +2,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>mergecap - The Wireshark Network Analyzer 1.3.1</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>mergecap - The Wireshark Network Analyzer 1.5.0</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
@@ -22,6 +22,7 @@
 	<li><a href="#synopsis">SYNOPSIS</a></li>
 	<li><a href="#description">DESCRIPTION</a></li>
 	<li><a href="#options">OPTIONS</a></li>
+	<li><a href="#examples">EXAMPLES</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
 	<li><a href="#notes">NOTES</a></li>
 	<li><a href="#authors">AUTHORS</a></li>
@@ -155,6 +156,20 @@ capture to an FDDI capture if an Ethernet capture is read and '<strong>-T
 fddi</strong>' is specified).</p>
 </dd>
 </dl>
+<p>
+</p>
+<hr />
+<h1><a name="examples">EXAMPLES</a></h1>
+<p>To merge two capture files together, 100 seconds apart use:</p>
+<pre>
+    capinfos -aeS a.pcap b.pcap
+    
+(Let's suppose a.pcap starts at 1009932757 and b.pcap ends
+at 873660281. 1009932757 - 873660281 - 100 = 136272376
+seconds.)</pre>
+<pre>
+    editcap -t 136272376 b.pcap b-shifted.pcap
+    mergecap -w compare.pcap a.pcap b-shifted.pcap</pre>
 <p>
 </p>
 <hr />

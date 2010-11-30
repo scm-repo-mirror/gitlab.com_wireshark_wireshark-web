@@ -2,8 +2,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>tshark - The Wireshark Network Analyzer 1.3.1</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>tshark - The Wireshark Network Analyzer 1.5.0</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
@@ -25,6 +25,7 @@
 	<li><a href="#capture_filter_syntax">CAPTURE FILTER SYNTAX</a></li>
 	<li><a href="#read_filter_syntax">READ FILTER SYNTAX</a></li>
 	<li><a href="#files">FILES</a></li>
+	<li><a href="#environment_variables">ENVIRONMENT VARIABLES</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
 	<li><a href="#notes">NOTES</a></li>
 	<li><a href="#authors">AUTHORS</a></li>
@@ -47,7 +48,7 @@
 <p><strong>tshark</strong>
 [&nbsp;<strong>-a</strong>&nbsp;&lt;capture&nbsp;autostop&nbsp;condition&gt;&nbsp;]&nbsp;...
 [&nbsp;<strong>-b</strong>&nbsp;&lt;capture&nbsp;ring&nbsp;buffer&nbsp;option&gt;]&nbsp;...
-[&nbsp;<strong>-B</strong>&nbsp;&lt;capture&nbsp;buffer&nbsp;size&nbsp;(Win32&nbsp;only)&gt;&nbsp;]&nbsp;
+[&nbsp;<strong>-B</strong>&nbsp;&lt;capture&nbsp;buffer&nbsp;size&gt;&nbsp;]&nbsp;
 [&nbsp;<strong>-c</strong>&nbsp;&lt;capture&nbsp;packet&nbsp;count&gt;&nbsp;]
 [&nbsp;<strong>-C</strong>&nbsp;&lt;configuration&nbsp;profile&gt;&nbsp;]
 [&nbsp;<strong>-d</strong>&nbsp;&lt;layer&nbsp;type&gt;==&lt;selector&gt;,&lt;decode-as&nbsp;protocol&gt;&nbsp;]
@@ -57,8 +58,9 @@
 [&nbsp;<strong>-f</strong>&nbsp;&lt;capture&nbsp;filter&gt;&nbsp;]
 [&nbsp;<strong>-F</strong>&nbsp;&lt;file&nbsp;format&gt;&nbsp;]
 [&nbsp;<strong>-h</strong>&nbsp;]
-[&nbsp;<strong>-i</strong>&nbsp;&lt;capture&nbsp;interface&gt;|-&nbsp;] 
-[&nbsp;<strong>-K</strong>&nbsp;&lt;keytab&gt;&nbsp;] 
+[&nbsp;<strong>-i</strong>&nbsp;&lt;capture&nbsp;interface&gt;|-&nbsp;]
+[&nbsp;<strong>-I</strong>&nbsp;]
+[&nbsp;<strong>-K</strong>&nbsp;&lt;keytab&gt;&nbsp;]
 [&nbsp;<strong>-l</strong>&nbsp;]
 [&nbsp;<strong>-L</strong>&nbsp;]
 [&nbsp;<strong>-n</strong>&nbsp;]
@@ -80,6 +82,8 @@
 [&nbsp;<strong>-y</strong>&nbsp;&lt;capture&nbsp;link&nbsp;type&gt;&nbsp;]
 [&nbsp;<strong>-z</strong>&nbsp;&lt;statistics&gt;&nbsp;]
 [&nbsp;&lt;capture&nbsp;filter&gt;&nbsp;]</p>
+<p><strong>tshark</strong>
+<strong>-G</strong> [fields|fields2|fields3|protocols|values|decodes|defaultprefs|currentprefs]</p>
 <p>
 </p>
 <hr />
@@ -90,22 +94,22 @@ capture file, either printing a decoded form of those packets to the
 standard output or writing the packets to a file.  <strong>TShark</strong>'s native
 capture file format is <strong>libpcap</strong> format, which is also the format used
 by <strong>tcpdump</strong> and various other tools.</p>
-<p>Without any options set, <strong>TShark</strong> will work much like <strong>tcpdump</strong>. It will 
-use the pcap library to capture traffic from the first available network 
+<p>Without any options set, <strong>TShark</strong> will work much like <strong>tcpdump</strong>. It will
+use the pcap library to capture traffic from the first available network
 interface and displays a summary line on stdout for each received packet.</p>
-<p><strong>TShark</strong> is able to detect, read and write the same capture files that 
+<p><strong>TShark</strong> is able to detect, read and write the same capture files that
 are supported by <strong>Wireshark</strong>.
-The input file doesn't need a specific filename extension; the file 
+The input file doesn't need a specific filename extension; the file
 format and an optional gzip compression will be automatically detected.
 Near the beginning of the DESCRIPTION section of <code>wireshark(1)</code> or
 <a href="http://www.wireshark.org/docs/man-pages/wireshark.html">http://www.wireshark.org/docs/man-pages/wireshark.html</a>
 is a detailed description of the way <strong>Wireshark</strong> handles this, which is
 the same way <strong>Tshark</strong> handles this.</p>
-<p>Compressed file support uses (and therefore requires) the zlib library. 
+<p>Compressed file support uses (and therefore requires) the zlib library.
 If the zlib library is not present, <strong>TShark</strong> will compile, but will
 be unable to read compressed files.</p>
 <p>If the <strong>-w</strong> option is not specified, <strong>TShark</strong> writes to the standard
-output the text of a decoded form of the packets it captures or reads. 
+output the text of a decoded form of the packets it captures or reads.
 If the <strong>-w</strong> option is specified, <strong>TShark</strong> writes to the file
 specified by that option the raw data of the packets, along with the
 packets' time stamps.</p>
@@ -123,7 +127,7 @@ the file (do <em>not</em> use the <strong>-w</strong> option).</p>
 <p>When writing packets to a file, <strong>TShark</strong>, by default, writes the
 file in <strong>libpcap</strong> format, and writes all of the packets it sees to the
 output file.  The <strong>-F</strong> option can be used to specify the format in which
-to write the file. This list of available file formats is displayed by 
+to write the file. This list of available file formats is displayed by
 the <strong>-F</strong> flag without a value. However, you can't specify a file format
 for a live capture.</p>
 <p>Read filters in <strong>TShark</strong>, which allow you to select which packets
@@ -154,6 +158,8 @@ filter is specified with command-line arguments after the option
 arguments, it's a capture filter if a capture is being done (i.e., if no
 <strong>-r</strong> option was specified) and a read filter if a capture file is being
 read (i.e., if a <strong>-r</strong> option was specified).</p>
+<p>The <strong>-G</strong> option is a special mode that simply causes <strong>Tshark</strong>
+to dump one of several types of internal glossaries and then exit.</p>
 <p>
 </p>
 <hr />
@@ -165,45 +171,63 @@ read (i.e., if a <strong>-r</strong> option was specified).</p>
 <p>Specify a criterion that specifies when <strong>TShark</strong> is to stop writing
 to a capture file.  The criterion is of the form <em>test</em><strong>:</strong><em>value</em>,
 where <em>test</em> is one of:</p>
-<p><strong>duration</strong>:<em>value</em> Stop writing to a capture file after <em>value</em> seconds have elapsed.</p>
-<p><strong>filesize</strong>:<em>value</em> Stop writing to a capture file after it reaches a size of <em>value</em>
-kilobytes (where a kilobyte is 1024 bytes). If this option 
-is used together with the -b option, <strong>TShark</strong> will stop writing to the 
-current capture file and switch to the next one if filesize is reached. When reading a capture file,
-<strong>TShark</strong> will stop reading the file after the number of bytes read exceeds this number
-(the complete packet will be read, so more bytes than this number may be read).</p>
-<p><strong>files</strong>:<em>value</em> Stop writing to capture files after <em>value</em> number of files were written.</p>
+<p><strong>duration</strong>:<em>value</em> Stop writing to a capture file after <em>value</em> seconds
+have elapsed.</p>
+<p><strong>filesize</strong>:<em>value</em> Stop writing to a capture file after it reaches a size of
+<em>value</em> kilobytes (where a kilobyte is 1024 bytes). If this option is used
+together with the -b option, <strong>TShark</strong> will stop writing to the current
+capture file and switch to the next one if filesize is reached. When reading a
+capture file, <strong>TShark</strong> will stop reading the file after the number of bytes
+read exceeds this number (the complete packet will be read, so more bytes than
+this number may be read).</p>
+<p><strong>files</strong>:<em>value</em> Stop writing to capture files after <em>value</em> number of files
+were written.</p>
 </dd>
 <dt><strong><a name="b_capture_ring_buffer_option" class="item">-b  &lt;capture ring buffer option&gt;</a></strong></dt>
 
 <dd>
-<p>Cause <strong>TShark</strong> to run in &quot;multiple files&quot; mode.  In &quot;multiple files&quot; mode, 
-<strong>TShark</strong> will write to several capture files. When the first capture file 
+<p>Cause <strong>TShark</strong> to run in &quot;multiple files&quot; mode.  In &quot;multiple files&quot; mode,
+<strong>TShark</strong> will write to several capture files. When the first capture file
 fills up, <strong>TShark</strong> will switch writing to the next file and so on.</p>
-<p>The created filenames are based on the filename given with the <strong>-w</strong> option, the number of 
-the file and on the creation date and time, 
-e.g. outfile_00001_20050604120117.pcap, outfile_00001_20050604120523.pcap, ...</p>
-<p>With the <em>files</em> option it's also possible to form a &quot;ring buffer&quot;. 
-This will fill up new files until the number of files specified, 
-at which point <strong>TShark</strong> will discard the data in the first file and start 
+<p>The created filenames are based on the filename given with the <strong>-w</strong> option,
+the number of the file and on the creation date and time,
+e.g. outfile_00001_20050604120117.pcap, outfile_00002_20050604120523.pcap, ...</p>
+<p>With the <em>files</em> option it's also possible to form a &quot;ring buffer&quot;.
+This will fill up new files until the number of files specified,
+at which point <strong>TShark</strong> will discard the data in the first file and start
 writing to that file and so on. If the <em>files</em> option is not set,
-new files filled up until one of the capture stop conditions match (or 
-until the disk if full).</p>
+new files filled up until one of the capture stop conditions match (or
+until the disk is full).</p>
 <p>The criterion is of the form <em>key</em><strong>:</strong><em>value</em>,
 where <em>key</em> is one of:</p>
-<p><strong>duration</strong>:<em>value</em> switch to the next file after <em>value</em> seconds have 
+<p><strong>duration</strong>:<em>value</em> switch to the next file after <em>value</em> seconds have
 elapsed, even if the current file is not completely filled up.</p>
-<p><strong>filesize</strong>:<em>value</em> switch to the next file after it reaches a size of 
+<p><strong>filesize</strong>:<em>value</em> switch to the next file after it reaches a size of
 <em>value</em> kilobytes (where a kilobyte is 1024 bytes).</p>
-<p><strong>files</strong>:<em>value</em> begin again with the first file after <em>value</em> number of 
-files were written (form a ring buffer).</p>
+<p><strong>files</strong>:<em>value</em> begin again with the first file after <em>value</em> number of
+files were written (form a ring buffer).  This value must be less than 100000.
+Caution should be used when using large numbers of files: some filesystems do
+not handle many files in a single directory well.  The <strong>files</strong> criterion
+requires either <strong>duration</strong> or <strong>filesize</strong> to be specified to control when to
+go to the next file.  It should be noted that each <strong>-b</strong> parameter takes exactly
+one criterion; to specify two criterion, each must be preceded by the <strong>-b</strong>
+option.</p>
+<p>Example: <strong>-b filesize:1024 -b files:5</strong> results in a ring buffer of five files
+of size one megabyte.</p>
 </dd>
-<dt><strong><a name="b_capture_buffer_size_win32_only" class="item">-B  &lt;capture buffer size&gt; (Win32 only)</a></strong></dt>
+<dt><strong><a name="b_capture_buffer_size" class="item">-B  &lt;capture buffer size&gt;</a></strong></dt>
 
 <dd>
-<p>Win32 only: set capture buffer size (in MB, default is 1MB). This is used by the
-the capture driver to buffer packet data until that data can be written to 
-disk. If you encounter packet drops while capturing, try to increase this size.</p>
+<p>Set capture buffer size (in MB, default is 1MB).  This is used by the
+the capture driver to buffer packet data until that data can be written
+to disk.  If you encounter packet drops while capturing, try to increase
+this size.  Note that, while <strong>Tshark</strong> attempts to set the buffer size
+to 1MB by default, and can be told to set it to a larger value, the
+system or interface on which you're capturing might silently limit the
+capture buffer size to a lower value or raise it to a higher value.</p>
+<p>This is available on UNIX systems with libpcap 1.0.0 or later and on
+Windows.  It is not available on UNIX systems with earlier versions of
+libpcap.</p>
 </dd>
 <dt><strong><a name="c_capture_packet_count" class="item">-c  &lt;capture packet count&gt;</a></strong></dt>
 
@@ -239,7 +263,7 @@ exit.  For each network interface, a number and an
 interface name, possibly followed by a text description of the
 interface, is printed.  The interface name or the number can be supplied
 to the <strong>-i</strong> option to specify an interface on which to capture.</p>
-<p>This can be useful on systems that don't have a command to list them  
+<p>This can be useful on systems that don't have a command to list them
 (e.g., Windows systems, or UNIX systems lacking <strong>ifconfig -a</strong>);
 the number can be useful on Windows 2000 and later systems, where the
 interface name is a somewhat complex string.</p>
@@ -253,7 +277,7 @@ from such an account, it will not list any interfaces.</p>
 
 <dd>
 <p>Add a field to the list of fields to display if <strong>-T fields</strong> is
-selected.  This option can be used multiple times on the command line. 
+selected.  This option can be used multiple times on the command line.
 At least one field must be provided if the <strong>-T fields</strong> option is
 selected.</p>
 <p>Example: <strong>-e frame.number -e ip.addr -e udp</strong></p>
@@ -273,8 +297,17 @@ as the first line of the output; the field name will be separated using
 the same character as the field values.  Defaults to <strong>n</strong>.</p>
 <p><strong>separator=/t|/s|</strong>&lt;character&gt; Set the separator character to
 use for fields.  If <strong>/t</strong> tab will be used (this is the default), if
-<strong>/s</strong>, s single space will be used.  Otherwise any character that can be
+<strong>/s</strong>, a single space will be used.  Otherwise any character that can be
 accepted by the command line as part of the option may be used.</p>
+<p><strong>occurrence=f|l|a</strong> Select which occurrence to use for fields that have
+multiple occurrences.  If <strong>f</strong> the first occurrence will be used, if <strong>l</strong>
+the last occurrence will be used and if <strong>a</strong> all occurrences will be used
+(this is the default).</p>
+<p><strong>aggregator=,|/s|</strong>&lt;character&gt; Set the aggregator character to
+use for fields that have multiple occurrences.  If <strong>,</strong> a comma will be used
+(this is the default), if <strong>/s</strong>, a single space will be used.  Otherwise
+any character that can be accepted by the command line as part of the
+option may be used.</p>
 <p><strong>quote=d|s|n</strong> Set the quote character to use to surround fields.  <strong>d</strong>
 uses double-quotes, <strong>s</strong> single-quotes, <strong>n</strong> no quotes (the default).</p>
 </dd>
@@ -290,6 +323,83 @@ uses double-quotes, <strong>s</strong> single-quotes, <strong>n</strong> no quot
 option.  The output written with the <strong>-w</strong> option is raw packet data, not
 text, so there is no <strong>-F</strong> option to request text output.  The option <strong>-F</strong>
 without a value will list the available formats.</p>
+</dd>
+<dt><strong><a name="g_fields_fields2_fields3_protocols_values_decodes_defaultprefs_currentprefs" class="item">-G  [fields|fields2|fields3|protocols|values|decodes|defaultprefs|currentprefs]</a></strong></dt>
+
+<dd>
+<p>The <strong>-G</strong> option will cause <strong>Tshark</strong> to dump one of several types of glossaries
+and then exit.  If no specific glossary type is specified, then the <strong>fields</strong> report will be generated by default.</p>
+<p>The available report types include:</p>
+<p><strong>fields</strong>  Dumps the contents of the registration database to
+stdout. An independent program can take this output and format it into nice
+tables or HTML or whatever.  There is one record per line. Each record is
+either a protocol or a header field, differentiated by the first field.
+The fields are tab-delimited.</p>
+<pre>
+ * Protocols
+ * ---------
+ * Field 1 = 'P'
+ * Field 2 = descriptive protocol name
+ * Field 3 = protocol abbreviation
+ *
+ * Header Fields
+ * -------------
+ * Field 1 = 'F'
+ * Field 2 = descriptive field name
+ * Field 3 = field abbreviation
+ * Field 4 = type ( textual representation of the ftenum type )
+ * Field 5 = parent protocol abbreviation
+ * Field 6 = blurb describing field</pre>
+<p><strong>fields2</strong>  Same as the <strong>fields</strong> report but includes two additional columns.</p>
+<pre>
+ * Field 7 = base for display (for integer types); &quot;parent bitfield width&quot; for FT_BOOLEAN
+ * Field 8 = blurb describing field (yes, apparently we repeated this accidentally)</pre>
+<p><strong>fields3</strong>  Same as the <strong>fields</strong> report but includes two additional columns.</p>
+<pre>
+ * Field 7 = base for display (for integer types); &quot;parent bitfield width&quot; for FT_BOOLEAN
+ * Field 8 = bitmask: format: hex: 0x....</pre>
+<p><strong>protocols</strong> Dumps the protocols in the registration database to stdout.
+An independent program can take this output and format it into nice tables
+or HTML or whatever. There is one record per line. The fields are tab-delimited.</p>
+<pre>
+ * Field 1 = protocol name
+ * Field 2 = protocol short name
+ * Field 3 = protocol filter name</pre>
+<p><strong>values</strong> Dumps the value_strings, range_strings or true/false strings
+for fields that have them. There is one record per line. Fields are
+tab-delimited.  There are three types of records: Value String, Range
+String and True/False String. The first field, 'V', 'R' or 'T', indicates
+the type of record.</p>
+<pre>
+ * Value Strings
+ * -------------
+ * Field 1 = 'V'
+ * Field 2 = field abbreviation to which this value string corresponds
+ * Field 3 = Integer value
+ * Field 4 = String
+ *
+ * Range Strings
+ * -------------
+ * Field 1 = 'R'
+ * Field 2 = field abbreviation to which this range string corresponds
+ * Field 3 = Integer value: lower bound
+ * Field 4 = Integer value: upper bound
+ * Field 5 = String
+ *
+ * True/False Strings
+ * ------------------
+ * Field 1 = 'T'
+ * Field 2 = field abbreviation to which this true/false string corresponds
+ * Field 3 = True String
+ * Field 4 = False String</pre>
+<p><strong>decodes</strong> Dumps the &quot;layer type&quot;/&quot;decode as&quot; associations to stdout.
+There is one record per line. The fields are tab-delimited.</p>
+<pre>
+ * Field 1 = layer type, e.g. &quot;tcp.port&quot;
+ * Field 2 = selector in decimal
+ * Field 3 = &quot;decode as&quot; name, e.g. &quot;http&quot;</pre>
+<p><strong>defaultprefs</strong>  Dumps a default preferences file to stdout.</p>
+<p><strong>currentprefs</strong>  Dumps a copy of the current preferences file to stdout.</p>
 </dd>
 <dt><strong><a name="h" class="item">-h</a></strong></dt>
 
@@ -316,6 +426,18 @@ read data from the standard input.  Data read from pipes must be in
 standard libpcap format.</p>
 <p>Note: the Win32 version of <strong>TShark</strong> doesn't support capturing from
 pipes!</p>
+</dd>
+<dt><strong><a name="i" class="item">-I</a></strong></dt>
+
+<dd>
+<p>Put the interface in &quot;monitor mode&quot;; this is supported only on IEEE
+802.11 Wi-Fi interfaces, and supported only on some operating systems.</p>
+<p>Note that in monitor mode the adapter might disassociate from the
+network with which it's associated, so that you will not be able to use
+any wireless networks with that adapter.  This could prevent accessing
+files on a network server, or resolving host names or network addresses,
+if you are capturing in monitor mode and are not connected to another
+network with another adapter.</p>
 </dd>
 <dt><strong><a name="k_keytab" class="item">-K  &lt;keytab&gt;</a></strong></dt>
 
@@ -359,8 +481,8 @@ names); the <strong>-N</strong> flag might override this one.</p>
 <dd>
 <p>Turn on name resolving only for particular types of addresses and port
 numbers, with name resolving for other types of addresses and port
-numbers turned off. This flag overrides <strong>-n</strong> if both <strong>-N</strong> and <strong>-n</strong> are 
-present. If both <strong>-N</strong> and <strong>-n</strong> flags are not present, all name resolutions are 
+numbers turned off. This flag overrides <strong>-n</strong> if both <strong>-N</strong> and <strong>-n</strong> are
+present. If both <strong>-N</strong> and <strong>-n</strong> flags are not present, all name resolutions are
 turned on.</p>
 <p>The argument is a string that may contain the letters:</p>
 <p><strong>m</strong> to enable MAC address resolution</p>
@@ -394,7 +516,7 @@ machine.</p>
 captured that is normally shown when saving a capture to a file;
 instead, just display, at the end of the capture, a count of packets
 captured.  On systems that support the SIGINFO signal, such as various
-BSDs, you can cause the current count to be displayed by typing your 
+BSDs, you can cause the current count to be displayed by typing your
 &quot;status&quot; character (typically control-T, although it
 might be set to &quot;disabled&quot; by default on at least some BSDs, so you'd
 have to explicitly set it to use it).</p>
@@ -406,8 +528,8 @@ printed, just the statistics.</p>
 <dt><strong><a name="r_infile" class="item">-r  &lt;infile&gt;</a></strong></dt>
 
 <dd>
-<p>Read packet data from <em>infile</em>, can be any supported capture file format 
-(including gzipped files). It's <strong>not</strong> possible to use named pipes 
+<p>Read packet data from <em>infile</em>, can be any supported capture file format
+(including gzipped files). It's <strong>not</strong> possible to use named pipes
 or stdin here!</p>
 </dd>
 <dt><strong><a name="read" class="item">-R  &lt;read (display) filter&gt;</a></strong></dt>
@@ -421,7 +543,7 @@ matching the filter are discarded rather than being printed or written.</p>
 <dt><strong><a name="s_capture_snaplen" class="item">-s  &lt;capture snaplen&gt;</a></strong></dt>
 
 <dd>
-<p>Set the default snapshot length to use when capturing live data. 
+<p>Set the default snapshot length to use when capturing live data.
 No more than <em>snaplen</em> bytes of each network packet will be read into
 memory, or saved to disk.  A value of 0 specifies a snapshot length of
 65535, so that the full packet is captured; this is the default.</p>
@@ -437,11 +559,11 @@ memory, or saved to disk.  A value of 0 specifies a snapshot length of
 <dd>
 <p>Set the format of the packet timestamp printed in summary lines.
 The format can be one of:</p>
-<p><strong>ad</strong> absolute with date: The absolute date and time is the actual time and 
+<p><strong>ad</strong> absolute with date: The absolute date and time is the actual time and
 date the packet was captured</p>
-<p><strong>a</strong> absolute: The absolute time is the actual time the packet was captured, 
+<p><strong>a</strong> absolute: The absolute time is the actual time the packet was captured,
 with no date displayed</p>
-<p><strong>r</strong> relative: The relative time is the time elapsed between the first packet 
+<p><strong>r</strong> relative: The relative time is the time elapsed between the first packet
 and the current packet</p>
 <p><strong>d</strong> delta: The delta time is the time since the previous packet was
 captured</p>
@@ -490,8 +612,8 @@ than a one-line summary of the packet.</p>
 <dd>
 <p>Write raw packet data to <em>outfile</em> or to the standard output if
 <em>outfile</em> is '-'.</p>
-<p>NOTE: -w provides raw packet data, not text. If you want text output 
-you need to redirect stdout (e.g. using '&gt;'), don't use the <strong>-w</strong> 
+<p>NOTE: -w provides raw packet data, not text. If you want text output
+you need to redirect stdout (e.g. using '&gt;'), don't use the <strong>-w</strong>
 option for this.</p>
 </dd>
 <dt><strong><a name="x" class="item">-x</a></strong></dt>
@@ -534,15 +656,15 @@ to be printed.</p>
 <dt><strong><a name="z_dcerpc_rtt_uuid_major_minor_filter" class="item"><strong>-z</strong> dcerpc,rtt,<em>uuid</em>,<em>major</em>.<em>minor</em>[,<em>filter</em>]</a></strong></dt>
 
 <dd>
-<p>Collect call/reply RTT data for DCERPC interface <em>uuid</em>, 
+<p>Collect call/reply RTT data for DCERPC interface <em>uuid</em>,
 version <em>major</em>.<em>minor</em>.
-Data collected is the number of calls for each procedure, MinRTT, MaxRTT 
+Data collected is the number of calls for each procedure, MinRTT, MaxRTT
 and AvgRTT.</p>
 <p>Example: <strong>-z&nbsp;dcerpc,rtt,12345778-1234-abcd-ef00-0123456789ac,1.0</strong> will collect data for the CIFS SAMR Interface.</p>
 <p>If the optional <em>filter</em> is provided, the stats will only be calculated
 on those calls that match that filter.</p>
-<p>Example: <strong>-z&nbsp;dcerpc,rtt,12345778-1234-abcd-ef00-0123456789ac,1.0,ip.addr==1.2.3.4</strong> willcollect SAMR
-RTT statistics for a specific host.</p>
+<p>Example: <strong>-z&nbsp;dcerpc,rtt,12345778-1234-abcd-ef00-0123456789ac,1.0,ip.addr==1.2.3.4</strong>
+will collect SAMR RTT statistics for a specific host.</p>
 <p>This option can be used multiple times on the command line.</p>
 </dd>
 <dt><strong><a name="z_io_phs_filter" class="item"><strong>-z</strong> io,phs[,<em>filter</em>]</a></strong></dt>
@@ -575,23 +697,23 @@ which only calculates the number of packets and bytes in each interval.</p>
 <code>MIN()</code>, <code>MAX()</code>, and <code>AVG()</code> using a slightly different filter syntax:</p>
 <pre>
   [COUNT|SUM|MIN|MAX|AVG](&lt;field&gt;)&lt;filter&gt;</pre>
-<p>NOTE: One important thing to note here is that the field that the 
-calculation is based on MUST also be part of the filter string or 
+<p>NOTE: One important thing to note here is that the field that the
+calculation is based on MUST also be part of the filter string or
 else the calculation will fail.</p>
 <p>So: <strong>-z io,stat,0.010,AVG(smb.time)</strong> does not work.  Use <strong>-z
 io,stat,0.010,AVG(smb.time)smb.time</strong> instead.  Also be aware that a field
 can exist multiple times inside the same packet and will then be counted
 multiple times in those packets.</p>
-<p>NOTE: A second important thing to note is that the system setting for 
-decimal separator is set to &quot;.&quot;! If it is set to &quot;,&quot; the statistics 
+<p>NOTE: A second important thing to note is that the system setting for
+decimal separator is set to &quot;.&quot;! If it is set to &quot;,&quot; the statistics
 will not be displayed per filter.</p>
-<p>COUNT(&lt;field&gt;) can be used on any type which has a display filter name. 
+<p>COUNT(&lt;field&gt;) can be used on any type which has a display filter name.
 It will count how many times this particular field is encountered in the
 filtered packet list.</p>
 <p>Example: <strong>-z io,stat,0.010,COUNT(smb.sid)smb.sid</strong></p>
 <p>This will count the total number of SIDs seen in each 10ms interval.</p>
 <p>SUM(&lt;field&gt;) can only be used on named fields of integer type.
-This will sum together every occurence of this fields value for each interval.</p>
+This will sum together every occurrence of this field's value for each interval.</p>
 <p>Example: <strong>-z io,stat,0.010,SUM(frame.pkt_len)frame.pkt_len</strong></p>
 <p>This will report the total number of bytes seen in all the packets within
 an interval.</p>
@@ -610,24 +732,25 @@ time and average response time.</p>
 <dt><strong><a name="z_conv_type_filter" class="item"><strong>-z</strong> conv,<em>type</em>[,<em>filter</em>]</a></strong></dt>
 
 <dd>
-<p>Create a table that lists all conversations that could be seen in the capture.
-<em>type</em> specifies which type of conversation we want to generate the 
-statistics for; currently the supported ones are</p>
+<p>Create a table that lists all conversations that could be seen in the
+capture.  <em>type</em> specifies the conversation endpoint types for which we
+want to generate the statistics; currently the supported ones are:</p>
 <pre>
-  &quot;eth&quot;   Ethernet
-  &quot;fc&quot;    Fibre Channel
-  &quot;fddi&quot;  FDDI
-  &quot;ip&quot;    IP addresses
+  &quot;eth&quot;   Ethernet addresses
+  &quot;fc&quot;    Fibre Channel addresses
+  &quot;fddi&quot;  FDDI addresses
+  &quot;ip&quot;    IPv4 addresses
+  &quot;ipv6&quot;  IPv6 addresses
   &quot;ipx&quot;   IPX addresses
   &quot;tcp&quot;   TCP/IP socket pairs  Both IPv4 and IPv6 are supported
-  &quot;tr&quot;    Token Ring
+  &quot;tr&quot;    Token Ring addresses
   &quot;udp&quot;   UDP/IP socket pairs  Both IPv4 and IPv6 are supported</pre>
 <p>If the optional <em>filter</em> is specified, only those packets that match the
 filter will be used in the calculations.</p>
 <p>The table is presented with one line for each conversation and displays
-number of packets/bytes in each direction as well as total number of 
-packets/bytes.
-The table is sorted according to total number of bytes.</p>
+the number of packets/bytes in each direction as well as the total
+number of packets/bytes.  The table is sorted according to the total
+number of bytes.</p>
 </dd>
 <dt><strong><a name="z_proto_colinfo_filter_field" class="item"><strong>-z</strong> proto,colinfo,<em>filter</em>,<em>field</em></a></strong></dt>
 
@@ -638,7 +761,7 @@ This feature can be used to append arbitrary fields to the Info column
 in addition to the normal content of that column.
 <em>field</em> is the display-filter name of a field which value should be placed
 in the Info column.
-<em>filter</em> is a filterstring that controls for which packets the field value
+<em>filter</em> is a filter string that controls for which packets the field value
 will be presented in the info column. <em>field</em> will only be presented in the
 Info column for the packets which match <em>filter</em>.</p>
 <p>NOTE: In order for <strong>TShark</strong> to be able to extract the <em>field</em> value
@@ -652,11 +775,43 @@ host 1.2.3.4 use:</p>
 <p><strong>-z &quot;proto,colinfo,nfs.fh.hash &amp;&amp; ip.src==1.2.3.4,nfs.fh.hash&quot;</strong></p>
 <p>This option can be used multiple times on the command line.</p>
 </dd>
+<dt><strong><a name="z_diameter_avp_cmd_code_field_field" class="item"><strong>-z</strong> diameter,avp[,<em>cmd.code</em>,<em>field</em>,<em>field</em>,<em>...</em>]</a></strong></dt>
+
+<dd>
+<p>This option enables extraction of most important diameter fields from large capture files.
+Exactly one text line for each diameter message with matched <strong>diameter.cmd.code</strong> will be printed.</p>
+<p>Empty diameter command code or '*' can be specified to mach any <strong>diameter.cmd.code</strong></p>
+<p>Example: <strong>-z diameter,avp</strong>  extract default field set from diameter messages.</p>
+<p>Example: <strong>-z diameter,avp,280</strong>  extract default field set from diameter DWR messages.</p>
+<p>Example: <strong>-z diameter,avp,272</strong>  extract default field set from diameter CC messages.</p>
+<p>Extract most important fields from diameter CC messages:</p>
+<p><strong>tshark -r file.cap.gz -q -z diameter,avp,272,CC-Request-Type,CC-Request-Number,Session-Id,Subscription-Id-Data,Rating-Group,Result-Code</strong></p>
+<p>Following fields will be printed out for each diameter message:</p>
+<pre>
+  &quot;frame&quot;        Frame number.
+  &quot;time&quot;         Unix time of the frame arrival.
+  &quot;src&quot;          Source address.
+  &quot;srcport&quot;      Source port.
+  &quot;dst&quot;          Destination address.
+  &quot;dstport&quot;      Destination port.
+  &quot;proto&quot;        Constant string 'diameter', which can be used for post processing of tshark output. e.g. grep/sed/awk.
+  &quot;msgnr&quot;        seq. number of diameter message within the frame. E.g. '2' for the third diameter message in the same frame.
+  &quot;is_request&quot;   '0' if message is a request, '1' if message is an answer.
+  &quot;cmd&quot;          diameter.cmd_code, E.g. '272' for credit control messages.
+  &quot;req_frame&quot;    Number of frame where matched request was found or '0'.
+  &quot;ans_frame&quot;    Number of frame where matched answer was found or '0'.
+  &quot;resp_time&quot;    response time in seconds, '0' in case if matched Request/Answer is not found in trace. E.g. in the begin or end of capture.</pre>
+<p><strong>-z diameter,avp</strong> option is much faster than <strong>-V -T text</strong> or <strong>-T pdml</strong> options.</p>
+<p><strong>-z diameter,avp</strong> option is more powerful than <strong>-T field</strong> and <strong>-z proto,colinfo</strong> options.</p>
+<p>Multiple diameter messages in one frame are supported.</p>
+<p>Several fields with same name within one diameter message are supported, e.g. <em>diameter.Subscription-Id-Data</em> or <em>diameter.Rating-Group</em>.</p>
+<p>Note: <strong>tshark -q</strong> option is recommended to suppress default <strong>tshark</strong> output.</p>
+</dd>
 <dt><strong><a name="z_rpc_rtt_program_version_filter" class="item"><strong>-z</strong> rpc,rtt,<em>program</em>,<em>version</em>[,<em>filter</em>]</a></strong></dt>
 
 <dd>
 <p>Collect call/reply RTT data for <em>program</em>/<em>version</em>.  Data collected
-is number of calls for each procedure, MinRTT, MaxRTT and AvgRTT. 
+is number of calls for each procedure, MinRTT, MaxRTT and AvgRTT.
 Example: <strong>-z rpc,rtt,100003,3</strong> will collect data for NFS v3.</p>
 <p>If the optional <em>filter</em> is provided, the stats will only be calculated
 on those calls that match that filter.</p>
@@ -667,9 +822,9 @@ RTT statistics for a specific file.</p>
 <dt><strong><a name="z_rpc_programs" class="item"><strong>-z</strong> rpc,programs</a></strong></dt>
 
 <dd>
-<p>Collect call/reply RTT data for all known ONC-RPC programs/versions.  
-Data collected is number of calls for each protocol/version, MinRTT, 
-MaxRTT and AvgRTT. 
+<p>Collect call/reply RTT data for all known ONC-RPC programs/versions.
+Data collected is number of calls for each protocol/version, MinRTT,
+MaxRTT and AvgRTT.
 This option can only be used once on the command line.</p>
 </dd>
 <dt><strong><a name="z_rtp_streams" class="item"><strong>-z</strong> rtp,streams</a></strong></dt>
@@ -682,7 +837,7 @@ mean jitter and packet loss percentages.</p>
 
 <dd>
 <p>Collect call/reply RTT data for SMB.  Data collected
-is number of calls for each SMB command, MinRTT, MaxRTT and AvgRTT. 
+is number of calls for each SMB command, MinRTT, MaxRTT and AvgRTT.
 Example: <strong>-z smb,rtt</strong>.
 The data will be presented as separate tables for all normal SMB commands,
 all Transaction2 commands and all NT Transaction commands.
@@ -696,7 +851,7 @@ This is a flaw that might be fixed in the future.</p>
 <p>If the optional <em>filter</em> is provided, the stats will only be calculated
 on those calls that match that filter.</p>
 <p>Example: <strong>-z &quot;smb,rtt,ip.addr==1.2.3.4&quot;</strong> will only collect stats for
-SMB packets echanged by the host at IP address 1.2.3.4 .</p>
+SMB packets exchanged by the host at IP address 1.2.3.4 .</p>
 </dd>
 <dt><strong><a name="z_smb_sids" class="item"><strong>-z</strong> smb,sids</a></strong></dt>
 
@@ -714,12 +869,11 @@ is relatively restricted with a hope of future expansion.</p>
 <dt><strong><a name="z_mgcp_rtd_filter" class="item"><strong>-z</strong> mgcp,rtd[<em>,filter</em>]</a></strong></dt>
 
 <dd>
-<p>Collect requests/response RTD (Response Time Delay) data for MGCP. 
+<p>Collect requests/response RTD (Response Time Delay) data for MGCP.
 (This is similar to <strong>-z smb,rtt</strong>). Data collected is the number of calls
 for each known MGCP Type, MinRTD, MaxRTD and AvgRTD.
-Additionally you get the number of duplicate requests/responses, 
-unresponded requests, responses ,which don't match with
-any request. 
+Additionally you get the number of duplicate requests/responses,
+unresponded requests, responses, which don't match with any request.
 Example: <strong>-z mgcp,rtd</strong>.</p>
 <p>This option can be used multiple times on the command line.</p>
 <p>If the optional <em>filter</em> is provided, the stats will only be calculated
@@ -730,12 +884,11 @@ MGCP packets exchanged by the host at IP address 1.2.3.4 .</p>
 <dt><strong><a name="z_megaco_rtd_filter" class="item"><strong>-z</strong> megaco,rtd[<em>,filter</em>]</a></strong></dt>
 
 <dd>
-<p>Collect requests/response RTD (Response Time Delay) data for MEGACO. 
+<p>Collect requests/response RTD (Response Time Delay) data for MEGACO.
 (This is similar to <strong>-z smb,rtt</strong>). Data collected is the number of calls
 for each known MEGACO Type, MinRTD, MaxRTD and AvgRTD.
-Additionally you get the number of duplicate requests/responses, 
-unresponded requests, responses ,which don't match with
-any request. 
+Additionally you get the number of duplicate requests/responses,
+unresponded requests, responses, which don't match with any request.
 Example: <strong>-z megaco,rtd</strong>.</p>
 <p>If the optional <em>filter</em> is provided, the stats will only be calculated
 on those calls that match that filter.
@@ -746,9 +899,9 @@ MEGACO packets exchanged by the host at IP address 1.2.3.4 .</p>
 <dt><strong><a name="z_h225_counter_filter" class="item"><strong>-z</strong> h225,counter[<em>,filter</em>]</a></strong></dt>
 
 <dd>
-<p>Count ITU-T H.225 messages and their reasons. In the first column you get a 
+<p>Count ITU-T H.225 messages and their reasons. In the first column you get a
 list of H.225 messages and H.225 message reasons, which occur in the current
-capture file. The number of occurences of each message or reason is displayed 
+capture file. The number of occurrences of each message or reason is displayed
 in the second column.</p>
 <p>Example: <strong>-z h225,counter</strong>.</p>
 <p>If the optional <em>filter</em> is provided, the stats will only be calculated
@@ -760,10 +913,10 @@ H.225 packets exchanged by the host at IP address 1.2.3.4 .</p>
 <dt><strong><a name="z_h225_srt_filter" class="item"><strong>-z</strong> h225,srt[<em>,filter</em>]</a></strong></dt>
 
 <dd>
-<p>Collect requests/response SRT (Service Response Time) data for ITU-T H.225 RAS. 
+<p>Collect requests/response SRT (Service Response Time) data for ITU-T H.225 RAS.
 Data collected is number of calls of each ITU-T H.225 RAS Message Type,
-Minimum SRT, Maximum SRT, Average SRT, Minimum in Frame, and Maximum in Frame. 
-You will also get the number of Open Requests (Unresponded Requests), 
+Minimum SRT, Maximum SRT, Average SRT, Minimum in Frame, and Maximum in Frame.
+You will also get the number of Open Requests (Unresponded Requests),
 Discarded Responses (Responses without matching request) and Duplicate Messages.
 Example: <strong>-z h225,srt</strong>.</p>
 <p>If the optional <em>filter</em> is provided, the stats will only be calculated
@@ -775,8 +928,8 @@ ITU-T H.225 RAS packets exchanged by the host at IP address 1.2.3.4 .</p>
 <dt><strong><a name="z_sip_stat_filter" class="item"><strong>-z</strong> sip,stat[<em>,filter</em>]</a></strong></dt>
 
 <dd>
-<p>This option will activate a counter for SIP messages. You will get the number 
-of occurences of each SIP Method and of each SIP Status-Code. Additionally you 
+<p>This option will activate a counter for SIP messages. You will get the number
+of occurrences of each SIP Method and of each SIP Status-Code. Additionally you
 also get the number of resent SIP Messages (only for SIP over UDP).</p>
 <p>Example: <strong>-z sip,stat</strong>.</p>
 <p>This option can be used multiple times on the command line.</p>
@@ -792,7 +945,8 @@ SIP packets exchanged by the host at IP address 1.2.3.4 .</p>
 </p>
 <hr />
 <h1><a name="capture_filter_syntax">CAPTURE FILTER SYNTAX</a></h1>
-<p>See the manual page of pcap-filter(4) or, if that doesn't exist, <code>tcpdump(8)</code>.</p>
+<p>See the manual page of pcap-filter(4) or, if that doesn't exist, <code>tcpdump(8)</code>,
+or, if that doesn't exist, <a href="http://wiki.wireshark.org/CaptureFilters">http://wiki.wireshark.org/CaptureFilters</a>.</p>
 <p>
 </p>
 <hr />
@@ -862,6 +1016,9 @@ attempts are made to resolve them.  The file has the standard <em class="file">h
 file syntax; each line contains one IP address and name, separated by
 whitespace. The same directory as for the personal preferences file is
 used.</p>
+<p>Capture filter name resolution is handled by libpcap on UNIX-compatible
+systems and WinPCAP on Windows.  As such the Wireshark personal <em class="file">hosts</em> file
+will not be consulted for capture filter name resolution.</p>
 </dd>
 <dt><strong>Name Resolution (ethers)</strong></dt>
 
@@ -883,13 +1040,16 @@ UNIX-compatible systems, and in the main installation directory (for
 example, <em class="file">C:\Program Files\Wireshark</em>) on Windows systems.</p>
 <p>The personal <em class="file">ethers</em> file is looked for in the same directory as the personal
 preferences file.</p>
+<p>Capture filter name resolution is handled by libpcap on UNIX-compatible
+systems and WinPCAP on Windows.  As such the Wireshark personal <em class="file">ethers</em> file
+will not be consulted for capture filter name resolution.</p>
 </dd>
 <dt><strong>Name Resolution (manuf)</strong></dt>
 
 <dd>
-<p>The <em class="file">manuf</em> file is used to match the 3-byte vendor portion of a 6-byte 
-hardware address with the manufacturer's name; it can also contain well-known 
-MAC addresses and address ranges specified with a netmask.  The format of the 
+<p>The <em class="file">manuf</em> file is used to match the 3-byte vendor portion of a 6-byte
+hardware address with the manufacturer's name; it can also contain well-known
+MAC addresses and address ranges specified with a netmask.  The format of the
 file is the same as the <em class="file">ethers</em> files, except that entries of the form:</p>
 <pre>
   00:00:0C      Cisco</pre>
@@ -908,8 +1068,8 @@ preferences file.</p>
 <dt><strong>Name Resolution (ipxnets)</strong></dt>
 
 <dd>
-<p>The <em class="file">ipxnets</em> files are used to correlate 4-byte IPX network numbers to 
-names. First the global <em class="file">ipxnets</em> file is tried and if that address is not 
+<p>The <em class="file">ipxnets</em> files are used to correlate 4-byte IPX network numbers to
+names. First the global <em class="file">ipxnets</em> file is tried and if that address is not
 found there the personal one is tried next.</p>
 <p>The format is the same as the <em class="file">ethers</em>
 file, except that each address is four bytes instead of six.
@@ -926,6 +1086,116 @@ UNIX-compatible systems, and in the main installation directory (for
 example, <em class="file">C:\Program Files\Wireshark</em>) on Windows systems.</p>
 <p>The personal <em class="file">ipxnets</em> file is looked for in the same directory as the
 personal preferences file.</p>
+</dd>
+</dl>
+<p>
+</p>
+<hr />
+<h1><a name="environment_variables">ENVIRONMENT VARIABLES</a></h1>
+<dl>
+<dt><strong><a name="wireshark_debug_ep_no_chunks" class="item">WIRESHARK_DEBUG_EP_NO_CHUNKS</a></strong></dt>
+
+<dd>
+<p>Normally per-packet memory is allocated in large &quot;chunks.&quot;  This behavior
+doesn't work well with debugging tools such as Valgrind or ElectricFence.
+Export this environment variable to force individual allocations.
+Note: disabling chunks also disables canaries (see below).</p>
+</dd>
+<dt><strong><a name="wireshark_debug_se_no_chunks" class="item">WIRESHARK_DEBUG_SE_NO_CHUNKS</a></strong></dt>
+
+<dd>
+<p>Normally per-file memory is allocated in large &quot;chunks.&quot;  This behavior
+doesn't work well with debugging tools such as Valgrind or ElectricFence.
+Export this environment variable to force individual allocations.
+Note: disabling chunks also disables canaries (see below).</p>
+</dd>
+<dt><strong><a name="wireshark_debug_ep_no_canary" class="item">WIRESHARK_DEBUG_EP_NO_CANARY</a></strong></dt>
+
+<dd>
+<p>Normally per-packet memory allocations are separated by &quot;canaries&quot; which
+allow detection of memory overruns.  This comes at the expense of some extra
+memory usage.  Exporting this environment variable disables these canaries.</p>
+</dd>
+<dt><strong><a name="wireshark_debug_se_use_canary" class="item">WIRESHARK_DEBUG_SE_USE_CANARY</a></strong></dt>
+
+<dd>
+<p>Exporting this environment variable causes per-file memory allocations to be
+protected with &quot;canaries&quot; which allow for detection of memory overruns.
+This comes at the expense of significant extra memory usage.</p>
+</dd>
+<dt><strong><a name="wireshark_debug_scrub_memory" class="item">WIRESHARK_DEBUG_SCRUB_MEMORY</a></strong></dt>
+
+<dd>
+<p>If this environment variable is exported, the contents of per-packet and
+per-file memory is initialized to 0xBADDCAFE when the memory is allocated
+and is reset to 0xDEADBEEF when the memory is freed.  This functionality is
+useful mainly to developers looking for bugs in the way memory is handled.</p>
+</dd>
+<dt><strong><a name="wireshark_run_from_build_directory" class="item">WIRESHARK_RUN_FROM_BUILD_DIRECTORY</a></strong></dt>
+
+<dd>
+<p>This environment variable causes the plugins and other data files to be loaded
+from the build directory (where the program was compiled) rather than from the
+standard locations.  It has no effect when the program in question is running
+with root (or setuid) permissions on *NIX.</p>
+</dd>
+<dt><strong><a name="wireshark_data_dir" class="item">WIRESHARK_DATA_DIR</a></strong></dt>
+
+<dd>
+<p>This environment variable causes the various data files to be loaded from
+a directory other than the standard locations.  It has no effect when the
+program in question is running with root (or setuid) permissions on *NIX.</p>
+</dd>
+<dt><strong><a name="wireshark_python_dir" class="item">WIRESHARK_PYTHON_DIR</a></strong></dt>
+
+<dd>
+<p>This environment variable points to an alternate location for Python.
+It has no effect when the program in question is running with root (or setuid)
+permissions on *NIX.</p>
+</dd>
+<dt><strong><a name="erf_records_to_check" class="item">ERF_RECORDS_TO_CHECK</a></strong></dt>
+
+<dd>
+<p>This environment variable controls the number of ERF records checked when
+deciding if a file really is in the ERF format.  Setting this environment
+variable a number higher than the default (20) would make false positives
+less likely.</p>
+</dd>
+<dt><strong><a name="ipfix_records_to_check" class="item">IPFIX_RECORDS_TO_CHECK</a></strong></dt>
+
+<dd>
+<p>This environment variable controls the number of IPFIX records checked when
+deciding if a file really is in the IPFIX format.  Setting this environment
+variable a number higher than the default (20) would make false positives
+less likely.</p>
+</dd>
+<dt><strong><a name="wireshark_abort_on_dissector_bug" class="item">WIRESHARK_ABORT_ON_DISSECTOR_BUG</a></strong></dt>
+
+<dd>
+<p>If this environment variable is set, <strong>TShark</strong> will call <code>abort(3)</code>
+when a dissector bug is encountered.  <code>abort(3)</code> will cause the program to
+exit abnormally; if you are running <strong>TShark</strong> in a debugger, it
+should halt in the debugger and allow inspection of the process, and, if
+you are not running it in a debugger, it will, on some OSes, assuming
+your environment is configured correctly, generate a core dump file.
+This can be useful to developers attempting to troubleshoot a problem
+with a protocol dissector.</p>
+</dd>
+<dt><strong><a name="wireshark_ep_verify_pointers" class="item">WIRESHARK_EP_VERIFY_POINTERS</a></strong></dt>
+
+<dd>
+<p>This environment variable, if exported, causes certain uses of pointers to be
+audited to ensure they do not point to memory that is deallocated after each
+packet has been fully dissected.  This can be useful to developers writing or
+auditing code.</p>
+</dd>
+<dt><strong><a name="wireshark_se_verify_pointers" class="item">WIRESHARK_SE_VERIFY_POINTERS</a></strong></dt>
+
+<dd>
+<p>This environment variable, if exported, causes certain uses of pointers to be
+audited to ensure they do not point to memory that is deallocated after when
+a capture file is closed.  This can be useful to developers writing or
+auditing code.</p>
 </dd>
 </dl>
 <p>

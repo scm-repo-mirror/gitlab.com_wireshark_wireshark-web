@@ -11,10 +11,12 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/docs/man-pages/
 
 PAGES=\
 	capinfos.html	\
+	dftest.html	\
 	dumpcap.html	\
 	editcap.html	\
 	idl2wrs.html	\
 	mergecap.html	\
+	randpkt.html	\
 	rawshark.html	\
 	text2pcap.html	\
 	tshark.html	\

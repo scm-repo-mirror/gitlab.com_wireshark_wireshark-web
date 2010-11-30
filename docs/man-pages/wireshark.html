@@ -2,8 +2,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>The Wireshark Network Analyzer 1.3.1</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>The Wireshark Network Analyzer 1.5.0</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
@@ -32,6 +32,7 @@
 	<li><a href="#capture_filter_syntax">CAPTURE FILTER SYNTAX</a></li>
 	<li><a href="#display_filter_syntax">DISPLAY FILTER SYNTAX</a></li>
 	<li><a href="#files">FILES</a></li>
+	<li><a href="#environment_variables">ENVIRONMENT VARIABLES</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
 	<li><a href="#notes">NOTES</a></li>
 	<li><a href="#authors">AUTHORS</a></li>
@@ -64,8 +65,10 @@
 [&nbsp;<strong>-h</strong>&nbsp;]
 [&nbsp;<strong>-H</strong>&nbsp;]
 [&nbsp;<strong>-i</strong>&nbsp;&lt;capture&nbsp;interface&gt;|-&nbsp;]
+[&nbsp;<strong>-J</strong>&nbsp;&lt;jump&nbsp;filter&gt;&nbsp;]
+[&nbsp;<strong>-j</strong>&nbsp;]
 [&nbsp;<strong>-k</strong>&nbsp;]
-[&nbsp;<strong>-K</strong>&nbsp;&lt;keytab&gt;&nbsp;] 
+[&nbsp;<strong>-K</strong>&nbsp;&lt;keytab&gt;&nbsp;]
 [&nbsp;<strong>-l</strong>&nbsp;]
 [&nbsp;<strong>-L</strong>&nbsp;]
 [&nbsp;<strong>-m</strong>&nbsp;&lt;font&gt;&nbsp;]
@@ -224,12 +227,14 @@ it from the menus instead. Those users may just skip this section.</p>
 <p>Specify a criterion that specifies when <strong>Wireshark</strong> is to stop writing
 to a capture file.  The criterion is of the form <em>test</em><strong>:</strong><em>value</em>,
 where <em>test</em> is one of:</p>
-<p><strong>duration</strong>:<em>value</em> Stop writing to a capture file after <em>value</em> seconds have elapsed.</p>
-<p><strong>filesize</strong>:<em>value</em> Stop writing to a capture file after it reaches a size of <em>value</em>
-kilobytes (where a kilobyte is 1024 bytes). If this option
-is used together with the -b option, Wireshark will stop writing to the
-current capture file and switch to the next one if filesize is reached.</p>
-<p><strong>files</strong>:<em>value</em> Stop writing to capture files after <em>value</em> number of files were written.</p>
+<p><strong>duration</strong>:<em>value</em> Stop writing to a capture file after <em>value</em> seconds have
+elapsed.</p>
+<p><strong>filesize</strong>:<em>value</em> Stop writing to a capture file after it reaches a size of
+<em>value</em> kilobytes (where a kilobyte is 1024 bytes). If this option is used
+together with the -b option, Wireshark will stop writing to the current
+capture file and switch to the next one if filesize is reached.</p>
+<p><strong>files</strong>:<em>value</em> Stop writing to capture files after <em>value</em> number of files
+were written.</p>
 </dd>
 <dt><strong><a name="b_capture_ring_buffer_option" class="item">-b  &lt;capture ring buffer option&gt;</a></strong></dt>
 
@@ -237,15 +242,15 @@ current capture file and switch to the next one if filesize is reached.</p>
 <p>Cause <strong>Wireshark</strong> to run in &quot;multiple files&quot; mode.  In &quot;multiple files&quot; mode,
 <strong>Wireshark</strong> will write to several capture files. When the first capture file
 fills up, <strong>Wireshark</strong> will switch writing to the next file and so on.</p>
-<p>The created filenames are based on the filename given with the <strong>-w</strong> flag, the number of
-the file and on the creation date and time,
-e.g. outfile_00001_20050604120117.pcap, outfile_00001_20050604120523.pcap, ...</p>
+<p>The created filenames are based on the filename given with the <strong>-w</strong> flag,
+the number of the file and on the creation date and time,
+e.g. outfile_00001_20050604120117.pcap, outfile_00002_20050604120523.pcap, ...</p>
 <p>With the <em>files</em> option it's also possible to form a &quot;ring buffer&quot;.
 This will fill up new files until the number of files specified,
 at which point <strong>Wireshark</strong> will discard the data in the first file and start
 writing to that file and so on. If the <em>files</em> option is not set,
 new files filled up until one of the capture stop conditions match (or
-until the disk if full).</p>
+until the disk is full).</p>
 <p>The criterion is of the form <em>key</em><strong>:</strong><em>value</em>,
 where <em>key</em> is one of:</p>
 <p><strong>duration</strong>:<em>value</em> switch to the next file after <em>value</em> seconds have
@@ -253,14 +258,29 @@ elapsed, even if the current file is not completely filled up.</p>
 <p><strong>filesize</strong>:<em>value</em> switch to the next file after it reaches a size of
 <em>value</em> kilobytes (where a kilobyte is 1024 bytes).</p>
 <p><strong>files</strong>:<em>value</em> begin again with the first file after <em>value</em> number of
-files were written (form a ring buffer).</p>
+files were written (form a ring buffer).  This value must be less than 100000.
+Caution should be used when using large numbers of files: some filesystems do
+not handle many files in a single directory well.  The <strong>files</strong> criterion
+requires either <strong>duration</strong> or <strong>filesize</strong> to be specified to control when to
+go to the next file.  It should be noted that each <strong>-b</strong> parameter takes exactly
+one criterion; to specify two criterion, each must be preceded by the <strong>-b</strong>
+option.</p>
+<p>Example: <strong>-b filesize:1024 -b files:5</strong> results in a ring buffer of five files
+of size one megabyte.</p>
 </dd>
-<dt><strong><a name="size" class="item">-B  &lt;capture buffer size (Win32 only)&gt;</a></strong></dt>
+<dt><strong><a name="b_capture_buffer_size" class="item">-B  &lt;capture buffer size&gt;</a></strong></dt>
 
 <dd>
-<p>Win32 only: set capture buffer size (in MB, default is 1MB). This is used by the
-the capture driver to buffer packet data until that data can be written to
-disk. If you encounter packet drops while capturing, try to increase this size.</p>
+<p>Set capture buffer size (in MB, default is 1MB).  This is used by the
+the capture driver to buffer packet data until that data can be written
+to disk.  If you encounter packet drops while capturing, try to increase
+this size.  Note that, while <strong>Tshark</strong> attempts to set the buffer size
+to 1MB by default, and can be told to set it to a larger value, the
+system or interface on which you're capturing might silently limit the
+capture buffer size to a lower value or raise it to a higher value.</p>
+<p>This is available on UNIX systems with libpcap 1.0.0 or later and on
+Windows.  It is not available on UNIX systems with earlier versions of
+libpcap.</p>
 </dd>
 <dt><strong><a name="c_capture_packet_count" class="item">-c  &lt;capture packet count&gt;</a></strong></dt>
 
@@ -337,6 +357,19 @@ there are no non-loopback interfaces. If there are no interfaces at all,
 read data from the standard input. On Windows systems, pipe names must be
 of the form ``\\pipe\.\<strong>pipename</strong>''. Data read from pipes must be in
 standard libpcap format.</p>
+</dd>
+<dt><strong><a name="j_jump_filter" class="item">-J  &lt;jump filter&gt;</a></strong></dt>
+
+<dd>
+<p>After reading in a capture file using the <strong>-r</strong> flag, jump to the packet
+matching the filter (display filter syntax). If no exact match is found
+the first packet after that is selected.</p>
+</dd>
+<dt><strong><a name="j" class="item">-j</a></strong></dt>
+
+<dd>
+<p>Use after <strong>-J</strong> to change the behavior when no exact match is found for
+the filter. With this option select the first packet before.</p>
 </dd>
 <dt><strong><a name="k" class="item">-k</a></strong></dt>
 
@@ -465,7 +498,7 @@ capture file; packets not matching the filter are discarded.</p>
 <dt><strong><a name="s_capture_snaplen" class="item">-s  &lt;capture snaplen&gt;</a></strong></dt>
 
 <dd>
-<p>Set the default snapshot length to use when capturing live data. 
+<p>Set the default snapshot length to use when capturing live data.
 No more than <em>snaplen</em> bytes of each network packet will be read into
 memory, or saved to disk.  A value of 0 specifies a snapshot length of
 65535, so that the full packet is captured; this is the default.</p>
@@ -512,6 +545,8 @@ are the values that can be used.</p>
 is in the form <em>extension_key</em><strong>:</strong><em>value</em>, where <em>extension_key</em> can be:</p>
 <p><strong>lua_script</strong>:<em>lua_script_filename</em> tells <strong>Wireshark</strong> to load the given script in addition to the
 default Lua scripts.</p>
+<p><strong>stdin_descr</strong>:<em>description</em> tells <strong>Wireshark</strong> to use the given description when
+capturing from standard input (<strong>-i -</strong>).</p>
 </dd>
 <dt><strong><a name="z_statistics" class="item">-z  &lt;statistics&gt;</a></strong></dt>
 
@@ -596,7 +631,7 @@ This is a flaw that might be fixed in the future.</p>
 <p>If the optional <em>filter</em> is provided, the stats will only be calculated
 on those calls that match that filter.</p>
 <p>Example: <strong>-z &quot;smb,srt,ip.addr==1.2.3.4&quot;</strong> will collect stats only for
-SMB packets echanged by the host at IP address 1.2.3.4 .</p>
+SMB packets exchanged by the host at IP address 1.2.3.4 .</p>
 </dd>
 <dt><strong><a name="z_fc_srt_filter" class="item"><strong>-z</strong> fc,srt[,<em>filter</em>]</a></strong></dt>
 
@@ -630,7 +665,7 @@ displayed.</p>
 <p>If the optional <em>filter</em> is provided, the stats will only be calculated
 on those calls that match that filter.</p>
 <p>Example: use <strong>-z &quot;ldap,srt,ip.addr==10.1.1.1&quot;</strong> will collect stats only for
-LDAP packets echanged by the host at IP address 10.1.1.1 .</p>
+LDAP packets exchanged by the host at IP address 10.1.1.1 .</p>
 <p>The only LDAP commands that are currently implemented and for which the stats will be available are:
 BIND
 SEARCH
@@ -671,23 +706,24 @@ MEGACO packets exchanged by the host at IP address 1.2.3.4 .</p>
 
 <dd>
 <p>Create a table that lists all conversations that could be seen in the
-capture.  <em>type</em> specifies for which type of conversation we want to
-generate the statistics; currently the supported ones are:</p>
+capture.  <em>type</em> specifies the conversation endpoint types for which we
+want to generate the statistics; currently the supported ones are:</p>
 <pre>
-  &quot;eth&quot;   Ethernet
+  &quot;eth&quot;   Ethernet addresses
   &quot;fc&quot;    Fibre Channel addresses
   &quot;fddi&quot;  FDDI addresses
-  &quot;ip&quot;    IP addresses
+  &quot;ip&quot;    IPv4 addresses
+  &quot;ipv6&quot;  IPv6 addresses
   &quot;ipx&quot;   IPX addresses
   &quot;tcp&quot;   TCP/IP socket pairs   Both IPv4 and IPv6 are supported
-  &quot;tr&quot;    TokenRing
+  &quot;tr&quot;    Token Ring addresses
   &quot;udp&quot;   UDP/IP socket pairs   Both IPv4 and IPv6 are supported</pre>
 <p>If the optional <em>filter</em> is specified, only those packets that match the
 filter will be used in the calculations.</p>
 <p>The table is presented with one line for each conversation and displays
-the number of packets/bytes in each direction as well as total number of
-packets/bytes.  By default, the table is sorted according to total number
-of packets.</p>
+the number of packets/bytes in each direction as well as the total
+number of packets/bytes.  By default, the table is sorted according to
+the total number of packets.</p>
 <p>These tables can also be generated at runtime by selecting the appropriate
 conversation type from the menu &quot;Tools/Statistics/Conversation List/&quot;.</p>
 </dd>
@@ -696,7 +732,7 @@ conversation type from the menu &quot;Tools/Statistics/Conversation List/&quot;.
 <dd>
 <p>Count ITU-T H.225 messages and their reasons. In the first column you get a
 list of H.225 messages and H.225 message reasons which occur in the current
-capture file. The number of occurences of each message or reason is displayed
+capture file. The number of occurrences of each message or reason is displayed
 in the second column.</p>
 <p>Example: <strong>-z h225,counter</strong></p>
 <p>This option can be used multiple times on the command line.</p>
@@ -717,14 +753,14 @@ Discarded Responses (Responses without matching request) and Duplicate Messages.
 <p>This option can be used multiple times on the command line.</p>
 <p>If the optional <em>filter</em> is provided, the stats will only be calculated
 on those calls that match that filter.</p>
-<p>Example: <strong>-z &quot;h225,srt,ip.addr==1.2.3.4&quot;</strong> willcollect stats only for
+<p>Example: <strong>-z &quot;h225,srt,ip.addr==1.2.3.4&quot;</strong> will collect stats only for
 ITU-T H.225 RAS packets exchanged by the host at IP address 1.2.3.4 .</p>
 </dd>
 <dt><strong><a name="z_sip_stat_filter" class="item"><strong>-z</strong> sip,stat[<em>,filter</em>]</a></strong></dt>
 
 <dd>
 <p>This option will activate a counter for SIP messages. You will get the number
-of occurences of each SIP Method and of each SIP Status-Code. Additionally you
+of occurrences of each SIP Method and of each SIP Status-Code. Additionally you
 also get the number of resent SIP Messages (only for SIP over UDP).</p>
 <p>Example: <strong>-z sip,stat</strong></p>
 <p>This option can be used multiple times on the command line.</p>
@@ -826,19 +862,19 @@ dialog box popped up by this menu item.</p>
 <dt><strong><a name="edit_copy_description" class="item">Edit:Copy:Description</a></strong></dt>
 
 <dd>
-<p>Copies the description of the selected field in the protocol tree to 
+<p>Copies the description of the selected field in the protocol tree to
 the clipboard.</p>
 </dd>
 <dt><strong><a name="edit_copy_fieldname" class="item">Edit:Copy:Fieldname</a></strong></dt>
 
 <dd>
-<p>Copies the fieldname of the selected field in the protocol tree to 
+<p>Copies the fieldname of the selected field in the protocol tree to
 the clipboard.</p>
 </dd>
 <dt><strong><a name="edit_copy_value" class="item">Edit:Copy:Value</a></strong></dt>
 
 <dd>
-<p>Copies the value of the selected field in the protocol tree to 
+<p>Copies the value of the selected field in the protocol tree to
 the clipboard.</p>
 </dd>
 <dt><strong><a name="edit_copy_as_filter" class="item">Edit:Copy:As Filter</a></strong></dt>
@@ -1112,7 +1148,7 @@ or <em class="file">/tmp</em>.</p>
 
 <dd>
 <p>Start a live packet capture with the previously selected options. This won't
-open the options dialog box, and can be convenient for repeatingly capturing
+open the options dialog box, and can be convenient for repeatedly capturing
 with the same options.</p>
 </dd>
 <dt><strong><a name="capture_stop" class="item">Capture:Stop</a></strong></dt>
@@ -1124,7 +1160,7 @@ with the same options.</p>
 
 <dd>
 <p>While a live capture is running, stop it and restart with the same options
-again. This can be convenient to remove unrelevant packets, if no valuable
+again. This can be convenient to remove irrelevant packets, if no valuable
 packets were captured so far.</p>
 </dd>
 <dt><strong><a name="capture_capture_filters" class="item">Capture:Capture Filters</a></strong></dt>
@@ -1328,7 +1364,7 @@ SUM,COUNT,MAX,MIN,AVG and LOAD, and one control, textbox, where the name of a
 single display filter field can be specified.</p>
 <p>The following restrictions apply to type and field combinations:</p>
 <p>SUM: available for all types of integers and will calculate the SUM of
-all occurences of this field in the measurement interval.  Note that
+all occurrences of this field in the measurement interval.  Note that
 some field can occur multiple times in the same packet and then all
 instances will be summed up.  Example: 'tcp.len' which will count the
 amount of payload data transferred across TCP in each interval.</p>
@@ -1370,7 +1406,7 @@ Display how the average packet size from host a.b.c.d changes over time.</p>
    Calc:AVG frame.pkt_len</pre>
 <p>LOAD:
 The LOAD io-stat type is very different from anything you have ever seen
-before! While the response times themself as plotted by MIN,MAX,AVG are
+before! While the response times themselves as plotted by MIN,MAX,AVG are
 indications on the Server load (which affects the Server response time),
 the LOAD measurement measures the Client LOAD.
 What this measures is how much workload the client generates,
@@ -1579,7 +1615,7 @@ ONC-RPC Programs/versions that exist in the capture file.</p>
 <dt><strong><a name="statistics_tcp_stream_graph" class="item">Statistics:TCP Stream Graph</a></strong></dt>
 
 <dd>
-<p>Graphs: Round Trip; Thoughput; Time-Sequence (Stevens); Time-Sequence (tcptrace)</p>
+<p>Graphs: Round Trip; Throughput; Time-Sequence (Stevens); Time-Sequence (tcptrace)</p>
 </dd>
 <dt><strong><a name="statistics_udp_multicast_streams" class="item">Statistics:UDP Multicast streams</a></strong></dt>
 
@@ -1589,14 +1625,14 @@ ONC-RPC Programs/versions that exist in the capture file.</p>
 <dt><strong><a name="statistics_wlan_traffic" class="item">Statistics:WLAN Traffic</a></strong></dt>
 
 <dd>
-<p>WLAn Traffic Statistics</p>
+<p>WLAN Traffic Statistics</p>
 </dd>
 <dt><strong><a name="telephony_itu_t_h_225" class="item">Telephony:ITU-T H.225</a></strong></dt>
 
 <dd>
 <p>Count ITU-T H.225 messages and their reasons. In the first column you get a
 list of H.225 messages and H.225 message reasons, which occur in the current
-capture file. The number of occurences of each message or reason will be displayed
+capture file. The number of occurrences of each message or reason will be displayed
 in the second column.
 This window opened will update in semi-real time to reflect changes when
 doing live captures or when reading new capture files into <strong>Wireshark</strong>.</p>
@@ -1607,7 +1643,7 @@ on those calls matching that filter.</p>
 <dt><strong><a name="telephony_sip" class="item">Telephony:SIP</a></strong></dt>
 
 <dd>
-<p>Activate a counter for SIP messages. You will get the number of occurences of each
+<p>Activate a counter for SIP messages. You will get the number of occurrences of each
 SIP Method and of each SIP Status-Code. Additionally you also get the number of
 resent SIP Messages (only for SIP over UDP).</p>
 <p>This window opened will update in semi-real time to reflect changes when
@@ -1807,7 +1843,7 @@ the user is presented the option to save the file when this item is set.</p>
 <dt><strong><a name="wrap_during_find" class="item">Wrap during find</a></strong></dt>
 
 <dd>
-<p>This items determines the behaviour when reaching the beginning or the end
+<p>This items determines the behavior when reaching the beginning or the end
 of a capture file. When set the search wraps around and continues, otherwise
 it stops.</p>
 </dd>
@@ -1815,7 +1851,7 @@ it stops.</p>
 
 <dd>
 <p>This item determines if the various dialogs sport an explicit Save button
-or that save is implicit in Ok / Apply.</p>
+or that save is implicit in OK / Apply.</p>
 </dd>
 <dt><strong><a name="web_browser_command" class="item">Web browser command</a></strong></dt>
 
@@ -2203,7 +2239,7 @@ should be done in &quot;multiple files&quot; mode. This option is disabled, if t
 <em>Update list of packets in real time</em> option is checked.</p>
 <p>The <em>Next file every ...  megabyte(s)</em> check box and fields lets
 you specify that a switch to a next file should be done
-if the specified filesize is reached. You can also select the appriate
+if the specified filesize is reached. You can also select the appropriate
 unit, but beware that the filesize has a maximum of 2 GB.
 The check box is forced to be checked, as &quot;multiple files&quot; mode requires a
 file size to be specified.</p>
@@ -2293,7 +2329,8 @@ protocols built into Wireshark are.</p>
 </p>
 <hr />
 <h1><a name="capture_filter_syntax">CAPTURE FILTER SYNTAX</a></h1>
-<p>See the manual page of pcap-filter(4) or, if that doesn't exist, <code>tcpdump(8)</code>.</p>
+<p>See the manual page of pcap-filter(4) or, if that doesn't exist, <code>tcpdump(8)</code>,
+or, if that doesn't exist, <a href="http://wiki.wireshark.org/CaptureFilters">http://wiki.wireshark.org/CaptureFilters</a>.</p>
 <p>
 </p>
 <hr />
@@ -2386,6 +2423,9 @@ used to resolve IPv4 and IPv6 addresses before any other
 attempts are made to resolve them.  The file has the standard <em class="file">hosts</em>
 file syntax; each line contains one IP address and name, separated by
 whitespace. The same directory as for the personal preferences file is used.</p>
+<p>Capture filter name resolution is handled by libpcap on UNIX-compatible
+systems and WinPCAP on Windows.  As such the Wireshark personal <em class="file">hosts</em> file
+will not be consulted for capture filter name resolution.</p>
 </dd>
 <dt><strong>Name Resolution (ethers)</strong></dt>
 
@@ -2407,6 +2447,9 @@ UNIX-compatible systems, and in the main installation directory (for
 example, <em class="file">C:\Program Files\Wireshark</em>) on Windows systems.</p>
 <p>The personal <em class="file">ethers</em> file is looked for in the same directory as the personal
 preferences file.</p>
+<p>Capture filter name resolution is handled by libpcap on UNIX-compatible
+systems and WinPCAP on Windows.  As such the Wireshark personal <em class="file">ethers</em> file
+will not be consulted for capture filter name resolution.</p>
 </dd>
 <dt><strong>Name Resolution (manuf)</strong></dt>
 
@@ -2520,6 +2563,116 @@ preferences file.</p>
 
 <dd>
 <p>See above in the description of the About:Plugins page.</p>
+</dd>
+</dl>
+<p>
+</p>
+<hr />
+<h1><a name="environment_variables">ENVIRONMENT VARIABLES</a></h1>
+<dl>
+<dt><strong><a name="wireshark_debug_ep_no_chunks" class="item">WIRESHARK_DEBUG_EP_NO_CHUNKS</a></strong></dt>
+
+<dd>
+<p>Normally per-packet memory is allocated in large &quot;chunks.&quot;  This behavior
+doesn't work well with debugging tools such as Valgrind or ElectricFence.
+Export this environment variable to force individual allocations.
+Note: disabling chunks also disables canaries (see below).</p>
+</dd>
+<dt><strong><a name="wireshark_debug_se_no_chunks" class="item">WIRESHARK_DEBUG_SE_NO_CHUNKS</a></strong></dt>
+
+<dd>
+<p>Normally per-file memory is allocated in large &quot;chunks.&quot;  This behavior
+doesn't work well with debugging tools such as Valgrind or ElectricFence.
+Export this environment variable to force individual allocations.
+Note: disabling chunks also disables canaries (see below).</p>
+</dd>
+<dt><strong><a name="wireshark_debug_ep_no_canary" class="item">WIRESHARK_DEBUG_EP_NO_CANARY</a></strong></dt>
+
+<dd>
+<p>Normally per-packet memory allocations are separated by &quot;canaries&quot; which
+allow detection of memory overruns.  This comes at the expense of some extra
+memory usage.  Exporting this environment variable disables these canaries.</p>
+</dd>
+<dt><strong><a name="wireshark_debug_se_use_canary" class="item">WIRESHARK_DEBUG_SE_USE_CANARY</a></strong></dt>
+
+<dd>
+<p>Exporting this environment variable causes per-file memory allocations to be
+protected with &quot;canaries&quot; which allow for detection of memory overruns.
+This comes at the expense of significant extra memory usage.</p>
+</dd>
+<dt><strong><a name="wireshark_debug_scrub_memory" class="item">WIRESHARK_DEBUG_SCRUB_MEMORY</a></strong></dt>
+
+<dd>
+<p>If this environment variable is exported, the contents of per-packet and
+per-file memory is initialized to 0xBADDCAFE when the memory is allocated
+and is reset to 0xDEADBEEF when the memory is freed.  This functionality is
+useful mainly to developers looking for bugs in the way memory is handled.</p>
+</dd>
+<dt><strong><a name="wireshark_run_from_build_directory" class="item">WIRESHARK_RUN_FROM_BUILD_DIRECTORY</a></strong></dt>
+
+<dd>
+<p>This environment variable causes the plugins and other data files to be loaded
+from the build directory (where the program was compiled) rather than from the
+standard locations.  It has no effect when the program in question is running
+with root (or setuid) permissions on *NIX.</p>
+</dd>
+<dt><strong><a name="wireshark_data_dir" class="item">WIRESHARK_DATA_DIR</a></strong></dt>
+
+<dd>
+<p>This environment variable causes the various data files to be loaded from
+a directory other than the standard locations.  It has no effect when the
+program in question is running with root (or setuid) permissions on *NIX.</p>
+</dd>
+<dt><strong><a name="wireshark_python_dir" class="item">WIRESHARK_PYTHON_DIR</a></strong></dt>
+
+<dd>
+<p>This environment variable points to an alternate location for Python.
+It has no effect when the program in question is running with root (or setuid)
+permissions on *NIX.</p>
+</dd>
+<dt><strong><a name="erf_records_to_check" class="item">ERF_RECORDS_TO_CHECK</a></strong></dt>
+
+<dd>
+<p>This environment variable controls the number of ERF records checked when
+deciding if a file really is in the ERF format.  Setting this environment
+variable a number higher than the default (20) would make false positives
+less likely.</p>
+</dd>
+<dt><strong><a name="ipfix_records_to_check" class="item">IPFIX_RECORDS_TO_CHECK</a></strong></dt>
+
+<dd>
+<p>This environment variable controls the number of IPFIX records checked when
+deciding if a file really is in the IPFIX format.  Setting this environment
+variable a number higher than the default (20) would make false positives
+less likely.</p>
+</dd>
+<dt><strong><a name="wireshark_abort_on_dissector_bug" class="item">WIRESHARK_ABORT_ON_DISSECTOR_BUG</a></strong></dt>
+
+<dd>
+<p>If this environment variable is set, <strong>Wireshark</strong> will call <code>abort(3)</code>
+when a dissector bug is encountered.  <code>abort(3)</code> will cause the program to
+exit abnormally; if you are running <strong>Wireshark</strong> in a debugger, it
+should halt in the debugger and allow inspection of the process, and, if
+you are not running it in a debugger, it will, on some OSes, assuming
+your environment is configured correctly, generate a core dump file.
+This can be useful to developers attempting to troubleshoot a problem
+with a protocol dissector.</p>
+</dd>
+<dt><strong><a name="wireshark_ep_verify_pointers" class="item">WIRESHARK_EP_VERIFY_POINTERS</a></strong></dt>
+
+<dd>
+<p>This environment variable, if exported, causes certain uses of pointers to be
+audited to ensure they do not point to memory that is deallocated after each
+packet has been fully dissected.  This can be useful to developers writing or
+auditing code.</p>
+</dd>
+<dt><strong><a name="wireshark_se_verify_pointers" class="item">WIRESHARK_SE_VERIFY_POINTERS</a></strong></dt>
+
+<dd>
+<p>This environment variable, if exported, causes certain uses of pointers to be
+audited to ensure they do not point to memory that is deallocated after when
+a capture file is closed.  This can be useful to developers writing or
+auditing code.</p>
 </dd>
 </dl>
 <p>
@@ -3005,8 +3158,9 @@ Hariharan Ananthakrishnan &lt;hariharan.a [AT] gmail.com&gt;
 Hannes K&auml;lber		&lt;hannes.kaelber--wireshark [AT] x2e.de&gt; 
 Stephen Donnelly	&lt;stephen [AT] endace.com&gt; 
 Philip Frey		&lt;frey.philip [AT] gmail.com&gt; 
+Yves Geissbuehler	&lt;yves.geissbuehler [AT] gmail.com&gt; 
 Shigeo Nakamura		&lt;naka_shigeo [AT] yahoo.co.jp&gt; 
-Sven Eckelmann		&lt;lazhur [AT] gmx.de&gt; 
+Sven Eckelmann		&lt;sven.eckelmann [AT] gmx.de&gt; 
 Edward J. Paradise	&lt;pdice [AT] cisco.com&gt; 
 Brian Stormont		&lt;nospam [AT] stormyprods.com&gt; 
 Vincent Helfre           &lt;vincent.helfre [AT] ericsson.com&gt; 
@@ -3039,6 +3193,58 @@ Chris Costa		&lt;chcosta75 [AT] hotmail.com&gt;
 Bruno Pr&eacute;mont		&lt;bonbons [AT] linux-vserver.org&gt; 
 Florian Forster		&lt;octo [AT] verplant.org&gt; 
 Ivan Sy Jr.             &lt;ivan_jr [AT] yahoo.com&gt; 
+Matthieu Patou		&lt;mat [AT] matws.net&gt; 
+Kovarththanan Rajaratnam &lt;kovarththanan.rajaratnam [AT] gmail.com&gt; 
+Matt Watchinski		&lt;mwatchinski [AT] sourcefire.com&gt; 
+Ravi Kondamuru		&lt;Ravi.Kondamuru [AT] citrix.com&gt; 
+Jan Gerbecks		&lt;jan.gerbecks [AT] stud.uni-due.de&gt; 
+Vladimir Smrekar	&lt;vladimir.smrekar [AT] gmail.com&gt; 
+Tobias Erichsen 	&lt;t.erichsen [AT] gmx.de&gt; 
+Erwin van Eijk		&lt;erwin.vaneijk [AT] gmail.com&gt; 
+Venkateshwaran Dorai	&lt;venkateshwaran.d [AT] gmail.com&gt; 
+Ben Greear		&lt;greearb [AT] candelatech.com&gt; 
+Richard K&uuml;mmel		&lt;r.kuemmel [AT] beckhoff.de&gt; 
+Yi Yu			&lt;yiyu.inbox [AT] gmail.com&gt; 
+Aniruddha A		&lt;aniruddha.a [AT] gmail.com&gt; 
+David Aggeler		&lt;david_aggeler [AT] hispeed.ch&gt; 
+Jens Kilian		&lt;jjk [AT] acm.org&gt; 
+David Bond		&lt;mokon [AT] mokon.net&gt; 
+Paul J. Metzger		&lt;pjm [AT] ll.mit.edu&gt; 
+Robert Hogan		&lt;robert [AT] roberthogan.net&gt; 
+Torrey Atcitty		&lt;torrey.atcitty [AT] harman.com&gt; 
+Dave Olsen		&lt;dave.olsen [AT] harman.com&gt; 
+Craig Gunther		&lt;craig.gunther [AT] harman.com&gt; 
+Levi Pearson		&lt;levi.pearson [AT] harman.com&gt; 
+Allan M. Madsen		&lt;allan.m [AT] madsen.mail.dk&gt; 
+Slava			&lt;slavak [AT] gmail.com&gt; 
+H.sivank		&lt;hsivank [AT] gmail.com&gt; 
+Edgar Gladkich		&lt;edgar.gladkich [AT] inacon.de&gt; 
+Michael Bernhard	&lt;michael.bernhard [AT] bfh.ch&gt; 
+Holger Freyther		&lt;zecke [AT] selfish.org&gt; 
+Jose Pico		 &lt;jose [AT] taddong.com&gt; 
+David Perez		 &lt;david [AT] taddong.com&gt; 
+H&aring;kon Nessj&oslash;en		&lt;<a href="mailto:haakon.nessjoen@gmail.com">haakon.nessjoen@gmail.com</a>&gt; 
+Herbert Lischka		&lt;herbert [AT] lischka-berlin.de&gt; 
+Tom Hughes		&lt;tom [AT] compton.nu&gt; 
+Owen Kirby		&lt;osk [AT] exegin.com&gt; 
+Colin O'Flynn		&lt;coflynn [AT] newae.com&gt; 
+Juha Siltanen		&lt;juha.siltanen [AT] nsn.com&gt; 
+Cal Turney		&lt;turney_cal [AT] emc.com&gt; 
+Lukasz Kotasa		&lt;lukasz.kotasa [AT] tieto.com&gt; 
+Jason Masker		&lt;jason [AT] masker.net&gt; 
+Giuliano Fabris		&lt;giuliano.fabris [AT] appeartv.com&gt; 
+Alexander Koeppe	&lt;format_c [AT] online.de&gt; 
+Holger Grandy 		&lt;Holger.Grandy [AT] bmw-carit.de&gt; 
+Hadriel Kaplan		&lt;hadrielk [AT] yahoo.com&gt; 
+Srinivasa Pradeep	&lt;sippyemail-wireshark [AT] yahoo.com&gt; 
+Lori Tribble		&lt;ljtconsulting [AT] gmail.com&gt; 
+Thomas Boehne		&lt;TBoehne [AT] ADwin.de&gt; 
+Gerhard Gappmeier	&lt;gerhard.gappmeier [AT] ascolab.com&gt; 
+David Katz &lt;dkatz [AT] airspan.com&gt; 
+Toralf F&ouml;rster &lt;toralf.foerster [AT] gmx.de&gt; 
+St&eacute;phane Bryant &lt;stephane [AT] glycon.org&gt; 
+Emil Wojak &lt;emil [AT] wojak.eu&gt;
+	TDS dissector improvements
 and by:</p>
 <p>Pavel Roskin            &lt;proski [AT] gnu.org&gt;
 Georgi Guninski         &lt;guninski [AT] guninski.com&gt;
@@ -3188,7 +3394,6 @@ Giodi Giorgi		&lt;g.giorgi [AT] gmail.com&gt;
 Peter Hertting		&lt;Peter.Hertting [AT] gmx.net&gt;
 Jess Balint		&lt;jbalint [AT] gmail.com&gt;
 Bahaa Naamneh		&lt;b.naamneh [AT] gmail.com&gt;
-David Aggeler		&lt;david_aggeler [AT] hispeed.ch&gt;
 Magnus S&ouml;rman		&lt;magnus.sorman [AT] ericsson.com
 Pascal Quantin		&lt;pascal.quantin [AT] gmail.com&gt;
 Roy Marples		&lt;roy [AT] marples.name&gt;
@@ -3199,17 +3404,25 @@ Andreas Heise		&lt;andreas.heise [AT] nextiraone.de&gt;
 Alex Lindberg		&lt;alindber [AT] yahoo.com&gt;
 Rama Chitta		&lt;rama [AT] gear6.com&gt;
 Roberto Mariani		&lt;jelot-wireshark [AT] jelot.it&gt;
-Ravi Kondamuru		&lt;Ravi.Kondamuru [AT] citrix.com&gt;
 Sandhya Gopinath	&lt;Sandhya.Gopinath [AT] citrix.com&gt;
 Raghav SN		&lt;Raghav.SN [AT] citrix.com&gt;
 Murali Raja		&lt;Murali.Raja [AT] citrix.com&gt;
 Devesh Prakash		&lt;Devesh.Prakash [AT] citrix.com&gt;
-Richard K&uuml;mmel		&lt;r.kuemmel [AT] beckhoff.de&gt;
-Kovarththanan Rajaratnam &lt;kovarththanan.rajaratnam [AT] gmail.com&gt;
 Darryl Champagne	&lt;dchampagne [AT] sta.samsung.com&gt;
-Michael Speck		&lt;Michael.Speck [AT] avl.com&gt;</p>
-<p>Alain Magloire &lt;alainm[AT]rcsm.ece.mcgill.ca&gt; was kind enough to
-give his permission to use his version of snprintf.c.</p>
+Michael Speck		&lt;Michael.Speck [AT] avl.com&gt;
+Gerasimos Dimitriadis	&lt;dimeg [AT] intracom.gr&gt;
+Robert Simac		&lt;rsimac [AT] cronsult.com&gt;
+Johanna Sochos		&lt;johanna.sochos [AT] swissqual.com&gt;
+Felix Obenhuber		&lt;felix [AT] obenhuber.de&gt;
+Hilko Bengen		&lt;bengen--wireshark [AT] hilluzination.de&gt;
+Hadar Shoham		&lt;hadar [AT] ti.com&gt;
+Robert Bullen		&lt;robert [AT] bitcricket.com&gt;
+Chuck Kristofek		&lt;chuck.kristofek [AT] ngc.com&gt;
+Markus Renz		&lt;Markus.Renz [AT] hirschmann.de&gt;
+Toshihiro Kataoka	&lt;kataoka.toshihiro [AT] gmail.com&gt;
+Petr Lautrbach		&lt;plautrba [AT] redhat.com&gt;
+Frank Lahm		&lt;franklahm [AT] googlemail.com&gt;
+Jon Ellch		&lt;jellch [AT] harris.com&gt;</p>
 <p>Dan Lasley &lt;dlasley[AT]promus.com&gt; gave permission for his
 <code>dumpit()</code> hex-dump routine to be used.</p>
 <p>Mattia Cazzola &lt;mattiac[AT]alinet.it&gt; provided a patch to the

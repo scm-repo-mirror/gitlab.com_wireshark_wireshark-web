@@ -2,8 +2,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>rawshark - The Wireshark Network Analyzer 1.3.1</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>rawshark - The Wireshark Network Analyzer 1.5.0</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
@@ -26,6 +26,7 @@
 	<li><a href="#options">OPTIONS</a></li>
 	<li><a href="#read_filter_syntax">READ FILTER SYNTAX</a></li>
 	<li><a href="#files">FILES</a></li>
+	<li><a href="#environment_variables">ENVIRONMENT VARIABLES</a></li>
 	<li><a href="#see_also">SEE ALSO</a></li>
 	<li><a href="#notes">NOTES</a></li>
 	<li><a href="#authors">AUTHORS</a></li>
@@ -53,7 +54,8 @@
 [&nbsp;<strong>-n</strong>&nbsp;]
 [&nbsp;<strong>-N</strong>&nbsp;&lt;name&nbsp;resolving&nbsp;flags&gt;&nbsp;]
 [&nbsp;<strong>-o</strong>&nbsp;&lt;preference&nbsp;setting&gt;&nbsp;]&nbsp;...
-[&nbsp;<strong>-r</strong>&nbsp;&lt;infile&nbsp;or&nbsp;pipe&gt;&nbsp;]
+[&nbsp;<strong>-p</strong>&nbsp;]
+[&nbsp;<strong>-r</strong>&nbsp;&lt;pipe&gt;|-&nbsp;]
 [&nbsp;<strong>-R</strong>&nbsp;&lt;read&nbsp;(display)&nbsp;filter&gt;&nbsp;]
 [&nbsp;<strong>-s</strong>&nbsp;]
 [&nbsp;<strong>-S</strong>&nbsp;&lt;field&nbsp;format&gt;&nbsp;]
@@ -75,8 +77,9 @@ input. The <strong>-d</strong> and <strong>-r</strong> flags must be specified i
 One or more <strong>-F</strong> flags should be specified in order for the output to be
 useful. The other flags listed above follow the same conventions as
 <strong>Wireshark</strong> and <strong>TShark</strong>.</p>
-<p><strong>Rawshark</strong> expects input records with the following format. Note that this
-matches the pcap_pkthdr struct and packet data used in libpcap.</p>
+<p><strong>Rawshark</strong> expects input records with the following format by default. This
+matches the format of the packet header and packet data in a libpcap-formatted
+file on disk.</p>
 <pre>
     struct rawshark_rec_s {
         uint32_t ts_sec;      /* Time stamp (seconds) */
@@ -85,6 +88,18 @@ matches the pcap_pkthdr struct and packet data used in libpcap.</p>
         uint32_t len;         /* &quot;On the wire&quot; length of the packet */
         uint8_t data[caplen]; /* Packet data */
     };</pre>
+<p>If <strong>-p</strong> is supplied <strong>rawshark</strong> expects the following format. This matches the
+pcap_pkthdr struct and packet data used in libpcap. Note that the time stamp
+value will match the previous format on some systems but not others.</p>
+<pre>
+    struct rawshark_rec_s {
+        struct timeval ts;    /* Time stamp */
+        uint32_t caplen;      /* Length of the packet buffer */
+        uint32_t len;         /* &quot;On the wire&quot; length of the packet */
+        uint8_t *data;        /* Packet data */
+    };</pre>
+<p>In either case, the endianness (byte ordering) of each integer must match the
+system on which <strong>rawshark</strong> is running.</p>
 <p>
 </p>
 <hr />
@@ -193,11 +208,20 @@ form <em>prefname</em><strong>:</strong><em>value</em>, where <em>prefname</em> 
 preference (which is the same name that would appear in the preference
 file), and <em>value</em> is the value to which it should be set.</p>
 </dd>
-<dt><strong><a name="r_input_file_or_pipe" class="item">-r  &lt;input file or pipe&gt;</a></strong></dt>
+<dt><strong><a name="p" class="item">-p</a></strong></dt>
 
 <dd>
-<p>Read packet data from <em>input source</em>. It can be a regular file or pipe,
-and must be have the record format specified above.</p>
+<p>Assume that packet data is preceded by a pcap_pkthdr struct as defined in
+pcap.h. On some systems the size of the timestamp data will be different from
+the data written to disk. On other systems they are identical and this flag has
+no effect.</p>
+</dd>
+<dt><strong><a name="r_pipe" class="item">-r  &lt;pipe&gt;|-</a></strong></dt>
+
+<dd>
+<p>Read packet data from <em>input source</em>. It can be either the name of a FIFO
+(named pipe) or ``-'' to read data from the standard input, and must have
+the record format specified above.</p>
 </dd>
 <dt><strong><a name="read" class="item">-R  &lt;read (display) filter&gt;</a></strong></dt>
 
@@ -312,6 +336,9 @@ attempts are made to resolve them.  The file has the standard <em class="file">h
 file syntax; each line contains one IP address and name, separated by
 whitespace. The same directory as for the personal preferences file is
 used.</p>
+<p>Capture filter name resolution is handled by libpcap on UNIX-compatible
+systems and WinPCAP on Windows.  As such the Wireshark personal <em class="file">hosts</em> file
+will not be consulted for capture filter name resolution.</p>
 </dd>
 <dt><strong>Name Resolution (ethers)</strong></dt>
 
@@ -333,6 +360,9 @@ UNIX-compatible systems, and in the main installation directory (for
 example, <em class="file">C:\Program Files\Wireshark</em>) on Windows systems.</p>
 <p>The personal <em class="file">ethers</em> file is looked for in the same directory as the personal
 preferences file.</p>
+<p>Capture filter name resolution is handled by libpcap on UNIX-compatible
+systems and WinPCAP on Windows.  As such the Wireshark personal <em class="file">ethers</em> file
+will not be consulted for capture filter name resolution.</p>
 </dd>
 <dt><strong>Name Resolution (manuf)</strong></dt>
 
@@ -376,6 +406,116 @@ UNIX-compatible systems, and in the main installation directory (for
 example, <em class="file">C:\Program Files\Wireshark</em>) on Windows systems.</p>
 <p>The personal <em class="file">ipxnets</em> file is looked for in the same directory as the
 personal preferences file.</p>
+</dd>
+</dl>
+<p>
+</p>
+<hr />
+<h1><a name="environment_variables">ENVIRONMENT VARIABLES</a></h1>
+<dl>
+<dt><strong><a name="wireshark_debug_ep_no_chunks" class="item">WIRESHARK_DEBUG_EP_NO_CHUNKS</a></strong></dt>
+
+<dd>
+<p>Normally per-packet memory is allocated in large &quot;chunks.&quot;  This behavior
+doesn't work well with debugging tools such as Valgrind or ElectricFence.
+Export this environment variable to force individual allocations.
+Note: disabling chunks also disables canaries (see below).</p>
+</dd>
+<dt><strong><a name="wireshark_debug_se_no_chunks" class="item">WIRESHARK_DEBUG_SE_NO_CHUNKS</a></strong></dt>
+
+<dd>
+<p>Normally per-file memory is allocated in large &quot;chunks.&quot;  This behavior
+doesn't work well with debugging tools such as Valgrind or ElectricFence.
+Export this environment variable to force individual allocations.
+Note: disabling chunks also disables canaries (see below).</p>
+</dd>
+<dt><strong><a name="wireshark_debug_ep_no_canary" class="item">WIRESHARK_DEBUG_EP_NO_CANARY</a></strong></dt>
+
+<dd>
+<p>Normally per-packet memory allocations are separated by &quot;canaries&quot; which
+allow detection of memory overruns.  This comes at the expense of some extra
+memory usage.  Exporting this environment variable disables these canaries.</p>
+</dd>
+<dt><strong><a name="wireshark_debug_se_use_canary" class="item">WIRESHARK_DEBUG_SE_USE_CANARY</a></strong></dt>
+
+<dd>
+<p>Exporting this environment variable causes per-file memory allocations to be
+protected with &quot;canaries&quot; which allow for detection of memory overruns.
+This comes at the expense of significant extra memory usage.</p>
+</dd>
+<dt><strong><a name="wireshark_debug_scrub_memory" class="item">WIRESHARK_DEBUG_SCRUB_MEMORY</a></strong></dt>
+
+<dd>
+<p>If this environment variable is exported, the contents of per-packet and
+per-file memory is initialized to 0xBADDCAFE when the memory is allocated
+and is reset to 0xDEADBEEF when the memory is freed.  This functionality is
+useful mainly to developers looking for bugs in the way memory is handled.</p>
+</dd>
+<dt><strong><a name="wireshark_run_from_build_directory" class="item">WIRESHARK_RUN_FROM_BUILD_DIRECTORY</a></strong></dt>
+
+<dd>
+<p>This environment variable causes the plugins and other data files to be loaded
+from the build directory (where the program was compiled) rather than from the
+standard locations.  It has no effect when the program in question is running
+with root (or setuid) permissions on *NIX.</p>
+</dd>
+<dt><strong><a name="wireshark_data_dir" class="item">WIRESHARK_DATA_DIR</a></strong></dt>
+
+<dd>
+<p>This environment variable causes the various data files to be loaded from
+a directory other than the standard locations.  It has no effect when the
+program in question is running with root (or setuid) permissions on *NIX.</p>
+</dd>
+<dt><strong><a name="wireshark_python_dir" class="item">WIRESHARK_PYTHON_DIR</a></strong></dt>
+
+<dd>
+<p>This environment variable points to an alternate location for Python.
+It has no effect when the program in question is running with root (or setuid)
+permissions on *NIX.</p>
+</dd>
+<dt><strong><a name="erf_records_to_check" class="item">ERF_RECORDS_TO_CHECK</a></strong></dt>
+
+<dd>
+<p>This environment variable controls the number of ERF records checked when
+deciding if a file really is in the ERF format.  Setting this environment
+variable a number higher than the default (20) would make false positives
+less likely.</p>
+</dd>
+<dt><strong><a name="ipfix_records_to_check" class="item">IPFIX_RECORDS_TO_CHECK</a></strong></dt>
+
+<dd>
+<p>This environment variable controls the number of IPFIX records checked when
+deciding if a file really is in the IPFIX format.  Setting this environment
+variable a number higher than the default (20) would make false positives
+less likely.</p>
+</dd>
+<dt><strong><a name="wireshark_abort_on_dissector_bug" class="item">WIRESHARK_ABORT_ON_DISSECTOR_BUG</a></strong></dt>
+
+<dd>
+<p>If this environment variable is set, <strong>Rawshark</strong> will call <code>abort(3)</code>
+when a dissector bug is encountered.  <code>abort(3)</code> will cause the program to
+exit abnormally; if you are running <strong>Rawshark</strong> in a debugger, it
+should halt in the debugger and allow inspection of the process, and, if
+you are not running it in a debugger, it will, on some OSes, assuming
+your environment is configured correctly, generate a core dump file.
+This can be useful to developers attempting to troubleshoot a problem
+with a protocol dissector.</p>
+</dd>
+<dt><strong><a name="wireshark_ep_verify_pointers" class="item">WIRESHARK_EP_VERIFY_POINTERS</a></strong></dt>
+
+<dd>
+<p>This environment variable, if exported, causes certain uses of pointers to be
+audited to ensure they do not point to memory that is deallocated after each
+packet has been fully dissected.  This can be useful to developers writing or
+auditing code.</p>
+</dd>
+<dt><strong><a name="wireshark_se_verify_pointers" class="item">WIRESHARK_SE_VERIFY_POINTERS</a></strong></dt>
+
+<dd>
+<p>This environment variable, if exported, causes certain uses of pointers to be
+audited to ensure they do not point to memory that is deallocated after when
+a capture file is closed.  This can be useful to developers writing or
+auditing code.</p>
 </dd>
 </dl>
 <p>
