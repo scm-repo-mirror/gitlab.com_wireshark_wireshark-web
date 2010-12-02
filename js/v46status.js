@@ -14,6 +14,37 @@ var v6_ok = false;
 var v4_err = false;
 var v6_err = false;
 
+function parse_color(color) {
+	var copied_from='http://www.adaptavist.com/display/jQuery/Colour+Library';
+	// Look for rgb(int,int,int) or rgba(int,int,int,float)
+	if ( (m = /^\s*rgb(a)?\(\s*([0-9]{1,3})\s*,\s*([0-9]{1,3})\s*,\s*([0-9]{1,3})\s*(?:,\s*([0-9]+(?:\.[0-9]+)?)\s*)?\)\s*$/.exec(color)) && !m[1] === !m[5] ) {
+		return [parseInt(m[2],10), parseInt(m[3],10), parseInt(m[4],10), m[5] ? parseFloat(m[5]) : 1];
+	}
+
+	// Look for rgb(float%,float%,float%) or rgba(float%,float%,float%,float)
+	if ( (m = /^\s*rgb(a)?\(\s*([0-9]+(?:\.[0-9]+)?)\%\s*,\s*([0-9]+(?:\.[0-9]+)?)\%\s*,\s*([0-9]+(?:\.[0-9]+)?)\%\s*(?:,\s*([0-9]+(?:\.[0-9]+)?)\s*)?\)\s*$/.exec(color)) && !m[1] === !m[5] ) {
+		return [parseFloat(m[2])*255/100, parseFloat(m[3])*255/100, parseFloat(m[4])*255/100, m[5] ? parseFloat(m[5]) : 1];
+	}
+
+	// Look for #a0b1c2
+	if ( (m = /^\s*#([a-fA-F0-9]{2})([a-fA-F0-9]{2})([a-fA-F0-9]{2})\s*$/.exec(color)) ) {
+		return [parseInt(m[1],16), parseInt(m[2],16), parseInt(m[3],16), 1];
+	}
+
+	// Look for #fff
+	if ( (m = /^\s*#([a-fA-F0-9])([a-fA-F0-9])([a-fA-F0-9])\s*$/.exec(color)) ) {
+		return [parseInt(m[1]+m[1],16), parseInt(m[2]+m[2],16), parseInt(m[3]+m[3],16), 1];
+	}
+
+	// Look for hsl(int,float%,float%) or hsla(int,float%,float%,float)
+	if ( (m = /^\s*hsl(a)?\(\s*([0-9]{1,3})\s*,\s*([0-9]+(?:\.[0-9]+)?)\%\s*,\s*([0-9]+(?:\.[0-9]+)?)\%\s*(?:,\s*([0-9]+(?:\.[0-9]+)?)\s*)?\)\s*$/.exec(color)) && !m[1] === !m[5] ) {
+		return [parseInt(m[2],10)/360, parseFloat(m[3])/100, parseFloat(m[4])/100, m[5] ? parseFloat(m[5]) : 1];
+	}
+
+	// Force a valid (dark) color.
+	return [255,255,255];
+}
+
 $.fn.fill_table = function() {
 	$(this).html(
 		"<table><tbody><tr>" +
@@ -28,8 +59,9 @@ $.fn.fill_table = function() {
 // We have: start bg.
 
 function set_bg_range(el) {
-	var rgb = $(el).css("background-color");
-	var parts = rgb.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+	var rgb = $(el).css("backgroundColor");
+	//var parts = rgb.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+	var parts = parse_color(rgb);
 	// http://stackoverflow.com/questions/596216/formula-to-determine-brightness-of-rgb-color
 	// http://en.wikipedia.org/wiki/Luma_(video)
 	var luminance = parts[1] * 0.299 + parts[2] * 0.587 + parts[3] * 0.112;
