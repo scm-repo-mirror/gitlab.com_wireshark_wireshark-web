@@ -9,7 +9,7 @@ CSS_FILES=\
 	ws-wiki-2010-07.css
 
 ws-2010-11.css: screen.css superfish.css
-	cat $^ > $@
+	cat $^ | java -jar ../wsweb-tools/yuicompressor-2.4.2.jar --type css --line-break 75 > $@
 
 all: $(CSS_FILES)
 	@ echo Ready.
