@@ -1,821 +1,136 @@
-/*
-Theme Name: Wireshark
-Description: Wireshark Frontend Template
-Version: 1
-Author: AldrichArt & Design
-Author URI: http://www.aldrichart.com/
-Tags:
-
-*/
-
-
-/* RESET & INIT */
-
-*{ margin: 0; padding: 0; height: auto; }
-ul, li{ list-style: none; }
-img{ border: none; }
-.left{ float: left; left: 0; }
-.right{ float: right; right: 0; }
-.center{ margin: 0 auto; }
-.begin, .end, .break{ clear: both; }
-
-
-/* LAYOUT */
-
-#wrapper{ width: 895px; margin: 0 auto; }
-#header, #main, #footer{ clear: both; }
-#logotype, #slogan, .navigation.secondary{  position: absolute; }
-
-#logotype{ margin: 14px 0 0 15px; }
-#slogan{ margin: 53px 0 0 369px; }
-.navigation.secondary{ margin: 0 0 0 413px; }
-
-#header {
-    height: 120px;
-    background: transparent url(http://h.ws.cdn.cacetech.com/image/header.png) 0 0 no-repeat;
-}
-#header .row.one{ height: 93px; overflow: hidden; }
-#header .row.two{
-    position: relative;
-    z-index: 100;
-    height: 27px;
-}
-
-#header #searchBar{ float: right; margin: 0 8px 0 0; }
-
-#main{ margin-top: 25px; }
-
-#logotype a{ display: block; width: 232px; height: 67px; background: transparent url(http://h.ws.cdn.cacetech.com/image/wireshark.png) 0 0 no-repeat; }
-#slogan{ display: block; width: 411px; height: 21px; background: transparent url(http://h.ws.cdn.cacetech.com/image/slogan.png) 0 0 no-repeat; }
-#sf10{ margin: 32px 0 0 416px; display: block; position: absolute; width: 440px; height: 48px; font-size: 0; line-height: 0; }
-
-body{ background: #E6E6E6; }
-
-.clear {clear: both; }
-
-
-/* TYPOGRAPHY */
-
-body { font-family: Arial, Helvetica, sans-serif; font-size: 13px; }
-
-p, li, span { font-size: 13px; color: #000; font-weight: normal; line-height: 17px; }
-
-a, a:link, a:visited { text-decoration: none; color: #0000FF; }
-a:hover { color: #1B9EF3; }
-
-.s_block p, .s_block2 p, .module .content p, #dl_mirrors {
-    margin: 0 0 0.8em 0;
-    font-size: 12px; line-height: 17px;
-}
-.module .content .postinfo{ color:#666666 }
-.postinfo{ line-height: 14px; }
-.title{ font-size: 13px; line-height: 16px; }
-
-.navigation.icon .item a span.t{ color: #0A2990; font-size: 16px; }
-
-.featurelist {list-style: circle; margin-left: 8px; }
-
-/* HIDE TEXT */
-
-#logotype,
-#slogan,
-.navigation.secondary span,
-a.button.learn, a.button.demo, a.button.sdms,
-.navigation .item a span.i {
-    text-indent: -200%;
-    font-size: 0;
-    line-height: 0;
-}
-
-.module .heading span,
-a.rss span,
-a.button b,
-.navigation.primary a.firstLevel span {
-    display: none;
-}
-
-span.hidden { display: none; }
-
-
-/* NAVIGATION */
-
-.navigation.horizontal li{ float: left; display: inline; }
-
-.navigation.secondary a{ height: 21px; display: block; }
-.navigation.secondary #navCace a{ width: 124px; background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_2.png) 0 0 no-repeat; }
-.navigation.secondary #navWinCap a{ width: 68px; background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_2.png) -124px 0 no-repeat; }
-.navigation.secondary #navUniversity a{ width: 135px; background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_2.png) -192px 0 no-repeat; }
-.navigation.secondary #navCace a:hover{ width: 124px; background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_2.png) 0 -21px no-repeat; }
-.navigation.secondary #navWinCap a:hover{ width: 68px; background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_2.png) -124px -21px no-repeat; }
-.navigation.secondary #navUniversity a:hover{ width: 135px; background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_2.png) -192px -21px no-repeat; }
-
-.navigation.primary a{ font-size: 15px; color: #282828; font-weight: bold; padding:0.75em 1em; }
-.navigation.primary .remark a{ color: #0B7197; }
-.navigation.primary a:hover{ color: #00AAFF; }
-
-.navigation.primary ul a{ padding-top: 5px; padding-bottom: 5px; }
-
-.navigation.primary a.firstLevel{ height: 27px; overflow: hidden; display: block; background: transparent; border: 0; margin: 0 2px 0 0; padding: 0; }
-.navigation.primary .item{ height: 27px; background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_1_separator.png) right center no-repeat; }
-.navigation.primary .item.last{ background: transparent; margin: 0; }
-
-.navigation.primary .item.navWireshark a.firstLevel{ width: 127px; background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) 0 0 no-repeat; }
-.navigation.primary .item.navLearn a.firstLevel{ width: 125px; background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -131px 0 no-repeat; }
-.navigation.primary .item.navDevelop a.firstLevel{ width: 118px; background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -258px 0 no-repeat; }
-.navigation.primary .item.navEnhance a.firstLevel{ width: 120px; background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -378px 0 no-repeat; }
-
-.navigation.primary .item.navWireshark a.firstLevel:hover{ background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -500px 0 no-repeat; }
-.navigation.primary .item.navLearn a.firstLevel:hover{ background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -629px 0 no-repeat; }
-.navigation.primary .item.navDevelop a.firstLevel:hover{ background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -756px 0 no-repeat; }
-.navigation.primary .item.navEnhance a.firstLevel:hover{ background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -876px 0 no-repeat; }
-
-.navigation.icon{ background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_icon_back.png) 0 0 repeat-x; height: 188px; clear: both; display: block; }
-.navigation.icon li.begin, .navigation.icon li.end{ height: 188px; width: 2px; display: inline; float: left; clear: none; }
-.navigation.icon li.begin{ background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_icon_left.png) 0 0 no-repeat; }
-.navigation.icon li.end{ background: transparent url(http://h.ws.cdn.cacetech.com/image/nav_icon_right.png) 0 0 no-repeat; float: right; }
-
-.navigation.icon .item, .navigation.icon .item *{ width: 297px; z-index: 1; position: relative; }
-.navigation.icon .item a *{ text-align: center; }
-.navigation.icon .item a span{ display: block; }
-.navigation.icon .item a span.i{ display: block; height: 140px; margin-top: 14px; }
-.navigation.icon .item a span.t{ margin-top: 5px; }
-.navigation.icon .item a span span{ display: none; }
-
-.navigation.icon .item.navDownload a span.i{ width: 172px; margin-left: 65px;  background: transparent url(http://i.ws.cdn.cacetech.com/image/icons.png) 0 0 no-repeat; }
-.navigation.icon .item.navDownload a:hover span.i{ background: transparent url(http://i.ws.cdn.cacetech.com/image/icons.png) -172px 0 no-repeat; }
-
-.navigation.icon .item.navLearn a span.i{ width: 134px; margin-left: 80px; background: transparent url(http://i.ws.cdn.cacetech.com/image/icons.png) -344px 0 no-repeat; }
-.navigation.icon .item.navLearn a:hover span.i{ background: transparent url(http://i.ws.cdn.cacetech.com/image/icons.png) -478px 0 no-repeat; }
-
-.navigation.icon .item.navEnhance a span.i{ width: 160px; margin-left: 70px; background: transparent url(http://i.ws.cdn.cacetech.com/image/icons.png) -612px 0 no-repeat; }
-.navigation.icon .item.navEnhance a:hover span.i{ background: transparent url(http://i.ws.cdn.cacetech.com/image/icons.png) -772px 0 no-repeat; }
-
-
-/* FORMS */
-
-.textbox{ font-size: 13px; }
-.button{ cursor: pointer; }
-.button.likeimage{ border: 0; font-size: 0; text-indent: -200%; line-height: 0; }
-#searchBar *{ float: left; display: inline; margin-top: 2px; }
-#searchBar .textbox{ height: 14px; line-height: 19px; padding: 0; }
-#searchBar .button.submit{ height: 19px; width: 57px; margin-left: 10px; background: transparent url(http://i.ws.cdn.cacetech.com/image/btn_search.png) 0 0 no-repeat; }
-
-
-/* FOOTER */
-
-#footer{ border-top: 1px solid #D4D4D4; margin-top: 16px; }
-#footer p{ line-height: 30px; color: #8A8A8A; text-align: center; margin-bottom: 3px; }
-
-
-/* TYPES */
-
-a.rss{ background: transparent url(http://i.ws.cdn.cacetech.com/image/rss.gif) 0 0 no-repeat; height: 16px; width: 16px; display: block; }
-a.more{ float: none; display: block; margin-top: 20px; }
-.postinfo{ margin-bottom: 16px; }
-.title img{ float: right; margin: 4px 0 0 20px; }
-img.videoMain{ margin: 0 0 10px 0; }
-img.left{ margin: 3px 5px 0 0; }
-img.right{ margin: 3px 0 5px; }
-.record{ margin-bottom: 2em; }
-.record.last{ margin: 0; }
-a.button.learn, a.button.demo, a.button.sdms{ height: 19px; display: block; margin-top: 15px; }
-.button.learn{ width: 67px; background: transparent url(http://c.ws.cdn.cacetech.com/image/btn_learn.gif) 0 0 no-repeat; }
-.button.sdms{ width: 104px; background: transparent url(http://c.ws.cdn.cacetech.com/image/btn_sdms.gif) 0 0 no-repeat; }
-.button.demo{ width: 217px; background: transparent url(http://c.ws.cdn.cacetech.com/image/btn_demo.gif) 0 0 no-repeat; }
-
-/* COLUMNS */
-
-.cols{ width: 880px; margin: 0 auto; }
-.cols .col{ float: left; display: inline; margin-right: 12px; }
-.cols.thirds .col.second{ margin-right: 13px; }
-.cols .col.last{ margin-right: 0; }
-.cols.thirds{ background: transparent url(http://i.ws.cdn.cacetech.com/image/cols_thirds_repeat.png) 0 0 repeat-y; }
-/* .cols.mixed2and1{ background: transparent url(http://i.ws.cdn.cacetech.com/image/cols_2_1_repeat.png) 0 0 repeat-y; } */
-.cols .end{ height: 5px; line-height: 5px; overflow: hidden; }
-.cols.thirds .end{ background: transparent url(http://i.ws.cdn.cacetech.com/image/cols_thirds_end.png) 0 0 no-repeat; }
-.cols.mixed2and1 .end{ background: transparent url(http://i.ws.cdn.cacetech.com/image/cols_2_1_end.png) 0 0 no-repeat; }
-.cols.thirds .col, .cols .col.ratio1of3, .col.third{ width: 285px; }
-.cols .col.ratio2of3{ width: 583px; }
-.cols.thirds .col .break, .cols .col.third .break, .cols .col.ratio1of3 .break{ background: #E6E6E6 url(http://i.ws.cdn.cacetech.com/image/col_third_break.png) 0 0 no-repeat; height: 28px; line-height: 28px; overflow: hidden; }
-
-
-/* MODULES */
-
-.module .content{ margin: 0; padding: 1.2em 1em 1.2em 1em; background: #fff; }
-.module .heading{ border-bottom: 1px solid #0A2990; height: 26px; }
-.module.videos .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_videos.png) 0 0 no-repeat; }
-.module.training .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_training.png) 0 0 no-repeat; }
-.module.enhancements .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_enhancements.png) 0 0 no-repeat; }
-.module.newsAndEvents .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_newsandevents.png) 0 0 no-repeat; }
-.module.wiresharkBlog .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_wiresharkblog.png) 0 0 no-repeat; }
-.module.latestRelease .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_latestrelease.png) 0 0 no-repeat; }
-.module.download .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_download.png) 0 0 no-repeat; }
-.module.aboutWireshark .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_aboutwireshark.png) 0 0 no-repeat; }
-.module.faq .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_faq.png) 0 0 no-repeat; }
-.module.mailingList .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_mailinglist.png) 0 0 no-repeat; }
-.module.onlineTools .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_onlinetools.png) 0 0 no-repeat; }
-.module.getInvolved .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_getinvolved.png) 0 0 no-repeat; }
-.module.thirdparty .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_thirdparty.png) 0 0 no-repeat; }
-.module.moreResources .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_moreresoures.png) 0 0 no-repeat; }
-.module.userDocs .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_userdocs.png) 0 0 no-repeat; }
-.module.devDocs .heading{ background: transparent url(http://i.ws.cdn.cacetech.com/image/h_devdocs.png) 0 0 no-repeat; }
-.module a.rss{ float: right; display: inline; margin: 6px 8px 0 0; }
-
-.module.wiresharkBlog p, .module.videos p{ margin: 0; }
-.module.training #wsu_logo { margin: 0 0 0 42px; }
-
-/* GRIDS - on percentages */
-
-.pc50{ width: 50%; }
-
-
-
-
-/* BODY */
-
-/* GLOBALS */
-
-p {
-    margin:0px;
-    padding:0px;
-}
-
-h1, h2, h3, h4 {
-    margin:0px;
-    padding:0px;
-    font-weight:bold;
-}
-
-h1
-{
-    font-size:17px;
-    line-height:19px;
-}
-
-h2
-{
-    font-size:16px;
-    line-height:18px;
-}
-
-h1+h2, h2+h3, h3+h4 {
-    margin-top: 9px;
-}
-
-h3
-{
-    font-size:14px;
-    line-height:16px;
-}
-
-img {
-    border: 0px;
-}
-
-.st {
-    text-decoration: line-through;
-}
-
-
-
-/* COLORS */
-
-.black
-{
-    color:#282828;
-}
-
-.white
-{
-    color:#fff;
-}
-
-
-.dark_grey
-{
-    color:#555;
-}
-
-.medium_grey
-{
-    color:#999;
-}
-
-.light_grey
-{
-    color:#d9d8d9;
-}
-
-.blue
-{
-    color:#0f3789;
-}
-
-.bright_blue
-{
-    color:#11b6f3;
-}
-
-.dark_blue
-{
-    color:#0b7197;
-}
-
-.green {
-    color:#d0fcca;
-}
-
-.dark_red {
-    color: #82191b;
-}
-
-.sea_green {
-    color: #16a48b;
-}
-
-#level3
-{
-    padding-top: 25px;
-    background: #fff;
-    -moz-border-radius-bottomleft: 7px;
-    -webkit-border-radius-bottomleft: 7px;
-    -khtml-border-radius-bottomleft: 7px;
-    border-radius-bottomleft: 7px;
-    -moz-border-radius-bottomright: 7px;
-    -webkit-border-radius-bottomright: 7px;
-    -khtml-border-radius-bottomright: 7px;
-    border-radius-bottomright: 7px;
-}
-
-/* CONTENT */
-
-/*
-#main
-{
-    margin-left:auto;
-    margin-right:auto;
-    width:820px;
-    background:#fff;
-    text-align:left;
-}
-*/
-
-#banner
-{
-    background-image: url(../image/banner.png);
-    background-repeat:no-repeat;
-    width:820px;
-    height:113px;
-}
-
-#logo
-{
-    position:relative;
-    width:330px;
-    height:91px;
-    top:15px;
-    left:15px;
-}
-
-
-/* LEFT COLUMN */
-
-#left
-{
-    float:left;
-}
-
-
-
-/* RIGHT COLUMN */
-
-#right
-{
-    float:right;
-}
-
-/* Left column */
-
-#left_column_container
-{
-    float:left;
-}
-
-#ad160x600
-{
-    width:  160px;
-    margin: 0 0 18px 12px;
-}
-
-#ad380x72
-{
-    width:  380px;
-    height: 72px;
-    margin: 7px 0px 10px 5px;
-}
-
-
-/* EVENTS+NEWS */
-
-.s_block {
-    width:   655px;
-    margin:  0px 35px 18px 10px;
-    padding: 0px 0px 0px;
-}
-
-.s_block2 {
-    width:   750px;
-    margin:  17px 24px 18px 10px;
-    padding: 8px 0px 0px;
-}
-
-#events, #news
-{
-    width:   385px;
-    margin:  1.2em 15px 1.2em 0px;
-    padding: 0 20px 0;
-}
-
-#events {
-    padding-top: 0px;
-    margin-top: 0px;
-}
-
-#event_logo {
-    float: right;
-    padding-left: 10px;
-    padding-bottom: 3px;
-
-}
-
-.bib_cover {
-    float: left;
-    margin: 9px 5px 0px 0px;
-    padding: 0px;
-}
-
-.bib_cover img {
-    border: 1px solid #ccc;
-}
-
-.block
-{
-    margin:9px 0px 0px 5px;
-}
-
-#events .block {
-/*    border-bottom: 1px #ddd solid; */
-}
-
-.body_block
-{
-    margin: 9px 0px 0px 40px;
-    width: 710px;
-}
-
-.command, .function {
-    background: #f6f6f6;
-}
-
-.command {
-    display: block;
-    margin: 0px 0px 10px 25px;
-    padding: 2px 5px 2px 5px;
-/*    text-indent: -15px; */
-}
-
-.item_list, .list_thread ul {
-    line-height: 1.5em;
-    list-style-type: none;
-    margin: 0.5em 0 0.8em 0;
-}
-
-.item_list img {
-  vertical-align: middle;
-  padding-bottom: 3px;
-}
-
-.compact_list {
-    line-height: 1.5em;
-    list-style-type: none;
-    margin: 0;
-    padding-left: 0.8em;
-}
-
-/* Download widget */
-
-.dl_hover {
-  background: #fdd017;
-  cursor: pointer;
-}
-
-.dl_arrow {
-  color: #6eac2c;
-  padding: 0.2em 0.25em 0 0;
-}
-
-.dl_link {
-    line-height: 1.5em;
-}
-
-#dl_accordion {
-    font-size: 1.3em;
-    width: 24em;
-    margin-left: 3em;
-    margin-bottom: 0.8em;
-}
-
-#dlawards {
-    margin-top: 0;
-    margin-left: 1em;
-    padding: 0.5em 1em 0.5em 1em;
-    border: 1px solid #ddd;
-    float: right;
-    text-align:center;
-
-}
-
-#dlawards h3 {
-    margin-bottom: 3px;
-}
-
-#dlawards p {
-    white-space: nowrap;
-    margin: 10px 0px 0px 0px;
-}
-
-#dlawards p+p {
-    padding: 10px 0px 0px 0px;
-    border-top: 1px solid #ddd;
-}
-
-form {
-    margin-bottom: 1.2em;
-}
-
-table.shaded {
-    border: 1px solid #ccc;
-    border-collapse: collapse;
-    caption-side: bottom;
-    margin-bottom: 0;
-}
-
-table.shaded tr {
-    padding: 5px 0px 5px 0px;
-    background-color: #f6f6f6;
-}
-
-table.shaded td, table.shaded th {
-    padding: 5px 7px 5px 7px;
-    border-top: 1px solid #ccc;
-    border-right: 1px dotted #ccc;
-}
-
-table.shaded caption {
-    margin-top: 0;
-    margin-bottom: 1.2em;
-}
-
-tr.hilite td {
-    background-color: #ffff9f;
-}
-
-#searchbox form {
-    margin: 0;
-}
-
-/* ADVERTISING */
-
-#advertising
-{
-    width:586px;
-    height:299px;
-    margin-left:15px;
-    /* border:1px #d9d8d9 solid; */
-}
-
-.faq_q, .faq_anum {
-    font-size:14px;
-    line-height:16px;
-    font-weight: bold;
-}
-
-.faq_a br {
-    display: block;
-    margin-top: 9px;
-}
-
-.listmenu {
-    margin: 9px 0px 9px 20px;
-}
-
-.listmenu+.listmenu {
-    margin-bottom: 0px;
-}
-
-.listmenu a, .listmenu span {
-    margin-right: 20px;
-}
-
-/* Status messages */
-#motd_yellow, .loading {
-    border: 1px solid #7f7f00;
-    -moz-border-radius: 5px;
-    -webkit-border-radius: 5px;
-    -khtml-border-radius: 5px;
-    border-radius: 5px;
-    background-color: #ffc;
-    padding: 7px;
-}
-
-#motd_red {
-    border: 1px solid #7f0000;
-    -moz-border-radius: 5px;
-    -webkit-border-radius: 5px;
-    -khtml-border-radius: 5px;
-    border-radius: 5px;
-    background-color: #fcc;
-    padding: 7px;
-}
-
-.v46status table {
-	border-collapse: collapse;
-	border: 0;
-	color: #fff;
-	float: right;
-}
-.v46status table td {
-	background-color: rgb(50,50,50);
-	padding: .15em;
-}
-
-div#big46 {
-	margin-top: 1.5em;
-	margin-bottom: 1.5em;
-}
-
-#big46.v46status table {
-	border: 5px solid black;
-	float: none;
-	color: black;
-	font-size: 60px;
-	-moz-border-radius: 5px;
-	-webkit-border-radius: 5px;
-	-khtml-border-radius: 5px;
-	border-radius: 5px;
-}
-#big46.v46status table td {
-	background-color: rgb(224,224,224);
-	padding: .25em;
-	border: 5px solid black;
-}
-
-#v46img { visibility: hidden; }
-
-/* MENUS */
-
-a.black:visited { /*THEME CHANGE HERE*/
-    color: #000;
-}
-
-a.dark_blue:visited { /*THEME CHANGE HERE*/
-    color:#0b7197;
-}
-
-a.black:visited:hover, a.dark_blue:visited:hover {
-    color: #0af;
-}
-
-/*** ESSENTIAL STYLES ***/
-.sf-menu, .sf-menu * {
-	margin:			0;
-	padding:		0;
-	list-style:		none;
-}
-.sf-menu {
-	line-height:	1.0;
-}
-.sf-menu ul {
-	position:		absolute;
-	top:			-999em;
-	width:			10em; /* left offset of submenus need to match (see below) */
-}
-.sf-menu ul li {
-	width:			100%;
-}
-.sf-menu li:hover {
-	visibility:		inherit; /* fixes IE7 'sticky bug' */
-}
-.sf-menu li {
-	float:			left;
-	position:		relative;
-}
-.sf-menu a {
-	display:		block;
-	position:		relative;
-}
-.sf-menu li:hover ul,
-.sf-menu li.sfHover ul {
-	left:			0;
-	top:			2.5em; /* match top ul list item height */
-	z-index:		99;
-}
-ul.sf-menu li:hover li ul,
-ul.sf-menu li.sfHover li ul {
-	top:			-999em;
-}
-ul.sf-menu li li:hover ul,
-ul.sf-menu li li.sfHover ul {
-	left:			10em; /* match ul width */
-	top:			0;
-}
-ul.sf-menu li li:hover li ul,
-ul.sf-menu li li.sfHover li ul {
-	top:			-999em;
-}
-ul.sf-menu li li li:hover ul,
-ul.sf-menu li li li.sfHover ul {
-	left:			10em; /* match ul width */
-	top:			0;
-}
-
-/*** DEMO SKIN ***/
-.sf-menu {
-	float:			left;
-}
-.sf-menu a {
-	border-left:	1px solid #fff;
-	padding: 		.75em 1em;
-	text-decoration:none;
-}
-.sf-menu a, .sf-menu a:visited  { /* visited pseudo selector so IE6 applies text colour*/
-	color:			#13a;
-}
-.sf-menu li {
-	background:		#BDD2FF;
-}
-.sf-menu li li {
-	background:		#F7F7F8;
-}
-.sf-menu li li li {
-	background:		#9AAEDB;
-}
-.sf-menu li:hover, .sf-menu li.sfHover,
-.sf-menu a:focus, .sf-menu a:hover, .sf-menu a:active {
-	outline:		0;
-}
-
-/*** arrows **/
-.sf-menu a.sf-with-ul {
-	/* padding-right: 	2.25em; */
-	min-width:		1px; /* trigger IE7 hasLayout so spans position accurately */
-}
-.sf-sub-indicator {
-	position:		absolute;
-	display:		block;
-	right:			.75em;
-	top:			1.05em; /* IE6 only */
-	width:			10px;
-	height:			10px;
-	text-indent: 	-999em;
-	overflow:		hidden;
-}
-a > .sf-sub-indicator {  /* give all except IE6 the correct values */
-	top:			.8em;
-	background-position: 0 -100px; /* use translucent arrow for modern browsers*/
-}
-/* apply hovers to modern browsers */
-a:focus > .sf-sub-indicator,
-a:hover > .sf-sub-indicator,
-a:active > .sf-sub-indicator,
-li:hover > a > .sf-sub-indicator,
-li.sfHover > a > .sf-sub-indicator {
-	background-position: -10px -100px; /* arrow hovers for modern browsers*/
-}
-
-/* point right for anchors in subs */
-.sf-menu ul .sf-sub-indicator { background-position:  -10px 0; }
-.sf-menu ul a > .sf-sub-indicator { background-position:  0 0; }
-/* apply hovers to modern browsers */
-.sf-menu ul a:focus > .sf-sub-indicator,
-.sf-menu ul a:hover > .sf-sub-indicator,
-.sf-menu ul a:active > .sf-sub-indicator,
-.sf-menu ul li:hover > a > .sf-sub-indicator,
-.sf-menu ul li.sfHover > a > .sf-sub-indicator {
-	background-position: -10px 0; /* arrow hovers for modern browsers*/
-}
-
-/*** shadows for all but IE6 ***/
-.sf-shadow ul {
-	background:	url('/image/shadow.png') no-repeat bottom right;
-	padding: 0 8px 9px 0;
-	-moz-border-radius-bottomleft: 17px;
-	-moz-border-radius-topright: 17px;
-	-webkit-border-top-right-radius: 17px;
-	-webkit-border-bottom-left-radius: 17px;
-	margin-top: -6px;
-  width: 15em;
-}
-.sf-shadow ul.sf-shadow-off {
-	background: transparent;
-}
+*{margin:0;padding:0;height:auto;}ul,li{list-style:none;}img{border:none;}.left{float:left;left:0;}
+.right{float:right;right:0;}.center{margin:0 auto;}.begin,.end,.break{clear:both;}
+#wrapper{width:895px;margin:0 auto;}#header,#main,#footer{clear:both;}#logotype,#slogan,.navigation.secondary{position:absolute;}
+#logotype{margin:14px 0 0 15px;}#slogan{margin:53px 0 0 369px;}.navigation.secondary{margin:0 0 0 413px;}
+#header{height:120px;background:transparent url(http://h.ws.cdn.cacetech.com/image/header.png) 0 0 no-repeat;}
+#header .row.one{height:93px;overflow:hidden;}#header .row.two{position:relative;z-index:100;height:27px;}
+#header #searchBar{float:right;margin:0 8px 0 0;}#main{margin-top:25px;}#logotype a{display:block;width:232px;height:67px;background:transparent url(http://h.ws.cdn.cacetech.com/image/wireshark.png) 0 0 no-repeat;}
+#slogan{display:block;width:411px;height:21px;background:transparent url(http://h.ws.cdn.cacetech.com/image/slogan.png) 0 0 no-repeat;}
+#sf10{margin:32px 0 0 416px;display:block;position:absolute;width:440px;height:48px;font-size:0;line-height:0;}
+body{background:#E6E6E6;}.clear{clear:both;}body{font-family:Arial,Helvetica,sans-serif;font-size:13px;}
+p,li,span{font-size:13px;color:#000;font-weight:normal;line-height:17px;}a,a:link,a:visited{text-decoration:none;color:#00F;}
+a:hover{color:#1B9EF3;}.s_block p,.s_block2 p,.module .content p,#dl_mirrors{margin:0 0 .8em 0;font-size:12px;line-height:17px;}
+.module .content .postinfo{color:#666;}.postinfo{line-height:14px;}.title{font-size:13px;line-height:16px;}
+.navigation.icon .item a span.t{color:#0A2990;font-size:16px;}.featurelist{list-style:circle;margin-left:8px;}
+#logotype,#slogan,.navigation.secondary span,a.button.learn,a.button.demo,a.button.sdms,.navigation .item a span.i{text-indent:-200%;font-size:0;line-height:0;}
+.module .heading span,a.rss span,a.button b,.navigation.primary a.firstLevel span{display:none;}
+span.hidden{display:none;}.navigation.horizontal li{float:left;display:inline;}
+.navigation.secondary a{height:21px;display:block;}.navigation.secondary #navCace a{width:124px;background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_2.png) 0 0 no-repeat;}
+.navigation.secondary #navWinCap a{width:68px;background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_2.png) -124px 0 no-repeat;}
+.navigation.secondary #navUniversity a{width:135px;background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_2.png) -192px 0 no-repeat;}
+.navigation.secondary #navCace a:hover{width:124px;background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_2.png) 0 -21px no-repeat;}
+.navigation.secondary #navWinCap a:hover{width:68px;background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_2.png) -124px -21px no-repeat;}
+.navigation.secondary #navUniversity a:hover{width:135px;background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_2.png) -192px -21px no-repeat;}
+.navigation.primary a{font-size:15px;color:#282828;font-weight:bold;padding:.75em 1em;}
+.navigation.primary .remark a{color:#0B7197;}.navigation.primary a:hover{color:#0AF;}
+.navigation.primary ul a{padding-top:5px;padding-bottom:5px;}.navigation.primary a.firstLevel{height:27px;overflow:hidden;display:block;background:transparent;border:0;margin:0 2px 0 0;padding:0;}
+.navigation.primary .item{height:27px;background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_1_separator.png) right center no-repeat;}
+.navigation.primary .item.last{background:transparent;margin:0;}.navigation.primary .item.navWireshark a.firstLevel{width:127px;background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) 0 0 no-repeat;}
+.navigation.primary .item.navLearn a.firstLevel{width:125px;background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -131px 0 no-repeat;}
+.navigation.primary .item.navDevelop a.firstLevel{width:118px;background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -258px 0 no-repeat;}
+.navigation.primary .item.navEnhance a.firstLevel{width:120px;background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -378px 0 no-repeat;}
+.navigation.primary .item.navWireshark a.firstLevel:hover{background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -500px 0 no-repeat;}
+.navigation.primary .item.navLearn a.firstLevel:hover{background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -629px 0 no-repeat;}
+.navigation.primary .item.navDevelop a.firstLevel:hover{background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -756px 0 no-repeat;}
+.navigation.primary .item.navEnhance a.firstLevel:hover{background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_1.png) -876px 0 no-repeat;}
+.navigation.icon{background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_icon_back.png) 0 0 repeat-x;height:188px;clear:both;display:block;}
+.navigation.icon li.begin,.navigation.icon li.end{height:188px;width:2px;display:inline;float:left;clear:none;}
+.navigation.icon li.begin{background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_icon_left.png) 0 0 no-repeat;}
+.navigation.icon li.end{background:transparent url(http://h.ws.cdn.cacetech.com/image/nav_icon_right.png) 0 0 no-repeat;float:right;}
+.navigation.icon .item,.navigation.icon .item *{width:297px;z-index:1;position:relative;}
+.navigation.icon .item a *{text-align:center;}.navigation.icon .item a span{display:block;}
+.navigation.icon .item a span.i{display:block;height:140px;margin-top:14px;}
+.navigation.icon .item a span.t{margin-top:5px;}.navigation.icon .item a span span{display:none;}
+.navigation.icon .item.navDownload a span.i{width:172px;margin-left:65px;background:transparent url(http://i.ws.cdn.cacetech.com/image/icons.png) 0 0 no-repeat;}
+.navigation.icon .item.navDownload a:hover span.i{background:transparent url(http://i.ws.cdn.cacetech.com/image/icons.png) -172px 0 no-repeat;}
+.navigation.icon .item.navLearn a span.i{width:134px;margin-left:80px;background:transparent url(http://i.ws.cdn.cacetech.com/image/icons.png) -344px 0 no-repeat;}
+.navigation.icon .item.navLearn a:hover span.i{background:transparent url(http://i.ws.cdn.cacetech.com/image/icons.png) -478px 0 no-repeat;}
+.navigation.icon .item.navEnhance a span.i{width:160px;margin-left:70px;background:transparent url(http://i.ws.cdn.cacetech.com/image/icons.png) -612px 0 no-repeat;}
+.navigation.icon .item.navEnhance a:hover span.i{background:transparent url(http://i.ws.cdn.cacetech.com/image/icons.png) -772px 0 no-repeat;}
+.textbox{font-size:13px;}.button{cursor:pointer;}.button.likeimage{border:0;font-size:0;text-indent:-200%;line-height:0;}
+#searchBar *{float:left;display:inline;margin-top:2px;}#searchBar .textbox{height:14px;line-height:19px;padding:0;}
+#searchBar .button.submit{height:19px;width:57px;margin-left:10px;background:transparent url(http://i.ws.cdn.cacetech.com/image/btn_search.png) 0 0 no-repeat;}
+#footer{border-top:1px solid #D4D4D4;margin-top:16px;}#footer p{line-height:30px;color:#8A8A8A;text-align:center;margin-bottom:3px;}
+a.rss{background:transparent url(http://i.ws.cdn.cacetech.com/image/rss.gif) 0 0 no-repeat;height:16px;width:16px;display:block;}
+a.more{float:none;display:block;margin-top:20px;}.postinfo{margin-bottom:16px;}
+.title img{float:right;margin:4px 0 0 20px;}img.videoMain{margin:0 0 10px 0;}
+img.left{margin:3px 5px 0 0;}img.right{margin:3px 0 5px;}.record{margin-bottom:2em;}
+.record.last{margin:0;}a.button.learn,a.button.demo,a.button.sdms{height:19px;display:block;margin-top:15px;}
+.button.learn{width:67px;background:transparent url(http://c.ws.cdn.cacetech.com/image/btn_learn.gif) 0 0 no-repeat;}
+.button.sdms{width:104px;background:transparent url(http://c.ws.cdn.cacetech.com/image/btn_sdms.gif) 0 0 no-repeat;}
+.button.demo{width:217px;background:transparent url(http://c.ws.cdn.cacetech.com/image/btn_demo.gif) 0 0 no-repeat;}
+.cols{width:880px;margin:0 auto;}.cols .col{float:left;display:inline;margin-right:12px;}
+.cols.thirds .col.second{margin-right:13px;}.cols .col.last{margin-right:0;}
+.cols.thirds{background:transparent url(http://i.ws.cdn.cacetech.com/image/cols_thirds_repeat.png) 0 0 repeat-y;}
+.cols .end{height:5px;line-height:5px;overflow:hidden;}.cols.thirds .end{background:transparent url(http://i.ws.cdn.cacetech.com/image/cols_thirds_end.png) 0 0 no-repeat;}
+.cols.mixed2and1 .end{background:transparent url(http://i.ws.cdn.cacetech.com/image/cols_2_1_end.png) 0 0 no-repeat;}
+.cols.thirds .col,.cols .col.ratio1of3,.col.third{width:285px;}.cols .col.ratio2of3{width:583px;}
+.cols.thirds .col .break,.cols .col.third .break,.cols .col.ratio1of3 .break{background:#E6E6E6 url(http://i.ws.cdn.cacetech.com/image/col_third_break.png) 0 0 no-repeat;height:28px;line-height:28px;overflow:hidden;}
+.module .content{margin:0;padding:1.2em 1em 1.2em 1em;background:#fff;}.module .heading{border-bottom:1px solid #0A2990;height:26px;}
+.module.videos .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_videos.png) 0 0 no-repeat;}
+.module.training .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_training.png) 0 0 no-repeat;}
+.module.enhancements .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_enhancements.png) 0 0 no-repeat;}
+.module.newsAndEvents .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_newsandevents.png) 0 0 no-repeat;}
+.module.wiresharkBlog .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_wiresharkblog.png) 0 0 no-repeat;}
+.module.latestRelease .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_latestrelease.png) 0 0 no-repeat;}
+.module.download .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_download.png) 0 0 no-repeat;}
+.module.aboutWireshark .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_aboutwireshark.png) 0 0 no-repeat;}
+.module.faq .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_faq.png) 0 0 no-repeat;}
+.module.mailingList .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_mailinglist.png) 0 0 no-repeat;}
+.module.onlineTools .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_onlinetools.png) 0 0 no-repeat;}
+.module.getInvolved .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_getinvolved.png) 0 0 no-repeat;}
+.module.thirdparty .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_thirdparty.png) 0 0 no-repeat;}
+.module.moreResources .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_moreresoures.png) 0 0 no-repeat;}
+.module.userDocs .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_userdocs.png) 0 0 no-repeat;}
+.module.devDocs .heading{background:transparent url(http://i.ws.cdn.cacetech.com/image/h_devdocs.png) 0 0 no-repeat;}
+.module a.rss{float:right;display:inline;margin:6px 8px 0 0;}.module.wiresharkBlog p,.module.videos p{margin:0;}
+.module.training #wsu_logo{margin:0 0 0 42px;}.pc50{width:50%;}p{margin:0;padding:0;}
+h1,h2,h3,h4{margin:0;padding:0;font-weight:bold;}h1{font-size:17px;line-height:19px;}
+h2{font-size:16px;line-height:18px;}h1+h2,h2+h3,h3+h4{margin-top:9px;}h3{font-size:14px;line-height:16px;}
+img{border:0;}.st{text-decoration:line-through;}.black{color:#282828;}.white{color:#fff;}
+.dark_grey{color:#555;}.medium_grey{color:#999;}.light_grey{color:#d9d8d9;}
+.blue{color:#0f3789;}.bright_blue{color:#11b6f3;}.dark_blue{color:#0b7197;}
+.green{color:#d0fcca;}.dark_red{color:#82191b;}.sea_green{color:#16a48b;}#level3{padding-top:25px;background:#fff;-moz-border-radius-bottomleft:7px;-webkit-border-radius-bottomleft:7px;-khtml-border-radius-bottomleft:7px;border-radius-bottomleft:7px;-moz-border-radius-bottomright:7px;-webkit-border-radius-bottomright:7px;-khtml-border-radius-bottomright:7px;border-radius-bottomright:7px;}
+#banner{background-image:url(../image/banner.png);background-repeat:no-repeat;width:820px;height:113px;}
+#logo{position:relative;width:330px;height:91px;top:15px;left:15px;}#left{float:left;}
+#right{float:right;}#left_column_container{float:left;}#ad160x600{width:160px;margin:0 0 18px 12px;}
+#ad380x72{width:380px;height:72px;margin:7px 0 10px 5px;}.s_block{width:655px;margin:0 35px 18px 10px;padding:0;}
+.s_block2{width:750px;margin:17px 24px 18px 10px;padding:8px 0 0;}#events,#news{width:385px;margin:1.2em 15px 1.2em 0;padding:0 20px 0;}
+#events{padding-top:0;margin-top:0;}#event_logo{float:right;padding-left:10px;padding-bottom:3px;}
+.bib_cover{float:left;margin:9px 5px 0 0;padding:0;}.bib_cover img{border:1px solid #ccc;}
+.block{margin:9px 0 0 5px;}.body_block{margin:9px 0 0 40px;width:710px;}.command,.function{background:#f6f6f6;}
+.command{display:block;margin:0 0 10px 25px;padding:2px 5px 2px 5px;}.item_list,.list_thread ul{line-height:1.5em;list-style-type:none;margin:.5em 0 .8em 0;}
+.item_list img{vertical-align:middle;padding-bottom:3px;}.compact_list{line-height:1.5em;list-style-type:none;margin:0;padding-left:.8em;}
+.dl_hover{background:#fdd017;cursor:pointer;}.dl_arrow{color:#6eac2c;padding:.2em .25em 0 0;}
+.dl_link{line-height:1.5em;}#dl_accordion{font-size:1.3em;width:24em;margin-left:3em;margin-bottom:.8em;}
+#dlawards{margin-top:0;margin-left:1em;padding:.5em 1em .5em 1em;border:1px solid #ddd;float:right;text-align:center;}
+#dlawards h3{margin-bottom:3px;}#dlawards p{white-space:nowrap;margin:10px 0 0 0;}
+#dlawards p+p{padding:10px 0 0 0;border-top:1px solid #ddd;}form{margin-bottom:1.2em;}
+table.shaded{border:1px solid #ccc;border-collapse:collapse;caption-side:bottom;margin-bottom:0;}
+table.shaded tr{padding:5px 0 5px 0;background-color:#f6f6f6;}table.shaded td,table.shaded th{padding:5px 7px 5px 7px;border-top:1px solid #ccc;border-right:1px dotted #ccc;}
+table.shaded caption{margin-top:0;margin-bottom:1.2em;}tr.hilite td{background-color:#ffff9f;}
+#searchbox form{margin:0;}#advertising{width:586px;height:299px;margin-left:15px;}
+.faq_q,.faq_anum{font-size:14px;line-height:16px;font-weight:bold;}.faq_a br{display:block;margin-top:9px;}
+.listmenu{margin:9px 0 9px 20px;}.listmenu+.listmenu{margin-bottom:0;}.listmenu a,.listmenu span{margin-right:20px;}
+#motd_yellow,.loading{border:1px solid #7f7f00;-moz-border-radius:5px;-webkit-border-radius:5px;-khtml-border-radius:5px;border-radius:5px;background-color:#ffc;padding:7px;}
+#motd_red{border:1px solid #7f0000;-moz-border-radius:5px;-webkit-border-radius:5px;-khtml-border-radius:5px;border-radius:5px;background-color:#fcc;padding:7px;}
+.v46status table{border-collapse:collapse;border:0;color:#fff;float:right;}
+.v46status table td{background-color:#323232;padding:.15em;}div#big46{margin-top:1.5em;margin-bottom:1.5em;}
+#big46.v46status table{border:5px solid black;float:none;color:black;font-size:60px;-moz-border-radius:5px;-webkit-border-radius:5px;-khtml-border-radius:5px;border-radius:5px;}
+#big46.v46status table td{background-color:#e0e0e0;padding:.25em;border:5px solid black;}
+#v46img{visibility:hidden;}a.black:visited{color:#000;}a.dark_blue:visited{color:#0b7197;}
+a.black:visited:hover,a.dark_blue:visited:hover{color:#0af;}.sf-menu,.sf-menu *{margin:0;padding:0;list-style:none;}
+.sf-menu{line-height:1.0;}.sf-menu ul{position:absolute;top:-999em;width:10em;}
+.sf-menu ul li{width:100%;}.sf-menu li:hover{visibility:inherit;}.sf-menu li{float:left;position:relative;}
+.sf-menu a{display:block;position:relative;}.sf-menu li:hover ul,.sf-menu li.sfHover ul{left:0;top:2.5em;z-index:99;}
+ul.sf-menu li:hover li ul,ul.sf-menu li.sfHover li ul{top:-999em;}ul.sf-menu li li:hover ul,ul.sf-menu li li.sfHover ul{left:10em;top:0;}
+ul.sf-menu li li:hover li ul,ul.sf-menu li li.sfHover li ul{top:-999em;}ul.sf-menu li li li:hover ul,ul.sf-menu li li li.sfHover ul{left:10em;top:0;}
+.sf-menu{float:left;}.sf-menu a{border-left:1px solid #fff;padding:.75em 1em;text-decoration:none;}
+.sf-menu a,.sf-menu a:visited{color:#13a;}.sf-menu li{background:#BDD2FF;}.sf-menu li li{background:#F7F7F8;}
+.sf-menu li li li{background:#9AAEDB;}.sf-menu li:hover,.sf-menu li.sfHover,.sf-menu a:focus,.sf-menu a:hover,.sf-menu a:active{outline:0;}
+.sf-menu a.sf-with-ul{min-width:1px;}.sf-sub-indicator{position:absolute;display:block;right:.75em;top:1.05em;width:10px;height:10px;text-indent:-999em;overflow:hidden;}
+a>.sf-sub-indicator{top:.8em;background-position:0 -100px;}a:focus>.sf-sub-indicator,a:hover>.sf-sub-indicator,a:active>.sf-sub-indicator,li:hover>a>.sf-sub-indicator,li.sfHover>a>.sf-sub-indicator{background-position:-10px -100px;}
+.sf-menu ul .sf-sub-indicator{background-position:-10px 0;}.sf-menu ul a>.sf-sub-indicator{background-position:0 0;}
+.sf-menu ul a:focus>.sf-sub-indicator,.sf-menu ul a:hover>.sf-sub-indicator,.sf-menu ul a:active>.sf-sub-indicator,.sf-menu ul li:hover>a>.sf-sub-indicator,.sf-menu ul li.sfHover>a>.sf-sub-indicator{background-position:-10px 0;}
+.sf-shadow ul{background:url('/image/shadow.png') no-repeat bottom right;padding:0 8px 9px 0;-moz-border-radius-bottomleft:17px;-moz-border-radius-topright:17px;-webkit-border-top-right-radius:17px;-webkit-border-bottom-left-radius:17px;margin-top:-6px;width:15em;}
+.sf-shadow ul.sf-shadow-off{background:transparent;}
