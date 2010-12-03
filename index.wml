@@ -166,9 +166,9 @@ Blog headlines unavailable.
   <div class="end"></div>
 
 <protect>
-# Load and execute after page load.
+# Load and execute dynamically.
 <script type="text/javascript">
-$.getScript("/blogfeed.js");
+$.ajax({ cache: true, url: "/blogfeed.js"});
 </script>
 </protect>
 
