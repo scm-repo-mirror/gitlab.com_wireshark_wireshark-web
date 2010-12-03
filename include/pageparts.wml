@@ -320,10 +320,10 @@ NICs</li>
 </script>
 
 <protect>
-# Load and execute after page load.
+# Load and execute dynamically.
 <script type="text/javascript">
-$.getScript("http://www.google.com/cse/brand?form=cse-search-box&amp;lang=en");
-$.getScript("/js/v46status.js");
+$.ajax({ cache: true, url: "http://www.google.com/cse/brand?form=cse-search-box&amp;lang=en" });
+$.ajax({ cache: true, url: "/js/v46status.js" });
 </script>
 </protect>
 <div id="v46img"></div>
