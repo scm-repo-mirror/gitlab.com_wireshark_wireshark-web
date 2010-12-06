@@ -50,6 +50,7 @@ IMAGE_FILES=\
 	fp-wifi-pilot-bg.png	\
 	front_screen.png	\
 	front_screen_full.png	\
+	header.jpg		\
 	header.png		\
 	help.bg.on.png		\
 	help.bottom.png		\
