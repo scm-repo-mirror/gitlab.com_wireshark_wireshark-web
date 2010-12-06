@@ -102,6 +102,7 @@ IMAGE_FILES=\
 	shark_appliance_kit.png	\
 	sharkfest10site-ad1.png	\
 	sharkfest10site-ad2.png \
+	sharkfest11_site_banner.png	\
 	slogan.png		\
 	snapfiles_freedlbut.gif	\
 	softpedia_award.gif	\
