@@ -25,7 +25,7 @@ superfish+hoverintent.js: jquery.hoverIntent.minified.js superfish.js
 	cat $^ > $@
 
 jq1.3.2+sf+hi.js: jquery-1.3.2.min.js jquery.hoverIntent.minified.js superfish.js
-	sed 's/^\xef\xbb\xbf//' < $^ > $@
+	sed 's/\xef\xbb\xbf//' < $^ > $@
 
 # Requires GNU make
 CUR_VERSION=$(shell ../include/cur-version)
