@@ -13,6 +13,7 @@ SCRIPTS=\
 	common.js			\
 	downloads.js			\
 	ipv6wwwtest.js			\
+	jq1.3.2+sf+hi.js		\
 	jquery-1.3.2.min.js		\
 	jquery-ui-1.7.2.all.min.js	\
 	jquery.pngFix.js 		\
@@ -21,6 +22,9 @@ SCRIPTS=\
 	v46status.js
 
 superfish+hoverintent.js: jquery.hoverIntent.minified.js superfish.js
+	cat $^ > $@
+
+jq1.3.2+sf+hi.js: jquery-1.3.2.min.js jquery.hoverIntent.minified.js superfish.js
 	cat $^ > $@
 
 # Requires GNU make
