@@ -13,8 +13,11 @@ IMAGE_FILES=\
 	BOSSIElogo.png		\
 	bossie_logo_08.png	\
 	btn_demo.gif		\
+	btn_demo.png		\
 	btn_learn.gif		\
+	btn_learn.png		\
 	btn_sdms.gif		\
+	btn_sdms.png		\
 	btn_search.png		\
 	cace-icon-72.png	\
 	cace-logo-72.png	\
