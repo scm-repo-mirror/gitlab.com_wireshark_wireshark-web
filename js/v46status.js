@@ -137,8 +137,8 @@ function v46_init() {
 	var v6_url = 'http://ipv6.' + site_suf + img_path + 'ipv6.gif?id=' + id;
 	
 	$("#v46img").html(
-		'<img id="v4img" src="' + v4_url + '">' +
-		'<img id="v6img" src="' + v6_url + '">'
+		'<img id="v4img" src="' + v4_url + '" width="1" height="1">' +
+		'<img id="v6img" src="' + v6_url + '" width="1" height="1">'
 	);
 
 	$(".v46status").fill_table();
