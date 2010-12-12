@@ -41,7 +41,6 @@ SUBDIRS=\
 	tools		\
 	templates	\
 	university	\
-	docs/dfref	\
 
 
 RSYNC_DIRS=\
@@ -99,6 +98,14 @@ stage-build: all
 	@ chgrp -R wsweb $(STAGING_DEST)/*
 	@ chmod -R g+w $(STAGING_DEST)/*
 	@ echo Staging site ready for review
+
+dfref-build: docs/dfref
+	@ rsync $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)
+	cd $< && $(MAKE) stage-build
+	@ chgrp -R wsweb $(STAGING_DEST)/*
+	@ chmod -R g+w $(STAGING_DEST)/*
+	rsync -rlpgoD $(STAGING_SITE)/$</ $(LIVE_SITE)/$</
+	@ echo Display filter reference now live
 
 live:
 	ssh staging.wireshark.org /web/staging.wireshark.org/live-build
