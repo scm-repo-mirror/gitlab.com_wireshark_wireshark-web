@@ -14,6 +14,7 @@ PAGES=\
 	helpdesk.html	\
 	oui-lookup.html	\
 	modelines.html	\
+	string-cf.html	\
 	v46status.html	\
 	wpa-psk.html
 
