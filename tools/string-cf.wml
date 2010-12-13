@@ -154,11 +154,11 @@ function stringToTcpBpf() {
     $('#stringFilter').html(snippet);
 }
 
-$('#tcpSearchStr').change(function() {
+$('#tcpSearchStr').keyup(function() {
     stringToTcpBpf();
 });
 
-$('#tcpSearchOff').change(function() {
+$('#tcpSearchOff').keyup(function() {
     stringToTcpBpf();
 });
 
