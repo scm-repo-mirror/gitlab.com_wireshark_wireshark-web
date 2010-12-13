@@ -71,10 +71,11 @@ HTTP responses ("HTTP/1."), POP3 logins ("USER"), and lots of other things.
 
 <h4>What is it NOT good for?</h4>
 <p>
-Matching strings at arbitrary locations. You can't do that
-with capture filters (BPF doesn't support it) You need to use the
+Matching strings at arbitrary locations. You can't do that with capture filters
+(BPF doesn't support it) You need to use the
 <a href="http://www.wireshark.org/docs/man-pages/wireshark-filter.html#search_and_match_operators">"matches"
-or "contains" display filter operators</a> instead.
+or "contains" display filter operators</a> instead. You'll have to use the
+"matches" display filter operator for case insensitive matching as well.
 </p>
 
 <protect>
