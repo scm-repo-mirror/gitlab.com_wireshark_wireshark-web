@@ -11,7 +11,7 @@
 /* Status messages */
 #stringFilter {
     border: 1px solid #999;
-    background-color: #ccc;
+    background-color: #eee;
     -moz-border-radius: 5px;
     -webkit-border-radius: 5px;
     -khtml-border-radius: 5px;
@@ -23,7 +23,7 @@
     margin-top: 1em;
 }
 
-.instructions {
+.instruction {
     background-color: #ffc;
 }
 </style>
@@ -31,19 +31,19 @@
 
 <h1>TCP String Capture Filter Generator</h1>
 
-<h2>1. Enter the string you want to match</h2>
+<h2 class="instruction">1. Enter the string you want to match</h2>
 <form>
 <p>
 <input type="text" id="tcpSearchStr" />
 </p>
 
-<h2>2. Enter the offset from the start of the TCP data</h2>
+<h2 class="instruction">2. Enter the offset from the start of the TCP data</h2>
 <p>
 <input type="text" id="tcpSearchOff" value="0"/>
 </p>
 </form>
 
-<h2>3. Copy the filter below</h2>
+<h2 class="instruction">3. Copy the filter below</h2>
 <p>
 <div id="stringFilter"></div>
 </p>
