@@ -17,6 +17,10 @@
     border-radius: 5px;
     padding: 7px;
 }
+
+#tcpSearchStr, #tcpSearchOff {
+    margin-top: 1em;
+}
 </style>
 </protect>
 
@@ -72,9 +76,9 @@ HTTP responses ("HTTP/1."), POP3 logins ("USER"), and lots of other things.
 // Note: Doesn't handle values above U+FFFF
 function utf8Convert(string) {
     var utf8bytes = [];
-     
+
     for (var n = 0; n < string.length; n++) {
-     
+
         var c = string.charCodeAt(n);
 
         if (c < 128) {
@@ -137,11 +141,11 @@ function stringToTcpBpf() {
     $('#stringFilter').html(snippet);
 }
 
-$('#tcpSearchStr').keyup(function() {
+$('#tcpSearchStr').change(function() {
     stringToTcpBpf();
 });
 
-$('#tcpSearchOff').keyup(function() {
+$('#tcpSearchOff').change(function() {
     stringToTcpBpf();
 });
 
