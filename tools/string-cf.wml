@@ -2,6 +2,65 @@
 <wireshark:page-header page-title="TCP String Capture Filter Generator">
 <wireshark:top-navbar>
 
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<protect>
+<style type="text/css">
+/* Status messages */
+#stringFilter {
+    border: 1px solid #555;
+    -moz-border-radius: 5px;
+    -webkit-border-radius: 5px;
+    -khtml-border-radius: 5px;
+    border-radius: 5px;
+    padding: 7px;
+}
+</style>
+</protect>
+
+<h1>TCP String Capture Filter Generator</h1>
+
+<h2>1. Enter the string you want to match</h2>
+<form>
+<p>
+<input type="text" id="tcpSearchStr" />
+</p>
+
+<h2>2. Enter the offset from the start of the TCP data</h2>
+<p>
+<input type="text" id="tcpSearchOff" value="0"/>
+</p>
+</form>
+
+<h2>3. Copy the filter below</h2>
+<p>
+<div id="stringFilter"></div>
+</p>
+
+<br/>
+
+<h4>What is this?</h4>
+<p>
+It's a web page that tries to test your IPv4 and IPv6 connectivity.
+</p>
+<h4>What does it do?</h4>
+<p>
+It tries to load images from an IPv4-only version of the site
+(ipv4.wireshark.org) and an IPv6-only version of the site
+(ipv6.wireshark.org) and updates the web page to indicate success or
+failure.
+</p>
+<h4>Why do I see funny block characters?</h4>
+<p>
+We draw a Unicode <a
+href="http://en.wikipedia.org/wiki/Tick_%28check_mark%29">HEAVY CHECK MARK</a>
+(U+2714) to indicate success and a <a href="http://en.wikipedia.org/wiki/X_mark">HEAVY BALLOT X</a>
+(U+2718) to indicate failure. Some browsers may not be able to display those
+characters, particularly older ones.
+</p>
+
 <protect>
 <script type="text/javascript">
 <!--
@@ -92,66 +151,6 @@ $(document).ready(function(){
 //-->
 </script>
 </protect>
-
-<wireshark:left-column>
-
-<wireshark:right-column-start>
-
-<protect>
-<style type="text/css">
-/* Status messages */
-#stringFilter {
-    border: 1px solid #7f7f7f;
-    -moz-border-radius: 5px;
-    -webkit-border-radius: 5px;
-    -khtml-border-radius: 5px;
-    border-radius: 5px;
-    padding: 7px;
-}
-</style>
-</protect>
-
-<h1>TCP String Capture Filter Generator</h1>
-
-<h2>1. Enter the string you want to match</h2>
-<form>
-<p>
-<input type="text" id="tcpSearchStr" />
-</p>
-
-<h2>2. Enter the offset from the start of the TCP data</h2>
-<p>
-<input type="text" id="tcpSearchOff" value="0"/>
-</p>
-</form>
-
-<h2>3. Copy the filter below</h2>
-<p>
-<div id="stringFilter"></div>
-</p>
-
-<br/>
-
-<h4>What is this?</h4>
-<p>
-It's a web page that tries to test your IPv4 and IPv6 connectivity.
-</p>
-<h4>What does it do?</h4>
-<p>
-It tries to load images from an IPv4-only version of the site
-(ipv4.wireshark.org) and an IPv6-only version of the site
-(ipv6.wireshark.org) and updates the web page to indicate success or
-failure.
-</p>
-<h4>Why do I see funny block characters?</h4>
-<p>
-We draw a Unicode <a
-href="http://en.wikipedia.org/wiki/Tick_%28check_mark%29">HEAVY CHECK MARK</a>
-(U+2714) to indicate success and a <a href="http://en.wikipedia.org/wiki/X_mark">HEAVY BALLOT X</a>
-(U+2718) to indicate failure. Some browsers may not be able to display those
-characters, particularly older ones.
-</p>
-
 
 <wireshark:right-column-end>
 
