@@ -32,16 +32,6 @@ function utf8Convert(string) {
     return utf8bytes;
 }
 
-function genBpf(bytes, offset) {
-    var shift = '';
-    var hexBytes = '';
-
-    if (offset != 0) {
-        shift = '+' + offset;
-    }
-
-}
-
 function stringToTcpBpf() {
     var offset = (+$('#tcpSearchOff').val());
     var bytes = utf8Convert($('#tcpSearchStr').val());
@@ -83,18 +73,6 @@ snippet += 'bytes.l: ' + bytes.length + '<br/>';
 
         conj = ' && ';
         offset += slicelen;
-    }
-
-    if (bytes.length >= 2) {
-snippet += 'TWO2';
-        snippet += conj + genBpf(bytes.slice(0,2), offset);
-        bytes.splice(0,2);
-        offset += 2;
-    }
-
-    if (bytes.length >= 1) {
-snippet += 'ONE2';
-        snippet += conj + genBpf(bytes.slice(0,1), offset);
     }
 
     $('#stringFilter').html(snippet);
