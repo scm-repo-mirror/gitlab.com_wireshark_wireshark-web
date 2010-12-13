@@ -147,6 +147,10 @@ function stringToTcpBpf() {
         offset += slicelen;
     }
 
+    if (snippet.length < 1) {
+        snippet = '<span class=".medium_grey"><i>enter a string to match</i>';
+    }
+
     $('#stringFilter').html(snippet);
 }
 
