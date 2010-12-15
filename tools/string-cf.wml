@@ -1,5 +1,5 @@
 #include "pageparts.wml"
-<wireshark:page-header page-title="TCP String Capture Filter Generator">
+<wireshark:page-header page-title="String-Matching Capture Filter Generator">
 <wireshark:top-navbar>
 
 <wireshark:left-column>
@@ -19,23 +19,23 @@
     padding: 7px;
 }
 
-#tcpSearchStr, #tcpSearchOff {
+#searchStr, #searchOff {
     margin-top: 1em;
 }
 </style>
 </protect>
 
-<h1>TCP String Capture Filter Generator</h1>
+<h1>String-Matching Capture Filter Generator</h1>
 
 <h2 class="dark_blue">1. Enter the string you want to match</h2>
 <form>
 <p>
-<input type="text" id="tcpSearchStr" />
+<input type="text" id="searchStr" />
 </p>
 
 <h2 class="dark_blue">2. Enter the offset from the start of the TCP data</h2>
 <p>
-<input type="text" id="tcpSearchOff" value="0"/>
+<input type="text" id="searchOff" value="0"/>
 </p>
 </form>
 
@@ -115,9 +115,9 @@ function utf8Convert(string) {
     return utf8bytes;
 }
 
-function stringToTcpBpf() {
-    var offset = (+$('#tcpSearchOff').val());
-    var bytes = utf8Convert($('#tcpSearchStr').val());
+function stringToBpf() {
+    var offset = (+$('#searchOff').val());
+    var bytes = utf8Convert($('#searchStr').val());
     var snippet = '';
     var slicelen;
     var hexbytes;
@@ -162,17 +162,17 @@ function stringToTcpBpf() {
     $('#stringFilter').html(snippet);
 }
 
-$('#tcpSearchStr').keyup(function() {
-    stringToTcpBpf();
+$('#searchStr').keyup(function() {
+    stringToBpf();
 });
 
-$('#tcpSearchOff').keyup(function() {
-    stringToTcpBpf();
+$('#searchOff').keyup(function() {
+    stringToBpf();
 });
 
 $(document).ready(function(){
-    stringToTcpBpf();
-    $('#tcpSearchStr').focus();
+    stringToBpf();
+    $('#searchStr').focus();
 });
 //-->
 </script>
