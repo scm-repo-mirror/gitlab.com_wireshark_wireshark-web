@@ -50,7 +50,7 @@ RSYNC_DIRS=\
 PAGES=\
 	404.html		\
 	about.html		\
-	aifooter.html		\
+	aifooter.txt		\
 	bibliography.html	\
 	cacetech.html		\
 	develop.html		\
