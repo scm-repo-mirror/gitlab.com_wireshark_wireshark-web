@@ -7,6 +7,8 @@ LIVE_SITE=/web/www.wireshark.org
 LIVE_DEST=$(LIVE_SITE)/docroot/
 FAQ_URL=http://anonsvn.wireshark.org/wireshark/trunk/help/faq.py
 
+.NOTPARALLEL
+
 .SUFFIXES: .wml .html .rss .xml
 .wml.html: $(@@:.html=.wml)
 	@ echo making $@
