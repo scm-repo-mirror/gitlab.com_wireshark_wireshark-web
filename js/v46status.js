@@ -119,14 +119,22 @@ function set_bg(el, ver, distance) {
 function show_status() {
 	var distance = cur_ms / timeout_ms;
 	
-	$(".v4status").each(function(idx, el) {set_bg(el, 4, distance)});
-	$(".v6status").each(function(idx, el) {set_bg(el, 6, distance)});
+	$("#wrapper .v4status").each(function(idx, el) {
+		set_bg(el, 4, distance)
+	});
+	$("#wrapper .v6status").each(function(idx, el) {
+		set_bg(el, 6, distance)
+	});
 
 	cur_ms += interval_ms;
 	if (cur_ms >= timeout_ms && (v4_ok || v4_err) && (v6_ok ||v6_err)) {
 		clearInterval(interval_id);
-		$(".v4status").each(function(idx, el) {set_bg(el, 4, 1)});
-		$(".v6status").each(function(idx, el) {set_bg(el, 6, 1)});
+		$("#wrapper .v4status").each(function(idx, el) {
+			set_bg(el, 4, 1)
+		});
+		$("#wrapper .v6status").each(function(idx, el) {
+			set_bg(el, 6, 1)
+		});
 	}
 }
 
@@ -141,8 +149,10 @@ function v46_init() {
 		'<img id="v6img" src="' + v6_url + '" width="1" height="1">'
 	);
 
-	$(".v46status").fill_table();
-	$(".v4status, .v6status").each(function(idx, el) {set_bg_range(el)});
+	$("#wrapper .v46status").fill_table();
+	$("#wrapper .v4status, #wrapper .v6status").each(function(idx, el) {
+		set_bg_range(el)
+	});
 
 	$("#v4img").load(function() {
 		v4_ok = true;
