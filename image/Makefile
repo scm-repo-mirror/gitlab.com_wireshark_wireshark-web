@@ -94,6 +94,7 @@ IMAGE_FILES=\
 	nav_icon_back.png	\
 	nav_icon_left.png	\
 	nav_icon_right.png	\
+	nav_minitab.png		\
 	pin.png			\
 	practical-analysis-thumbnail.png \
 	protocols.png		\
