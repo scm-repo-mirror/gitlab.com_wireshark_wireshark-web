@@ -1,0 +1,122 @@
+#include "pageparts.wml"
+<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
+<set-var fileinfo=<get-file-properties <__file__>>>
+
+<define-tag wireshark:filedate>January 11, 2011</define-tag>
+<define-tag wireshark:startver>1.4.0</define-tag>
+<define-tag wireshark:endver>1.4.2</define-tag>
+<define-tag wireshark:fixver>1.4.3</define-tag>
+
+<wireshark:page-header page-title="<wireshark:docid />">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Summary</h1>
+
+<p>
+<b>Name: </b>MAC-LTE, ENTTEC, and ASN.1 BER vulnerabilities in Wireshark<super>&#174;</super> version
+<wireshark:startver /> <!-- to <wireshark:endver /> -->
+</p>
+<p>
+<b>Docid:</b> <wireshark:docid />
+</p>
+<p>
+<b>Date:</b> <wireshark:filedate />
+</p>
+<p>
+<b>Versions affected:</b> <wireshark:startver /> <!-- up to and including
+<wireshark:endver /> -->
+</p>
+<p>
+<b>Related:</b> <a href="wnpa-sec-2010-13.html">wnpa-sec-2010-13</a>
+(MAC-LTE and ENTTEC vulnerabilities in Wireshark<super>&#174;</super> version 1.2.0 to 1.2.12 )
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+Wireshark <wireshark:fixver /> fixes the following vulnerabilities:
+</p>
+
+<p>
+<ul>
+
+<li>
+  FRAsse discovered that the MAC-LTE dissector could overflow a buffer.
+  <!-- Fixed in trunk: r35292 -->
+  <!-- Fixed in trunk-1.4: r35457 -->
+  <!-- Fixed in trunk-1.2: r35469 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=5530">Bug
+  5530</a>)
+  Versions affected: 1.2.0 to 1.2.13 and 1.4.0 to 1.4.2.
+  <!--
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-????">CVE-2010-????</a>
+  -->
+
+<li>
+  FRAsse discovered that the ENTTEC dissector could overflow a buffer.
+  <!-- Fixed in trunk: r35318 -->
+  <!-- Fixed in trunk-1.4: r35458 -->
+  <!-- Fixed in trunk-1.2: r35471 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=5539">Bug
+  5539</a>)
+  Versions affected: 1.2.0 to 1.2.13 and 1.4.0 to 1.4.2.
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-4538">CVE-2010-4538</a>
+  
+<li>
+  The ASN.1 BER dissector could assert and make Wireshark exit
+  prematurely.
+  <!-- Fixed in trunk: r35342 -->
+  <!-- Fixed in trunk-1.4: r35464 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=5537">Bug
+  5537</a>)
+  Versions affected: 1.4.0 to 1.4.2.
+
+</ul>
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash by injecting a series of malformed
+packets onto the wire or by convincing someone to read a malformed packet trace
+file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark <wireshark:fixver /> or later.
+</p>
+
+<p>
+If are running Wireshark <wireshark:endver /> or earlier (including Ethereal)
+and cannot upgrade, you can work around each of the problems listed above by
+doing the following:
+</p>
+
+<ul class="item_list">
+
+  <li>Disable the ENTTEC and MAC-LTE dissectors (there is no workaround for the BER issue):
+
+    <ul>
+
+      <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
+
+      <li>Make sure "ENTTEC" and "MAC-LTE" are un-checked.
+
+      <li>Click "Save", then click "OK".
+
+    </ul>
+
+</ul>
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>
+
