@@ -10,12 +10,19 @@ Wireshark 1.5.0 has been released. Installers for Windows, OS X, and source code
 are now available. 
 </p>
 
-    <div class="section" title="New and Updated Features"><div class="titlepage"><div><div><h3 class="title"><a id="NewFeatures"></a>New and Updated Features</h3></div></div></div><p>
+    <div class="section" title="New and Updated Features">
+      <div class="titlepage">
+        <div>
+          <div>
+            <h3 class="title"><a id="NewFeatures"></a>New and Updated Features</h3>
+          </div>
+        </div>
+      </div>
+        <p>
       The following features are new (or have been significantly updated)
       since version 1.4:
-
-      </p>
-    <div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem"><p>
+        </p>
+      <div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem"><p>
             Wireshark can import text dumps, similar to text2pcap.
           </p></li><li class="listitem"><p>
             You can now view Wireshark's dissector tables (for example the
@@ -65,7 +72,16 @@ are now available.
             Graphs now save as PNG images by default.
           </p></li></ul></div><p>
 
-    </p></div><div class="section" title="New Protocol Support"><div class="titlepage"><div><div><h3 class="title"><a id="NewProtocols"></a>New Protocol Support</h3></div></div></div><p>
+    </p>
+    </div>
+    <div class="section" title="New Protocol Support">
+        <div class="titlepage">
+            <div>
+                <div><h3 class="title"><a id="NewProtocols"></a>New Protocol Support</h3>
+                </div>
+            </div>
+        </div>
+        <p>
 
 ADwin,
 ADwin-Config,
@@ -96,9 +112,16 @@ Tektronix Teklink,
 WAI authentication,
 Wi-Fi P2P (Wi-Fi Direct)
 
-    </p></div><div class="section" title="Updated Protocol Support"><div class="titlepage"><div><div><h3 class="title"><a id="UpdatedProtocols"></a>Updated Protocol Support</h3></div></div></div><p>
+    </p>
+    </div>
 
-    </p></div><div class="section" title="New and Updated Capture File Support"><div class="titlepage"><div><div><h3 class="title"><a id="NewCapture"></a>New and Updated Capture File Support</h3></div></div></div><p>
+    <div class="section" title="New and Updated Capture File Support">
+        <div class="titlepage">
+            <div>
+                <div><h3 class="title"><a id="NewCapture"></a>New and Updated Capture File Support</h3></div>
+            </div>
+        </div>
+        <p>
 
 Apple PacketLogger,
 Catapult DCT2000,
@@ -111,7 +134,9 @@ Microsoft Network Monitor,
 Network Instruments,
 TamoSoft CommView
 
-    </p></div></div>
+    </p>
+    </div>
+    
 
 <p>
 Official releases are available right now from the
