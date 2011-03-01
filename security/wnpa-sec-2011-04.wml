@@ -153,29 +153,9 @@ file.
 
 <p>
 Upgrade to Wireshark <wireshark:fixver /> or later.
+Due to the nature of these bugs we do not recommend trying to work around the
+problem by disabling dissectors.
 </p>
-
-<p>
-If are running Wireshark <wireshark:endver /> or earlier (including Ethereal)
-and cannot upgrade, you can work around each of the problems listed above by
-doing the following:
-</p>
-
-<ul class="item_list">
-
-  <li>Disable the ENTTEC and MAC-LTE dissectors (there is no workaround for the BER issue):
-
-    <ul>
-
-      <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
-
-      <li>Make sure "ENTTEC" and "MAC-LTE" are un-checked.
-
-      <li>Click "Save", then click "OK".
-
-    </ul>
-
-</ul>
 
 <wireshark:right-column-end>
 
