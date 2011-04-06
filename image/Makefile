@@ -86,6 +86,7 @@ IMAGE_FILES=\
 	LCU_logo_72x72.png	\
 	left_menu_sep.png	\
 	logo_banner_bg.png	\
+	logo_riverbed_150.png	\
 	mag_glass.png		\
 	nav.bg.png		\
 	nav_1.png		\
