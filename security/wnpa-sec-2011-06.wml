@@ -2,7 +2,7 @@
 <define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
 <set-var fileinfo=<get-file-properties <__file__>>>
 
-<define-tag wireshark:filedate>April 14, 2011</define-tag>
+<define-tag wireshark:filedate>April 15, 2011</define-tag>
 <define-tag wireshark:startver>1.4.0</define-tag>
 <define-tag wireshark:endver>1.4.4</define-tag>
 <define-tag wireshark:fixver>1.4.5</define-tag>
@@ -17,7 +17,7 @@
 <h1>Summary</h1>
 
 <p>
-<b>Name: </b>NFS and X.509if vulnerabilities in Wireshark<super>&#174;</super> version
+<b>Name: </b>DECT, NFS, and X.509if vulnerabilities in Wireshark<super>&#174;</super> version
 <wireshark:startver /> <!-- to <wireshark:endver /> -->
 </p>
 <p>
@@ -107,13 +107,13 @@ doing the following:
 
 <ul class="item_list">
 
-  <li>Disable the X.509if dissector:
+  <li>Disable the DECT, NFS (if you're running Windows), and X.509if dissectors:
 
     <ul>
 
       <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
 
-      <li>Make sure "X.509if" is un-checked.
+      <li>Make sure "DECT", "NFS", and "X.509if" are un-checked.
 
       <li>Click "Save", then click "OK".
 
