@@ -11,6 +11,21 @@
 <!-- Set some general options -->
 <spammode>
 
+<!-- Taken from /usr/share/doc/mhonarc/examples/utf-8-encode.mrc -->
+<TextEncode>
+utf-8; MHonArc::UTF8::to_utf8; MHonArc/UTF8.pm
+</TextEncode>
+
+<!-- With data translated to UTF-8, it simplifies CHARSETCONVERTERS -->
+<CharsetConverters override>
+default; mhonarc::htmlize
+</CharsetConverters>
+
+<!-- Need to also register UTF-8-aware text clipping function -->
+<TextClipFunc>
+MHonArc::UTF8::clip; MHonArc/UTF8.pm
+</TextClipFunc>
+
 <idxfname>
 index.html
 </idxfname>
