@@ -1,17 +1,17 @@
 #include "pageparts.wml"
 # $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
 
-<wireshark:page-header page-title="Display Filter Reference: Bluetooth OBEX">
+<wireshark:page-header page-title="Display Filter Reference: Bluetooth OBEX Protocol">
 <wireshark:top-navbar>
 
 <wireshark:left-column>
 
 <wireshark:right-column-start>
 
-<h1>Display Filter Reference: Bluetooth OBEX</h1>
+<h1>Display Filter Reference: Bluetooth OBEX Protocol</h1>
 
 <div><b>Protocol field name:</b> btobex</div>
-<div><b>Versions:</b> 1.4.0 to 1.4.7</div>
+<div><b>Versions:</b> 1.4.0 to 1.6.0</div>
 
 <p>
 <href name="Back to Display Filter Reference" url="../">
@@ -30,182 +30,189 @@
   <td>btobex.constants</td>
   <td>Unsigned 8-bit integer</td>
   <td>Constants</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.data</td>
   <td>None</td>
   <td>Obex Data</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.final_flag</td>
   <td>Boolean</td>
   <td>Final Flag</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.flags</td>
   <td>Unsigned 8-bit integer</td>
   <td>Flags</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.fragment</td>
   <td>Frame number</td>
   <td>OBEX Fragment</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
+</tr>
+
+<tr>
+  <td>btobex.fragment.count</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Fragment count</td>
+  <td>1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.fragment.error</td>
   <td>Frame number</td>
   <td>Defragmentation error</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.fragment.multipletails</td>
   <td>Boolean</td>
   <td>Multiple tail fragments found</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.fragment.overlap</td>
   <td>Boolean</td>
   <td>Fragment overlap</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.fragment.overlap.conflict</td>
   <td>Boolean</td>
   <td>Conflicting data in fragment overlap</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.fragment.toolongfragment</td>
   <td>Boolean</td>
   <td>Fragment too long</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.fragments</td>
   <td>None</td>
   <td>OBEX Fragments</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.hdr_id</td>
   <td>Unsigned 8-bit integer</td>
   <td>Header Id</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.hdr_val_byte</td>
   <td>Unsigned 8-bit integer</td>
   <td>Value</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.hdr_val_byte_seq</td>
   <td>Byte array</td>
   <td>Value</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.hdr_val_long</td>
   <td>Unsigned 32-bit integer</td>
   <td>Value</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.max_pkt_len</td>
   <td>Unsigned 16-bit integer</td>
   <td>Max. Packet Length</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.opcode</td>
   <td>Unsigned 8-bit integer</td>
   <td>Opcode</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.pkt_hdr_len</td>
   <td>Unsigned 16-bit integer</td>
   <td>Length</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.pkt_hdr_val_uc</td>
   <td>String</td>
   <td>Value</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.pkt_len</td>
   <td>Unsigned 16-bit integer</td>
   <td>Packet Length</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.reassembled.length</td>
   <td>Unsigned 32-bit integer</td>
   <td>Reassembled OBEX length</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.reassembled_in</td>
   <td>Frame number</td>
   <td>Reassembled OBEX in frame</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.resp_code</td>
   <td>Unsigned 8-bit integer</td>
   <td>Response Code</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.set_path_flags_0</td>
   <td>Boolean</td>
   <td>Go back one folder (../) first</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.set_path_flags_1</td>
   <td>Boolean</td>
   <td>Do not create folder, if not existing</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>btobex.version</td>
   <td>Unsigned 8-bit integer</td>
   <td>Version</td>
-  <td>1.4.0 to 1.4.7</td>
+  <td>1.4.0 to 1.6.0</td>
 </tr>
 
 </table>

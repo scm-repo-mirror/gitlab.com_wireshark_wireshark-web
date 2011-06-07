@@ -1,0 +1,105 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: REsource LOcation And Discovery Framing">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: REsource LOcation And Discovery Framing</h1>
+
+<div><b>Protocol field name:</b> reload-framing</div>
+<div><b>Versions:</b> 1.6.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>reload_framing.ack_sequence</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>ACK Sequence</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>reload_framing.duplicate</td>
+  <td>Frame number</td>
+  <td>Duplicated original message in</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>reload_framing.message</td>
+  <td>Byte array</td>
+  <td>Message</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>reload_framing.message.length</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Message length</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>reload_framing.received</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Received</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>reload_framing.response-in</td>
+  <td>Frame number</td>
+  <td>Response In</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>reload_framing.response-to</td>
+  <td>Frame number</td>
+  <td>Request In</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>reload_framing.sequence</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Sequence</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>reload_framing.time</td>
+  <td>Time duration</td>
+  <td>Time</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>reload_framing.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Framed Message Type</td>
+  <td>1.6.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

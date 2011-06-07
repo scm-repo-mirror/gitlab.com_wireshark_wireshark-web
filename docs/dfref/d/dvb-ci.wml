@@ -1,0 +1,231 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: DVB Common Interface">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: DVB Common Interface</h1>
+
+<div><b>Protocol field name:</b> dvb-ci</div>
+<div><b>Versions:</b> 1.6.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>dvbci.apdu_tag</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>APDU Tag</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.application_manufacturer</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Application manufacturer</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.application_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Application type</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.buf_size</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Buffer Size</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.c_tpdu_tag</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Command TPDU Tag</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.ca_desc_len</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>CA descriptor length</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.ca_pid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>CA PID</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.ca_pmt_cmd_id</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>CA PMT command ID</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.ca_pmt_list_management</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>CA PMT list management</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.ca_system_id</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>CA system ID</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.close_session_status</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Session Status</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.elementary_pid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Elementary stream PID</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.es_info_length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Elementary stream info length</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.hw_event</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Hardware event</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.manufacturer_code</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Manufacturer code</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.menu_string_length</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Menu string length</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.more_last</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>More/Last indicator</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.program_info_length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Program info length</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.program_number</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Program number</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.r_tpdu_tag</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Response TPDU Tag</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.sb_value</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>SB Value</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.session_nb</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Session Number</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.session_status</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Session Status</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.spdu_tag</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>SPDU Tag</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.stream_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Stream type</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.t_c_id</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Transport Connection ID</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.tcid</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Transport Connection ID</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>dvbci.ver_cn_ind</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Version, current next indicator</td>
+  <td>1.6.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

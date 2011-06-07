@@ -1,17 +1,17 @@
 #include "pageparts.wml"
 # $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
 
-<wireshark:page-header page-title="Display Filter Reference: ER Switch Packet Analysis">
+<wireshark:page-header page-title="Display Filter Reference: Encapsulated Remote Switch Packet ANalysis">
 <wireshark:top-navbar>
 
 <wireshark:left-column>
 
 <wireshark:right-column-start>
 
-<h1>Display Filter Reference: ER Switch Packet Analysis</h1>
+<h1>Display Filter Reference: Encapsulated Remote Switch Packet ANalysis</h1>
 
 <div><b>Protocol field name:</b> erspan</div>
-<div><b>Versions:</b> 1.0.0 to 1.4.7</div>
+<div><b>Versions:</b> 1.0.0 to 1.6.0</div>
 
 <p>
 <href name="Back to Display Filter Reference" url="../">
@@ -30,56 +30,105 @@
   <td>erspan.direction</td>
   <td>Unsigned 16-bit integer</td>
   <td>Direction</td>
-  <td>1.0.0 to 1.4.7</td>
+  <td>1.0.0 to 1.6.0</td>
+</tr>
+
+<tr>
+  <td>erspan.direction2</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Direction2</td>
+  <td>1.6.0</td>
 </tr>
 
 <tr>
   <td>erspan.priority</td>
   <td>Unsigned 16-bit integer</td>
   <td>Priority</td>
-  <td>1.0.0 to 1.4.7</td>
+  <td>1.0.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>erspan.spanid</td>
   <td>Unsigned 16-bit integer</td>
   <td>SpanID</td>
-  <td>1.0.0 to 1.4.7</td>
+  <td>1.0.0 to 1.6.0</td>
+</tr>
+
+<tr>
+  <td>erspan.timestamp</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Timestamp</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>erspan.truncated</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Truncated</td>
+  <td>1.6.0</td>
 </tr>
 
 <tr>
   <td>erspan.unknown1</td>
   <td>Unsigned 16-bit integer</td>
   <td>Unknown1</td>
-  <td>1.0.0 to 1.4.7</td>
+  <td>1.0.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>erspan.unknown2</td>
   <td>Unsigned 16-bit integer</td>
   <td>Unknown2</td>
-  <td>1.0.0 to 1.4.7</td>
+  <td>1.0.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>erspan.unknown3</td>
   <td>Unsigned 16-bit integer</td>
   <td>Unknown3</td>
-  <td>1.0.0 to 1.4.7</td>
+  <td>1.0.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>erspan.unknown4</td>
   <td>Byte array</td>
   <td>Unknown4</td>
-  <td>1.0.0 to 1.4.7</td>
+  <td>1.0.0 to 1.6.0</td>
+</tr>
+
+<tr>
+  <td>erspan.unknown5</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Unknown5</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>erspan.unknown6</td>
+  <td>Byte array</td>
+  <td>Unknown6</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>erspan.unknown7</td>
+  <td>Byte array</td>
+  <td>Unknown7</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>erspan.version</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Version</td>
+  <td>1.6.0</td>
 </tr>
 
 <tr>
   <td>erspan.vlan</td>
   <td>Unsigned 16-bit integer</td>
   <td>Vlan</td>
-  <td>1.0.0 to 1.4.7</td>
+  <td>1.0.0 to 1.6.0</td>
 </tr>
 
 </table>

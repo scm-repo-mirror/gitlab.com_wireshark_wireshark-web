@@ -1,0 +1,861 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: Wi-Fi Peer-to-Peer">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: Wi-Fi Peer-to-Peer</h1>
+
+<div><b>Protocol field name:</b> wifi_p2p</div>
+<div><b>Versions:</b> 1.6.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>wifi_p2p.action.dialog_token</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Action Dialog Token</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.action.subtype</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Action Subtype</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.anqp.length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Length</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.anqp.query_data</td>
+  <td>Byte array</td>
+  <td>Query Data</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.anqp.response_data</td>
+  <td>Byte array</td>
+  <td>Response Data</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.anqp.service_protocol_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Service Protocol Type</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.anqp.service_transaction_id</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Service Transaction ID</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.anqp.service_update_indicator</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Service Update Indicator</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.anqp.status_code</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Status Code</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.channel.channel_number</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Channel Number</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.channel.operating_class</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Operating Class</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.channel_list</td>
+  <td>Byte array</td>
+  <td>Channel List</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.channel_list.channel_list</td>
+  <td>Byte array</td>
+  <td>Channel List</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.channel_list.country_string</td>
+  <td>String</td>
+  <td>Country String</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.channel_list.num_chan</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Number of Channels</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.channel_list.operating_class</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Operating Class</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.config_timeout.client</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Client Configuration Timeout</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.config_timeout.go</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>GO Configuration Timeout</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info</td>
+  <td>Byte array</td>
+  <td>Device Info</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.config_methods</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Config Methods</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.config_methods.display</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Display</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.config_methods.ethernet</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Ethernet</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.config_methods.ext_nfc_token</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>External NFC Token</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.config_methods.int_nfc_token</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Integrated NFC Token</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.config_methods.keypad</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Keypad</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.config_methods.label</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Label</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.config_methods.nfc_interface</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>NFC Interface</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.config_methods.pushbutton</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>PushButton</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.config_methods.usba</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>USBA (Flash Drive)</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.dev_name</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Device Name attribute length</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.dev_name_type</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Device Name attribute type</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.num_sec</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Number of Secondary Device Types</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.p2p_dev_addr</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>P2P Device address</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.pri_dev_type</td>
+  <td>Byte array</td>
+  <td>Primary Device Type</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.pri_dev_type.category</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Primary Device Type: Category</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.pri_dev_type.oui</td>
+  <td>Byte array</td>
+  <td>Primary Device Type: OUI</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.pri_dev_type.subcategory</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Primary Device Type: Subcategory</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.dev_info.sec_dev_type</td>
+  <td>Byte array</td>
+  <td>Secondary Device Type</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.device_id</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>Device ID</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.extended_listen_timing.interval</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Availability Interval</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.extended_listen_timing.period</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Availability Period</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.go_intent</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Group Owner Intent</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.go_intent_tie_breaker</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Group Owner Intent Tie Breaker</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info</td>
+  <td>Byte array</td>
+  <td>Device Info</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.config_methods</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Config Methods</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.config_methods.display</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Display</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.config_methods.ethernet</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Ethernet</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.config_methods.ext_nfc_token</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>External NFC Token</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.config_methods.int_nfc_token</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Integrated NFC Token</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.config_methods.keypad</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Keypad</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.config_methods.label</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Label</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.config_methods.nfc_interface</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>NFC Interface</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.config_methods.pushbutton</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>PushButton</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.config_methods.usba</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>USBA (Flash Drive)</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.dev_name</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Device Name attribute length</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.dev_name_type</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Device Name attribute type</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.device_capability</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Device Capability Bitmap</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.device_capability.client_discoverability</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Client Discoverability</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.device_capability.concurrent_operation</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Concurrent Operation</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.device_capability.device_limit</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Device Limit</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.device_capability.infrastructure_managed</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Infrastructure Managed</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.device_capability.invitation_procedure</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Invitation Procedure</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.device_capability.service_discovery</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Service Discovery</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.length</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Client Info Descriptor Length</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.num_sec</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Number of Secondary Device Types</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.p2p_dev_addr</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>P2P Device address</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.p2p_interface_addr</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>P2P Interface address</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.pri_dev_type</td>
+  <td>Byte array</td>
+  <td>Primary Device Type</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.pri_dev_type.category</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Primary Device Type: Category</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.pri_dev_type.oui</td>
+  <td>Byte array</td>
+  <td>Primary Device Type: OUI</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.pri_dev_type.subcategory</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Primary Device Type: Subcategory</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.group_info.sec_dev_type</td>
+  <td>Byte array</td>
+  <td>Secondary Device Type</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.intended_interface_addr</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>P2P Interface Address</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.invitation_flags</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Invitation Flags</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.invitation_flags.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Invitation Type</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.length</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Attribute Length</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.listen_channel</td>
+  <td>Byte array</td>
+  <td>Listen Channel</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.listen_channel.channel_number</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Channel Number</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.listen_channel.country_string</td>
+  <td>String</td>
+  <td>Country String</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.listen_channel.operating_class</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Operating Class</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.manageability.bitmap</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Manageability Bitmap field</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.manageability.bitmap.coex_opt</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Coexistence Optional</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.manageability.bitmap.cross_connect</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Cross Connection Permitted</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.manageability.bitmap.dev_mgmt</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Device Management</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.minor_reason_code</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Minor Reason Code</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.noa.count_type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Count/Type</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.noa.duration</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Duration</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.noa.index</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Index</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.noa.interval</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Interval</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.noa.params</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>CTWindow and OppPS Parameters</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.noa.params.ctwindow</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>CTWindow</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.noa.params.opp_ps</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>OppPS</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.noa.start_time</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Start Time</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.operating_channel</td>
+  <td>Byte array</td>
+  <td>Operating Channel</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.operating_channel.country_string</td>
+  <td>String</td>
+  <td>Country String</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability</td>
+  <td>Byte array</td>
+  <td>P2P Capability</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.device_capability</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Device Capability Bitmap</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.device_capability.client_discoverability</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Client Discoverability</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.device_capability.concurrent_operation</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Concurrent Operation</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.device_capability.device_limit</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Device Limit</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.device_capability.infrastructure_managed</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Infrastructure Managed</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.device_capability.invitation_procedure</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Invitation Procedure</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.device_capability.service_discovery</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Service Discovery</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.group_capability</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Group Capability Bitmap</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.group_capability.cross_connection</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Cross Connection</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.group_capability.group_formation</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Group Formation</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.group_capability.group_limit</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Group Limit</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.group_capability.group_owner</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Group Owner</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.group_capability.intra_bss_distribution</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Intra-BSS Distribution</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.group_capability.persistent_group</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Persistent P2P Group</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_capability.group_capability.persistent_reconnect</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Persistent Reconnect</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_group_bssid</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>BSSID</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_group_id.p2p_dev_addr</td>
+  <td>6-byte Hardware (MAC) Address</td>
+  <td>P2P Device address</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.p2p_group_id.ssid</td>
+  <td>String</td>
+  <td>SSID</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.public_action.dialog_token</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Public Action Dialog Token</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.public_action.subtype</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>P2P Public Action Subtype</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.status</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Status Code</td>
+  <td>1.6.0</td>
+</tr>
+
+<tr>
+  <td>wifi_p2p.type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Attribute Type</td>
+  <td>1.6.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>
