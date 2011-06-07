@@ -1,3 +1,4 @@
+# vim: set fileencoding=utf8 :
 sticky = 0
 
 headline = "Wireshark 1.6.0 Released"
