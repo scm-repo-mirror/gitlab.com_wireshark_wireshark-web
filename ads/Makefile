@@ -1,9 +1,7 @@
 STAGING_DEST=/web/staging.wireshark.org/docroot/ads
 
-BANNERS=$(wildcard banner.*.png)
+BANNERS=$(wildcard ad160x600-.*.jpg)
 INC_FILES=\
-	airpcap-qa160x600.inc	\
-	airpcap-qa728x90.inc	\
 	$(BANNERS)		\
 	tnt-random160x600.inc	\
 	tnt-random728x90.inc	\
