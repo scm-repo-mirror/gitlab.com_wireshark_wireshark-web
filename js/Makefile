@@ -10,6 +10,7 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/js
 	$(WML) $(WMLFLAGS) $*.wml > $*.js
 
 SCRIPTS=\
+	adrotate.js			\
 	common.js			\
 	downloads.js			\
 	ipv6wwwtest.js			\
@@ -21,6 +22,9 @@ SCRIPTS=\
 	news.js				\
 	superfish+hoverintent.js	\
 	v46status.js
+
+adrotate.js: jquery.cycle.lite.js ad-options.js
+	cat $^ > $@
 
 superfish+hoverintent.js: jquery.hoverIntent.minified.js superfish.js
 	cat $^ > $@
