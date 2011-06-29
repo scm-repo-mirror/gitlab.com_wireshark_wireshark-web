@@ -20,7 +20,7 @@ Array.prototype.shuffle = function () {
     return this;
 }
 
-function fill_ad160x600() {
+$(document).ready(function(){
     ad_links.shufffle();
 
     $('#ad160x600').html(ad_links.join('</br>'));
