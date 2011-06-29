@@ -19,11 +19,16 @@ var ad_links = [
     '<a href="http://www.riverbed.com/us/products/cascade/turbocap.php?70140000000TSpM" title="Learn more about TurboCap"><img src="http://i.ws.static.wireshark.net/ads/ad160x600-2011-06-turbocap.jpg" width="160" height="600" alt="Riverbed TurboCap: Full-Speed GbE Capture; Port Aggregation; Pass-thru Mode; Aggregating Tap; Full-Speed GbE Injection; Exported Interfaces; TurboCap API Developer\'s Pack" /></a>',
 ];
 
+$(document).ready(function(){
+    ad_links.shuffle();
+
+    $('#ad160x600').text(ad_links.join(''));
+});
+
 $('#ad160x600').cycle({
     height:    600,
     width:     160,
     pause:       1,
     timeout:  9000,
     speed:     850,
-    slideExpr: ad_links.shuffle(),
 });
