@@ -28,7 +28,7 @@ $(document).ready(function(){
         height:    600,
         width:     160,
         pause:       1,
-        timeout:  9000,
+        timeout:  7000,
         speed:     850,
     });
 
