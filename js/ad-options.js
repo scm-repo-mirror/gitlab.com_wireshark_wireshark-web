@@ -22,13 +22,14 @@ var ad_links = [
 $(document).ready(function(){
     ad_links.shuffle();
 
-    $('#ad160x600').text(ad_links.join(''));
-});
+    $('#ad160x600').html(ad_links.join(''));
 
-$('#ad160x600').cycle({
-    height:    600,
-    width:     160,
-    pause:       1,
-    timeout:  9000,
-    speed:     850,
+    $('#ad160x600').cycle({
+        height:    600,
+        width:     160,
+        pause:       1,
+        timeout:  9000,
+        speed:     850,
+    });
+
 });
