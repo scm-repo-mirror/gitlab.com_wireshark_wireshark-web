@@ -10,8 +10,6 @@ Array.prototype.shuffle = function () {
     return this;
 }
 
-
-
 $(document).ready(function(){
     var ad_links = [
         '<a href="http://www.riverbed.com/us/products/cascade/cascade_pilot.php?70140000000TSy4" title="Learn more about Riverbed Cascade Pilot"><img src="http://i.ws.static.wireshark.net/ads/ad160x600-2011-06-cascade-pilot-learn.jpg" width="160" height="600" alt="Riverbed Cascade Pilot: Take Wireshark to the Next Level - Advanced Triggers and Alerts; Web and VoIP Analytics; Long-Term Trending and Forensics; Deep Packet Analysis with Wireshark" /></a>',
@@ -21,7 +19,7 @@ $(document).ready(function(){
         '<a href="http://www.riverbed.com/us/products/cascade/airpcap.php?70140000000TSpR" title="Learn more about AirPcap"><img src="http://i.ws.static.wireshark.net/ads/ad160x600-2011-06-airpcap.jpg" alt="Riverbed AirPcap: Complete Visibility of Your Wireless Networks; Multi-Channel, Aggregated Analysis; Portable and Versatile; Easy to Setup and Easy to Use; Ready to Power Your Application" width="160" height="600" /></a>',
         '<a href="http://www.riverbed.com/us/products/cascade/turbocap.php?70140000000TSpM" title="Learn more about TurboCap"><img src="http://i.ws.static.wireshark.net/ads/ad160x600-2011-06-turbocap.jpg" width="160" height="600" alt="Riverbed TurboCap: Full-Speed GbE Capture; Port Aggregation; Pass-thru Mode; Aggregating Tap; Full-Speed GbE Injection; Exported Interfaces; TurboCap API Developer\'s Pack" /></a>',
     ];
-    ad_links.shufffle();
+    ad_links.shuffle();
 
     $('#ad160x600').html(ad_links.join('</br>'));
 });
