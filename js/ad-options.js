@@ -24,7 +24,7 @@ $(document).ready(function(){
     ad_links.shufffle();
 
     $('#ad160x600').html(ad_links.join('</br>'));
-}
+});
 
 $('#ad160x600').cycle({
     height:    600,
