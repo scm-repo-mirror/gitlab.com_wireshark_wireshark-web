@@ -99,6 +99,7 @@ IMAGE_FILES=\
 	nav_minitab.png		\
 	pin.png			\
 	practical-analysis-thumbnail.png \
+	practical-analysis2-thumbnail.png \
 	protocols.png		\
 	rrect-bottom.png	\
 	rrect-top.png		\
