@@ -1,0 +1,94 @@
+#include "pageparts.wml"
+<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
+<set-var fileinfo=<get-file-properties <__file__>>>
+
+<define-tag wireshark:filedate>July 18, 2011</define-tag>
+<define-tag wireshark:startver>1.6.0</define-tag>
+<define-tag wireshark:endver>1.6.0</define-tag>
+<define-tag wireshark:fixver>1.6.1</define-tag>
+
+<wireshark:page-header page-title="<wireshark:docid />">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Summary</h1>
+
+<p>
+<b>Name: </b>Lucent/Ascend file parser and ANSI MAP vulnerabilities in Wireshark<super>&#174;</super> version
+<wireshark:startver /> to <wireshark:endver />
+</p>
+<p>
+<b>Docid:</b> <wireshark:docid />
+</p>
+<p>
+<b>Date:</b> <wireshark:filedate />
+</p>
+<p>
+<b>Versions affected:</b> <wireshark:startver /> up to and including
+<wireshark:endver />
+</p>
+<p>
+<b>Related:</b>
+<a href="wnpa-sec-2011-10.html">wnpa-sec-2011-10</a>
+(Lucent/Ascend file parser and ANSI MAP vulnerabilities in Wireshark<super>&#174;</super> version 1.4.0 to 1.4.7)
+<a href="wnpa-sec-2011-09.html">wnpa-sec-2011-09</a>
+(Lucent/Ascend file parser vulnerability in Wireshark<super>&#174;</super> version 1.2.0 to 1.2.17)
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+Wireshark <wireshark:fixver /> fixes the following vulnerabilities:
+</p>
+
+<p>
+<ul>
+
+<li>
+    The Lucent/Ascend file parser was susceptible to an infinite loop.
+    <!-- Fixed in trunk: r37625 -->
+    <!-- Fixed in trunk-1.6: r????? -->
+    <!-- Fixed in trunk-1.4: r????? -->
+    <!-- Fixed in trunk-1.2: r37809 -->
+    </br>
+    Versions affected: 1.2.0 to 1.2.17, 1.4.0 to 1.4.7, and 1.6.0.
+    </br>
+    <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-2597">CVE-2011-2597</a>
+
+<li>
+    The ANSI MAP dissector was susceptible to an infinite loop.
+    <!-- Fixed in trunk: r37930 -->
+    <!-- Fixed in trunk-1.6: r37966 -->
+    <!-- Fixed in trunk-1.4: r38010 -->
+    (<ulink url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=6044">Bug
+    6044</ulink>)
+    </br>
+    Versions affected: 1.4.0 to 1.4.7 and 1.6.0.
+
+</ul>
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash by injecting a series of malformed
+packets onto the wire or by convincing someone to read a malformed packet trace
+file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark <wireshark:fixver /> or later.
+Although you can disable the ANSI MAP dissector it is not possible to work
+around the Lucent/Ascend parser bug.
+</p>
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>
