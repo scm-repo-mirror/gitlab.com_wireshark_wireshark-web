@@ -67,11 +67,15 @@ var dl_tree = {
       },
       'macintel': {
         'name': 'OS X 10.5 (Leopard) Intel 32-bit .dmg',
-        'url': '/osx/Wireshark <wireshark:oldstable-version> Intel.dmg'
+        'url': '/osx/Wireshark <wireshark:oldstable-version> Intel 32.dmg'
+      },
+      'macintel64': {
+        'name': 'OS X 10.6 (Snow Leopard) Intel 64-bit .dmg',
+        'url': '/osx/Wireshark <wireshark:oldstable-version> Intel 64.dmg'
       },
       'macppc': {
         'name': 'OS X 10.5 (Leopard) PPC 32-bit .dmg',
-        'url': '/osx/Wireshark <wireshark:oldstable-version> PPC.dmg'
+        'url': '/osx/Wireshark <wireshark:oldstable-version> PPC 32.dmg'
       },
       'source': {
         'name': 'Source Code',
@@ -156,20 +160,20 @@ var dl_arrow = '<img src="/image/dlarrow.png">';
 function weighted_random_location() {
   var rand_weight = 0;
   var cur_weight = 0;
-  
+
   for (i = 0; i < locations.length; i++) {
     rand_weight += locations[i]['weight'];
   }
   rand_weight = Math.floor(rand_weight * Math.random());
-  
+
   for (i = 0; i < locations.length; i++) {
     cur_weight += locations[i]['weight'];
-    
+
     if (cur_weight > rand_weight) {
       break;
     }
   }
-  
+
   return locations[i];
 }
 
