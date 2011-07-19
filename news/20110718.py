@@ -25,7 +25,7 @@ For a complete list of changes, please refer to the
 </p>
 
 
-<h4>In 1.2.17</h4>
+<h4>In 1.4.8</h4>
 
 <p>
 Two vulnerabilities have been fixed.  See the <a
