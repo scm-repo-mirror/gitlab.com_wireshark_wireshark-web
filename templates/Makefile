@@ -8,7 +8,7 @@ STAGING_DEST=/web/staging.wireshark.org/templates/
 	@ echo making $@
 	@ rm -f $@
 	$(WML) $(WMLFLAGS) $*.wml | \
-		sed -e 's:\$\([\.\(]\):\$\$\1:g' > $*.mrc
+		sed -e 's:\\$\([\.\(]\):\\$\\$\1:g' > $*.mrc
 
 .wml.tmpl: $(@@:.tmpl=.wml)
 	@ echo making $@
@@ -20,7 +20,7 @@ PAGES=\
 	list-idx.tmpl	\
 	rss.mrc		\
 
-$(PAGES): ../include/pageparts.wml
+$(PAGES): ../include/pageparts.wml Makefile
 
 all: $(PAGES)
 	@ echo Local site ready for review
