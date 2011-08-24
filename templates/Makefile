@@ -7,7 +7,8 @@ STAGING_DEST=/web/staging.wireshark.org/templates/
 .wml.mrc: $(@@:.mrc=.wml)
 	@ echo making $@
 	@ rm -f $@
-	$(WML) $(WMLFLAGS) $*.wml | sed -e 's/\$\./\$\$.' > $*.mrc
+	$(WML) $(WMLFLAGS) $*.wml | \
+		sed -e 's:\$\([\.\(]\):\$\$\1:g' > $*.mrc
 
 .wml.tmpl: $(@@:.tmpl=.wml)
 	@ echo making $@
