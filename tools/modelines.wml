@@ -133,7 +133,7 @@ function getModes() {
     }
 
     if (vimModes.length > 0) {
-      vimMode = botModePfx + " vi: set " + vimModes.join(" ") + "\n";
+      vimMode = botModePfx + " vi: set " + vimModes.join(" ") + ":\n";
       topMode += vimMode;
       botMode += vimMode;
     }
