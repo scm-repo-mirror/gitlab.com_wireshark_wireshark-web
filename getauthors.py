@@ -2,7 +2,7 @@
 #
 # genauthors.py
 #
-# Given the path to the AUTHORS file in the Wireshark distribution, 
+# Given the path to the AUTHORS file in the Wireshark distribution,
 # generate a list of authors suitable for inclusion in about.html.
 #
 # $Id: genauthors.py,v 1.1 2004/02/08 20:08:55 gerald Exp $
@@ -18,8 +18,9 @@ def try_url(url):
     pat = '(.+)\s+<(.+\[AT].+)>'
     authfile = urllib.urlopen(url)
     for line in authfile.readlines():
-       m = re.match(pat, line)
+       m = re.match(pat, line, flags=re.IGNORECASE)
        if m != None:
+           print line
            authors.append(m.group(1))
            authors.append(m.group(2))
     authfile.close()
@@ -42,7 +43,7 @@ if len(authors) < 300:
 
 Usage: %s <version>
 
-Where <version> is 'trunk' or a valid wireshark version under 
+Where <version> is 'trunk' or a valid wireshark version under
 %s
     ''' % (sys.argv[0], svn_url)
     sys.exit(1)
