@@ -20,7 +20,6 @@ def try_url(url):
     for line in authfile.readlines():
        m = re.match(pat, line, flags=re.IGNORECASE)
        if m != None:
-           print line
            authors.append(m.group(1))
            authors.append(m.group(2))
     authfile.close()
