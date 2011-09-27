@@ -20,20 +20,11 @@ IMAGE_FILES=\
 	btn_sdms.gif		\
 	btn_sdms.png		\
 	btn_search.png		\
-	cace-icon-72.png	\
-	cace-logo-72.png	\
-	cace-pilot-2.0.png	\
-	cace-pilot-2.1.png	\
 	cace-pilot-icon-72.png	\
-	cacebox-bottom.png	\
-	cacebox-middle.png	\
-	cacebox-top.png		\
-	cacebox.png		\
-	cacelogo.gif		\
-	CACELogo.png		\
 	CACE_PILOT_screen.png	\
 	CACE_PILOT_screen2.png	\
 	CACE_PILOT_screens.gif	\
+	cascade_shark_2U.png	\
 	cat-powered.gif		\
 	cg_fade_bg.png		\
 	clear.png		\
@@ -48,10 +39,6 @@ IMAGE_FILES=\
 	entertainment.png	\
 	fc_award2.jpg 		\
 	feed16.png		\
-	fp-download-bg.png	\
-	fp-lcu-bg.png		\
-	fp-pilot-bg.png		\
-	fp-wifi-pilot-bg.png	\
 	front_screen.png	\
 	front_screen_full.png	\
 	header.jpg		\
