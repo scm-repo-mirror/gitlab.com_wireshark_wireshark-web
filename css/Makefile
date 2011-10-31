@@ -6,6 +6,7 @@ CSS_FILES=\
 	ws-2.css	\
 	ws-2010-01.css	\
 	ws-2010-12.css	\
+	ws-2011-10.css	\
 	ws-wiki-2010-07.css \
 	ws-wiki-print-2011-02.css
 
