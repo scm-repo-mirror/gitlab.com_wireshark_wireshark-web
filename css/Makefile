@@ -14,9 +14,13 @@ compress-css: screen.css superfish.css
 	cat $^ | java -jar ../wsweb-tools/yuicompressor-2.4.2.jar --type css --line-break 75 > ws-2011-10.css
 #	cat $^ > $@
 
+compress-jqui: jqui/jquery-ui-1.7.2.custom.css
+	cat $^ | java -jar ../wsweb-tools/yuicompressor-2.4.2.jar --type css --line-break 75 > jqui/jqui-1.7.2.custom.css
+#	cat $^ > $@
+
 all: $(CSS_FILES)
 	@ echo Ready.
 
 stage-build: all
-	@ rsync -a $(CSS_FILES) $(STAGING_DEST)/
+	@ rsync -a --exclude \"*.svn*\" $(CSS_FILES) $(STAGING_DEST)/
 
