@@ -1,12 +1,13 @@
 STAGING_DEST=/web/staging.wireshark.org/docroot/css
 
-BANNERS=
+WS_CSS_FILES=$(wildcard ws-20??-??.css)
+WIKI_CSS_FILES=$(wildcard ws-wiki-20??-??.css)
 CSS_FILES=\
+	$(WS_CSS_FILES)	\
+	$(WIKI_CSS_FILES)	\
 	aistyle.css	\
 	jqui		\
 	ws-2.css	\
-	$(wildcard ws-20??-??.css)
-	$(wildcard ws-wiki-20??-??.css)
 	ws-wiki-print-2011-02.css
 
 compress-css: screen.css superfish.css
