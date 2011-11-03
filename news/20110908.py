@@ -8,7 +8,7 @@ Wireshark 1.6.2 and 1.4.9 have been released. Installers for Windows,
 Mac OS X 10.5.5 and above (Intel and PPC), and source code are now available.
 </p>
 
-<h4>In 1.6.1</h4>
+<h4>In 1.6.2</h4>
 
 <p>
 Several vulnerabilities have been fixed. See the release notes for details.
