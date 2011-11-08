@@ -256,32 +256,25 @@
   </div>
 <!-- MAIN BODY ENDS -->
 
-<script type="text/javascript">
-  // initialise plugins
-  $(function(){
-    $('ul.sf-menu').superfish({ delay: 500 });
-  });
-</script>
-
+<div id="v46img"></div>
 <protect>
-# Load and execute dynamically.
 <script type="text/javascript">
-$.ajax({ cache: true, dataType: "script", url: "http://www.google.com/cse/brand?form=cse-search-box&amp;lang=en" });
-$.ajax({ cache: true, dataType: "script", url: "http://ws.cf.wireshark.net/js/v46status.js" });
+# Load and execute dynamically.
+$(function(){
+  $('ul.sf-menu').superfish({ delay: 500 });
+  $.ajax({ cache: true, dataType: "script", url: "http://ws.cf.wireshark.net/js/v46status.js" });
+});
+
+$(window).load(function () {
+  $.ajax({ cache: true, dataType: "script", url: "http://www.google.com/cse/brand?form=cse-search-box&amp;lang=en" });
+});
 </script>
 </protect>
-<div id="v46img"></div>
-
-
- <!--
-   "Girl, you're a beautiful animal.  I'll put a tag on your ear."
-    - Cracker
- -->
 
 <protect>
 <!-- Google Analytics -->
 <script type="text/javascript">
-
+$(function(){
   var _gaq = _gaq || [];
   _gaq.push(['_setAccount', 'UA-605389-2']);
   _gaq.push(['_trackPageview']);
@@ -291,6 +284,7 @@ $.ajax({ cache: true, dataType: "script", url: "http://ws.cf.wireshark.net/js/v4
     ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
     var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
   })();
+});
 
 </script>
 <!-- / Google Analytics -->
