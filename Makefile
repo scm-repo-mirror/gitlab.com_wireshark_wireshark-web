@@ -63,7 +63,6 @@ PAGES=\
 	faq_plain.html		\
 	google793ba3072197916a.html \
 	index.html		\
-	index-new.html		\
 	LiveSearchSiteAuth.xml	\
 	migration.html		\
 	mirror.html		\
@@ -75,8 +74,8 @@ PAGES=\
 $(PAGES): include/pageparts.wml
 about.html: authors.txt getauthors.py
 faq.html: fetch_faq
-index.html index-new.html news.rss include/pageparts.wml: make-news.py news
-index.html index-new.html include/pageparts.wml wireshark-pad.xml: include/versions.wml
+index.html news.rss include/pageparts.wml: make-news.py news
+index.html include/pageparts.wml wireshark-pad.xml: include/versions.wml
 download.html dl404.html: include/versions.wml include/cur-version
 index.html download.html: include/ipv6test.wml
 
