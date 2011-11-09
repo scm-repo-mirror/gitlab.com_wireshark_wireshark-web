@@ -2,10 +2,7 @@ STAGING_DEST=/web/staging.wireshark.org/docroot/image
 
 IMAGE_FILES=\
 	10GbE_rocket.gif	\
-	160x600.gif		\
 	3plus1_banner.png	\
-	468x60.gif		\
-	728x90.gif		\
 	AirPcap_device.png	\
 	announcement.png	\
 	arrows-ffffff.png	\
@@ -104,8 +101,6 @@ IMAGE_FILES=\
 	softpedia_award_3.gif	\
 	softpedia_award_4.gif	\
 	softpedia_award_5.gif	\
-	stripes.png		\
-	stripes_blue.png	\
 	tip.png			\
 	tools.png		\
 	top_navbar_bg.png	\
