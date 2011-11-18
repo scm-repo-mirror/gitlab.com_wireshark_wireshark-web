@@ -141,12 +141,20 @@ IMAGE_FILES=\
 	wsu_180x68.png		\
 	wsu_logo_black_175.png	\
 	wsu_logo_blue_175.png	\
+	ws_share_float.png	\
+	ws_share_navbar.png	\
         info.png                \
         video.png               \
         wifi-pilot-logo-120x45.png \
 
 all:
 	@ echo Nothing to be done for all.
+
+compress-png:
+	optipng -o3 -quiet *.png && \
+	advpng -z -4 *.png && \
+	advdef -z -4 *.png
+#	pngcrush -brute *.png
 
 stage-build:
 	@ rsync $(IMAGE_FILES) $(STAGING_DEST)/
