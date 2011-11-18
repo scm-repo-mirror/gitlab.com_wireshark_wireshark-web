@@ -20,6 +20,7 @@ SCRIPTS=\
 	jquery.cycle.lite.js		\
 	jquery.pngFix.js 		\
 	news.js				\
+	shareNice.js			\
 	superfish+hoverintent.js	\
 	v46status.js
 
