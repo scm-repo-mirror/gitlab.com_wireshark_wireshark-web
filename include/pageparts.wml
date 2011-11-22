@@ -283,7 +283,7 @@ $(function(){
 <script type="text/javascript">
 <protect>
 # Load and execute dynamically.
-$(function(){
+jQuery(window).load(function(){
   $('ul.sf-menu').superfish({ delay: 500 });
   $.ajax({ cache: true, dataType: "script", url: "http://ws.cf.wireshark.net/js/v46status.js" });
 });
