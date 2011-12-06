@@ -10,7 +10,6 @@ import traceback
 
 #sys.path.append('/web/staging.wireshark.org/wsweb/js/')
 sys.path.append('/home/gerald/bin')
-import jsmin
 
 
 feed_url = 'https://blog.wireshark.org/feed/'
@@ -74,12 +73,7 @@ def main(minimize=True):
         traceback.print_exc()
         return 1
 
-    if minimize:
-        mincontent = jsmin.jsmin(content)
-    else:
-        mincontent = content
-
-    sys.stdout.write(mincontent.encode('utf-8'))
+    sys.stdout.write(content.encode('utf-8'))
     return 0
 
 if __name__ == "__main__":
