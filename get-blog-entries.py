@@ -14,10 +14,6 @@ import jsmin
 
 
 feed_url = 'https://blog.wireshark.org/feed/'
-outf_l = [
-    '/web/staging.wireshark.org/docroot/blogfeed.js',
-    '/web/www.wireshark.org/docroot/blogfeed.js',
-    ]
 
 cat_img_map = {
     u'Announcement': 'announcement',
@@ -83,10 +79,7 @@ def main(minimize=True):
     else:
         mincontent = content
 
-    for fname in outf_l:
-        fh = open(fname, 'w')
-        fh.write(mincontent.encode('utf-8'))
-        fh.close()
+    sys.stdout.write(mincontent.encode('utf-8'))
     return 0
 
 if __name__ == "__main__":
