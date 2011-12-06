@@ -271,7 +271,7 @@ var platform = 'Unknown';
 function find_platform() {
   ua = navigator.userAgent;
 
-  if (ua.search(/Win64; x64;/i) >= 0 || ua.search(/WOW64;/i) >= 0) {
+  if (ua.search(/Win64; x64;/i) >= 0 || ua.search(/WOW64/i) >= 0) {
     platform = 'win64';
   } else if (ua.search(/Intel Mac OS X 10.[6789]/i) >= 0) {
     platform = 'macintel64';
