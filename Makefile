@@ -49,6 +49,7 @@ RSYNC_DIRS=\
 	docroot		\
 	templates	\
 
+# WLKQXEhlcAzqk0fBsQ5Pw1KUgYk.html : Alexa
 PAGES=\
 	404.html		\
 	about.html		\
@@ -69,6 +70,7 @@ PAGES=\
 	news.rss		\
 	sitemap.xml.gz		\
 	wireshark-pad.xml	\
+	WLKQXEhlcAzqk0fBsQ5Pw1KUgYk.html \
 	y_key_0c22289b6bee39f0.html \
 
 $(PAGES): include/pageparts.wml
