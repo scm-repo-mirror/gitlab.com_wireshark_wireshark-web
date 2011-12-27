@@ -27,7 +27,7 @@ index_header_begin = '''\
 
 <p>
 Wireshark's most powerful feature is its vast array of display filters
-(over %(approx_fields)s as of version  %(latest_version)s).  They let you drill
+(over %(approx_fields)s as of version  %(latest_version)s).  They let you
 drill down to the exact traffic you want to see and are the basis of many
 of Wireshark's other features, such as the coloring rules.
 </p>
