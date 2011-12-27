@@ -28,49 +28,49 @@
 
 <tr>
   <td>tds.all_headers</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Packet data stream headers</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.all_headers.header.length</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Length</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.all_headers.header.request_cnt</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Outstanding request count</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.all_headers.header.trans_descr</td>
-  <td>Unsigned 64-bit integer</td>
+  <td>Unsigned integer, 8 bytes</td>
   <td>Transaction descriptor</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.all_headers.header.type</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Type</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.all_headers.total_length</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Total length</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.channel</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Channel</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -84,7 +84,7 @@
 
 <tr>
   <td>tds.fragment.count</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Segment count</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
@@ -126,28 +126,28 @@
 
 <tr>
   <td>tds.fragments</td>
-  <td>None</td>
+  <td>Label</td>
   <td>TDS Fragments</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.length</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Length</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.packet_number</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Packet Number</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.reassembled.length</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Reassembled TDS length</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -161,28 +161,28 @@
 
 <tr>
   <td>tds.rpc</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Remote Procedure Call</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.rpc.name</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Procedure name</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.rpc.name_length</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Procedure name length</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.rpc.options</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Option flags</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
@@ -210,28 +210,28 @@
 
 <tr>
   <td>tds.rpc.parameter</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Parameter</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.rpc.parameter.name</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Name</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.rpc.parameter.name_length</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Name length</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.rpc.parameter.status</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Status flags</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
@@ -252,35 +252,35 @@
 
 <tr>
   <td>tds.rpc.parameter.value</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Value</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.rpc.proc_id</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Stored procedure ID</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.rpc.separator</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>RPC batch separator</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.size</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Size</td>
   <td>1.0.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>tds.status</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Status</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -322,21 +322,21 @@
 
 <tr>
   <td>tds.type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.type_info</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Type info</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.type_info.collation</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Collation</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
@@ -378,175 +378,175 @@
 
 <tr>
   <td>tds.type_info.collation.lcid</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>LCID</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.type_info.collation.sortid</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>SortId</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.type_info.collation.version</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Version</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.type_info.precision</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Precision</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.type_info.scale</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Scale</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.type_info.type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Type</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.type_info.varlen</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Maximal length</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.type_varbyte.data</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Data: NULL</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.type_varbyte.length</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Length</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.type_varbyte.plp_chunk_len</td>
-  <td>Signed 32-bit integer</td>
+  <td>Signed integer, 4 bytes</td>
   <td>PLP chunk length</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.type_varbyte.plp_len</td>
-  <td>Signed 64-bit integer</td>
+  <td>Signed integer, 8 bytes</td>
   <td>PLP length</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds.window</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Window</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds7.message</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Message</td>
   <td>1.0.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>tds7login.client_pid</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Client PID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds7login.client_version</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Client version</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds7login.collation</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Collation</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds7login.connection_id</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Connection ID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds7login.option_flags1</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Option Flags 1</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds7login.option_flags2</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Option Flags 2</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds7login.packet_size</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Packet Size</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds7login.reserved_flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Reserved Flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds7login.sql_type_flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>SQL Type Flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds7login.time_zone</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Time Zone</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds7login.total_len</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Total Packet Length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>tds7login.version</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>TDS version</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>

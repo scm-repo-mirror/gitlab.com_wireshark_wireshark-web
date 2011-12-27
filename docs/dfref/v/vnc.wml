@@ -28,21 +28,21 @@
 
 <tr>
   <td>vnc.auth_challenge</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Authentication challenge</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.auth_error</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Authentication error</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.auth_response</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Authentication response</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -56,7 +56,7 @@
 
 <tr>
   <td>vnc.auth_type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Authentication type</td>
   <td>1.2.0 to 1.6.0</td>
 </tr>
@@ -126,105 +126,105 @@
 
 <tr>
   <td>vnc.client_bits_per_pixel</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Bits per pixel</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_blue_max</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Blue maximum</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_blue_shift</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Blue shift</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_cut_text</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Text</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_cut_text_len</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_depth</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Depth</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_green_max</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Green maximum</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_green_shift</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Green shift</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_message_type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Client Message Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_name</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Client name</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_proto_ver</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Client protocol version</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_red_max</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Red maximum</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_red_shift</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Red shift</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_security_type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Security type selected</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.client_set_encodings_encoding_type</td>
-  <td>Signed 32-bit integer</td>
+  <td>Signed integer, 4 bytes</td>
   <td>Encoding type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -238,161 +238,161 @@
 
 <tr>
   <td>vnc.client_vendor</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Client vendor code</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.color_groups</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Color groups</td>
   <td>1.2.5 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.colormap_blue</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Blue</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.colormap_first_color</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>First color</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.colormap_green</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Green</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.colormap_groups</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Number of color groups</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.colormap_red</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Red</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.copyrect_src_x_pos</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Source x position</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.copyrect_src_y_pos</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Source y position</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.cursor_encoding_bitmask</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Cursor encoding bitmask</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.cursor_encoding_pixels</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Cursor encoding pixels</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.cursor_x_fore_back</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>X Cursor foreground RGB / background RGB</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.desktop_name</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Desktop name</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.desktop_name_len</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Desktop name length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.encoding_name</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Encoding name</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.encoding_type</td>
-  <td>Signed 32-bit integer</td>
+  <td>Signed integer, 4 bytes</td>
   <td>Encoding type</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.encoding_vendor</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Encoding vendor code</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.fb_update_encoding_type</td>
-  <td>Signed 32-bit integer</td>
+  <td>Signed integer, 4 bytes</td>
   <td>Encoding type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.fb_update_height</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Height</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.fb_update_width</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Width</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.fb_update_x_pos</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>X position</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.fb_update_y_pos</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Y position</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.height</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Framebuffer height</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -413,7 +413,7 @@
 
 <tr>
   <td>vnc.hextile_bg_value</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Background pixel value</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -427,14 +427,14 @@
 
 <tr>
   <td>vnc.hextile_fg_value</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Foreground pixel value</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.hextile_num_subrects</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Number of subrectangles</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -448,49 +448,49 @@
 
 <tr>
   <td>vnc.hextile_raw_value</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Raw pixel values</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.hextile_subencoding</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Subencoding type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.hextile_subrect_height</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Height</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.hextile_subrect_pixel_value</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Pixel value</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.hextile_subrect_width</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Width</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.hextile_subrect_x_pos</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>X position</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.hextile_subrect_y_pos</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Y position</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -504,7 +504,7 @@
 
 <tr>
   <td>vnc.key</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Key</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -518,175 +518,175 @@
 
 <tr>
   <td>vnc.num_auth_types</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Number of supported authentication types</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.num_client_message_types</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Client message types</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.num_encoding_types</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Encoding types</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.num_security_types</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Number of security types</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.num_server_message_types</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Server message types</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.num_tunnel_types</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Number of supported tunnel types</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.padding</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Padding</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.pointer_x_pos</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>X position</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.pointer_y_pos</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Y position</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.raw_pixel_data</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Pixel data</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.rre_bg_pixel</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Background pixel value</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.rre_num_subrects</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Number of subrectangles</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.rre_subrect_height</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Height</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.rre_subrect_pixel</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Pixel value</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.rre_subrect_width</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Width</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.rre_subrect_x_pos</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>X position</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.rre_subrect_y_pos</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Y position</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.screen_flags</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Screen flags</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.screen_height</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Screen height</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.screen_id</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Screen ID</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.screen_width</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Screen width</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.screen_x</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Screen X position</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.screen_y</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Screen Y position</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.security_type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Security type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.security_type_string</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Security type string</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -700,98 +700,98 @@
 
 <tr>
   <td>vnc.server_bits_per_pixel</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Bits per pixel</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.server_blue_max</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Blue maximum</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.server_blue_shift</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Blue shift</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.server_cut_text</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Text</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.server_cut_text_len</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.server_depth</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Depth</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.server_green_max</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Green maximum</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.server_green_shift</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Green shift</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.server_message_type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Server Message Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.server_name</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Server name</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.server_proto_ver</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Server protocol version</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.server_red_max</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Red maximum</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.server_red_shift</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Red shift</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.server_security_type</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Security type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -805,7 +805,7 @@
 
 <tr>
   <td>vnc.server_vendor</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Server vendor code</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -819,21 +819,21 @@
 
 <tr>
   <td>vnc.tight_auth_code</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Authentication code</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.tight_client_message_type</td>
-  <td>Signed 32-bit integer</td>
+  <td>Signed integer, 4 bytes</td>
   <td>Client message type (TightVNC)</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.tight_fill_color</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Fill color (RGB)</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -847,42 +847,42 @@
 
 <tr>
   <td>vnc.tight_filter_id</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Filter ID</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.tight_image_data</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Image data</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.tight_image_len</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Image data length</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.tight_palette_data</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Palette data</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.tight_palette_num_colors</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Number of colors in palette</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.tight_rect_type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Rectangle type</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -917,21 +917,21 @@
 
 <tr>
   <td>vnc.tight_server_message_type</td>
-  <td>Signed 32-bit integer</td>
+  <td>Signed integer, 4 bytes</td>
   <td>Server message type (TightVNC)</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.tunnel_type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Tunnel type</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.update_req_height</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Height</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -945,84 +945,84 @@
 
 <tr>
   <td>vnc.update_req_width</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Width</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.update_req_x_pos</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>X position</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.update_req_y_pos</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Y position</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.vendor_code</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Vendor code</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.width</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Framebuffer width</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.zrle_data</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>ZRLE compressed data</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.zrle_len</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>ZRLE compressed length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.zrle_palette</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Palette</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.zrle_palette_size</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Palette size</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.zrle_raw</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Pixel values</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.zrle_rle</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>RLE</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>vnc.zrle_subencoding</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Subencoding type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>

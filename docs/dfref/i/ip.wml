@@ -35,7 +35,7 @@
 
 <tr>
   <td>ip.checksum</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Header checksum</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -56,35 +56,35 @@
 
 <tr>
   <td>ip.dsfield</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Differentiated Services field</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.dsfield.ce</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>ECN-CE</td>
   <td>1.0.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>ip.dsfield.dscp</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Differentiated Services Codepoint</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.dsfield.ecn</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Explicit Congestion Notification</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.dsfield.ect</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>ECN-Capable Transport (ECT)</td>
   <td>1.0.0 to 1.6.0</td>
 </tr>
@@ -98,14 +98,14 @@
 
 <tr>
   <td>ip.dst_host</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Destination Host</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -140,7 +140,7 @@
 
 <tr>
   <td>ip.frag_offset</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Fragment offset</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -154,7 +154,7 @@
 
 <tr>
   <td>ip.fragment.count</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Fragment count</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
@@ -196,196 +196,196 @@
 
 <tr>
   <td>ip.fragments</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>IPv4 Fragments</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.asnum</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source or Destination GeoIP AS Number</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.city</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source or Destination GeoIP City</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.country</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source or Destination GeoIP Country</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.dst_asnum</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Destination GeoIP AS Number</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.dst_city</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Destination GeoIP City</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.dst_country</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Destination GeoIP Country</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.dst_isp</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Destination GeoIP ISP</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.dst_lat</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Destination GeoIP Latitude</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.dst_lon</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Destination GeoIP Longitude</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.dst_org</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Destination GeoIP Organization</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.isp</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source or Destination GeoIP ISP</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.lat</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source or Destination GeoIP Latitude</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.lon</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source or Destination GeoIP Longitude</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.org</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source or Destination GeoIP Organization</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.src_asnum</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source GeoIP AS Number</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.src_city</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source GeoIP City</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.src_country</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source GeoIP Country</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.src_isp</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source GeoIP ISP</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.src_lat</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source GeoIP Latitude</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.src_lon</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source GeoIP Longitude</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.geoip.src_org</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source GeoIP Organization</td>
   <td>1.2.1 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.hdr_len</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Header Length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.host</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source or Destination Host</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.id</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Identification</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.len</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Total Length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.proto</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Protocol</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.reassembled.length</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Reassembled IPv4 length</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -406,14 +406,14 @@
 
 <tr>
   <td>ip.src_host</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source Host</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.tos</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Type of Service</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -434,7 +434,7 @@
 
 <tr>
   <td>ip.tos.precedence</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Precedence</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -455,14 +455,14 @@
 
 <tr>
   <td>ip.ttl</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Time to live</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ip.version</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Version</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>

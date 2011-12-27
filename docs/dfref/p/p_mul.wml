@@ -28,21 +28,21 @@
 
 <tr>
   <td>p_mul.ack_count</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Count of Ack Info Entries</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.ack_info_entry</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Ack Info Entry</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.ack_length</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Length of Ack Info Entry</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -63,14 +63,14 @@
 
 <tr>
   <td>p_mul.analysis.ack_missing</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Ack PDU missing</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.analysis.ack_time</td>
-  <td>Time duration</td>
+  <td>Time offset</td>
   <td>Ack Time</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -84,21 +84,21 @@
 
 <tr>
   <td>p_mul.analysis.addr_pdu_missing</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Address PDU missing</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.analysis.dup_ack_no</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Duplicate ACK #</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.analysis.elapsed_time</td>
-  <td>Time duration</td>
+  <td>Time offset</td>
   <td>Time since Address PDU</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -119,7 +119,7 @@
 
 <tr>
   <td>p_mul.analysis.pdu_delay</td>
-  <td>Time duration</td>
+  <td>Time offset</td>
   <td>PDU Delay</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -133,56 +133,56 @@
 
 <tr>
   <td>p_mul.analysis.prev_pdu_missing</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Previous PDU missing</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.analysis.retrans_no</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Retransmission #</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.analysis.retrans_time</td>
-  <td>Time duration</td>
+  <td>Time offset</td>
   <td>Retransmission Time</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.analysis.total_retrans_time</td>
-  <td>Time duration</td>
+  <td>Time offset</td>
   <td>Total Retransmission Time</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.analysis.total_time</td>
-  <td>Time duration</td>
+  <td>Time offset</td>
   <td>Total Time</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.analysis.trans_time</td>
-  <td>Time duration</td>
+  <td>Time offset</td>
   <td>Transfer Time</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.ann_mc_group</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Announced Multicast Group</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.checksum</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Checksum</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -203,21 +203,21 @@
 
 <tr>
   <td>p_mul.data_fragment</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Fragment of Data</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.dest_count</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Count of Destination Entries</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.dest_entry</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Destination Entry</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -231,28 +231,28 @@
 
 <tr>
   <td>p_mul.expiry_time</td>
-  <td>Date/Time stamp</td>
+  <td>Date and time</td>
   <td>Expiry Time</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.fec.id</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>FEC ID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.fec.length</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>FEC Parameter Length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.fec.parameters</td>
-  <td>None</td>
+  <td>Label</td>
   <td>FEC Parameters</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -273,7 +273,7 @@
 
 <tr>
   <td>p_mul.fragment.count</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Message fragment count</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
@@ -315,7 +315,7 @@
 
 <tr>
   <td>p_mul.fragments</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Message fragments</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -329,77 +329,77 @@
 
 <tr>
   <td>p_mul.length</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Length of PDU</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.mc_group</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Multicast Group</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.message_id</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Message ID (MSID)</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.missing_seq_no</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Missing Data PDU Seq Number</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.missing_seq_range</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Missing Data PDU Seq Range</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.msg_seq_no</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Message Sequence Number</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.no_missing_seq_no</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Total Number of Missing Data PDU Sequence Numbers</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.no_pdus</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Total Number of PDUs</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.pdu_type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>PDU Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.pdu_type_value</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>PDU Type</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.priority</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Priority</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -413,21 +413,21 @@
 
 <tr>
   <td>p_mul.reassembled.length</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Reassembled P_MUL length</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.reserved_length</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Length of Reserved Field</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.seq_no</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Sequence Number of PDUs</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -448,21 +448,21 @@
 
 <tr>
   <td>p_mul.sym_key</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Symmetric Key</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.timestamp</td>
-  <td>Unsigned 64-bit integer</td>
+  <td>Unsigned integer, 8 bytes</td>
   <td>Timestamp Option</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>p_mul.unused</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>MAP unused</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>

@@ -28,14 +28,14 @@
 
 <tr>
   <td>packetbb.error</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>ERROR !</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -56,28 +56,28 @@
 
 <tr>
   <td>packetbb.header</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Packet header</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Message</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.addr</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Address block</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.addr.flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -119,35 +119,35 @@
 
 <tr>
   <td>packetbb.msg.addr.head</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Head</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.addr.num</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Count</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.addr.tail</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Tail</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.addr.value.mid</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Mid</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.addr.value.prefix</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Prefix</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -168,28 +168,28 @@
 
 <tr>
   <td>packetbb.msg.addr.valuecustom</td>
-  <td>Unsigned byte array</td>
+  <td>Sequence of bytes</td>
   <td>Address</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.addr.valuemac</td>
-  <td>6-byte Hardware (MAC) Address</td>
+  <td>Ethernet or other MAC address</td>
   <td>Address</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.addrsize</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>AddressSize</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -224,21 +224,21 @@
 
 <tr>
   <td>packetbb.msg.header</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Message header</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.hopcount</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Hop count</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.hoplimit</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Hop limit</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -259,56 +259,56 @@
 
 <tr>
   <td>packetbb.msg.origaddrcustom</td>
-  <td>Unsigned byte array</td>
+  <td>Sequence of bytes</td>
   <td>Originator address</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.origaddrmac</td>
-  <td>6-byte Hardware (MAC) Address</td>
+  <td>Ethernet or other MAC address</td>
   <td>Originator address</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.seqnum</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Squence number</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.size</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Size</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.msg.type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Type</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.seqnr</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Sequence number</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.tlv</td>
-  <td>None</td>
+  <td>Label</td>
   <td>TLV</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.tlv.flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -357,70 +357,70 @@
 
 <tr>
   <td>packetbb.tlv.indexend</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Index end</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.tlv.indexstart</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Index start</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.tlv.length</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Length</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.tlv.multivalue</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Multivalue</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.tlv.type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Type</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.tlv.typeext</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Extended Type</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.tlv.value</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Value</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.tlvblock</td>
-  <td>None</td>
+  <td>Label</td>
   <td>TLV block</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.tlvblock.length</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Length</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>packetbb.version</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Version</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>

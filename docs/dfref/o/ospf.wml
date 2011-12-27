@@ -35,7 +35,7 @@
 
 <tr>
   <td>ospf.dbd</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>DB Description</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -70,7 +70,7 @@
 
 <tr>
   <td>ospf.lls.ext.options</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Options</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -91,7 +91,7 @@
 
 <tr>
   <td>ospf.lsa</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Link-State Advertisement Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -168,28 +168,28 @@
 
 <tr>
   <td>ospf.lsid_opaque_type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Link State ID Opaque Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.lsid_te_lsa.instance</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Link State ID TE-LSA Instance</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.mpls.bc</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>MPLS/DSTE Bandwidth Constraints Model Id</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.mpls.linkcolor</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>MPLS/TE Link Resource Class/Color</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -203,7 +203,7 @@
 
 <tr>
   <td>ospf.mpls.linktype</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>MPLS/TE Link Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -217,7 +217,7 @@
 
 <tr>
   <td>ospf.mpls.local_id</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>MPLS/TE Local Interface Index</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -231,7 +231,7 @@
 
 <tr>
   <td>ospf.mpls.remote_id</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>MPLS/TE Remote Interface Index</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -245,7 +245,7 @@
 
 <tr>
   <td>ospf.msg</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Message Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -308,7 +308,7 @@
 
 <tr>
   <td>ospf.v2.grace</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Grace TLV</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -322,21 +322,21 @@
 
 <tr>
   <td>ospf.v2.grace.period</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Grace Period</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.v2.grace.reason</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Restart Reason</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.v2.options</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Options</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -399,7 +399,7 @@
 
 <tr>
   <td>ospf.v2.router.lsa.flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -441,7 +441,7 @@
 
 <tr>
   <td>ospf.v3.as.external.flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -469,14 +469,14 @@
 
 <tr>
   <td>ospf.v3.lls.drop.tlv</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Neighbor Drop TLV</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.v3.lls.ext.options</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Options</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -497,28 +497,28 @@
 
 <tr>
   <td>ospf.v3.lls.ext.options.tlv</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Extended Options TLV</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.v3.lls.fsf.tlv</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Full State For TLV</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.v3.lls.relay.added</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Relays Added</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.v3.lls.relay.options</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Options</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -539,21 +539,21 @@
 
 <tr>
   <td>ospf.v3.lls.relay.tlv</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Active Overlapping Relays TLV</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.v3.lls.rf.tlv</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Request From TLV</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.v3.lls.state.options</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Options</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -581,35 +581,35 @@
 
 <tr>
   <td>ospf.v3.lls.state.scs</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>SCS Number</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.v3.lls.state.tlv</td>
-  <td>None</td>
+  <td>Label</td>
   <td>State Check Sequence TLV</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.v3.lls.willingness</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Willingness</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.v3.lls.willingness.tlv</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Willingness TLV</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>ospf.v3.options</td>
-  <td>Unsigned 24-bit integer</td>
+  <td>Unsigned integer, 3 bytes</td>
   <td>Options</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -686,7 +686,7 @@
 
 <tr>
   <td>ospf.v3.prefix.options</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>PrefixOptions</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -721,7 +721,7 @@
 
 <tr>
   <td>ospf.v3.router.lsa.flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>

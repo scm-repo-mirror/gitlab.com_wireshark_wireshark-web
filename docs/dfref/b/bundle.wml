@@ -28,7 +28,7 @@
 
 <tr>
   <td>bundle.admin.signal.time</td>
-  <td>Unsigned 64-bit integer</td>
+  <td>Unsigned integer, 8 bytes</td>
   <td>Time of Signal</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -42,7 +42,7 @@
 
 <tr>
   <td>bundle.admin.status.accepttime</td>
-  <td>Unsigned 64-bit integer</td>
+  <td>Unsigned integer, 8 bytes</td>
   <td>Time of Custody Acceptance</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -56,7 +56,7 @@
 
 <tr>
   <td>bundle.admin.status.acktime</td>
-  <td>Unsigned 64-bit integer</td>
+  <td>Unsigned integer, 8 bytes</td>
   <td>Time of Acknowledgement</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -70,7 +70,7 @@
 
 <tr>
   <td>bundle.admin.status.deletetime</td>
-  <td>Unsigned 64-bit integer</td>
+  <td>Unsigned integer, 8 bytes</td>
   <td>Time of Deletion</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -84,14 +84,14 @@
 
 <tr>
   <td>bundle.admin.status.deliverytime</td>
-  <td>Unsigned 64-bit integer</td>
+  <td>Unsigned integer, 8 bytes</td>
   <td>Time of Delivery</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.admin.status.flag</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Administrative Record Status Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -105,7 +105,7 @@
 
 <tr>
   <td>bundle.admin.status.forwardtime</td>
-  <td>Unsigned 64-bit integer</td>
+  <td>Unsigned integer, 8 bytes</td>
   <td>Time of Forwarding</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -119,14 +119,14 @@
 
 <tr>
   <td>bundle.admin.status.receipttime</td>
-  <td>Unsigned 64-bit integer</td>
+  <td>Unsigned integer, 8 bytes</td>
   <td>Time of Receipt</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.admin.status.timecopy</td>
-  <td>Unsigned 64-bit integer</td>
+  <td>Unsigned integer, 8 bytes</td>
   <td>Copy of Creation Timestamp</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -154,7 +154,7 @@
 
 <tr>
   <td>bundle.block.control.flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Block Processing Control Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -196,7 +196,7 @@
 
 <tr>
   <td>bundle.msg.fragment.count</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Message fragment count</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
@@ -238,7 +238,7 @@
 
 <tr>
   <td>bundle.msg.fragments</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Message Fragments</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -252,7 +252,7 @@
 
 <tr>
   <td>bundle.msg.reassembled.length</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Reassembled DTN length</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -266,7 +266,7 @@
 
 <tr>
   <td>bundle.payload.proc.flag</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Payload Header Processing Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -294,84 +294,84 @@
 
 <tr>
   <td>bundle.primary.cos.flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Primary Header COS Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.cos.priority</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Priority</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.custodian</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Custodian</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.custodian_scheme</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Custodian Scheme</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.custschemeoff</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Custodian Scheme Offset</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.custsspoff</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Custodian SSP Offset</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.destination</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Destination</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.destination_scheme</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Destination Scheme</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.destschemeoff</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Destination Scheme Offset</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.destssspoff</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Destination SSP Offset</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.len</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Bundle Header Length</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.lifetime</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Lifetime</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -392,7 +392,7 @@
 
 <tr>
   <td>bundle.primary.proc.cos</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Cloass of Service Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -406,7 +406,7 @@
 
 <tr>
   <td>bundle.primary.proc.flag</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Primary Header Processing Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -420,7 +420,7 @@
 
 <tr>
   <td>bundle.primary.proc.gen</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>General Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -434,7 +434,7 @@
 
 <tr>
   <td>bundle.primary.proc.status</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Status Report Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -448,56 +448,56 @@
 
 <tr>
   <td>bundle.primary.report</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Report</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.report_scheme</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Report Scheme</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.rptschemeoff</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Report Scheme Offset</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.rptsspoff</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Report SSP Offset</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.source</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.source_scheme</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Source Scheme</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.srcschemeoff</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Source Scheme Offset</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.primary.srcsspoff</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Source SSP Offset</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -532,7 +532,7 @@
 
 <tr>
   <td>bundle.primary.srr.flag</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Primary Header Report Request Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -553,14 +553,14 @@
 
 <tr>
   <td>bundle.primary.timestamp</td>
-  <td>Unsigned 64-bit integer</td>
+  <td>Unsigned integer, 8 bytes</td>
   <td>Creation Timestamp</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.tcp_conv.contact_hdr.flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -588,14 +588,14 @@
 
 <tr>
   <td>bundle.tcp_conv.contact_hdr.keep_alive</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Keep Alive</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.tcp_conv.contact_hdr.version</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Version</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -609,7 +609,7 @@
 
 <tr>
   <td>bundle.tcp_conv.data.proc.flag</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>TCP Convergence Data Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -623,7 +623,7 @@
 
 <tr>
   <td>bundle.tcp_conv.shutdown.delay</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Shutdown Reconnection Delay</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -637,14 +637,14 @@
 
 <tr>
   <td>bundle.tcp_conv.shutdown.flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>TCP Convergence Shutdown Flags</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bundle.tcp_conv.shutdown.reason</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Shutdown Reason Code</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -658,7 +658,7 @@
 
 <tr>
   <td>bundle.version</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Bundle Version</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>

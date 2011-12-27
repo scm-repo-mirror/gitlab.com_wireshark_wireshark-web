@@ -28,7 +28,7 @@
 
 <tr>
   <td>zbee.beacon.depth</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Device Depth</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -42,21 +42,21 @@
 
 <tr>
   <td>zbee.beacon.ext_panid</td>
-  <td>Unknown</td>
+  <td>EUI64 address</td>
   <td>Extended PAN ID</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.beacon.profile</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Stack Profile</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.beacon.protocol</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Protocol ID</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -70,28 +70,28 @@
 
 <tr>
   <td>zbee.beacon.tx_offset</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Tx Offset</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.beacon.update_id</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Update ID</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.beacon.version</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Protocol Version</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.addr</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Address</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -133,14 +133,14 @@
 
 <tr>
   <td>zbee.nwk.cmd.epid</td>
-  <td>Unknown</td>
+  <td>EUI64 address</td>
   <td>Extended PAN ID</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.id</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Command Identifier</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -168,7 +168,7 @@
 
 <tr>
   <td>zbee.nwk.cmd.link.count</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Link Status Count</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -189,56 +189,56 @@
 
 <tr>
   <td>zbee.nwk.cmd.rejoin_status</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Status</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.relay_count</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Relay Count</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.report.count</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Report Information Count</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.report.type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Report Type</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.route.cost</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Path Cost</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.route.dest</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Destination</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.route.dest_ext</td>
-  <td>Unknown</td>
+  <td>EUI64 address</td>
   <td>Extended Destination</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.route.id</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Route ID</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -252,7 +252,7 @@
 
 <tr>
   <td>zbee.nwk.cmd.route.opts.many2one</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Many-to-One Discovery</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -287,77 +287,77 @@
 
 <tr>
   <td>zbee.nwk.cmd.route.orig</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Originator</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.route.orig_ext</td>
-  <td>Unknown</td>
+  <td>EUI64 address</td>
   <td>Extended Originator</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.route.resp</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Responder</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.route.resp_ext</td>
-  <td>Unknown</td>
+  <td>EUI64 address</td>
   <td>Extended Responder</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.status</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Status Code</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.update.count</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Update Information Count</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.update.id</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Update ID</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.cmd.update.type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Update Type</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.discovery</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Discover Route</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.dst</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Destination</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.dst64</td>
-  <td>Unknown</td>
+  <td>EUI64 address</td>
   <td>Destination</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -378,7 +378,7 @@
 
 <tr>
   <td>zbee.nwk.frame_type</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Frame Type</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -392,56 +392,56 @@
 
 <tr>
   <td>zbee.nwk.multicast.max_radius</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Max Non-Member Radius</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.multicast.mode</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Multicast Mode</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.multicast.radius</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Non-Member Radius</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.proto_version</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Protocol Version</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.radius</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Radius</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.relay.count</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Relay Count</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.relay.index</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Relay Index</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.scr64</td>
-  <td>Unsigned 64-bit integer</td>
+  <td>Unsigned integer, 8 bytes</td>
   <td>Extended Source</td>
   <td>1.2.0 to 1.6.0</td>
 </tr>
@@ -455,21 +455,21 @@
 
 <tr>
   <td>zbee.nwk.seqno</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Sequence Number</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.src</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Source</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.nwk.src64</td>
-  <td>Unknown</td>
+  <td>EUI64 address</td>
   <td>Extended Source</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
@@ -490,7 +490,7 @@
 
 <tr>
   <td>zbee.sec.counter</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Frame Counter</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -504,7 +504,7 @@
 
 <tr>
   <td>zbee.sec.key</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Key Id</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -518,35 +518,35 @@
 
 <tr>
   <td>zbee.sec.key_seqno</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Key Sequence Number</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.sec.level</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Level</td>
   <td>1.2.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>zbee.sec.mic</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Message Integrity Code</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>zbee.sec.src</td>
-  <td>Unsigned 64-bit integer</td>
+  <td>Unsigned integer, 8 bytes</td>
   <td>Source</td>
   <td>1.2.0 to 1.6.0</td>
 </tr>
 
 <tr>
   <td>zbee.sec.src64</td>
-  <td>Unknown</td>
+  <td>EUI64 address</td>
   <td>Extended Source</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>

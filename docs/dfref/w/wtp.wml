@@ -28,21 +28,21 @@
 
 <tr>
   <td>wtp.abort.reason.provider</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Abort Reason</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.abort.reason.user</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Abort Reason</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.abort.type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Abort Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -70,7 +70,7 @@
 
 <tr>
   <td>wtp.fragment.count</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Fragment count</td>
   <td>1.6.0 to 1.6.4</td>
 </tr>
@@ -112,21 +112,21 @@
 
 <tr>
   <td>wtp.fragments</td>
-  <td>None</td>
+  <td>Label</td>
   <td>WTP Fragments</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.header.missing_packets</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Missing Packets</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.header.sequence</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Packet Sequence Number</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -147,42 +147,42 @@
 
 <tr>
   <td>wtp.header.version</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Version</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.header_data</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Data</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.header_variable_part</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Header: Variable part</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.inv.reserved</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Reserved</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.inv.transaction_class</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Transaction Class</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.pdu_type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>PDU Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -196,7 +196,7 @@
 
 <tr>
   <td>wtp.reassembled.length</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Reassembled WTP length</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -210,14 +210,14 @@
 
 <tr>
   <td>wtp.sub_pdu_size</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Sub PDU size</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.TID</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Transaction ID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -231,42 +231,42 @@
 
 <tr>
   <td>wtp.tpi</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>TPI</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.tpi.info</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Information</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.tpi.opt</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Option</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.tpi.opt.val</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Option Value</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.tpi.psn</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Packet sequence number</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>wtp.trailer_flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Trailer Flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>

@@ -35,21 +35,21 @@
 
 <tr>
   <td>mpeg-pes.aspect_ratio</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>aspect-ratio</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.bit_rate</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>bit-rate</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.bit_rate_extension</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>bit-rate-extension</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -63,7 +63,7 @@
 
 <tr>
   <td>mpeg-pes.chroma_format</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>chroma-format</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -84,7 +84,7 @@
 
 <tr>
   <td>mpeg-pes.copy-info</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>copy info</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -98,7 +98,7 @@
 
 <tr>
   <td>mpeg-pes.crc</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>CRC</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -112,7 +112,7 @@
 
 <tr>
   <td>mpeg-pes.data</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>PES data</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -140,7 +140,7 @@
 
 <tr>
   <td>mpeg-pes.dts</td>
-  <td>Time duration</td>
+  <td>Time offset</td>
   <td>decode time stamp (DTS)</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -154,7 +154,7 @@
 
 <tr>
   <td>mpeg-pes.es-rate</td>
-  <td>Unsigned 24-bit integer</td>
+  <td>Unsigned integer, 3 bytes</td>
   <td>elementary stream rate</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -168,7 +168,7 @@
 
 <tr>
   <td>mpeg-pes.escr</td>
-  <td>Time duration</td>
+  <td>Time offset</td>
   <td>elementary stream clock reference (ESCR)</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -182,21 +182,21 @@
 
 <tr>
   <td>mpeg-pes.extension</td>
-  <td>None</td>
+  <td>Label</td>
   <td>PES extension</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.extension-flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>extension flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.extension2</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>extension2</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -210,77 +210,77 @@
 
 <tr>
   <td>mpeg-pes.frame</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>frame</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.frame_rate</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>frame-rate</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.frame_rate_extension_d</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>frame-rate-extension-d</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.frame_rate_extension_n</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>frame-rate-extension-n</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.frame_type</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>frame-type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.header-data</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>PES header data</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.header_data_length</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>header-data-length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.horizontal_size</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>horizontal-size</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.horizontal_size_extension</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>horizontal-size-extension</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.hour</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>hour</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.length</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -308,14 +308,14 @@
 
 <tr>
   <td>mpeg-pes.minute</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>minute</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.must_be_0001</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>must-be-0001</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -343,28 +343,28 @@
 
 <tr>
   <td>mpeg-pes.pack</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Pack header</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.pack-length</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>pack length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.padding</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>PES padding</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.prefix</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>prefix</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -378,21 +378,21 @@
 
 <tr>
   <td>mpeg-pes.private-data</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>private data</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.profile_and_level</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>profile-and-level</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.program-mux-rate</td>
-  <td>Unsigned 24-bit integer</td>
+  <td>Unsigned integer, 3 bytes</td>
   <td>PES program mux rate</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -406,14 +406,14 @@
 
 <tr>
   <td>mpeg-pes.pstd-buffer</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>P-STD buffer size</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.pts</td>
-  <td>Time duration</td>
+  <td>Time offset</td>
   <td>presentation time stamp (PTS)</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -427,175 +427,175 @@
 
 <tr>
   <td>mpeg-pes.scr</td>
-  <td>Time duration</td>
+  <td>Time offset</td>
   <td>system clock reference (SCR)</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.scrambling_control</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>scrambling-control</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.second</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>second</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.sequence</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>sequence</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.stream</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>stream</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.stuffing</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>PES stuffing bytes</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.stuffing-length</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>PES stuffing length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.temporal_sequence_number</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>temporal-sequence-number</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.trick-mode</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Trick mode</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.trick-mode-control</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>control</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.trick-mode-field-id</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>field id</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.trick-mode-frequeny-truncation</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>frequency truncation</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.trick-mode-intra-slice-refresh</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>intra slice refresh</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.trick-mode-rep-cntrl</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>rep cntrl</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.vbv_buffer_size</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>vbv-buffer-size</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.vbv_buffer_size_extension</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>vbv-buffer-size-extension</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.vbv_delay</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>vbv-delay</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.vertical_size</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>vertical-size</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-pes.vertical_size_extension</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>vertical-size-extension</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-video.data</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>MPEG picture data</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-video.gop</td>
-  <td>None</td>
+  <td>Label</td>
   <td>MPEG group of pictures</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-video.picture</td>
-  <td>None</td>
+  <td>Label</td>
   <td>MPEG picture</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-video.quant</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>MPEG quantization matrix</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-video.sequence</td>
-  <td>None</td>
+  <td>Label</td>
   <td>MPEG sequence header</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>mpeg-video.sequence-ext</td>
-  <td>None</td>
+  <td>Label</td>
   <td>MPEG sequence extension</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>

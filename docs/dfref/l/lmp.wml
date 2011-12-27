@@ -35,14 +35,14 @@
 
 <tr>
   <td>lmp.begin_verify.enctype</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Encoding Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.begin_verify.flags</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -70,7 +70,7 @@
 
 <tr>
   <td>lmp.data_link.local_unnum</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Data-Link Local ID - Unnumbered</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -91,42 +91,42 @@
 
 <tr>
   <td>lmp.data_link.remote_unnum</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Data-Link Remote ID - Unnumbered</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.data_link_encoding</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>LSP Encoding Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.data_link_flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Data-Link Flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.data_link_subobj</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Subobject</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.data_link_switching</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Interface Switching Capability</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.error</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Error Code</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -301,7 +301,7 @@
 
 <tr>
   <td>lmp.hdr.flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>LMP Header - Flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -315,28 +315,28 @@
 
 <tr>
   <td>lmp.hellodeadinterval</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>HelloDeadInterval</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.hellointerval</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>HelloInterval</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.lad_encoding</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>LSP Encoding Type</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.lad_info_subobj</td>
-  <td>None</td>
+  <td>Label</td>
   <td>Subobject</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -385,14 +385,14 @@
 
 <tr>
   <td>lmp.lad_switching</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Interface Switching Capability</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.local_ccid</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Local CCID Value</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -413,7 +413,7 @@
 
 <tr>
   <td>lmp.local_interfaceid_unnum</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Local Interface ID - Unnumbered</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -427,7 +427,7 @@
 
 <tr>
   <td>lmp.local_lad_comp_id</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Component Link ID</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -455,7 +455,7 @@
 
 <tr>
   <td>lmp.local_lad_telink_id</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>TE Link ID</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
@@ -469,7 +469,7 @@
 
 <tr>
   <td>lmp.local_linkid_unnum</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Local Link ID - Unnumbered</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -483,21 +483,21 @@
 
 <tr>
   <td>lmp.messageid</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Message-ID Value</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.messageid_ack</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Message-ID Ack Value</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.msg</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Message Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -763,161 +763,161 @@
 
 <tr>
   <td>lmp.obj.begin_verify</td>
-  <td>None</td>
+  <td>Label</td>
   <td>BEGIN_VERIFY</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.begin_verify_ack</td>
-  <td>None</td>
+  <td>Label</td>
   <td>BEGIN_VERIFY_ACK</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.ccid</td>
-  <td>None</td>
+  <td>Label</td>
   <td>CCID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.channel_status</td>
-  <td>None</td>
+  <td>Label</td>
   <td>CHANNEL_STATUS</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.channel_status_request</td>
-  <td>None</td>
+  <td>Label</td>
   <td>CHANNEL_STATUS_REQUEST</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.config</td>
-  <td>None</td>
+  <td>Label</td>
   <td>CONFIG</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.ctype</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Object C-Type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.dadcnaddr</td>
-  <td>None</td>
+  <td>Label</td>
   <td>DA_DCN_ADDRESS</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.data_link</td>
-  <td>None</td>
+  <td>Label</td>
   <td>DATA_LINK</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.error</td>
-  <td>None</td>
+  <td>Label</td>
   <td>ERROR</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.hello</td>
-  <td>None</td>
+  <td>Label</td>
   <td>HELLO</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.interfaceid</td>
-  <td>None</td>
+  <td>Label</td>
   <td>INTERFACE_ID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.linkid</td>
-  <td>None</td>
+  <td>Label</td>
   <td>LINK_ID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.localladinfo</td>
-  <td>None</td>
+  <td>Label</td>
   <td>LOCAL_LAD_INFO</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.messageid</td>
-  <td>None</td>
+  <td>Label</td>
   <td>MESSAGE_ID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.Nodeid</td>
-  <td>None</td>
+  <td>Label</td>
   <td>NODE_ID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.serviceconfig</td>
-  <td>None</td>
+  <td>Label</td>
   <td>SERVICE_CONFIG</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.te_link</td>
-  <td>None</td>
+  <td>Label</td>
   <td>TE_LINK</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.trace</td>
-  <td>None</td>
+  <td>Label</td>
   <td>TRACE</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.trace_req</td>
-  <td>None</td>
+  <td>Label</td>
   <td>TRACE REQ</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.obj.verifyid</td>
-  <td>None</td>
+  <td>Label</td>
   <td>VERIFY_ID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.object</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>LOCAL_CCID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.remote_ccid</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Remote CCID Value</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -938,21 +938,21 @@
 
 <tr>
   <td>lmp.remote_interfaceid_unnum</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Remote Interface ID - Unnumbered</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.remote_linkid_ipv4</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Remote Link ID - IPv4</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.remote_linkid_unnum</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Remote Link ID - Unnumbered</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -966,21 +966,21 @@
 
 <tr>
   <td>lmp.rxseqnum</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>RxSeqNum</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.service_config.cct</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Contiguous Concatenation Types</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.service_config.cpsa</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Client Port Service Attributes</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -1001,28 +1001,28 @@
 
 <tr>
   <td>lmp.service_config.cpsa.max_ncc</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Maximum Number of Contiguously Concatenated Components</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.service_config.cpsa.max_nvc</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Minimum Number of Virtually Concatenated Components</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.service_config.cpsa.min_ncc</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Minimum Number of Contiguously Concatenated Components</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.service_config.cpsa.min_nvc</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Maximum Number of Contiguously Concatenated Components</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -1043,7 +1043,7 @@
 
 <tr>
   <td>lmp.service_config.nsa.diversity</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Network Diversity Flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -1071,14 +1071,14 @@
 
 <tr>
   <td>lmp.service_config.nsa.tcm</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>TCM Monitoring</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.service_config.nsa.transparency</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Network Transparency Flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -1106,7 +1106,7 @@
 
 <tr>
   <td>lmp.service_config.sp</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Service Config - Supported Signalling Protocols</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -1148,7 +1148,7 @@
 
 <tr>
   <td>lmp.te_link.local_unnum</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>TE-Link Local ID - Unnumbered</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -1162,77 +1162,77 @@
 
 <tr>
   <td>lmp.te_link.remote_unnum</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>TE-Link Remote ID - Unnumbered</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.te_link_flags</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>TE-Link Flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.trace.local_length</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Local Trace Length</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.trace.local_msg</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Local Trace Message</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.trace.local_type</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Local Trace Type</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.trace.remote_length</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Remote Trace Length</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.trace.remote_msg</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Remote Trace Message</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.trace.remote_type</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Remote Trace Type</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.trace_req.type</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Trace Type</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.txseqnum</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>TxSeqNum</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>lmp.verifyid</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Verify-ID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>

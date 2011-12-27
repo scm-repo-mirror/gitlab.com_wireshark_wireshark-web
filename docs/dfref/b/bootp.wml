@@ -28,21 +28,21 @@
 
 <tr>
   <td>bootp.client_id_uuid</td>
-  <td>GUID or UUID</td>
+  <td>Globally Unique Identifier</td>
   <td>Client Identifier (UUID)</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.client_network_id_major</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Client Network ID Major Version</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.client_network_id_minor</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Client Network ID Minor Version</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -63,14 +63,14 @@
 
 <tr>
   <td>bootp.file</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Boot file name</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.flags</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Bootp flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -84,7 +84,7 @@
 
 <tr>
   <td>bootp.flags.reserved</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Reserved flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -98,7 +98,7 @@
 
 <tr>
   <td>bootp.fqdn.mbz</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Reserved flags</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -112,7 +112,7 @@
 
 <tr>
   <td>bootp.fqdn.name</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Client name</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -126,14 +126,14 @@
 
 <tr>
   <td>bootp.fqdn.rcode1</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>A-RR result</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.fqdn.rcode2</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>PTR-RR result</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -147,49 +147,49 @@
 
 <tr>
   <td>bootp.hops</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Hops</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.hw.addr</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Client hardware address</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.hw.addr_padding</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Client hardware address padding</td>
   <td>1.2.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.hw.len</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Hardware address length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.hw.mac_addr</td>
-  <td>6-byte Hardware (MAC) Address</td>
+  <td>Ethernet or other MAC address</td>
   <td>Client MAC address</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.hw.type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Hardware type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.id</td>
-  <td>Unsigned 32-bit integer</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Transaction ID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
@@ -224,63 +224,63 @@
 
 <tr>
   <td>bootp.option.length</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.option.type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Option</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.option.value</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Value</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.secs</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Seconds elapsed</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.server</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>Server host name</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Message type</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.vendor</td>
-  <td>Byte array</td>
+  <td>Sequence of bytes</td>
   <td>Bootp Vendor Options</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.vendor.alu.app_type</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>Application Type</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.vendor.alu.sip_url</td>
-  <td>String</td>
+  <td>Character string</td>
   <td>SIP URL</td>
   <td>1.4.0 to 1.6.4</td>
 </tr>
@@ -301,21 +301,21 @@
 
 <tr>
   <td>bootp.vendor.alu.vid</td>
-  <td>Unsigned 16-bit integer</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Voice VLAN ID</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.vendor.docsis.cmcap_len</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>CM DC Length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
 
 <tr>
   <td>bootp.vendor.pktc.mtacap_len</td>
-  <td>Unsigned 8-bit integer</td>
+  <td>Unsigned integer, 1 byte</td>
   <td>MTA DC Length</td>
   <td>1.0.0 to 1.6.4</td>
 </tr>
