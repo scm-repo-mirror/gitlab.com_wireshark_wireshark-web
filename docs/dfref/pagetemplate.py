@@ -34,9 +34,9 @@ such as the coloring rules.
 </p>
 
 <p>
-This is a reference.  If you need help using display filters, please see
+This is a reference.  For general help using display filters, please see
 the <href name="wireshark-filter" url="../man-pages/wireshark-filter.html">
-and the <href name="User's Guide" url="../">.
+manual page, the <href name="User's Guide" url="../">.
 </p>
 
 <h2>Index</h2>
