@@ -222,6 +222,9 @@ class field:
 def main():
     tmpl_data['num_protocols'] = 0
     tmpl_data['num_fields'] = 0
+    tmpl_data['latest_version'] = '0.0.0'
+    latest_ver_fields = 0
+    latest_ver_protos = 0
 
     make_f = open('Makefile.dfilter', 'w')
     make_f.write('\nDFILTER_LISTS =')
@@ -230,6 +233,7 @@ def main():
     df_files = glob.glob('dfilter-list-*.txt')
 
     for filename in df_files:
+        is_latest = False
         make_f.write('\\\n\t' + filename + '\t')
         res = version_re.match(filename)
         if res is not None:
@@ -237,8 +241,14 @@ def main():
             if version not in all_versions:
                 all_versions.append(version)
                 all_versions.sort(version_cmp)
+                if (version == all_versions[len(all_versions) - 1]):
+                    is_latest = True
                 print 'Added version ' + version
 
+            if is_latest:
+                tmpl_data['latest_version'] = all_versions[len(all_versions) - 1]
+                latest_ver_fields = 0
+                latest_ver_protos = 0
             line_num = 0
             dump_f = open(filename, 'r')
             for line in dump_f.readlines():
@@ -253,6 +263,8 @@ def main():
                         protocols[pkey] = protocol(descr, name, version)
                     else:
                         protocols[pkey].add_version(descr, name, version)
+                    if is_latest:
+                        latest_ver_protos += 1
                 else:	# We're assuming 'F'
                     if len(parts) < 5:
                         print 'Error in %s:%d: %s' % (filename, line_num, line)
@@ -263,6 +275,8 @@ def main():
                     dtype = parts[3]
                     pkey = parts[4].lower()
                     protocols[pkey].add_field(fkey, descr, name, dtype, version)
+                    if is_latest:
+                        latest_ver_fields += 1
 
     tmpl_data['num_protocols'] = len(protocols)
     for pk in protocols.keys():
@@ -272,8 +286,8 @@ def main():
     initial = ''
     pkeys = protocols.keys()
     pkeys.sort()
-    tmpl_data['approx_fields'] = (tmpl_data['num_fields'] / 1000) * 1000
-    tmpl_data['latest_version'] = all_versions[len(all_versions) - 1]
+    tmpl_data['approx_fields'] = (latest_ver_fields / 1000) * 1000
+    tmpl_data['approx_protos'] = (latest_ver_protos / 100) * 100
 
     locale.setlocale(locale.LC_NUMERIC, 'en_US.UTF-8')
     index_f = open('index.wml', 'w')
