@@ -12,6 +12,7 @@ import locale
 import pagetemplate
 import sys
 import profile
+import itertools
 
 #
 # Global variables
@@ -21,6 +22,7 @@ version_re = re.compile(r'dfilter-list-(\d+\.\d+\.\d+[^.]*)\.txt')
 vsplit_re = re.compile(r'(\d+)\.(\d+)\.(\d+)([^.]*)')
 
 all_versions = []
+version_enum = {}
 protocols = {}
 tmpl_data = {}
 version_cache = {}
@@ -29,46 +31,19 @@ version_cache = {}
 # Functions
 #
 
-def version_cmp(v1, v2):
-    '''
-    Compare version strings.  Official release versions are three
-    integers separated by periods, followed by an optional lower-case
-    letter.  Examples: "0.9.15", "0.10.0a".  Throws an exception if
-    either version string has the wrong format.
+# http://www.codinghorror.com/blog/2007/12/sorting-for-humans-natural-sort-order.html
+def sort_nicely( l ):
+    """ Sort the given list in the way that humans expect.
+    """
+    convert = lambda text: int(text) if text.isdigit() else text
+    alphanum_key = lambda key: [ convert(c) for c in re.split('([0-9]+)', key) ]
+    l.sort( key=alphanum_key )
 
-    Arguments:
-      v1, v2: version strings
-
-    Returns:
-      <0 if v1 < v2
-       0 if v1 = v2
-      >0 if v1 > v2
-    '''
-
-    if not version_cache.has_key(v1):
-        res = vsplit_re.match(v1)
-        if res is None:
-            raise ValueError
-        version_cache[v1] = '%03d%03d%03d%s' % (
-            int(res.group(1)),
-            int(res.group(2)),
-            int(res.group(3)),
-            res.group(4),
-            )
-
-    if not version_cache.has_key(v2):
-        res = vsplit_re.match(v2)
-        if res is None:
-            raise ValueError
-        version_cache[v2] = '%03d%03d%03d%s' % (
-            int(res.group(1)),
-            int(res.group(2)),
-            int(res.group(3)),
-            res.group(4),
-            )
-
-    return cmp(version_cache[v1], version_cache[v2])
-
+# http://stackoverflow.com/questions/4628333/converting-a-list-of-integers-into-range-in-python
+def ranges(i):
+    for a, b in itertools.groupby(enumerate(i), lambda (x, y): y - x):
+        b = list(b)
+        yield b[0][1], b[-1][1]
 
 def version_span(version_list):
     '''
@@ -81,22 +56,17 @@ def version_span(version_list):
     Returns:
       Collapsed version string, e.g. "0.9.1 to 0.9.12, 0.10.0 to 0.10.2"
     '''
-    in_span = 0
+
+    # Attach numbers to our versions so groupby can tell if they're consecutive
+    ver_seq = list( (version_enum[v]) for v in version_list if version_enum.has_key(v) )
+
     span_list = []
-    span_str = ''
-    for version in all_versions:
-        if version in version_list and not in_span:
-            span_str = version
-            in_span = 1
-        elif version not in version_list and in_span:
-            if version != span_str:
-                span_str = span_str + ' to ' + version
-            span_list.append(span_str)
-            in_span = 0
-    if in_span:
-        if version != span_str:
-            span_str = span_str + ' to ' + version
-        span_list.append(span_str)
+    for span in list(ranges(ver_seq)):
+        if (span[0] == span[1]):
+            span_list.append(all_versions[span[0]])
+        else:
+            span_list.append(all_versions[span[0]] + ' to ' + all_versions[span[1]])
+
     return ', '.join(span_list)
 
 
@@ -157,12 +127,10 @@ class protocol:
         self.fields = {}
 
     def add_version(self, descr, name, version):
-        if version_cmp(version, self.versions[len(self.versions) - 1]) > 0:
+        if version != self.versions[-1]:
+            self.versions.append(version)
             self.descr = descr
             self.name = name
-        if version not in self.versions:
-            self.versions.append(version)
-            self.versions.sort(version_cmp)
 
     def add_field(self, fkey, descr, name, dtype, version):
         if not self.fields.has_key(fkey):
@@ -209,13 +177,11 @@ class field:
         self.versions = [version]
 
     def add_field(self, descr, name, dtype, version):
-        if version_cmp(version, self.versions[len(self.versions) - 1]) > 0:
+        if version != self.versions[-1]:
+            self.versions.append(version)
             self.descr = descr
             self.name = name
             self.dt_descr = data_type_descr(dtype)
-        if version not in self.versions:
-            self.versions.append(version)
-            self.versions.sort(version_cmp)
 
 #
 # Main program
@@ -233,25 +199,22 @@ def main():
 
     # Parse through each display filter list
     df_files = glob.glob('dfilter-list-*.txt')
+    sort_nicely(df_files)
 
     for filename in df_files:
-        is_latest = False
         make_f.write('\\\n\t' + filename + '\t')
         res = version_re.match(filename)
         if res is not None:
             version = res.group(1)
-            if version not in all_versions:
-                all_versions.append(version)
-                all_versions.sort(version_cmp)
-                if (version == all_versions[len(all_versions) - 1]):
-                    is_latest = True
-                print 'Added version ' + version
 
-            if is_latest:
-                tmpl_data['latest_version'] = all_versions[len(all_versions) - 1]
-                latest_ver_fields = 0
-                latest_ver_protos = 0
+            all_versions.append(version)
+            print 'Added version ' + version
+
+            tmpl_data['latest_version'] = version
+            latest_ver_fields = 0
+            latest_ver_protos = 0
             line_num = 0
+
             dump_f = open(filename, 'r')
             for line in dump_f.readlines():
                 line_num += 1
@@ -265,8 +228,7 @@ def main():
                         protocols[pkey] = protocol(descr, name, version)
                     else:
                         protocols[pkey].add_version(descr, name, version)
-                    if is_latest:
-                        latest_ver_protos += 1
+                    latest_ver_protos += 1
                 else:	# We're assuming 'F'
                     if len(parts) < 5:
                         print 'Error in %s:%d: %s' % (filename, line_num, line)
@@ -277,12 +239,13 @@ def main():
                     dtype = parts[3]
                     pkey = parts[4].lower()
                     protocols[pkey].add_field(fkey, descr, name, dtype, version)
-                    if is_latest:
-                        latest_ver_fields += 1
+                    latest_ver_fields += 1
 
     tmpl_data['num_protocols'] = len(protocols)
     for pk in protocols.keys():
         tmpl_data['num_fields'] += len(protocols[pk].fields)
+
+    version_enum.update( (v, k) for k, v in enumerate(all_versions) )
 
     # Write out our data
     initial = ''
