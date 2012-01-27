@@ -14,6 +14,7 @@ IMAGE_FILES=\
 	btn_demo.png		\
 	btn_learn.gif		\
 	btn_learn.png		\
+	btn_register.gif	\
 	btn_sdms.gif		\
 	btn_sdms.png		\
 	btn_search.png		\
@@ -21,6 +22,7 @@ IMAGE_FILES=\
 	CACE_PILOT_screen.png	\
 	CACE_PILOT_screen2.png	\
 	CACE_PILOT_screens.gif	\
+	cascade_shark_2U.png	\
 	cascade_shark_2U.png	\
 	cat-powered.gif		\
 	cg_fade_bg.png		\
@@ -33,6 +35,7 @@ IMAGE_FILES=\
 	col_third_break.png	\
 	default.png		\
 	dlarrow.png		\
+	dummies_book_tmb.png	\
 	entertainment.png	\
 	fc_award2.jpg 		\
 	feed16.png		\
@@ -89,11 +92,12 @@ IMAGE_FILES=\
 	rrect-top.png		\
 	rss.gif			\
 	shadow.png		\
-	shark_appliance.png	\
-	shark_appliance_kit.png	\
 	sharkfest10site-ad1.png	\
 	sharkfest10site-ad2.png \
 	sharkfest11_site_banner.png	\
+	sharkfest_icon.png	\
+	shark_appliance.png	\
+	shark_appliance_kit.png	\
 	slogan.png		\
 	snapfiles_freedlbut.gif	\
 	softpedia_award.gif	\
@@ -108,16 +112,16 @@ IMAGE_FILES=\
 	video.png		\
 	video1.png		\
 	video2.png		\
+	video_disappearing_sales_calls_90.png \
 	video_DNS_balancer_90.png	\
 	video_MissingDownload_264.png	\
 	video_MissingDownload_90.png	\
-	video_Slow_iSCSI_SAN_90.png	\
 	video_SlowNetwork_264.png	\
 	video_SlowNetwork_90.png	\
 	video_SlowWebServer_90.png	\
+	video_Slow_iSCSI_SAN_90.png	\
 	video_SolvingMysteries_264.png	\
 	video_SolvingMysteries_90.png	\
-	video_disappearing_sales_calls_90.png \
 	wireshark-toolkit-thumbnail.jpg \
 	wireshark.png		\
 	wsbadge30.png		\
@@ -135,8 +139,8 @@ IMAGE_FILES=\
 	wslogowhite100.png	\
 	wsna-cover.png		\
 	wsna-epg-cover.png	\
-	wsna-thumbnail.png	\
 	wsna-epg-thumbnail.png	\
+	wsna-thumbnail.png	\
 	wsu-logo-black-72.png	\
 	wsu_180x68.png		\
 	wsu_logo_black_175.png	\
@@ -146,6 +150,7 @@ IMAGE_FILES=\
         info.png                \
         video.png               \
         wifi-pilot-logo-120x45.png \
+
 
 all:
 	@ echo Nothing to be done for all.
