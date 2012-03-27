@@ -29,17 +29,17 @@ fetch_faq:
 	wget -nc $(FAQ_URL) || curl -O $(FAQ_URL)
 	chmod 755 faq.py
 
+#	docs		\
+#	docs/man-pages	\
+#	docs/relnotes	\
+#	lists		\
+#	news		\
+#	security	\
 SUBDIRS=\
 	ads		\
 	css		\
-	docs		\
-	docs/man-pages	\
-	docs/relnotes	\
 	image		\
 	js		\
-	lists		\
-	news		\
-	security	\
 	tools		\
 	templates	\
 	university	\
