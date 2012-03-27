@@ -29,12 +29,14 @@ fetch_faq:
 	wget -nc $(FAQ_URL) || curl -O $(FAQ_URL)
 	chmod 755 faq.py
 
-#	docs		\
-#	docs/man-pages	\
-#	docs/relnotes	\
-#	lists		\
-#	news		\
-#	security	\
+SLOW_SUBDIRS=\
+	docs		\
+	docs/man-pages	\
+	docs/relnotes	\
+	lists		\
+	news		\
+	security
+
 SUBDIRS=\
 	ads		\
 	css		\
@@ -43,6 +45,7 @@ SUBDIRS=\
 	tools		\
 	templates	\
 	university	\
+	$(SLOW_SUBDIRS)
 
 
 RSYNC_DIRS=\
