@@ -45,8 +45,7 @@ SUBDIRS=\
 	tools		\
 	templates	\
 	university	\
-
-#	$(SLOW_SUBDIRS)
+	$(SLOW_SUBDIRS)
 
 
 RSYNC_DIRS=\
