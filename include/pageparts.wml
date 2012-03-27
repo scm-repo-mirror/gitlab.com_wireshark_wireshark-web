@@ -310,6 +310,7 @@ function gaSSDSLoad (acct) {
   };
   document.getElementsByTagName('head')[0].appendChild(s);
 }
+gaSSDSLoad("UA-605389-2");
 </script>
 <!-- / Google Analytics -->
 </protect>
@@ -320,7 +321,6 @@ function gaSSDSLoad (acct) {
 # Load and execute dynamically.
 jQuery(window).load(function(){
   $('ul.sf-menu').superfish({ delay: 500 });
-  gaSSDSLoad("UA-605389-2");
   $.ajax({ cache: true, dataType: "script", url: "http://ws.cf.wireshark.net/js/v46status.js" });
 });
 
