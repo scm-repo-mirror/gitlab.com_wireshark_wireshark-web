@@ -22,7 +22,8 @@ SCRIPTS=\
 	news.js				\
 	shareNice.js			\
 	superfish+hoverintent.js	\
-	v46status.js
+	v46status.js			\
+	webtuna.js
 
 adrotate.js: jquery.cycle.lite.js ad-options.js
 	cat $^ > $@

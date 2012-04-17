@@ -304,6 +304,11 @@ jQuery(window).load(function() {
 # Load and execute dynamically.
 jQuery(window).load(function(){
   $('ul.sf-menu').superfish({ delay: 500 });
+  $.ajax({ cache: true, dataType: "script", url: "http://ws.cf.wireshark.net/js/webtuna.js" });
+});
+
+jQuery(window).load(function(){
+  $('ul.sf-menu').superfish({ delay: 500 });
   $.ajax({ cache: true, dataType: "script", url: "http://ws.cf.wireshark.net/js/v46status.js" });
 });
 
