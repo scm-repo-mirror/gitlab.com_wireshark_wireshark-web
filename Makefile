@@ -36,7 +36,7 @@ SLOW_SUBDIRS=\
 	lists		\
 	news		\
 	security
-SLOW_SUBDIRS=
+#SLOW_SUBDIRS=
 
 SUBDIRS=\
 	ads		\
