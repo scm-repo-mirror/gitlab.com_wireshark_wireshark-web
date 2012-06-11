@@ -330,7 +330,8 @@ jQuery(window).load(function(){
 
 jQuery(window).load(function(){
   $.ajax({ cache: true, dataType: "script",
-    url: "http://www.google.com/cse/brand?form=cse-search-box&amp;lang=en" });
+    url: document.location.protocol + '//www.google.com/cse/brand?form=cse-search-box&amp;lang=en'
+  });
 });
 
 jQuery(window).load(function(){
