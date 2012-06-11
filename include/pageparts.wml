@@ -334,9 +334,11 @@ jQuery(window).load(function(){
   });
 });
 
-jQuery(window).load(function(){
-  $.ajax({ cache: true, dataType: "script", url: "/js/v46status.js" });
-});
+if (document.location.protocol == 'http:') {
+  jQuery(window).load(function(){
+    $.ajax({ cache: true, dataType: "script", url: "/js/v46status.js" });
+  });
+}
 </protect>
 </script>
 
