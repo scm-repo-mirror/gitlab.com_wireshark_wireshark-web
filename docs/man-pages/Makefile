@@ -23,6 +23,7 @@ PAGES=\
 	wireshark-filter.html	\
 	wireshark.html	\
 	ws.css		\
+	packet-filter.html \
 	index.html
 
 index.html: .
