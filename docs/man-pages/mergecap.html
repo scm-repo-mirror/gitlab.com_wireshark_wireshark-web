@@ -2,10 +2,9 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>mergecap - The Wireshark Network Analyzer 1.5.0</title>
+<title>mergecap - The Wireshark Network Analyzer 1.8.0</title>
 <link rel="stylesheet" href="ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
@@ -50,8 +49,7 @@
 [&nbsp;<strong>-T</strong>&nbsp;&lt;<em>encapsulation&nbsp;type</em>&gt;&nbsp;]
 [&nbsp;<strong>-v</strong>&nbsp;]
 <strong>-w</strong>&nbsp;&lt;<em>outfile</em>&gt;|-
-&lt;<em>infile</em>&gt;
-<em>...</em></p>
+&lt;<em>infile</em>&gt; [&lt;<em>infile</em>&gt; <em>...</em>]</p>
 <p>
 </p>
 <hr />
@@ -62,9 +60,9 @@ how to read <strong>libpcap</strong> capture files, including those of <strong>t
 <strong>Wireshark</strong>, and other tools that write captures in that format.</p>
 <p>By default, <strong>Mergecap</strong> writes the capture file in <strong>libpcap</strong> format, and writes
 all of the packets from the input capture files to the output file.</p>
-<p><strong>Mergecap</strong> is able to detect, read and write the same capture files that 
+<p><strong>Mergecap</strong> is able to detect, read and write the same capture files that
 are supported by <strong>Wireshark</strong>.
-The input files don't need a specific filename extension; the file 
+The input files don't need a specific filename extension; the file
 format and an optional gzip compression will be automatically detected.
 Near the beginning of the DESCRIPTION section of <code>wireshark(1)</code> or
 <a href="http://www.wireshark.org/docs/man-pages/wireshark.html">http://www.wireshark.org/docs/man-pages/wireshark.html</a>
@@ -72,7 +70,7 @@ is a detailed description of the way <strong>Wireshark</strong> handles this, wh
 the same way <strong>Mergecap</strong> handles this.</p>
 <p><strong>Mergecap</strong> can write the file in several output formats.
 The <strong>-F</strong> flag can be used to specify the format in which to write the
-capture file, <strong>mergecap -F</strong> provides a list of the available output 
+capture file, <strong>mergecap -F</strong> provides a list of the available output
 formats.</p>
 <p>Packets from the input files are merged in chronological order based on
 each frame's timestamp, unless the <strong>-a</strong> flag is specified.  <strong>Mergecap</strong>
@@ -104,9 +102,9 @@ file are already in chronological order.</p>
 <dt><strong><a name="f_file_format" class="item">-F  &lt;file format&gt;</a></strong></dt>
 
 <dd>
-<p>Sets the file format of the output capture file. <strong>Mergecap</strong> can write 
-the file in several formats; <strong>mergecap -F</strong> provides a list of the 
-available output formats. The default is to use the file format of the 
+<p>Sets the file format of the output capture file. <strong>Mergecap</strong> can write
+the file in several formats; <strong>mergecap -F</strong> provides a list of the
+available output formats. The default is to use the file format of the
 first input file.</p>
 </dd>
 <dt><strong><a name="h" class="item">-h</a></strong></dt>
@@ -128,17 +126,6 @@ appear to reject Ethernet frames larger than the standard Ethernet MTU,
 making them incapable of handling gigabit Ethernet captures if jumbo
 frames were used).</p>
 </dd>
-<dt><strong><a name="v" class="item">-v</a></strong></dt>
-
-<dd>
-<p>Causes <strong>mergecap</strong> to print a number of messages while it's working.</p>
-</dd>
-<dt><strong><a name="w_outfile" class="item">-w  &lt;outfile&gt;|-</a></strong></dt>
-
-<dd>
-<p>Sets the output filename. If the name is '<strong>-</strong>', stdout will be used.
-This setting is mandatory.</p>
-</dd>
 <dt><strong><a name="t_encapsulation_type" class="item">-T  &lt;encapsulation type&gt;</a></strong></dt>
 
 <dd>
@@ -155,6 +142,17 @@ encapsulation type (for example, it will not translate an Ethernet
 capture to an FDDI capture if an Ethernet capture is read and '<strong>-T
 fddi</strong>' is specified).</p>
 </dd>
+<dt><strong><a name="v" class="item">-v</a></strong></dt>
+
+<dd>
+<p>Causes <strong>mergecap</strong> to print a number of messages while it's working.</p>
+</dd>
+<dt><strong><a name="w_outfile" class="item">-w  &lt;outfile&gt;|-</a></strong></dt>
+
+<dd>
+<p>Sets the output filename. If the name is '<strong>-</strong>', stdout will be used.
+This setting is mandatory.</p>
+</dd>
 </dl>
 <p>
 </p>
@@ -162,11 +160,10 @@ fddi</strong>' is specified).</p>
 <h1><a name="examples">EXAMPLES</a></h1>
 <p>To merge two capture files together, 100 seconds apart use:</p>
 <pre>
-    capinfos -aeS a.pcap b.pcap
-    
-(Let's suppose a.pcap starts at 1009932757 and b.pcap ends
+    capinfos -aeS a.pcap b.pcap</pre>
+<p>(Let's suppose a.pcap starts at 1009932757 and b.pcap ends
 at 873660281. 1009932757 - 873660281 - 100 = 136272376
-seconds.)</pre>
+seconds.)</p>
 <pre>
     editcap -t 136272376 b.pcap b-shifted.pcap
     mergecap -w compare.pcap a.pcap b-shifted.pcap</pre>
@@ -174,8 +171,8 @@ seconds.)</pre>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p><code>tcpdump(8)</code>, <code>pcap(3)</code>, <code>wireshark(1)</code>, <code>tshark(1)</code>, <code>dumpcap(1)</code>, <code>editcap(1)</code>,
-text2pcap(1)</p>
+<p><code>pcap(3)</code>, <code>wireshark(1)</code>, <code>tshark(1)</code>, <code>dumpcap(1)</code>, <code>editcap(1)</code>, text2pcap(1),
+pcap-filter(7) or <code>tcpdump(8)</code> if it doesn't exist.</p>
 <p>
 </p>
 <hr />

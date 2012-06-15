@@ -2,10 +2,9 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>text2pcap - The Wireshark Network Analyzer 1.5.0</title>
+<title>text2pcap - The Wireshark Network Analyzer 1.8.0</title>
 <link rel="stylesheet" href="ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
@@ -42,19 +41,20 @@
 <hr />
 <h1><a name="synopsis">SYNOPSIS</a></h1>
 <p><strong>text2pcap</strong>
-[&nbsp;<strong>-h</strong>&nbsp;]
+[&nbsp;<strong>-a</strong>&nbsp;]
 [&nbsp;<strong>-d</strong>&nbsp;]
-[&nbsp;<strong>-q</strong>&nbsp;]
-[&nbsp;<strong>-o</strong>&nbsp;hex|oct|dec&nbsp;]
-[&nbsp;<strong>-l</strong>&nbsp;&lt;typenum&gt;&nbsp;]
 [&nbsp;<strong>-e</strong>&nbsp;&lt;l3pid&gt;&nbsp;]
+[&nbsp;<strong>-h</strong>&nbsp;]
 [&nbsp;<strong>-i</strong>&nbsp;&lt;proto&gt;&nbsp;]
+[&nbsp;<strong>-l</strong>&nbsp;&lt;typenum&gt;&nbsp;]
 [&nbsp;<strong>-m</strong>&nbsp;&lt;max-packet&gt;&nbsp;]
-[&nbsp;<strong>-u</strong>&nbsp;&lt;srcport&gt;,&lt;destport&gt;&nbsp;]
-[&nbsp;<strong>-T</strong>&nbsp;&lt;srcport&gt;,&lt;destport&gt;&nbsp;]
+[&nbsp;<strong>-o</strong>&nbsp;hex|oct|dec&nbsp;]
+[&nbsp;<strong>-q</strong>&nbsp;]
 [&nbsp;<strong>-s</strong>&nbsp;&lt;srcport&gt;,&lt;destport&gt;,&lt;tag&gt;&nbsp;]
 [&nbsp;<strong>-S</strong>&nbsp;&lt;srcport&gt;,&lt;destport&gt;,&lt;ppi&gt;&nbsp;]
 [&nbsp;<strong>-t</strong>&nbsp;&lt;timefmt&gt;&nbsp;]
+[&nbsp;<strong>-T</strong>&nbsp;&lt;srcport&gt;,&lt;destport&gt;&nbsp;]
+[&nbsp;<strong>-u</strong>&nbsp;&lt;srcport&gt;,&lt;destport&gt;&nbsp;]
 &lt;<em>infile</em>&gt;|-
 &lt;<em>outfile</em>&gt;|-</p>
 <p>
@@ -120,36 +120,18 @@ handle these dumps.</p>
 <hr />
 <h1><a name="options">OPTIONS</a></h1>
 <dl>
-<dt><strong><a name="h" class="item">-h</a></strong></dt>
+<dt><strong><a name="a" class="item">-a</a></strong></dt>
 
 <dd>
-<p>Displays a help message.</p>
+<p>Enables ASCII text dump identification. It allows to identify the start of
+the ASCII text dump and not include it in the packet even if it looks like HEX.</p>
+<p><strong>NOTE:</strong> Do not enable it if the input file does not contain the ASCII text dump.</p>
 </dd>
 <dt><strong><a name="d" class="item">-d</a></strong></dt>
 
 <dd>
 <p>Displays debugging information during the process. Can be used
 multiple times to generate more debugging information.</p>
-</dd>
-<dt><strong><a name="q" class="item">-q</a></strong></dt>
-
-<dd>
-<p>Be completely quiet during the process.</p>
-</dd>
-<dt><strong><a name="o_hex_oct_dec" class="item">-o hex|oct|dec</a></strong></dt>
-
-<dd>
-<p>Specify the radix for the offsets (hex, octal or decimal). Defaults to
-hex. This corresponds to the <code>-A</code> option for <em>od</em>.</p>
-</dd>
-<dt><strong><a name="l" class="item">-l</a></strong></dt>
-
-<dd>
-<p>Specify the link-layer type of this packet. Default is Ethernet
-(1). See <em>net/bpf.h</em> for the complete list of possible
-encapsulations. Note that this option should be used if your dump is a
-complete hex dump of an encapsulated packet and you wish to specify
-the exact type of encapsulation. Example: <em>-l 7</em> for ARCNet packets.</p>
 </dd>
 <dt><strong><a name="e_l3pid" class="item">-e &lt;l3pid&gt;</a></strong></dt>
 
@@ -164,6 +146,11 @@ also use <em>-l 12</em> to indicate a raw IP packet to Wireshark. Note that
 whereas generating a dummy Ethernet header with <em>-e</em> works for any
 sort of L3 packet.</p>
 </dd>
+<dt><strong><a name="h" class="item">-h</a></strong></dt>
+
+<dd>
+<p>Displays a help message.</p>
+</dd>
 <dt><strong><a name="i_proto" class="item">-i &lt;proto&gt;</a></strong></dt>
 
 <dd>
@@ -171,8 +158,18 @@ sort of L3 packet.</p>
 for the packet in decimal. Use this option if your dump is the payload
 of an IP packet (i.e. has complete L4 information) but does not have
 an IP header with each packet. Note that an appropriate Ethernet header
-is automatically included with each packet as well. 
+is automatically included with each packet as well.
 Example: <em>-i 46</em> to specify an RSVP packet (IP protocol 46).</p>
+</dd>
+<dt><strong><a name="l" class="item">-l</a></strong></dt>
+
+<dd>
+<p>Specify the link-layer header type of this packet.  Default is Ethernet
+(1).  See <a href="http://www.tcpdump.org/linktypes.html">http://www.tcpdump.org/linktypes.html</a> for the complete list
+of possible encapsulations.  Note that this option should be used if
+your dump is a complete hex dump of an encapsulated packet and you wish
+to specify the exact type of encapsulation.  Example: <em>-l 7</em> for ARCNet
+packets.</p>
 </dd>
 <dt><strong><a name="m_max_packet" class="item">-m &lt;max-packet&gt;</a></strong></dt>
 
@@ -184,33 +181,24 @@ level datastream is available.  Example:</p>
 <p>will convert from plain datastream format to a sequence of Ethernet
 TCP packets.</p>
 </dd>
-<dt><strong><a name="u_srcport_destport" class="item">-u &lt;srcport&gt;,&lt;destport&gt;</a></strong></dt>
+<dt><strong><a name="o_hex_oct_dec" class="item">-o hex|oct|dec</a></strong></dt>
 
 <dd>
-<p>Include dummy UDP headers before each packet. Specify the source and
-destination UDP ports for the packet in decimal. Use this option if
-your dump is the UDP payload of a packet but does not include any UDP,
-IP or Ethernet headers. Note that appropriate Ethernet and IP headers 
-are automatically also included with each packet. 
-Example: <em>-u1000,69</em> to make the packets look like TFTP/UDP packets.</p>
+<p>Specify the radix for the offsets (hex, octal or decimal). Defaults to
+hex. This corresponds to the <code>-A</code> option for <em>od</em>.</p>
 </dd>
-<dt><strong><a name="t_srcport_destport" class="item">-T &lt;srcport&gt;,&lt;destport&gt;</a></strong></dt>
+<dt><strong><a name="q" class="item">-q</a></strong></dt>
 
 <dd>
-<p>Include dummy TCP headers before each packet. Specify the source and
-destination TCP ports for the packet in decimal. Use this option if
-your dump is the TCP payload of a packet but does not include any TCP,
-IP or Ethernet headers. Note that appropriate Ethernet and IP headers 
-are automatically also included with each packet.
-Sequence numbers will start at 0.</p>
+<p>Be completely quiet during the process.</p>
 </dd>
 <dt><strong><a name="s_srcport_destport_tag" class="item">-s &lt;srcport&gt;,&lt;destport&gt;,&lt;tag&gt;</a></strong></dt>
 
 <dd>
 <p>Include dummy SCTP headers before each packet.  Specify, in decimal, the
-source and destination SCTP ports, and verification tag, for the packet. 
+source and destination SCTP ports, and verification tag, for the packet.
 Use this option if your dump is the SCTP payload of a packet but does
-not include any SCTP, IP or Ethernet headers.  Note that appropriate 
+not include any SCTP, IP or Ethernet headers.  Note that appropriate
 Ethernet and IP headers are automatically also included with each
 packet.  A CRC32C checksum will be put into the SCTP header.</p>
 </dd>
@@ -222,7 +210,7 @@ source and destination SCTP ports, and a verification tag of 0, for the
 packet, and prepend a dummy SCTP DATA chunk header with a payload
 protocol identifier if <em>ppi</em>.  Use this option if your dump is the SCTP
 payload of a packet but does not include any SCTP, IP or Ethernet
-headers.  Note that appropriate Ethernet and IP headers are 
+headers.  Note that appropriate Ethernet and IP headers are
 automatically included with each packet.  A CRC32C checksum will be put
 into the SCTP header.</p>
 </dd>
@@ -238,13 +226,33 @@ a second.</p>
 <p><strong>NOTE:</strong> Date/time fields from the current date/time are
 used as the default for unspecified fields.</p>
 </dd>
+<dt><strong><a name="t_srcport_destport" class="item">-T &lt;srcport&gt;,&lt;destport&gt;</a></strong></dt>
+
+<dd>
+<p>Include dummy TCP headers before each packet. Specify the source and
+destination TCP ports for the packet in decimal. Use this option if
+your dump is the TCP payload of a packet but does not include any TCP,
+IP or Ethernet headers. Note that appropriate Ethernet and IP headers
+are automatically also included with each packet.
+Sequence numbers will start at 0.</p>
+</dd>
+<dt><strong><a name="u_srcport_destport" class="item">-u &lt;srcport&gt;,&lt;destport&gt;</a></strong></dt>
+
+<dd>
+<p>Include dummy UDP headers before each packet. Specify the source and
+destination UDP ports for the packet in decimal. Use this option if
+your dump is the UDP payload of a packet but does not include any UDP,
+IP or Ethernet headers. Note that appropriate Ethernet and IP headers
+are automatically also included with each packet.
+Example: <em>-u1000,69</em> to make the packets look like TFTP/UDP packets.</p>
+</dd>
 </dl>
 <p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p><code>od(1)</code>, <code>tcpdump(8)</code>, <code>pcap(3)</code>, <code>wireshark(1)</code>, <code>tshark(1)</code>, <code>dumpcap(1)</code>, <code>mergecap(1)</code>,
-<code>editcap(1)</code>, <code>strptime(3)</code>.</p>
+<p><code>od(1)</code>, <code>pcap(3)</code>, <code>wireshark(1)</code>, <code>tshark(1)</code>, <code>dumpcap(1)</code>, <code>mergecap(1)</code>,
+<code>editcap(1)</code>, <code>strptime(3)</code>, pcap-filter(7) or <code>tcpdump(8)</code> if it doesn't exist.</p>
 <p>
 </p>
 <hr />

@@ -2,10 +2,9 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>rawshark - The Wireshark Network Analyzer 1.5.0</title>
+<title>rawshark - The Wireshark Network Analyzer 1.8.0</title>
 <link rel="stylesheet" href="ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
@@ -137,8 +136,6 @@ fields might be displayed.</p>
 <dd>
 <p>Specify how the packet data should be dissected. The encapsulation is of the
 form <em>type</em><strong>:</strong><em>value</em>, where <em>type</em> is one of:</p>
-<p><strong>encap</strong>:<em>name</em> Packet data should be dissected using the libpcap data
-link type <em>name</em>, e.g. <strong>encap:EN10MB</strong> for Ethernet.</p>
 <p><strong>encap</strong>:<em>name</em> Packet data should be dissected using the libpcap data link
 type (DLT) <em>name</em>, e.g. <strong>encap:EN10MB</strong> for Ethernet. Names are converted
 using <code>pcap_datalink_name_to_val()</code>.</p>
@@ -446,7 +443,7 @@ This comes at the expense of significant extra memory usage.</p>
 <dt><strong><a name="wireshark_debug_scrub_memory" class="item">WIRESHARK_DEBUG_SCRUB_MEMORY</a></strong></dt>
 
 <dd>
-<p>If this environment variable is exported, the contents of per-packet and
+<p>If this environment variable is set, the contents of per-packet and
 per-file memory is initialized to 0xBADDCAFE when the memory is allocated
 and is reset to 0xDEADBEEF when the memory is freed.  This functionality is
 useful mainly to developers looking for bugs in the way memory is handled.</p>
@@ -504,7 +501,7 @@ with a protocol dissector.</p>
 <dt><strong><a name="wireshark_ep_verify_pointers" class="item">WIRESHARK_EP_VERIFY_POINTERS</a></strong></dt>
 
 <dd>
-<p>This environment variable, if exported, causes certain uses of pointers to be
+<p>This environment variable, if set, causes certain uses of pointers to be
 audited to ensure they do not point to memory that is deallocated after each
 packet has been fully dissected.  This can be useful to developers writing or
 auditing code.</p>
@@ -512,18 +509,26 @@ auditing code.</p>
 <dt><strong><a name="wireshark_se_verify_pointers" class="item">WIRESHARK_SE_VERIFY_POINTERS</a></strong></dt>
 
 <dd>
-<p>This environment variable, if exported, causes certain uses of pointers to be
+<p>This environment variable, if set, causes certain uses of pointers to be
 audited to ensure they do not point to memory that is deallocated after when
 a capture file is closed.  This can be useful to developers writing or
 auditing code.</p>
+</dd>
+<dt><strong><a name="wireshark_abort_on_out_of_memory" class="item">WIRESHARK_ABORT_ON_OUT_OF_MEMORY</a></strong></dt>
+
+<dd>
+<p>This environment variable, if present, causes <code>abort(3)</code> to be called if certain
+out-of-memory conditions (which normally result in an exception and an
+explanatory error message) are experienced.  This can be useful to developers
+debugging out-of-memory conditions.</p>
 </dd>
 </dl>
 <p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p>wireshark-filter(4), <code>wireshark(1)</code>, <code>tshark(1)</code>, <code>editcap(1)</code>, <code>tcpdump(8)</code>,
-<code>pcap(3)</code>, <code>dumpcap(1)</code>, text2pcap(1)</p>
+<p>wireshark-filter(4), <code>wireshark(1)</code>, <code>tshark(1)</code>, <code>editcap(1)</code>, <code>pcap(3)</code>, <code>dumpcap(1)</code>,
+text2pcap(1), pcap-filter(7) or <code>tcpdump(8)</code> if it doesn't exist.</p>
 <p>
 </p>
 <hr />

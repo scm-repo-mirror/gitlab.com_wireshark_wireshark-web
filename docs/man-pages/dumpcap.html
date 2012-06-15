@@ -2,10 +2,9 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>dumpcap - The Wireshark Network Analyzer 1.5.0</title>
+<title>dumpcap - The Wireshark Network Analyzer 1.8.0</title>
 <link rel="stylesheet" href="ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
@@ -54,9 +53,10 @@
 [&nbsp;<strong>-i</strong>&nbsp;&lt;capture&nbsp;interface&gt;|-&nbsp;]
 [&nbsp;<strong>-I</strong>&nbsp;]
 [&nbsp;<strong>-L</strong>&nbsp;]
-[&nbsp;<strong>-n</strong>&nbsp;]
 [&nbsp;<strong>-M</strong>&nbsp;]
+[&nbsp;<strong>-n</strong>&nbsp;]
 [&nbsp;<strong>-p</strong>&nbsp;]
+[&nbsp;<strong>-P</strong>&nbsp;]
 [&nbsp;<strong>-q</strong>&nbsp;]
 [&nbsp;<strong>-s</strong>&nbsp;&lt;capture&nbsp;snaplen&gt;&nbsp;]
 [&nbsp;<strong>-S</strong>&nbsp;]
@@ -69,10 +69,9 @@
 <h1><a name="description">DESCRIPTION</a></h1>
 <p><strong>Dumpcap</strong> is a network traffic dump tool.  It lets you capture packet
 data from a live network and write the packets to a file.  <strong>Dumpcap</strong>'s
-native capture file format is <strong>libpcap</strong> format, which is also the format
-used by <strong>Wireshark</strong>, <strong>tcpdump</strong> and various other tools.
-When the <strong>-n</strong> option is specified, the output file is written in the
-new <strong>pcapng</strong> format.</p>
+default capture file format is <strong>pcap-ng</strong> format.
+When the <strong>-P</strong> option is specified, the output file is written in the
+<strong>libpcap</strong> format.</p>
 <p>Without any options set it will
 use the pcap library to capture traffic from the first available network
 interface and writes the received raw packet data, along with the packets'
@@ -148,6 +147,12 @@ capture buffer size to a lower value or raise it to a higher value.</p>
 <p>This is available on UNIX systems with libpcap 1.0.0 or later and on
 Windows.  It is not available on UNIX systems with earlier versions of
 libpcap.</p>
+<p>This option can occur multiple times. If used before the first
+occurrence of the <strong>-i</strong> option, it sets the default capture buffer size.
+If used after an <strong>-i</strong> option, it sets the capture buffer size for
+the interface specified by the last <strong>-i</strong> option occurring before
+this option. If the capture buffer size is not set specifically,
+the default capture buffer size is used if provided.</p>
 </dd>
 <dt><strong><a name="c_capture_packet_count" class="item">-c  &lt;capture packet count&gt;</a></strong></dt>
 
@@ -186,6 +191,12 @@ any interfaces.</p>
 <p>Set the capture filter expression.</p>
 <p>The entire filter expression must be specified as a single argument (which means
 that if it contains spaces, it must be quoted).</p>
+<p>This option can occur multiple times. If used before the first
+occurrence of the <strong>-i</strong> option, it sets the default capture filter expression.
+If used after an <strong>-i</strong> option, it sets the capture filter expression for
+the interface specified by the last <strong>-i</strong> option occurring before
+this option. If the capture filter expression is not set specifically,
+the default capture filter expression is used if provided.</p>
 </dd>
 <dt><strong><a name="h" class="item">-h</a></strong></dt>
 
@@ -210,6 +221,8 @@ there are no non-loopback interfaces. If there are no interfaces at all,
 <p>Pipe names should be either the name of a FIFO (named pipe) or ``-'' to
 read data from the standard input.  Data read from pipes must be in
 standard libpcap format.</p>
+<p>This option can occur multiple times. When capturing from multiple
+interfaces, the capture file will be saved in pcap-ng format.</p>
 <p>Note: the Win32 version of <strong>Dumpcap</strong> doesn't support capturing from
 pipes or stdin!</p>
 </dd>
@@ -224,6 +237,11 @@ any wireless networks with that adapter.  This could prevent accessing
 files on a network server, or resolving host names or network addresses,
 if you are capturing in monitor mode and are not connected to another
 network with another adapter.</p>
+<p>This option can occur multiple times. If used before the first
+occurrence of the <strong>-i</strong> option, it enables the monitor mode for all interfaces.
+If used after an <strong>-i</strong> option, it enables the monitor mode for
+the interface specified by the last <strong>-i</strong> option occurring before
+this option.</p>
 </dd>
 <dt><strong><a name="l" class="item">-L</a></strong></dt>
 
@@ -234,15 +252,14 @@ link types can be used for the <strong>-y</strong> option.</p>
 <dt><strong><a name="m" class="item">-M</a></strong></dt>
 
 <dd>
-<p>When used with <strong>-D</strong>, <strong>-L</strong> and <strong>-S</strong>, print machine-readable output.
+<p>When used with <strong>-D</strong>, <strong>-L</strong> or <strong>-S</strong>, print machine-readable output.
 The machine-readable output is intended to be read by <strong>Wireshark</strong> and
 <strong>TShark</strong>; its format is subject to change from release to release.</p>
 </dd>
 <dt><strong><a name="n" class="item">-n</a></strong></dt>
 
 <dd>
-<p>Write the output file in the pcap-ng format instead of the default pcap
-format.</p>
+<p>Save files as pcap-ng. This is the default.</p>
 </dd>
 <dt><strong><a name="p" class="item">-p</a></strong></dt>
 
@@ -253,6 +270,19 @@ interface might be in promiscuous mode for some other reason; hence,
 traffic sent to or from the machine on which <strong>Dumpcap</strong> is running,
 broadcast traffic, and multicast traffic to addresses received by that
 machine.</p>
+<p>This option can occur multiple times. If used before the first
+occurrence of the <strong>-i</strong> option, no interface will be put into the
+promiscuous mode.
+If used after an <strong>-i</strong> option, the interface specified by the last <strong>-i</strong>
+option occurring before this option will not be put into the
+promiscuous mode.</p>
+</dd>
+<dt><strong><a name="p" class="item">-P</a></strong></dt>
+
+<dd>
+<p>Save files as pcap instead of the default pcap-ng. In situations that require
+pcap-ng, such as capturing from multiple interfaces, this option will be
+overridden.</p>
 </dd>
 <dt><strong><a name="q" class="item">-q</a></strong></dt>
 
@@ -273,6 +303,12 @@ have to explicitly set it to use it).</p>
 No more than <em>snaplen</em> bytes of each network packet will be read into
 memory, or saved to disk.  A value of 0 specifies a snapshot length of
 65535, so that the full packet is captured; this is the default.</p>
+<p>This option can occur multiple times. If used before the first
+occurrence of the <strong>-i</strong> option, it sets the default snapshot length.
+If used after an <strong>-i</strong> option, it sets the snapshot length for
+the interface specified by the last <strong>-i</strong> option occurring before
+this option. If the snapshot length is not set specifically,
+the default snapshot length is used if provided.</p>
 </dd>
 <dt><strong><a name="s" class="item">-S</a></strong></dt>
 
@@ -295,20 +331,26 @@ memory, or saved to disk.  A value of 0 specifies a snapshot length of
 <dd>
 <p>Set the data link type to use while capturing packets.  The values
 reported by <strong>-L</strong> are the values that can be used.</p>
+<p>This option can occur multiple times. If used before the first
+occurrence of the <strong>-i</strong> option, it sets the default capture link type.
+If used after an <strong>-i</strong> option, it sets the capture link type for
+the interface specified by the last <strong>-i</strong> option occurring before
+this option. If the capture link type is not set specifically,
+the default capture link type is used if provided.</p>
 </dd>
 </dl>
 <p>
 </p>
 <hr />
 <h1><a name="capture_filter_syntax">CAPTURE FILTER SYNTAX</a></h1>
-<p>See the manual page of pcap-filter(4) or, if that doesn't exist, <code>tcpdump(8)</code>,
+<p>See the manual page of pcap-filter(7) or, if that doesn't exist, <code>tcpdump(8)</code>,
 or, if that doesn't exist, <a href="http://wiki.wireshark.org/CaptureFilters">http://wiki.wireshark.org/CaptureFilters</a>.</p>
 <p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p><code>wireshark(1)</code>, <code>tshark(1)</code>, <code>editcap(1)</code>, <code>mergecap(1)</code>, <code>capinfos(1)</code>, pcap-filter(4),
-<code>tcpdump(8)</code>, <code>pcap(3)</code></p>
+<p><code>wireshark(1)</code>, <code>tshark(1)</code>, <code>editcap(1)</code>, <code>mergecap(1)</code>, <code>capinfos(1)</code>, <code>pcap(3)</code>,
+pcap-filter(7) or <code>tcpdump(8)</code> if it doesn't exist.</p>
 <p>
 </p>
 <hr />

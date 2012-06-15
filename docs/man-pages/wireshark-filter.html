@@ -2,10 +2,9 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>wireshark-filter - The Wireshark Network Analyzer 1.5.0</title>
+<title>wireshark-filter - The Wireshark Network Analyzer 1.8.0</title>
 <link rel="stylesheet" href="ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<link rev="made" href="mailto:gerald@crunch.cace.local" />
 </head>
 
 <body>
@@ -151,16 +150,26 @@ comparisons. For example:</p>
 <h2><a name="protocol_field_types">Protocol field types</a></h2>
 <p>Each protocol field is typed. The types are:</p>
 <pre>
-    Unsigned integer (8-bit, 16-bit, 24-bit, or 32-bit)
-    Signed integer (8-bit, 16-bit, 24-bit, or 32-bit)
+    ASN.1 object identifier
     Boolean
-    Ethernet address (6 bytes)
-    Byte array
+    Character string
+    Compiled Perl-Compatible Regular Expression (GRegex) object
+    Date and time
+    Ethernet or other MAC address
+    EUI64 address
+    Floating point (double-precision)
+    Floating point (single-precision)
+    Frame number
+    Globally Unique Identifier
     IPv4 address
     IPv6 address
     IPX network number
-    Text string
-    Double-precision floating point number</pre>
+    Label
+    Protocol
+    Sequence of bytes
+    Signed integer, 1, 2, 3, 4, or 8 bytes
+    Time offset
+    Unsigned integer, 1, 2, 3, 4, or 8 bytes</pre>
 <p>An integer may be expressed in decimal, octal, or hexadecimal notation. 
 The following three display filters are equivalent:</p>
 <pre>
@@ -265,7 +274,17 @@ Here's how to check the last four bytes of a frame:</p>
 <p>or</p>
 <pre>
     frame[-4:] == 0.1.2.3</pre>
-<p>You can concatenate slices using the comma operator:</p>
+<p>A slice is alwasy compared against either a string or a byte sequence.
+As a special case, when the slice is only 1 byte wide, you can compare
+it against a hex integer that 0xff or less (which means it fits inside
+one byte). This is not allowed for byte sequences greater than one byte,
+because then one would need to specify the endianness of the multi-byte
+integer. Also, this is not allowed for decimal numbers, since they
+would be confused with hex numbers that are already allowed as
+byte strings. Neverthelss, single-byte hex integers can be convienent:</p>
+<pre>
+    frame[4] == 0xff</pre>
+<p>Slices can be combined. You can concatenate them using the comma operator:</p>
 <pre>
     ftp[1,3-5,9:] == 01:03:04:05:09:0a:0b</pre>
 <p>This concatenates offset 1, offsets 3-5, and offset 9 to the end of the ftp
@@ -403,14 +422,15 @@ The latest version of <strong>Wireshark</strong> can be found at
 <p>Regular expressions in the &quot;matches&quot; operator are provided with <strong>libpcre</strong>,
 the Perl-Compatible Regular Expressions library: see <strong><a href="http://www.pcre.org/">http://www.pcre.org/</a></strong>.</p>
 <p>This manpage does not describe the capture filter syntax, which is
-different. See the manual page of pcap-filter(4) or, if that doesn't exist,
+different. See the manual page of pcap-filter(7) or, if that doesn't exist,
 <code>tcpdump(8)</code>, or, if that doesn't exist, <a href="http://wiki.wireshark.org/CaptureFilters">http://wiki.wireshark.org/CaptureFilters</a>
 for a description of capture filters.</p>
 <p>
 </p>
 <hr />
 <h1><a name="see_also">SEE ALSO</a></h1>
-<p><code>wireshark(1)</code>, <code>tshark(1)</code>, <code>editcap(1)</code>, pcap-filter(4), <code>tcpdump(8)</code>, <code>pcap(3)</code></p>
+<p><code>wireshark(1)</code>, <code>tshark(1)</code>, <code>editcap(1)</code>, <code>pcap(3)</code>, pcap-filter(7) or <code>tcpdump(8)</code> if it
+doesn't exist.</p>
 <p>
 </p>
 <hr />
