@@ -11,7 +11,7 @@
 <h1>Display Filter Reference: openSAFETY</h1>
 
 <div><b>Protocol field name:</b> opensafety</div>
-<div><b>Versions:</b> 1.6.0 to 1.6.8</div>
+<div><b>Versions:</b> 1.6.0 to 1.8.0</div>
 
 <p>
 <href name="Back to Display Filter Reference" url="../">
@@ -30,329 +30,357 @@
   <td>opensafety.crc.data</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>CRC</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.crc.type</td>
   <td>Unsigned integer, 1 byte</td>
   <td>CRC Type</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.crc.valid</td>
   <td>Boolean</td>
   <td>Is Valid</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.data</td>
   <td>Sequence of bytes</td>
   <td>Data</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.length</td>
   <td>Unsigned integer, 1 byte</td>
   <td>Length</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
+</tr>
+
+<tr>
+  <td>opensafety.msg.direction</td>
+  <td>Boolean</td>
+  <td>Direction</td>
+  <td>1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.msg.id</td>
   <td>Unsigned integer, 1 byte</td>
   <td>Message</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
+</tr>
+
+<tr>
+  <td>opensafety.msg.network</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>Safety Domain</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>opensafety.msg.node</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>Safety Node</td>
+  <td>1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.msg.receiver</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>Receiver</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.msg.sender</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>Sender</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.msg.type</td>
-  <td>Boolean</td>
+  <td>Unsigned integer, 2 bytes</td>
   <td>Type</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.scm_udid</td>
   <td>Character string</td>
   <td>SCM UDID Configured</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
+</tr>
+
+<tr>
+  <td>opensafety.scm_udid_auto</td>
+  <td>Character string</td>
+  <td>SCM UDID Auto Detect</td>
+  <td>1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.scm_udid_valid</td>
   <td>Boolean</td>
   <td>SCM UDID Valid</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.snmt.error_code</td>
   <td>Unsigned integer, 1 byte</td>
   <td>Error Code</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.snmt.error_group</td>
   <td>Unsigned integer, 1 byte</td>
   <td>Error Group</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.snmt.master</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>SNMT Master</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.snmt.scm</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>SCM</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.snmt.service_id</td>
   <td>Unsigned integer, 1 byte</td>
   <td>Extended Service ID</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.snmt.slave</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>SNMT Slave</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.snmt.timestamp</td>
   <td>Sequence of bytes</td>
   <td>Parameter Timestamp</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.snmt.tool_id</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>Tool ID</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.snmt.udid</td>
   <td>Ethernet or other MAC address</td>
   <td>UDID for SN</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.spdo.connection_valid</td>
   <td>Boolean</td>
   <td>Connection Valid Bit</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.spdo.payload</td>
   <td>Sequence of bytes</td>
   <td>SPDO Payload</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.spdo.producer</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>Producer</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.spdo.time.producer</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>Internal Time Producer</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.spdo.time.request_counter</td>
   <td>Unsigned integer, 1 byte</td>
   <td>Time Request Counter</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.spdo.time.request_from</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>Time Request from</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.spdo.time.request_to</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>Time Request by</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.spdo.time.sn</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>Internal Time SN</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.abortcode</td>
   <td>Unsigned integer, 4 bytes</td>
   <td>Abort Code</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.client</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>SSDO Client</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.inhibittime</td>
   <td>Unsigned integer, 4 bytes</td>
   <td>Inhibit Time</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.master</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>SSDO Server</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.payload</td>
   <td>Sequence of bytes</td>
   <td>SOD Payload</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.payloadsize</td>
   <td>Unsigned integer, 4 bytes</td>
   <td>SOD Payload Size</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.sacmd</td>
   <td>Unsigned integer, 1 byte</td>
   <td>SOD Access Command</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.sacmd.abort_transfer</td>
   <td>Boolean</td>
   <td>Abort Transfer</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.sacmd.access</td>
   <td>Boolean</td>
   <td>Access Type</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.sacmd.block_transfer</td>
   <td>Boolean</td>
   <td>Block Transfer</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.sacmd.end_segment</td>
   <td>Boolean</td>
   <td>End Segment</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.sacmd.initiate</td>
   <td>Boolean</td>
   <td>Initiate Transfer</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.sacmd.reserved</td>
   <td>Boolean</td>
   <td>Reserved</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.sacmd.segmentation</td>
   <td>Boolean</td>
   <td>Segmentation</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.sacmd.toggle</td>
   <td>Boolean</td>
   <td>Toggle Bit</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.sano</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>SOD Access Request Number</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.segmentsize</td>
   <td>Unsigned integer, 4 bytes</td>
   <td>SOD Segment Size</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.sod_index</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>SOD Index</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>opensafety.ssdo.sod_subindex</td>
   <td>Unsigned integer, 1 byte</td>
   <td>SOD Sub Index</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 </table>

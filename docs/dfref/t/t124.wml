@@ -1,0 +1,1442 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: GENERIC-CONFERENCE-CONTROL T.124">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: GENERIC-CONFERENCE-CONTROL T.124</h1>
+
+<div><b>Protocol field name:</b> t124</div>
+<div><b>Versions:</b> 1.8.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>t124.admitted</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>admitted</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.aggregatedChannel</td>
+  <td>Label</td>
+  <td>aggregatedChannel</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.anonymous</td>
+  <td>Label</td>
+  <td>anonymous</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.anonymous_only</td>
+  <td>Label</td>
+  <td>anonymous-only</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.assigned</td>
+  <td>Label</td>
+  <td>assigned</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.asymmetryIndicator</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>asymmetryIndicator</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.atm</td>
+  <td>Boolean</td>
+  <td>atm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.attachUserConfirm</td>
+  <td>Label</td>
+  <td>attachUserConfirm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.attachUserRequest</td>
+  <td>Label</td>
+  <td>attachUserRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.audiographic</td>
+  <td>Boolean</td>
+  <td>audiographic</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.audiovisual</td>
+  <td>Boolean</td>
+  <td>audiovisual</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.begin</td>
+  <td>Boolean</td>
+  <td>begin</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.calledNode</td>
+  <td>Label</td>
+  <td>calledNode</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.callerIdentifier</td>
+  <td>Character string</td>
+  <td>callerIdentifier</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.callingNode</td>
+  <td>Label</td>
+  <td>callingNode</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.challengeData</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>challengeData</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.ChallengeItem</td>
+  <td>Label</td>
+  <td>ChallengeItem</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.challengeRequest</td>
+  <td>Label</td>
+  <td>challengeRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.challengeRequestResponse</td>
+  <td>Label</td>
+  <td>challengeRequestResponse</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.challengeResponse</td>
+  <td>Label</td>
+  <td>challengeResponse</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.challengeSet</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>challengeSet</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.challengeTag</td>
+  <td>Signed integer, 4 bytes</td>
+  <td>challengeTag</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.channelAdmitIndication</td>
+  <td>Label</td>
+  <td>channelAdmitIndication</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.channelAdmitRequest</td>
+  <td>Label</td>
+  <td>channelAdmitRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.ChannelAttributes</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>ChannelAttributes</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.channelConveneConfirm</td>
+  <td>Label</td>
+  <td>channelConveneConfirm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.channelConveneRequest</td>
+  <td>Label</td>
+  <td>channelConveneRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.channelDisbandIndication</td>
+  <td>Label</td>
+  <td>channelDisbandIndication</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.channelDisbandRequest</td>
+  <td>Label</td>
+  <td>channelDisbandRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.channelExpelIndication</td>
+  <td>Label</td>
+  <td>channelExpelIndication</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.channelExpelRequest</td>
+  <td>Label</td>
+  <td>channelExpelRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.channelId</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>channelId</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.channelIds</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>channelIds</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.channelJoinConfirm</td>
+  <td>Label</td>
+  <td>channelJoinConfirm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.channelJoinRequest</td>
+  <td>Label</td>
+  <td>channelJoinRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.channelLeaveRequest</td>
+  <td>Label</td>
+  <td>channelLeaveRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conductedPrivileges</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>conductedPrivileges</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conductibleConference</td>
+  <td>Boolean</td>
+  <td>conductibleConference</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conductorPrivileges</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>conductorPrivileges</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceCreateRequest</td>
+  <td>Label</td>
+  <td>conferenceCreateRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceCreateResponse</td>
+  <td>Label</td>
+  <td>conferenceCreateResponse</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceDescription</td>
+  <td>Character string</td>
+  <td>conferenceDescription</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.ConferenceDescriptor</td>
+  <td>Label</td>
+  <td>ConferenceDescriptor</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceInviteRequest</td>
+  <td>Label</td>
+  <td>conferenceInviteRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceInviteResponse</td>
+  <td>Label</td>
+  <td>conferenceInviteResponse</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceJoinRequest</td>
+  <td>Label</td>
+  <td>conferenceJoinRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceJoinResponse</td>
+  <td>Label</td>
+  <td>conferenceJoinResponse</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceList</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>conferenceList</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceMode</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>conferenceMode</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceName</td>
+  <td>Label</td>
+  <td>conferenceName</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceNameAlias</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>conferenceNameAlias</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceNameModifier</td>
+  <td>Character string</td>
+  <td>conferenceNameModifier</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferencePriority</td>
+  <td>Label</td>
+  <td>conferencePriority</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceQueryRequest</td>
+  <td>Label</td>
+  <td>conferenceQueryRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conferenceQueryResponse</td>
+  <td>Label</td>
+  <td>conferenceQueryResponse</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.ConnectData</td>
+  <td>Label</td>
+  <td>ConnectData</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.connectGCCPDU</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>connectGCCPDU</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.connectPDU</td>
+  <td>Sequence of bytes</td>
+  <td>connectPDU</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.convenerPassword</td>
+  <td>Label</td>
+  <td>convenerPassword</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conventional</td>
+  <td>Label</td>
+  <td>conventional</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conventional_control</td>
+  <td>Label</td>
+  <td>conventional-control</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.conventional_only</td>
+  <td>Label</td>
+  <td>conventional-only</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.counted</td>
+  <td>Label</td>
+  <td>counted</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.counted_only</td>
+  <td>Label</td>
+  <td>counted-only</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.data</td>
+  <td>Sequence of bytes</td>
+  <td>data</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.dataPriority</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>dataPriority</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.defaultConferenceFlag</td>
+  <td>Boolean</td>
+  <td>defaultConferenceFlag</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.detachUserIds</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>detachUserIds</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.detachUserIndication</td>
+  <td>Label</td>
+  <td>detachUserIndication</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.detachUserRequest</td>
+  <td>Label</td>
+  <td>detachUserRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.diagnostic</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>diagnostic</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.digital_1152k</td>
+  <td>Boolean</td>
+  <td>digital-1152k</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.digital_128k</td>
+  <td>Boolean</td>
+  <td>digital-128k</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.digital_1472k</td>
+  <td>Boolean</td>
+  <td>digital-1472k</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.digital_1536k</td>
+  <td>Boolean</td>
+  <td>digital-1536k</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.digital_1920k</td>
+  <td>Boolean</td>
+  <td>digital-1920k</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.digital_192k</td>
+  <td>Boolean</td>
+  <td>digital-192k</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.digital_256k</td>
+  <td>Boolean</td>
+  <td>digital-256k</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.digital_320k</td>
+  <td>Boolean</td>
+  <td>digital-320k</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.digital_384k</td>
+  <td>Boolean</td>
+  <td>digital-384k</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.digital_512k</td>
+  <td>Boolean</td>
+  <td>digital-512k</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.digital_56k</td>
+  <td>Boolean</td>
+  <td>digital-56k</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.digital_64k</td>
+  <td>Boolean</td>
+  <td>digital-64k</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.digital_768k</td>
+  <td>Boolean</td>
+  <td>digital-768k</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.disconnectProviderUltimatum</td>
+  <td>Label</td>
+  <td>disconnectProviderUltimatum</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.DomainMCSPDU</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>DomainMCSPDU</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.end</td>
+  <td>Boolean</td>
+  <td>end</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.erectDomainRequest</td>
+  <td>Label</td>
+  <td>erectDomainRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.extraDialling</td>
+  <td>Character string</td>
+  <td>extraDialling</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.frame_mode</td>
+  <td>Boolean</td>
+  <td>frame-mode</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.given</td>
+  <td>Label</td>
+  <td>given</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.giving</td>
+  <td>Label</td>
+  <td>giving</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.grabbed</td>
+  <td>Label</td>
+  <td>grabbed</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.grabber</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>grabber</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.h221NonStandard</td>
+  <td>Sequence of bytes</td>
+  <td>h221NonStandard</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.heightLimit</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>heightLimit</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.highLayerCompatibility</td>
+  <td>Label</td>
+  <td>highLayerCompatibility</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.inhibited</td>
+  <td>Label</td>
+  <td>inhibited</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.inhibitors</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>inhibitors</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.initialOctets</td>
+  <td>Sequence of bytes</td>
+  <td>initialOctets</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.initiator</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>initiator</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.internationalNumber</td>
+  <td>Character string</td>
+  <td>internationalNumber</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.joined</td>
+  <td>Boolean</td>
+  <td>joined</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.key</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>key</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.listedConference</td>
+  <td>Boolean</td>
+  <td>listedConference</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.lockedConference</td>
+  <td>Boolean</td>
+  <td>lockedConference</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.manager</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>manager</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.mergeChannels</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>mergeChannels</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.mergeChannelsConfirm</td>
+  <td>Label</td>
+  <td>mergeChannelsConfirm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.mergeChannelsRequest</td>
+  <td>Label</td>
+  <td>mergeChannelsRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.mergeTokens</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>mergeTokens</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.mergeTokensConfirm</td>
+  <td>Label</td>
+  <td>mergeTokensConfirm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.mergeTokensRequest</td>
+  <td>Label</td>
+  <td>mergeTokensRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.multimedia</td>
+  <td>Boolean</td>
+  <td>multimedia</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.networkAddress</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>networkAddress</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.NetworkAddress_item</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>NetworkAddress item</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.nodeCategory</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>nodeCategory</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.nodeID</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>nodeID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.nodeType</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>nodeType</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.non_standard_mode</td>
+  <td>Label</td>
+  <td>non-standard-mode</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.nonConductedPrivileges</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>nonConductedPrivileges</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.nonStandard</td>
+  <td>Label</td>
+  <td>nonStandard</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.nonStandardAlgorithm</td>
+  <td>Label</td>
+  <td>nonStandardAlgorithm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.nonStandardCategory</td>
+  <td>Label</td>
+  <td>nonStandardCategory</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.nonStandardScheme</td>
+  <td>Label</td>
+  <td>nonStandardScheme</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.noUnlistedConferenceFlag</td>
+  <td>Boolean</td>
+  <td>noUnlistedConferenceFlag</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.nsapAddress</td>
+  <td>Sequence of bytes</td>
+  <td>nsapAddress</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.numeric</td>
+  <td>Character string</td>
+  <td>numeric</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.object</td>
+  <td>ASN.1 object identifier</td>
+  <td>object</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.packet_mode</td>
+  <td>Boolean</td>
+  <td>packet-mode</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.password</td>
+  <td>Label</td>
+  <td>password</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.passwordInTheClear</td>
+  <td>Label</td>
+  <td>passwordInTheClear</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.passwordInTheClearRequired</td>
+  <td>Boolean</td>
+  <td>passwordInTheClearRequired</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.passwordString</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>passwordString</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.plumbDomainIndication</td>
+  <td>Label</td>
+  <td>plumbDomainIndication</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.priority</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>priority</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.private</td>
+  <td>Label</td>
+  <td>private</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.Privilege</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Privilege</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.purgeChannelIds</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>purgeChannelIds</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.purgeChannelsIndication</td>
+  <td>Label</td>
+  <td>purgeChannelsIndication</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.purgeTokenIds</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>purgeTokenIds</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.purgeTokensIndication</td>
+  <td>Label</td>
+  <td>purgeTokensIndication</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.reason</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>reason</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.recipient</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>recipient</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.rejectMCSPDUUltimatum</td>
+  <td>Label</td>
+  <td>rejectMCSPDUUltimatum</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.requested</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>requested</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.responseAlgorithm</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>responseAlgorithm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.responseData</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>responseData</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.responseItem</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>responseItem</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.result</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>result</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.scheme</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>scheme</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.segmentation</td>
+  <td>Sequence of bytes</td>
+  <td>segmentation</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.sendDataIndication</td>
+  <td>Label</td>
+  <td>sendDataIndication</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.sendDataRequest</td>
+  <td>Label</td>
+  <td>sendDataRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.speech</td>
+  <td>Boolean</td>
+  <td>speech</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.static</td>
+  <td>Label</td>
+  <td>static</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.subAddress</td>
+  <td>Character string</td>
+  <td>subAddress</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.subHeight</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>subHeight</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.subInterval</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>subInterval</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.t124Identifier</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>t124Identifier</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tag</td>
+  <td>Signed integer, 4 bytes</td>
+  <td>tag</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.telephony3kHz</td>
+  <td>Boolean</td>
+  <td>telephony3kHz</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.telephony7kHz</td>
+  <td>Boolean</td>
+  <td>telephony7kHz</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.terminationMethod</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>terminationMethod</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.text</td>
+  <td>Character string</td>
+  <td>text</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.TokenAttributes</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>TokenAttributes</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenGiveConfirm</td>
+  <td>Label</td>
+  <td>tokenGiveConfirm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenGiveIndication</td>
+  <td>Label</td>
+  <td>tokenGiveIndication</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenGiveRequest</td>
+  <td>Label</td>
+  <td>tokenGiveRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenGiveResponse</td>
+  <td>Label</td>
+  <td>tokenGiveResponse</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenGrabConfirm</td>
+  <td>Label</td>
+  <td>tokenGrabConfirm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenGrabRequest</td>
+  <td>Label</td>
+  <td>tokenGrabRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenId</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>tokenId</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenInhibitConfirm</td>
+  <td>Label</td>
+  <td>tokenInhibitConfirm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenInhibitRequest</td>
+  <td>Label</td>
+  <td>tokenInhibitRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenPleaseIndication</td>
+  <td>Label</td>
+  <td>tokenPleaseIndication</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenPleaseRequest</td>
+  <td>Label</td>
+  <td>tokenPleaseRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenReleaseConfirm</td>
+  <td>Label</td>
+  <td>tokenReleaseConfirm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenReleaseRequest</td>
+  <td>Label</td>
+  <td>tokenReleaseRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenStatus</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>tokenStatus</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenTestConfirm</td>
+  <td>Label</td>
+  <td>tokenTestConfirm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.tokenTestRequest</td>
+  <td>Label</td>
+  <td>tokenTestRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.topNodeID</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>topNodeID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.transferModes</td>
+  <td>Label</td>
+  <td>transferModes</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.transportConnection</td>
+  <td>Label</td>
+  <td>transportConnection</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.transportSelector</td>
+  <td>Sequence of bytes</td>
+  <td>transportSelector</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.ungivable</td>
+  <td>Label</td>
+  <td>ungivable</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.unicodeText</td>
+  <td>Character string</td>
+  <td>unicodeText</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.uniformSendDataIndication</td>
+  <td>Label</td>
+  <td>uniformSendDataIndication</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.uniformSendDataRequest</td>
+  <td>Label</td>
+  <td>uniformSendDataRequest</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.unknown</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>unknown</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.unrestricted_mode</td>
+  <td>Label</td>
+  <td>unrestricted-mode</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.userData</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>userData</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.UserData_item</td>
+  <td>Label</td>
+  <td>UserData item</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.userId</td>
+  <td>Label</td>
+  <td>userId</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.userIds</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>userIds</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.value</td>
+  <td>Sequence of bytes</td>
+  <td>value</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.videoconference</td>
+  <td>Boolean</td>
+  <td>videoconference</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.videotelephony</td>
+  <td>Boolean</td>
+  <td>videotelephony</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.voice_band</td>
+  <td>Boolean</td>
+  <td>voice-band</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>t124.waitForInvitationFlag</td>
+  <td>Boolean</td>
+  <td>waitForInvitationFlag</td>
+  <td>1.8.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

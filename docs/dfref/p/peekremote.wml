@@ -1,0 +1,91 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: AiroPeek/OmniPeek encapsulated IEEE 802.11">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: AiroPeek/OmniPeek encapsulated IEEE 802.11</h1>
+
+<div><b>Protocol field name:</b> peekremote</div>
+<div><b>Versions:</b> 1.8.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>peekremote.channel</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Channel</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>peekremote.timestamp</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Timestamp?</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>peekremote.unknown1</td>
+  <td>Sequence of bytes</td>
+  <td>Unknown1</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>peekremote.unknown2</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>caplength1</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>peekremote.unknown3</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>caplength2</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>peekremote.unknown4</td>
+  <td>Sequence of bytes</td>
+  <td>Unknown4</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>peekremote.unknown5</td>
+  <td>Sequence of bytes</td>
+  <td>Unknown5</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>peekremote.unknown6</td>
+  <td>Sequence of bytes</td>
+  <td>Unknown6</td>
+  <td>1.8.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

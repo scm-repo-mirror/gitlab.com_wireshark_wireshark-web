@@ -1,0 +1,126 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: ECP Protocol">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: ECP Protocol</h1>
+
+<div><b>Protocol field name:</b> ecp</div>
+<div><b>Versions:</b> 1.8.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>ecp.mode</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>mode</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>ecp.seq</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>sequence number</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>ecp.subtype</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>subtype</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>ecp.vdp.format</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>VSI filter info format</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>ecp.vdp.instanceid</td>
+  <td>Sequence of bytes</td>
+  <td>VSI Instance ID version</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>ecp.vdp.mac</td>
+  <td>Ethernet or other MAC address</td>
+  <td>VSI Mac Address</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>ecp.vdp.mgrid</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Manager ID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>ecp.vdp.mode</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>mode</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>ecp.vdp.oui</td>
+  <td>Unsigned integer, 3 bytes</td>
+  <td>Organization Unique Code</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>ecp.vdp.response</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>response</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>ecp.vdp.vlan</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>VSI VLAN ID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>ecp.vdp.vsitypeid</td>
+  <td>Unsigned integer, 3 bytes</td>
+  <td>VSI type ID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>ecp.vdp.vsitypeidversion</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>VSI type ID version</td>
+  <td>1.8.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

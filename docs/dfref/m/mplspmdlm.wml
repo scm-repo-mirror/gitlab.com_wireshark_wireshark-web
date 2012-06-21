@@ -1,0 +1,329 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: MPLS Direct Loss Measurement (DLM)">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: MPLS Direct Loss Measurement (DLM)</h1>
+
+<div><b>Protocol field name:</b> mplspmdlm</div>
+<div><b>Versions:</b> 1.8.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>mpls.pm.counter1</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Counter 1</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.counter2</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Counter 2</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.counter3</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Counter 3</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.counter4</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Counter 4</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.ctrl.code</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Control Code</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.dflags</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>DFlags</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.dflags.b</td>
+  <td>Boolean</td>
+  <td>Octet/Byte count indicator (B)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.dflags.res</td>
+  <td>Boolean</td>
+  <td>Reserved</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.dflags.x</td>
+  <td>Boolean</td>
+  <td>Extended counter format indicator (X)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.ds</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Differentiated Services Codepoint</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.flags</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Flags</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.flags.r</td>
+  <td>Boolean</td>
+  <td>Response indicator (R)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.flags.res</td>
+  <td>Boolean</td>
+  <td>Reserved</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.flags.t</td>
+  <td>Boolean</td>
+  <td>Traffic-class-specific measurement indicator (T)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.length</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>Message Length</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.origin.timestamp.ntp</td>
+  <td>Time offset</td>
+  <td>Origin Timestamp</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.origin.timestamp.null</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Origin Timestamp</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.origin.timestamp.ptp</td>
+  <td>Time offset</td>
+  <td>Origin Timestamp</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.origin.timestamp.seq</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Origin Timestamp</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.origin.timestamp.unk</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Origin Timestamp (Unknown Type)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.otf</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Origin Timestamp Format (OTF)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.qtf</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Querier timestamp format (QTF)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.rptf</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Responder's preferred timestamp format (RPTF)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.rtf</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Responder timestamp format (RTF)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.session.id</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Session Identifier</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp1.ntp</td>
+  <td>Time offset</td>
+  <td>Timestamp 1 (T1)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp1.null</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp 1 (T1)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp1.ptp</td>
+  <td>Time offset</td>
+  <td>Timestamp 1 (T1)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp1.seq</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp 1 (T1)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp1.unk</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp 1 (Unknown Type)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp2.null</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp 2</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp3.ntp</td>
+  <td>Time offset</td>
+  <td>Timestamp 3 (T1)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp3.null</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp 3</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp3.seq</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp 3 (T1)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp3.unk</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp 3 (Unknown Type)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp3_ptp</td>
+  <td>Time offset</td>
+  <td>Timestamp 3 (T1)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp4.ntp</td>
+  <td>Time offset</td>
+  <td>Timestamp 4 (T2)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp4.null</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp 4</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp4.ptp</td>
+  <td>Time offset</td>
+  <td>Timestamp 4 (T2)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp4.seq</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp 4 (T2)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.timestamp4.unk</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp 4 (Unknown Type)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpls.pm.version</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Version</td>
+  <td>1.8.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

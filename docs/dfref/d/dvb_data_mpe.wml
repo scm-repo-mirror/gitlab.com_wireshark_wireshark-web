@@ -1,0 +1,91 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: DVB-DATA MultiProtocol Encapsulation">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: DVB-DATA MultiProtocol Encapsulation</h1>
+
+<div><b>Protocol field name:</b> dvb_data_mpe</div>
+<div><b>Versions:</b> 1.8.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>dvb_data_mpe.addr_scrambling</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Address Scrambling Control</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>dvb_data_mpe.dst_mac</td>
+  <td>Sequence of bytes</td>
+  <td>Destination MAC address</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>dvb_data_mpe.last_sect_num</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Last Section Number</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>dvb_data_mpe.llc_snap_flag</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>LLC SNAP Flag</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>dvb_data_mpe.pload_scrambling</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Payload Scrambling Control</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>dvb_data_mpe.reserved</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Reserved</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>dvb_data_mpe.sect_num</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Section Number</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>mpeg_sect.cur_next_ind</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Current/Next Indicator</td>
+  <td>1.8.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

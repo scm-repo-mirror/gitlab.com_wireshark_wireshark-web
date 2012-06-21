@@ -1,0 +1,98 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: Bazaar Smart Protocol">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: Bazaar Smart Protocol</h1>
+
+<div><b>Protocol field name:</b> bzr</div>
+<div><b>Versions:</b> 1.8.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>bzr.bencode</td>
+  <td>Sequence of bytes</td>
+  <td>Bencode packet</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>bzr.bencode.data</td>
+  <td>Sequence of bytes</td>
+  <td>Bencode packet data</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>bzr.bencode.length</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Bencode packet length</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>bzr.bytes</td>
+  <td>Sequence of bytes</td>
+  <td>Prefixed bytes</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>bzr.bytes.data</td>
+  <td>Sequence of bytes</td>
+  <td>Prefixed bytes data</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>bzr.bytes.length</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Prefixed bytes length</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>bzr.kind</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Packet kind</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>bzr.protocol_version</td>
+  <td>Character string</td>
+  <td>Protocol version</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>bzr.result</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Result</td>
+  <td>1.8.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

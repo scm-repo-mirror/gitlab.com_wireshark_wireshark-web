@@ -1,0 +1,581 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: PPP Link Control Protocol">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: PPP Link Control Protocol</h1>
+
+<div><b>Protocol field name:</b> lcp</div>
+<div><b>Versions:</b> 1.0.0 to 1.8.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>lcp.data</td>
+  <td>Sequence of bytes</td>
+  <td>Data</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.magic_number</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Magic Number</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.message</td>
+  <td>Character string</td>
+  <td>Message</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.802_1_address</td>
+  <td>Ethernet or other MAC address</td>
+  <td>IEEE 802.1 Address</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.algorithm</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Algorithm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Async Control Character Map</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.ack</td>
+  <td>Boolean</td>
+  <td>ACK</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.bel</td>
+  <td>Boolean</td>
+  <td>BEL</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.bs</td>
+  <td>Boolean</td>
+  <td>BS</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.can</td>
+  <td>Boolean</td>
+  <td>CAN</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.cr</td>
+  <td>Boolean</td>
+  <td>CR</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.dc1</td>
+  <td>Boolean</td>
+  <td>DC1 (XON)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.dc2</td>
+  <td>Boolean</td>
+  <td>DC2</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.dc3</td>
+  <td>Boolean</td>
+  <td>DC3 (XOFF)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.dc4</td>
+  <td>Boolean</td>
+  <td>DC4</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.dle</td>
+  <td>Boolean</td>
+  <td>DLE</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.em</td>
+  <td>Boolean</td>
+  <td>EM</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.enq</td>
+  <td>Boolean</td>
+  <td>ENQ</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.eot</td>
+  <td>Boolean</td>
+  <td>EOT</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.esc</td>
+  <td>Boolean</td>
+  <td>ESC</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.etb</td>
+  <td>Boolean</td>
+  <td>ETB</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.etx</td>
+  <td>Boolean</td>
+  <td>ETX</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.ff</td>
+  <td>Boolean</td>
+  <td>FF</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.fs</td>
+  <td>Boolean</td>
+  <td>FS</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.gs</td>
+  <td>Boolean</td>
+  <td>GS</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.ht</td>
+  <td>Boolean</td>
+  <td>HT</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.lf</td>
+  <td>Boolean</td>
+  <td>LF</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.nak</td>
+  <td>Boolean</td>
+  <td>NAK</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.nul</td>
+  <td>Boolean</td>
+  <td>NUL</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.rs</td>
+  <td>Boolean</td>
+  <td>RS</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.si</td>
+  <td>Boolean</td>
+  <td>SI</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.so</td>
+  <td>Boolean</td>
+  <td>SO</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.soh</td>
+  <td>Boolean</td>
+  <td>SOH</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.stx</td>
+  <td>Boolean</td>
+  <td>STX</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.sub</td>
+  <td>Boolean</td>
+  <td>SUB</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.syn</td>
+  <td>Boolean</td>
+  <td>SYN</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.us</td>
+  <td>Boolean</td>
+  <td>US</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.asyncmap.vt</td>
+  <td>Boolean</td>
+  <td>VT</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.auth_protocol</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>Authentication Protocol</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.class</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Class</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.code</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Code</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.data</td>
+  <td>Sequence of bytes</td>
+  <td>Data</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.ep_disc_class</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Class</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.fcs_alternatives</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>FCS Alternatives</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.fcs_alternatives.ccitt16</td>
+  <td>Boolean</td>
+  <td>CCITT 16-bit</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.fcs_alternatives.ccitt32</td>
+  <td>Boolean</td>
+  <td>CCITT 32-bit</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.fcs_alternatives.null</td>
+  <td>Boolean</td>
+  <td>NULL FCS</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.flags</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Flags</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.flags.pre</td>
+  <td>Boolean</td>
+  <td>PRE</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.flags.reserved</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Reserved</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.flags.zxe</td>
+  <td>Boolean</td>
+  <td>ZXE</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.hdlc_address</td>
+  <td>Sequence of bytes</td>
+  <td>Address</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.id</td>
+  <td>Sequence of bytes</td>
+  <td>Identification</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.ip_address</td>
+  <td>IPv4 address</td>
+  <td>IP Address</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.kind</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Kind</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.language_tag</td>
+  <td>Character string</td>
+  <td>Language-Tag</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.length</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Length</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.link_discrim</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>Link Discriminator</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.magic_block</td>
+  <td>Sequence of bytes</td>
+  <td>PPP Magic-Number Block</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.magic_number</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Magic Number</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.max_susp_classes</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Max suspendable classes</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.maximum</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Maximum</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.message</td>
+  <td>Sequence of bytes</td>
+  <td>Message</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.MIBenum</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>MIBenum</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.mode</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Mode</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.mrru</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>MRRU</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.mru</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>Maximum Receive Unit</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.operation</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Operation</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.oui</td>
+  <td>Sequence of bytes</td>
+  <td>OUI</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.prefix</td>
+  <td>Sequence of bytes</td>
+  <td>Prefix</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.psndn</td>
+  <td>Sequence of bytes</td>
+  <td>Public Switched Network Directory Number</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.quality_protocol</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>Quality Protocol</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.reporting_period</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Reporting Period</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.type</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Type</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.unused</td>
+  <td>Sequence of bytes</td>
+  <td>Unused</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.opt.window</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Window</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.rej_proto</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>Rejected Protocol</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>lcp.secs_remaining</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Seconds Remaining</td>
+  <td>1.8.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

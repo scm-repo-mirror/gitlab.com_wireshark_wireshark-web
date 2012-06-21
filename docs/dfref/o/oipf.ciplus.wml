@@ -1,0 +1,84 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: Open IPTV Forum CSPG-CI+">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: Open IPTV Forum CSPG-CI+</h1>
+
+<div><b>Protocol field name:</b> oipf.ciplus</div>
+<div><b>Versions:</b> 1.8.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>oipf.ciplus.ca_system_id</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>CA system ID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>oipf.ciplus.cmd_id</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Command ID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>oipf.ciplus.data</td>
+  <td>Sequence of bytes</td>
+  <td>Data</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>oipf.ciplus.datatype_id</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Datatype ID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>oipf.ciplus.datatype_len</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>Datatype length</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>oipf.ciplus.num_items</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Number of data items</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>oipf.ciplus.transaction_id</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Transaction ID</td>
+  <td>1.8.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

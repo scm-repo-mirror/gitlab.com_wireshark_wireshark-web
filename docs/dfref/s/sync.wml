@@ -1,0 +1,105 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: MBMS synchronisation protocol">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: MBMS synchronisation protocol</h1>
+
+<div><b>Protocol field name:</b> sync</div>
+<div><b>Versions:</b> 1.8.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>sync.elapsed_octet_ctr</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Elapsed Octet Counter</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>sync.header_crc</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Header CRC</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>sync.length_of_packet</td>
+  <td>Character string</td>
+  <td>Length of Packet</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>sync.packet_nr</td>
+  <td>Character string</td>
+  <td>Packet Number</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>sync.payload_crc</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>Payload CRC</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>sync.spare</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Spare</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>sync.timestamp</td>
+  <td>Character string</td>
+  <td>Timestamp</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>sync.total_nr_of_octet</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Total Number of Octet</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>sync.total_nr_of_packet</td>
+  <td>Unsigned integer, 3 bytes</td>
+  <td>Total Number of Packet</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>sync.type</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>PDU Type</td>
+  <td>1.8.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

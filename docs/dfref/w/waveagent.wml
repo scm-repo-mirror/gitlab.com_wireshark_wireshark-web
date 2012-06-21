@@ -1,0 +1,889 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: WaveAgent">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: WaveAgent</h1>
+
+<div><b>Protocol field name:</b> waveagent</div>
+<div><b>Versions:</b> 1.8.0</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>waveagent.appstate</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Application State</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.avgrate</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Average Rate (header + payload + trailer bytes/s)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.bindlevel</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Binding Level</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.bindport</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Binding Port</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.bindtag</td>
+  <td>Character string</td>
+  <td>Binding Tag</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.brokerip</td>
+  <td>IPv4 address</td>
+  <td>Broker IP address</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.brokerport</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Broker Port</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.bssidstartindex</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Starting Index of BSSID list for reporting</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.bssidstopindex</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Ending Index of BSSID list for reporting</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.capabilities2</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Additional Capabilities</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.capimpl</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Capabilities Implementation</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.capstatus</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Capabilities Status</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.cmdstat</td>
+  <td>Signed integer, 4 bytes</td>
+  <td>Status of Previous Command</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.connectattempt</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Connect attempts</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.connectflags</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Connect Flags</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.connecttimeout</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Connect timeout (s)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.connecttype</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Connect Type</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.cword</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>Control Word</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.delayfactor</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Delay Factor</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.destip</td>
+  <td>IPv4 address</td>
+  <td>Destination IP</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.destport</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Destination Port</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.dscp</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>DSCP Setting</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.endpointtype</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>WaveAgent Endpoint Type</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.flowid</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Flow ID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.fscbrflag</td>
+  <td>Boolean</td>
+  <td>CBR Transmit Mode</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.fscombinedsetupflag</td>
+  <td>Boolean</td>
+  <td>Setup, Connect/Listen, Start Combined</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.fsflags</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Flow Setup Flags</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.id</td>
+  <td>Character string</td>
+  <td>ID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifdescription</td>
+  <td>Character string</td>
+  <td>Name/Description of the adapter</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifdhcp</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Interface DHCP Enabled</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifdhcpserver</td>
+  <td>IPv4 address</td>
+  <td>Interface DHCP Server Address</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifdnsserver</td>
+  <td>IPv4 address</td>
+  <td>Interface DNS Server Address</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifethl2status</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Ethernet L2 Interface Status</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifgateway</td>
+  <td>IPv4 address</td>
+  <td>Interface Gateway</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifindex</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Interface Index</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifiptype</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Interface IP Type</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifipv4</td>
+  <td>IPv4 address</td>
+  <td>Interface Bound to IP Address</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifipv6</td>
+  <td>IPv6 address</td>
+  <td>Interface Bound to IP Address</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifl3status</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>L3 Interface Status</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.iflinkspeed</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Interface Link Speed (kbps)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifmacaddr</td>
+  <td>Ethernet or other MAC address</td>
+  <td>Interface MAC Address</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifmask</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Mask of Active Interfaces</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifphytypebit0</td>
+  <td>Boolean</td>
+  <td>11b</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifphytypebit1</td>
+  <td>Boolean</td>
+  <td>11g</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifphytypebit2</td>
+  <td>Boolean</td>
+  <td>11a</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifphytypebit3</td>
+  <td>Boolean</td>
+  <td>11n</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifphytypes</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>WLAN Interface Supported PHY Types</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.iftype</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Interface type</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifwlanauthentication</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>WLAN Interface Authentication Algorithm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifwlanbssid</td>
+  <td>Ethernet or other MAC address</td>
+  <td>WLAN Interface Connected to BSSID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifwlanbssmode</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>BSS Mode</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifwlancapabilities</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>Capabilities field</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifwlanchannel</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Channel</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifwlancipher</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>WLAN Interface Encryption/Cipher Algorithm</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifwlanl2status</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>WLAN L2 Interface Status</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifwlannoise</td>
+  <td>Signed integer, 4 bytes</td>
+  <td>WLAN Interface Noise Floor (dBm)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifwlanprivacy</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Privacy Enabled</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifwlanrssi</td>
+  <td>Signed integer, 4 bytes</td>
+  <td>WLAN Interface RSSI</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifwlanssid</td>
+  <td>Character string</td>
+  <td>WLAN Interface Connected to SSID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.ifwlansupportedrates</td>
+  <td>Character string</td>
+  <td>Supported Rates</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.jitter</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Jitter (microseconds)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.latencycount</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Count of packets included in the latency sum</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.latencysum</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Sum of latencies across all received packets</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.loopbytes</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Loopback Bytes</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.looppckts</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Loopback Packets</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.medialossrate</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Media Loss Rate</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.minrssi</td>
+  <td>Signed integer, 4 bytes</td>
+  <td>Minimum RSSI</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.numinterfaces</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Number of WA Interfaces</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.oidcode</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>OID Code</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.oidvalue</td>
+  <td>Character string</td>
+  <td>OID Value</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.payfill</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Payload Fill</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.paylen</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Payload Length</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.paysize</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>WaveAgent Payload Size (bytes)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.protocolversion</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Protocol Version</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.reason</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Reason</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.relaydestid</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>ID of destination client (assigned by relay server)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.relaymessagest</td>
+  <td>Label</td>
+  <td>Relayed WaveAgent Message</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.relaysrcid</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>ID of source client (assigned by relay server)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.remoteaddr</td>
+  <td>IPv4 address</td>
+  <td>Remote address</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.remoteport</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Remote port</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.returnedbssid</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Number of BSSID Reported in This Response</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rtoken</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Reservation Token</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rx1pl</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Instances of single packet loss</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rx2pl</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Instances of 2 sequential packets lost</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rx3pl</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Instances of 3 sequential packets lost</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rx4pl</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Instances of 4 sequential packets lost</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rx5pl</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Instances of 5 sequential packets lost</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rxbyterate</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Received Byte Rate</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rxctlbytes</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Received Control Bytes</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rxctlpkts</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Received Control Packets</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rxdbytes</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Received Data Bytes</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rxdpkts</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Received Data Packets</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rxendts</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp for last Rx flow packet</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rxflownum</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Received Flow Number</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rxmaxlatency</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Rx Maximum latency</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rxmeanlatency</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Rx Mean latency</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rxminlatency</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Rx Minimum latency</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rxoospkts</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Instances of out-of-sequence packets</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rxpktrate</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Received Data Packet Rate (pps)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.rxstartts</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp for first Rx flow packet</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.scanbssid</td>
+  <td>Ethernet or other MAC address</td>
+  <td>BSSID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.scanssid</td>
+  <td>Character string</td>
+  <td>SSID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.sigsequencenum</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Signature Sequence Number</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.snap</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Time Snap for Counters</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.state</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>TCP State</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.statmsg</td>
+  <td>Character string</td>
+  <td>Status Message</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.syserrno</td>
+  <td>Signed integer, 4 bytes</td>
+  <td>System Error Number</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.totalbssid</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Number of Found BSSID</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.totalframes</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Total Frames</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.trafficmode</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>WaveAgent Mode</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.transnum</td>
+  <td>Unsigned integer, 4 bytes</td>
+  <td>Transaction Number</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.txbyterate</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Transmitted Byte Rate</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.txctlbytes</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Transmitted Control Bytes</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.txctlpkts</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Transmitted Control Packets</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.txdbytes</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Transmitted Data Bytes</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.txdpkts</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Transmitted Data Packets</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.txendts</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp for last Tx flow packet</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.txflowstop</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp for Tx flow stop message</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.txpktrate</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Transmitted Data Packet Rate (pps)</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.txstartts</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Timestamp for first Tx flow packet</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.unkcmds</td>
+  <td>Unsigned integer, 8 bytes</td>
+  <td>Unknown Commands</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>waveagent.version</td>
+  <td>Character string</td>
+  <td>Version</td>
+  <td>1.8.0</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

@@ -11,7 +11,7 @@
 <h1>Display Filter Reference: Constrained Application Protocol</h1>
 
 <div><b>Protocol field name:</b> coap</div>
-<div><b>Versions:</b> 1.6.0 to 1.6.8</div>
+<div><b>Versions:</b> 1.6.0 to 1.8.0</div>
 
 <p>
 <href name="Back to Display Filter Reference" url="../">
@@ -30,56 +30,77 @@
   <td>coap.code</td>
   <td>Unsigned integer, 1 byte</td>
   <td>Code</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
+</tr>
+
+<tr>
+  <td>coap.opt.accept</td>
+  <td>Unsigned integer, 1 byte</td>
+  <td>Accept</td>
+  <td>1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.opt.block_mflag</td>
   <td>Unsigned integer, 1 byte</td>
   <td>More Flag</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.opt.block_number</td>
   <td>Signed integer, 4 bytes</td>
   <td>Block Number</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.opt.block_size</td>
   <td>Unsigned integer, 1 byte</td>
   <td>Encoded Block Size</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.opt.ctype</td>
   <td>Unsigned integer, 1 byte</td>
   <td>Content-type</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.opt.delta</td>
   <td>Unsigned integer, 1 byte</td>
   <td>Delta</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.opt.etag</td>
   <td>Sequence of bytes</td>
   <td>Etag</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
+</tr>
+
+<tr>
+  <td>coap.opt.if_match</td>
+  <td>Sequence of bytes</td>
+  <td>If-Match</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>coap.opt.if_none_match</td>
+  <td>Sequence of bytes</td>
+  <td>If-None-Match</td>
+  <td>1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.opt.length</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>Length</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
@@ -90,24 +111,45 @@
 </tr>
 
 <tr>
+  <td>coap.opt.location_path</td>
+  <td>Character string</td>
+  <td>Location-Path</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
+  <td>coap.opt.location_query</td>
+  <td>Character string</td>
+  <td>Location-Query</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
   <td>coap.opt.max_age</td>
-  <td>Signed integer, 4 bytes</td>
+  <td>Unsigned integer, 4 bytes</td>
   <td>Max-age</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
+</tr>
+
+<tr>
+  <td>coap.opt.proxy_uri</td>
+  <td>Character string</td>
+  <td>Proxy-Uri</td>
+  <td>1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.opt.subscr_lifetime</td>
   <td>Signed integer, 4 bytes</td>
-  <td>Subscription Lifetime</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>Lifetime</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.opt.token</td>
   <td>Sequence of bytes</td>
   <td>Token</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
@@ -118,45 +160,59 @@
 </tr>
 
 <tr>
+  <td>coap.opt.uri_host</td>
+  <td>Character string</td>
+  <td>Uri-Host</td>
+  <td>1.8.0</td>
+</tr>
+
+<tr>
   <td>coap.opt.uri_path</td>
   <td>Character string</td>
   <td>Uri-Path</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
+</tr>
+
+<tr>
+  <td>coap.opt.uri_port</td>
+  <td>Unsigned integer, 2 bytes</td>
+  <td>Uri-Port</td>
+  <td>1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.opt.uri_query</td>
   <td>Character string</td>
   <td>Uri-Query</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.optcount</td>
   <td>Unsigned integer, 1 byte</td>
   <td>Option Count</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.tid</td>
   <td>Unsigned integer, 2 bytes</td>
   <td>Transaction ID</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.type</td>
   <td>Unsigned integer, 1 byte</td>
   <td>Type</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 <tr>
   <td>coap.version</td>
   <td>Unsigned integer, 1 byte</td>
   <td>Version</td>
-  <td>1.6.0 to 1.6.8</td>
+  <td>1.6.0 to 1.8.0</td>
 </tr>
 
 </table>
