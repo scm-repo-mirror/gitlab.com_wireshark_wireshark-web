@@ -1,0 +1,68 @@
+#include "pageparts.wml"
+<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
+<set-var fileinfo=<get-file-properties <__file__>>>
+
+<define-tag wireshark:filedate>July 22, 2012</define-tag>
+<define-tag wireshark:fixver>1.8.1, 1.6.9, 1.4.14</define-tag>
+
+<wireshark:page-header page-title="<wireshark:docid />">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Summary</h1>
+
+<p>
+<b>Name:</b> PPP dissector crash
+</p>
+<p>
+<b>Docid:</b> <wireshark:docid />
+</p>
+<p>
+<b>Date:</b> <wireshark:filedate />
+</p>
+<p>
+<b>Versions affected:</b> 1.4.0 to 1.4.13, 1.6.0 to 1.6.8, 1.8.0
+</p>
+<p>
+<b>Fixed in:</b> <wireshark:fixver />
+</p>
+<p>
+<b>References:</b>
+<a href="http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=680056">Debian bug 680056</a>
+<!--
+<br/>
+<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-????">CVE-2012-????</a>
+-->
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+The PPP dissector could crash.
+<!-- Fixed in trunk: r43784 -->
+<!-- Fixed in trunk-1.8: r43839 -->
+<!-- Fixed in trunk-1.6: r43843 -->
+<!-- Fixed in trunk-1.4: r43870 -->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash by injecting a malformed packet onto
+the wire or by convincing someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark <wireshark:fixver /> or later.
+</p>
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>
