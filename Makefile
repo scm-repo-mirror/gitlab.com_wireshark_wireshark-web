@@ -95,7 +95,7 @@ all: $(PAGES)
 
 stage:
 	svn commit && \
-	ssh $STAGING_HOST /web/staging.wireshark.org/stage-build
+	ssh $(STAGING_HOST) /web/staging.wireshark.org/stage-build
 
 stage-build: all
 	@ rsync $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)
@@ -108,7 +108,7 @@ stage-build: all
 	@ echo Staging site ready for review
 
 dfref:
-	ssh $STAGING_HOST /web/staging.wireshark.org/dfref-build
+	ssh $(STAGING_HOST) /web/staging.wireshark.org/dfref-build
 
 dfref-build: docs/dfref
 	@ rsync $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)
@@ -119,7 +119,7 @@ dfref-build: docs/dfref
 	@ echo Display filter reference now live
 
 live:
-	ssh $STAGING_HOST /web/staging.wireshark.org/live-build
+	ssh $(STAGING_HOST) /web/staging.wireshark.org/live-build
 
 live-build: all
 	list='$(RSYNC_DIRS)'; for dir in $$list; do \
