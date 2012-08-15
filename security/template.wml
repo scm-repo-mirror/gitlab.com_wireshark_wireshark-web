@@ -1,98 +1,67 @@
 #include "pageparts.wml"
-<wireshark:page-header page-title="wnpa-sec-2007-XX">
+<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
+<set-var fileinfo=<get-file-properties <__file__>>>
+
+<define-tag wireshark:filedate>, 2012</define-tag>
+<define-tag wireshark:fixver>1.8.X, 1.6.X, 1.4.X</define-tag>
+
+<wireshark:page-header page-title="<wireshark:docid />">
 <wireshark:top-navbar>
 
 <wireshark:left-column>
 
 <wireshark:right-column-start>
 
-  <h1>Summary</h1>
+<h1>Summary</h1>
 
-  <p>
-  <b>Name:</b> Multiple problems in Wireshark (Ethereal<super>&#174;</super>) versions XXX to XXX
-  </p>
-  <p>
-  <b>Docid:</b> wnpa-sec-2007-XX
-  </p>
-  <p>
-  <b>Date:</b> XXX XXX, 2007
-  </p>
-  <p>
-  <b>Versions affected:</b> XXX up to and including XXX
-  </p>
+<p>
+<b>Name:</b> XXXX
+</p>
+<p>
+<b>Docid:</b> <wireshark:docid />
+</p>
+<p>
+<b>Date:</b> <wireshark:filedate />
+</p>
+<p>
+<b>Versions affected:</b> 1.4.0 to 1.4.X, 1.6.0 to 1.6.X, 1.8.X
+</p>
+<p>
+<b>Fixed in:</b> <wireshark:fixver />
+</p>
+<p>
+<b>References:</b>
+<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=X">Wireshark bug X</a>
+<br/>
+<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-X">CVE-2012-X</a>
+</p>
 
-  <h1>Details</h1>
+<h1>Details</h1>
 
 <h2>Description</h2>
 
 <p>
-Wireshark XXX fixes the following vulnerabilities:
+XXXXX
+<!-- Fixed in trunk: rXXXXX -->
+<!-- Fixed in trunk-1.8: rXXXXX -->
+<!-- Fixed in trunk-1.6: rXXXXX -->
+<!-- Fixed in trunk-1.4: rXXXXX -->
 </p>
-
-<ul class="item_list">
-
-  <li>
-    The XXX dissector could crash.
-    <!-- Fixed in r18832 -->
-    <!-- Bug IDs: 1034 -->
-    Versions affected: 0.99.2.
-    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2007-4330">CVE-2007-4330</a>
-
-</ul>
 
 <h2>Impact</h2>
 
 <p>
-It may be possible to make Wireshark or Ethereal crash, use
-up available memory, or run arbitrary code by injecting a
-purposefully malformed packet onto the wire or by convincing
-someone to read a malformed packet trace file.
+It may be possible to make Wireshark consume excessive CPU resources by
+injecting a malformed packet onto the wire or by convincing someone to read a
+malformed packet trace file.
 </p>
 
 <h2>Resolution</h2>
 
 <p>
-Upgrade to Wireshark XXX.
+Upgrade to Wireshark <wireshark:fixver /> or later.
 </p>
-
-<p>
-If are running Wireshark XXX or Ethereal 0.99.0 or earlier and
-cannot upgrade, you can work around each of the problems listed above
-by doing the following:
-</p>
-
-<ul class="item_list">
-
-  <li>Disable the SCSI and Q.2931 dissectors.  If you're running
-  Wireshark under Windows, disable the DHCP dissector.
-
-    <ul class="item_list">
-
-      <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
-
-      <li>Make sure "SCSI", "Q.2931", and "BOOTP/DHCP" (if needed)
-      are un-checked.
-
-      <li>Click "Save", then click "OK".
-
-    </ul>
-
-  <li>If your copy of Wireshark has ESP decryption compiled in, make
-  sure it's disabled.
-
-    <ul class="item_list">
-
-      <li>Select <i>Edit&#8594;Preferences</i>, then
-      <i>Protocols&#8594;ESP</i> from the menu.
-
-      <li>Make sure "Attempt to detect/decode encrypted ESP payloads"
-      is un-checked.
-
-    </ul>
-
-  </ul>
 
 <wireshark:right-column-end>
 
 <wireshark:page-footer>
-
