@@ -1,6 +1,7 @@
 WML=/usr/bin/wml
 WMLFLAGS=-I ./include
 
+STAGING_HOST=gurgle.wireshark.org
 STAGING_SITE=/web/staging.wireshark.org
 STAGING_DEST=$(STAGING_SITE)/docroot/
 LIVE_SITE=/web/www.wireshark.org
@@ -94,7 +95,7 @@ all: $(PAGES)
 
 stage:
 	svn commit && \
-	ssh staging.wireshark.org /web/staging.wireshark.org/stage-build
+	ssh $STAGING_HOST /web/staging.wireshark.org/stage-build
 
 stage-build: all
 	@ rsync $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)
@@ -107,7 +108,7 @@ stage-build: all
 	@ echo Staging site ready for review
 
 dfref:
-	ssh staging.wireshark.org /web/staging.wireshark.org/dfref-build
+	ssh $STAGING_HOST /web/staging.wireshark.org/dfref-build
 
 dfref-build: docs/dfref
 	@ rsync $(PAGES) $(EXTRA_FILES) $(STAGING_DEST)
@@ -118,7 +119,7 @@ dfref-build: docs/dfref
 	@ echo Display filter reference now live
 
 live:
-	ssh staging.wireshark.org /web/staging.wireshark.org/live-build
+	ssh $STAGING_HOST /web/staging.wireshark.org/live-build
 
 live-build: all
 	list='$(RSYNC_DIRS)'; for dir in $$list; do \
