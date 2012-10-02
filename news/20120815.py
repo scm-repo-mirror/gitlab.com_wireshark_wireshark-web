@@ -24,7 +24,7 @@ For a complete list of changes, please refer to the
 </p>
 
 
-<h4>In 1.6.2</h4>
+<h4>In 1.6.10</h4>
 
 <p>
 Multiple vulnerabilities have been fixed. See the release notes for details.
