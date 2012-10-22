@@ -36,6 +36,7 @@ IMAGE_FILES=\
 	default.png		\
 	dlarrow.png		\
 	dummies_book_tmb.png	\
+	enhancements_trial.png	\
 	entertainment.png	\
 	fc_award2.jpg 		\
 	feed16.png		\
