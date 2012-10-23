@@ -65,6 +65,7 @@ IMAGE_FILES=\
 	h_wiresharkblog.png	\
 	icons.png		\
 	icon_comment_good.gif	\
+	icon_trial.png		\
 	im-in-ur-servr-sniffin-ur-paketz.jpg \
 	info.png		\
 	infrastructure.png	\
