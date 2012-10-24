@@ -10,6 +10,7 @@ IMAGE_FILES=\
 	blank.gif		\
 	BOSSIElogo.png		\
 	bossie_logo_08.png	\
+	btn_buy.png		\
 	btn_demo.gif		\
 	btn_demo.png		\
 	btn_learn.gif		\
