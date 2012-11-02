@@ -64,6 +64,7 @@ IMAGE_FILES=\
 	h_userdocs.png		\
 	h_videos.png		\
 	h_wiresharkblog.png	\
+	hbvideo1.png		\
 	icons.png		\
 	icon_comment_good.gif	\
 	icon_trial.png		\
