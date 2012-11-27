@@ -14,7 +14,7 @@ NOTES=$(wildcard wnpa-sec-*.wml)
 
 PAGES=$(NOTES:.wml=.html) index.html
 
-index.html: $(NOTES)
+index.html: $(NOTES) list-advisories
 
 $(PAGES): ../include/pageparts.wml
 
