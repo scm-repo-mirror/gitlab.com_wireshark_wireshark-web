@@ -1,5 +1,11 @@
 #include "pageparts.wml"
-<wireshark:page-header page-title="wnpa-sec-2008-03">
+<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
+<set-var fileinfo=<get-file-properties <__file__>>>
+
+<define-tag wireshark:filedate>June 30, 2008</define-tag>
+<define-tag wireshark:fixver>1.0.1</define-tag>
+
+<wireshark:page-header page-title="<wireshark:docid />">
 <wireshark:top-navbar>
 
 <wireshark:left-column>
@@ -12,13 +18,16 @@
 <b>Name:</b> Multiple problems in Wireshark<super>&#174;</super> versions 0.9.5 to 1.0.0
 </p>
 <p>
-<b>Docid:</b> wnpa-sec-2008-03
+<b>Docid:</b> <wireshark:docid />
 </p>
 <p>
-<b>Date:</b> June 30, 2008
+<b>Date:</b> <wireshark:filedate />
 </p>
 <p>
 <b>Versions affected:</b> 0.9.5 up to and including 1.0.0
+</p>
+<p>
+<b>Fixed in:</b> <wireshark:fixver />
 </p>
 
 <h1>Details</h1>
@@ -26,7 +35,7 @@
 <h2>Description</h2>
 
 <p>
-Wireshark 1.0.0 fixes the following vulnerabilities:
+Wireshark <wireshark:fixver /> fixes the following vulnerabilities:
 </p>
 
 <ul>
@@ -116,4 +125,3 @@ doing the following:
 <wireshark:right-column-end>
 
 <wireshark:page-footer>
-

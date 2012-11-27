@@ -1,5 +1,11 @@
 #include "pageparts.wml"
-<wireshark:page-header page-title="wnpa-sec-2006-01">
+<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
+<set-var fileinfo=<get-file-properties <__file__>>>
+
+<define-tag wireshark:filedate>July 17, 2006</define-tag>
+<define-tag wireshark:fixver>0.99.2</define-tag>
+
+<wireshark:page-header page-title="<wireshark:docid />">
 <wireshark:top-navbar>
 
 <wireshark:left-column>
@@ -12,13 +18,16 @@
 <b>Name:</b> Multiple problems in Ethereal<super>&#174;</super> versions 0.8.16 to 0.99.0
 </p>
 <p>
-<b>Docid:</b> wnpa-sec-2006-01
+<b>Docid:</b> <wireshark:docid />
 </p>
 <p>
-<b>Date:</b> July 17, 2006
+<b>Date:</b> <wireshark:filedate />
 </p>
 <p>
 <b>Versions affected:</b> 0.8.16 up to and including 0.99.0
+</p>
+<p>
+<b>Fixed in:</b> <wireshark:fixver />
 </p>
 
 <h1>Details</h1>
@@ -145,4 +154,3 @@ each of the dissectors listed above by doing the following:
 <wireshark:right-column-end>
 
 <wireshark:page-footer>
-
