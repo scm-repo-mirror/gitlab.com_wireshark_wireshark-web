@@ -23,7 +23,7 @@ for ADV in $ADVISORIES ; do
     if [ -z "$FIXVER" ] ; then exit_err "$ADV missing or invalid wireshark:fixver" ; fi
 
     cat <<Fin
-    <li><href url="$ADV.html" name="$ADV">: $NAME, fixed in $FIXVER.
+    <li><href url="$ADV.html" name="$ADV">: $NAME, fixed in $FIXVER
     </li>
 
 Fin
