@@ -16,7 +16,7 @@ ADVISORIES=`ls wnpa-sec-*.wml | \
         sort -r -n`
 
 for ADV in $ADVISORIES ; do
-    NAME=`grep '^<b>Name:</b> ' $ADV.wml | sed -e 's,^<b>Name:</b> ,,g'`
+    NAME=`grep -A 1 '^<b>Name:</b> ' $ADV.wml | sed -e 's,^<b>Name:</b> ,,g' -e 's,</p>,,'`
     if [ -z "$NAME" ] ; then exit_err "$ADV missing or invalid Name" ; fi
     cat <<Fin
     <li><href url="$ADV.html" name="$ADV">: $NAME
