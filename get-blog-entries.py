@@ -65,9 +65,10 @@ def main(minimize=True):
 '''         % cfld
 
         cfld = feed['feed']
-        content += u'''\
-          <p><a class="more" href="%(link)s" title="%(title)s&#8230;"><b>%(title)s Blog &raquo;</b></a></p>
-'''         % cfld
+        if 'link' in feed:
+            content += u'''\
+              <p><a class="more" href="%(link)s" title="%(title)s&#8230;"><b>%(title)s Blog &raquo;</b></a></p>
+    '''         % cfld
 
     except:
         traceback.print_exc()
