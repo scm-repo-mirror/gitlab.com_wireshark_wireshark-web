@@ -33,8 +33,10 @@ will update this page with any new information.
 
 <h3>What should I do?</h3>
 
+<p>
 Your password on wiki.wireshark.org will be disabled. If you used that password
 anywhere else you should change that password immediately.
+</p>
 
 <h3>More Information</h3>
 
