@@ -34,8 +34,26 @@ will update this page with any new information.
 <h3>What should I do?</h3>
 
 <p>
-Your password on wiki.wireshark.org will be disabled. If you used that password
+Your password on wiki.wireshark.org will be reset. If you used that password
 anywhere else you should change that password immediately.
+</p>
+
+<h3>Update: January 9, 2013</h3>
+
+<p>
+wiki.wireshark.org is back online. All passwords have been reset.
+</p>
+
+<h3>Update: January 10, 2013</h3>
+
+<p>
+ask.wireshark.org and blog.wireshark.org are back online.
+</p>
+
+<h3>Update: January 11, 2013</h3>
+
+<p>
+As an added precaution all passwords on blog.wireshark.org have been reset.
 </p>
 
 <h3>More Information</h3>
