@@ -53,7 +53,7 @@ ask.wireshark.org and blog.wireshark.org are back online.
 <h3>Update: January 11, 2013</h3>
 
 <p>
-As an added precaution all passwords on blog.wireshark.org have been reset.
+As an added precaution all passwords on ask.wireshark.org and blog.wireshark.org have been reset.
 </p>
 
 <h3>More Information</h3>
