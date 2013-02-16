@@ -129,6 +129,7 @@ IMAGE_FILES=\
 	video_SolvingMysteries_90.png	\
 	wireshark-toolkit-thumbnail.jpg \
 	wireshark.png		\
+	wireshark-101.png	\
 	wsbadge30.png		\
 	wsbadge64.png		\
 	wsbadgebug64.png	\
