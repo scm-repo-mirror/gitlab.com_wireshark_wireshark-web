@@ -32,7 +32,6 @@ are now available.
           </p></li></ul></div><p>
 
     </p>
-    </div>
 
 <p>
 Official releases are available right now from the
