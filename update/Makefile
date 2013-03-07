@@ -9,6 +9,9 @@ STAGING_DEST=/web/staging.wireshark.org/update
 	@ rm -f $@
 	$(WML) $(WMLFLAGS) $*.wml > $*.xml
 
+# Requires GNU make
+NOTES=$(wildcard relnotes/wireshark-*.html)
+
 PAGES=\
 	development.xml	\
 
