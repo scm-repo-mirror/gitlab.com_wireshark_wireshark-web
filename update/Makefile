@@ -4,10 +4,10 @@ WMLFLAGS=-I ../include
 STAGING_DEST=/web/staging.wireshark.org/update
 
 .SUFFIXES: .wml .xml
-.wml.html: $(@@:.xml=.wml)
+.wml.xml: $(@@:.xml=.wml)
 	@ echo making $@
 	@ rm -f $@
-	$(WML) $(WMLFLAGS) $*.wml > $*.html
+	$(WML) $(WMLFLAGS) $*.wml > $*.xml
 
 PAGES=\
 	development.xml	\
