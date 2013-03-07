@@ -81,6 +81,10 @@
 <include command="date -d <get-var development_win32inst_date> '+%B %-d, %Y'">
 </define-tag>;;;wireshark:development-relfulldate
 
+<define-tag wireshark:development-relrfc822date whitespace=delete>
+<include command="date -d <get-var development_win32inst_date> '+%a, %d %b %Y %T %z'">
+</define-tag>;;;wireshark:development-relrfc822date
+
 <define-tag wireshark:download-box>
   <div id="dl_box">
 

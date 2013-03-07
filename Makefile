@@ -47,6 +47,7 @@ SUBDIRS=\
 	tools		\
 	templates	\
 	university	\
+	update		\
 	$(SLOW_SUBDIRS)
 
 
