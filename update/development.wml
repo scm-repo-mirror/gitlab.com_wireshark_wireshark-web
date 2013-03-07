@@ -1,0 +1,18 @@
+#include "versions.wml"
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+<channel>
+    <title>Wireshark Development Releases</title>
+    <link>http://www.wireshark.org/development.html</link>
+    <description>The latest development build of Wireshark.</description>
+    <language>en</language>
+    <item>
+      <title>Version <wireshark:development-version></title>
+      <sparkle:releaseNotesLink>https://www.wireshark.org/updates/relnotes/wireshark-<wireshark:development-version>.html</sparkle:releaseNotesLink>
+      <pubDate>wireshark:development-relrfc822date</pubDate>
+      <enclosure url="http://wiresharkdownloads.riverbed.com/wireshark/win32/Wireshark-win32-<wireshark:development-version>.exe"
+                 sparkle:version="<wireshark:development-version>"
+                 type="application/octet-stream"/>
+    </item>
+  </channel>
+</rss>
