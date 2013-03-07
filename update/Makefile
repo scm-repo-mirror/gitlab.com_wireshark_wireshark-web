@@ -3,14 +3,14 @@ WMLFLAGS=-I ../include
 
 STAGING_DEST=/web/staging.wireshark.org/update
 
-.SUFFIXES: .wml .html
-.wml.html: $(@@:.html=.wml)
+.SUFFIXES: .wml .xml
+.wml.html: $(@@:.xml=.wml)
 	@ echo making $@
 	@ rm -f $@
 	$(WML) $(WMLFLAGS) $*.wml > $*.html
 
 PAGES=\
-	development.html	\
+	development.xml	\
 
 $(PAGES): ../include/pageparts.wml
 
