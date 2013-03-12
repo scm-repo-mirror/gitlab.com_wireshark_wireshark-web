@@ -1,5 +1,5 @@
 #include "versions.wml"
-<if <not <var-exists target-machine>> exit "need to specify a target">
+<if <not <var-exists target>> exit "need to specify a target">
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
 <channel>
@@ -11,7 +11,7 @@
       <title>Version <wireshark:development-version></title>
       <sparkle:releaseNotesLink>https://www.wireshark.org/updates/relnotes/wireshark-<wireshark:development-version>.html</sparkle:releaseNotesLink>
       <pubDate><wireshark:development-relrfc822date></pubDate>
-      <enclosure url="http://wiresharkdownloads.riverbed.com/wireshark/<get-var target-machine>/Wireshark-<get-var target-machine>-<wireshark:development-version>.exe"
+      <enclosure url="http://wiresharkdownloads.riverbed.com/wireshark/<get-var target>/Wireshark-<get-var target>-<wireshark:development-version>.exe"
                  sparkle:version="<wireshark:development-version>"
                  type="application/octet-stream"/>
     </item>

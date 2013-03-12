@@ -13,10 +13,10 @@ STAGING_DEST=/web/staging.wireshark.org/update
 NOTES=$(wildcard relnotes/wireshark-*.html)
 
 development-win32.xml: development.wml
-	$(WML) $(WMLFLAGS) -D target-machine=win32 $^ > $@
+	$(WML) $(WMLFLAGS) -D target=win32 $^ > $@
 
 development-win64.xml: development.wml
-	$(WML) $(WMLFLAGS) -D target-machine=win64 $^ > $@
+	$(WML) $(WMLFLAGS) -D target=win64 $^ > $@
 
 PAGES=\
 	development-win32.xml	\
