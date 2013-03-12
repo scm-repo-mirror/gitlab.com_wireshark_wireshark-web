@@ -20,7 +20,9 @@ STAGING_DEST=/web/staging.wireshark.org/templates/
 
 PAGES=\
 	archive.mrc	\
+	archive-old.mrc	\
 	list-idx.tmpl	\
+	list-idx-old.tmpl	\
 	rss.mrc		\
 
 $(PAGES): ../include/pageparts.wml Makefile
