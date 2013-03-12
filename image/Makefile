@@ -39,6 +39,7 @@ IMAGE_FILES=\
 	dummies_book_tmb.png	\
 	enhancements_trial.png	\
 	entertainment.png	\
+	failshark.png		\
 	fc_award2.jpg 		\
 	feed16.png		\
 	front_screen.png	\
