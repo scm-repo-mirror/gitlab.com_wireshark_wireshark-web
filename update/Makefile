@@ -12,8 +12,15 @@ STAGING_DEST=/web/staging.wireshark.org/update
 # Requires GNU make
 NOTES=$(wildcard relnotes/wireshark-*.html)
 
+development-win32.xml: development.wml
+	$(WML) $(WMLFLAGS) -Dtarget-machine=win32 $^ > $@
+
+development-win64.xml: development.wml
+	$(WML) $(WMLFLAGS) -Dtarget-machine=win64 $^ > $@
+
 PAGES=\
-	development.xml	\
+	development-win32.xml	\
+	development-win64.xml	\
 
 $(PAGES): ../include/pageparts.wml
 
