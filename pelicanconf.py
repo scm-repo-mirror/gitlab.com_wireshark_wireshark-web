@@ -10,6 +10,8 @@ TIMEZONE = 'US/Pacific'
 
 DEFAULT_LANG = u'en'
 
+OUTPUT_PATH = '/web/dev.wireshark.org/docroot'
+
 # Blogroll
 LINKS =  (('Pelican', 'http://docs.notmyidea.org/alexis/pelican/'),
           ('Python.org', 'http://python.org'),
