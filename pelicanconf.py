@@ -30,3 +30,6 @@ ARTICLE_DIR = 'news'
 TEMPLATE_PAGES = {
 	'content/index.html': 'output/index.html',
 }
+
+DIRECT_TEMPLATES = ''
+PAGINATED_DIRECT_TEMPLATES = ''
