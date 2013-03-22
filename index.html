@@ -1,28 +1,195 @@
 {% extends 'layout.html' %}
 
+{#
+#include "pageparts.wml"
+#include "versions.wml"
+<wireshark:page-header rss-title="Wireshark News" rss-url="http://www.wireshark.org/news.rss">
+<wireshark:top-navbar>
+#}
 
 {% block content %}
-    {% for post in posts %}
-        {% if site.post_limit and loop.index > site.post_limit %}{% break %}{% endif %}
-        <div class="item">
-            <div class="header">
-                <h1><a href="{{ get_url(post.url) }}">{{ post.title }}</a></h1>
-                <h2>{{ post.date }}{% if post.tags %} <span>&raquo;</span> {% for tag in post.tags %}<a href="{{ get_url(tags[tag].url) }}">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</h2>
-            </div>
-            
-            <div class="body">
-                <p>{% if post.excerpt %}{{ post.excerpt }}{% else %}{{ post.content }}{% endif %}</p>
-            </div>
-            
-            <div class="footer">
-                <p><a href="{{ get_url(post.url) }}">Continue Reading</a></p>
-            </div>
+<ul class="navigation horizontal icon">
+  <li class="begin"></li>
+  <li class="item navDownload">
+    <a href="/download.html" title="Download Wireshark…">
+      <span class="i"><span class="hidden">Download Wireshark</span></span>
+      <span class="t">Get Started Now</span>
+    </a>
+  </li>
+  <li class="item navLearn">
+    <a href="/docs/" title="Learn Wireshark…">
+      <span class="i"><span class="hidden">Learn Wireshark</span></span>
+      <span class="t">Resources and Documentation</span>
+    </a>
+  </li>
+  <li class="item navEnhance">
+    <a href="http://www.riverbed.com/us/products/cascade/wireshark_enhancements/" title="Enhance Wireshark…">
+      <span class="i"><span class="hidden">Enhance Wireshark</span></span>
+      <span class="t">Riverbed Technology</span>
+    </a>
+  </li>
+  <li class="end"></li>
+</ul>
+
+
+<div id="main">
+
+  <div class="cols thirds">
+
+    <div class="col">
+
+      <div class="module newsAndEvents">
+        <div class="heading"><span>News And Events</span><a class="rss" href="http://www.wireshark.org/news.rss" title="RSS…"><span>RSS</span></a></div>
+        <div class="content">
+
+
+          <h3 class="title"><a href="http://www.wiresharkbook.com/">Wireshark 101 Released!</a></h3>
+
+<div style="float:right;">
+  <a href="http://www.wiresharkbook.com/"><img src="http://ws.cf.wireshark.net/image/wireshark-101.png"></a>
+</div>
+
+          <p>
+
+by Laura Chappell<br/>
+
+Foreword by Gerald Combs<br/>
+
+
+This book is based on over 20 years of analyzing networks and teaching key analysis skills. It's the book many people have been waiting for Laura to write!<br/>
+
+Wireshark 101 is available in paperback and Kindle formats.
+          </p>
+
+          <p><a class="more" href="http://www.wiresharkbook.com/" title="Lean More…"><b>Learn More &raquo;</b></a></p>
+
+          <h3 class="title">Save the Dates for SHARKFEST '13!</h3>
+          <p>
+
+We are proud to announce that SHARKFEST '13 is now scheduled for June 16 – 19 at UC Berkeley.
+Laura Chappell also will deliver a 3-day
+<a href"http://www.wiresharktraining.com/certification.html">Certified Wireshark Network
+Analyst Boot Camp</a>
+immediately following the conference from June 19 - 21. Stay tuned for more details!
+
+          </p><p>
+
+This is a special year for Wireshark. It will mark our 15th anniversary and we
+hope you can join us!
+          </p>
+
+<!--
+          <h3 class="title"><a href="http://sectools.org" title="">#1 on SecTools.Org</a></h3>
+          <p class="postinfo">November 7, 2011</p>
+          <p>
+Fyodor (of <href url="http://www.insecure.org/" name="Nmap"> fame)
+recently revamped <href url="http://sectools.org" name="SecTools.Org">.
+After <href url="/news/20060621.html" name="hovering for years in the second spot">
+Wireshark is finally number one!
+          </p>
+          <p>
+Thanks to all of the users and developers for making this happen!
+          </p>
+-->
+
+          <p><a class="more" href="/news/" title="More News…"><b>More News &raquo;</b></a></p>
         </div>
-    {% endfor %}
-    
-    {% if site.post_limit and posts|length > site.post_limit %}
-        <div class="pagination">
-            <p><a href="{{ get_url('archives/') }}">Read Older Posts</a></p>
+      </div>
+
+      <div class="break"></div>
+
+      <div class="module latestRelease">
+        <div class="heading"><span>Latest Release</span><a class="rss" href="http://www.wireshark.org/lists/wireshark-announce.rss" title="RSS…"><span>RSS</span></a></div>
+        <div class="content">
+          <h3 class="title">
+            <a href="download.html">Stable: Wireshark <wireshark:stable-version></a>
+          </h3>
+          <p class="postinfo">
+            <a href="/news/20130306.html"><wireshark:stable-relfulldate></a>
+          </p>
+          <p>
+Wireshark <wireshark:stable-version> has been released. Installers for
+Windows, Mac OS X 10.5.5 and above (Intel and PPC), and source code is
+now available.
+          </p>
+
+          <h3 class="title">
+            <a href="/download.html#oldstable_release">Old Stable: Wireshark <wireshark:oldstable-version></a>
+          </h3>
+          <p class="postinfo">
+            <a href="/news/20130306.html"><wireshark:oldstable-relfulldate></a>
+          </p>
+
+          <h3 class="title">
+            <a href="/download.html#development_release">Development: Wireshark <wireshark:development-version></a>
+          </h3>
+          <p class="postinfo">
+            <a href="/news/20130312.html"><wireshark:development-relfulldate></a>
+          </p>
+
+          <p><a class="more" href="/download.html" title="Download Page…"><b>Download Page &raquo;</b></a></p>
         </div>
-    {% endif %}
-{% endblock %}
+      </div>
+
+    </div>
+
+    <div class="col second">
+
+      <div class="module wiresharkBlog">
+        <div class="heading"><span>Wireshark Blog</span><a class="rss" href="https://blog.wireshark.org/feed/" title="RSS…"><span>RSS</span></a></div>
+        <div class="content">
+<include command="./get-blog-entries.py">
+        </div>
+      </div>
+
+      <div class="break"></div>
+
+      <div class="module videos">
+        <div class="heading"><span>Videos</span></div>
+        <div class="content">
+
+;;; http://www.reelseo.com/youtube-thumbnail-image/
+;;; http://img.youtube.com/vi/U0QABcTD-xc/0.jpg
+
+          <a href="http://www.youtube.com/watch?v=U0QABcTD-xc" title="Hands on with Wireshark"><img class="left" src="http://ws.cf.wireshark.net/image/hbvideo1.png" alt="video" width="90" height="86"/></a>
+          <h3 class="title"><a href="http://www.youtube.com/watch?v=U0QABcTD-xc" title="Hands on with Wireshark">Hands on with Wireshark</a></h3>
+          <p>
+            Hansang Bae shows you tips and tricks used by insiders and veterans. First in a series.
+          </p>
+          <p class="postinfo">11m 43s</p>
+
+          <div class="clear"></div>
+
+          <a href="http://wiresharkdownloads.riverbed.com/video/wireshark/introduction-to-wireshark/" title="Introduction To Wireshark"><img class="left" src="http://ws.cf.wireshark.net/image/video1.png" alt="video" width="90" height="86"/></a>
+          <h3 class="title"><a href="http://wiresharkdownloads.riverbed.com/video/wireshark/introduction-to-wireshark/" title="Introduction To Wireshark">Introduction To Wireshark</a></h3>
+          <p>
+            Learn how to get up and running with Wireshark.
+          </p>
+          <p class="postinfo">5m 51s</p>
+
+          <div class="clear"></div>
+
+          <a href="http://wiresharkdownloads.riverbed.com/video/wireshark/custom-shortcuts/" title="Custom Wireshark Shortcuts"><img class="left" src="http://ws.cf.wireshark.net/image/video2.png" alt="video" width="90" height="85"/></a>
+          <h3 class="title"><a href="http://wiresharkdownloads.riverbed.com/video/wireshark/custom-shortcuts/" title="Custom Wireshark Shortcuts">Custom Wireshark Shortcuts</a></h3>
+          <p>
+            Start capturing quickly with a custom shortcut.
+          </p>
+          <p class="postinfo">2m 26s</p>
+
+          <div class="clear"></div>
+          <p><a class="more" href="/docs/" title="View All Wireshark Videos…"><b>View All Wireshark Videos &raquo;</b></a></p>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="col last">
+
+      <wireshark:enhancements no-break="true">
+
+    </div>
+  <div class="end"></div>
+
+<wireshark:page-footer>
+
+{% endblock %} {# content #}
