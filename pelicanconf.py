@@ -4,6 +4,7 @@
 AUTHOR = u'Gerald Combs'
 SITENAME = u'Wireshark'
 SITEURL = ''
+THEME = u'bootstrap'
 
 TIMEZONE = 'US/Pacific'
 
@@ -19,4 +20,13 @@ LINKS =  (('Pelican', 'http://docs.notmyidea.org/alexis/pelican/'),
 SOCIAL = (('You can add links in your config file', '#'),
           ('Another social link', '#'),)
 
+GOOGLE_ANALYTICS = u'UA-605389-2'
+
 DEFAULT_PAGINATION = False
+
+PAGE_DIR = ''
+ARTICLE_DIR = 'news'
+
+TEMPLATE_PAGES = {
+	'content/index.html': 'output/index.html',
+}
