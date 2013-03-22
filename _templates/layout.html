@@ -5,6 +5,11 @@
     {% include 'page.header.html' %}
     
     {% if site.title %}<title>{% if title %}{{ title }} &ndash; {% endif %}{{ site.title }}{% if not title and site.subtitle %} &ndash; {{ site.subtitle }}{% endif %}</title>{% endif %}
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap -->
+    <link href="{{ get_asset('bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" media="screen">
+    <link href="{{ get_asset('bootstrap/css/bootstrap-responsive.min.css') }}" rel="stylesheet">
 </head>
 
 <body>
@@ -43,5 +48,8 @@
             <p>{% if site.author %}Copyright &copy; {{ none|date('%Y') }} {{ site.author }} &ndash; {% endif %}powered by <a href="http://mynt.mirroredwhite.com/">mynt</a></p>
         </div>
     </div>
+
+    <script src="http://code.jquery.com/jquery.js"></script>
+    <script src="{{ get_asset('bootstrap/js/bootstrap.min.js') }}"></script>
 </body>
 </html>
