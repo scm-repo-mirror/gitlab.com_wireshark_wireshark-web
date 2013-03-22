@@ -37,6 +37,7 @@
          {#  Menu  -#}
          <div class="nav-collapse collapse">
             <ul class="nav" role="navigation">
+
                 <li class="dropdown">
                     <a id="drop1" href="#" role="button" class="dropdown-toggle" data-toggle="dropdown">Wireshark <b class="caret"></b></a>
                     <ul class="dropdown-menu" role="menu" aria-labelledby="drop1">
@@ -45,22 +46,49 @@
                         <li role="presentation"><a role="menuitem" tabindex="-1" href="https://blog.wireshark.org/">Blog</a></li>
                     </ul>
                 </li>
+
+                <li class="dropdown">
+                    <a id="drop2" href="#" role="button" class="dropdown-toggle" data-toggle="dropdown">Get Help <b class="caret"></b></a>
+                    <ul class="dropdown-menu" role="menu" aria-labelledby="drop2">
+                        <li role="presentation"><a role="menuitem" tabindex="-1" href="/faq.html">FAQs</a></li>
+                        <li role="presentation"><a role="menuitem" tabindex="-1" href="/docs/">Documentation</a></li>
+                        <li role="presentation"><a role="menuitem" tabindex="-1" href="/lists/">Mailing Lists</a></li>
+                        <li role="presentation"><a role="menuitem" tabindex="-1" href="/tools/">Online Tools</a></li>
+                        <li role="presentation"><a role="menuitem" tabindex="-1" href="http://wiki.wireshark.org/">Wiki</a></li>
+                        <li role="presentation"><a role="menuitem" tabindex="-1" href="https://bugs.wireshark.org/">Bug Tracker</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a id="drop3" href="#" role="button" class="dropdown-toggle" data-toggle="dropdown">Develop <b class="caret"></b></a>
+                    <ul class="dropdown-menu" role="menu" aria-labelledby="drop3">
+                        <li role="presentation"><a role="menuitem" tabindex="-1" href="/develop.html">Get Involved</a></li>
+                        <li role="presentation"><a role="menuitem" tabindex="-1" href="/docs/wsdg_html_chunked">Developer's Guide</a></li>
+                        <li role="presentation"><a role="menuitem" tabindex="-1" href="http://anonsvn.wireshark.org/viewvc/viewvc.cgi">Browse the Code</a></li>
+                        <li role="presentation"><a role="menuitem" tabindex="-1" href="/download/automated">Latest Builds</a></li>
+                    </ul>
+                </li>
+
             </ul>
 
 {#
-            <a href="/">Wireshark</a>
-            <ul class="dropdown-menu">
-                <li><a href="/about.html">About</a></li>
-                <li><a href="/download.html">Download</a></li>
-                <li><a href="https://blog.wireshark.org/">Blog</a></li>
-            </ul>
+        <li class="item navLearn"><a class="firstLevel" name="help_menu" href="/docs/"><span>Get Help</span></a>
+          <ul>
+            <li><a href="http://ask.wireshark.org/">Ask a Question</a></li>
+            <li><a href="/faq.html">FAQs</a></li>
+            <li><a href="/docs/">Documentation</a></li>
+            <li><a href="/lists/">Mailing Lists</a></li>
+            <li><a href="/tools/">Online Tools</a></li>
+            <li><a href="http://wiki.wireshark.org/">Wiki</a></li>
+            <li><a href="https://bugs.wireshark.org/">Bug Tracker</a></li>
+          </ul>
         </li>
-
-
-
-               <li><a href="{{ get_url('blogs/') }}">Blogs</a></li>
-               <li><a href="{{ get_url('services/') }}">Services</a></li>
-            </ul>
+        <li class="item last navDevelop"><a class="firstLevel" name="develop_menu" href="/develop.html"><span>Develop</span></a>
+          <ul>
+            <li><a href="/develop.html">Get Involved</a></li>
+            <li><a href="/docs/wsdg_html_chunked">Developer's Guide</a></li>
+            <li><a href="http://anonsvn.wireshark.org/viewvc/viewvc.cgi">Browse the Code</a></li>
+            <li><a href="/download/automated">Latest Builds</a></li>
 #}
          </div>
       </div>
