@@ -13,6 +13,32 @@
 </head>
 
 <body>
+
+<div class="navbar navbar-inverse">
+   <div class="navbar-inner">
+      <div class="container">
+
+         <button type="button" class="btn btn-navbar" data-toggle="collapse"
+                  data-target=".nav-collapse">
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+         </button>
+
+         {#  Site title  -#}
+         <a class="brand" href="{{ get_url('/') }}">{{ site.title }}</a>
+
+         {#  Menu  -#}
+         <div class="nav-collapse collapse">
+            <ul class="nav">
+               <li><a href="{{ get_url('blogs/') }}">Blogs</a></li>
+               <li><a href="{{ get_url('services/') }}">Services</a></li>
+            </ul>
+         </div>
+      </div>
+   </div>
+</div>
+
     <div id="container">
         <div id="nav">
             <ul>
@@ -47,6 +73,17 @@
         <div id="footer">
             <p>{% if site.author %}Copyright &copy; {{ none|date('%Y') }} {{ site.author }} &ndash; {% endif %}powered by <a href="http://mynt.mirroredwhite.com/">mynt</a></p>
         </div>
+
+<footer>
+   <p class="pull-right">
+      <a onclick="scrollToTop();return false;" href="#"><i
+      class="icon-arrow-up"></i></a>
+      <a href="#">Back to top</a>
+   </p>
+   <p>&copy; {{ none|date('%Y') }} example.com, All Rights Reserved
+      &middot;</p>
+</footer>
+
     </div>
 
     <script src="http://code.jquery.com/jquery.js"></script>
