@@ -8,42 +8,38 @@
 #}
 
 {% block content %}
-<ul class="navigation horizontal icon">
-  <li class="begin"></li>
-  <li class="item navDownload">
+
+<div class="row">
+  <div class="well span3 offset1">
     <a href="/download.html" title="Download Wireshark…">
       <span class="i"><span class="hidden">Download Wireshark</span></span>
       <span class="t">Get Started Now</span>
     </a>
-  </li>
-  <li class="item navLearn">
+  </div>
+  <div class="well span3 offset1">
     <a href="/docs/" title="Learn Wireshark…">
       <span class="i"><span class="hidden">Learn Wireshark</span></span>
       <span class="t">Resources and Documentation</span>
     </a>
-  </li>
-  <li class="item navEnhance">
+  </div>
+  <div class="well span3 offset1">
     <a href="http://www.riverbed.com/us/products/cascade/wireshark_enhancements/" title="Enhance Wireshark…">
       <span class="i"><span class="hidden">Enhance Wireshark</span></span>
       <span class="t">Riverbed Technology</span>
     </a>
-  </li>
-  <li class="end"></li>
-</ul>
+  </div>
+</div>
+
+<div class="row">
+
+  <div class="span2">
+
+    <div class="module newsAndEvents">
+      <div class="heading"><span>News And Events</span><a class="rss" href="http://www.wireshark.org/news.rss" title="RSS…"><span>RSS</span></a></div>
+      <div class="content">
 
 
-<div id="main">
-
-  <div class="cols thirds">
-
-    <div class="col">
-
-      <div class="module newsAndEvents">
-        <div class="heading"><span>News And Events</span><a class="rss" href="http://www.wireshark.org/news.rss" title="RSS…"><span>RSS</span></a></div>
-        <div class="content">
-
-
-          <h3 class="title"><a href="http://www.wiresharkbook.com/">Wireshark 101 Released!</a></h3>
+        <h3 class="title"><a href="http://www.wiresharkbook.com/">Wireshark 101 Released!</a></h3>
 
 <div style="float:right;">
   <a href="http://www.wiresharkbook.com/"><img src="http://ws.cf.wireshark.net/image/wireshark-101.png"></a>
@@ -133,7 +129,7 @@ now available.
 
     </div>
 
-    <div class="col second">
+    <div class="span7">
 
       <div class="module wiresharkBlog">
         <div class="heading"><span>Wireshark Blog</span><a class="rss" href="https://blog.wireshark.org/feed/" title="RSS…"><span>RSS</span></a></div>
@@ -183,13 +179,11 @@ now available.
       </div>
     </div>
 
-    <div class="col last">
+    <div class="span3">
 
       <wireshark:enhancements no-break="true">
 
     </div>
-  <div class="end"></div>
 
-<wireshark:page-footer>
 
 {% endblock %} {# content #}
