@@ -108,7 +108,7 @@ Thanks to all of the users and developers for making this happen!
             <a href="download.html">Stable: Wireshark {{ versions.stable }}</a>
           </h3>
           <p class="postinfo">
-            <a href="/news/20130306.html"><wireshark:stable-relfulldate></a>
+            <a href="/news/20130306.html">{{ versions.stable_win32inst_date|date('%B %-d, %Y') }}</a>
           </p>
           <p>
 Wireshark {{ versions.stable }} has been released. Installers for
@@ -120,14 +120,14 @@ now available.
             <a href="/download.html#oldstable_release">Old Stable: Wireshark {{ versions.oldstable }}</a>
           </h3>
           <p class="postinfo">
-            <a href="/news/20130306.html">{{ versions.stable_win32inst_date|date('+%B %-d, %Y') }}</a>
+            <a href="/news/20130306.html">{{ versions.oldstable_win32inst_date|date('%B %-d, %Y') }}</a>
           </p>
 
           <h3 class="title">
             <a href="/download.html#development_release">Development: Wireshark {{ versions.development }}</a>
           </h3>
           <p class="postinfo">
-            <a href="/news/20130312.html"><wireshark:development-relfulldate></a>
+            <a href="/news/20130312.html">{{ versions.development_win32inst_date|date('%B %-d, %Y') }}</a>
           </p>
 
           <p><a class="more" href="/download.html" title="Download Page…"><b>Download Page &raquo;</b></a></p>
