@@ -1,91 +1,83 @@
-# Version templates
+{# Version definitions and macros #}
+{%
 
-#use wml::std::href
+set stable_win32inst_bytes = 21173600
+set stable_win32inst_date = '2013-03-06'
+set oldstable_win32inst_date = '2013-03-06'
+set development_win32inst_date = '2013-03-12'
 
-<mp4h-output-radix 2>
-<set-var stable_win32inst_bytes=21173600>
-<set-var stable_win32inst_date=2013-03-06>
-<set-var oldstable_win32inst_date=2013-03-06>
-<set-var development_win32inst_date=2013-03-12>
+set stable = '1.8.6'
+set oldstable = '1.6.14'
+set development = '1.9.1'
+%}
 
-<define-tag wireshark:stable-version whitespace=delete>
-1.8.6
-</define-tag>;;;wireshark:stable-version
-
-<define-tag wireshark:oldstable-version whitespace=delete>
-1.6.14
-</define-tag>;;;wireshark:oldstable-version
-
-<define-tag wireshark:development-version whitespace=delete>
-1.9.1
-</define-tag>;;;wireshark:development-version
-
-
-<define-tag wireshark:stable-win32inst-b whitespace=delete>
+{#
+set stable-win32inst-b whitespace=delete>
 <get-var stable_win32inst_bytes>
 </define-tag>;;;wireshark:stable-win32inst-b
 
-<define-tag wireshark:stable-win32inst-kb whitespace=delete>
+set stable-win32inst-kb whitespace=delete>
 <divide <get-var stable_win32inst_bytes> 1024.0>
 </define-tag>;;;wireshark:stable-win32inst-kb
 
-<define-tag wireshark:stable-win32inst-mb whitespace=delete>
+set stable-win32inst-mb whitespace=delete>
 <divide <get-var stable_win32inst_bytes> 1024.0 1024.0>
 </define-tag>;;;wireshark:stable-win32inst-mb
 
-<define-tag wireshark:stable-relday whitespace=delete>
+set stable-relday whitespace=delete>
 <include command="date -d <get-var stable_win32inst_date> +%d">
 </define-tag>;;;wireshark:stable-relday
 
-<define-tag wireshark:stable-relmonth whitespace=delete>
+set stable-relmonth whitespace=delete>
 <include command="date -d <get-var stable_win32inst_date> +%m">
 </define-tag>;;;wireshark:stable-relmonth
 
-<define-tag wireshark:stable-relyear whitespace=delete>
+set stable-relyear whitespace=delete>
 <substring <get-var stable_win32inst_date> 0 4 >
 </define-tag>;;;wireshark:stable-relyear
 
-<define-tag wireshark:stable-relfulldate whitespace=delete>
+set stable-relfulldate whitespace=delete>
 <include command="date -d <get-var stable_win32inst_date> '+%B %-d, %Y'">
 </define-tag>;;;wireshark:stable-relfulldate
 
-<define-tag wireshark:oldstable-relday whitespace=delete>
+set oldstable-relday whitespace=delete>
 <include command="date -d <get-var oldstable_win32inst_date> +%-d">
 </define-tag>;;;wireshark:oldstable-relday
 
-<define-tag wireshark:oldstable-relmonth whitespace=delete>
+set oldstable-relmonth whitespace=delete>
 <include command="date -d <get-var oldstable_win32inst_date> +%-m">
 </define-tag>;;;wireshark:oldstable-relmonth
 
-<define-tag wireshark:oldstable-relyear whitespace=delete>
+set oldstable-relyear whitespace=delete>
 <substring <get-var oldstable_win32inst_date> 0 4 >
 </define-tag>;;;wireshark:oldstable-relyear
 
-<define-tag wireshark:oldstable-relfulldate whitespace=delete>
+set oldstable-relfulldate whitespace=delete>
 <include command="date -d <get-var oldstable_win32inst_date> '+%B %-d, %Y'">
 </define-tag>;;;wireshark:oldstable-relfulldate
 
-<define-tag wireshark:development-relday whitespace=delete>
+set development-relday whitespace=delete>
 <include command="date -d <get-var development_win32inst_date> +%-d">
 </define-tag>;;;wireshark:development-relday
 
-<define-tag wireshark:development-relmonth whitespace=delete>
+set development-relmonth whitespace=delete>
 <include command="date -d <get-var development_win32inst_date> +%-m">
 </define-tag>;;;wireshark:development-relmonth
 
-<define-tag wireshark:development-relyear whitespace=delete>
+set development-relyear whitespace=delete>
 <substring <get-var development_win32inst_date> 0 4 >
 </define-tag>;;;wireshark:development-relyear
 
-<define-tag wireshark:development-relfulldate whitespace=delete>
+set development-relfulldate whitespace=delete>
 <include command="date -d <get-var development_win32inst_date> '+%B %-d, %Y'">
 </define-tag>;;;wireshark:development-relfulldate
 
-<define-tag wireshark:development-relrfc822date whitespace=delete>
+set development-relrfc822date whitespace=delete>
 <include command="date -d <get-var development_win32inst_date> '+%a, %d %b %Y %T %z'">
 </define-tag>;;;wireshark:development-relrfc822date
 
-<define-tag wireshark:download-box>
+
+set download-box>
   <div id="dl_box">
 
 <script type="text/javascript">
@@ -253,3 +245,4 @@ document.write("<p><span class=\"loading\">Loading…</span></p>");
 
   </div>
 </define-tag>;;; wireshark:download-box
+#}

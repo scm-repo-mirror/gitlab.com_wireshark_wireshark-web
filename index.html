@@ -1,4 +1,5 @@
 {% extends 'layout.html' %}
+{% import 'versions.html' as versions %}
 
 {#
 #include "pageparts.wml"
@@ -104,26 +105,26 @@ Thanks to all of the users and developers for making this happen!
         <div class="heading"><span>Latest Release</span><a class="rss" href="http://www.wireshark.org/lists/wireshark-announce.rss" title="RSS…"><span>RSS</span></a></div>
         <div class="content">
           <h3 class="title">
-            <a href="download.html">Stable: Wireshark <wireshark:stable-version></a>
+            <a href="download.html">Stable: Wireshark {% versions.stable %}</a>
           </h3>
           <p class="postinfo">
             <a href="/news/20130306.html"><wireshark:stable-relfulldate></a>
           </p>
           <p>
-Wireshark <wireshark:stable-version> has been released. Installers for
+Wireshark {% versions.stable %} has been released. Installers for
 Windows, Mac OS X 10.5.5 and above (Intel and PPC), and source code is
 now available.
           </p>
 
           <h3 class="title">
-            <a href="/download.html#oldstable_release">Old Stable: Wireshark <wireshark:oldstable-version></a>
+            <a href="/download.html#oldstable_release">Old Stable: Wireshark {% versions.oldstable %}</a>
           </h3>
           <p class="postinfo">
             <a href="/news/20130306.html"><wireshark:oldstable-relfulldate></a>
           </p>
 
           <h3 class="title">
-            <a href="/download.html#development_release">Development: Wireshark <wireshark:development-version></a>
+            <a href="/download.html#development_release">Development: Wireshark {% versions.development %}</a>
           </h3>
           <p class="postinfo">
             <a href="/news/20130312.html"><wireshark:development-relfulldate></a>
