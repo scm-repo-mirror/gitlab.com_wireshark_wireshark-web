@@ -1,0 +1,255 @@
+# Version templates
+
+#use wml::std::href
+
+<mp4h-output-radix 2>
+<set-var stable_win32inst_bytes=21173600>
+<set-var stable_win32inst_date=2013-03-06>
+<set-var oldstable_win32inst_date=2013-03-06>
+<set-var development_win32inst_date=2013-03-12>
+
+<define-tag wireshark:stable-version whitespace=delete>
+1.8.6
+</define-tag>;;;wireshark:stable-version
+
+<define-tag wireshark:oldstable-version whitespace=delete>
+1.6.14
+</define-tag>;;;wireshark:oldstable-version
+
+<define-tag wireshark:development-version whitespace=delete>
+1.9.1
+</define-tag>;;;wireshark:development-version
+
+
+<define-tag wireshark:stable-win32inst-b whitespace=delete>
+<get-var stable_win32inst_bytes>
+</define-tag>;;;wireshark:stable-win32inst-b
+
+<define-tag wireshark:stable-win32inst-kb whitespace=delete>
+<divide <get-var stable_win32inst_bytes> 1024.0>
+</define-tag>;;;wireshark:stable-win32inst-kb
+
+<define-tag wireshark:stable-win32inst-mb whitespace=delete>
+<divide <get-var stable_win32inst_bytes> 1024.0 1024.0>
+</define-tag>;;;wireshark:stable-win32inst-mb
+
+<define-tag wireshark:stable-relday whitespace=delete>
+<include command="date -d <get-var stable_win32inst_date> +%d">
+</define-tag>;;;wireshark:stable-relday
+
+<define-tag wireshark:stable-relmonth whitespace=delete>
+<include command="date -d <get-var stable_win32inst_date> +%m">
+</define-tag>;;;wireshark:stable-relmonth
+
+<define-tag wireshark:stable-relyear whitespace=delete>
+<substring <get-var stable_win32inst_date> 0 4 >
+</define-tag>;;;wireshark:stable-relyear
+
+<define-tag wireshark:stable-relfulldate whitespace=delete>
+<include command="date -d <get-var stable_win32inst_date> '+%B %-d, %Y'">
+</define-tag>;;;wireshark:stable-relfulldate
+
+<define-tag wireshark:oldstable-relday whitespace=delete>
+<include command="date -d <get-var oldstable_win32inst_date> +%-d">
+</define-tag>;;;wireshark:oldstable-relday
+
+<define-tag wireshark:oldstable-relmonth whitespace=delete>
+<include command="date -d <get-var oldstable_win32inst_date> +%-m">
+</define-tag>;;;wireshark:oldstable-relmonth
+
+<define-tag wireshark:oldstable-relyear whitespace=delete>
+<substring <get-var oldstable_win32inst_date> 0 4 >
+</define-tag>;;;wireshark:oldstable-relyear
+
+<define-tag wireshark:oldstable-relfulldate whitespace=delete>
+<include command="date -d <get-var oldstable_win32inst_date> '+%B %-d, %Y'">
+</define-tag>;;;wireshark:oldstable-relfulldate
+
+<define-tag wireshark:development-relday whitespace=delete>
+<include command="date -d <get-var development_win32inst_date> +%-d">
+</define-tag>;;;wireshark:development-relday
+
+<define-tag wireshark:development-relmonth whitespace=delete>
+<include command="date -d <get-var development_win32inst_date> +%-m">
+</define-tag>;;;wireshark:development-relmonth
+
+<define-tag wireshark:development-relyear whitespace=delete>
+<substring <get-var development_win32inst_date> 0 4 >
+</define-tag>;;;wireshark:development-relyear
+
+<define-tag wireshark:development-relfulldate whitespace=delete>
+<include command="date -d <get-var development_win32inst_date> '+%B %-d, %Y'">
+</define-tag>;;;wireshark:development-relfulldate
+
+<define-tag wireshark:development-relrfc822date whitespace=delete>
+<include command="date -d <get-var development_win32inst_date> '+%a, %d %b %Y %T %z'">
+</define-tag>;;;wireshark:development-relrfc822date
+
+<define-tag wireshark:download-box>
+  <div id="dl_box">
+
+<script type="text/javascript">
+document.write("<p><span class=\"loading\">Loading…</span></p>");
+</script>
+<noscript>
+<ul>
+
+  <li>Stable Release (<wireshark:stable-version>)
+  <table>
+    <tbody>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win32/Wireshark-win32-<wireshark:stable-version>.exe">Windows Installer (32-bit)</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win64/Wireshark-win64-<wireshark:stable-version>.exe">Windows Installer (64-bit)</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win32/Wireshark-<wireshark:stable-version>.u3p">Windows U3</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+
+      <td><a class="dl_link" href="/download/win32/WiresharkPortable-<wireshark:stable-version>.paf.exe">Windows PortableApps</a></td>
+    </tr>
+
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/osx/Wireshark <wireshark:stable-version> Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/osx/Wireshark <wireshark:stable-version> Intel 32.dmg">OS X 10.5 and later Intel 32-bit .dmg</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/osx/Wireshark <wireshark:stable-version> PPC 32.dmg">OS X 10.5 and later PPC 32-bit .dmg</a></td>
+    </tr>
+
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/src/wireshark-<wireshark:stable-version>.tar.bz2">Source Code</a></td>
+    </tr>
+
+  </tbody></table>
+  </li>
+
+  <li>Old Stable Release (<wireshark:oldstable-version>)
+  <table>
+    <tbody>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win32/wireshark-win32-<wireshark:oldstable-version>.exe">Windows Installer (32-bit)</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win64/wireshark-win64-<wireshark:oldstable-version>.exe">Windows Installer (64-bit)</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win32/wireshark-<wireshark:oldstable-version>.u3p">Windows U3</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+
+      <td><a class="dl_link" href="/download/win32/WiresharkPortable-<wireshark:oldstable-version>.paf.exe">Windows PortableApps</a></td>
+    </tr>
+
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/osx/Wireshark <wireshark:oldstable-version> Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/osx/Wireshark <wireshark:oldstable-version> Intel 32.dmg">OS X 10.5 and later Intel 32-bit .dmg</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/osx/Wireshark <wireshark:oldstable-version> PPC 32.dmg">OS X 10.5 and later PPC 32-bit .dmg</a></td>
+    </tr>
+
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/src/wireshark-<wireshark:oldstable-version>.tar.bz2">Source Code</a></td>
+    </tr>
+  </tbody></table>
+  </li>
+
+  <li>Development Release (<wireshark:development-version>)
+    <table>
+    <tbody>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win64/Wireshark-win64-<wireshark:development-version>.exe">Windows Installer (64-bit)</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win32/Wireshark-win32-<wireshark:development-version>.exe">Windows Installer</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win32/Wireshark-<wireshark:development-version>.u3p">Windows U3</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/win32/WiresharkPortable-<wireshark:development-version>.paf.exe">Windows PortableApps</a></td>
+    </tr>
+
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/osx/Wireshark <wireshark:development-version> Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/osx/Wireshark <wireshark:development-version> Intel 32.dmg">OS X 10.5 and later Intel 32-bit .dmg</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/osx/Wireshark <wireshark:development-version> PPC 32.dmg">OS X 10.5 and later PPC 32-bit .dmg</a></td>
+    </tr>
+
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/src/wireshark-<wireshark:development-version>.tar.bz2">Source Code</a></td>
+    </tr>
+  </tbody></table>
+  </li>
+
+  <li>Documentation
+  <table>
+    <tbody><tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/docs/wsug_html_chunked/">Online (Multiple Pages)</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+
+      <td><a class="dl_link" href="/docs/wsug_html/">Online (Single Page)</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/docs/user-guide-us.pdf">U.S. PDF</a></td>
+    </tr>
+    <tr>
+
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/docs/user-guide-a4.pdf">A4 PDF</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/download/docs/user-guide.chm">Windows HTML Help</a></td>
+    </tr>
+
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="/docs/">All Documentation</a></td>
+    </tr>
+  </tbody></table>
+  </li>
+</ul>
+</noscript>
+
+  </div>
+</define-tag>;;; wireshark:download-box
