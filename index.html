@@ -1,5 +1,6 @@
 {% extends 'layout.html' %}
 {% import 'versions.html' as versions %}
+{% import 'blog-entries.html' as blog_entries %}
 
 {#
 #include "pageparts.wml"
@@ -126,11 +127,9 @@ now available.
 
   <div class="span6">
 
-    <div class="module wiresharkBlog">
+    <div class="content">
       <div class="heading"><span>Wireshark Blog</span><a class="rss" href="https://blog.wireshark.org/feed/" title="RSS…"><span>RSS</span></a></div>
-      <div class="content">
-<include command="./get-blog-entries.py">
-      </div>
+{% blog_entries.list() %}
     </div>
 
     <div class="break"></div>
