@@ -5,6 +5,7 @@ get-version-info - Generate Jinja2 macros for version numbers, dates, and sizes.
 '''
 
 import urllib2
+import os.path
 import time
 import sys
 import traceback
@@ -16,6 +17,7 @@ version_info = {
     'stable':      '1.8.6',
     'oldstable':   '1.6.14',
     'development': '1.9.1',
+    'generator':   os.path.basename(__file__)
 }
 
 def main():
@@ -53,8 +55,12 @@ def main():
         return 1
 
     content = u'''\
-{# Version definitions and macros #}
-{# $Id$ #}
+{#
+    Version definitions and macros
+    = DO NOT EDIT =
+    Automatically generated using %(generator)s
+    $Id$
+#}
 
 {%% set stable_win32inst_bytes = %(stable_win32inst_bytes)s %%}
 {%% set stable_win32inst_date = %(stable_win32inst_ts).1f %%} ## %(stable_win32inst_isodate)s
