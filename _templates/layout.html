@@ -74,7 +74,7 @@
          </ul>
 
         <form class="navbar-search pull-right" action="http://www.google.com/cse" id="cse-search-box">
-            <input type="text" class="search-query" name="q" placeholder="Search…">
+            <input type="text" class="search-query" name="q">
 <!--            <input type="submit" class="button submit likeimage" name="sa" value="Search" /> -->
             <input type="hidden" name="cx" value="partner-pub-8797272874272241:rr0bun-xdwz" />
             <input type="hidden" name="ie" value="UTF-8" />
@@ -134,18 +134,12 @@ jQuery(window).load(function() {
 <!-- / Google Analytics -->
 
 <script>
-  (function() {
-    var cx = 'partner-pub-8797272874272241:rr0bun-xdwz';
-    var gcse = document.createElement('script');
-    gcse.type = 'text/javascript';
-    gcse.async = true;
-    gcse.src = (document.location.protocol == 'https:' ? 'https:' : 'http:') +
-        '//www.google.com/cse/cse.js?cx=' + cx;
-    var s = document.getElementsByTagName('script')[0];
-    s.parentNode.insertBefore(gcse, s);
-  })();
+jQuery(window).load(function(){
+  $.ajax({ cache: true, dataType: "script",
+    url: document.location.protocol + '//www.google.com/cse/brand?form=cse-search-box&amp;lang=en'
+  });
+});
 </script>
-<gcse:search></gcse:search>
 
 </body>
 </html>
