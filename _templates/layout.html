@@ -73,10 +73,17 @@
 
          </ul>
 
-         <ul class="nav pull-right">
+        <form class="navbar-search pull-left" action="http://www.google.com/cse" id="cse-search-box">
+            <input type="text" class="search-query" name="q" placeholder="Search">
+<!--            <input type="submit" class="button submit likeimage" name="sa" value="Search" /> -->
+            <input type="hidden" name="cx" value="partner-pub-8797272874272241:rr0bun-xdwz" />
+            <input type="hidden" name="ie" value="UTF-8" />
+        </form>
+
+        <ul class="nav pull-right">
            <li><a href="http://www.riverbed.com/">Our Sponsor</a></li>
            <li><a href="http://www.winpcap.org/">WinPcap</a></li>
-         </ul>
+        </ul>
 
       </div>
    </div>
@@ -101,14 +108,39 @@
         </div>
 
 <footer>
-   <p class="pull-right">
-      <a onclick="scrollToTop();return false;" href="#"><i
-      class="icon-arrow-up"></i></a>
-      <a href="#">Back to top</a>
-   </p>
+    <p>
+        Wireshark and the "fin" logo are registered trademarks of the Wireshark Foundation
+        <span class="pull-right">
+           <a onclick="scrollToTop();return false;" href="#"><i class="icon-arrow-up"></i></a>
+           <a href="#">Back to top</a>
+        </span>
+    </p>
 </footer>
 
     </div>
+
+{# http://lyncd.com/2009/03/better-google-analytics-javascript/ #}
+<!-- Google Analytics -->
+<script type="text/javascript">
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-605389-2']);
+_gaq.push(['_trackPageview']);
+
+jQuery(window).load(function() {
+  var ga_src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+  $.ajax({ cache: true, dataType: "script", url: ga_src });
+});
+</script>
+<!-- / Google Analytics -->
+
+<script type="text/javascript">
+jQuery(window).load(function(){
+  $.ajax({ cache: true, dataType: "script",
+    url: document.location.protocol + '//www.google.com/cse/brand?form=cse-search-box&amp;lang=en'
+  });
+});
+
+</script>
 
 </body>
 </html>
