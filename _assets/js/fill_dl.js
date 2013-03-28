@@ -317,15 +317,14 @@ function fill_dl_box() {
         if (acc_val.add_prefix) {
           prefix = url_pfx;
         }
-        acc_html += '<div class="accordion" id="' + acc_val.name + '">\n';
+        acc_html += '<div class="accordion" id="accordion-' + acc_key + '">\n';
         acc_html += '  <div class="accordion-group">\n';
         acc_html += '    <div class="accordion-heading">\n';
-        acc_html += '      <a class="accordion-toggle" data-parent="# ' + acc_val.name + '" data-toggle="collapse" href="#panel1">Panel 1</a>';
+        acc_html += '      <a class="accordion-toggle" data-parent="#accordion-' + acc_key + '" data-toggle="collapse" href="#' + acc_key + '">' + acc_val.name +'</a>';
         acc_html += '    </div>\n';
-        acc_html += '    <div class="class="accordion-body collapse" id="panel1">\n';
+        acc_html += '    <div class="class="accordion-body collapse" id="' + acc_key + '">\n';
         acc_html += '      <div class="accordion-inner">\n';
 
-        acc_html += '  <li><h3><a href="#">' + acc_val.name +'</a></h3>\n';
         acc_html += '  <div id="' + acc_id + '"><table>\n';
         $.each(acc_val.tbcontent, function(tc_key, tc_val){
             var url_path = tc_val.url;
@@ -357,11 +356,12 @@ function fill_dl_box() {
         });
         acc_html += '  </table></div>\n';
         acc_html += '  </li>\n';
+
+        acc_html += '      </div>\n';
+        acc_html += '    </div>\n';
+        acc_html += '  </div>\n';
+        acc_html += '</div>\n';
     });
-    acc_html += '      </div>\n';
-    acc_html += '    </div>\n';
-    acc_html += '  </div>\n';
-    acc_html += '</div>\n';
 
     $("#dl_box").html(acc_html);
     $("#dl_accordion").accordion({
