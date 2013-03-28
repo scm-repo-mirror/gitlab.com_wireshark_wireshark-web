@@ -256,9 +256,13 @@
 
 <script src="/mirrors.js"></script>
 <script src="{{ get_asset('/js/purl.min.js') }}"></script>
-<script src="{{ get_asset('/js/fill_dl.js') }}?stable={{ versions.stable }}&oldstable={{ versions.oldstable }}&development={{ versions.development }}"></script>
+<script src="{{ get_asset('/js/fill_dl.js') }}"></script>
 <script>
 $(document).ready(function(){
+  var stable_ver = "{{ versions.stable }}";
+  var oldstable_ver = "{{ versions.oldstable }}";
+  var devleopment_ver = "{{ versions.development }}";
+
   fill_dl_box();
   fill_dl_mirrors();
 });
