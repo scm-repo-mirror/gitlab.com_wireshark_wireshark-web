@@ -255,10 +255,10 @@
 </div>
 
 
-<script type="text/javascript" src="/mirrors.js"></script>
-<script type="text/javascript" src="{{ get_asset('/js/purl.min.js) }}"></script>
-<script type="text/javascript" src="{{ get_asset('/js/fill_dl.js') }}?stable={{ versions.stable }}&oldstable={{ versions.oldstable }}&development={{ versions.development }}"></script>
-<script type="text/javascript">
+<script src="/mirrors.js"></script>
+<script src="{{ get_asset('/js/purl.min.js') }}"></script>
+<script src="{{ get_asset('/js/fill_dl.js') }}?stable={{ versions.stable }}&oldstable={{ versions.oldstable }}&development={{ versions.development }}"></script>
+<script>
 $(document).ready(function(){
   fill_dl_box();
   fill_dl_mirrors();
