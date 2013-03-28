@@ -8,124 +8,124 @@ var development = $.url().param('development');
 // Download page menu tree
 var dl_tree = {
   'stable_rel': {
-    'name': 'Stable Release (' + $stable + ')',
+    'name': 'Stable Release (' + stable + ')',
     'add_prefix': true,
     'tbcontent': {
       'win64': {
         'name': 'Windows Installer (64-bit)',
-        'url': '/win64/Wireshark-win64-' + $stable + '.exe'
+        'url': '/win64/Wireshark-win64-' + stable + '.exe'
       },
       'win32': {
         'name': 'Windows Installer (32-bit)',
-        'url': '/win32/Wireshark-win32-' + $stable + '.exe'
+        'url': '/win32/Wireshark-win32-' + stable + '.exe'
       },
       'win32u3p': {
         'name': 'Windows U3 (32-bit)',
-        'url': '/win32/Wireshark-' + $stable + '.u3p'
+        'url': '/win32/Wireshark-' + stable + '.u3p'
       },
       'win32papps': {
         'name': 'Windows PortableApps (32-bit)',
-        'url': '/win32/WiresharkPortable-' + $stable + '.paf.exe'
+        'url': '/win32/WiresharkPortable-' + stable + '.paf.exe'
       },
 
       'macintel64': {
         'name': 'OS X 10.6 and later Intel 64-bit .dmg',
-        'url': '/osx/Wireshark ' + $stable + ' Intel 64.dmg'
+        'url': '/osx/Wireshark ' + stable + ' Intel 64.dmg'
       },
       'macintel': {
         'name': 'OS X 10.5 and later Intel 32-bit .dmg',
-        'url': '/osx/Wireshark ' + $stable + ' Intel 32.dmg'
+        'url': '/osx/Wireshark ' + stable + ' Intel 32.dmg'
       },
       'macppc': {
         'name': 'OS X 10.5 and later PPC 32-bit .dmg',
-        'url': '/osx/Wireshark ' + $stable + ' PPC 32.dmg'
+        'url': '/osx/Wireshark ' + stable + ' PPC 32.dmg'
       },
 
       'source': {
         'name': 'Source Code',
-        'url': '/src/wireshark-' + $stable + '.tar.bz2'
+        'url': '/src/wireshark-' + stable + '.tar.bz2'
       }
     }
   },
 
   'oldstable_rel': {
-    'name': 'Old Stable Release (' + $oldstable + ')',
+    'name': 'Old Stable Release (' + oldstable + ')',
     'add_prefix': true,
     'tbcontent': {
       'win64': {
         'name': 'Windows Installer (64-bit)',
-        'url': '/win64/wireshark-win64-' + $oldstable + '.exe'
+        'url': '/win64/wireshark-win64-' + oldstable + '.exe'
       },
       'win32': {
         'name': 'Windows Installer (32-bit)',
-        'url': '/win32/wireshark-win32-' + $oldstable + '.exe'
+        'url': '/win32/wireshark-win32-' + oldstable + '.exe'
       },
       'win32u3p': {
         'name': 'Windows U3 (32-bit)',
-        'url': '/win32/wireshark-' + $oldstable + '.u3p'
+        'url': '/win32/wireshark-' + oldstable + '.u3p'
       },
       'win32papps': {
         'name': 'Windows PortableApps (32-bit)',
-        'url': '/win32/WiresharkPortable-' + $oldstable + '.paf.exe'
+        'url': '/win32/WiresharkPortable-' + oldstable + '.paf.exe'
       },
 
       'macintel64': {
         'name': 'OS X 10.6 and later Intel 64-bit .dmg',
-        'url': '/osx/Wireshark ' + $oldstable + ' Intel 64.dmg'
+        'url': '/osx/Wireshark ' + oldstable + ' Intel 64.dmg'
       },
       'macintel': {
         'name': 'OS X 10.5 and later Intel 32-bit .dmg',
-        'url': '/osx/Wireshark ' + $oldstable + ' Intel 32.dmg'
+        'url': '/osx/Wireshark ' + oldstable + ' Intel 32.dmg'
       },
       'macppc': {
         'name': 'OS X 10.5 and later PPC 32-bit .dmg',
-        'url': '/osx/Wireshark ' + $oldstable + ' PPC 32.dmg'
+        'url': '/osx/Wireshark ' + oldstable + ' PPC 32.dmg'
       },
 
       'source': {
         'name': 'Source Code',
-        'url': '/src/wireshark-' + $oldstable + '.tar.bz2'
+        'url': '/src/wireshark-' + oldstable + '.tar.bz2'
       }
     }
   },
 
   'development_rel': {
-    'name':   'Development Release (' + $development + ')',
+    'name':   'Development Release (' + development + ')',
     'add_prefix': true,
     'tbcontent': {
       'win64': {
         'name': 'Windows Installer (64-bit)',
-        'url': '/win64/Wireshark-win64-' + $development + '.exe'
+        'url': '/win64/Wireshark-win64-' + development + '.exe'
       },
       'win32': {
         'name': 'Windows Installer (32-bit)',
-        'url': '/win32/Wireshark-win32-' + $development + '.exe'
+        'url': '/win32/Wireshark-win32-' + development + '.exe'
       },
       'win32u3p': {
         'name': 'Windows U3',
-        'url': '/win32/Wireshark-' + $development + '.u3p'
+        'url': '/win32/Wireshark-' + development + '.u3p'
       },
       'win32papps': {
         'name': 'Windows PortableApps',
-        'url': '/win32/WiresharkPortable-' + $development + '.paf.exe'
+        'url': '/win32/WiresharkPortable-' + development + '.paf.exe'
       },
 
       'macintel64': {
         'name': 'OS X 10.6 and later Intel 64-bit .dmg',
-        'url': '/osx/Wireshark ' + $development + ' Intel 64.dmg'
+        'url': '/osx/Wireshark ' + development + ' Intel 64.dmg'
       },
       'macintel': {
         'name': 'OS X 10.5 and later Intel 32-bit .dmg',
-        'url': '/osx/Wireshark ' + $development + ' Intel 32.dmg'
+        'url': '/osx/Wireshark ' + development + ' Intel 32.dmg'
       },
       'macppc': {
         'name': 'OS X 10.5 and later PPC 32-bit .dmg',
-        'url': '/osx/Wireshark ' + $development + ' PPC 32.dmg'
+        'url': '/osx/Wireshark ' + development + ' PPC 32.dmg'
       },
 
       'source': {
         'name': 'Source Code',
-        'url': '/src/wireshark-' + $development + '.tar.bz2'
+        'url': '/src/wireshark-' + development + '.tar.bz2'
       }
     }
   },
@@ -195,10 +195,10 @@ function fill_mirrors() {
         return;
     }
 
-    var exe_url = wr_loc['url'] + '/win32/Wireshark-win32-' + $stable + '.exe';
-    var exe64_url = wr_loc['url'] + '/win64/Wireshark-win64-' + $stable + '.exe';
-    var u3p_url = wr_loc['url'] + '/win32/Wireshark-' + $stable + '.u3p';
-    var paf_url = wr_loc['url'] + '/win32/WiresharkPortable-' + $stable + '.paf.exe';
+    var exe_url = wr_loc['url'] + '/win32/Wireshark-win32-' + stable + '.exe';
+    var exe64_url = wr_loc['url'] + '/win64/Wireshark-win64-' + stable + '.exe';
+    var u3p_url = wr_loc['url'] + '/win32/Wireshark-' + stable + '.u3p';
+    var paf_url = wr_loc['url'] + '/win32/WiresharkPortable-' + stable + '.paf.exe';
     var loc_name = dl_arrow + ' ' + wr_loc['name'];
 
     // Download link on front page
