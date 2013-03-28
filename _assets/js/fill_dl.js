@@ -161,7 +161,8 @@ var dl_tree = {
     }
   }
 };
-var dl_arrow = '<img src="/image/dlarrow.png">';
+//var dl_arrow = '<img src="/image/dlarrow.png">';
+var dl_arrow = '<b class="icon-download"></b>';
 
 
 function weighted_random_location() {
@@ -291,7 +292,7 @@ function fill_dl_box() {
     locations.sort(rand_sort);
     url_pfx = locations[0]['url'];
 
-    var acc_html = '<ul id="dl_accordion" class="ui-accordion-container">\n';
+    var acc_html = '';
     // Arrows:
     // Triangle: 25b6 / 25c0
     // Small triangle: 25b8 / 25c2
@@ -316,6 +317,14 @@ function fill_dl_box() {
         if (acc_val.add_prefix) {
           prefix = url_pfx;
         }
+        acc_html += '<div class="accordion" id="' + acc_val.name + '">\n';
+        acc_html += '  <div class="accordion-group">\n';
+        acc_html += '    <div class="accordion-heading">\n';
+        acc_html += '      <a class="accordion-toggle" data-parent="# ' + acc_val.name + '" data-toggle="collapse" href="#panel1">Panel 1</a>';
+        acc_html += '    </div>\n';
+        acc_html += '    <div class="class="accordion-body collapse" id="panel1">\n';
+        acc_html += '      <div class="accordion-inner">\n';
+
         acc_html += '  <li><h3><a href="#">' + acc_val.name +'</a></h3>\n';
         acc_html += '  <div id="' + acc_id + '"><table>\n';
         $.each(acc_val.tbcontent, function(tc_key, tc_val){
@@ -349,7 +358,10 @@ function fill_dl_box() {
         acc_html += '  </table></div>\n';
         acc_html += '  </li>\n';
     });
-    acc_html += '</ul>\n';
+    acc_html += '      </div>\n';
+    acc_html += '    </div>\n';
+    acc_html += '  </div>\n';
+    acc_html += '</div>\n';
 
     $("#dl_box").html(acc_html);
     $("#dl_accordion").accordion({
