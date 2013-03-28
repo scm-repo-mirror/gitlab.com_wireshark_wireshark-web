@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 sticky = 0
 
 headline = "Wireshark 1.9.1 Development Release"
