@@ -162,7 +162,7 @@ var dl_tree = {
   }
 };
 //var dl_arrow = '<img src="/image/dlarrow.png">';
-var dl_arrow = '<b class="icon-download"></b>';
+var dl_arrow = '<i class="icon-download"></i>';
 
 
 function weighted_random_location() {
