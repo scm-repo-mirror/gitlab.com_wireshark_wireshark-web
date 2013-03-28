@@ -301,7 +301,7 @@ function fill_dl_box() {
     var bold_o;
     var bold_c;
     var activate_header = 0;
-    var autoHeight = jQuery.browser.safari ? false : true;
+    var autoHeight = $.browser.safari ? false : true;
 
     if (document.location.hash == "#oldstable_release") {
         activate_header = 1;
