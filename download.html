@@ -1,0 +1,267 @@
+{% extends 'layout.html' %}
+{% import 'versions.html' as versions %}
+
+{# $Id$
+#include "pageparts.wml"
+#include "versions.wml"
+
+<wireshark:page-header
+  page-title="Download"
+  style-screen-urls="http://ws.cf.wireshark.net/css/jqui/jqui-1.7.2.custom.css"
+>
+<wireshark:top-navbar>
+
+<wireshark:main-start>
+#}
+
+{% block content %}
+
+<div class="row">
+  <div class="span8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Download Wireshark</div>
+
+
+  <h1>Get Wireshark</h1>
+
+  <p>
+  The current stable release of Wireshark is {{ versions.stable }}.
+  It supersedes all previous releases.
+  You can also download the latest development release ({{ versions.development }})
+  and documentation.
+  </p>
+
+{{ versions.downlaod_box() }}
+
+  <p>
+  Having problems? <a href="#spelunking">Explore our download area</a>
+  or look in our <a href="#thirdparty">third party package list</a> below.
+  </p>
+
+
+  <h1>Installation Notes</h1>
+
+  <p>
+  For a complete list of system requirements and supported platforms,
+  please consult <a href="/docs/wsug_html_chunked/ChIntroPlatforms.html">the User's Guide"</a>.
+  </p>
+
+  <p>
+  Information about each release can be found in <a href="/docs/relnotes/">the release notes"</a>.
+  </p>
+
+  <p>
+  Each Windows package comes with the latest stable release of
+  <a href="http://www.winpcap.org/">WinPcap</a>, which is required for live
+  packet capture. If needed you can install the latest development release
+  from the
+  <a href="http://www.winpcap.org/install/default.htm">WinPcap download page</a>.
+  </p>
+
+
+  <h1>Live on the Bleeding Edge</h1>
+
+  <p>
+  You can download source code packages and Windows installers which are
+  automatically created each time code is checked into the <a href="http://anonsvn.wireshark.org/">source code repository"</a>. These
+  packages are available in the <a href="/download/automated/">automated
+  build section"</a> of our download area.
+  </p>
+
+  <a name="spelunking"></a>
+  <h1>Go Spelunking</h1>
+
+  <p>
+  You can explore the download areas of the main site and mirrors below.
+  Past releases can be found by browsing the <i>all-versions</i> directories
+  under each platform directory.
+  </p>
+
+  <div id="dl_mirrors">
+  <ul class="item_list">
+    <li><a href="http://wiresharkdownloads.riverbed.com/wireshark">Riverbed Technology (http, us)</a></li>
+    <li><a href="ftp://mirror.kn.vutbr.cz/pub/wireshark/">Brno University of Technology (ftp, cz)</a></li>
+    <li><a href="http://wireshark.kn.vutbr.cz/download/">Brno University of Technology (http, cz)</a></li>
+    <li><a href="http://wireshark.cbn.net.id/download">CBN (http, id)</a></li>
+    <li><a href="http://wireshark.cs.pu.edu.tw/download">Providence University (http, tw)</a></li>
+    <li><a href="http://prdownloads.sourceforge.net/wireshark">SourceForge.net (http, many)</a></li>
+    <li><a href="ftp://ftp.uni-kl.de/pub/wireshark">University of Kaiserslautern (ftp, de)</a></li>
+    <li><a href="http://ftp.uni-kl.de/pub/wireshark">University of Kaiserslautern (http, de)</a></li>
+    <li><a href="http://nervion.us.es/wsdownload/">University of Seville (http, es)</a></li>
+    <li><a href="http://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/">Yamagata University, Japan (http, jp)</a></li>
+    <li><a href="ftp://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/">Yamagata University, Japan (ftp, jp)</a></li>
+    <li><a href="rsync://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/">Yamagata University, Japan (rsync, jp)</a></li>
+    <li><a href="http://www.wireshark.org/download">Wireshark.org (http, us)</a></li>
+    <li><a href="http://wireshark.zing.org/download">Zing.org (http, us)</a></li>
+  </ul>
+  </div>
+
+  <h1>Stay Current</h1>
+
+  <p>
+  You can stay informed about new Wireshark releases by subscribing to
+  the <a href="/lists">wireshark-announce mailing list</a>.  We
+  also provide a <a href="/wireshark-pad.xml">PAD file</a> to
+  make automated checking easier.
+  </p>
+
+  <h1>Verify Downloads</h1>
+
+  <p>
+  File hashes for the {{ versions.stable }} release can be found in
+  the <a href="/download/SIGNATURES-{{ versions.stable }}.txt">signatures file</a>.
+  It is signed with <a href="/download/gerald_at_wireshark_dot_org.gpg">key id 0x21F2949A</a>.
+  </p>
+
+  <h1>Stay Legal</h1>
+
+  <p>
+  Wireshark is subject to
+  <a href="export.html">U.S. export regulations</a>. Take heed.
+  Consult a lawyer if you have any questions.
+  </p>
+
+
+  </div>
+  </div>
+
+
+  <div class="span4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+  <div class="module thirdparty">
+  <div class="heading"><span>Third-Party Packages</span></div>
+  <div class="content">
+
+  <a name="thirdparty"></a>
+  <h1>Third-Party Packages</h1>
+
+  <p>
+  Wireshark packages are available for most platforms, including
+  the ones listed below.
+  </p>
+
+  <table class="shaded">
+  <caption>
+    <b>Standard package</b>: Available via that distribution's
+    packaging system.
+  </caption>
+  <tbody>
+  <tr><th>Vendor / Platform</th><th>Sources</th></tr>
+
+  <tr><td>Apple / Mac OS X</td>
+    <td>
+      <a href="http://macports.org/">MacPorts</a><br>
+      <a href="http://pdb.finkproject.org/pdb/package.php/wireshark">Fink</a>
+    </td></tr>
+
+  <tr><td>Canonical / Ubuntu</td>
+    <td>
+      <a href="http://packages.ubuntu.com/search?suite=all&amp;searchon=names&amp;keywords=wireshark">Standard package</a>
+    </td>
+  </tr>
+
+  <tr>
+    <td>Debian / Debian GNU/Linux</td>
+    <td>
+      <a href="http://packages.debian.org/search?keywords=wireshark&amp;searchon=names&amp;suite=all&amp;section=all">Standard package</a>
+    </td>
+  </tr>
+
+  <tr>
+    <td>The FreeBSD Project / FreeBSD</td>
+    <td>
+      <a href="http://www.freshports.org/net/wireshark/">Standard package</a>
+    </td>
+  </tr>
+
+  <tr>
+    <td>Gentoo Foundation / Gentoo Linux</td>
+    <td>
+      <a href="http://packages.gentoo.org/package/net-analyzer/wireshark">Standard package</a>
+    </td>
+  </tr>
+
+  <tr><td>HP / HP-UX</td>
+  <td>
+    <a href="http://hpux.connect.org.uk/">Porting And Archive Centre for HP-UX</a>
+  </td></tr>
+
+  <tr><td>Mandriva / Mandriva Linux</td> <td>Standard package</td></tr>
+
+  <tr>
+    <td>NetBSD Foundation / NetBSD</td>
+    <td>
+      <a href="ftp://ftp.netbsd.org/pub/pkgsrc/current/pkgsrc/net/wireshark/">Standard package</a>
+    </td>
+  </tr>
+
+  <tr><td>Novell / openSUSE, SUSE Linux</td> <td>Standard package</td></tr>
+
+  <tr>
+    <td>OpenPKG / OpenPKG Project</td>
+    <td>
+      <a href="http://www.openpkg.org/product/packages/?package=wireshark">Standard package</a>
+    </td>
+  </tr>
+
+  <tr>
+    <td>PC-BSD Software &#183; iXsystems  / PC-BSD</td>
+    <td>
+      <a href="http://pbidir.com/bt/pbi/67/wireshark">Push Button Installer</a>
+    </td>
+  </tr>
+
+  <tr><td>PCLinuxOS / PCLinuxOS</td> <td>Standard package</td></tr>
+
+  <tr>
+    <td>Red Hat / Fedora</td>
+    <td>
+      <a href="https://admin.fedoraproject.org/pkgdb/acls/name/wireshark">Standard package</a>
+    </td>
+  </tr>
+
+  <tr><td>Red Hat / Red Hat Enterprise Linux</td> <td>Standard package</td></tr>
+
+  <tr><td>rPath / rPath Linux</td> <td>Standard package</td></tr>
+
+  <tr><td>Slackware Linux / Slackware</td>
+  <td>
+    <a href="http://slackbuilds.org/">SlackBuilds.org</a>
+  </td></tr>
+
+  <tr><td>Oracle / Solaris</td>
+  <td>
+    <a href="http://www.opencsw.org/">CSW</a><br>
+    <a href="http://www.sunfreeware.com/">Sunfreeware.com</a>
+  </td></tr>
+
+  <tr><td>* / *</td>
+  <td>
+    <a href="http://www.thewrittenword.com/">The Written Word</a>
+  </td></tr>
+
+  </tbody>
+  </table>
+
+  </div>
+  <div class="break"></div>
+
+  </div>
+
+</div>
+
+
+<script type="text/javascript" src="/mirrors.js"></script>
+<script type="text/javascript" src="/js/fill_dl.js?stable={{ versions.stable }}&oldstable={{ versions.oldstable }}&development={{ versions.development }}"></script>
+<script type="text/javascript">
+$(document).ready(function(){
+  fill_dl_box();
+  fill_dl_mirrors();
+});
+</script>
+
+{% endblock content %}
