@@ -62,7 +62,7 @@ displayed.  If you want the old behavior, use -Px instead of just -x.
 </li><li class="listitem">
 The Wireshark application icon, capture toolbar icons, and other icons
 have been updated.
-</li></ul></div></div>
+</li></ul></div>
 
 </p>
 <p>
