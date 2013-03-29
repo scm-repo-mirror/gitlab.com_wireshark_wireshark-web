@@ -5111,18 +5111,21 @@ a.badge:focus {
 
 .accordion-inner li {
   margin-left: 1.2em;
+  text-indent: 0.5em;
 }
 
-.accordion-inner .this-platform:before {
-  width: 1.2em;
+.accordion-inner li:before {
+  width: 1em;
+}
+
+.accordion-inner li.this-platform {
+  font-weight: bold;
+}
+
+.accordion-inner li.this-platform:before {
   font-family: 'Glyphicons Halflings';
   font-weight: bold;
   content: "\e026 ";
-}
-
-.accordion-inner .this-platform {
-  margin-left: 0;
-  font-weight: bold;
 }
 
 .rss {
