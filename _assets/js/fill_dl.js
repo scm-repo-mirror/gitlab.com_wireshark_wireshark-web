@@ -333,8 +333,8 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
                 //right_arrow = '&#x25c4;';
                 left_arrow = dl_arrow;
                 //right_arrow = '&#x25c4;';
-                bold_o = '<h2>';
-                bold_c = '</h2>';
+                bold_o = '<h3>';
+                bold_c = '</h3>';
             } else {
                 left_arrow = ' ';
                 right_arrow = ' ';
@@ -342,9 +342,9 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
                 bold_c = ''
             }
             acc_html += '    <tr>\n';
-            acc_html += '      <td class="dl_arrow">' + left_arrow + '</td>\n';
-            acc_html += '      <td><a class="dl_link" href="' + prefix + url_path + '">' +
-                bold_o + tc_val.name + bold_c + '</a></td>\n';
+            acc_html += '      <td class="dl_arrow">' + bold_o + left_arrow + bold_c + '</td>\n';
+            acc_html += '      <td>' + bold_o + '<a class="dl_link" href="' + prefix + url_path + '">' +
+                tc_val.name + '</a>' + bold_c + '</td>\n';
             //acc_html += '      <td class="dl_arrow">' + right_arrow + '</td>\n';
             acc_html += '    </tr>\n';
             if (platform == tc_key) {
