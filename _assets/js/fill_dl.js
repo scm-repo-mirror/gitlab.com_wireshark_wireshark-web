@@ -318,7 +318,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
         acc_html += '    <div class="accordion-heading">\n';
         acc_html += '      <a class="accordion-toggle" data-parent="#dl_accordion" data-toggle="collapse" href="#' + acc_key + '">' + acc_val.name +'</a>';
         acc_html += '    </div>\n';
-        acc_html += '    <div class="class="accordion-body collapse" id="' + acc_key + '">\n';
+        acc_html += '    <div class="class="accordion-body collapse in" id="' + acc_key + '">\n';
         acc_html += '      <div class="accordion-inner">\n';
 
         acc_html += '  <table>\n';
