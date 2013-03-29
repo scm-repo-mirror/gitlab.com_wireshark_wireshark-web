@@ -5109,13 +5109,10 @@ a.badge:focus {
   background-color: #3a6af2;
 }
 
-.accordion-inner li {
-  margin-left: 1.2em;
-  text-indent: 0.5em;
-}
-
 .accordion-inner li:before {
   width: 1em;
+  margin: 0 1em;
+  content: " ";
 }
 
 .accordion-inner li.this-platform {
@@ -5123,9 +5120,10 @@ a.badge:focus {
 }
 
 .accordion-inner li.this-platform:before {
+  width: 1em;
+  margin: 0 1em;
   font-family: 'Glyphicons Halflings';
-  font-weight: bold;
-  content: "\e026 ";
+  content: "\e026";
 }
 
 .rss {
