@@ -3,7 +3,7 @@
 // Requires variables stable_ver, oldstable_ver, development_ver
 
 //var dl_arrow = '<img src="/image/dlarrow.png">';
-var dl_arrow = '<h1><i class="icon-download">&#8681;</i></h1>';
+var dl_arrow = '<i class="icon-download">&#8681;</i>';
 
 function weighted_random_location() {
   var rand_weight = 0;
