@@ -346,12 +346,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
     acc_html += '</div>\n';
 
     $("#dl_box").html(acc_html);
-    $("#dl_accordion").accordion({
-        active: false,
-        header: 'h3',
-        navigation: true
-        });
-    $("#dl_accordion").accordion("activate", activate_header);
+    $(".collapse").collapse()
 };
 
 function fill_dl_mirrors() {
