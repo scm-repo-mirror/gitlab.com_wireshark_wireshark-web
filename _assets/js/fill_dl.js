@@ -346,7 +346,6 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
     acc_html += '</div>\n';
 
     $("#dl_box").html(acc_html);
-    $(".collapse").collapse()
 };
 
 function fill_dl_mirrors() {
