@@ -308,17 +308,17 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
     }
 
     $.each(dl_tree, function(acc_key, acc_val){
-        var acc_id = acc_key + '_acc'
+        var acc_id = 'accordion_' + acc_key;
         var prefix = '';
         if (acc_val.add_prefix) {
           prefix = url_pfx;
         }
-        acc_html += '<div class="accordion" id="accordion-' + acc_key + '">\n';
+        acc_html += '<div class="accordion" id="dl_accordion">\n';
         acc_html += '  <div class="accordion-group">\n';
         acc_html += '    <div class="accordion-heading">\n';
-        acc_html += '      <a class="accordion-toggle" data-parent="#accordion-' + acc_key + '" data-toggle="collapse" href="#' + acc_key + '">' + acc_val.name +'</a>';
+        acc_html += '      <a class="accordion-toggle" data-parent="#dl_accordion" data-toggle="collapse" href="#' + acc_key + '">' + acc_val.name +'</a>';
         acc_html += '    </div>\n';
-        acc_html += '    <div class="class="accordion-body collapse" id="' + acc_key + '">\n';
+        acc_html += '    <div class="class="accordion-body collapse" id="' + acc_id + '">\n';
         acc_html += '      <div class="accordion-inner">\n';
 
         acc_html += '  <div id="' + acc_id + '"><table>\n';
