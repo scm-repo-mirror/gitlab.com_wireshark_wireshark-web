@@ -5110,7 +5110,11 @@ a.badge:focus {
 }
 
 .accordion-inner li:before {
-  content: " ";
+  float: left;
+  width: 1em;
+  font-family: 'Glyphicons Halflings';
+  font-weight: bold;
+  content: "\00a0";
 }
 
 .accordion-inner li.this-platform {
@@ -5118,12 +5122,6 @@ a.badge:focus {
 }
 
 .accordion-inner li.this-platform:before {
-  position: relative;
-  left: -1em;
-  display: block;
-  width: 1em;
-  min-width: 1em;
-  font-family: 'Glyphicons Halflings';
   content: "\e026";
 }
 
