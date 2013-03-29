@@ -333,8 +333,8 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
                 //right_arrow = '&#x25c4;';
                 left_arrow = dl_arrow;
                 //right_arrow = '&#x25c4;';
-                bold_o = '<b>';
-                bold_c = '</b>';
+                bold_o = '<h2>';
+                bold_c = '</h2>';
             } else {
                 left_arrow = ' ';
                 right_arrow = ' ';
