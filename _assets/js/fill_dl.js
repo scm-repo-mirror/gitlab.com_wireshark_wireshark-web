@@ -322,37 +322,21 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
         acc_html += '    <div class="accordion-body collapse' + acc_in + '" id="' + acc_key + '">\n';
         acc_html += '      <div class="accordion-inner">\n';
 
-        acc_html += '  <table>\n';
+        acc_html += '<ul class="unstyled">\n';
         $.each(acc_val.tbcontent, function(tc_key, tc_val){
             var url_path = tc_val.url;
             if (prefix.toLowerCase().match('sourceforge')) {
               url_path = tc_val.url.replace(/^\/[a-z0-9]+\//i, '/');
             }
             if (tc_key == platform) {
-                //left_arrow = '&#x25ba;';
-                //right_arrow = '&#x25c4;';
-                left_arrow = dl_arrow;
-                //right_arrow = '&#x25c4;';
-                bold_o = '<h2>';
-                bold_c = '</h2>';
+                this_platform = 'this-platform';
             } else {
-                left_arrow = ' ';
-                right_arrow = ' ';
-                bold_o = '';
-                bold_c = ''
+                this_platform = '';
             }
-            acc_html += '    <tr>\n';
-            acc_html += '      <td class="dl_arrow">' + bold_o + left_arrow + bold_c + '</td>\n';
-            acc_html += '      <td>' + bold_o + '<a class="dl_link" href="' + prefix + url_path + '">' +
-                tc_val.name + '</a>' + bold_c + '</td>\n';
-            //acc_html += '      <td class="dl_arrow">' + right_arrow + '</td>\n';
-            acc_html += '    </tr>\n';
-            if (platform == tc_key) {
-                sel_id = platform;
-            }
+            acc_html += '  <li class="' + this_platform + '"><a href="' + prefix + url_path + '">' +
+                tc_val.name + '</a></li>\n';
         });
-        acc_html += '  </table>\n';
-        acc_html += '  </li>\n';
+        acc_html += '</ul>\n';
 
         acc_html += '      </div>\n';
         acc_html += '    </div>\n';
