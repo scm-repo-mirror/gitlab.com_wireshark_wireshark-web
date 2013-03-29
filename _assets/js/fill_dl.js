@@ -318,10 +318,10 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
         acc_html += '    <div class="accordion-heading">\n';
         acc_html += '      <a class="accordion-toggle" data-parent="#dl_accordion" data-toggle="collapse" href="#' + acc_key + '">' + acc_val.name +'</a>';
         acc_html += '    </div>\n';
-        acc_html += '    <div class="class="accordion-body collapse" id="' + acc_id + '">\n';
+        acc_html += '    <div class="class="accordion-body collapse" id="' + acc_key + '">\n';
         acc_html += '      <div class="accordion-inner">\n';
 
-        acc_html += '  <div id="' + acc_id + '"><table>\n';
+        acc_html += '  <table>\n';
         $.each(acc_val.tbcontent, function(tc_key, tc_val){
             var url_path = tc_val.url;
             if (prefix.toLowerCase().match('sourceforge')) {
@@ -350,7 +350,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
                 sel_id = platform;
             }
         });
-        acc_html += '  </table></div>\n';
+        acc_html += '  </table>\n';
         acc_html += '  </li>\n';
 
         acc_html += '      </div>\n';
