@@ -308,13 +308,13 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
         activate_header = 3;
     }
 
+    acc_html += '<div class="accordion" id="dl_accordion">\n';
     $.each(dl_tree, function(acc_key, acc_val){
         var acc_id = 'accordion_' + acc_key;
         var prefix = '';
         if (acc_val.add_prefix) {
           prefix = url_pfx;
         }
-        acc_html += '<div class="accordion" id="dl_accordion">\n';
         acc_html += '  <div class="accordion-group">\n';
         acc_html += '    <div class="accordion-heading">\n';
         acc_html += '      <a class="accordion-toggle" data-parent="#dl_accordion" data-toggle="collapse" href="#' + acc_key + '">' + acc_val.name +'</a>';
@@ -357,9 +357,9 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
         acc_html += '      </div>\n';
         acc_html += '    </div>\n';
         acc_html += '  </div>\n';
-        acc_html += '</div>\n';
         acc_in = '';
     });
+    acc_html += '</div>\n';
 
     $("#dl_box").html(acc_html);
     $("#dl_accordion").accordion({
