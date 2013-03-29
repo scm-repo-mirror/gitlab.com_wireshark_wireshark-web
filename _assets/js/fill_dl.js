@@ -322,7 +322,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
         acc_html += '    <div class="accordion-body collapse' + acc_in + '" id="' + acc_key + '">\n';
         acc_html += '      <div class="accordion-inner">\n';
 
-        acc_html += '<ul class="unstyled">\n';
+        acc_html += '<ul class="list-unstyled">\n';
         $.each(acc_val.tbcontent, function(tc_key, tc_val){
             var url_path = tc_val.url;
             if (prefix.toLowerCase().match('sourceforge')) {
