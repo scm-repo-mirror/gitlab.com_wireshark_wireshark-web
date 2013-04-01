@@ -101,6 +101,7 @@ IMAGE_FILES=\
 	sharkfest10site-ad2.png \
 	sharkfest11_site_banner.png	\
 	sharkfest12_site_banner.png	\
+	sharkfest13_site_banner.png	\
 	sharkfest_icon.png	\
 	shark_appliance.png	\
 	shark_appliance_kit.png	\
