@@ -130,7 +130,7 @@ function rand_sort(a, b) {
 function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
     // Download page menu tree
     var dl_tree = {
-      'stable_rel': {
+      'stable-rel': {
         'name': 'Stable Release (' + stable_ver + ')',
         'add_prefix': true,
         'tbcontent': {
@@ -171,7 +171,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
         }
       },
 
-      'oldstable_rel': {
+      'oldstable-rel': {
         'name': 'Old Stable Release (' + oldstable_ver + ')',
         'add_prefix': true,
         'tbcontent': {
@@ -212,7 +212,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
         }
       },
 
-      'development_rel': {
+      'development-rel': {
         'name':   'Development Release (' + development_ver + ')',
         'add_prefix': true,
         'tbcontent': {
@@ -292,15 +292,15 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
     var acc_in = ' in'
     var activate_header = 0;
 
-    if (document.location.hash == "#oldstable_release") {
+    if (document.location.hash == "#oldstable-release") {
         activate_header = 1;
-    } else if (document.location.hash == "#development_release") {
+    } else if (document.location.hash == "#development-release") {
         activate_header = 2;
     } else if (document.location.hash == "#documentation") {
         activate_header = 3;
     }
 
-    acc_html += '<div class="accordion" id="dl_accordion">\n';
+    acc_html += '<div class="accordion" id="dl-accordion">\n';
     $.each(dl_tree, function(acc_key, acc_val){
         var acc_id = 'accordion_' + acc_key;
         var prefix = '';
@@ -308,10 +308,10 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
           prefix = url_pfx;
         }
         acc_html += '  <div class="accordion-group">\n';
-        acc_html += '    <div class="accordion-heading" id="' + acc_key + '">\n';
-        acc_html += '      <a class="accordion-toggle" data-parent="#dl_accordion" data-toggle="collapse" href="#' + acc_key + '">' + acc_val.name +'</a>';
+        acc_html += '    <div class="accordion-heading" id="' + acc_key + '-heading">\n';
+        acc_html += '      <a class="accordion-toggle" data-parent="#dl-accordion" data-toggle="collapse" href="#' + acc_key + '">' + acc_val.name +'</a>';
         acc_html += '    </div>\n';
-        acc_html += '    <div class="accordion-body collapse' + acc_in + '">\n';
+        acc_html += '    <div class="accordion-body collapse' + acc_in + '" id="' + acc_key + '">\n';
         acc_html += '      <div class="accordion-inner">\n';
 
         acc_html += '<ul class="list-unstyled">\n';
@@ -338,7 +338,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
     acc_html += '</div>\n';
 
     $("#dl_box").html(acc_html);
-//    $("#stable_rel").collapse('show');
+//    $("#stable-rel").collapse('show');
 
 };
 
