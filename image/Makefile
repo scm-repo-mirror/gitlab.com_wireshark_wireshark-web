@@ -132,6 +132,7 @@ IMAGE_FILES=\
 	wireshark-toolkit-thumbnail.jpg \
 	wireshark.png		\
 	wireshark-101.png	\
+	wsbadge@64x20.png	\
 	wsbadge30.png		\
 	wsbadge64.png		\
 	wsbadgebug64.png	\
