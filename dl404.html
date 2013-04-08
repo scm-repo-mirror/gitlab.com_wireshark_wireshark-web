@@ -1,0 +1,83 @@
+#include "pageparts.wml"
+#include "versions.wml"
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title>Oops</title>
+
+  <link type="text/css" rel="Stylesheet" href="/css/ws-2010-12.css" title="screen" media="screen"/>\
+  <link type="text/css" rel="Stylesheet" href="http://ws.cf.wireshark.net/css/jqui/jqui-1.7.2.custom.css" title="screen" media="screen"/>\
+
+  <protect>
+  <style type="text/css">
+  <!--
+    body {
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size:13px;
+      margin: 20px 0px 0px 25px;
+    }
+
+    div#main {
+       width: 750px;
+       padding-left: 20px;
+    }
+
+
+    img {
+      border: 0px;
+      float: right;
+    }
+
+  -->
+  </style>
+  </protect>
+</head>
+
+<body>
+
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.3.2/jquery.min.js"></script>
+
+<div id="main">
+
+<a href="http://www.wireshark.org/"><img src="/image/wsbadge64.png"></img></a>
+
+<h1>Oops.</h1>
+
+<div class="clear"></div>
+
+<p>
+We couldn't find the file you requested.
+</p>
+
+<p>
+If you're looking for the latest version of Wireshark, try
+<a href="/download.html">the download page</a> or one of the links below.
+</p>
+
+<wireshark:download-box />
+
+<p>
+If you're looking for an automated build, an older release, or another file, try
+<a href="/download/">browsing the download area</a>.
+</p>
+
+</div>
+
+<script type="text/javascript" src="/mirrors.js"></script>
+<script type="text/javascript" src="/js/downloads-<include command="include/cur-version">.js"></script>
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.7.2/jquery-ui.min.js"></script>
+
+<script type="text/javascript">
+jQuery(document).ready(function(){
+  fill_dl_box();
+  fill_dl_mirrors();
+});
+
+</script>
+</body>
+</html>
+
