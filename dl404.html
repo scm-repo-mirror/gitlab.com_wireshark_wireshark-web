@@ -1,17 +1,30 @@
+{% extends 'layout.html' %}
+{% import 'versions.html' as versions %}
+
+{# $Id$
 #include "pageparts.wml"
 #include "versions.wml"
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE html
-  PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-  "DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+#}
+<!DOCTYPE html>
+<html>
 <head>
   <title>Oops</title>
 
-  <link type="text/css" rel="Stylesheet" href="/css/ws-2010-12.css" title="screen" media="screen"/>\
-  <link type="text/css" rel="Stylesheet" href="http://ws.cf.wireshark.net/css/jqui/jqui-1.7.2.custom.css" title="screen" media="screen"/>\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="{{ get_asset('images/favicon.ico') }}" type="image/x-icon">
+  <link href='//fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>
+  <link href='//fonts.googleapis.com/css?family=Open+Sans+Condensed:300,700' rel='stylesheet' type='text/css'>
+  <!-- Bootstrap -->
+  <link href="{{ get_asset('css/wireshark.css') }}" rel="stylesheet" media="screen">
+  <link href="{{ get_asset('bootstrap/css/bootstrap-responsive.min.css') }}" rel="stylesheet">
 
-  <protect>
+  <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+  <script src="{{ get_asset('bootstrap/js/bootstrap.min.js') }}"></script>
+  <!--[if lt IE 9]>
+  <script src="{{ get_asset('js/html5shiv.js') }}"></script>
+  <script src="{{ get_asset('js/respond.min.js') }}"></script>
+  <![endif]-->
+
   <style type="text/css">
   <!--
     body {
@@ -34,12 +47,9 @@
 
   -->
   </style>
-  </protect>
 </head>
 
 <body>
-
-<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.3.2/jquery.min.js"></script>
 
 <div id="main">
 
@@ -58,7 +68,7 @@ If you're looking for the latest version of Wireshark, try
 <a href="/download.html">the download page</a> or one of the links below.
 </p>
 
-<wireshark:download-box />
+{{ versions.download_box() }}
 
 <p>
 If you're looking for an automated build, an older release, or another file, try
@@ -67,17 +77,18 @@ If you're looking for an automated build, an older release, or another file, try
 
 </div>
 
-<script type="text/javascript" src="/mirrors.js"></script>
-<script type="text/javascript" src="/js/downloads-<include command="include/cur-version">.js"></script>
-<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.7.2/jquery-ui.min.js"></script>
+<script src="/mirrors.js"></script>
+<script src="{{ get_asset('/js/fill_dl.js') }}"></script>
+<script>
+$(document).ready(function(){
+  var stable_ver = "{{ versions.stable }}";
+  var oldstable_ver = "{{ versions.oldstable }}";
+  var devleopment_ver = "{{ versions.development }}";
 
-<script type="text/javascript">
-jQuery(document).ready(function(){
-  fill_dl_box();
-  fill_dl_mirrors();
+  fill_dl_box("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
+  fill_dl_mirrors("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
 });
-
 </script>
+
 </body>
 </html>
-
