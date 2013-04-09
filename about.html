@@ -1,16 +1,19 @@
+{% extends 'layout.html' %}
+
+{# $Id$
 #include "pageparts.wml"
-<wireshark:page-header page-title="About">
-<wireshark:top-navbar>
+#}
 
-<wireshark:main-start>
+{% block content %}
 
-<div class="module aboutWireshark">
-  <div class="heading"><span>About Wireshark</span></div>
-  <div class="content">
+<div class="row">
+  <div class="col-span-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">About Wireshark</div>
 
 <p>
-Wireshark is the world's foremost network protocol analyzer. It lets you capture
-and interactively browse the traffic running on a computer network. It is the de
+Wireshark is the world's foremost network protocol analyzer. It lets you see
+what's happening on your network at a microscopic level. It is the de
 facto (and often de jure) standard across many industries and educational
 institutions.
 </p>
@@ -55,9 +58,8 @@ Wireshark has a rich feature set which includes the following:
 </p>
 
 <ul class="item_list">
-  <li><href url="/docs/dfref/"
-    name="Deep inspection of hundreds of protocols">, with more being added
-    all the time
+  <li><a href="/docs/dfref/">Deep inspection of hundreds of protocols</a>,
+    with more being added all the time
   <li>Live capture and offline analysis
   <li>Standard three-pane packet browser
   <li>Multi-platform: Runs on Windows, Linux, OS X, Solaris, FreeBSD,
@@ -115,9 +117,9 @@ Wireshark has a rich feature set which includes the following:
 
 <p>
 Wireshark&#174; is available under the
-<href url="http://www.gnu.org/copyleft/gpl.html"
-name="GNU General Public License"> version 2.  See the <href url="faq.html#sec1"
-name="General Questions"> section of the FAQ for more details.
+<a href="http://www.gnu.org/copyleft/gpl.html">GNU General Public License</a>
+version 2. See the <a href="faq.html#sec1">General Questions</a>
+section of the FAQ for more details.
 </p>
 
 <h2>Trademarks</h2>
@@ -180,15 +182,15 @@ All other trademarks on this site are property of their
 respective owners.
 </p>
 
-  </div>;;; content
-    <div class="end"></div>
-  </div>
-  </div>
+  </div>{# ws-well #}
+  <div>{# col-span-8 #}
 
-  <div class="col ratio1of3 last">
+  <div class="col-span-4">
 
-  <wireshark:enhancements>
+    {% include 'enhancements.html' %}
+
+  </div>
 
 </div>
 
-<wireshark:page-footer>
+{% endblock content %}
