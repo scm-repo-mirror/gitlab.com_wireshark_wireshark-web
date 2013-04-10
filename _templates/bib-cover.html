@@ -1,0 +1,4 @@
+{% macro bib_cover_img(book_url, book_title, book_img) %}
+    <a href="{{ book_url }}" onmouseover="self.status='{{ book_title }} cover';return true" onmouseout="self.status='';return true" onfocus="self.status='{{ book_title }} cover';return true" onblur="self.status='';return true"><img src="{{ get_asset('/images/{{ book_img}}') }}" alt="Wireshark 101 cover" border="0"></a>
+
+{% endmacro %} ## bib_cover_img

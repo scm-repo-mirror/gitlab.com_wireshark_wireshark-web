@@ -1,4 +1,5 @@
 {% extends 'layout.html' %}
+{% include 'bib_cover.html' %}
 
 {# $Id$
 #include "pageparts.wml"
@@ -20,6 +21,7 @@
 
 
   <p class="bib-cover">
+    {{ bib_cover_img('http://www.wiresharkbook.com/', 'Wireshark 101', 'wireshark-101-thumbnail.png') }}
     <a href="http://www.wiresharkbook.com/" onmouseover="self.status='Wireshark 101 cover';return true" onmouseout="self.status='';return true" onfocus="self.status='Wireshark 101 cover';return true" onblur="self.status='';return true"><img src="{{ get_asset('/images/wireshark-101-thumbnail.png') }}" alt="Wireshark 101 cover" border="0"></a>
     Chappell, Laura (2013).
     <a href="http://www.wiresharkbook.com/">Wireshark 101 - Essential Skills for Network Analysis</a>.
