@@ -1,0 +1,173 @@
+{% extends 'layout.html' %}
+{% import 'link.html' as link %}
+
+{# $Id$
+#include "pageparts.wml"
+#}
+
+{% block title %}Get Involved{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col-span-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Get Involved With Wireshark</div>
+
+  <h1>Get the Code</h1>
+
+  <h2>Using your Browser</h2>
+
+  <p>
+  You can browse through the source code repository as well as view previous
+  revisions and changes at
+  {{ link.self_link('http://anonsvn.wireshark.org/viewvc/' }}.
+  </p>
+
+  <p>
+  You can also browse the latest version of the source code
+  repository at
+  {{ link.self_link('http://anonsvn.wireshark.org/wireshark' }}.
+  </p>
+
+  <h2>Using Subversion (Recommended)</h2>
+
+  <p>
+  You can get the latest Wireshark source code using the
+  {{ link.href('http://subversion.tigris.org/', 'Subversion')
+  version control system.
+  </p>
+
+  <p>
+  The main development branch is at:
+  {{ link.self_link('http://anonsvn.wireshark.org/wireshark/trunk/' }}.
+  This has the absolute latest code and features.  Anyone doing development
+  with Wireshark should be using this branch.
+  </p>
+
+  <p>
+  To check out the trunk, use "svn co", e.g.
+  </p>
+
+  <tt class="command">
+  svn co http://anonsvn.wireshark.org/wireshark/trunk/ wireshark
+  </tt>
+
+  <p>
+  If you're behind a proxy that <a href="http://subversion.tigris.org/faq.html#proxy">doesn't allow Subversion access</a> you can use SSL:
+  </p>
+
+  <tt class="command">
+  svn co https://anonsvn.wireshark.org/wireshark/trunk/ wireshark
+  </tt>
+
+  <p>
+  Do <b>not</b> check out directly from the root (wireshark) directory
+  unless you want to spend the day downloading every file from every branch
+  and release.
+  </p>
+
+  <h2>Using Git</h2>
+
+  <p>
+    <i>Note: Git support is still somewhat experimental and subject to change.</i>
+  </p>
+
+  <p>
+  A read-only mirror of the SVN repository anonsvn.wireshark.org is available at
+  {{ link.self_link('http://code.wireshark.org/git/wireshark' }}.
+  </p>
+
+  <p>
+  To check out the trunk, use "git clone", e.g.
+  </p>
+
+  <tt class="command">
+  git clone http://code.wireshark.org/git/wireshark
+  </tt>
+
+  <h2>Work From A Source Package</h2>
+
+  <p>
+  If you cannot use Subversion you can download the source code for
+  {{ link.href('/download/src/', 'each official release') and for
+  {{ link.href('/download/automated/src/', 'recent development commits').
+  </p>
+
+  <p>
+  These are meant for one-time use, such as for building binary packages. If you
+  use them for ongoing development it is <em>much</em> harder to keep up to date
+  with the repository.
+  </p>
+
+  <a name="buildbot"></a>
+  <h1>Watch it Happen</h1>
+
+  <p>
+  We use {{ link.href('http://buildbot.net/', 'Buildbot') for automated
+  builds and testing. We currently have several bots up and running:
+  </p>
+
+  <ul class="item_list">
+
+    <li>{{ link.href('http://buildbot.wireshark.org/trunk/', '1.9 (unstable) trunk')
+{#    <li>{{ link.href('http://buildbot.wireshark.org/trunk-1.10/', '1.10 (stable) trunk') #}
+    <li>{{ link.href('http://buildbot.wireshark.org/trunk-1.8/', '1.8 (stable) trunk')
+    <li>{{ link.href('http://buildbot.wireshark.org/trunk-1.6/', '1.6 (old stable) trunk')
+{#    <li>{{ link.href('http://buildbot.wireshark.org/trunk-1.4/', '1.4 (legacy) trunk') #}
+
+  </ul>
+
+  <h1>Send Us Your Code</h1>
+
+  <p>
+  If you have changes you want included in Wireshark, please attach
+  it to a {{ link.href('https://bugs.wireshark.org/', 'bug report')
+  and mark it for review.
+  </p>
+
+  <p>
+  The easiest way to create a patch is to use "svn diff", e.g.
+  </p>
+
+  <tt class="command">
+  svn diff &gt; my-new-protocol.patch
+  </tt>
+
+  <p>
+  The {{ link.href('/docs/wsdg_html_chunked/ChSrcContribute.html#ChSrcSend',
+  'Developer\'s Guide has complete documentation') on preparing and
+  uploading patches.
+  </p>
+
+  <h1>Get Help</h1>
+
+  <p>
+  There are plenty of places to get help with Wireshark development:
+  </p>
+
+  <ul>
+
+    <li>{{ link.href('/docs/wsdg_html_chunked/', 'Developer\'s Guide')
+
+    <li>{{ link.href('https://www.wireshark.org/mailman/listinfo/wireshark-dev', 'Wireshark-dev') mailing list
+
+    <li>{{ link.href('http://ask.wireshark.org/', 'Wireshark Q&amp;A') questions &amp; answers
+
+    <li>{{ link.href('http://wiki.wireshark.org/Development', 'Development') section
+    on the self.link('http://wiki.wireshark.org', 'Wireshark wiki')
+
+  <ul>
+
+  </div>{# ws-well #}
+  </div>{# col-span-8 #}
+
+  <div class="col-span-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}
