@@ -4,7 +4,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 {#    {% include 'page.header.html' %} #}
     
-    <title>{{ site.title }}  · {% if self.title() %}{{ self.title() }}{% else %}{{ site.subtitle }}{% endif %}</title>
+    <title>{{ site.title }}  · {% if self.title() is defined %}{{ self.title() }}{% else %}{{ site.subtitle }}{% endif %}</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="{{ get_asset('images/favicon.ico') }}" type="image/x-icon">
