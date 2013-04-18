@@ -51,7 +51,7 @@ authors.reverse()
 fmt_str = '    <tr><td>%s</td><td>&lt;%s&gt;</td></tr>'
 
 print ''' \
-{%% block authors %%}
+{% block authors %}
 
 <tr><th colspan="2">Original Author</th></tr>
 '''
@@ -75,5 +75,5 @@ while len(authors) > 1:
 
 print '''
 
-{%% endblock %%} {# authors #}
+{% endblock %} {# authors #}
 '''
