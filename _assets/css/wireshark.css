@@ -5490,7 +5490,7 @@ a.accordion-toggle:hover {
   float: left;
   width: 1.5em;
   font-family: 'Glyphicons Halflings';
-  content: "\00a0";
+  content: '\00a0';
 }
 
 .accordion-inner li.this-platform {
@@ -5500,7 +5500,7 @@ a.accordion-toggle:hover {
 
 .accordion-inner li.this-platform:before {
   font-weight: normal;
-  content: "\e026";
+  content: '\e026';
 }
 
 .rss {
@@ -5543,6 +5543,17 @@ a.rss span {
   border-top: 1px solid #ddd;
 }
 
+ul.item-list {
+  padding-left: 1em;
+  margin-left: 0;
+  text-indent: -1em;
+  list-style: none;
+}
+
+ul.item-list li:before {
+  content: '\00b7';
+}
+
 p.bib-cover {
   display: inline-block;
   vertical-align: top;
@@ -5558,7 +5569,7 @@ p.bib-cover img {
 p.bib-cover img:after {
   display: table;
   clear: both;
-  content: "";
+  content: '';
 }
 
 code,
