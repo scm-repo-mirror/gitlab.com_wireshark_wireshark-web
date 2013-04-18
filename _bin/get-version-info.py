@@ -26,7 +26,9 @@ def main():
         req.get_method = lambda : 'HEAD'
         resp = urllib2.urlopen(req)
         headers = dict(resp.info())
-        version_info['stable_win32inst_bytes'] = headers['content-length']
+        version_info['stable_win32inst_bytes'] = int(headers['content-length'])
+        version_info['stable_win32inst_kilobytes'] = float(version_info['stable_win32inst_bytes']) / 1024
+        version_info['stable_win32inst_megabytes'] = float(version_info['stable_win32inst_bytes']) / 1024 / 1024
         stable_win32inst_time = parsedate(headers['last-modified'])
         version_info['stable_win32inst_ts'] = time.mktime(stable_win32inst_time)
         version_info['stable_win32inst_isodate'] = time.strftime('%Y-%m-%d', stable_win32inst_time)
@@ -36,7 +38,7 @@ def main():
         req.get_method = lambda : 'HEAD'
         resp = urllib2.urlopen(req)
         headers = dict(resp.info())
-        version_info['stable_win32inst_bytes'] = headers['content-length']
+        version_info['oldstable_win32inst_bytes'] = int(headers['content-length'])
         stable_win32inst_time = parsedate(headers['last-modified'])
         version_info['oldstable_win32inst_ts'] = time.mktime(stable_win32inst_time)
         version_info['oldstable_win32inst_isodate'] = time.strftime('%Y-%m-%d', stable_win32inst_time)
@@ -45,7 +47,7 @@ def main():
         req.get_method = lambda : 'HEAD'
         resp = urllib2.urlopen(req)
         headers = dict(resp.info())
-        version_info['development_win32inst_bytes'] = headers['content-length']
+        version_info['development_win32inst_bytes'] = int(headers['content-length'])
         stable_win32inst_time = parsedate(headers['last-modified'])
         version_info['development_win32inst_ts'] = time.mktime(stable_win32inst_time)
         version_info['development_win32inst_isodate'] = time.strftime('%Y-%m-%d', stable_win32inst_time)
@@ -62,43 +64,20 @@ def main():
     $Id$
 #}
 
-{%% set stable_win32inst_bytes = %(stable_win32inst_bytes)s %%}
-{%% set stable_win32inst_date = %(stable_win32inst_ts).1f %%} ## %(stable_win32inst_isodate)s
-{%% set oldstable_win32inst_date = %(oldstable_win32inst_ts).1f %%} ## %(oldstable_win32inst_isodate)s
-{%% set development_win32inst_date = %(development_win32inst_ts).1f %%} ## %(development_win32inst_isodate)s
-
 {%% set stable = '%(stable)s' %%}
 {%% set oldstable = '%(oldstable)s' %%}
 {%% set development = '%(development)s' %%}
 
+{%% set stable_win32inst_bytes = '%(stable_win32inst_bytes)d' %%}
+{%% set stable_win32inst_kilobytes = '%(stable_win32inst_kilobytes).1f' %%}
+{%% set stable_win32inst_megabytes = '%(stable_win32inst_megabytes).1f' %%}
+
+{%% set stable_win32inst_date = %(stable_win32inst_ts).1f %%} ## %(stable_win32inst_isodate)s
+{%% set oldstable_win32inst_date = %(oldstable_win32inst_ts).1f %%} ## %(oldstable_win32inst_isodate)s
+{%% set development_win32inst_date = %(development_win32inst_ts).1f %%} ## %(development_win32inst_isodate)s
+
 {#
-set stable-win32inst-b whitespace=delete>
-<get-var stable_win32inst_bytes>
-</define-tag>;;;wireshark:stable-win32inst-b
 
-set stable-win32inst-kb whitespace=delete>
-<divide <get-var stable_win32inst_bytes> 1024.0>
-</define-tag>;;;wireshark:stable-win32inst-kb
-
-set stable-win32inst-mb whitespace=delete>
-<divide <get-var stable_win32inst_bytes> 1024.0 1024.0>
-</define-tag>;;;wireshark:stable-win32inst-mb
-
-set stable-relday whitespace=delete>
-<include command="date -d <get-var stable_win32inst_date> +%%d">
-</define-tag>;;;wireshark:stable-relday
-
-set stable-relmonth whitespace=delete>
-<include command="date -d <get-var stable_win32inst_date> +%%m">
-</define-tag>;;;wireshark:stable-relmonth
-
-set stable-relyear whitespace=delete>
-<substring <get-var stable_win32inst_date> 0 4 >
-</define-tag>;;;wireshark:stable-relyear
-
-set stable-relfulldate whitespace=delete>
-<include command="date -d <get-var stable_win32inst_date> '+%%B %%-d, %%Y'">
-</define-tag>;;;wireshark:stable-relfulldate
 
 set oldstable-relday whitespace=delete>
 <include command="date -d <get-var oldstable_win32inst_date> +%%-d">
