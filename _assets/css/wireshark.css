@@ -5638,3 +5638,23 @@ form#cse-search-box input.search-query[type="text"] {
   min-height: inherit;
   padding: 0.25em 0.5em;
 }
+
+div.carousel#ad160x600 .item {
+  left: 0 !important;
+  -webkit-transition: 0.7s ease-in-out opacity;
+     -moz-transition: 0.7s ease-in-out opacity;
+       -o-transition: 0.7s ease-in-out opacity;
+          transition: 0.7s ease-in-out opacity;
+}
+
+div.carousel#ad160x600 .next.left,
+div.carousel#ad160x600 .prev.right {
+  z-index: 1;
+  opacity: 1;
+}
+
+div.carousel#ad160x600 .active.left,
+div.carousel#ad160x600 .active.right {
+  z-index: 2;
+  opacity: 0;
+}
