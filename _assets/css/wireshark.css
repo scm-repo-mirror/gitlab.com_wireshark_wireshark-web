@@ -5571,7 +5571,6 @@ ul.item-list li:before {
 p.bib-cover,
 div.video {
   display: inline-block;
-  vertical-align: top;
 }
 
 p.bib-cover img,
@@ -5581,15 +5580,18 @@ div.video img {
   margin: 0 1em 1em 0;
 }
 
-p.bib-cover img:after,
-div.video img:after {
-  display: table;
-  clear: both;
-  content: '';
+p.bib-cover {
+  vertical-align: top;
 }
 
 p.bib-cover img {
   border: 1px solid #ccc;
+}
+
+p.bib-cover img:after {
+  display: table;
+  clear: both;
+  content: '';
 }
 
 code,
