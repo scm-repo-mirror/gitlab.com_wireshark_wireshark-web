@@ -1,0 +1,339 @@
+{% extends 'layout.html' %}
+
+{# $Id$
+#include "pageparts.wml"
+#}
+
+{% block title %}Documentation{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col-span-5">
+    <div class="ws-well">
+      <div class="ws-well-heading">Wireshark Training</div>
+
+<div id="wsu_logo">
+  <a href="http://www.wiresharktraining.com/"><img src="http://ws.cf.wireshark.net/image/wsu_logo_blue_175.png"></a>
+</div>
+
+<h3>
+  <a href="http://www.wiresharktraining.com/">Wireshark University</a>
+</h3>
+
+<p>
+  Co-founded by Laura Chappell, inspirational instructor, consultant, and
+  Wireshark expert, provides training, Network Analyst Certification, and
+  resources for all levels of Wireshark users.
+  <br/>
+  Visit
+  <a href="http://www.wiresharktraining.com/">www.wiresharktraining.com</a>.
+</p>
+
+<h3>
+  <a href="http://www.wiresharktraining.com/book.html">Wireshark Network Analysis</a>
+</h3>
+
+<div class="pull-right">
+  <a href="http://www.wiresharktraining.com/book.html"><img src="http://ws.cf.wireshark.net/image/wsna-cover.png"></a>
+</div>
+
+<p>
+  The Official Wireshark Certified Network Analyst Study Guide is now available.
+  Get your copy today!
+</p>
+
+<h3>
+  <a href="http://www.wiresharkbook.com/epg.html">Wireshark Certified Network Analyst: Official Exam Prep Guide</a>
+</h3>
+
+<div class="pull-right">
+  <a href="http://www.wiresharkbook.com/epg.html"><img src="http://ws.cf.wireshark.net/image/wsna-epg-cover.png"></a>
+</div>
+
+<p>
+  Want to become a Wireshark Certified Network Analyst? This book gives you 300 practice questions along with an accompanying practice CD.
+</p>
+
+<!--
+
+<h3>
+  <a href="http://www.chappellseminars.com/s-wireshark101.html" class="title">Wireshark 101 Jumpstart Seminar</a>
+</h3>
+<p class="postinfo">April 21, 2010 10:00am</p>
+<p class="postinfo">Instructor: Laura Chappell</p>
+<p>
+  This is the starter class to get your feet wet with Wireshark - learn where
+  and how to tap into network traffic, the two types of filters used to focus on
+  network traffic, the basic layout of the Wireshark configuration, how
+  Wireshark does what it does - dissectors, engine and graphing.
+</p>
+<p class="more"><a href="http://www.chappellseminars.com/s-wireshark101.html">Learn More &raquo;</a></p>
+
+<h3>
+  <a href="http://www.chappellseminars.com/s-wireshark201.html" class="title">Wireshark 201 Jumpstart Seminar:<br />
+  Filtering on the Good, the Bad, the Ugly</a>
+</h3>
+<p class="postinfo">March 9, 2010 10:00am</p>
+<p class="postinfo">Instructor: Laura Chappell</p>
+<p>
+  You know about tapping in and basic functions of Wireshark - now you're
+  ready to become a filtering guru. Capture filters reduce the traffic you
+  need to wade through to locate a problem. Display filters really focus in on
+  traffic based on addresses, ports, protocols, flags, timestamp values and a
+  myriad of other factors.
+</p>
+<p class="more"><a href="http://www.chappellseminars.com/s-wireshark201.html">Learn More &raquo;</a></p>
+-->
+
+    </div>{# ws-well #}
+
+    <div class="ws-well">
+      <div class="ws-well-heading">User Documentation</div>
+
+<h3 class="title"><a href="wsug_html_chunked" title="User's Guide">User's Guide</a></h3>
+
+<p>
+  The Wireshark User's Guide is available in several formats:
+</p>
+<p>
+  Web pages (browseable):
+  <href url="wsug_html" name="One huge page"> or
+  <href url="wsug_html_chunked" name="multiple pages">
+</p>
+<p>
+  Web pages (ZIP file):
+  <href url="/download/docs/wsug_html.zip" name="One huge page"> or
+  <href url="/download/docs/wsug_html_chunked.zip" name="multiple pages">
+</p>
+<p>
+  PDF:
+  <href url="/download/docs/user-guide-us.pdf" name="US"> or
+  <href url="/download/docs/user-guide-a4.pdf" name="A4">
+</p>
+<p>
+  Windows help:
+  <href url="/download/docs/user-guide.chm" name="CHM file">
+</p>
+
+<h3 class="title"><a href="man-pages/" title="Command-line Manual Pages">Command-line Manual Pages</a></h3>
+<p>
+  UNIX-style man pages for Wireshark, TShark, dumpcap, and other utilities
+</p>
+
+<h3 class="title"><a href="dfref/" title="Display Filter Reference">Display Filter Reference</a></h3>
+<p>
+  All of Wireshark's display filters, from version 1.0.0 to present.
+</p>
+
+<h3 class="title"><a href="relnotes/" title="Release Notes">Release Notes</a></h3>
+<p>
+  Version 0.99.2 to present.
+</p>
+
+<h3 class="title"><a href="../security/" title="Security Advisories">Security Advisories</a></h3>
+<p>
+  Information about vulnerabilities in past releases and how to report a vulnerability.
+</p>
+
+<h3 class="title"><a href="/bibliography.html" title="Bibliography">Bibliography</a></h3>
+<p>
+  Books, articles, videos and more!
+</p>
+
+<h3 class="title"><a href="../mirror.html" title="Mirroring Instructions">Mirroring Instructions</a></h3>
+<p>
+  How to set up a wireshark.org mirror
+</p>
+
+<h3 class="title"><a href="/export.html" title="Export Regulations">Export Regulations</a></h3>
+<p>
+  Our primary distribution point and how it affects you
+</p>
+
+    </div>{# ws-well #}
+
+    <div class="ws-well">
+      <div class="ws-well-heading">Developer's Guide</div>
+
+<h3 class="title"><a href="wsdg_html_chunked" title="Developer's Guide">Developer's Guide</a></h3>
+
+<p>
+  The Wireshark Developer's Guide is available in several formats:
+</p>
+
+<p>
+  Web pages (browseable):
+  <href url="wsdg_html" name="One huge page"> or
+  <href url="wsdg_html_chunked" name="multiple pages">
+</p>
+
+<p>
+  Web pages (ZIP file):
+  <href url="/download/docs/wsdg_html.zip" name="One huge page"> or
+  <href url="/download/docs/wsdg_html_chunked.zip" name="multiple pages">
+</p>
+
+<p>
+  PDF:
+  <href url="/download/docs/developer-guide-us.pdf" name="US"> or
+  <href url="/download/docs/developer-guide-a4.pdf" name="A4">
+</p>
+
+<p>
+  Windows help:
+  <href url="/download/docs/developer-guide.chm" name="CHM file">
+</p>
+
+
+    </div>{# ws-well #}
+  </div> {# col-span-5 #}
+
+  <div class="col-span-5">
+    <div class="ws-well">
+      <div class="ws-well-heading">Videos and Presentations</div>
+
+
+<h3><a href="http://sharkfest.wireshark.org/">Sharkfest Presentations</a></h3>
+<p>
+      <a href="http://sharkfest.wireshark.org/">Sharkfest</a> features presentations from a variety of knowledgeable, informative speakers.
+</p>
+<p><a href="http://sharkfest.wireshark.org/sharkfest.12/" title="Sharkfest '12 presentations">Sharkfest '12</a></p>
+<p><a href="http://sharkfest.wireshark.org/sharkfest.11/" title="Sharkfest '11 presentations">Sharkfest '11</a></p>
+<p><a href="http://sharkfest.wireshark.org/sharkfest.10/" title="Sharkfest '10 presentations">Sharkfest '10</a></p>
+<p><a href="http://sharkfest.wireshark.org/sharkfest.09/" title="Sharkfest '09 presentations">Sharkfest '09</a></p>
+<p><a href="http://sharkfest.wireshark.org/sharkfest.08/" title="Sharkfest '08 presentations">Sharkfest '08</a></p>
+
+<h3><a href="http://sharkfest.wireshark.org/">Videos</h3>
+
+<div class="videolist">
+
+<a href="http://www.youtube.com/watch?v=U0QABcTD-xc" title="Hands on with Wireshark"><img class="left" src="http://ws.cf.wireshark.net/image/hbvideo1.png" alt="video" width="90" height="86"/></a>
+<h3 class="title"><a href="http://www.youtube.com/watch?v=U0QABcTD-xc" title="Hands on with Wireshark">Hands on with Wireshark</a></h3>
+<p>
+  Hansang Bae shows you tips and tricks used by insiders and veterans. First in a series.
+</p>
+<p class="postinfo">11m 43s</p>
+
+<p class="clear">&nbsp;</p>
+
+<a href="http://wiresharkdownloads.riverbed.com/video/wireshark/introduction-to-wireshark/" title="Introduction To Wireshark"><img class="left" src="http://ws.cf.wireshark.net/image/video1.png" alt="video"/></a>
+<h3 class="title"><a href="http://wiresharkdownloads.riverbed.com/video/wireshark/introduction-to-wireshark/" title="Introduction To Wireshark">Introduction To Wireshark</a></h3>
+<p>
+  Learn how to get up and running with Wireshark.
+</p>
+<p class="postinfo">5m 51s</p>
+
+<p class="clear">&nbsp;</p>
+
+<a href="http://wiresharkdownloads.riverbed.com/video/wireshark/custom-shortcuts/" title="Custom Wireshark Shortcuts"><img class="left" src="http://ws.cf.wireshark.net/image/video2.png" alt="video"/></a>
+<h3 class="title"><a href="http://wiresharkdownloads.riverbed.com/video/wireshark/custom-shortcuts/" title="Custom Wireshark Shortcuts">Custom Wireshark Shortcuts</a></h3>
+<p>
+  Start capturing quickly with a custom shortcut.
+</p>
+<p class="postinfo">2m 26s</p>
+
+<p class="clear">&nbsp;</p>
+
+<a href="http://www.cacetech.com/media/network_mysteries/mysteries_intro/"
+  title="Solving Network Mysteries"><img class="left" src="http://ws.cf.wireshark.net/image/video_SolvingMysteries_90.png" alt="video"/></a>
+<h3 class="title">
+  <a href="http://www.cacetech.com/media/network_mysteries/mysteries_intro/"
+    title="Solving Network Mysteries">Solving Network Mysteries</a>
+</h3>
+<p>Betty DuBois introduces her Solving Network Mysteries video series.</p>
+<p class="postinfo">1m 50s</p>
+
+<p class="clear">&nbsp;</p>
+
+<a href="http://www.cacetech.com/media/network_mysteries/missing_download/"
+  title="The Case of the Missing Download"><img class="left" src="http://ws.cf.wireshark.net/image/video_MissingDownload_90.png" alt="video"/></a>
+<h3 class="title">
+  <a href="http://www.cacetech.com/media/network_mysteries/missing_download/"
+    title="The Case of the Missing Download">The Case of the Missing Download</a>
+</h3>
+<p>Betty shows how Wireshark and CACE Pilot saved the day for one of her clients.</p>
+<p class="postinfo">5m 6s</p>
+
+<p class="clear">&nbsp;</p>
+
+<a href="http://www.cacetech.com/media/network_mysteries/slow_network/"
+  title="The Case of the Slow Network"><img class="left" src="http://ws.cf.wireshark.net/image/video_SlowNetwork_90.png" alt="video"/></a>
+<h3 class="title">
+  <a href="http://www.cacetech.com/media/network_mysteries/slow_network/"
+    title="The Case of the Slow Network">The Case of the Slow Network</a>
+</h3>
+<p>Betty shows how Wireshark and CACE Pilot saved the day for one of her clients.</p>
+<p class="postinfo">5m 44s</p>
+
+<p class="clear">&nbsp;</p>
+
+<a href="http://www.cacetech.com/media/network_mysteries/slow_dns/"
+  title="The Case of the Missing DNS Load Balancer"><img class="left" src="http://ws.cf.wireshark.net/image/video_DNS_balancer_90.png" alt="video"/></a>
+<h3 class="title">
+  <a href="http://www.cacetech.com/media/network_mysteries/slow_dns/"
+    title="The Case of the Missing DNS Load Balancer">The Case of the Missing DNS Load Balancer</a>
+</h3>
+<p>Betty solves the mystery of a slow DNS server at an ISP.</p>
+<p class="postinfo">9m 17s</p>
+
+<p class="clear">&nbsp;</p>
+
+<a href="http://www.cacetech.com/media/network_mysteries/iSCSI_SAN/"
+  title="The Case of the Slow iSCSI SAN"><img class="left" src="http://ws.cf.wireshark.net/image/video_Slow_iSCSI_SAN_90.png" alt="video"/></a>
+<h3 class="title">
+  <a href="http://www.cacetech.com/media/network_mysteries/iSCSI_SAN/"
+    title="The Case of the Slow iSCSI SAN">The Case of the Slow iSCSI SAN</a>
+</h3>
+<p>Betty tracks down a SAN-slowing culprit.</p>
+<p class="postinfo">8m 6s</p>
+
+<p class="clear">&nbsp;</p>
+
+<a href="http://www.cacetech.com/media/network_mysteries/slow_server/"
+  title="The Case of the Slow Web Server"><img class="left" src="http://ws.cf.wireshark.net/image/video_SlowWebServer_90.png" alt="video"/></a>
+<h3 class="title">
+  <a href="http://www.cacetech.com/media/network_mysteries/slow_server/"
+    title="The Case of the Slow Web Server">The Case of the Slow Web Server</a>
+</h3>
+<p>Betty solves the case of the slow web server.</p>
+<p class="postinfo">5m 16s</p>
+
+<p class="clear">&nbsp;</p>
+
+<a href="http://www.cacetech.com/media/network_mysteries/disappearing_sales_calls/"
+  title="The Case of the Disappearing Sales Calls"><img class="left" src="http://ws.cf.wireshark.net/image/video_disappearing_sales_calls_90.png" alt="video"/></a>
+<h3 class="title">
+  <a href="http://www.cacetech.com/media/network_mysteries/disappearing_sales_calls/"
+    title="The Case of the Disappearing Sales Calls">The Case of the Disappearing Sales Calls</a>
+</h3>
+<p>Betty solves the case of the idle employee.</p>
+<p class="postinfo">5m 32s</p>
+</div><!-- videolist -->
+
+    </div>{# ws-well #}
+
+    <div class="ws-well">
+      <div class="ws-well-heading">More Resources</div>
+
+<h3 class="title"><a href="http://ask.wireshark.org/">Wireshark Q&amp;A »</a></h3>
+<h3 class="title"><a href="/faq.html">Frequently Asked Questions »</a></h3>
+<h3 class="title"><a href="/lists/">Mailing Lists »</a></h3>
+<h3 class="title"><a href="/tools/">Online Tools »</a></h3>
+<h3 class="title"><a href="http://wiki.wireshark.org/">Wireshark Wiki »</a></h3>
+<h3 class="title"><a href="https://bugs.wireshark.org/">Bug Tracker »</a></h3>
+
+    </div>{# ws-well #}
+  </div> {# col-span-5 #}
+
+  <div class="col-span-2">
+
+    {% include 'adrotate.html' %}
+
+  </div> {# col-span-2 #}
+
+  </div>
+
+</div>
+
+{% endblock content %}
