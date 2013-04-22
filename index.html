@@ -1,6 +1,7 @@
 {% extends 'layout.html' %}
 {% import 'versions.html' as versions %}
 {% import 'blog-entries.html' as blog_entries %}
+{% import 'videos.html' as videos %}
 
 {# $Id$
 #include "pageparts.wml"
@@ -55,7 +56,7 @@ This book is based on over 20 years of analyzing networks and teaching key analy
 Wireshark 101 is available in paperback and Kindle formats.
           </p>
 
-          <p><a class="more" href="http://www.wiresharkbook.com/" title="Lean More…"><b>Learn More &raquo;</b></a></p>
+          <p><a class="more" href="http://www.wiresharkbook.com/" title="Lean More…"><b>Learn More <span class="glyphicon glyphicon-cog"></span></b></a></p>
 
           <h1 class="title">Save the Dates for SHARKFEST '13!</h1>
           <p>
@@ -86,7 +87,7 @@ Thanks to all of the users and developers for making this happen!
           </p>
 -->
 
-          <p><a class="more" href="/news/" title="More News…"><b>More News &raquo;</b></a></p>
+          <p><a class="more" href="/news/" title="More News…"><b>More News <span class="glyphicon glyphicon-cog"></span></b></a></p>
       </div>
   
   
@@ -139,27 +140,7 @@ now available.
 #}
 
 
-<div class="video">
-<a href="http://www.youtube.com/watch?v=U0QABcTD-xc" title="Hands on with Wireshark"><img src="http://ws.cf.wireshark.net/image/hbvideo1.png" alt="video" width="90" height="86"/></a>
-<h2><a href="http://www.youtube.com/watch?v=U0QABcTD-xc" title="Hands on with Wireshark">Hands on with Wireshark</a></h2>
-<p>Hansang Bae shows you tips and tricks used by insiders and veterans. First in a series.</p>
-<p class="video-length">11m 43s</p>
-</div>
-
-<div class="video">
-<a href="http://wiresharkdownloads.riverbed.com/video/wireshark/introduction-to-wireshark/" title="Introduction To Wireshark"><img src="http://ws.cf.wireshark.net/image/video1.png" alt="video"/></a>
-<h2><a href="http://wiresharkdownloads.riverbed.com/video/wireshark/introduction-to-wireshark/" title="Introduction To Wireshark">Introduction To Wireshark</a></h2>
-<p>Learn how to get up and running with Wireshark.</p>
-<p class="video-length">5m 51s</p>
-</div>
-
-<div class="video">
-<a href="http://wiresharkdownloads.riverbed.com/video/wireshark/custom-shortcuts/" title="Custom Wireshark Shortcuts"><img class="video-preview" src="http://ws.cf.wireshark.net/image/video2.png" alt="video"/></a>
-<h2><a href="http://wiresharkdownloads.riverbed.com/video/wireshark/custom-shortcuts/" title="Custom Wireshark Shortcuts">Custom Wireshark Shortcuts</a></h2>
-  Start capturing quickly with a custom shortcut.
-</p>
-<p class="video-length">2m 26s</p>
-</div>
+{{ videos.catalog(3) }}
 
 <p>
   <h3></h3><a class="more" href="/docs/" title="View All Wireshark Videos…">View All Wireshark Videos <span class="glyphicon glyphicon-arrow-right"></span></a></h3>
