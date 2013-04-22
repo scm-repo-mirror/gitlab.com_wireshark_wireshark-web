@@ -85,7 +85,7 @@
 {% for video in video_catalog %}
 <div class="video">
 <a href="{{ video.url }}" title="{{ video.title }}"><img src="{{ video.img_url }}" alt="{{ video.title }}"></a>
-<div>
+<div class="video-meta">
   <h2><a href="{{ video.url }}" title="{{ video.title }}">{{ video.title }}</a></h2>
   <p>{{ video.description }}</p>
   <p class="video-length">{{ video.length }}</p>
