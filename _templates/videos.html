@@ -84,7 +84,7 @@
 
 {% for video in video_catalog %}
 <div class="video">
-<a href="{{ video.url }}" title="{{ video.title }}"><img src="http://ws.cf.wireshark.net/image/hbvideo1.png" alt="{{ video.title }}"></a>
+<a href="{{ video.url }}" title="{{ video.title }}"><img src="{{ video.img_url }}" alt="{{ video.title }}"></a>
 <div>
   <h2><a href="{{ video.url }}" title="{{ video.title }}">{{ video.title }}</a></h2>
   <p>{{ video.description }}</p>
