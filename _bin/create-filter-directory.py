@@ -1,0 +1,352 @@
+#!/usr/bin/env python
+# $Id: create-filter-directory.py,v 1.3 2005/03/29 22:51:29 gerald Exp $
+
+#
+# Imports
+#
+
+import glob
+import re
+import os
+import os.path
+import locale
+import sys
+import profile
+import itertools
+
+#
+# Global variables
+#
+
+#version_re = re.compile(r'dfilter-list-(\d+\.\d+\.\d+[^.]*)\.txt')
+version_re = re.compile(r'_db/dfilter-list-(1\.8\.\d+[^.]*)\.txt')
+vsplit_re = re.compile(r'(\d+)\.(\d+)\.(\d+)([^.]*)')
+
+all_versions = []
+version_enum = {}
+protocols = {}
+tmpl_data = {}
+version_cache = {}
+
+#
+# Templates
+#
+
+proto_index_fields = '''\
+      {
+        'description': '%(proto_descr)s',
+        'name': '%(proto_name)s',
+        'count': %(count)s,
+        'versions': '%(proto_versions)s',
+      },
+'''
+
+proto_index_defs = '''\
+{%% set num_protocols = %(num_protocols)s %%}
+{%% set num_fields = %(num_fields)s %%}
+{%% set latest_version = "%(latest_version)s" %%}
+'''
+
+proto_page_defs = '''\
+{%% set protocol_name = "%(proto_name)s" %%}
+{%% set protocol_description = "%(proto_descr)s" %%}
+{%% set protocol_versions = "%(proto_versions)s" %%}
+'''
+
+proto_page_fields = '''\
+  {
+    'name': '%(field_name)s',
+    'data_type': '%(field_data_type)s',
+    'description': '%(field_descr)s',
+    'versions': '%(field_versions)s',
+  },
+'''
+
+
+#
+# Functions
+#
+
+# http://www.codinghorror.com/blog/2007/12/sorting-for-humans-natural-sort-order.html
+def sort_nicely( l ):
+    """ Sort the given list in the way that humans expect.
+    """
+    convert = lambda text: int(text) if text.isdigit() else text
+    alphanum_key = lambda key: [ convert(c) for c in re.split('([0-9]+)', key) ]
+    l.sort( key=alphanum_key )
+
+# http://stackoverflow.com/questions/4628333/converting-a-list-of-integers-into-range-in-python
+def ranges(i):
+    for a, b in itertools.groupby(enumerate(i), lambda (x, y): y - x):
+        b = list(b)
+        yield b[0][1], b[-1][1]
+
+def version_span(version_list):
+    '''
+    Given a sorted list of version strings, compare it to the global
+    "all_versions" list and collapse any consecutive runs.
+
+    Arguments:
+      version_list: sorted list of version strings
+
+    Returns:
+      Collapsed version string, e.g. "0.9.1 to 0.9.12, 0.10.0 to 0.10.2"
+    '''
+
+    # Attach numbers to our versions so groupby can tell if they're consecutive
+    ver_seq = list( (version_enum[v]) for v in version_list if version_enum.has_key(v) )
+
+    span_list = []
+    for span in list(ranges(ver_seq)):
+        if (span[0] == span[1]):
+            span_list.append(all_versions[span[0]])
+        else:
+            span_list.append(all_versions[span[0]] + ' to ' + all_versions[span[1]])
+
+    return ', '.join(span_list)
+
+
+def data_type_descr(dtype):
+    '''
+    Given a data type, return its name
+    '''
+    data_types = {
+        'FT_ABSOLUTE_TIME':	'Date and time',
+        'FT_BOOLEAN':	'Boolean',
+        'FT_BYTES':	'Sequence of bytes',
+        'FT_DOUBLE':	'Floating point (double-precision)',
+        'FT_ETHER':	'Ethernet or other MAC address',
+        'FT_EUI64':	'EUI64 address',
+        'FT_FLOAT':	'Floating point (single-precision)',
+        'FT_FRAMENUM':	'Frame number',
+        'FT_GUID':	'Globally Unique Identifier',
+        'FT_INT16':	'Signed integer, 2 bytes',
+        'FT_INT24':	'Signed integer, 3 bytes',
+        'FT_INT32':	'Signed integer, 4 bytes',
+        'FT_INT64':	'Signed integer, 8 bytes',
+        'FT_INT8':	'Signed integer, 1 byte',
+        'FT_IPv4':	'IPv4 address',
+        'FT_IPv6':	'IPv6 address',
+        'FT_IPXNET':	'IPX network number',
+        'FT_NONE':	'Label',
+        'FT_OID':	'ASN.1 object identifier',
+        'FT_PCRE':	'Compiled Perl-Compatible Regular Expression (GRegex) object',
+        'FT_PROTOCOL':	'Protocol',
+        'FT_RELATIVE_TIME':	'Time offset',
+        'FT_STRING':	'Character string',
+        'FT_STRINGZ':	'Character string',
+        'FT_UINT16':	'Unsigned integer, 2 bytes',
+        'FT_UINT24':	'Unsigned integer, 3 bytes',
+        'FT_UINT32':	'Unsigned integer, 4 bytes',
+        'FT_UINT64':	'Unsigned integer, 8 bytes',
+        'FT_UINT8':	'Unsigned integer, 1 byte',
+        'FT_UINT_BYTES':	'Sequence of bytes',
+        'FT_UINT_STRING':	'Character string',
+    }
+    if data_types.has_key(dtype):
+        return data_types[dtype]
+    else:
+        return "Unknown"
+
+#
+# Classes
+#
+
+class protocol:
+    '''
+    Protocol class.  Instances are stored in the "protocols" dict.
+    '''
+    def __init__(self, descr, name, version):
+        self.descr = descr
+        self.name = name
+        self.versions = [version]
+        self.fields = {}
+
+    def add_version(self, descr, name, version):
+        if version != self.versions[-1]:
+            self.versions.append(version)
+            self.descr = descr
+            self.name = name
+
+    def add_field(self, fkey, descr, name, dtype, version):
+        if not self.fields.has_key(fkey):
+            self.fields[fkey] = field(descr, name, dtype, version)
+        else:
+            self.fields[fkey].add_field(descr, name, dtype, version)
+
+    def path(self, ext = 'html'):
+        return '%c/%s.%s' % (self.name[0].lower(), self.name.lower(), ext)
+
+    def get_values(self, field=None):
+        vals = {}
+        vals['proto_descr'] = self.descr
+        #vals['proto_linitial'] = self.name[0].lower()
+        #vals['proto_uinitial'] = self.name[0].upper()
+        vals['proto_name'] = self.name
+        vals['proto_versions'] = version_span(self.versions)
+        #vals['relative_path'] = self.path()
+        vals['count'] = len(self.fields)
+        #if len(self.fields) == 1:
+        #    vals['plurality'] = ''
+        #else:
+        #    vals['plurality'] = 's'
+
+        if field is not None:
+            vals['field_descr'] = self.fields[field].descr
+            vals['field_name'] = self.fields[field].name
+            vals['field_data_type'] = self.fields[field].dt_descr
+            vals['field_versions'] = version_span(self.fields[field].versions)
+        return vals
+
+    def has_fields(self):
+        return len(self.fields) > 0
+
+
+class field:
+    '''
+    Field class.  Instances are stored in each protocol's "fields" dict.
+    '''
+    def __init__(self, descr, name, dtype, version):
+        self.descr = descr
+        self.name = name
+        self.dt_descr = data_type_descr(dtype)
+        self.versions = [version]
+
+    def add_field(self, descr, name, dtype, version):
+        if version != self.versions[-1]:
+            self.versions.append(version)
+            self.descr = descr
+            self.name = name
+            self.dt_descr = data_type_descr(dtype)
+
+#
+# Main program
+#
+
+def main():
+    dfref_path = os.path.join(os.path.dirname(__file__), '..', 'docs', 'dfref')
+    os.chdir(dfref_path)
+
+    tmpl_data['num_protocols'] = 0
+    tmpl_data['num_fields'] = 0
+    tmpl_data['latest_version'] = '0.0.0'
+    latest_ver_fields = 0
+    latest_ver_protos = 0
+
+    #make_f = open('Makefile.dfilter', 'w')
+    #make_f.write('\nDFILTER_LISTS =')
+
+    # Parse through each display filter list
+    df_files = glob.glob('_db/dfilter-list-*.txt')
+    sort_nicely(df_files)
+
+    for filename in df_files:
+        #make_f.write('\\\n\t' + filename + '\t')
+        res = version_re.match(filename)
+        if res is not None:
+            version = res.group(1)
+
+            all_versions.append(version)
+            print 'Added version ' + version
+
+            tmpl_data['latest_version'] = version
+            latest_ver_fields = 0
+            latest_ver_protos = 0
+            line_num = 0
+
+            dump_f = open(filename, 'r')
+            for line in dump_f.readlines():
+                line_num += 1
+                line = line.strip()
+                parts = line.split('\t')
+                if parts[0] == 'P':
+                    descr = parts[1]
+                    name = parts[2]
+                    pkey = parts[2].lower()
+                    if not protocols.has_key(pkey):
+                        protocols[pkey] = protocol(descr, name, version)
+                    else:
+                        protocols[pkey].add_version(descr, name, version)
+                    latest_ver_protos += 1
+                else:	# We're assuming 'F'
+                    if len(parts) < 5:
+                        print 'Error in %s:%d: %s' % (filename, line_num, line)
+                        return 1
+                    descr = parts[1]
+                    name = parts[2]
+                    fkey = name.lower()
+                    dtype = parts[3]
+                    pkey = parts[4].lower()
+                    protocols[pkey].add_field(fkey, descr, name, dtype, version)
+                    latest_ver_fields += 1
+
+    tmpl_data['num_protocols'] = len(protocols)
+    for pk in protocols.keys():
+        tmpl_data['num_fields'] += len(protocols[pk].fields)
+
+    version_enum.update( (v, k) for k, v in enumerate(all_versions) )
+
+    # Write out our data
+    initial = ''
+    pkeys = protocols.keys()
+    pkeys.sort()
+    tmpl_data['approx_fields'] = (latest_ver_fields / 1000) * 1000
+    tmpl_data['approx_protos'] = (latest_ver_protos / 100) * 100
+
+    locale.setlocale(locale.LC_NUMERIC, 'en_US.UTF-8')
+    proto_list_f = open(os.path.join('..', '..', '_templates', 'proto_list.json'), 'w')
+    proto_list_f.write('{# DO NOT EDIT. Generated by ' + __file__ + ' #}\n')
+    proto_list_f.write('{% set protocol_sections = [\n')
+
+    #make_f.write('\n\nDFILTER_PAGES = ')
+
+    initial = ''
+
+    for pk in pkeys:
+        if initial != pk[0]:
+            if initial != '':
+                proto_list_f.write('    },\n')
+            initial = pk[0].lower()
+            proto_list_f.write("    '" + initial + "': [\n")
+
+        if not protocols[pk].has_fields():
+            continue
+
+        #make_f.write('\\\n\t' + protocols[pk].path() + '\t')
+
+        proto_list_f.write(proto_index_fields % protocols[pk].get_values())
+
+        proto_f = open(protocols[pk].path('html'), 'w')
+        proto_f.write('{# DO NOT EDIT. Generated by ' + __file__ + ' #}\n')
+        proto_f.write(proto_page_defs % protocols[pk].get_values())
+
+        fkeys = protocols[pk].fields.keys()
+        fkeys.sort()
+        if len(fkeys) > 0:
+            proto_f.write('{% set protocol_fields = [\n')
+            for fk in fkeys:
+                proto_f.write(proto_page_fields % protocols[pk].get_values(fk))
+            proto_f.write('  ] %}\n')
+
+        dp_tmpl_f = open(os.path.join('..', '..', '_templates', 'dfref_page.html'), 'r')
+        proto_f.write(dp_tmpl_f.read())
+        dp_tmpl_f.close()
+        proto_f.close()
+
+    proto_list_f.write(proto_index_defs % tmpl_data)
+    proto_list_f.write('    ]\n')
+    proto_list_f.write('  ] %}\n')
+    proto_list_f.close()
+
+    #make_f.write('\n')
+    #make_f.close()
+
+#
+# On with the show
+#
+if __name__ == '__main__':
+    profile = 0
+    if profile:
+        profile.run('main()')
+    else:
+        sys.exit(main())

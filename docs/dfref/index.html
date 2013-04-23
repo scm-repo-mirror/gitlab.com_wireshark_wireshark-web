@@ -1,0 +1,62 @@
+{% extends 'layout.html' %}
+{% include 'proto_list.json' %}
+
+{# $Id$
+#}
+
+{% block title %}Display Filter Reference: Index{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col-span-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Display Filter Reference</div>
+
+
+<p>
+Wireshark's most powerful feature is its vast array of display filters (over
+{{ num_fields // 1000 * 1000 }} fields in {{ num_protocols // 100 * 100 }}
+protocols as of version {{ latest_version }}). They let you drill down to the
+exact traffic you want to see and are the basis of many of Wireshark's other
+features, such as the coloring rules.
+</p>
+
+<p>
+This is a reference.  For general help using display filters, please see
+the <a href="../man-pages/wireshark-filter.html">wireshark-filter</a>
+manual page or the <a href="../">User's Guide</a>.
+</p>
+
+<h2>Index</h2>
+{% for section in protocol_sections %}
+<a href="#section_{{ section }}">{{ section|upper }}</a>
+{%endfor %}
+
+{% for section in protocol_sections %}
+
+<a name="section_{{ section }}"></a>
+<h1>{{ section|upper }}</h1>
+
+{% for field in section %}
+
+<div style="text-indent: 12px;">
+  {{ field.name }}: <a href="{{ section }}/{{ field.name}}.html">{{ field.description }}</a>
+  ({{ field.versions }}, {{ field.count }} field{% if field.count > 1 %}s{% endif %})
+</div>
+
+{% endfor %} {# field #}
+{% endfor %} {# section #}
+
+  </div>{# ws-well #}
+  </div>{# col-span-8 #}
+
+  <div class="col-span-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

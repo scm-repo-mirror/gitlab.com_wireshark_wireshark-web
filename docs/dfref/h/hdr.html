@@ -1,0 +1,1239 @@
+#include "pageparts.wml"
+# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
+
+<wireshark:page-header page-title="Display Filter Reference: WiMax Generic/Type1/Type2 MAC Header Messages">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Display Filter Reference: WiMax Generic/Type1/Type2 MAC Header Messages</h1>
+
+<div><b>Protocol field name:</b> hdr</div>
+<div><b>Versions:</b> 0.99.6 to 0.99.7</div>
+
+<p>
+<href name="Back to Display Filter Reference" url="../">
+</p>
+
+<div style="margin-top: 15px;">
+<table class="shaded">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeAckType</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>ACK Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeBsn</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>BSN</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeCid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>CID</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeLast</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Last IE</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeMaps</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Number of ACK Maps</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeRsv</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeRsvd</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeSelAckMap</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Selective ACK Map</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeSeq1Len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Sequence 1 Length</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeSeq2Len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Sequence 2 Length</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeSeq3Len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Sequence 3 Length</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeSeqAckMap</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Sequence ACK Map</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeSeqAckMap2</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Sequence ACK Map</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericArq.FbIeSeqFmt</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Sequence Format</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericCi</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>CRC Indicator</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericCid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Connection ID</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericCrc</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>CRC</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericEc</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>MAC Encryption Control</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericEks</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Encryption Key Sequence</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericEsf</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Extended Sub-header Field</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.Dl</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>DL Extended Subheader Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.DlSleepCtrlFSWB</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Final Sleep Window Base</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.DlSleepCtrlFSWE</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Final Sleep Window Exponent</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.DlSleepCtrlOP</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Operation</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.DlSleepCtrlPSCID</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Power Saving Class ID</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.DlSleepCtrlRsv</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.FbReqFbType</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Feedback Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.FbReqFrameOffset</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Frame Offset</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.FbReqOfdmaSymbolOffset</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>OFDMA Symbol Offset</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.FbReqSlots</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Number of Slots</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.FbReqSubchannelOffset</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Subchannel Offset</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.FbReqUIUC</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>UIUC</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.MimoFbContent</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Feedback Content</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.MimoFbType</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Feedback Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.MiniFbContent</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Feedback Content</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.MiniFbType</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Feedback Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.PduSnLong</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>PDU Sequence Number</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.PduSnShort</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>PDU Sequence Number</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.Rsv</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.SduSn</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>SDU Sequence Number</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.SnReqRepInd1</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>First SN Report Indication</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.SnReqRepInd2</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Second SN Report Indication</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.SnReqRsv</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.Ul</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>UL Extended Subheader Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericExtSubhd.UlTxPwr</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>UL TX Power</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericFastFbSubhd.AllocOffset</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Allocation Offset</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericFastFbSubhd.FbType</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Feedback Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericFragSubhd.Bsn</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Block Sequence Number (BSN)</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericFragSubhd.Fc</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Fragment Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericFragSubhd.FcExt</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Fragment Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericFragSubhd.Fsn</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Fragment Sequence Number (FSN)</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericFragSubhd.FsnExt</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Fragment Sequence Number (FSN)</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericFragSubhd.Rsv</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericFragSubhd.RsvExt</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericGrantSubhd.Default</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Scheduling Service Type (Default)</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericGrantSubhd.ExtendedRTPS</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Scheduling Service Type (Extended rtPS)</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericGrantSubhd.ExtFl</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Frame Latency</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericGrantSubhd.ExtFli</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Frame Latency Indication</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericGrantSubhd.ExtPbr</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Extended PiggyBack Request</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericGrantSubhd.Fl</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Frame Latency</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericGrantSubhd.Fli</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Frame Latency Indication</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericGrantSubhd.Pbr</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>PiggyBack Request</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericGrantSubhd.Pm</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Poll-Me</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericGrantSubhd.Rsv</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericGrantSubhd.Si</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Slip Indicator</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericGrantSubhd.UGS</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Scheduling Service Type (UGS)</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericHcs</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Header Check Sequence</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericHt</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>MAC Header Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericLen</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Length</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericMeshSubhd</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Xmt Node Id</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericPackSubhd.Bsn</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>First Block Sequence Number</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericPackSubhd.Fc</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Fragment Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericPackSubhd.FcExt</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Fragment Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericPackSubhd.Fsn</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Fragment Number</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericPackSubhd.FsnExt</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Fragment Number</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericPackSubhd.Len</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Length</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericPackSubhd.LenExt</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Length</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericRsv</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericType0</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>MAC Sub-type Bit 0</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericType1</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>MAC Sub-type Bit 1</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericType2</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>MAC Sub-type Bit 2</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericType3</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>MAC Sub-type Bit 3</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericType4</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>MAC Sub-type Bit 4</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericType5</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>MAC Sub-type Bit 5</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.genericValueBytes</td>
+  <td>Byte array</td>
+  <td>Values</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Br</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Bandwidth Request</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Br3</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Bandwidth Request</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Cid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Connection ID</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Cinr</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>CINR Value</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Dci</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>DCD Change Indication</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Diuc</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Preferred DIUC Index</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Ec</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>MAC Encryption Control</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Fbssi</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>FBSS Indicator</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1FbType</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Feedback Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Hcs</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Header Check Sequence</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1HdRm</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Headroom to UL Max Power Level</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Ht</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>MAC Header Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Last</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Last ARQ BSN or SDU SN</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Op</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Operation</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Period</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Preferred CQICH Allocation Period</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1PsCid</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Power Saving Class ID</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Rsv2</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Rsv5</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Rsv7</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1SduSn1</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>ARQ BSN or MAC SDU SN (1)</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1SduSn2</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>ARQ BSN or MAC SDU SN (2)</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1SduSn3</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>ARQ BSN or MAC SDU SN (3)</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1Type</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>MAC Sub-Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1UlTxPwr</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>UL TX Power</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1UlTxPwr3</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>UL TX Power</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type1ValueBytes</td>
+  <td>Byte array</td>
+  <td>Values</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2AmcBitmap</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>AMC Band Indication Bitmap</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2AmcCqi1</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>CQI 1</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2AmcCqi2</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>CQI 2</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2AmcCqi3</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>CQI 3</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2AmcCqi4</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>CQI 4</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2Cid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Connection ID</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2Cii</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>CID Inclusion Indication</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2CinrDevi</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>CINR Standard Deviation</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2CinrMean</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>CINR Mean</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2ClMimoAntId</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Antenna Grouping Index</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2ClMimoAntSel</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Antenna Selection Option Index</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2ClMimoCodeBkId</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Codebook Index</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2ClMimoCqi</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Average CQI</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2ClMimoRsv</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2ClMimoStreams</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Number of Streams</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2ClMimoType</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Closed-Loop MIMO Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2CombDlAve</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Combined DL Average CINR of Active BSs</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2CombDlRsv</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2DlAveCinr</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>DL Average CINR</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2DlAveRsv</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2DlChanDcd</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>DCD Change Count</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2DlChanDiuc</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Prefered DIUC</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2DlChanRsv</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2Ec</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>MAC Encryption Control</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2FbType</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Feedback Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2Hcs</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Header Check Sequence</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2Ht</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>MAC Header Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2LifeSpan</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Life Span of Short-term</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2LifeSpanRsv</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2LtFbId</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Long-term Feedback Index</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2LtFecQam</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>FEC and QAM</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2LtRank</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Rank of Precoding Codebook</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoAi</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Antenna 0 Indication</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoBpri</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Burst Profile Ranking Indicator without CID</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoBpriCid</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Burst Profile Ranking Indicator with CID</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoCid</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Connection ID</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoCoef</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>MIMO Coefficients</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoCoefAi</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Occurences of Antenna Index</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoCoefNi</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Number of Index</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoCoefRsv</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoCqi</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>CQI Feedback</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoCt</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>CQI Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoCti</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Coherent Time Index</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoDiuc</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Preferred DIUC Index</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoFbPayload</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>CQI and Mimo Feedback Payload</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoFbRsv</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoFbType</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Mimo Feedback Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoMi</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>MS Matrix Indicator</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoPbwi</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>Preferred Bandwidth Index</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MimoSlpb</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Starting Location of Preferred Bandwidth</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MtNumFbTypes</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Number of Feedback Types</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2MtOccuFbType</td>
+  <td>Unsigned 32-bit integer</td>
+  <td>Occurrences of Feedback Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2NoCid</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2PhyDiuc</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Preferred DIUC Index</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2PhyHdRm</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>UL Headroom</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2PhyRsv</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2PhyUlTxPwr</td>
+  <td>Unsigned 24-bit integer</td>
+  <td>UL TX Power</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2Type</td>
+  <td>Unsigned 8-bit integer</td>
+  <td>MAC Sub-Type</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2UlTxPwr</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>UL TX Power</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2UlTxPwrRsv</td>
+  <td>Unsigned 16-bit integer</td>
+  <td>Reserved</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+<tr>
+  <td>wimax.type2ValueBytes</td>
+  <td>Byte array</td>
+  <td>Values</td>
+  <td>0.99.6 to 0.99.7</td>
+</tr>
+
+</table>
+</div>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>
