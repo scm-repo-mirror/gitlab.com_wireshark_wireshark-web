@@ -224,7 +224,7 @@ class field:
 #
 
 def main():
-    dfref_path = os.path.join(os.path.dirname(__file__), '..', 'docs', 'dfref')
+    dfref_path = os.path.join(os.path.dirname(__file__), '..', 'docs', '_dfref')
     os.chdir(dfref_path)
 
     tmpl_data['num_protocols'] = 0
