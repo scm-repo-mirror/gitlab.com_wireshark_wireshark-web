@@ -44,7 +44,7 @@ proto_index_fields = '''\
 proto_index_defs = '''\
 {%% set num_protocols = %(num_protocols)s %%}
 {%% set num_fields = %(num_fields)s %%}
-{%% set latest_version = "%(latest_version)s" %%}
+{%% set latest_version = '%(latest_version)s' %%}
 '''
 
 proto_page_defs = '''\
@@ -179,7 +179,7 @@ class protocol:
 
     def get_values(self, field=None):
         vals = {}
-        vals['proto_descr'] = self.descr
+        vals['proto_descr'] = self.descr.replace("'", r"\'")
         #vals['proto_linitial'] = self.name[0].lower()
         #vals['proto_uinitial'] = self.name[0].upper()
         vals['proto_name'] = self.name
