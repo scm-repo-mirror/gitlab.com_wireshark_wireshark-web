@@ -305,9 +305,12 @@ def main():
     for pk in pkeys:
         if initial != pk[0]:
             if initial != '':
-                proto_list_f.write('    },\n')
+                proto_list_f.write('    ],\n')
+                proto_list_f.write('  },\n')
             initial = pk[0].lower()
-            proto_list_f.write("    '" + initial + "': [\n")
+            proto_list_f.write("  {\n")
+            proto_list_f.write("    'name': '" + initial + "',\n")
+            proto_list_f.write("    'fields': [\n")
 
         if not protocols[pk].has_fields():
             continue
@@ -333,9 +336,9 @@ def main():
         dp_tmpl_f.close()
         proto_f.close()
 
-    proto_list_f.write(proto_index_defs % tmpl_data)
-    proto_list_f.write('    ]\n')
+    proto_list_f.write('    }\n')
     proto_list_f.write('  ] %}\n')
+    proto_list_f.write(proto_index_defs % tmpl_data)
     proto_list_f.close()
 
     #make_f.write('\n')

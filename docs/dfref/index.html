@@ -30,18 +30,18 @@ manual page or the <a href="../">User's Guide</a>.
 
 <h2>Index</h2>
 {% for section in protocol_sections %}
-<a href="#section_{{ section }}">{{ section|upper }}</a>
+<a href="#section_{{ section.name }}">{{ section.name|upper }}</a>
 {%endfor %}
 
 {% for section in protocol_sections %}
 
 <a name="section_{{ section }}"></a>
-<h1>{{ section|upper }}</h1>
+<h1>{{ section.name|upper }}</h1>
 
 {% for field in section %}
 
 <div style="text-indent: 12px;">
-  {{ field.name }}: <a href="{{ section }}/{{ field.name}}.html">{{ field.description }}</a>
+  {{ field.name }}: <a href="{{ section.name }}/{{ field.name}}.html">{{ field.description }}</a>
   ({{ field.versions }}, {{ field.count }} field{% if field.count > 1 %}s{% endif %})
 </div>
 
