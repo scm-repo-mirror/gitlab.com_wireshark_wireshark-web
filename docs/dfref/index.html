@@ -17,6 +17,11 @@
     <div class="ws-well">
       <div class="ws-well-heading">Display Filter Reference</div>
 
+{% for key in context %}
+    {{ key }} : {{ context[key] }} </br>
+    {#- Remove brackets if html line breaks desired <br> #}
+{% endfor%}
+      
 {{ num_fields|default('<h1>NO FIELDS</h1>') }}
 <p>
 Wireshark's most powerful feature is its vast array of display filters (over
