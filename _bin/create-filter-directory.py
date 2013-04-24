@@ -336,8 +336,9 @@ def main():
         dp_tmpl_f.close()
         proto_f.close()
 
-    proto_list_f.write('    }\n')
-    proto_list_f.write('  ] %}\n')
+    proto_list_f.write('    ]\n')
+    proto_list_f.write('  }\n')
+    proto_list_f.write('] %}\n')
     proto_list_f.write(proto_index_defs % tmpl_data)
     proto_list_f.close()
 
