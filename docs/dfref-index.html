@@ -1,5 +1,4 @@
 {% extends 'layout.html' %}
-{% include 'proto_list.json' %}
 {#
 {% set approx_fields = {{ num_fields }} // 1000 * 1000 %}
 {% set approx_protocols = {{ num_protocols }} // 1000 * 1000 %}
@@ -11,16 +10,12 @@
 {% block title %}Display Filter Reference: Index{% endblock %}
 
 {% block content %}
+{% include 'proto_list.json' %}
 
 <div class="row">
   <div class="col-span-8">
     <div class="ws-well">
       <div class="ws-well-heading">Display Filter Reference</div>
-
-{% for key in context %}
-    {{ key }} : {{ context[key] }} </br>
-    {#- Remove brackets if html line breaks desired <br> #}
-{% endfor%}
       
 {{ num_fields|default('<h1>NO FIELDS</h1>') }}
 <p>
