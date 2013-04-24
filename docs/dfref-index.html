@@ -30,10 +30,10 @@ manual page or the <a href="../">User's Guide</a>.
 
 {% set sep = '' %}
 <h2>Index</h2>
-{% for section in proto_list.protocol_sections %}
+{% for section in proto_list.protocol_sections -%}
 {{ sep }}<a href="#section_{{ section.name }}">&nbsp;{{ section.name|upper }}&nbsp;</a>
-{% set sep = '·' %}
-{%endfor %}
+{%- set sep = '·' -%}
+{%- endfor %}
 
 {% for section in proto_list.protocol_sections %}
 
