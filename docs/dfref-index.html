@@ -1,5 +1,5 @@
 {% extends 'layout.html' %}
-{% import 'proto_list.html' with context %}
+{% import 'proto_list.html' as proto_list %}
 
 {# $Id$
 #}
@@ -13,7 +13,8 @@
     <div class="ws-well">
       <div class="ws-well-heading">Display Filter Reference</div>
       
-{{ num_fields|default('<h1>NO FIELDS</h1>') }}
+{% if proto_list %}<h1>proto_list</h1>{%endif%}
+{% if proto_list.num_fields %}<h1>proto_list.num_fields</h1>{%endif%}
 <p>
 Wireshark's most powerful feature is its vast array of display filters (over
 {{ proto_list.num_fields // 1000 * 1000 }} fields in
