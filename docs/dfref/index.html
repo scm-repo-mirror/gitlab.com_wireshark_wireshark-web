@@ -1,5 +1,7 @@
 {% extends 'layout.html' %}
 {% include 'proto_list.json' %}
+{% set approx_fields = num_fields // 1000 * 1000 %}
+{% set approx_protocols = num_protocols // 1000 * 1000 %}
 
 {# $Id$
 #}
@@ -13,10 +15,9 @@
     <div class="ws-well">
       <div class="ws-well-heading">Display Filter Reference</div>
 
-{{ num_fields }}
 <p>
 Wireshark's most powerful feature is its vast array of display filters (over
-{{ num_fields // 1000 * 1000 }} fields in {{ num_protocols // 100 * 100 }}
+{{ approx_fields // 1000 * 1000 }} fields in {{ approx_protocols // 100 * 100 }}
 protocols as of version {{ latest_version }}). They let you drill down to the
 exact traffic you want to see and are the basis of many of Wireshark's other
 features, such as the coloring rules.
