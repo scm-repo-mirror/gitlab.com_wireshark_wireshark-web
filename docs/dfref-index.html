@@ -1,7 +1,8 @@
 {% extends 'layout.html' %}
+{% import 'proto_list.html' as proto_list %}
 {#
-{% set approx_fields = {{ num_fields }} // 1000 * 1000 %}
-{% set approx_protocols = {{ num_protocols }} // 1000 * 1000 %}
+{% set approx_fields = 
+{% set approx_protocols = 
 #}
 
 {# $Id$
@@ -10,7 +11,6 @@
 {% block title %}Display Filter Reference: Index{% endblock %}
 
 {% block content %}
-{% include 'proto_list.json' %}
 
 <div class="row">
   <div class="col-span-8">
@@ -20,8 +20,9 @@
 {{ num_fields|default('<h1>NO FIELDS</h1>') }}
 <p>
 Wireshark's most powerful feature is its vast array of display filters (over
-{# {{ approx_fields }} fields in {{ approx_protocols }} #}
-protocols as of version {{ latest_version }}). They let you drill down to the
+{{ proto_list.num_fields // 1000 * 1000 }} fields in
+{{ proto_list.num_protocols // 1000 * 1000 }} protocols as of version
+{{ proto_list.latest_version }}). They let you drill down to the
 exact traffic you want to see and are the basis of many of Wireshark's other
 features, such as the coloring rules.
 </p>
@@ -33,16 +34,16 @@ manual page or the <a href="../">User's Guide</a>.
 </p>
 
 <h2>Index</h2>
-{% for section in protocol_sections %}
+{% for section in proto_list.protocol_sections %}
 <a href="#section_{{ section.name }}">{{ section.name|upper }}</a>
 {%endfor %}
 
-{% for section in protocol_sections %}
+{% for section in proto_list.protocol_sections %}
 
-<a name="section_{{ section }}"></a>
+<a name="section_{{ section.name }}"></a>
 <h1>{{ section.name|upper }}</h1>
 
-{% for field in section %}
+{% for field in section.fields %}
 
 <div style="text-indent: 12px;">
   {{ field.name }}: <a href="{{ section.name }}/{{ field.name}}.html">{{ field.description }}</a>
