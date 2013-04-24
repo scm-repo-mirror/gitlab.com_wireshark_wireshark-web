@@ -28,9 +28,11 @@ the <a href="../man-pages/wireshark-filter.html">wireshark-filter</a>
 manual page or the <a href="../">User's Guide</a>.
 </p>
 
+{% set sep = '' %}
 <h2>Index</h2>
 {% for section in proto_list.protocol_sections %}
-<a href="#section_{{ section.name }}">{{ section.name|upper }}</a>
+{{ sep }} <a href="#section_{{ section.name }}">{{ section.name|upper }}</a>
+{% set sep = 'á' %}
 {%endfor %}
 
 {% for section in proto_list.protocol_sections %}
