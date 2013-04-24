@@ -192,7 +192,7 @@ class protocol:
         #    vals['plurality'] = 's'
 
         if field is not None:
-            vals['field_descr'] = self.fields[field].descr
+            vals['field_descr'] = self.fields[field].descr.replace("'", r"\'")
             vals['field_name'] = self.fields[field].name
             vals['field_data_type'] = self.fields[field].dt_descr
             vals['field_versions'] = version_span(self.fields[field].versions)
