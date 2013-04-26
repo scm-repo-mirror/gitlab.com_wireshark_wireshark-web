@@ -22,7 +22,7 @@ PAGES=\
 	development-win32.xml	\
 	development-win64.xml	\
 
-$(PAGES): ../include/pageparts.wml
+$(PAGES): ../include/versions.wml
 
 all: $(PAGES)
 	@ echo Local site ready for review
