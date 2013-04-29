@@ -83,30 +83,30 @@
    </div>
 </div>
 
-    <div class="container">
-            
-        <div class="row" id="header">
-        <div class="col-lg-8" id="slogan">
-            The world's foremost network protocol analyzer.
-        </div>
-{#
-            <h1><a href="{{ get_url() }}">{{ site.title }}</a></h1>
-            {% if site.subtitle %}<h2>{{ site.subtitle }}</h2>{% endif %}
-#}
-        <div class="col-lg-4">
-            <form class="navbar-search pull-right" action="http://www.google.com/cse" id="cse-search-box">
-                <input type="text" class="search-query" name="q">
-    <!--            <input type="submit" class="button submit likeimage" name="sa" value="Search" /> -->
-                <input type="hidden" name="cx" value="partner-pub-8797272874272241:rr0bun-xdwz" />
-                <input type="hidden" name="ie" value="UTF-8" />
-            </form>
-
-        </div>
-        </div>
+<div class="container">
         
-        <div id="content">
-            {% block content %}{% endblock %}
-        </div>
+    <div class="row" id="header">
+    <div class="col col-lg-8" id="slogan">
+        The world's foremost network protocol analyzer.
+    </div>
+{#
+        <h1><a href="{{ get_url() }}">{{ site.title }}</a></h1>
+        {% if site.subtitle %}<h2>{{ site.subtitle }}</h2>{% endif %}
+#}
+    <div class="col col-lg-4">
+        <form class="navbar-search pull-right" action="http://www.google.com/cse" id="cse-search-box">
+            <input type="text" class="search-query" name="q">
+<!--            <input type="submit" class="button submit likeimage" name="sa" value="Search" /> -->
+            <input type="hidden" name="cx" value="partner-pub-8797272874272241:rr0bun-xdwz" />
+            <input type="hidden" name="ie" value="UTF-8" />
+        </form>
+
+    </div>
+    </div>
+    
+    <div id="content">
+        {% block content %}{% endblock %}
+    </div>
         
 <footer>
    <span id="tm-notice">
@@ -119,7 +119,7 @@
    <!-- powered by <a href="http://mynt.mirroredwhite.com/">mynt</a> and Bootstrap -->
 </footer>
 
-    </div>
+</div> {# container #}
 
 {# http://lyncd.com/2009/03/better-google-analytics-javascript/ #}
 <!-- Google Analytics -->
