@@ -44,7 +44,6 @@ def main(minimize=True):
             cfld = feed['entries'][i]
 
             cfld['WS_cat_img'] = cat_img_default
-            cfld['WS_img_pfx'] = img_pfx_default
 
             for tag in feed['entries'][i].tags:
                 term = tag['term']
