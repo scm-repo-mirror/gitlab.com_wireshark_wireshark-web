@@ -1,0 +1,51 @@
+{% extends 'layout.html' %}
+{% import 'proto_list.html' as proto_list %}
+
+{# $$Id$$
+#}
+
+
+{% block title %}Display Filter Reference: ${protocol_description}{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Display Filter Reference: ${protocol_description}</div>
+      
+
+<p>
+<strong>Protocol field name:</strong> ${protocol_name}
+</p>
+<p>
+<strong>Versions:</strong> ${protocol_versions}
+</p>
+
+<p>
+<a href="../">Back to Display Filter Reference</a>
+</p>
+
+<table class="table table-condensed table-greenbar">
+<tr>
+  <th>Field name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Versions</th>
+</tr>
+${protocol_field_rows}
+
+</table>
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}
