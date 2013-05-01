@@ -30,11 +30,11 @@ def main(field_file=None, tmpl_path=None):
     if tmpl_path is None:
         tmpl_path = os.path.join(os.path.dirname(__file__), 'filter-page-template.html')
     tmpl_f = codecs.open(tmpl_path, mode='r', encoding='utf-8')
-    tmpl_data = tmpl_f.read()
-    tmpl_data.encode('utf-8')
+    tmpl_data = tmpl_f.read().encode('ascii', 'xmlcharrefreplace')
+    #tmpl_data
     tmpl_f.close()
 
-    proto_f = codecs.open(field_file, mode='r', encoding='utf-8')
+    proto_f = open(field_file, 'r')
     proto_dict = json.load(proto_f)
     proto_f.close()
 
