@@ -31,7 +31,7 @@ clean:
 
 # for char in 0 1 2 3 4 5 6 7 8 9 a b c d e f g h i j k l m n o p q r s t u v w x y z ; do printf "../%s/%%.html: %s/%%.yml\n\tmustache \$< \$(TMPLFILE) > \$@ || ( rm -f \$@ ; exit 1 )\n" $char $char; done
 define JSON_TO_HTML_template
-../$(1)/%.html: $(1)/%.json filter-page-template.html create-filter-page.py
+$$(OUTDIR)/$(1)/%.html: $(1)/%.json filter-page-template.html create-filter-page.py
 	./create-filter-page.py $$<  > $$@ || ( rm -f $$@ ; exit 1 )
 endef
 
