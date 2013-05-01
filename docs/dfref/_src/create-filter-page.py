@@ -47,7 +47,7 @@ def main(field_file=None, tmpl_path=None):
 </tr>
 ''' % pf
 
-    print(Template(tmpl_data).substitute(proto_dict))
+    print(Template(tmpl_data).safe_substitute(proto_dict))
 
 #
 # On with the show
