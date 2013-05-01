@@ -30,7 +30,7 @@ def main(field_file=None, tmpl_path=None):
     if tmpl_path is None:
         tmpl_path = os.path.join(os.path.dirname(__file__), 'filter-page-template.html')
     tmpl_f = codecs.open(tmpl_path, mode='r', encoding='utf-8')
-    tmpl_data = tmpl_f.read()
+    tmpl_data = tmpl_f.read().encode('utf-8')
     tmpl_f.close()
 
     proto_f = codecs.open(field_file, mode='r', encoding='utf-8')
