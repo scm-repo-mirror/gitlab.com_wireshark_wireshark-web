@@ -1,686 +1,567 @@
-#include "pageparts.wml"
-# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
-
-<wireshark:page-header page-title="Display Filter Reference: Microsoft Local Security Architecture">
-<wireshark:top-navbar>
-
-<wireshark:left-column>
-
-<wireshark:right-column-start>
-
-<h1>Display Filter Reference: Microsoft Local Security Architecture</h1>
-
-<div><b>Protocol field name:</b> lsa</div>
-<div><b>Versions:</b> 1.0.0 to 1.0.16</div>
-
-<p>
-<href name="Back to Display Filter Reference" url="../">
-</p>
-
-<div style="margin-top: 15px;">
-<table class="shaded">
-<tr>
-  <th>Field name</th>
-  <th>Type</th>
-  <th>Description</th>
-  <th>Versions</th>
-</tr>
-
-<tr>
-  <td>lsa.access_mask</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Access Mask</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.access_mask.audit_log_admin</td>
-  <td>Boolean</td>
-  <td>Administer audit log attributes</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.access_mask.create_account</td>
-  <td>Boolean</td>
-  <td>Create special accounts (for assignment of user rights)</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.access_mask.create_priv</td>
-  <td>Boolean</td>
-  <td>Create a privilege</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.access_mask.create_secret</td>
-  <td>Boolean</td>
-  <td>Create a secret object</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.access_mask.get_privateinfo</td>
-  <td>Boolean</td>
-  <td>Get sensitive policy information</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.access_mask.lookup_names</td>
-  <td>Boolean</td>
-  <td>Lookup Names/SIDs</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.access_mask.server_admin</td>
-  <td>Boolean</td>
-  <td>Enable/Disable LSA</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.access_mask.set_audit_requirements</td>
-  <td>Boolean</td>
-  <td>Change system audit requirements</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.access_mask.set_default_quota_limits</td>
-  <td>Boolean</td>
-  <td>Set default quota limits</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.access_mask.trust_admin</td>
-  <td>Boolean</td>
-  <td>Modify domain trust relationships</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.access_mask.view_audit_info</td>
-  <td>Boolean</td>
-  <td>View system audit requirements</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.access_mask.view_local_info</td>
-  <td>Boolean</td>
-  <td>View non-sensitive policy information</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.acct</td>
-  <td>Character string</td>
-  <td>Account</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.attr</td>
-  <td>Unsigned integer, 8 bytes</td>
-  <td>Attr</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.auth.blob</td>
-  <td>Sequence of bytes</td>
-  <td>Auth blob</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.auth.len</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Auth Len</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.auth.type</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Auth Type</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.auth.update</td>
-  <td>Unsigned integer, 8 bytes</td>
-  <td>Update</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.controller</td>
-  <td>Character string</td>
-  <td>Controller</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.count</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Count</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.cur.mtime</td>
-  <td>Date and time</td>
-  <td>Current MTime</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.domain</td>
-  <td>Character string</td>
-  <td>Domain</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.flat_name</td>
-  <td>Character string</td>
-  <td>Flat Name</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.forest</td>
-  <td>Character string</td>
-  <td>Forest</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.fqdn_domain</td>
-  <td>Character string</td>
-  <td>FQDN</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.hnd</td>
-  <td>Sequence of bytes</td>
-  <td>Context Handle</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.index</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Index</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.info.level</td>
-  <td>Unsigned integer, 2 bytes</td>
-  <td>Level</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.info_type</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Info Type</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.key</td>
-  <td>Character string</td>
-  <td>Key</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.max_count</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Max Count</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.mod.mtime</td>
-  <td>Date and time</td>
-  <td>MTime</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.mod.seq_no</td>
-  <td>Unsigned integer, 8 bytes</td>
-  <td>Seq No</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.name</td>
-  <td>Character string</td>
-  <td>Name</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.new_pwd</td>
-  <td>Sequence of bytes</td>
-  <td>New Password</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.num_mapped</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Num Mapped</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.obj_attr</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Attributes</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.obj_attr.len</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Length</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.obj_attr.name</td>
-  <td>Character string</td>
-  <td>Name</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.old.mtime</td>
-  <td>Date and time</td>
-  <td>Old MTime</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.old_pwd</td>
-  <td>Sequence of bytes</td>
-  <td>Old Password</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.opnum</td>
-  <td>Unsigned integer, 2 bytes</td>
-  <td>Operation</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.paei.enabled</td>
-  <td>Unsigned integer, 1 byte</td>
-  <td>Auditing enabled</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.paei.settings</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Settings</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.pali.log_size</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Log Size</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.pali.next_audit_record</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Next Audit Record</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.pali.percent_full</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Percent Full</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.pali.retention_period</td>
-  <td>Time offset</td>
-  <td>Retention Period</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.pali.shutdown_in_progress</td>
-  <td>Unsigned integer, 1 byte</td>
-  <td>Shutdown in progress</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.pali.time_to_shutdown</td>
-  <td>Time offset</td>
-  <td>Time to shutdown</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.policy.info</td>
-  <td>Unsigned integer, 2 bytes</td>
-  <td>Info Class</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.policy_information</td>
-  <td>Label</td>
-  <td>POLICY INFO</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.privilege.display__name.size</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Size Needed</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.privilege.display_name</td>
-  <td>Character string</td>
-  <td>Display Name</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.privilege.name</td>
-  <td>Character string</td>
-  <td>Name</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.qos.effective_only</td>
-  <td>Unsigned integer, 1 byte</td>
-  <td>Effective only</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.qos.imp_lev</td>
-  <td>Unsigned integer, 2 bytes</td>
-  <td>Impersonation level</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.qos.len</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Length</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.qos.track_ctx</td>
-  <td>Unsigned integer, 1 byte</td>
-  <td>Context Tracking</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.quota.max_wss</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Max WSS</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.quota.min_wss</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Min WSS</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.quota.non_paged_pool</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Non Paged Pool</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.quota.paged_pool</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Paged Pool</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.quota.pagefile</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Pagefile</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.rc</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Return code</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.remove_all</td>
-  <td>Unsigned integer, 1 byte</td>
-  <td>Remove All</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.resume_handle</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Resume Handle</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.rid</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>RID</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.rid.offset</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>RID Offset</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.rights</td>
-  <td>Character string</td>
-  <td>Rights</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.sd_size</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Size</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.secret</td>
-  <td>Sequence of bytes</td>
-  <td>LSA Secret</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.server</td>
-  <td>Character string</td>
-  <td>Server</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.server_role</td>
-  <td>Unsigned integer, 2 bytes</td>
-  <td>Role</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.sid_type</td>
-  <td>Unsigned integer, 2 bytes</td>
-  <td>SID Type</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.size</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Size</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.source</td>
-  <td>Character string</td>
-  <td>Source</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.trust.attr</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Trust Attr</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.trust.attr.non_trans</td>
-  <td>Boolean</td>
-  <td>Non Transitive</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.trust.attr.tree_parent</td>
-  <td>Boolean</td>
-  <td>Tree Parent</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.trust.attr.tree_root</td>
-  <td>Boolean</td>
-  <td>Tree Root</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.trust.attr.uplevel_only</td>
-  <td>Boolean</td>
-  <td>Upleve only</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.trust.direction</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Trust Direction</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.trust.type</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Trust Type</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.trusted.info_level</td>
-  <td>Unsigned integer, 2 bytes</td>
-  <td>Info Level</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.unknown.char</td>
-  <td>Unsigned integer, 1 byte</td>
-  <td>Unknown char</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.unknown.hyper</td>
-  <td>Unsigned integer, 8 bytes</td>
-  <td>Unknown hyper</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.unknown.long</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Unknown long</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.unknown.short</td>
-  <td>Unsigned integer, 2 bytes</td>
-  <td>Unknown short</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>lsa.unknown_string</td>
-  <td>Character string</td>
-  <td>Unknown string</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>nt.luid.high</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>High</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>nt.luid.low</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Low</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-</table>
-</div>
-
-
-<wireshark:right-column-end>
-
-<wireshark:page-footer>
+{
+  "_comment": "# DO NOT EDIT. Generated by _bin/create-filter-directory.py", 
+  "field_count": 93, 
+  "protocol_description": "Microsoft Local Security Architecture", 
+  "protocol_fields": [
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Access Mask", 
+      "field_name": "lsa.access_mask", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Administer audit log attributes", 
+      "field_name": "lsa.access_mask.audit_log_admin", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Create special accounts (for assignment of user rights)", 
+      "field_name": "lsa.access_mask.create_account", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Create a privilege", 
+      "field_name": "lsa.access_mask.create_priv", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Create a secret object", 
+      "field_name": "lsa.access_mask.create_secret", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Get sensitive policy information", 
+      "field_name": "lsa.access_mask.get_privateinfo", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Lookup Names/SIDs", 
+      "field_name": "lsa.access_mask.lookup_names", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Enable/Disable LSA", 
+      "field_name": "lsa.access_mask.server_admin", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Change system audit requirements", 
+      "field_name": "lsa.access_mask.set_audit_requirements", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Set default quota limits", 
+      "field_name": "lsa.access_mask.set_default_quota_limits", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Modify domain trust relationships", 
+      "field_name": "lsa.access_mask.trust_admin", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "View system audit requirements", 
+      "field_name": "lsa.access_mask.view_audit_info", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "View non-sensitive policy information", 
+      "field_name": "lsa.access_mask.view_local_info", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Account", 
+      "field_name": "lsa.acct", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 8 bytes", 
+      "field_descr": "Attr", 
+      "field_name": "lsa.attr", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "Auth blob", 
+      "field_name": "lsa.auth.blob", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Auth Len", 
+      "field_name": "lsa.auth.len", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Auth Type", 
+      "field_name": "lsa.auth.type", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 8 bytes", 
+      "field_descr": "Update", 
+      "field_name": "lsa.auth.update", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Controller", 
+      "field_name": "lsa.controller", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Count", 
+      "field_name": "lsa.count", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Date and time", 
+      "field_descr": "Current MTime", 
+      "field_name": "lsa.cur.mtime", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Domain", 
+      "field_name": "lsa.domain", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Flat Name", 
+      "field_name": "lsa.flat_name", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Forest", 
+      "field_name": "lsa.forest", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "FQDN", 
+      "field_name": "lsa.fqdn_domain", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "Context Handle", 
+      "field_name": "lsa.hnd", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Index", 
+      "field_name": "lsa.index", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 2 bytes", 
+      "field_descr": "Level", 
+      "field_name": "lsa.info.level", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Info Type", 
+      "field_name": "lsa.info_type", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Key", 
+      "field_name": "lsa.key", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Max Count", 
+      "field_name": "lsa.max_count", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Date and time", 
+      "field_descr": "MTime", 
+      "field_name": "lsa.mod.mtime", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 8 bytes", 
+      "field_descr": "Seq No", 
+      "field_name": "lsa.mod.seq_no", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Name", 
+      "field_name": "lsa.name", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "New Password", 
+      "field_name": "lsa.new_pwd", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Num Mapped", 
+      "field_name": "lsa.num_mapped", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Attributes", 
+      "field_name": "lsa.obj_attr", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Length", 
+      "field_name": "lsa.obj_attr.len", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Name", 
+      "field_name": "lsa.obj_attr.name", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Date and time", 
+      "field_descr": "Old MTime", 
+      "field_name": "lsa.old.mtime", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "Old Password", 
+      "field_name": "lsa.old_pwd", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 2 bytes", 
+      "field_descr": "Operation", 
+      "field_name": "lsa.opnum", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 1 byte", 
+      "field_descr": "Auditing enabled", 
+      "field_name": "lsa.paei.enabled", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Settings", 
+      "field_name": "lsa.paei.settings", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Log Size", 
+      "field_name": "lsa.pali.log_size", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Next Audit Record", 
+      "field_name": "lsa.pali.next_audit_record", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Percent Full", 
+      "field_name": "lsa.pali.percent_full", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Time offset", 
+      "field_descr": "Retention Period", 
+      "field_name": "lsa.pali.retention_period", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 1 byte", 
+      "field_descr": "Shutdown in progress", 
+      "field_name": "lsa.pali.shutdown_in_progress", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Time offset", 
+      "field_descr": "Time to shutdown", 
+      "field_name": "lsa.pali.time_to_shutdown", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 2 bytes", 
+      "field_descr": "Info Class", 
+      "field_name": "lsa.policy.info", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "POLICY INFO", 
+      "field_name": "lsa.policy_information", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Size Needed", 
+      "field_name": "lsa.privilege.display__name.size", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Display Name", 
+      "field_name": "lsa.privilege.display_name", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Name", 
+      "field_name": "lsa.privilege.name", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 1 byte", 
+      "field_descr": "Effective only", 
+      "field_name": "lsa.qos.effective_only", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 2 bytes", 
+      "field_descr": "Impersonation level", 
+      "field_name": "lsa.qos.imp_lev", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Length", 
+      "field_name": "lsa.qos.len", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 1 byte", 
+      "field_descr": "Context Tracking", 
+      "field_name": "lsa.qos.track_ctx", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Max WSS", 
+      "field_name": "lsa.quota.max_wss", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Min WSS", 
+      "field_name": "lsa.quota.min_wss", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Non Paged Pool", 
+      "field_name": "lsa.quota.non_paged_pool", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Paged Pool", 
+      "field_name": "lsa.quota.paged_pool", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Pagefile", 
+      "field_name": "lsa.quota.pagefile", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Return code", 
+      "field_name": "lsa.rc", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 1 byte", 
+      "field_descr": "Remove All", 
+      "field_name": "lsa.remove_all", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Resume Handle", 
+      "field_name": "lsa.resume_handle", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "RID", 
+      "field_name": "lsa.rid", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "RID Offset", 
+      "field_name": "lsa.rid.offset", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Rights", 
+      "field_name": "lsa.rights", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Size", 
+      "field_name": "lsa.sd_size", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "LSA Secret", 
+      "field_name": "lsa.secret", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Server", 
+      "field_name": "lsa.server", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 2 bytes", 
+      "field_descr": "Role", 
+      "field_name": "lsa.server_role", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 2 bytes", 
+      "field_descr": "SID Type", 
+      "field_name": "lsa.sid_type", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Size", 
+      "field_name": "lsa.size", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Source", 
+      "field_name": "lsa.source", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Trust Attr", 
+      "field_name": "lsa.trust.attr", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Non Transitive", 
+      "field_name": "lsa.trust.attr.non_trans", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Tree Parent", 
+      "field_name": "lsa.trust.attr.tree_parent", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Tree Root", 
+      "field_name": "lsa.trust.attr.tree_root", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "Upleve only", 
+      "field_name": "lsa.trust.attr.uplevel_only", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Trust Direction", 
+      "field_name": "lsa.trust.direction", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Trust Type", 
+      "field_name": "lsa.trust.type", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 2 bytes", 
+      "field_descr": "Info Level", 
+      "field_name": "lsa.trusted.info_level", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 1 byte", 
+      "field_descr": "Unknown char", 
+      "field_name": "lsa.unknown.char", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 8 bytes", 
+      "field_descr": "Unknown hyper", 
+      "field_name": "lsa.unknown.hyper", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Unknown long", 
+      "field_name": "lsa.unknown.long", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 2 bytes", 
+      "field_descr": "Unknown short", 
+      "field_name": "lsa.unknown.short", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Unknown string", 
+      "field_name": "lsa.unknown_string", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "High", 
+      "field_name": "nt.luid.high", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Low", 
+      "field_name": "nt.luid.low", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }
+  ], 
+  "protocol_name": "lsa", 
+  "protocol_versions": "1.0.0 to 1.0.16"
+}

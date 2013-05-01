@@ -21,8 +21,7 @@ import json
 # Global variables
 #
 
-#version_re = re.compile(r'dfilter-list-(\d+\.\d+\.\d+[^.]*)\.txt')
-version_re = re.compile(r'_db/dfilter-list-(1\.8\.\d+[^.]*)\.txt')
+version_re = re.compile(r'_db/dfilter-list-(\d+\.\d+\.\d+[^.]*)\.txt')
 vsplit_re = re.compile(r'(\d+)\.(\d+)\.(\d+)([^.]*)')
 
 all_versions = []

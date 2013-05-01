@@ -1,2534 +1,2151 @@
-#include "pageparts.wml"
-# $Id: pagetemplate.py,v 1.6 2005/03/29 22:51:29 gerald Exp $
-
-<wireshark:page-header page-title="Display Filter Reference: X.420 Information Object">
-<wireshark:top-navbar>
-
-<wireshark:left-column>
-
-<wireshark:right-column-start>
-
-<h1>Display Filter Reference: X.420 Information Object</h1>
-
-<div><b>Protocol field name:</b> x420</div>
-<div><b>Versions:</b> 1.0.0 to 1.4.15</div>
-
-<p>
-<href name="Back to Display Filter Reference" url="../">
-</p>
-
-<div style="margin-top: 15px;">
-<table class="shaded">
-<tr>
-  <th>Field name</th>
-  <th>Type</th>
-  <th>Description</th>
-  <th>Versions</th>
-</tr>
-
-<tr>
-  <td>x420.AbsenceAdvice</td>
-  <td>Label</td>
-  <td>AbsenceAdvice</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.absent</td>
-  <td>Label</td>
-  <td>absent</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.abstract_syntax_name</td>
-  <td>ASN.1 object identifier</td>
-  <td>abstract-syntax-name</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.access_control</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>access-control</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.Access_Control_Element</td>
-  <td>Label</td>
-  <td>Access-Control-Element</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.acknowledgment_mode</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>acknowledgment-mode</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.action_list</td>
-  <td>Sequence of bytes</td>
-  <td>action-list</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.actual_values</td>
-  <td>Character string</td>
-  <td>actual-values</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.actual_values_item</td>
-  <td>Label</td>
-  <td>actual-values</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.advice</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>advice</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ae_qualifier</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>ae-qualifier</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.algorithm_identifier</td>
-  <td>Label</td>
-  <td>algorithm-identifier</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.algorithmIdentifier</td>
-  <td>Label</td>
-  <td>algorithmIdentifier</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.alphanumeric_code</td>
-  <td>Label</td>
-  <td>alphanumeric-code</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.an-supported</td>
-  <td>Boolean</td>
-  <td>an-supported</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ap_title</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>ap-title</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.application_cross_reference</td>
-  <td>Sequence of bytes</td>
-  <td>application-cross-reference</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.application_reference</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>application-reference</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.assembly_instructions</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>assembly-instructions</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.attribute_extensions</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>attribute-extensions</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.AuthorizationTime</td>
-  <td>Character string</td>
-  <td>AuthorizationTime</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.authorizing_users</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>authorizing-users</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.AuthorizingUsersField_item</td>
-  <td>Label</td>
-  <td>AuthorizingUsersField</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.AuthorizingUsersSubfield</td>
-  <td>Label</td>
-  <td>AuthorizingUsersSubfield</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.auto_forward_comment</td>
-  <td>Character string</td>
-  <td>auto-forward-comment</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.auto_forwarded</td>
-  <td>Boolean</td>
-  <td>auto-forwarded</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.AutoForwardedField</td>
-  <td>Boolean</td>
-  <td>AutoForwardedField</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.AutoSubmitted</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>AutoSubmitted</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.basic</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>basic</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.bilaterally_defined</td>
-  <td>Sequence of bytes</td>
-  <td>bilaterally-defined</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.BilaterallyDefinedBodyPart</td>
-  <td>Sequence of bytes</td>
-  <td>BilaterallyDefinedBodyPart</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.blind_copy_recipients</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>blind-copy-recipients</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.BlindCopyRecipientsField_item</td>
-  <td>Label</td>
-  <td>BlindCopyRecipientsField</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.BlindCopyRecipientsSubfield</td>
-  <td>Label</td>
-  <td>BlindCopyRecipientsSubfield</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.Body</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Body</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.Body_item</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Body</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.body_part_choice</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>body-part-choice</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.body_part_number</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>body-part-number</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.body_part_reference</td>
-  <td>Signed integer, 4 bytes</td>
-  <td>body-part-reference</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.body_part_security_label</td>
-  <td>Label</td>
-  <td>body-part-security-label</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.body_part_security_labels</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>body-part-security-labels</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.body_part_security_labels_item</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>body-part-security-labels</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.body_part_sequence_number</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>body-part-sequence-number</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.body_part_signature</td>
-  <td>Label</td>
-  <td>body-part-signature</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.body_part_unlabelled</td>
-  <td>Label</td>
-  <td>body-part-unlabelled</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.BodyPart</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>BodyPart</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.BodyPartDescriptor</td>
-  <td>Label</td>
-  <td>BodyPartDescriptor</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.BodyPartReference</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>BodyPartReference</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.BodyPartReferences_item</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>BodyPartReferences</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.BodyPartSecurityLabel</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>BodyPartSecurityLabel</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.BodyPartSignatures</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>BodyPartSignatures</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.BodyPartSignatures_item</td>
-  <td>Label</td>
-  <td>BodyPartSignatures item</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.BodyPartSignatureVerification</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>BodyPartSignatureVerification</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.BodyPartSignatureVerification_item</td>
-  <td>Label</td>
-  <td>BodyPartSignatureVerification item</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.BodyPartSynopsis</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>BodyPartSynopsis</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.BodyPartTokens</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>BodyPartTokens</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.BodyPartTokens_item</td>
-  <td>Label</td>
-  <td>BodyPartTokens item</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.change-attribute</td>
-  <td>Boolean</td>
-  <td>change-attribute</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.change_attribute_password</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>change-attribute-password</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ChangeOfAddressAdvice</td>
-  <td>Label</td>
-  <td>ChangeOfAddressAdvice</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.CharacterSetRegistration</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>CharacterSetRegistration</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.checked</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>checked</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.choice</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>choice</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.circulation_recipient</td>
-  <td>Label</td>
-  <td>circulation-recipient</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.circulation_signature_data</td>
-  <td>Label</td>
-  <td>circulation-signature-data</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.CirculationList</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>CirculationList</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.CirculationList_item</td>
-  <td>Label</td>
-  <td>CirculationList</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.CirculationListIndicator</td>
-  <td>Label</td>
-  <td>CirculationListIndicator</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.CirculationMember</td>
-  <td>Label</td>
-  <td>CirculationMember</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.complete_pathname</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>complete-pathname</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.compression</td>
-  <td>Label</td>
-  <td>compression</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.compression_algorithm_id</td>
-  <td>Label</td>
-  <td>compression-algorithm-id</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.compression_algorithm_param</td>
-  <td>Label</td>
-  <td>compression-algorithm-param</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.concurrency_access</td>
-  <td>Label</td>
-  <td>concurrency-access</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.constraint_set_and_abstract_syntax</td>
-  <td>Label</td>
-  <td>constraint-set-and-abstract-syntax</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.constraint_set_name</td>
-  <td>ASN.1 object identifier</td>
-  <td>constraint-set-name</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.content-non-repudiation</td>
-  <td>Boolean</td>
-  <td>content-non-repudiation</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.content-proof</td>
-  <td>Boolean</td>
-  <td>content-proof</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.content_or_arguments</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>content-or-arguments</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.content_security_label</td>
-  <td>Label</td>
-  <td>content-security-label</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.contents_type</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>contents-type</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.conversion_eits</td>
-  <td>Label</td>
-  <td>conversion-eits</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.copy_recipients</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>copy-recipients</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.CopyRecipientsField_item</td>
-  <td>Label</td>
-  <td>CopyRecipientsField</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.CopyRecipientsSubfield</td>
-  <td>Label</td>
-  <td>CopyRecipientsSubfield</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.CorrelatedDeliveredIPNs</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>CorrelatedDeliveredIPNs</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.CorrelatedDeliveredReplies</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>CorrelatedDeliveredReplies</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.cross_reference</td>
-  <td>Label</td>
-  <td>cross-reference</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.data</td>
-  <td>Label</td>
-  <td>data</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.date_and_time_of_creation</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>date-and-time-of-creation</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.date_and_time_of_last_attribute_modification</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>date-and-time-of-last-attribute-modification</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.date_and_time_of_last_modification</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>date-and-time-of-last-modification</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.date_and_time_of_last_read_access</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>date-and-time-of-last-read-access</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.delete-object</td>
-  <td>Boolean</td>
-  <td>delete-object</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.delete_password</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>delete-password</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.DeliveredIPNStatus</td>
-  <td>Signed integer, 4 bytes</td>
-  <td>DeliveredIPNStatus</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.DeliveredReplyStatus</td>
-  <td>Signed integer, 4 bytes</td>
-  <td>DeliveredReplyStatus</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.delivery_envelope</td>
-  <td>Label</td>
-  <td>delivery-envelope</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.delivery_time</td>
-  <td>Character string</td>
-  <td>delivery-time</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.description</td>
-  <td>Label</td>
-  <td>description</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.descriptive_identifier</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>descriptive-identifier</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.descriptive_identifier_item</td>
-  <td>Character string</td>
-  <td>descriptive-identifier item</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.descriptive_relationship</td>
-  <td>Character string</td>
-  <td>descriptive-relationship</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.discard_reason</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>discard-reason</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.DistributionCode</td>
-  <td>Label</td>
-  <td>DistributionCode</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.DistributionCodes</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>DistributionCodes</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.DistributionCodes_item</td>
-  <td>Label</td>
-  <td>DistributionCodes</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.document_type</td>
-  <td>Label</td>
-  <td>document-type</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.document_type_name</td>
-  <td>ASN.1 object identifier</td>
-  <td>document-type-name</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.effective_from</td>
-  <td>Character string</td>
-  <td>effective-from</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.encrypted</td>
-  <td>Label</td>
-  <td>encrypted</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.encrypted_key</td>
-  <td>Sequence of bytes</td>
-  <td>encrypted-key</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.EncryptedData</td>
-  <td>Sequence of bytes</td>
-  <td>EncryptedData</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.EncryptedParameters</td>
-  <td>Label</td>
-  <td>EncryptedParameters</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.encryption_algorithm_identifier</td>
-  <td>Label</td>
-  <td>encryption-algorithm-identifier</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.encryption_token</td>
-  <td>Label</td>
-  <td>encryption-token</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.environment</td>
-  <td>Label</td>
-  <td>environment</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.erase</td>
-  <td>Boolean</td>
-  <td>erase</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.erase_password</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>erase-password</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.expiry_time</td>
-  <td>Character string</td>
-  <td>expiry-time</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ExpiryTimeField</td>
-  <td>Character string</td>
-  <td>ExpiryTimeField</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.explicit_relationship</td>
-  <td>Signed integer, 4 bytes</td>
-  <td>explicit-relationship</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.extend</td>
-  <td>Boolean</td>
-  <td>extend</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.extend_password</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>extend-password</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.extended</td>
-  <td>Label</td>
-  <td>extended</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ExtendedSubject</td>
-  <td>Label</td>
-  <td>ExtendedSubject</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.extensions</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>extensions</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ExtensionsField_item</td>
-  <td>Label</td>
-  <td>ExtensionsField</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.file_attributes</td>
-  <td>Label</td>
-  <td>file-attributes</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.file_identifier</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>file-identifier</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.file_version</td>
-  <td>Character string</td>
-  <td>file-version</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.FileTransferData</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>FileTransferData</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.FileTransferData_item</td>
-  <td>Label</td>
-  <td>FileTransferData item</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.FileTransferParameters</td>
-  <td>Label</td>
-  <td>FileTransferParameters</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.formal_name</td>
-  <td>Label</td>
-  <td>formal-name</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ForwardedContentParameters</td>
-  <td>Label</td>
-  <td>ForwardedContentParameters</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ForwardedContentToken</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>ForwardedContentToken</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ForwardedContentToken_item</td>
-  <td>Label</td>
-  <td>ForwardedContentToken item</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.forwarding_token</td>
-  <td>Label</td>
-  <td>forwarding-token</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.free_form_name</td>
-  <td>Character string</td>
-  <td>free-form-name</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.future_object_size</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>future-object-size</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.g3_facsimile</td>
-  <td>Label</td>
-  <td>g3-facsimile</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.G3FacsimileData</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>G3FacsimileData</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.G3FacsimileData_item</td>
-  <td>Sequence of bytes</td>
-  <td>G3FacsimileData item</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.G3FacsimileParameters</td>
-  <td>Label</td>
-  <td>G3FacsimileParameters</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.g4_class1</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>g4-class1</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.G4Class1BodyPart</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>G4Class1BodyPart</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.G4Class1BodyPart_item</td>
-  <td>Label</td>
-  <td>G4Class1BodyPart</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.GeneralTextData</td>
-  <td>Character string</td>
-  <td>GeneralTextData</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.GeneralTextParameters</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>GeneralTextParameters</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.GeneralTextParameters_item</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>GeneralTextParameters</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.graphic_string</td>
-  <td>Character string</td>
-  <td>graphic-string</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.Heading</td>
-  <td>Label</td>
-  <td>Heading</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.heading_security_label</td>
-  <td>Label</td>
-  <td>heading-security-label</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ia5_text</td>
-  <td>Label</td>
-  <td>ia5-text</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.IA5TextData</td>
-  <td>Character string</td>
-  <td>IA5TextData</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.IA5TextParameters</td>
-  <td>Label</td>
-  <td>IA5TextParameters</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.identity</td>
-  <td>Character string</td>
-  <td>identity</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.identity_of_creator</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>identity-of-creator</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.identity_of_last_attribute_modifier</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>identity-of-last-attribute-modifier</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.identity_of_last_modifier</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>identity-of-last-modifier</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.identity_of_last_reader</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>identity-of-last-reader</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.importance</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>importance</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ImportanceField</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>ImportanceField</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.incomplete_pathname</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>incomplete-pathname</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.IncompleteCopy</td>
-  <td>Label</td>
-  <td>IncompleteCopy</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.InformationCategories</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>InformationCategories</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.InformationCategories_item</td>
-  <td>Label</td>
-  <td>InformationCategories</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.InformationCategory</td>
-  <td>Label</td>
-  <td>InformationCategory</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.InformationObject</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>InformationObject</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.insert</td>
-  <td>Boolean</td>
-  <td>insert</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.insert_password</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>insert-password</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.Interchange_Data_Element</td>
-  <td>Label</td>
-  <td>Interchange-Data-Element</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ipm</td>
-  <td>Label</td>
-  <td>ipm</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ipm-return</td>
-  <td>Boolean</td>
-  <td>ipm-return</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ipm_intended_recipient</td>
-  <td>Label</td>
-  <td>ipm-intended-recipient</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.IPMAssemblyInstructions</td>
-  <td>Label</td>
-  <td>IPMAssemblyInstructions</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.IPMEntryType</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>IPMEntryType</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.IPMLocation</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>IPMLocation</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.IPMSecurityLabel</td>
-  <td>Label</td>
-  <td>IPMSecurityLabel</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.IPMSExtension</td>
-  <td>Label</td>
-  <td>IPMSExtension</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.IPMSynopsis</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>IPMSynopsis</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.IPMSynopsis_item</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>IPMSynopsis</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.IPN</td>
-  <td>Label</td>
-  <td>IPN</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ipn-non-repudiation</td>
-  <td>Boolean</td>
-  <td>ipn-non-repudiation</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ipn-proof</td>
-  <td>Boolean</td>
-  <td>ipn-proof</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ipn_originator</td>
-  <td>Label</td>
-  <td>ipn-originator</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ipns_received</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>ipns-received</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ipns_received_item</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>ipns-received</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.IpnSecurityResponse</td>
-  <td>Label</td>
-  <td>IpnSecurityResponse</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.Language</td>
-  <td>Character string</td>
-  <td>Language</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.Languages</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Languages</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.Languages_item</td>
-  <td>Character string</td>
-  <td>Languages</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.legal_qualifications</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>legal-qualifications</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.link_password</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>link-password</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.location</td>
-  <td>Label</td>
-  <td>location</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.machine</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>machine</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ManualHandlingInstruction</td>
-  <td>Label</td>
-  <td>ManualHandlingInstruction</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ManualHandlingInstructions</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>ManualHandlingInstructions</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ManualHandlingInstructions_item</td>
-  <td>Label</td>
-  <td>ManualHandlingInstructions</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.message</td>
-  <td>Label</td>
-  <td>message</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.message_entry</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>message-entry</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.message_or_content_body_part</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>message-or-content-body-part</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.message_reference</td>
-  <td>Label</td>
-  <td>message-reference</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.message_submission_envelope</td>
-  <td>Label</td>
-  <td>message-submission-envelope</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.MessageData</td>
-  <td>Label</td>
-  <td>MessageData</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.MessageParameters</td>
-  <td>Label</td>
-  <td>MessageParameters</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.mixed_mode</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>mixed-mode</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.MixedModeBodyPart</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>MixedModeBodyPart</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.MixedModeBodyPart_item</td>
-  <td>Label</td>
-  <td>MixedModeBodyPart</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.mts_identifier</td>
-  <td>Label</td>
-  <td>mts-identifier</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.nationally_defined</td>
-  <td>Label</td>
-  <td>nationally-defined</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.new_address</td>
-  <td>Label</td>
-  <td>new-address</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.next_available</td>
-  <td>Character string</td>
-  <td>next-available</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.no_ipn_received</td>
-  <td>Label</td>
-  <td>no-ipn-received</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.no_reply_received</td>
-  <td>Label</td>
-  <td>no-reply-received</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.no_value_available</td>
-  <td>Label</td>
-  <td>no-value-available</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.non_basic_parameters</td>
-  <td>Sequence of bytes</td>
-  <td>non-basic-parameters</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.non_message</td>
-  <td>Label</td>
-  <td>non-message</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.non_receipt_fields</td>
-  <td>Label</td>
-  <td>non-receipt-fields</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.non_receipt_reason</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>non-receipt-reason</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.notification_extensions</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>notification-extensions</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.notification_requests</td>
-  <td>Sequence of bytes</td>
-  <td>notification-requests</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.NotificationExtensionsField_item</td>
-  <td>Label</td>
-  <td>NotificationExtensionsField</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.nrn</td>
-  <td>Boolean</td>
-  <td>nrn</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.nrn_extensions</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>nrn-extensions</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.NRNExtensionsField_item</td>
-  <td>Label</td>
-  <td>NRNExtensionsField</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.number</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>number</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.number_of_pages</td>
-  <td>Signed integer, 4 bytes</td>
-  <td>number-of-pages</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.object_availability</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>object-availability</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.object_size</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>object-size</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.obsoleted_IPMs</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>obsoleted-IPMs</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ObsoletedIPMsField_item</td>
-  <td>Label</td>
-  <td>ObsoletedIPMsField</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.ObsoletedIPMsSubfield</td>
-  <td>Label</td>
-  <td>ObsoletedIPMsSubfield</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.octet_string</td>
-  <td>Sequence of bytes</td>
-  <td>octet-string</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.oid_code</td>
-  <td>ASN.1 object identifier</td>
-  <td>oid-code</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.operating_system</td>
-  <td>ASN.1 object identifier</td>
-  <td>operating-system</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.or_descriptor</td>
-  <td>Label</td>
-  <td>or-descriptor</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ORDescriptor</td>
-  <td>Label</td>
-  <td>ORDescriptor</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.original_content</td>
-  <td>Sequence of bytes</td>
-  <td>original-content</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.original_content_integrity_check</td>
-  <td>Label</td>
-  <td>original-content-integrity-check</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.original_message_origin_authentication_check</td>
-  <td>Label</td>
-  <td>original-message-origin-authentication-check</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.original_message_token</td>
-  <td>Label</td>
-  <td>original-message-token</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.original_security_arguments</td>
-  <td>Label</td>
-  <td>original-security-arguments</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.originating_MTA_certificate</td>
-  <td>Label</td>
-  <td>originating-MTA-certificate</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.originator</td>
-  <td>Label</td>
-  <td>originator</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.originator_certificate_selector</td>
-  <td>Label</td>
-  <td>originator-certificate-selector</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.originator_certificates</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>originator-certificates</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.OriginatorField</td>
-  <td>Label</td>
-  <td>OriginatorField</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.OriginatorsReference</td>
-  <td>Label</td>
-  <td>OriginatorsReference</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.other_notification_type_fields</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>other-notification-type-fields</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.OtherNotificationTypeFields_item</td>
-  <td>Label</td>
-  <td>OtherNotificationTypeFields</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.parameter</td>
-  <td>Label</td>
-  <td>parameter</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.parameters</td>
-  <td>Label</td>
-  <td>parameters</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.pass_passwords</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>pass-passwords</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.Pass_Passwords_item</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Pass-Passwords</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.Password</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Password</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.passwords</td>
-  <td>Label</td>
-  <td>passwords</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.pathname</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>pathname</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.pathname_and_version</td>
-  <td>Label</td>
-  <td>pathname-and-version</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.permitted_actions</td>
-  <td>Sequence of bytes</td>
-  <td>permitted-actions</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.position</td>
-  <td>Signed integer, 4 bytes</td>
-  <td>position</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.Precedence</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>Precedence</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.PrecedencePolicyIdentifier</td>
-  <td>ASN.1 object identifier</td>
-  <td>PrecedencePolicyIdentifier</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.primary_recipients</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>primary-recipients</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.PrimaryRecipientsField_item</td>
-  <td>Label</td>
-  <td>PrimaryRecipientsField</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.PrimaryRecipientsSubfield</td>
-  <td>Label</td>
-  <td>PrimaryRecipientsSubfield</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.private_use</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>private-use</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.processed</td>
-  <td>Boolean</td>
-  <td>processed</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.proof_of_submission</td>
-  <td>Label</td>
-  <td>proof-of-submission</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.read</td>
-  <td>Boolean</td>
-  <td>read</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.read-attribute</td>
-  <td>Boolean</td>
-  <td>read-attribute</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.read_attribute_password</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>read-attribute-password</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.read_password</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>read-password</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.receipt_fields</td>
-  <td>Label</td>
-  <td>receipt-fields</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.receipt_time</td>
-  <td>Character string</td>
-  <td>receipt-time</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.received_replies</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>received-replies</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.received_replies_item</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>received-replies</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.recipient</td>
-  <td>Label</td>
-  <td>recipient</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.recipient_certificate</td>
-  <td>Label</td>
-  <td>recipient-certificate</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.recipient_certificate_selector</td>
-  <td>Label</td>
-  <td>recipient-certificate-selector</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.recipient_extensions</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>recipient-extensions</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.RecipientCategory</td>
-  <td>Signed integer, 4 bytes</td>
-  <td>RecipientCategory</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.RecipientExtensionsField_item</td>
-  <td>Label</td>
-  <td>RecipientExtensionsField</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.RecipientSecurityRequest</td>
-  <td>Sequence of bytes</td>
-  <td>RecipientSecurityRequest</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.reference</td>
-  <td>ASN.1 object identifier</td>
-  <td>reference</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.registered_identifier</td>
-  <td>ASN.1 object identifier</td>
-  <td>registered-identifier</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.related_IPMs</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>related-IPMs</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.related_stored_file</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>related-stored-file</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.RelatedIPMsField_item</td>
-  <td>Label</td>
-  <td>RelatedIPMsField</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.RelatedIPMsSubfield</td>
-  <td>Label</td>
-  <td>RelatedIPMsSubfield</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.RelatedStoredFile_item</td>
-  <td>Label</td>
-  <td>RelatedStoredFile item</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.relationship</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>relationship</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.repertoire</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>repertoire</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.replace</td>
-  <td>Boolean</td>
-  <td>replace</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.replace_password</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>replace-password</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.replied_to_IPM</td>
-  <td>Label</td>
-  <td>replied-to-IPM</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.RepliedToIPMField</td>
-  <td>Label</td>
-  <td>RepliedToIPMField</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.reply_recipients</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>reply-recipients</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.reply_requested</td>
-  <td>Boolean</td>
-  <td>reply-requested</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.reply_time</td>
-  <td>Character string</td>
-  <td>reply-time</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ReplyRecipientsField_item</td>
-  <td>Label</td>
-  <td>ReplyRecipientsField</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.ReplyRecipientsSubfield</td>
-  <td>Label</td>
-  <td>ReplyRecipientsSubfield</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ReplyTimeField</td>
-  <td>Character string</td>
-  <td>ReplyTimeField</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.returned_ipm</td>
-  <td>Label</td>
-  <td>returned-ipm</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.rn</td>
-  <td>Boolean</td>
-  <td>rn</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.rn_extensions</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>rn-extensions</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.RNExtensionsField_item</td>
-  <td>Label</td>
-  <td>RNExtensionsField</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.security_diagnostic_code</td>
-  <td>Signed integer, 4 bytes</td>
-  <td>security-diagnostic-code</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.sensitivity</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>sensitivity</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.SensitivityField</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>SensitivityField</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.SequenceNumber</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>SequenceNumber</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.signed</td>
-  <td>Label</td>
-  <td>signed</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.simple</td>
-  <td>Label</td>
-  <td>simple</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.size</td>
-  <td>Signed integer, 4 bytes</td>
-  <td>size</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.storage_account</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>storage-account</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.stored</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>stored</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.stored_body_part</td>
-  <td>Label</td>
-  <td>stored-body-part</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.stored_content</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>stored-content</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.stored_entry</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>stored-entry</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.stored_item</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>stored</td>
-  <td>1.0.0 to 1.0.16</td>
-</tr>
-
-<tr>
-  <td>x420.subject</td>
-  <td>Character string</td>
-  <td>subject</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.subject_ipm</td>
-  <td>Label</td>
-  <td>subject-ipm</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.SubjectField</td>
-  <td>Character string</td>
-  <td>SubjectField</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.submission_proof</td>
-  <td>Label</td>
-  <td>submission-proof</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.submitted_body_part</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>submitted-body-part</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.SubmittedIPNStatus</td>
-  <td>Signed integer, 4 bytes</td>
-  <td>SubmittedIPNStatus</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.SubmittedReplyStatus</td>
-  <td>Signed integer, 4 bytes</td>
-  <td>SubmittedReplyStatus</td>
-  <td>1.2.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.suppl_receipt_info</td>
-  <td>Character string</td>
-  <td>suppl-receipt-info</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.supplementary_information</td>
-  <td>Character string</td>
-  <td>supplementary-information</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.suppress-an</td>
-  <td>Boolean</td>
-  <td>suppress-an</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.synopsis</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>synopsis</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.syntax</td>
-  <td>Signed integer, 4 bytes</td>
-  <td>syntax</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.telephone_number</td>
-  <td>Character string</td>
-  <td>telephone-number</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.teletex</td>
-  <td>Label</td>
-  <td>teletex</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.TeletexData</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>TeletexData</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.TeletexData_item</td>
-  <td>Character string</td>
-  <td>TeletexData item</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.TeletexParameters</td>
-  <td>Label</td>
-  <td>TeletexParameters</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.telex_compatible</td>
-  <td>Boolean</td>
-  <td>telex-compatible</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.this_child_entry</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>this-child-entry</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.this_IPM</td>
-  <td>Label</td>
-  <td>this-IPM</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.ThisIPMField</td>
-  <td>Label</td>
-  <td>ThisIPMField</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.timestamp</td>
-  <td>Character string</td>
-  <td>timestamp</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.timestamped</td>
-  <td>Character string</td>
-  <td>timestamped</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.type</td>
-  <td>ASN.1 object identifier</td>
-  <td>type</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.user</td>
-  <td>Label</td>
-  <td>user</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.user_relative_identifier</td>
-  <td>Character string</td>
-  <td>user-relative-identifier</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.user_visible_string</td>
-  <td>Unsigned integer, 4 bytes</td>
-  <td>user-visible-string</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.user_visible_string_item</td>
-  <td>Character string</td>
-  <td>user-visible-string item</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.value</td>
-  <td>Label</td>
-  <td>value</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.videotex</td>
-  <td>Label</td>
-  <td>videotex</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.VideotexData</td>
-  <td>Character string</td>
-  <td>VideotexData</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.VideotexParameters</td>
-  <td>Label</td>
-  <td>VideotexParameters</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.voice_encoding_type</td>
-  <td>ASN.1 object identifier</td>
-  <td>voice-encoding-type</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.voice_message_duration</td>
-  <td>Signed integer, 4 bytes</td>
-  <td>voice-message-duration</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.VoiceData</td>
-  <td>Sequence of bytes</td>
-  <td>VoiceData</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-<tr>
-  <td>x420.VoiceParameters</td>
-  <td>Label</td>
-  <td>VoiceParameters</td>
-  <td>1.0.0 to 1.4.15</td>
-</tr>
-
-</table>
-</div>
-
-
-<wireshark:right-column-end>
-
-<wireshark:page-footer>
+{
+  "_comment": "# DO NOT EDIT. Generated by _bin/create-filter-directory.py", 
+  "field_count": 357, 
+  "protocol_description": "X.420 Information Object", 
+  "protocol_fields": [
+    {
+      "field_data_type": "Label", 
+      "field_descr": "AbsenceAdvice", 
+      "field_name": "x420.AbsenceAdvice", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "absent", 
+      "field_name": "x420.absent", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "ASN.1 object identifier", 
+      "field_descr": "abstract-syntax-name", 
+      "field_name": "x420.abstract_syntax_name", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "access-control", 
+      "field_name": "x420.access_control", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "Access-Control-Element", 
+      "field_name": "x420.Access_Control_Element", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "acknowledgment-mode", 
+      "field_name": "x420.acknowledgment_mode", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "action-list", 
+      "field_name": "x420.action_list", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "actual-values", 
+      "field_name": "x420.actual_values", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "actual-values", 
+      "field_name": "x420.actual_values_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "advice", 
+      "field_name": "x420.advice", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "ae-qualifier", 
+      "field_name": "x420.ae_qualifier", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "algorithm-identifier", 
+      "field_name": "x420.algorithm_identifier", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "algorithmIdentifier", 
+      "field_name": "x420.algorithmIdentifier", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "alphanumeric-code", 
+      "field_name": "x420.alphanumeric_code", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "an-supported", 
+      "field_name": "x420.an-supported", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "ap-title", 
+      "field_name": "x420.ap_title", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "application-cross-reference", 
+      "field_name": "x420.application_cross_reference", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "application-reference", 
+      "field_name": "x420.application_reference", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "assembly-instructions", 
+      "field_name": "x420.assembly_instructions", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "attribute-extensions", 
+      "field_name": "x420.attribute_extensions", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "AuthorizationTime", 
+      "field_name": "x420.AuthorizationTime", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "authorizing-users", 
+      "field_name": "x420.authorizing_users", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "AuthorizingUsersField", 
+      "field_name": "x420.AuthorizingUsersField_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "AuthorizingUsersSubfield", 
+      "field_name": "x420.AuthorizingUsersSubfield", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "auto-forward-comment", 
+      "field_name": "x420.auto_forward_comment", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "auto-forwarded", 
+      "field_name": "x420.auto_forwarded", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "AutoForwardedField", 
+      "field_name": "x420.AutoForwardedField", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "AutoSubmitted", 
+      "field_name": "x420.AutoSubmitted", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "basic", 
+      "field_name": "x420.basic", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "bilaterally-defined", 
+      "field_name": "x420.bilaterally_defined", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "BilaterallyDefinedBodyPart", 
+      "field_name": "x420.BilaterallyDefinedBodyPart", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "blind-copy-recipients", 
+      "field_name": "x420.blind_copy_recipients", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "BlindCopyRecipientsField", 
+      "field_name": "x420.BlindCopyRecipientsField_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "BlindCopyRecipientsSubfield", 
+      "field_name": "x420.BlindCopyRecipientsSubfield", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Body", 
+      "field_name": "x420.Body", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Body", 
+      "field_name": "x420.Body_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "body-part-choice", 
+      "field_name": "x420.body_part_choice", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "body-part-number", 
+      "field_name": "x420.body_part_number", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Signed integer, 4 bytes", 
+      "field_descr": "body-part-reference", 
+      "field_name": "x420.body_part_reference", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "body-part-security-label", 
+      "field_name": "x420.body_part_security_label", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "body-part-security-labels", 
+      "field_name": "x420.body_part_security_labels", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "body-part-security-labels", 
+      "field_name": "x420.body_part_security_labels_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "body-part-sequence-number", 
+      "field_name": "x420.body_part_sequence_number", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "body-part-signature", 
+      "field_name": "x420.body_part_signature", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "body-part-unlabelled", 
+      "field_name": "x420.body_part_unlabelled", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "BodyPart", 
+      "field_name": "x420.BodyPart", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "BodyPartDescriptor", 
+      "field_name": "x420.BodyPartDescriptor", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "BodyPartReference", 
+      "field_name": "x420.BodyPartReference", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "BodyPartReferences", 
+      "field_name": "x420.BodyPartReferences_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "BodyPartSecurityLabel", 
+      "field_name": "x420.BodyPartSecurityLabel", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "BodyPartSignatures", 
+      "field_name": "x420.BodyPartSignatures", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "BodyPartSignatures item", 
+      "field_name": "x420.BodyPartSignatures_item", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "BodyPartSignatureVerification", 
+      "field_name": "x420.BodyPartSignatureVerification", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "BodyPartSignatureVerification item", 
+      "field_name": "x420.BodyPartSignatureVerification_item", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "BodyPartSynopsis", 
+      "field_name": "x420.BodyPartSynopsis", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "BodyPartTokens", 
+      "field_name": "x420.BodyPartTokens", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "BodyPartTokens item", 
+      "field_name": "x420.BodyPartTokens_item", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "change-attribute", 
+      "field_name": "x420.change-attribute", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "change-attribute-password", 
+      "field_name": "x420.change_attribute_password", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ChangeOfAddressAdvice", 
+      "field_name": "x420.ChangeOfAddressAdvice", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "CharacterSetRegistration", 
+      "field_name": "x420.CharacterSetRegistration", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "checked", 
+      "field_name": "x420.checked", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "choice", 
+      "field_name": "x420.choice", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "circulation-recipient", 
+      "field_name": "x420.circulation_recipient", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "circulation-signature-data", 
+      "field_name": "x420.circulation_signature_data", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "CirculationList", 
+      "field_name": "x420.CirculationList", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "CirculationList", 
+      "field_name": "x420.CirculationList_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "CirculationListIndicator", 
+      "field_name": "x420.CirculationListIndicator", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "CirculationMember", 
+      "field_name": "x420.CirculationMember", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "complete-pathname", 
+      "field_name": "x420.complete_pathname", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "compression", 
+      "field_name": "x420.compression", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "compression-algorithm-id", 
+      "field_name": "x420.compression_algorithm_id", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "compression-algorithm-param", 
+      "field_name": "x420.compression_algorithm_param", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "concurrency-access", 
+      "field_name": "x420.concurrency_access", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "constraint-set-and-abstract-syntax", 
+      "field_name": "x420.constraint_set_and_abstract_syntax", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "ASN.1 object identifier", 
+      "field_descr": "constraint-set-name", 
+      "field_name": "x420.constraint_set_name", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "content-non-repudiation", 
+      "field_name": "x420.content-non-repudiation", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "content-proof", 
+      "field_name": "x420.content-proof", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "content-or-arguments", 
+      "field_name": "x420.content_or_arguments", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "content-security-label", 
+      "field_name": "x420.content_security_label", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "contents-type", 
+      "field_name": "x420.contents_type", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "conversion-eits", 
+      "field_name": "x420.conversion_eits", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "copy-recipients", 
+      "field_name": "x420.copy_recipients", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "CopyRecipientsField", 
+      "field_name": "x420.CopyRecipientsField_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "CopyRecipientsSubfield", 
+      "field_name": "x420.CopyRecipientsSubfield", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "CorrelatedDeliveredIPNs", 
+      "field_name": "x420.CorrelatedDeliveredIPNs", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "CorrelatedDeliveredReplies", 
+      "field_name": "x420.CorrelatedDeliveredReplies", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "cross-reference", 
+      "field_name": "x420.cross_reference", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "data", 
+      "field_name": "x420.data", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "date-and-time-of-creation", 
+      "field_name": "x420.date_and_time_of_creation", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "date-and-time-of-last-attribute-modification", 
+      "field_name": "x420.date_and_time_of_last_attribute_modification", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "date-and-time-of-last-modification", 
+      "field_name": "x420.date_and_time_of_last_modification", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "date-and-time-of-last-read-access", 
+      "field_name": "x420.date_and_time_of_last_read_access", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "delete-object", 
+      "field_name": "x420.delete-object", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "delete-password", 
+      "field_name": "x420.delete_password", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Signed integer, 4 bytes", 
+      "field_descr": "DeliveredIPNStatus", 
+      "field_name": "x420.DeliveredIPNStatus", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Signed integer, 4 bytes", 
+      "field_descr": "DeliveredReplyStatus", 
+      "field_name": "x420.DeliveredReplyStatus", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "delivery-envelope", 
+      "field_name": "x420.delivery_envelope", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "delivery-time", 
+      "field_name": "x420.delivery_time", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "description", 
+      "field_name": "x420.description", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "descriptive-identifier", 
+      "field_name": "x420.descriptive_identifier", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "descriptive-identifier item", 
+      "field_name": "x420.descriptive_identifier_item", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "descriptive-relationship", 
+      "field_name": "x420.descriptive_relationship", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "discard-reason", 
+      "field_name": "x420.discard_reason", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "DistributionCode", 
+      "field_name": "x420.DistributionCode", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "DistributionCodes", 
+      "field_name": "x420.DistributionCodes", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "DistributionCodes", 
+      "field_name": "x420.DistributionCodes_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "document-type", 
+      "field_name": "x420.document_type", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "ASN.1 object identifier", 
+      "field_descr": "document-type-name", 
+      "field_name": "x420.document_type_name", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "effective-from", 
+      "field_name": "x420.effective_from", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "encrypted", 
+      "field_name": "x420.encrypted", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "encrypted-key", 
+      "field_name": "x420.encrypted_key", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "EncryptedData", 
+      "field_name": "x420.EncryptedData", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "EncryptedParameters", 
+      "field_name": "x420.EncryptedParameters", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "encryption-algorithm-identifier", 
+      "field_name": "x420.encryption_algorithm_identifier", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "encryption-token", 
+      "field_name": "x420.encryption_token", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "environment", 
+      "field_name": "x420.environment", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "erase", 
+      "field_name": "x420.erase", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "erase-password", 
+      "field_name": "x420.erase_password", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "expiry-time", 
+      "field_name": "x420.expiry_time", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "ExpiryTimeField", 
+      "field_name": "x420.ExpiryTimeField", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Signed integer, 4 bytes", 
+      "field_descr": "explicit-relationship", 
+      "field_name": "x420.explicit_relationship", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "extend", 
+      "field_name": "x420.extend", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "extend-password", 
+      "field_name": "x420.extend_password", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "extended", 
+      "field_name": "x420.extended", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ExtendedSubject", 
+      "field_name": "x420.ExtendedSubject", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "extensions", 
+      "field_name": "x420.extensions", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ExtensionsField", 
+      "field_name": "x420.ExtensionsField_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "file-attributes", 
+      "field_name": "x420.file_attributes", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "file-identifier", 
+      "field_name": "x420.file_identifier", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "file-version", 
+      "field_name": "x420.file_version", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "FileTransferData", 
+      "field_name": "x420.FileTransferData", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "FileTransferData item", 
+      "field_name": "x420.FileTransferData_item", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "FileTransferParameters", 
+      "field_name": "x420.FileTransferParameters", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "formal-name", 
+      "field_name": "x420.formal_name", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ForwardedContentParameters", 
+      "field_name": "x420.ForwardedContentParameters", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "ForwardedContentToken", 
+      "field_name": "x420.ForwardedContentToken", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ForwardedContentToken item", 
+      "field_name": "x420.ForwardedContentToken_item", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "forwarding-token", 
+      "field_name": "x420.forwarding_token", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "free-form-name", 
+      "field_name": "x420.free_form_name", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "future-object-size", 
+      "field_name": "x420.future_object_size", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "g3-facsimile", 
+      "field_name": "x420.g3_facsimile", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "G3FacsimileData", 
+      "field_name": "x420.G3FacsimileData", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "G3FacsimileData item", 
+      "field_name": "x420.G3FacsimileData_item", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "G3FacsimileParameters", 
+      "field_name": "x420.G3FacsimileParameters", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "g4-class1", 
+      "field_name": "x420.g4_class1", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "G4Class1BodyPart", 
+      "field_name": "x420.G4Class1BodyPart", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "G4Class1BodyPart", 
+      "field_name": "x420.G4Class1BodyPart_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "GeneralTextData", 
+      "field_name": "x420.GeneralTextData", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "GeneralTextParameters", 
+      "field_name": "x420.GeneralTextParameters", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "GeneralTextParameters", 
+      "field_name": "x420.GeneralTextParameters_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "graphic-string", 
+      "field_name": "x420.graphic_string", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "Heading", 
+      "field_name": "x420.Heading", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "heading-security-label", 
+      "field_name": "x420.heading_security_label", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ia5-text", 
+      "field_name": "x420.ia5_text", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "IA5TextData", 
+      "field_name": "x420.IA5TextData", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "IA5TextParameters", 
+      "field_name": "x420.IA5TextParameters", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "identity", 
+      "field_name": "x420.identity", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "identity-of-creator", 
+      "field_name": "x420.identity_of_creator", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "identity-of-last-attribute-modifier", 
+      "field_name": "x420.identity_of_last_attribute_modifier", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "identity-of-last-modifier", 
+      "field_name": "x420.identity_of_last_modifier", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "identity-of-last-reader", 
+      "field_name": "x420.identity_of_last_reader", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "importance", 
+      "field_name": "x420.importance", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "ImportanceField", 
+      "field_name": "x420.ImportanceField", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "incomplete-pathname", 
+      "field_name": "x420.incomplete_pathname", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "IncompleteCopy", 
+      "field_name": "x420.IncompleteCopy", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "InformationCategories", 
+      "field_name": "x420.InformationCategories", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "InformationCategories", 
+      "field_name": "x420.InformationCategories_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "InformationCategory", 
+      "field_name": "x420.InformationCategory", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "InformationObject", 
+      "field_name": "x420.InformationObject", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "insert", 
+      "field_name": "x420.insert", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "insert-password", 
+      "field_name": "x420.insert_password", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "Interchange-Data-Element", 
+      "field_name": "x420.Interchange_Data_Element", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ipm", 
+      "field_name": "x420.ipm", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "ipm-return", 
+      "field_name": "x420.ipm-return", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ipm-intended-recipient", 
+      "field_name": "x420.ipm_intended_recipient", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "IPMAssemblyInstructions", 
+      "field_name": "x420.IPMAssemblyInstructions", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "IPMEntryType", 
+      "field_name": "x420.IPMEntryType", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "IPMLocation", 
+      "field_name": "x420.IPMLocation", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "IPMSecurityLabel", 
+      "field_name": "x420.IPMSecurityLabel", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "IPMSExtension", 
+      "field_name": "x420.IPMSExtension", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "IPMSynopsis", 
+      "field_name": "x420.IPMSynopsis", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "IPMSynopsis", 
+      "field_name": "x420.IPMSynopsis_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "IPN", 
+      "field_name": "x420.IPN", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "ipn-non-repudiation", 
+      "field_name": "x420.ipn-non-repudiation", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "ipn-proof", 
+      "field_name": "x420.ipn-proof", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ipn-originator", 
+      "field_name": "x420.ipn_originator", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "ipns-received", 
+      "field_name": "x420.ipns_received", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "ipns-received", 
+      "field_name": "x420.ipns_received_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "IpnSecurityResponse", 
+      "field_name": "x420.IpnSecurityResponse", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Language", 
+      "field_name": "x420.Language", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Languages", 
+      "field_name": "x420.Languages", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "Languages", 
+      "field_name": "x420.Languages_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "legal-qualifications", 
+      "field_name": "x420.legal_qualifications", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "link-password", 
+      "field_name": "x420.link_password", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "location", 
+      "field_name": "x420.location", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "machine", 
+      "field_name": "x420.machine", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ManualHandlingInstruction", 
+      "field_name": "x420.ManualHandlingInstruction", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "ManualHandlingInstructions", 
+      "field_name": "x420.ManualHandlingInstructions", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ManualHandlingInstructions", 
+      "field_name": "x420.ManualHandlingInstructions_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "message", 
+      "field_name": "x420.message", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "message-entry", 
+      "field_name": "x420.message_entry", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "message-or-content-body-part", 
+      "field_name": "x420.message_or_content_body_part", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "message-reference", 
+      "field_name": "x420.message_reference", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "message-submission-envelope", 
+      "field_name": "x420.message_submission_envelope", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "MessageData", 
+      "field_name": "x420.MessageData", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "MessageParameters", 
+      "field_name": "x420.MessageParameters", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "mixed-mode", 
+      "field_name": "x420.mixed_mode", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "MixedModeBodyPart", 
+      "field_name": "x420.MixedModeBodyPart", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "MixedModeBodyPart", 
+      "field_name": "x420.MixedModeBodyPart_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "mts-identifier", 
+      "field_name": "x420.mts_identifier", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "nationally-defined", 
+      "field_name": "x420.nationally_defined", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "new-address", 
+      "field_name": "x420.new_address", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "next-available", 
+      "field_name": "x420.next_available", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "no-ipn-received", 
+      "field_name": "x420.no_ipn_received", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "no-reply-received", 
+      "field_name": "x420.no_reply_received", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "no-value-available", 
+      "field_name": "x420.no_value_available", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "non-basic-parameters", 
+      "field_name": "x420.non_basic_parameters", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "non-message", 
+      "field_name": "x420.non_message", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "non-receipt-fields", 
+      "field_name": "x420.non_receipt_fields", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "non-receipt-reason", 
+      "field_name": "x420.non_receipt_reason", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "notification-extensions", 
+      "field_name": "x420.notification_extensions", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "notification-requests", 
+      "field_name": "x420.notification_requests", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "NotificationExtensionsField", 
+      "field_name": "x420.NotificationExtensionsField_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "nrn", 
+      "field_name": "x420.nrn", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "nrn-extensions", 
+      "field_name": "x420.nrn_extensions", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "NRNExtensionsField", 
+      "field_name": "x420.NRNExtensionsField_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "number", 
+      "field_name": "x420.number", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Signed integer, 4 bytes", 
+      "field_descr": "number-of-pages", 
+      "field_name": "x420.number_of_pages", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "object-availability", 
+      "field_name": "x420.object_availability", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "object-size", 
+      "field_name": "x420.object_size", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "obsoleted-IPMs", 
+      "field_name": "x420.obsoleted_IPMs", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ObsoletedIPMsField", 
+      "field_name": "x420.ObsoletedIPMsField_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ObsoletedIPMsSubfield", 
+      "field_name": "x420.ObsoletedIPMsSubfield", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "octet-string", 
+      "field_name": "x420.octet_string", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "ASN.1 object identifier", 
+      "field_descr": "oid-code", 
+      "field_name": "x420.oid_code", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "ASN.1 object identifier", 
+      "field_descr": "operating-system", 
+      "field_name": "x420.operating_system", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "or-descriptor", 
+      "field_name": "x420.or_descriptor", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ORDescriptor", 
+      "field_name": "x420.ORDescriptor", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "original-content", 
+      "field_name": "x420.original_content", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "original-content-integrity-check", 
+      "field_name": "x420.original_content_integrity_check", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "original-message-origin-authentication-check", 
+      "field_name": "x420.original_message_origin_authentication_check", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "original-message-token", 
+      "field_name": "x420.original_message_token", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "original-security-arguments", 
+      "field_name": "x420.original_security_arguments", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "originating-MTA-certificate", 
+      "field_name": "x420.originating_MTA_certificate", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "originator", 
+      "field_name": "x420.originator", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "originator-certificate-selector", 
+      "field_name": "x420.originator_certificate_selector", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "originator-certificates", 
+      "field_name": "x420.originator_certificates", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "OriginatorField", 
+      "field_name": "x420.OriginatorField", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "OriginatorsReference", 
+      "field_name": "x420.OriginatorsReference", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "other-notification-type-fields", 
+      "field_name": "x420.other_notification_type_fields", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "OtherNotificationTypeFields", 
+      "field_name": "x420.OtherNotificationTypeFields_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "parameter", 
+      "field_name": "x420.parameter", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "parameters", 
+      "field_name": "x420.parameters", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "pass-passwords", 
+      "field_name": "x420.pass_passwords", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Pass-Passwords", 
+      "field_name": "x420.Pass_Passwords_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Password", 
+      "field_name": "x420.Password", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "passwords", 
+      "field_name": "x420.passwords", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "pathname", 
+      "field_name": "x420.pathname", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "pathname-and-version", 
+      "field_name": "x420.pathname_and_version", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "permitted-actions", 
+      "field_name": "x420.permitted_actions", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Signed integer, 4 bytes", 
+      "field_descr": "position", 
+      "field_name": "x420.position", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "Precedence", 
+      "field_name": "x420.Precedence", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "ASN.1 object identifier", 
+      "field_descr": "PrecedencePolicyIdentifier", 
+      "field_name": "x420.PrecedencePolicyIdentifier", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "primary-recipients", 
+      "field_name": "x420.primary_recipients", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "PrimaryRecipientsField", 
+      "field_name": "x420.PrimaryRecipientsField_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "PrimaryRecipientsSubfield", 
+      "field_name": "x420.PrimaryRecipientsSubfield", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "private-use", 
+      "field_name": "x420.private_use", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "processed", 
+      "field_name": "x420.processed", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "proof-of-submission", 
+      "field_name": "x420.proof_of_submission", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "read", 
+      "field_name": "x420.read", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "read-attribute", 
+      "field_name": "x420.read-attribute", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "read-attribute-password", 
+      "field_name": "x420.read_attribute_password", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "read-password", 
+      "field_name": "x420.read_password", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "receipt-fields", 
+      "field_name": "x420.receipt_fields", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "receipt-time", 
+      "field_name": "x420.receipt_time", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "received-replies", 
+      "field_name": "x420.received_replies", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "received-replies", 
+      "field_name": "x420.received_replies_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "recipient", 
+      "field_name": "x420.recipient", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "recipient-certificate", 
+      "field_name": "x420.recipient_certificate", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "recipient-certificate-selector", 
+      "field_name": "x420.recipient_certificate_selector", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "recipient-extensions", 
+      "field_name": "x420.recipient_extensions", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Signed integer, 4 bytes", 
+      "field_descr": "RecipientCategory", 
+      "field_name": "x420.RecipientCategory", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "RecipientExtensionsField", 
+      "field_name": "x420.RecipientExtensionsField_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "RecipientSecurityRequest", 
+      "field_name": "x420.RecipientSecurityRequest", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "ASN.1 object identifier", 
+      "field_descr": "reference", 
+      "field_name": "x420.reference", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "ASN.1 object identifier", 
+      "field_descr": "registered-identifier", 
+      "field_name": "x420.registered_identifier", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "related-IPMs", 
+      "field_name": "x420.related_IPMs", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "related-stored-file", 
+      "field_name": "x420.related_stored_file", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "RelatedIPMsField", 
+      "field_name": "x420.RelatedIPMsField_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "RelatedIPMsSubfield", 
+      "field_name": "x420.RelatedIPMsSubfield", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "RelatedStoredFile item", 
+      "field_name": "x420.RelatedStoredFile_item", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "relationship", 
+      "field_name": "x420.relationship", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "repertoire", 
+      "field_name": "x420.repertoire", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "replace", 
+      "field_name": "x420.replace", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "replace-password", 
+      "field_name": "x420.replace_password", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "replied-to-IPM", 
+      "field_name": "x420.replied_to_IPM", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "RepliedToIPMField", 
+      "field_name": "x420.RepliedToIPMField", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "reply-recipients", 
+      "field_name": "x420.reply_recipients", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "reply-requested", 
+      "field_name": "x420.reply_requested", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "reply-time", 
+      "field_name": "x420.reply_time", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ReplyRecipientsField", 
+      "field_name": "x420.ReplyRecipientsField_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ReplyRecipientsSubfield", 
+      "field_name": "x420.ReplyRecipientsSubfield", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "ReplyTimeField", 
+      "field_name": "x420.ReplyTimeField", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "returned-ipm", 
+      "field_name": "x420.returned_ipm", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "rn", 
+      "field_name": "x420.rn", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "rn-extensions", 
+      "field_name": "x420.rn_extensions", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "RNExtensionsField", 
+      "field_name": "x420.RNExtensionsField_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Signed integer, 4 bytes", 
+      "field_descr": "security-diagnostic-code", 
+      "field_name": "x420.security_diagnostic_code", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "sensitivity", 
+      "field_name": "x420.sensitivity", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "SensitivityField", 
+      "field_name": "x420.SensitivityField", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "SequenceNumber", 
+      "field_name": "x420.SequenceNumber", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "signed", 
+      "field_name": "x420.signed", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "simple", 
+      "field_name": "x420.simple", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Signed integer, 4 bytes", 
+      "field_descr": "size", 
+      "field_name": "x420.size", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "storage-account", 
+      "field_name": "x420.storage_account", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "stored", 
+      "field_name": "x420.stored", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "stored-body-part", 
+      "field_name": "x420.stored_body_part", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "stored-content", 
+      "field_name": "x420.stored_content", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "stored-entry", 
+      "field_name": "x420.stored_entry", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "stored", 
+      "field_name": "x420.stored_item", 
+      "field_versions": "1.0.0 to 1.0.16"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "subject", 
+      "field_name": "x420.subject", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "subject-ipm", 
+      "field_name": "x420.subject_ipm", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "SubjectField", 
+      "field_name": "x420.SubjectField", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "submission-proof", 
+      "field_name": "x420.submission_proof", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "submitted-body-part", 
+      "field_name": "x420.submitted_body_part", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Signed integer, 4 bytes", 
+      "field_descr": "SubmittedIPNStatus", 
+      "field_name": "x420.SubmittedIPNStatus", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Signed integer, 4 bytes", 
+      "field_descr": "SubmittedReplyStatus", 
+      "field_name": "x420.SubmittedReplyStatus", 
+      "field_versions": "1.2.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "suppl-receipt-info", 
+      "field_name": "x420.suppl_receipt_info", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "supplementary-information", 
+      "field_name": "x420.supplementary_information", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "suppress-an", 
+      "field_name": "x420.suppress-an", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "synopsis", 
+      "field_name": "x420.synopsis", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Signed integer, 4 bytes", 
+      "field_descr": "syntax", 
+      "field_name": "x420.syntax", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "telephone-number", 
+      "field_name": "x420.telephone_number", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "teletex", 
+      "field_name": "x420.teletex", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "TeletexData", 
+      "field_name": "x420.TeletexData", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "TeletexData item", 
+      "field_name": "x420.TeletexData_item", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "TeletexParameters", 
+      "field_name": "x420.TeletexParameters", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Boolean", 
+      "field_descr": "telex-compatible", 
+      "field_name": "x420.telex_compatible", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "this-child-entry", 
+      "field_name": "x420.this_child_entry", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "this-IPM", 
+      "field_name": "x420.this_IPM", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "ThisIPMField", 
+      "field_name": "x420.ThisIPMField", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "timestamp", 
+      "field_name": "x420.timestamp", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "timestamped", 
+      "field_name": "x420.timestamped", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "ASN.1 object identifier", 
+      "field_descr": "type", 
+      "field_name": "x420.type", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "user", 
+      "field_name": "x420.user", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "user-relative-identifier", 
+      "field_name": "x420.user_relative_identifier", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Unsigned integer, 4 bytes", 
+      "field_descr": "user-visible-string", 
+      "field_name": "x420.user_visible_string", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "user-visible-string item", 
+      "field_name": "x420.user_visible_string_item", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "value", 
+      "field_name": "x420.value", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "videotex", 
+      "field_name": "x420.videotex", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Character string", 
+      "field_descr": "VideotexData", 
+      "field_name": "x420.VideotexData", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "VideotexParameters", 
+      "field_name": "x420.VideotexParameters", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "ASN.1 object identifier", 
+      "field_descr": "voice-encoding-type", 
+      "field_name": "x420.voice_encoding_type", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Signed integer, 4 bytes", 
+      "field_descr": "voice-message-duration", 
+      "field_name": "x420.voice_message_duration", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Sequence of bytes", 
+      "field_descr": "VoiceData", 
+      "field_name": "x420.VoiceData", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }, 
+    {
+      "field_data_type": "Label", 
+      "field_descr": "VoiceParameters", 
+      "field_name": "x420.VoiceParameters", 
+      "field_versions": "1.0.0 to 1.4.15"
+    }
+  ], 
+  "protocol_name": "x420", 
+  "protocol_versions": "1.0.0 to 1.4.15"
+}
