@@ -22,11 +22,12 @@ this_path = os.path.join('docs', 'dfref', '_src', os.path.basename(__file__))
 # Main program
 #
 
-def main(field_file=None):
+def main(field_file=None, tmpl_path=None):
     if field_file is None:
         sys.exit(1)
         
-    tmpl_path = os.path.join(os.path.dirname(__file__), 'filter-page-template.html')
+    if tmpl_path is None:
+        tmpl_path = os.path.join(os.path.dirname(__file__), 'filter-page-template.html')
     tmpl_f = open(tmpl_path, 'r')
     tmpl_data = tmpl_f.read()
     tmpl_f.close()
@@ -53,9 +54,9 @@ def main(field_file=None):
 #
 if __name__ == '__main__':
     if len(sys.argv) < 2:
-        sys.exit('Usage: ' + this_path + ' [json data file]' )
+        sys.exit('Usage: ' + this_path + ' [json data file] [template file]' )
     profile = 0
     if profile:
-        profile.run('main(sys.argv[1])')
+        profile.run('main(sys.argv[1], sys.argv[2])')
     else:
-        sys.exit(main(sys.argv[1]))
+        sys.exit(main(sys.argv[1], sys.argv[2]))
