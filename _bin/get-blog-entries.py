@@ -27,7 +27,6 @@ cat_img_map = {
 }
 
 cat_img_default = 'default'
-img_pfx_default = 'http://ws.cf.wireshark.net/image'
 
 def main(minimize=True):
     content = '''\
@@ -61,7 +60,7 @@ def main(minimize=True):
 
             content += '''\
           <div class="record%(WS_last)s">
-            <h2 class="title"><a href="%(link)s" title="%(title)s"><img src="%(WS_img_pfx)s/%(WS_cat_img)s.png" width="32" height="32" class="pull-right" alt=""/>%(title)s</a></h2>
+            <h2 class="title"><a href="%(link)s" title="%(title)s"><div class="pull-right blog-category blog-category-%(WS_cat_img)s"></div>%(title)s</a></h2>
             <p class="postinfo">%(WS_date)s &#124; By %(author)s</p>
           </div>
 '''         % cfld
