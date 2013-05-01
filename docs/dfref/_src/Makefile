@@ -7,7 +7,7 @@ TMPLFILE=$(OUTDIR)/../../templates/filter-page-template.html
 
 JSONDIRS=$(wildcard ?)
 
-PROTOS=$(basename $(wildcard ?/*.yml))
+PROTOS=$(basename $(wildcard ?/*.json))
 
 HTMLDIRS=$(addprefix $(OUTDIR)/, $(JSONDIRS))
 
