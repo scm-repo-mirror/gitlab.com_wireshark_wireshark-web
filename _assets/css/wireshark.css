@@ -5666,14 +5666,21 @@ form#cse-search-box input.search-query[type="text"] {
 
 a.navbar-brand {
   display: block;
-  width: 180px;
-  height: 50px;
+  width: 90px;
+  height: 25px;
   margin-top: 6px;
-  background: url("/assets/images/wireshark_logo_sprite.png") no-repeat;
+  background-image: url("/assets/images/wireshark_logo_sprite.png");
+}
+
+@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (min--moz-device-pixel-ratio: 2), only screen and (-o-min-device-pixel-ratio: 2/1), only screen and (min-device-pixel-ratio: 2), only screen and (min-resolution: 192dpi), only screen and (min-resolution: 2dppx) {
+  a.navbar-brand {
+    background-image: url("/assets/images/wireshark_logo_sprite@2x.png");
+    background-size: 90 25;
+  }
 }
 
 a.navbar-brand:hover {
-  background-position: 0 -50px;
+  background-position: 0 -50%;
 }
 
 div.blog-category {
