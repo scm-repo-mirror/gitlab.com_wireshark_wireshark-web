@@ -31,7 +31,7 @@ manual page or the <a href="../">User's Guide</a>.
 {% set sep = '' %}
 <h2>Index</h2>
 {% for section in proto_list.protocol_sections -%}
-{{ sep }}<a href="#section_{{ section.name }}">&nbsp;{{ section.name|upper }}&nbsp;</a>
+{{ sep }}<a href="#section_{{ section.name }}"> &nbsp;{{ section.name|upper }}&nbsp; </a>
 {%- set sep = '·' -%}
 {%- endfor %}
 
@@ -42,7 +42,7 @@ manual page or the <a href="../">User's Guide</a>.
 
 {% for field in section.fields %}
 
-<div style="text-indent: 12px;">
+<div class="dfref-entry">
   {{ field.name }}: <a href="{{ section.name }}/{{ field.name}}.html">{{ field.description }}</a>
   ({{ field.versions }}, {{ field.count }} field{% if field.count > 1 %}s{% endif %})
 </div>
