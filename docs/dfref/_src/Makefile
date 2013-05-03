@@ -15,6 +15,9 @@ HTMLFILES=$(addprefix $(OUTDIR)/, $(addsuffix .html, $(PROTOS)))
 
 # Rules
 
+all:
+	@echo Temporarily disabled.
+
 all: $(HTMLFILES)
 	echo $(PROTOS)
 	#echo $(HTMLFILES)
