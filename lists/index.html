@@ -1,0 +1,170 @@
+{% extends 'layout.html' %}
+{% import 'link.html' as link %}
+
+{# $Id$
+#}
+
+{% block title %}Mailing Lists{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Wireshark Mailing Lists</div>
+
+  <h1>For Users</h1>
+
+  <h2>Wireshark-announce <a type="application/rss+xml" href="wireshark-announce.rss"><img src="/image/feed16.png"></a></h2>
+
+  <div class="listmenu">
+  <table border="0"><tr>
+  <td valign="top" width="400px">
+    Announcements about releases and other
+    important information concerning the Wireshark project.  Low volume.<br>
+    <a href="https://www.wireshark.org/mailman/listinfo/wireshark-announce">Subscribe/Unsubscribe/Options</a>
+  </td>
+  <td valign="top">
+    <a href="wireshark-announce">Local archives</a><br>
+    <a href="http://dir.gmane.org/gmane.network.wireshark.announce">Gmane archives</a><br>
+    <a href="http://marc.theaimsgroup.com/?l=wireshark-announce">MARC archives</a><br>
+    <a href="http://www.mail-archive.com/wireshark-announce@wireshark.org/">The Mail Archive</a><br>
+  </td>
+  </tr></table>
+  </div>
+
+  <h2>Wireshark-users <a type="application/rss+xml" href="wireshark-users.rss"><img src="/image/feed16.png"></a></h2>
+  <div class="listmenu">
+  <table border="0"><tr>
+  <td valign="top" width="400px">
+    Community-driven support list for Wireshark.  High volume.<br>
+    <a href="https://www.wireshark.org/mailman/listinfo/wireshark-users">Subscribe/Unsubscribe/Options</a><br>
+  </td>
+  <td valign="top">
+    <a href="wireshark-users">Local archives</a><br>
+    <a href="http://dir.gmane.org/gmane.network.wireshark.user">Gmane archives</a><br>
+    <a href="http://marc.theaimsgroup.com/?l=wireshark-users">MARC archives</a><br>
+    <a href="http://www.mail-archive.com/wireshark-users@wireshark.org/">The Mail Archive</a><br>
+  </td>
+  </tr></table>
+  </div>
+
+  <h1>For Developers</h1>
+
+  <h2>Wireshark-dev <a type="application/rss+xml" href="wireshark-dev.rss"><img src="/image/feed16.png"></a></h2>
+  <div class="listmenu">
+  <table border="0"><tr>
+  <td valign="top" width="400px">
+    Developer discussion list for Wireshark.  High volume.<br>
+    <a href="https://www.wireshark.org/mailman/listinfo/wireshark-dev">Subscribe/Unsubscribe/Options">
+  </td>
+  <td valign="top">
+    <a href="wireshark-dev">Local archives</a><br>
+    <a href="http://dir.gmane.org/gmane.network.wireshark.devel">Gmane archives</a><br>
+    <a href="http://marc.theaimsgroup.com/?l=wireshark-dev">MARC archives</a><br>
+    <a href="http://www.mail-archive.com/wireshark-dev@wireshark.org/">The Mail Archive</a><br>
+  </td>
+  </tr></table>
+  </div>
+
+  <h2>Wireshark-commits <a type="application/rss+xml" href="wireshark-commits.rss"><img src="/image/feed16.png"></a></h2>
+  <div class="listmenu">
+  <table border="0"><tr>
+  <td valign="top" width="400px">
+    SVN repository commit messages.  High volume.<br>
+    <a href="https://www.wireshark.org/mailman/listinfo/wireshark-commits">Subscribe/Unsubscribe/Options">
+  </td>
+  <td valign="top">
+    <a href="wireshark-commits">Local archives</a><br>
+    <a href="http://dir.gmane.org/gmane.network.wireshark.scm">Gmane archives</a><br>
+    <a href="http://marc.theaimsgroup.com/?l=wireshark-commits">MARC archives</a><br>
+    <a href="http://www.mail-archive.com/wireshark-commits@wireshark.org/">The Mail Archive</a><br>
+  </td>
+  </tr></table>
+  </div>
+
+  <h1>For Masochists</h1>
+
+  <h2>Wireshark-bugs <a type="application/rss+xml" href="wireshark-bugs.rss"><img src="/image/feed16.png"></a></h2>
+  <div class="listmenu">
+  <table border="0"><tr>
+  <td valign="top" width="400px">
+    Bug tracker comments.  High volume.<br>
+    <a href="https://www.wireshark.org/mailman/listinfo/wireshark-bugs">Subscribe/Unsubscribe/Options">
+  </td>
+  <td valign="top">
+    <a href="wireshark-bugs">Local archives</a><br>
+    <a href="http://dir.gmane.org/gmane.network.wireshark.bugs">Gmane archives</a><br>
+    <a href="http://marc.theaimsgroup.com/?l=wireshark-bugs">MARC archives</a><br>
+    <a href="http://www.mail-archive.com/wireshark-bugs@wireshark.org/">The Mail Archive</a><br>
+  </td>
+  </tr></table>
+  </div>
+
+  <h1>For History Enthusiasts</h1>
+  <p>
+  These archives are from the project's previous web site, ethereal.com.
+  </p>
+
+  <p>
+  <a href="ethereal-announce">Ethereal-announce"><br/>
+  <a href="ethereal-cvs">Ethereal-cvs"><br/>
+  <a href="ethereal-dev">Ethereal-dev"><br/>
+  <a href="ethereal-users">Ethereal-users"><br/>
+  <a href="smb2-protocol">SMB2-protocol"><br/>
+  </p>
+
+  <p>
+  Posts from non-members are subject to moderator approval.  Posts
+  are also filtered through software such as Spamassassin.  There is
+  a tiny-but-nonzero chance that your message will be automatically
+  discarded.
+  </p>
+
+  <p>
+  If you set up an out-of-office autoreply or "vacation" responder, please
+  make sure your message has at least one of the following:
+
+  <ul class="item_list">
+
+    <li>The words "out", "of", and "office" in your subject (in that order).
+    <li>A header that contains the word "Autoreply", e.g. "X-AutoReply-From:"
+        or "X-Mail-Autoreply:"
+
+  </ul>
+  </p>
+
+  <h1>Filtering List Messages</h1>
+
+  <p>
+  All Wireshark mailing list messages are sent with an <a href="http://www.apps.ietf.org/rfc/rfc2919.html">RFC
+  2919-compliant <code>List-Id:</code> header</a>.  If your mail software
+  supports message filtering, you can use this header to act on a
+  specific list.
+  </p>
+
+  <p>
+  The headers have the format "List-Id: <em>Description</em>
+  <em>listname</em>.wireshark.org", e.g.
+  </p>
+
+  <pre class="term">
+  List-Id: Community support list for Wireshark &lt;wireshark-users.wireshark.org&gt;
+  </pre>
+
+  <p>
+  It should be sufficent to simply match against "<em>listname</em>.wireshark.org".
+  </p>
+
+  </div>{# ws-well #}
+  </div>{# col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}
