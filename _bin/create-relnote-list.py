@@ -67,6 +67,7 @@ def main():
 
         if branch != res.group(2):
             if branch != '':
+                relnote_list_f.write('    ],\n')
                 relnote_list_f.write('  },\n')
             branch = res.group(2)
             relnote_list_f.write("  {\n")
