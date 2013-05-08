@@ -22,7 +22,6 @@ import json
 #
 
 version_re = re.compile(r'_db/dfilter-list-(\d+\.\d+\.\d+[^.]*)\.txt')
-vsplit_re = re.compile(r'(\d+)\.(\d+)\.(\d+)([^.]*)')
 
 all_versions = []
 version_enum = {}
