@@ -76,7 +76,8 @@ def main():
 
         relnote_list_f.write("      '" + res.group(1) + "',\n")
 
-    relnote_list_f.write('  ]\n')
+    relnote_list_f.write('    ]\n')
+    relnote_list_f.write('  }\n')
     relnote_list_f.write('] %}\n')
     relnote_list_f.close()
 
