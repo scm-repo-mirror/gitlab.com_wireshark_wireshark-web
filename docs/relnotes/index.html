@@ -24,11 +24,11 @@ Release notes are available for the following versions of Wireshark:
 
 <h1>{{ section.branch }}</h1>
 
-  <ul class="item-list">
 {% for version in section.versions %}
-  <li><a href="wireshark-{{ version }}.html">Wireshark {{ version }}</a></li>
+<div class="relnote-entry">
+  <a href="wireshark-{{ version }}.html">Wireshark {{ version }}</a>
+</div>
 {% endfor %} {# version #}
-  </ul>
 {% endfor %} {# section #}
 
   </div>{# ws-well #}
