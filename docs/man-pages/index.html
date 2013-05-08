@@ -1,0 +1,55 @@
+{% extends 'layout.html' %}
+{% import 'manpage_list.html' as manpage_list %}
+
+{# $Id$
+#}
+
+{% block title %}Command Line Manual Pages{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Manual Pages</div>
+
+<p>
+The following <a href="https://en.wikipedia.org/wiki/Man_page">man pages</a>
+are part of the Wireshark distribution. They are available via the
+<code>man</code> command on UNIX<super>&#174;</super> / POSIX<super>&#174;</super>
+systems and HTML files via the "Start" menu on Windows systems.
+</p>
+
+
+{% for man_page in manpage_list.man_pages %}
+<div class="manpage-entry">
+  <code><a href="{{ man_page.file_name }}">{{ man_page.file_name }}</a></code> -
+  {{ description }}
+</div>
+{% endfor %} {# version #}
+
+
+
+<p>
+The following man page is part of the libpcap distribution and hosted here as a
+convenience for our users.
+</p>
+
+
+<div class="manpage-entry">
+  <code><a href="pcap-filter.html">pcap-filter</a></code> -
+  Capture filter syntax
+</div>
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

@@ -46,7 +46,7 @@ def main():
     manpage_list_f.write('{% set man_pages = [\n')
 
     for fname in manpage_files:
-        mpf = open(os.path.join(manpage_path, fname), 'r')
+        mpf = open(fname, 'r')
         for line in mpf:
             line = line.strip()
             if line == '<h1><a name="name">NAME</a></h1>':
