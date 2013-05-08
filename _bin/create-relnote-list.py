@@ -25,7 +25,6 @@ version_re = re.compile(r'wireshark-((\d+\.\d+)\.\d+[^.]*)\.html')
 all_versions = []
 version_cache = {}
 
-
 #
 # Functions
 #
@@ -49,11 +48,9 @@ def main():
     this_path = os.path.join('_bin', os.path.basename(__file__))
     os.chdir(relnote_path)
 
-    # Parse through each display filter list
     relnote_files = glob.glob('wireshark-*.html')
     sort_nicely(relnote_files)
     branch = ''
-
 
     # Write out our data
 
