@@ -21,14 +21,14 @@ systems and HTML files via the "Start" menu on Windows systems.
 </p>
 
 
+<p>
 {% for man_page in manpage_list.man_pages %}
 <div class="manpage-entry">
   <code><a href="{{ man_page.file_name }}">{{ man_page.file_name }}</a></code> -
   {{ man_page.description }}
 </div>
 {% endfor %} {# version #}
-
-
+</p>
 
 <p>
 The following man page is part of the libpcap distribution and hosted here as a
@@ -36,10 +36,12 @@ convenience for our users.
 </p>
 
 
+<p>
 <div class="manpage-entry">
   <code><a href="pcap-filter.html">pcap-filter</a></code> -
   Capture filter syntax
 </div>
+</p>
 
   </div>{# ws-well #}
   </div>{# col col-lg-8 #}
