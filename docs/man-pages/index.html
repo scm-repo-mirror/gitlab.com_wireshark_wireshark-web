@@ -24,7 +24,7 @@ systems and HTML files via the "Start" menu on Windows systems.
 {% for man_page in manpage_list.man_pages %}
 <div class="manpage-entry">
   <code><a href="{{ man_page.file_name }}">{{ man_page.file_name }}</a></code> -
-  {{ description }}
+  {{ man_page.description }}
 </div>
 {% endfor %} {# version #}
 
