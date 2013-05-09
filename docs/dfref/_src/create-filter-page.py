@@ -10,7 +10,7 @@
 import codecs
 import os.path
 import sys
-import json
+import yaml
 from string import Template
 
 #
@@ -35,7 +35,7 @@ def main(field_file=None, tmpl_path=None):
     tmpl_f.close()
 
     proto_f = open(field_file, 'r')
-    proto_dict = json.load(proto_f)
+    proto_dict = yaml.load(proto_f)
     proto_f.close()
 
     proto_dict['protocol_field_rows'] = ''
@@ -56,7 +56,7 @@ def main(field_file=None, tmpl_path=None):
 #
 if __name__ == '__main__':
     if len(sys.argv) < 2:
-        sys.exit('Usage: ' + this_path + ' [json data file] [template file]' )
+        sys.exit('Usage: ' + this_path + ' [yaml data file] [template file]' )
     profile = 0
     if profile:
         profile.run('main(sys.argv[1], sys.argv[2])')

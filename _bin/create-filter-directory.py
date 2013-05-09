@@ -15,7 +15,7 @@ import locale
 import sys
 import profile
 import itertools
-import json
+import yaml
 
 #
 # Global variables
@@ -337,8 +337,8 @@ def main():
 
                 #proto_f.write(proto_page_fields % protocols[pk].get_values(fk))
 
-        proto_f = open(protocols[pk].path('json'), 'w')
-        json.dump(proto_dict, proto_f, indent=2, sort_keys=True)
+        proto_f = open(protocols[pk].path('yml'), 'w')
+        yaml.dump(proto_dict, proto_f, indent=2)
         proto_f.close()
 
     proto_list_f.write('    ]\n')
