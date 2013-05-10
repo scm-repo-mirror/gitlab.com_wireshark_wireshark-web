@@ -114,7 +114,7 @@ def main():
     'headline': '%(headline_escaped)s',
     'timestamp': %(timestamp).1f,
     'body': %(body_escaped)s
-  }
+  },
 ''' % article)
 
     news_list_f.write('] %}\n')
