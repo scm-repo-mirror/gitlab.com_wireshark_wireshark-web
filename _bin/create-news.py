@@ -87,10 +87,10 @@ def main():
             article = yaml.load(yart_data)
             article['timestamp'] = time.mktime(datetime.datetime(year, month, day).timetuple())
 
-            print yart, article['headline']
+            print year, month, day, article['headline']
             hart = os.path.splitext(os.path.basename(yart))[0] + '.html'
             hart_f = open(hart, 'w')
-            hart_f.write(Template(tmpl_data).substitute(article))
+            hart_f.write(Template(tmpl_data).safe_substitute(article))
             hart_f.close()
 
 
