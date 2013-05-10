@@ -96,7 +96,7 @@ def main():
             article['filename'] = os.path.splitext(os.path.basename(yart))[0] + '.html'
             article['headline_escaped'] = article['headline'].replace("'", r"\'")
             if yidx < 10:
-                article['body_escaped'] = "'" + re.escape(article['body']) + "'"
+                article['body_escaped'] = "'" + article['body'].replace("'", r"\'") + "'"
             else:
                 article['body_escaped'] = 'none'
 
