@@ -65,7 +65,7 @@ Tshark’s -G fields2 and -G fields3 options have been eliminated.  The
 -G fields option now includes the 2 extra fields that -G fields3 previously
 provided, and the blurb information has been relegated to the last column since
 in many cases it is blank anyway.
-</li></ul>
+</li></ul></div>
 </p>
 
 <p>
