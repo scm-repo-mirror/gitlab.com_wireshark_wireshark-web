@@ -20,6 +20,10 @@
 
   <ul class="item-list">
 
+{% for key in context %}
+    <p>{{ key }} : {{ context[key] }}</p>
+    {#- Remove brackets if html line breaks desired <br> #}
+{% endfor%}
 <include command="./list-advisories">
 
   </ul>
