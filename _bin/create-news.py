@@ -102,7 +102,6 @@ def main():
 
 
             # Article file
-            print year, month, day, article['headline']
             hart_f = open(article['filename'], 'w')
             hart_f.write(Template(tmpl_data).safe_substitute(article))
             hart_f.close()
