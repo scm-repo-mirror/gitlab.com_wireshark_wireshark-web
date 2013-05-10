@@ -94,7 +94,7 @@ def main():
             article = yaml.load(yart_data)
             article['timestamp'] = time.mktime(datetime.datetime(year, month, day).timetuple())
             article['filename'] = os.path.splitext(os.path.basename(yart))[0] + '.html'
-            article['headline_escaped'] = re.escape(article['headline'])
+            article['headline_escaped'] = article['headline'].replace("'", r"\'")
             if yidx < 10:
                 article['body_escaped'] = "'" + re.escape(article['body']) + "'"
             else:
