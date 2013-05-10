@@ -1,20 +1,26 @@
-#include "pageparts.wml"
-<wireshark:page-header page-title="Security Advisories">
-<wireshark:top-navbar>
+{% extends 'layout.html' %}
+{% import 'news_list.html' as news_list %}
 
-<wireshark:left-column>
+{# $Id$
+#}
 
-<wireshark:right-column-start>
+{% block title %}Security Advisories{% endblock %}
 
-<h1>Security Advisories</h1>
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">{% block title %}{% endblock %}</div>
 
   <p>
   The following Wireshark releases fix serious security vulnerabilities. If you
   are running a vulnerable version of Wireshark you should consider upgrading.
   </p>
 
-  <ul class="item_list">
+  <ul class="item-list">
 
+  self: {{ self }}<br>
 <include command="./list-advisories">
 
   </ul>
@@ -23,23 +29,31 @@
 
   <p>
   If you've found a security problem with Wireshark we want to hear
-  about it.  You can let us know about security-related issues via the
+  about it. You can let us know about security-related issues via the
   following channels:
   </p>
 
-  <ul class="item_list">
+  <ul class="item-list">
 
-    <li><b>Email</b>: security[AT]wireshark.org.  In cases where
-    confidentiality is a concern, you can use our <href
-    url="http://www.wireshark.org/download/gerald_at_wireshark_dot_org.gpg"
-    name="GPG key (id 0x21F2949A)">.
+    <li><strong>Email</strong>: security[AT]wireshark.org. In cases where
+    confidentiality is a concern, you can use our
+    <a href="http://www.wireshark.org/download/gerald_at_wireshark_dot_org.gpg">GPG key (id 0x21F2949A)</a>.
 
-    <li><b>Web</b>: Our <href url="https://bugs.wireshark.org"
-    name="bug tracking system">.  Bugs can be marked "private" if
-    needed.
+    <li><strong>Web</strong>: Our
+    <a href="https://bugs.wireshark.org">bug tracking system</a>.
+    Bugs can be marked <em>private</em> if needed.
 
   </ul>
 
-<wireshark:right-column-end>
+    </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
 
-<wireshark:page-footer>
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}
