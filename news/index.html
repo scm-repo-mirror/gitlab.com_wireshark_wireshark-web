@@ -21,7 +21,7 @@
 <h1><a href="{{ article.filename }}">{{ article.headline }}</a></h1>
 
 <p>
-  <strong>{{ article.timestamp }}|date('%B %-d, %Y') }}</strong>
+  <strong>{{ article.timestamp|date('%B %-d, %Y') }}</strong>
 </p>
 
 {{ article.body }}
@@ -38,7 +38,7 @@
 <p>
   <strong><a href="{{ article.filename }}">{{ article.headline }}</a></strong>
   ·
-  {{ article.timestamp }}|date('%B %-d, %Y') }}
+  {{ article.timestamp|date('%B %-d, %Y') }}
 </p>
 {% endfor %} {# section #}
 
