@@ -1,19 +1,40 @@
-#include "pageparts.wml"
-<wireshark:page-header page-title="News">
-<wireshark:top-navbar>
+{% extends 'layout.html' %}
+{% import 'news_list.html' as news_list %}
 
-<wireshark:left-column>
+{# $Id$
+#}
 
-<wireshark:right-column-start>
+{% block title %}News{% endblock %}
 
-<h1>What's New</h1>
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">What's New</div>
 
 <include command="../make-news.py -f ain 0:2">
+
+    </div>{# ws-well #}
+
+    <div class="ws-well">
+      <div class="ws-well-heading">What's Not As New</div>
+
 
 <h1>What's Not As New</h1>
 
 <include command="../make-news.py -f hld 2:">
 
-<wireshark:right-column-end>
 
-<wireshark:page-footer>
+    </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}
