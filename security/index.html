@@ -20,7 +20,7 @@
 
   <ul class="item-list">
 
-  {% for sk in self %}
+  {% for sk in self() %}
     <p>{{ sk }} : {{ self.sk }}</p>
   {% endfor %}
   self: {{ self }}<br>
