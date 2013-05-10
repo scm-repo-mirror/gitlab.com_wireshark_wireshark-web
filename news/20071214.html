@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}Nmap is 10{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Nmap is 10</div>
+
+<p>
+  {{ 1197619200.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+<a href="http://insecure.org">Nmap</a>, everyone's favorite network mapper,
+is 10 years old. Congratulations to Fyodor and the rest of the Nmap team!
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

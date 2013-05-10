@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}Meet Gerald At Laura Chappell's Troubleshooting and Security Summit{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Meet Gerald At Laura Chappell's Troubleshooting and Security Summit</div>
+
+<p>
+  {{ 1223622000.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+Gerald Combs, Wireshark's creator will be at Laura Chappell's
+Troubleshooting and Security Summit November 4-5 in Dallas, Texas.
+The summit is an intensive, hands-on, information-packed event 
+featuring Wireshark.
+</p>
+
+<p>
+<a href="http://www.chappellsummit.com">Visit www.chappellsummit.com for more information</a>.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

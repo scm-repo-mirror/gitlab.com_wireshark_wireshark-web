@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}In Memoriam: Jun-ichiro Hagino{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">In Memoriam: Jun-ichiro Hagino</div>
+
+<p>
+  {{ 1193727600.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+Jun-ichiro Hagino passed away yesterday.  Itojun was a big proponent of
+IPv6 and IPsec, and an early member of the Ethereal core development
+team.
+
+<br />
+
+Our thoughts and prayers go out to his family and friends.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

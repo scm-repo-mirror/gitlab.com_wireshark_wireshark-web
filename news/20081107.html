@@ -1,0 +1,61 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}Wireshark classes from Mike Pennacchi and Chris Sanders{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Wireshark classes from Mike Pennacchi and Chris Sanders</div>
+
+<p>
+  {{ 1226044800.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+Right on the heels of <a href="http://www.chappellsummit.com/">Laura
+Chappell's Troubleshooting and Security Summit</a> come two more
+Wireshark training opportunities.
+
+</p>
+<p>
+
+This month we have <a
+href="http://www.lovemytool.com/blog/2008/11/mike_pennacchi.html">Wireshark
+Quick Start</a> &#8212; three online sessions from <a
+href="http://www.nps-llc.com/index.htm">Network Protocol
+Specialists</a>' own Mike Pennacchi.
+
+</p>
+<p>
+
+In December Chris Sanders, author of <a
+href="http://www.nostarch.com/frameset.php?startat=packet_cs">Practical
+Packet Analysis</a> will hold an online <a
+href="http://www.chrissanders.org/?p=137">Practical Packet Analysis</a>
+course.
+
+</p>
+<p>
+
+No need to choose. Attend both!
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

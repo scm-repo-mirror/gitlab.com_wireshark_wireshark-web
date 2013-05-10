@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}We're Essential{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">We're Essential</div>
+
+<p>
+  {{ 1316415600.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+InfoWorld recently compiled a list of essential open source tools for Windows administrators.
+<a href="http://www.infoworld.com/d/open-source-software/15-essential-open-source-tools-windows-admins-173188">Wireshark
+is first on the list</a>. Thanks to the Wireshark developer and user community for continuing
+to create such a wonderful product.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

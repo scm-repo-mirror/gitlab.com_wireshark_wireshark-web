@@ -1,6 +1,11 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 #
+# Create individual display filter pages. Here be lesser dragons.
+# Mynt would take a long time to render these itself so we only use it to
+# create a single template page (/templates/filter-page-template.html) and
+# use it + this script to generate individual filter pages.
+#
 # $Id: create-filter-directory.py,v 1.3 2005/03/29 22:51:29 gerald Exp $
 
 #

@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}New Video: TCP Connection Loss{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">New Video: TCP Connection Loss</div>
+
+<p>
+  {{ 1207551600.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+In her latest video in Novell Connection Magazine,
+<a href="http://www.wiresharku.com/">Wireshark University's</a> Laura
+Chappell <a href="http://www.novell.com/img/flash/play.php?media=http://www.novell.com/recording/videos/connectionmagazine/0308_tcpconloss.flv">shows
+how to analyze TCP connection loss</a>.
+
+More videos are listed in <a href="/bibliography.html">our bibliography</a>.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

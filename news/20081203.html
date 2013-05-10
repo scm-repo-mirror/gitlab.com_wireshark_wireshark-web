@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}New Book: Nmap Network Scanning{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">New Book: Nmap Network Scanning</div>
+
+<p>
+  {{ 1228291200.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+Fyodor writes: <i>
+"I'm happy to report that I've finally finished <a href="http://nmap.org/book/">my book on Nmap!</a>  It
+contains everything I've learned about network scanning from more than
+a decade of Nmap development, plus some bad jokes and (over Time
+Warner's written objections) pictures of Trinity hacking the Matrix :)."
+</i>
+</p>
+
+<p>
+Congratulations, Fyodor!
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

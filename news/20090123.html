@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}CACE Pilot 1.2 released{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">CACE Pilot 1.2 released</div>
+
+<p>
+  {{ 1232697600.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+Version 1.2 of CACE Pilot, the analytics and reporting tool that works 
+seamlessly with Wireshark, has been released. <a href="http://www.cacetech.com/products/pilot.htm">Check it out now!</a>.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

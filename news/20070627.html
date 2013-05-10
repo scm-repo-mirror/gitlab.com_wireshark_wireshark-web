@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}Wireshark at LinuxWorld 2007{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Wireshark at LinuxWorld 2007</div>
+
+<p>
+  {{ 1182927600.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+The upcoming <a href="http://www.linuxworldexpo.com">LinuxWorld Expo</a> will
+feature two Wireshark sessions: 
+
+<a href="http://www.linuxworldexpo.com/live/12/events/12SFO07A/conference/tracksessions//QMONYB000Y46">Hands-On: Advanced Network Forensics Using Wireshark</a>
+
+and
+
+<a href="http://www.linuxworldexpo.com/live/12/events/12SFO07A/conference/tracksessions/Security/QMONYB00129Z">Introduction to Network Forensics Using Wireshark</a>.
+
+Both sessions will be taught by Laura Chappell and Gerald Combs.  See you there!
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

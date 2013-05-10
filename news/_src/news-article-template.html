@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}${headline}{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">${headline}</div>
+
+<p>
+  {{ ${timestamp}|date('%B %-d, %Y') }}
+</p>
+
+${body}
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

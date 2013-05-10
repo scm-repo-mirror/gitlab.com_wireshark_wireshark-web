@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}New Mirror in the U.S.{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">New Mirror in the U.S.</div>
+
+<p>
+  {{ 1169452800.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+Another new wireshark.org mirror is available at <wireshark:self-link url="http://wireshark.askapache.com/">.  Thanks to askApache for providing the resources.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

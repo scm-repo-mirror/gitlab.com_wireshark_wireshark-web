@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}New Video: Analyzing DNS Queries{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">New Video: Analyzing DNS Queries</div>
+
+<p>
+  {{ 1202112000.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+DNS is one of the fundamental protocols of IP networking, and 
+<a href="http://www.wiresharku.com/">Wireshark University's</a> Laura
+Chappell <a href="http://novellevents.novell.com/t/3381046/56771533/7867/0/">explains it in detail in her latest video</a> in Novell Connection Magazine.
+
+More videos are listed in <a href="/bibliography.html">our bibliography</a>.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

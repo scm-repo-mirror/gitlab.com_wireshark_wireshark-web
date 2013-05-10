@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}We're (still) #2!{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">We're (still) #2!</div>
+
+<p>
+  {{ 1150873200.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+Fyodor (of <href url="http://www.insecure.org/" name="Nmap"> fame)
+recently completed another security tool survey.  Once again,
+Wireshark came in second only to <href url="http://www.nessus.org/"
+name="Nessus">.<p>
+
+Check it out at <wireshark:self-link url="http://sectools.org/">!
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

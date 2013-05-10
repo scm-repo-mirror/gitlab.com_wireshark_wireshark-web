@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}Announcing TurboCap{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Announcing TurboCap</div>
+
+<p>
+  {{ 1214463600.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+<a href="http://www.cacetech.com/">CACE Technologies</a>, the primary sponsor
+of the Wireshark project, is now shipping <a href="http://www.cacetech.com/products/turbocap.htm?utm_source=Wireshark&amp;utm_medium=cpc&amp;utm_term=turbocap&amp;utm_content=turbocap&amp;utm_campaign=Wireshark_Product">TurboCap</a>,
+full-rate gigabit Ethernet capture card that supports Wireshark. Take a look!
+<br />
+<a href="http://www.cacetech.com/products/turbocap.htm?utm_source=Wireshark&amp;utm_medium=cpc&amp;utm_term=turbocap&amp;utm_content=turbocap&amp;utm_campaign=Wireshark_Product">TurboCap home page</a>
+<br />
+<a href="http://www.cacetech.com/documents/TURBOCAP%20PR%20FINAL.pdf">Press release</a>
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}Wireshark 0.99.2 Released{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Wireshark 0.99.2 Released</div>
+
+<p>
+  {{ 1153119600.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+Wireshark 0.99.2 has been released.  Several security-related vulnerabilities
+have been fixed and several new features have been added.<p>
+
+For a complete list of changes, please refer to the 
+<href url="../docs/relnotes/wireshark-0.99.2.html" name="0.99.2 release notes">.
+
+Official releases are available right now from the 
+<href url="../download.html" name="download page">.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

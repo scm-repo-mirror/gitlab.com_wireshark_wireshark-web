@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}tcpdump 4.0.0 / libpcap 1.0.0 released{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">tcpdump 4.0.0 / libpcap 1.0.0 released</div>
+
+<p>
+  {{ 1225177200.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+<a href="http://www.tcpdump.org">tcpdump 4.0.0 and libpcap 1.0.0</a>
+were released yesterday. This marks a major milestone in a project that
+is important to the entire networking community. Congratulations to the
+tcpdump/libpcap team for a great job!
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

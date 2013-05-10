@@ -1,0 +1,38 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}Wireshark Training Available for Q1 2007{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Wireshark Training Available for Q1 2007</div>
+
+<p>
+  {{ 1161586800.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+We've added introductory and advanced classes for Wireshark in January
+and February.  <href url="http://www.cacetech.com/training/"
+name="Check it out!">
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

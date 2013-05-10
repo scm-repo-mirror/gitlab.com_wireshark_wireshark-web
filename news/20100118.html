@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}CACE Pilot and WiFi Pilot 2.2 Released{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">CACE Pilot and WiFi Pilot 2.2 Released</div>
+
+<p>
+  {{ 1263801600.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+CACE Technologies proudly announces the release of CACE Pilot v2.2 and WiFi
+Pilot v2.2. Demos of both products are available at the CACE web site.
+
+<a href="http://www.cacetech.com/products/">Check them out!</a>
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

@@ -1,0 +1,38 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}New Article: Open Source Founders Reflect On Project Milestones{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">New Article: Open Source Founders Reflect On Project Milestones</div>
+
+<p>
+  {{ 1208847600.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+Compute Magazine recently interviewed the founders of Wireshark, Asterisk,
+and Mondrian about the major milestones of each project. 
+<a href="http://computemagazine.com/technology/open-source-founders-reflect-on-project-milestones.html">Check it out</a>!
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

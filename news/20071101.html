@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}German Tutorial from Mirko Kulpa{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">German Tutorial from Mirko Kulpa</div>
+
+<p>
+  {{ 1193900400.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+Mirko Kulpa has written a <a
+href="http://www.nwlab.net/tutorials/ethereal/ethereal-tutorial.html">multipart
+tutorial on using Wireshark/Ethereal</a>.  Part 5 is expected to be
+up soon, and will cover DNS.  Check it out!
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

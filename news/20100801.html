@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}We're SourceForge.net's Project of the Month!{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">We're SourceForge.net's Project of the Month!</div>
+
+<p>
+  {{ 1280646000.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+Wireshark is featured as the <a
+href="https://sourceforge.net/blog/potm-201008/">August 2010 SourceForge.net
+Project of the Month</a>!
+
+Many thanks to SourceForge for hosting various bits of the project over the years.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

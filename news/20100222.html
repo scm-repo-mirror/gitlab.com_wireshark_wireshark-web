@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}Wireshark Wins PC Magazine Editor's Choice Award{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Wireshark Wins PC Magazine Editor's Choice Award</div>
+
+<p>
+  {{ 1266825600.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+Wireshark 1.2.6 won a
+<a href="http://www.pcmag.com/article2/0,2817,2360043,00.asp">PC Magazine Editor's Choice Award</a>!
+
+Many thanks to all of the developers and users that made this possible.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

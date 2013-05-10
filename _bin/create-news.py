@@ -4,7 +4,7 @@
 '''\
 Usage:
 
-make-news.py [-f format] [article|range]
+create-news.py [-f format] [article|range]
 
   Where "type" is one of
     ain : inline article
@@ -23,15 +23,25 @@ make-news.py [-f format] [article|range]
     make-news.py -f hld 20060621b.py
 '''
 
+#
+# Imports
+#
+
+import codecs
 import sys
-import getopt
+import glob
 import os
 import os.path
 import re
 from types import *
 import time
 import datetime
-import email.Utils
+import yaml
+from string import Template
+
+#
+# Global variables
+#
 
 months = {
     '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr',
@@ -39,153 +49,77 @@ months = {
     '09': 'Sep', '10': 'Oct', '11': 'Nov', '12': 'Dec'
     }
 
-art_re = re.compile(r'([12][90]\d\d)(\d\d)(\d\d)[a-z]?.py')
+art_re = re.compile(r'([12][90]\d\d)(\d\d)(\d\d)[a-z]?.yml')
 
 news_trunc_width = 45
+
+#
+# Functions
+#
 
 def exit_err(msg=None):
     if msg: print >>sys.stderr, msg
     print >>sys.stderr, __doc__
     sys.exit(1)
 
-def news_dir():
-    return os.path.join(os.path.dirname(sys.argv[0]), 'news')
-
-def strip_tags(s):
-# Stolen from http://aspn.activestate.com/ASPN/Cookbook/Python/Recipe/440481
-# this list is neccesarry because chk() would otherwise not know
-# that intag in stripTags() is meant, and not a new intag variable in chk().
-    intag = [False]
-    stripped = ''
-
-    def chk(c):
-        if intag[0]:
-            intag[0] = (c != '>')
-            return False
-        elif c == '<':
-            intag[0] = True
-            return False
-        return True
-
-    for c in s:
-        if chk(c): stripped = stripped + c
-    return stripped
-
-
-def print_article(art_file, out_type='ain'):
-    m = art_re.match(art_file)
-    if not m:
-        exit_err('bad article: ' + art_file)
-
-    year = m.group(1)
-    month = months[m.group(2)]
-    day = int (m.group(3))
-    pubtime = time.strptime('%s-%s-%s' % (year, m.group(2), m.group(3)), '%Y-%m-%d')
-
-    parts = {
-        'date': '%s %d, %s' % (month, day, year),
-        'path': '/news/%s.html' % art_file.split('.')[0],
-        'pubDate': email.Utils.formatdate(time.mktime(pubtime))
-    }
-    execfile(os.path.join(news_dir(), art_file), parts)
-    parts['stripped'] = strip_tags(parts['article'])
-    if len(parts['headline']) > news_trunc_width:
-        parts['headline25'] = parts['headline'][0:news_trunc_width-1]
-        parts['headline25'].rstrip()
-        parts['headline25'] += '&#x2026;'
-    else:
-        parts['headline25'] = parts['headline']
-
-    ##### ain
-    if out_type == 'ain':
-        print '''\
-<h3><a class="news-headline" href="%(path)s">%(headline)s</a></h3>
-<div class="news-date">%(date)s</div>
-<p>
-%(article)s
-</p>
-'''     % parts
-    elif out_type == 'apg':
-        print '''\
-#include "pageparts.wml"
-<wireshark:page-header page-title="%(headline)s">
-<wireshark:top-navbar>
-
-<wireshark:left-column>
-
-<wireshark:right-column-start>
-
-<h1 class="news-headline">%(headline)s</h1>
-
-<div class="news-date">%(date)s</div>
-
-<p>
-%(article)s
-</p>
-
-<wireshark:right-column-end>
-
-<wireshark:page-footer>\
-'''     % parts
-    elif out_type == 'hld':
-        print '''\
-<h3 class="news-headline"><a href="%(path)s">%(headline)s</a></h3>
-<div class="news-date">%(date)s</div>
-'''     % parts
-    elif out_type == 'rsi':
-        print '''\
-    <item>
-      <title>%(headline)s</title>
-      <link>http://www.wireshark.org%(path)s</link>
-      <pubDate>%(pubDate)s</pubDate>
-      <description>
-%(stripped)s
-      </description>
-      <guid>http://www.wireshark.org%(path)s</guid>
-    </item>
-'''     % parts
-    elif out_type == 'mnu':
-        print '''\
-        news_items.push('<li><a class="black" href="%(path)s">%(headline25)s</a></li>');
-'''     % parts
 
 def main():
-    if len(sys.argv) < 4:
-        exit_err()
+    news_path = os.path.join(os.path.dirname(__file__), '..', 'news')
+    this_path = os.path.join('_bin', os.path.basename(__file__))
+    os.chdir(news_path)
 
-    out_type = 'ain'
+    yarticles = glob.glob(os.path.join('_src', '20*.yml'))
+    yarticles.sort()
+    yarticles.reverse()
 
-    try:
-        opts, args = getopt.getopt(sys.argv[1:], 'f:')
-    except getopt.err, msg:
-        exit_err(msg)
+    tmpl_f = codecs.open(os.path.join('_src', 'news-article-template.html'), mode='r', encoding='utf-8')
+    tmpl_data = tmpl_f.read().encode('ascii', 'xmlcharrefreplace')
 
-    for opt, arg in opts:
-        if opt == '-f':
-            out_type = arg
+    for yart in yarticles:
+        res = art_re.search(yart)
+        if res:
+            year = int(res.group(1))
+            month = int(res.group(2))
+            day = int(res.group(3))
+            yart_f = codecs.open(yart, mode='r', encoding='utf-8')
+            yart_data = yart_f.read().encode('ascii', 'xmlcharrefreplace')
+            yart_f.close()
+            article = yaml.load(yart_data)
+            article['timestamp'] = time.mktime(datetime.datetime(year, month, day).timetuple())
 
-    spec = sys.argv[3]
+            print yart, article['headline']
+            hart = os.path.splitext(os.path.basename(yart))[0] + '.html'
+            hart_f = open(hart, 'w')
+            hart_f.write(Template(tmpl_data).substitute(article))
+            hart_f.close()
 
-    if art_re.match(spec):
-        print_article(spec, out_type)
-    else:
-        articles = []
-        fnames = os.listdir(news_dir())
-        for fname in fnames:
-            m = art_re.match(fname)
-            if m: articles.append(fname)
-        articles.sort()
-        articles.reverse()
 
-        try:
-            art_list = eval('articles[' + spec + ']')
-        except IndexError:
-            sys.exit(0)
-        if type(art_list) is StringType:
-            print_article(art_list, out_type)
-        else:
-            for art in art_list:
-                print_article(art, out_type)
+    #    print_article(spec, out_type)
+    #else:
+    #    articles = []
+    #    fnames = os.listdir(news_dir())
+    #    for fname in fnames:
+    #        m = art_re.match(fname)
+    #        if m: articles.append(fname)
+    #    articles.sort()
+    #    articles.reverse()
+    #
+    #    try:
+    #        art_list = eval('articles[' + spec + ']')
+    #    except IndexError:
+    #        sys.exit(0)
+    #    if type(art_list) is StringType:
+    #        print_article(art_list, out_type)
+    #    else:
+    #        for art in art_list:
+    #            print_article(art, out_type)
 
+#
+# On with the show
+#
 if __name__ == '__main__':
-    main()
+    profile = 0
+    if profile:
+        profile.run('main()')
+    else:
+        sys.exit(main())

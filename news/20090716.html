@@ -1,0 +1,38 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}Nmap 5 Released{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Nmap 5 Released</div>
+
+<p>
+  {{ 1247727600.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+<a href="http://nmap.org/5/">Nmap 5 was just released</a>. This is a major
+update and adds a ton of new features. If you do any sort of network management,
+this is a must-have.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

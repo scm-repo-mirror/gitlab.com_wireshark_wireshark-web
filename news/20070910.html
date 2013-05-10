@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}Wireshark Wins 2007 InfoWorld BOSSIE Award{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Wireshark Wins 2007 InfoWorld BOSSIE Award</div>
+
+<p>
+  {{ 1189407600.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+InfoWorld recently announced their 2007 BOSSIE (Best of Open Source Software)
+awards, and Wireshark won in the <a href="http://www.infoworld.com/archives/t.jsp?N=s&V=91650">Network Protocol Analyzer</a> category.  Many thanks to all of the developers and users that made this possible.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

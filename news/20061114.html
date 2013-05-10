@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+
+{# #Id#
+#}
+
+
+{% block title %}Article in COMPUTERWOCHE.de{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Article in COMPUTERWOCHE.de</div>
+
+<p>
+  {{ 1163491200.0|date('%B %-d, %Y') }}
+</p>
+
+<p>
+Wireshark was featured in a recent 
+<a href="http://www.computerwoche.de/produkte_technik/open_source/582469/index.html">article in COMPUTERWOCHE.de</a>.  Check it out!
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}
