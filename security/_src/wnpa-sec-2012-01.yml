@@ -1,9 +1,9 @@
 #include "pageparts.wml"
-<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
+<define-tag wireshark:docid><subst-in-string <__file__> ".wml">
 <set-var fileinfo=<get-file-properties <__file__>>>
 
-<define-tag wireshark:filedate>January 10, 2012</define-tag>
-<define-tag wireshark:fixver>1.4.11, 1.6.5</define-tag>
+<define-tag wireshark:filedate>January 10, 2012
+<define-tag wireshark:fixver>1.4.11, 1.6.5
 
 <wireshark:page-header page-title="<wireshark:docid />">
 <wireshark:top-navbar>
@@ -66,6 +66,3 @@ malformed packet trace file.
 Upgrade to Wireshark <wireshark:fixver /> or later.
 </p>
 
-<wireshark:right-column-end>
-
-<wireshark:page-footer>
