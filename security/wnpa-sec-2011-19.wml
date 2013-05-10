@@ -1,0 +1,67 @@
+#include "pageparts.wml"
+<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
+<set-var fileinfo=<get-file-properties <__file__>>>
+
+<define-tag wireshark:filedate>November 1, 2011</define-tag>
+<define-tag wireshark:fixver>1.6.3</define-tag>
+
+<wireshark:page-header page-title="<wireshark:docid />">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Summary</h1>
+
+<p>
+<b>Name:</b> Wireshark ERF file parser vulnerability
+</p>
+<p>
+<b>Docid:</b> <wireshark:docid />
+</p>
+<p>
+<b>Date:</b> <wireshark:filedate />
+</p>
+<p>
+<b>Versions affected:</b> 1.4.0 to 1.4.9, 1.6.0 to 1.6.2
+</p>
+<p>
+<b>Fixed in:</b> <wireshark:fixver />
+</p>
+<p>
+<b>References:</b>
+<ulink url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=6479">Wireshark
+bug 6479</ulink>
+<!-- <br/>
+<ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-3482">CVE-2011-3482</ulink> -->
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+Huzaifa Sidhpurwala of Red Hat Security Response Team discovered a
+buffer overflow in the ERF file reader.
+<!-- Fixed in trunk: r39508 -->
+<!-- Fixed in trunk-1.6: r39585 -->
+<!-- Fixed in trunk-1.4: r39643 -->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash by convincing someone to read a
+malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark <wireshark:fixver /> or later.
+</p>
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

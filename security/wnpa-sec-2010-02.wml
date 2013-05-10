@@ -1,0 +1,95 @@
+#include "pageparts.wml"
+<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
+<set-var fileinfo=<get-file-properties <__file__>>>
+
+<define-tag wireshark:filedate>January 27, 2010</define-tag>
+<define-tag wireshark:startver>0.9.0</define-tag>
+<define-tag wireshark:endver>1.2.5</define-tag>
+<define-tag wireshark:fixver>1.2.6</define-tag>
+
+<wireshark:page-header page-title="<wireshark:docid />">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Summary</h1>
+
+<p>
+<b>Name:</b> LWRES vulnerability in Wireshark<super>&#174;</super> version
+<wireshark:startver /> to <wireshark:endver />
+</p>
+<p>
+<b>Docid:</b> <wireshark:docid />
+</p>
+<p>
+<b>Date:</b> <wireshark:filedate />
+</p>
+<p>
+<b>Versions affected:</b> <wireshark:startver /> up to and including
+<wireshark:endver />
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+Wireshark <wireshark:fixver /> fixes the following vulnerabilities:
+</p>
+
+<ul>
+
+<li>
+  Babi discovered several buffer overflows in the LWRES dissector.
+  <!-- Fixed in trunk: r31524 -->
+  <!-- Fixed in trunk-1.2: r31596 -->
+  <!-- Fixed in trunk-1.0: r31671 -->
+  <br>
+  Versions affected: 0.9.15 to 1.0.10, 1.2.0 to 1.2.5
+  <!--
+  <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-????">CVE-2009-????</ulink>
+  -->
+
+</ul>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash remotely or by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark <wireshark:fixver /> or later.
+</p>
+
+<p>
+If are running Wireshark <wireshark:endver /> or earlier (including Ethereal)
+and cannot upgrade, you can work around each of the problems listed above by
+doing the following:
+</p>
+
+<ul class="item_list">
+
+  <li>Disable the LWRES dissector:
+
+    <ul>
+
+      <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
+
+      <li>Make sure "LWRES" is un-checked.
+
+      <li>Click "Save", then click "OK".
+
+    </ul>
+
+</ul>
+
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>

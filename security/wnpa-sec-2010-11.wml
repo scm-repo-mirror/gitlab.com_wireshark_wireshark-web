@@ -1,0 +1,82 @@
+#include "pageparts.wml"
+<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
+<set-var fileinfo=<get-file-properties <__file__>>>
+
+<define-tag wireshark:filedate>October 11, 2010</define-tag>
+<define-tag wireshark:startver>1.2.0</define-tag>
+<define-tag wireshark:endver>1.2.11</define-tag>
+<define-tag wireshark:fixver>1.2.12</define-tag>
+
+<wireshark:page-header page-title="<wireshark:docid />">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Summary</h1>
+
+<p>
+<b>Name:</b> Vulnerabilities in Wireshark<super>&#174;</super> version
+<wireshark:startver /> to <wireshark:endver />
+</p>
+<p>
+<b>Docid:</b> <wireshark:docid />
+</p>
+<p>
+<b>Date:</b> <wireshark:filedate />
+</p>
+<p>
+<b>Versions affected:</b> <wireshark:startver /> up to and including
+<wireshark:endver />
+</p>
+<p>
+<b>Related:</b> <a href="wnpa-sec-2010-12.html">wnpa-sec-2010-12</a>
+(ASN.1 BER vulnerability in Wireshark<super>&#174;</super> version 1.4.0 )
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+Wireshark <wireshark:fixver /> fixes the following vulnerability:
+</p>
+
+<p>
+<ul>
+
+<li>
+  The Penetration Test Team of NCNIPC (China) discovered that the
+  ASN.1 BER dissector was susceptible to a stack overflow.
+  <!-- Fixed in trunk: r34111 -->
+  <!-- Fixed in trunk-1.4: r34414 -->
+  <!-- Fixed in trunk-1.2: r34441 -->
+  (<ulink url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=5230">Bug
+  5230</ulink>)
+  Versions affected: All previous versions up to and including
+  1.2.11 and 1.4.0.
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-3445">CVE-2010-3445</a>
+
+</ul>
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash by injecting a series of malformed
+packets onto the wire or by convincing someone to read a malformed packet trace
+file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark <wireshark:fixver /> or later.
+Due to the nature of these bugs we do not recommend trying to work around the
+problem by disabling dissectors.
+</p>
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>
