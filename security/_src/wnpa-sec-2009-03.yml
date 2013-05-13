@@ -3,75 +3,75 @@ start_version: 0.8.20
 end_version: 1.0.7
 fixed_version: 1.0.8
 body: 
-<h1>Summary</h1>
-
-<p>
-<b>Name:</b> PCNFSD vulnerability in Wireshark<super>&#174;</super> versions
-{{ start_version }}
-</p>
-<p>
-<b>Docid:</b> {{ document_id }}
-</p>
-<p>
-<b>Date:</b> {{ file_date }}
-</p>
-<p>
-<b>Versions affected:</b> {{ start_version }} up to and including
-{{ end_version }}
-</p>
-
-<h1>Details</h1>
-
-<h2>Description</h2>
-
-<p>
-Wireshark <wireshark:fixver /> fixes the following vulnerability:
-</p>
-
-<ul>
-
-<li>
-  The PCNFSD dissector could crash.
-  <!-- Fixed in trunk: r28128 -->
-  <!-- Fixed in trunk-1.0: r28404 -->
-  Versions affected: 0.8.20 to 1.0.7
-  <!-- <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-????">CVE-2009-????</a> -->
-
-</ul>
-
-<h2>Impact</h2>
-
-<p>
-It may be possible to make Wireshark crash remotely or by convincing
-someone to read a malformed packet trace file.
-</p>
-
-<h2>Resolution</h2>
-
-<p>
-Upgrade to Wireshark <wireshark:fixver /> or later.
-</p>
-
-<p>
-If are running Wireshark {{ end_version }} or earlier (including Ethereal) and cannot
-upgrade, you can work around each of the problems listed above by doing the
-following:
-</p>
-
-<ul class="item_list">
-
-  <li>Disable the PCNFSD dissector:
-
+    <h1>Summary</h1>
+    
+    <p>
+    <b>Name:</b> PCNFSD vulnerability in Wireshark<super>&#174;</super> versions
+    {{ start_version }}
+    </p>
+    <p>
+    <b>Docid:</b> {{ document_id }}
+    </p>
+    <p>
+    <b>Date:</b> {{ file_date }}
+    </p>
+    <p>
+    <b>Versions affected:</b> {{ start_version }} up to and including
+    {{ end_version }}
+    </p>
+    
+    <h1>Details</h1>
+    
+    <h2>Description</h2>
+    
+    <p>
+    Wireshark {{ fixed_version }} fixes the following vulnerability:
+    </p>
+    
     <ul>
-
-      <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
-
-      <li>Make sure "PCNFSD" is un-checked.
-
-      <li>Click "Save", then click "OK".
-
+    
+    <li>
+      The PCNFSD dissector could crash.
+      <!-- Fixed in trunk: r28128 -->
+      <!-- Fixed in trunk-1.0: r28404 -->
+      Versions affected: 0.8.20 to 1.0.7
+      <!-- <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-????">CVE-2009-????</a> -->
+    
     </ul>
-
-</ul>
-
-
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark crash remotely or by convincing
+    someone to read a malformed packet trace file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark {{ fixed_version }} or later.
+    </p>
+    
+    <p>
+    If are running Wireshark {{ end_version }} or earlier (including Ethereal) and cannot
+    upgrade, you can work around each of the problems listed above by doing the
+    following:
+    </p>
+    
+    <ul class="item_list">
+    
+      <li>Disable the PCNFSD dissector:
+    
+        <ul>
+    
+          <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
+    
+          <li>Make sure "PCNFSD" is un-checked.
+    
+          <li>Click "Save", then click "OK".
+    
+        </ul>
+    
+    </ul>
+    
+    

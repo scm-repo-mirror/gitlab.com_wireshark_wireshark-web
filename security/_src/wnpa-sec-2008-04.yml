@@ -1,56 +1,56 @@
 file_date: July 10, 2008
 fixed_version: 1.0.2
 body: 
-<h1>Summary</h1>
-
-<p>
-<b>Name:</b> Multiple problems in Wireshark<super>&#174;</super> versions 0.8.19 to 1.0.1
-</p>
-<p>
-<b>Docid:</b> {{ document_id }}
-</p>
-<p>
-<b>Date:</b> {{ file_date }}
-</p>
-<p>
-<b>Versions affected:</b> 0.8.19 up to and including 1.0.1
-</p>
-<p>
-<b>Fixed in:</b> <wireshark:fixver />
-</p>
-
-<h1>Details</h1>
-
-<h2>Description</h2>
-
-<p>
-Wireshark <wireshark:fixver /> fixes the following vulnerability:
-</p>
-
-<ul>
-
-<li>
-  Wireshark could crash while reassembling packets.
-  <!-- Fixed in r25343 -->
-  (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2470" name="2470">)
-  <br />
-  Versions affected: 0.8.19 to 1.0.1
-  <!-- <href url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????" name="CVE-2008-????"> -->
-
-</ul>
-
-<h2>Impact</h2>
-
-<p>
-It may be possible to make Wireshark crash by injecting a series of malformed
-packets onto the wire or by convincing someone to read a malformed packet trace
-file.
-</p>
-
-<h2>Resolution</h2>
-
-<p>
-Upgrade to Wireshark 1.0.2 or later. Due to the nature of this bug, there is
-no workaround for previous versions.
-</p>
-
+    <h1>Summary</h1>
+    
+    <p>
+    <b>Name:</b> Multiple problems in Wireshark<super>&#174;</super> versions 0.8.19 to 1.0.1
+    </p>
+    <p>
+    <b>Docid:</b> {{ document_id }}
+    </p>
+    <p>
+    <b>Date:</b> {{ file_date }}
+    </p>
+    <p>
+    <b>Versions affected:</b> 0.8.19 up to and including 1.0.1
+    </p>
+    <p>
+    <b>Fixed in:</b> {{ fixed_version }}
+    </p>
+    
+    <h1>Details</h1>
+    
+    <h2>Description</h2>
+    
+    <p>
+    Wireshark {{ fixed_version }} fixes the following vulnerability:
+    </p>
+    
+    <ul>
+    
+    <li>
+      Wireshark could crash while reassembling packets.
+      <!-- Fixed in r25343 -->
+      (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2470" name="2470">)
+      <br />
+      Versions affected: 0.8.19 to 1.0.1
+      <!-- <href url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????" name="CVE-2008-????"> -->
+    
+    </ul>
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark crash by injecting a series of malformed
+    packets onto the wire or by convincing someone to read a malformed packet trace
+    file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark 1.0.2 or later. Due to the nature of this bug, there is
+    no workaround for previous versions.
+    </p>
+    
