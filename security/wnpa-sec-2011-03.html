@@ -3,7 +3,13 @@
 {# $Id$
 #}
 
-${variable_definitions}
+{%- set document_id = 'wnpa-sec-2011-03' -%}
+{%- set end_version = '1.2.14' -%}
+{%- set file_date = 'March 1, 2011' -%}
+{%- set fixed_version = '1.2.15' -%}
+{%- set name = 'Multiple vulnerabilities in Wireshark<super>&#174;</super> version' -%}
+{%- set start_version = '1.2.0' -%}
+
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
 
@@ -112,7 +118,7 @@ Wireshark {{ fixed_version }} fixes the following vulnerabilities:
 
 
 <li>
-  Xiaopeng Zhang of Fortinet's Fortiguard Labs discovered that large
+  Xiaopeng Zhang of Fortinet\'s Fortiguard Labs discovered that large
   LDAP Filter strings can consume excessive amounts of memory.
   <!-- Fixed in trunk: r36101 -->
   <!-- Fixed in trunk-1.4: r36102 -->

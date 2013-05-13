@@ -3,7 +3,11 @@
 {# $Id$
 #}
 
-${variable_definitions}
+{%- set document_id = 'wnpa-sec-2006-01' -%}
+{%- set file_date = 'July 17, 2006' -%}
+{%- set fixed_version = '0.99.2' -%}
+{%- set name = 'Multiple problems in Ethereal<super>&#174;</super> versions 0.8.16 to 0.99.0' -%}
+
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
 
@@ -40,7 +44,7 @@ ${variable_definitions}
 Wireshark 0.99.2 fixes the following vulnerabilities:
 </p>
 
-<ul class="item_list">
+<ul class="item-list">
 
 <li>
     The GSM BSSMAP dissector could crash.
@@ -53,7 +57,7 @@ Wireshark 0.99.2 fixes the following vulnerabilities:
 
       Ilja van Sprundel discovered the following vulnerabilities:
 
-<ul class="item_list">
+<ul class="item-list">
 
 <li>
     The ANSI MAP dissector was vulnerable to a format string overflow.
@@ -143,7 +147,7 @@ If are running Ethereal 0.99.0 or earlier and cannot upgrade, you can disable
 each of the dissectors listed above by doing the following:
 </p>
 
-<ul class="item_list">
+<ul class="item-list">
 
   <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
 

@@ -3,7 +3,11 @@
 {# $Id$
 #}
 
-${variable_definitions}
+{%- set document_id = 'wnpa-sec-2006-02' -%}
+{%- set file_date = 'August 23, 2006' -%}
+{%- set fixed_version = '0.99.3' -%}
+{%- set name = 'Multiple problems in Wireshark (Ethereal<super>&#174;</super>) versions 0.7.9 to 0.99.2' -%}
+
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
 
@@ -40,7 +44,7 @@ ${variable_definitions}
 Wireshark 0.99.3 fixes the following vulnerabilities:
 </p>
 
-<ul class="item_list">
+<ul class="item-list">
 
 <li>
     The SCSI dissector could crash.
@@ -99,12 +103,12 @@ cannot upgrade, you can work around each of the problems listed above
 by doing the following:
 </p>
 
-<ul class="item_list">
+<ul class="item-list">
 
-  <li>Disable the SCSI and Q.2931 dissectors.  If you're running
+  <li>Disable the SCSI and Q.2931 dissectors.  If you\'re running
   Wireshark under Windows, disable the DHCP dissector.
 
-    <ul class="item_list">
+    <ul class="item-list">
 
       <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
 
@@ -116,9 +120,9 @@ by doing the following:
     </ul>
 
   <li>If your copy of Wireshark has ESP decryption compiled in, make
-  sure it's disabled.
+  sure it\'s disabled.
 
-    <ul class="item_list">
+    <ul class="item-list">
 
       <li>Select <em>Edit&#8594;Preferences</em>, then
       <em>Protocols&#8594;ESP</em> from the menu.

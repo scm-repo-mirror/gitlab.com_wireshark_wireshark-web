@@ -3,7 +3,13 @@
 {# $Id$
 #}
 
-${variable_definitions}
+{%- set document_id = 'wnpa-sec-2009-02' -%}
+{%- set end_version = '1.0.6' -%}
+{%- set file_date = 'April 6, 2009' -%}
+{%- set fixed_version = '1.0.7' -%}
+{%- set name = 'Multiple problems in Wireshark<super>&#174;</super> versions' -%}
+{%- set start_version = '0.9.6' -%}
+
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
 
@@ -98,13 +104,13 @@ upgrade, you can work around each of the problems listed above by doing the
 following:
 </p>
 
-<ul class="item_list">
+<ul class="item-list">
 
-  <li>For each user that will run Wireshark (including root if you're running
+  <li>For each user that will run Wireshark (including root if you\'re running
   Wireshark as a privileged user), make sure the HOME environment variable
-  doesnt' contain any "%" characters.</li>
+  doesnt\' contain any "%" characters.</li>
   
-  <li>Don't open any Tektronix K12 text or NetScreen capture files.</li>
+  <li>Don\'t open any Tektronix K12 text or NetScreen capture files.</li>
 
 </ul>
 

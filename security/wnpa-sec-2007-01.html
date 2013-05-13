@@ -3,7 +3,11 @@
 {# $Id$
 #}
 
-${variable_definitions}
+{%- set document_id = 'wnpa-sec-2007-01' -%}
+{%- set file_date = 'February 1, 2007' -%}
+{%- set fixed_version = '0.99.5' -%}
+{%- set name = 'Multiple problems in Wireshark (formerly Ethereal<super>&#174;</super>) versions 0.10.14 to 0.99.4' -%}
+
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
 
@@ -101,11 +105,11 @@ cannot upgrade, you can work around each of the problems listed above
 by doing the following:
 </p>
 
-<ul class="item_list">
+<ul class="item-list">
 
   <li>Disable the HTTP, IEEE 802.11, and LLT dissectors.
 
-    <ul class="item_list">
+    <ul class="item-list">
 
       <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
 

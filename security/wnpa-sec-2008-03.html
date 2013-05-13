@@ -3,7 +3,11 @@
 {# $Id$
 #}
 
-${variable_definitions}
+{%- set document_id = 'wnpa-sec-2008-03' -%}
+{%- set file_date = 'June 30, 2008' -%}
+{%- set fixed_version = '1.0.1' -%}
+{%- set name = 'Multiple problems in Wireshark<super>&#174;</super> versions 0.9.5 to 1.0.0' -%}
+
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
 
@@ -108,7 +112,7 @@ and cannot upgrade, you can work around each of the problems listed above by
 doing the following:
 </p>
 
-<ul class="item_list">
+<ul class="item-list">
 
   <li>Disable the GSM SMS, PANA, KISMET, RTMPT, and RMI dissectors:
 

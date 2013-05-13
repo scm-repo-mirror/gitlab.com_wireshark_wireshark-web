@@ -3,7 +3,13 @@
 {# $Id$
 #}
 
-${variable_definitions}
+{%- set document_id = 'wnpa-sec-2011-06' -%}
+{%- set end_version = '1.4.4' -%}
+{%- set file_date = 'April 15, 2011' -%}
+{%- set fixed_version = '1.4.5' -%}
+{%- set name = 'DECT, NFS, and X.509if vulnerabilities in Wireshark<super>&#174;</super> version' -%}
+{%- set start_version = '1.4.0' -%}
+
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
 
@@ -105,9 +111,9 @@ and cannot upgrade, you can work around the problem listed above by
 doing the following:
 </p>
 
-<ul class="item_list">
+<ul class="item-list">
 
-  <li>Disable the DECT, NFS (if you're running Windows), and X.509if dissectors:
+  <li>Disable the DECT, NFS (if you\'re running Windows), and X.509if dissectors:
 
     <ul>
 

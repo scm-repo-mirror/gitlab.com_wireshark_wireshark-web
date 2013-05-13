@@ -3,7 +3,11 @@
 {# $Id$
 #}
 
-${variable_definitions}
+{%- set document_id = 'wnpa-sec-2008-02' -%}
+{%- set file_date = 'March 31, 2008' -%}
+{%- set fixed_version = '1.0.0' -%}
+{%- set name = 'Multiple problems in Wireshark<super>&#174;</super> versions 0.99.2 to 0.99.8' -%}
+
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
 
@@ -97,7 +101,7 @@ cannot upgrade, you can work around each of the problems listed above
 by doing the following:
 </p>
 
-<ul class="item_list">
+<ul class="item-list">
 
   <li>Disable the LDAP, Roofnet, and X.509sat dissectors:
 

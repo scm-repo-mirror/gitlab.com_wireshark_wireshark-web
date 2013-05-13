@@ -3,7 +3,11 @@
 {# $Id$
 #}
 
-${variable_definitions}
+{%- set document_id = 'wnpa-sec-2008-06' -%}
+{%- set file_date = 'October 20, 2008' -%}
+{%- set fixed_version = '1.0.4' -%}
+{%- set name = 'Multiple problems in Wireshark<super>&#174;</super> versions 0.10.3 to 1.0.3' -%}
+
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
 
@@ -43,7 +47,7 @@ Wireshark {{ fixed_version }} fixes the following vulnerabilities:
 <ul>
 
 <li>
-  Florent Drouin and David Maciejak of Fortinet's FortiGuard Global Security
+  Florent Drouin and David Maciejak of Fortinet\'s FortiGuard Global Security
   Research Team independently discovered that the Bluetooth ACL dissector could
   crash or abort.
   <!-- Fixed in r25195 -->

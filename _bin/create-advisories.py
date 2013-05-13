@@ -24,6 +24,15 @@ from string import Template
 
 adv_re = re.compile(r'(wnpa-sec-([12][90]\d\d)-\d\d).yml')
 
+adv_keys = [
+    'document_id',
+    'end_version',
+    'file_date',
+    'fixed_version',
+    'name',
+    'start_version',
+    ]
+
 #
 # Functions
 #
@@ -56,6 +65,7 @@ def main():
     for yidx, yadv in enumerate(yadvisories):
         res = adv_re.search(yadv)
         if res:
+            template_vars = {'variable_definitions': ''}
             document_id = res.group(1)
             if year != res.group(2):
                 if year is not None:
@@ -74,18 +84,22 @@ def main():
             advisory = yaml.load(yadv_data)
             advisory['document_id'] = document_id
             advisory['filename'] = os.path.splitext(os.path.basename(yadv))[0] + '.html'
-            advisory['name_escaped'] = advisory['name'].replace("'", r"\'")
+            advisory['name'] = advisory['name'].replace("'", r"\'")
 
             # Advisory file
+            for key in adv_keys:
+                if advisory.has_key(key):
+                    template_vars['variable_definitions'] += '{%- set ' + key + " = '" + advisory[key] + "' -%}\n"
+            template_vars['body'] = advisory['body'].replace("'", r"\'")
             hadv_f = open(advisory['filename'], 'w')
-            hadv_f.write(Template(tmpl_data).safe_substitute(advisory))
+            hadv_f.write(Template(tmpl_data).safe_substitute(template_vars))
             hadv_f.close()
 
             # Advisory entry
             advisory_list_f.write('''\
       {
         'document_id': '%(document_id)s',
-        'name': '%(name_escaped)s',
+        'name': '%(name)s',
         'file_date': '%(file_date)s',
         'fixed_version': '%(fixed_version)s'
       },

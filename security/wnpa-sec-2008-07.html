@@ -3,7 +3,13 @@
 {# $Id$
 #}
 
-${variable_definitions}
+{%- set document_id = 'wnpa-sec-2008-07' -%}
+{%- set end_version = '1.0.4' -%}
+{%- set file_date = 'December 10, 2008' -%}
+{%- set fixed_version = '1.0.5' -%}
+{%- set name = 'Multiple problems in Wireshark<super>&#174;</super> versions' -%}
+{%- set start_version = '0.99.7' -%}
+
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
 
@@ -75,11 +81,11 @@ upgrade, you can work around each of the problems listed above by doing the
 following:
 </p>
 
-<ul class="item_list">
+<ul class="item-list">
 
   <li>Disable the SMTP and WLCCP dissectors.
 
-    <ul class="item_list">
+    <ul class="item-list">
 
       <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
 

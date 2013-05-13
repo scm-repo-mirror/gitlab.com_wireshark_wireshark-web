@@ -3,7 +3,13 @@
 {# $Id$
 #}
 
-${variable_definitions}
+{%- set document_id = 'wnpa-sec-2010-13' -%}
+{%- set end_version = '1.2.12' -%}
+{%- set file_date = 'November 18, 2010' -%}
+{%- set fixed_version = '1.2.13' -%}
+{%- set name = 'LDSS vulnerability in Wireshark<super>&#174;</super> version' -%}
+{%- set start_version = '1.2.0' -%}
+
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
 
@@ -80,7 +86,7 @@ and cannot upgrade, you can work around each of the problems listed above by
 doing the following:
 </p>
 
-<ul class="item_list">
+<ul class="item-list">
 
   <li>Disable the LDSS dissector:
 
