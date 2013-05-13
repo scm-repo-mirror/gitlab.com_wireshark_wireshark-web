@@ -1,84 +1,87 @@
 file_date: November 18, 2010
+start_version: 1.2.0
+end_version: 1.2.12
 fixed_version: 1.2.13
-body: | 
-    <h1>Summary</h1>
-    
-    <p>
-    <b>Name:</b> LDSS vulnerability in Wireshark<super>&#174;</super> version
-    <wireshark:startver /> <!-- to <wireshark:endver /> -->
-    </p>
-    <p>
-    <b>Docid:</b> {{ document_id }}
-    </p>
-    <p>
-    <b>Date:</b> {{ file_date }}
-    </p>
-    <p>
-    <b>Versions affected:</b> <wireshark:startver /> <!-- up to and including
-    <wireshark:endver /> -->
-    </p>
-    <p>
-    <b>Related:</b> <a href="wnpa-sec-2010-14.html">wnpa-sec-2010-14</a>
-    (LDSS and ZigBee ZCL vulnerabilities in Wireshark<super>&#174;</super> version 1.4.0 to 1.4.1 )
-    </p>
-    
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
-    
-    <p>
-    Wireshark {{ fixed_version }} fixes the following vulnerability:
-    </p>
-    
-    <p>
+body: 
+<h1>Summary</h1>
+
+<p>
+<b>Name:</b> LDSS vulnerability in Wireshark<super>&#174;</super> version
+{{ start_version }}
+</p>
+<p>
+<b>Docid:</b> {{ document_id }}
+</p>
+<p>
+<b>Date:</b> {{ file_date }}
+</p>
+<p>
+<b>Versions affected:</b> {{ start_version }} <!-- up to and including
+{{ end_version }}
+</p>
+<p>
+<b>Related:</b> <a href="wnpa-sec-2010-14.html">wnpa-sec-2010-14</a>
+(LDSS and ZigBee ZCL vulnerabilities in Wireshark<super>&#174;</super> version 1.4.0 to 1.4.1 )
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+Wireshark <wireshark:fixver /> fixes the following vulnerability:
+</p>
+
+<p>
+<ul>
+
+<li>
+  Nephi Johnson of BreakingPoint discovered that the LDSS dissector
+  could overflow a buffer.
+  <!-- Fixed in trunk: r34581 -->
+  <!-- Fixed in trunk-1.4: r34889 -->
+  <!-- Fixed in trunk-1.2: r34941 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=5318">Bug
+  5318</a>)
+  Versions affected: 1.2.0 to 1.2.12 and 1.4.0 to 1.4.1.
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-4300">CVE-2010-4300</a>
+
+</ul>
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash by injecting a series of malformed
+packets onto the wire or by convincing someone to read a malformed packet trace
+file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark <wireshark:fixver /> or later.
+</p>
+
+<p>
+If are running Wireshark {{ end_version }} or earlier (including Ethereal)
+and cannot upgrade, you can work around each of the problems listed above by
+doing the following:
+</p>
+
+<ul class="item_list">
+
+  <li>Disable the LDSS dissector:
+
     <ul>
-    
-    <li>
-      Nephi Johnson of BreakingPoint discovered that the LDSS dissector
-      could overflow a buffer.
-      <!-- Fixed in trunk: r34581 -->
-      <!-- Fixed in trunk-1.4: r34889 -->
-      <!-- Fixed in trunk-1.2: r34941 -->
-      (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=5318">Bug
-      5318</a>)
-      Versions affected: 1.2.0 to 1.2.12 and 1.4.0 to 1.4.1.
-      <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-4300">CVE-2010-4300</a>
-    
+
+      <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
+
+      <li>Make sure "LDSS" is un-checked.
+
+      <li>Click "Save", then click "OK".
+
     </ul>
-    </p>
-    
-    <h2>Impact</h2>
-    
-    <p>
-    It may be possible to make Wireshark crash by injecting a series of malformed
-    packets onto the wire or by convincing someone to read a malformed packet trace
-    file.
-    </p>
-    
-    <h2>Resolution</h2>
-    
-    <p>
-    Upgrade to Wireshark {{ fixed_version }} or later.
-    </p>
-    
-    <p>
-    If are running Wireshark <wireshark:endver /> or earlier (including Ethereal)
-    and cannot upgrade, you can work around each of the problems listed above by
-    doing the following:
-    </p>
-    
-    <ul class="item_list">
-    
-      <li>Disable the LDSS dissector:
-    
-        <ul>
-    
-          <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
-    
-          <li>Make sure "LDSS" is un-checked.
-    
-          <li>Click "Save", then click "OK".
-    
-        </ul>
-    
-    </ul>
+
+</ul>
+
