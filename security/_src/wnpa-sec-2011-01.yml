@@ -1,5 +1,5 @@
 
-date: January 11, 2011
+file_date: January 11, 2011
 fixed_version: nbody: 1.2.14
 
 body: 
@@ -11,10 +11,10 @@ body:
 <wireshark:startver /> to <wireshark:endver />
 </p>
 <p>
-<b>Docid:</b> <wireshark:docid />
+<b>Docid:</b> {{ document_id }}
 </p>
 <p>
-<b>Date:</b> <wireshark:filedate />
+<b>Date:</b> {{ file_date }}
 </p>
 <p>
 <b>Versions affected:</b> <wireshark:startver /> up to and including
@@ -30,7 +30,7 @@ body:
 <h2>Description</h2>
 
 <p>
-Wireshark <wireshark:fixver /> fixes the following vulnerabilities:
+Wireshark {{ fixed_version }} fixes the following vulnerabilities:
 </p>
 
 <p>
@@ -70,7 +70,7 @@ file.
 <h2>Resolution</h2>
 
 <p>
-Upgrade to Wireshark <wireshark:fixver /> or later.
+Upgrade to Wireshark {{ fixed_version }} or later.
 </p>
 
 <p>
