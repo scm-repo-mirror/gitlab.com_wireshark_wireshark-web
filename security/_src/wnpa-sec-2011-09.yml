@@ -1,65 +1,65 @@
 file_date: May 31, 2011
 fixed_version: 1.2.18
-body: 
-<h1>Summary</h1>
-
-<p>
-<b>Name:</b> Lucent/Ascend file parser vulnerability in Wireshark<super>&#174;</super> version
-<wireshark:startver /> to <wireshark:endver />
-</p>
-<p>
-<b>Docid:</b> {{ document_id }}
-</p>
-<p>
-<b>Date:</b> {{ file_date }}
-</p>
-<p>
-<b>Versions affected:</b> <wireshark:startver /> up to and including
-<wireshark:endver />
-</p>
-<p>
-<b>Related:</b>
-<a href="wnpa-sec-2011-11.html">wnpa-sec-2011-11</a>
-(Lucent/Ascend file parser vulnerability in Wireshark<super>&#174;</super> version 1.6.0)
-<a href="wnpa-sec-2011-10.html">wnpa-sec-2011-10</a>
-(Lucent/Ascend file parser vulnerability in Wireshark<super>&#174;</super> version 1.4.0 to 1.4.7)
-</p>
-
-<h1>Details</h1>
-
-<h2>Description</h2>
-
-<p>
-Wireshark {{ fixed_version }} fixes the following vulnerability:
-</p>
-
-<p>
-<ul>
-
-<li>
-    The Lucent/Ascend file parser was susceptible to an infinite loop.
-    <!-- Fixed in trunk: r37625 -->
-    <!-- Fixed in trunk-1.6: r????? -->
-    <!-- Fixed in trunk-1.4: r????? -->
-    <!-- Fixed in trunk-1.2: r37809 -->
-    </br>
-    Versions affected: 1.2.0 to 1.2.17, 1.4.0 to 1.4.7, and 1.6.0.</br>
-    <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-2597">CVE-2011-2597</a>
-
-</ul>
-</p>
-
-<h2>Impact</h2>
-
-<p>
-It may be possible to make Wireshark crash by injecting a series of malformed
-packets onto the wire or by convincing someone to read a malformed packet trace
-file.
-</p>
-
-<h2>Resolution</h2>
-
-<p>
-Upgrade to Wireshark {{ fixed_version }} or later.
-It is not possible to work around this bug.
-</p>
+body: | 
+    <h1>Summary</h1>
+    
+    <p>
+    <b>Name:</b> Lucent/Ascend file parser vulnerability in Wireshark<super>&#174;</super> version
+    <wireshark:startver /> to <wireshark:endver />
+    </p>
+    <p>
+    <b>Docid:</b> {{ document_id }}
+    </p>
+    <p>
+    <b>Date:</b> {{ file_date }}
+    </p>
+    <p>
+    <b>Versions affected:</b> <wireshark:startver /> up to and including
+    <wireshark:endver />
+    </p>
+    <p>
+    <b>Related:</b>
+    <a href="wnpa-sec-2011-11.html">wnpa-sec-2011-11</a>
+    (Lucent/Ascend file parser vulnerability in Wireshark<super>&#174;</super> version 1.6.0)
+    <a href="wnpa-sec-2011-10.html">wnpa-sec-2011-10</a>
+    (Lucent/Ascend file parser vulnerability in Wireshark<super>&#174;</super> version 1.4.0 to 1.4.7)
+    </p>
+    
+    <h1>Details</h1>
+    
+    <h2>Description</h2>
+    
+    <p>
+    Wireshark {{ fixed_version }} fixes the following vulnerability:
+    </p>
+    
+    <p>
+    <ul>
+    
+    <li>
+        The Lucent/Ascend file parser was susceptible to an infinite loop.
+        <!-- Fixed in trunk: r37625 -->
+        <!-- Fixed in trunk-1.6: r????? -->
+        <!-- Fixed in trunk-1.4: r????? -->
+        <!-- Fixed in trunk-1.2: r37809 -->
+        </br>
+        Versions affected: 1.2.0 to 1.2.17, 1.4.0 to 1.4.7, and 1.6.0.</br>
+        <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-2597">CVE-2011-2597</a>
+    
+    </ul>
+    </p>
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark crash by injecting a series of malformed
+    packets onto the wire or by convincing someone to read a malformed packet trace
+    file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark {{ fixed_version }} or later.
+    It is not possible to work around this bug.
+    </p>

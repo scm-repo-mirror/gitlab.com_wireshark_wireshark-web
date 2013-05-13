@@ -1,51 +1,51 @@
 file_date: March 6, 2013
 fixed_version: 1.8.6, 1.6.14
-body: 
-<h1>Summary</h1>
-
-<p>
-<b>Name:</b> FCSP dissector infinite loop
-</p>
-<p>
-<b>Docid:</b> {{ document_id }}
-</p>
-<p>
-<b>Date:</b> {{ file_date }}
-</p>
-<p>
-<b>Versions affected:</b> 1.8.0 to 1.8.5, 1.6.0 to 1.6.13
-</p>
-<p>
-<b>Fixed in:</b> {{ fixed_version }}
-</p>
-<p>
-<b>References:</b>
-<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8359">Wireshark bug 8359</a>
-<br/>
-<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-2485">CVE-2013-2485</a>
-</p>
-
-<h1>Details</h1>
-
-<h2>Description</h2>
-
-<p>
-The FCSP dissector could go into an infinite loop. Discovered by Moshe Kaplan.
-<!-- Fixed in trunk: r47775 -->
-<!-- Fixed in trunk-1.8: r48101 -->
-<!-- Fixed in trunk-1.6: r48102 -->
-</p>
-
-<h2>Impact</h2>
-
-<p>
-It may be possible to make Wireshark consume excessive CPU resources by
-injecting a malformed packet onto the wire or by convincing someone to read a
-malformed packet trace file.
-</p>
-
-<h2>Resolution</h2>
-
-<p>
-Upgrade to Wireshark {{ fixed_version }} or later.
-</p>
+body: | 
+    <h1>Summary</h1>
+    
+    <p>
+    <b>Name:</b> FCSP dissector infinite loop
+    </p>
+    <p>
+    <b>Docid:</b> {{ document_id }}
+    </p>
+    <p>
+    <b>Date:</b> {{ file_date }}
+    </p>
+    <p>
+    <b>Versions affected:</b> 1.8.0 to 1.8.5, 1.6.0 to 1.6.13
+    </p>
+    <p>
+    <b>Fixed in:</b> {{ fixed_version }}
+    </p>
+    <p>
+    <b>References:</b>
+    <a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8359">Wireshark bug 8359</a>
+    <br/>
+    <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-2485">CVE-2013-2485</a>
+    </p>
+    
+    <h1>Details</h1>
+    
+    <h2>Description</h2>
+    
+    <p>
+    The FCSP dissector could go into an infinite loop. Discovered by Moshe Kaplan.
+    <!-- Fixed in trunk: r47775 -->
+    <!-- Fixed in trunk-1.8: r48101 -->
+    <!-- Fixed in trunk-1.6: r48102 -->
+    </p>
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark consume excessive CPU resources by
+    injecting a malformed packet onto the wire or by convincing someone to read a
+    malformed packet trace file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark {{ fixed_version }} or later.
+    </p>

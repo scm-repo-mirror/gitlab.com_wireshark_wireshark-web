@@ -1,73 +1,73 @@
 file_date: December 17, 2009
 fixed_version: 1.2.5
-body: 
-<h1>Summary</h1>
-
-<p>
-<b>Name:</b> Multiple vulnerabilities in Wireshark<super>&#174;</super> version
-<wireshark:startver /> to <wireshark:endver />
-</p>
-<p>
-<b>Docid:</b> {{ document_id }}
-</p>
-<p>
-<b>Date:</b> {{ file_date }}
-</p>
-<p>
-<b>Versions affected:</b> <wireshark:startver /> up to and including
-<wireshark:endver />
-</p>
-
-<h1>Details</h1>
-
-<h2>Description</h2>
-
-<p>
-Wireshark {{ fixed_version }} fixes the following vulnerabilities:
-</p>
-
-<ul>
-
-<li>
-  The Daintree SNA file parser could overflow a buffer.
-  <!-- Fixed in trunk: r31172, r31173 -->
-  <!-- Fixed in trunk-1.2: r31211 -->
-  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4294">Bug
-  4294</a>)<br>
-  Versions affected: 1.2.0 to 1.2.4
-  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-4376">CVE-2009-4376</a>
-
-<li>
-  The SMB and SMB2 dissectors could crash.
-  <!-- Fixed in trunk: r31187 -->
-  <!-- Fixed in trunk-1.2: r31211 -->
-  <!-- Fixed in trunk-1.0: pending -->
-  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4301">Bug
-  4301</a>)<br>
-  Versions affected: 0.9.0 to 1.2.4
-  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-4377">CVE-2009-4377</a>
-
-<li>
-  The IPMI dissector could crash on Windows.
-  <!-- Fixed in trunk: r31187 -->
-  <!-- Fixed in trunk-1.2: r31211 -->
-  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4319">Bug
-  4319</a>)<br>
-  Versions affected: 1.2.0 to 1.2.4
-  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-4378">CVE-2009-4378</a>
-
-</ul>
-
-<h2>Impact</h2>
-
-<p>
-It may be possible to make Wireshark crash remotely or by convincing
-someone to read a malformed packet trace file.
-</p>
-
-<h2>Resolution</h2>
-
-<p>
-Upgrade to Wireshark {{ fixed_version }} or later. Due to the nature of the
-Daintree SNA vulnerability, there is no workaround.
-</p>
+body: | 
+    <h1>Summary</h1>
+    
+    <p>
+    <b>Name:</b> Multiple vulnerabilities in Wireshark<super>&#174;</super> version
+    <wireshark:startver /> to <wireshark:endver />
+    </p>
+    <p>
+    <b>Docid:</b> {{ document_id }}
+    </p>
+    <p>
+    <b>Date:</b> {{ file_date }}
+    </p>
+    <p>
+    <b>Versions affected:</b> <wireshark:startver /> up to and including
+    <wireshark:endver />
+    </p>
+    
+    <h1>Details</h1>
+    
+    <h2>Description</h2>
+    
+    <p>
+    Wireshark {{ fixed_version }} fixes the following vulnerabilities:
+    </p>
+    
+    <ul>
+    
+    <li>
+      The Daintree SNA file parser could overflow a buffer.
+      <!-- Fixed in trunk: r31172, r31173 -->
+      <!-- Fixed in trunk-1.2: r31211 -->
+      (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4294">Bug
+      4294</a>)<br>
+      Versions affected: 1.2.0 to 1.2.4
+      <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-4376">CVE-2009-4376</a>
+    
+    <li>
+      The SMB and SMB2 dissectors could crash.
+      <!-- Fixed in trunk: r31187 -->
+      <!-- Fixed in trunk-1.2: r31211 -->
+      <!-- Fixed in trunk-1.0: pending -->
+      (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4301">Bug
+      4301</a>)<br>
+      Versions affected: 0.9.0 to 1.2.4
+      <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-4377">CVE-2009-4377</a>
+    
+    <li>
+      The IPMI dissector could crash on Windows.
+      <!-- Fixed in trunk: r31187 -->
+      <!-- Fixed in trunk-1.2: r31211 -->
+      (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4319">Bug
+      4319</a>)<br>
+      Versions affected: 1.2.0 to 1.2.4
+      <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-4378">CVE-2009-4378</a>
+    
+    </ul>
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark crash remotely or by convincing
+    someone to read a malformed packet trace file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark {{ fixed_version }} or later. Due to the nature of the
+    Daintree SNA vulnerability, there is no workaround.
+    </p>

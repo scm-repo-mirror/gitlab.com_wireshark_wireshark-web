@@ -1,50 +1,50 @@
 file_date: March 6, 2013
 fixed_version: 1.8.6
-body: 
-<h1>Summary</h1>
-
-<p>
-<b>Name:</b> TCP dissector crash
-</p>
-<p>
-<b>Docid:</b> {{ document_id }}
-</p>
-<p>
-<b>Date:</b> {{ file_date }}
-</p>
-<p>
-<b>Versions affected:</b> 1.8.0 to 1.8.5
-</p>
-<p>
-<b>Fixed in:</b> {{ fixed_version }}
-</p>
-<p>
-<b>References:</b>
-<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8274">Wireshark bug 8274</a>
-<br/>
-<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-2475">CVE-2013-2475</a>
-</p>
-
-<h1>Details</h1>
-
-<h2>Description</h2>
-
-<p>
-The TCP dissector could crash
-<!-- Fixed in trunk: r42798 -->
-<!-- Fixed in trunk-1.8: r43185 -->
-</p>
-
-<h2>Impact</h2>
-
-<p>
-It may be possible to make Wireshark crash by
-injecting a malformed packet onto the wire or by convincing someone to read a
-malformed packet trace file.
-</p>
-
-<h2>Resolution</h2>
-
-<p>
-Upgrade to Wireshark {{ fixed_version }} or later.
-</p>
+body: | 
+    <h1>Summary</h1>
+    
+    <p>
+    <b>Name:</b> TCP dissector crash
+    </p>
+    <p>
+    <b>Docid:</b> {{ document_id }}
+    </p>
+    <p>
+    <b>Date:</b> {{ file_date }}
+    </p>
+    <p>
+    <b>Versions affected:</b> 1.8.0 to 1.8.5
+    </p>
+    <p>
+    <b>Fixed in:</b> {{ fixed_version }}
+    </p>
+    <p>
+    <b>References:</b>
+    <a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8274">Wireshark bug 8274</a>
+    <br/>
+    <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-2475">CVE-2013-2475</a>
+    </p>
+    
+    <h1>Details</h1>
+    
+    <h2>Description</h2>
+    
+    <p>
+    The TCP dissector could crash
+    <!-- Fixed in trunk: r42798 -->
+    <!-- Fixed in trunk-1.8: r43185 -->
+    </p>
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark crash by
+    injecting a malformed packet onto the wire or by convincing someone to read a
+    malformed packet trace file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark {{ fixed_version }} or later.
+    </p>

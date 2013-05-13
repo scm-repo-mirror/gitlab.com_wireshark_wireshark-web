@@ -1,112 +1,112 @@
 file_date: June 9, 2010
 fixed_version: 1.0.14
-body: 
-<h1>Summary</h1>
-
-<p>
-<b>Name:</b> Multiple vulnerabilities in Wireshark<super>&#174;</super> version
-<wireshark:startver /> to <wireshark:endver />
-</p>
-<p>
-<b>Docid:</b> {{ document_id }}
-</p>
-<p>
-<b>Date:</b> {{ file_date }}
-</p>
-<p>
-<b>Versions affected:</b> <wireshark:startver /> up to and including
-<wireshark:endver />
-</p>
-<p>
-<b>Related:</b> <a href="wnpa-sec-2010-06.html">wnpa-sec-2010-06</a> (Multiple in Wireshark<super>&#174;</super> version 1.2.0 to 1.2.8 )
-</p>
-
-<h1>Details</h1>
-
-<h2>Description</h2>
-
-<p>
-Wireshark {{ fixed_version }} fixes the following vulnerabilities:
-</p>
-
-<p>
-<ul>
-
-<li>
-  The SMB dissector could dereference a NULL pointer.
-  <!-- Fixed in trunk: r32650 -->
-  <!-- Fixed in trunk-1.2: r33142 -->
-  <!-- Fixed in trunk-1.0: r33145 -->
-  (<a href=="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4734">Bug
-  4734</a>)
-  <br>
-  Versions affected: 0.99.6 to 1.0.13, 1.2.0 to 1.2.8
-  <br>
-  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-2283">CVE-2010-2283</a>
-
-<li>
-  J. Oquendo discovered that the ASN.1 BER dissector could overrun the stack.
-  <!-- Fixed in trunk: r32922, r33046 -->
-  <!-- Fixed in trunk-1.2: r33122 -->
-  <!-- Fixed in trunk-1.0: r33146 -->
-  <!-- (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=????">Bug
-  ????</a>) -->
-  <br>
-  Versions affected: 0.10.13 to 1.0.13, 1.2.0 to 1.2.8
-  <br>
-  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-2284">CVE-2010-2284</a>
-
-<li>
-  The SMB PIPE dissector could dereference a NULL pointer on some platforms.
-  <!-- Fixed in trunk: r32848 -->
-  <!-- Fixed in trunk-1.2: r33120 -->
-  <!-- Fixed in trunk-1.0: r33143 -->
-  <!-- (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=????">Bug
-  ????</a>) -->
-  <br>
-  Versions affected: 0.8.20 to 1.0.13, 1.2.0 to 1.2.8
-  <br>
-  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-2285">CVE-2010-2285</a>
-
-<li>
-  The SigComp Universal Decompressor Virtual Machine could go into an infinite loop.
-  <!-- Fixed in trunk: r33061, r33065 -->
-  <!-- Fixed in trunk-1.2: r33131 -->
-  <!-- Fixed in trunk-1.0: r33147 -->
-  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4826">Bug
-  4826</a>)
-  <br>
-  Versions affected: 0.10.7 to 1.0.13, 1.2.0 to 1.2.8
-  <br>
-  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-2286">CVE-2010-2286</a>
-
-<li>
-  The SigComp Universal Decompressor Virtual Machine could overrun a buffer.
-  <!-- Fixed in trunk: r33087, r33090 -->
-  <!-- Fixed in trunk-1.2: r33134 -->
-  <!-- Fixed in trunk-1.0: r33149 -->
-  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4837">Bug
-  4837</a>)
-  <br>
-  Versions affected: 0.10.8 to 1.0.13, 1.2.0 to 1.2.8
-  <br>
-  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-2287">CVE-2010-2287</a>
-
-</ul>
-</p>
-
-<h2>Impact</h2>
-
-<p>
-It may be possible to make Wireshark crash, hang, or execute code by injecting a
-series of malformed packets onto the wire or by convincing someone to read a
-malformed packet trace file.
-</p>
-
-<h2>Resolution</h2>
-
-<p>
-Upgrade to Wireshark {{ fixed_version }} or later.
-Due to the nature of these bugs we do not recommend trying to work around the
-problem by disabling dissectors.
-</p>
+body: | 
+    <h1>Summary</h1>
+    
+    <p>
+    <b>Name:</b> Multiple vulnerabilities in Wireshark<super>&#174;</super> version
+    <wireshark:startver /> to <wireshark:endver />
+    </p>
+    <p>
+    <b>Docid:</b> {{ document_id }}
+    </p>
+    <p>
+    <b>Date:</b> {{ file_date }}
+    </p>
+    <p>
+    <b>Versions affected:</b> <wireshark:startver /> up to and including
+    <wireshark:endver />
+    </p>
+    <p>
+    <b>Related:</b> <a href="wnpa-sec-2010-06.html">wnpa-sec-2010-06</a> (Multiple in Wireshark<super>&#174;</super> version 1.2.0 to 1.2.8 )
+    </p>
+    
+    <h1>Details</h1>
+    
+    <h2>Description</h2>
+    
+    <p>
+    Wireshark {{ fixed_version }} fixes the following vulnerabilities:
+    </p>
+    
+    <p>
+    <ul>
+    
+    <li>
+      The SMB dissector could dereference a NULL pointer.
+      <!-- Fixed in trunk: r32650 -->
+      <!-- Fixed in trunk-1.2: r33142 -->
+      <!-- Fixed in trunk-1.0: r33145 -->
+      (<a href=="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4734">Bug
+      4734</a>)
+      <br>
+      Versions affected: 0.99.6 to 1.0.13, 1.2.0 to 1.2.8
+      <br>
+      <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-2283">CVE-2010-2283</a>
+    
+    <li>
+      J. Oquendo discovered that the ASN.1 BER dissector could overrun the stack.
+      <!-- Fixed in trunk: r32922, r33046 -->
+      <!-- Fixed in trunk-1.2: r33122 -->
+      <!-- Fixed in trunk-1.0: r33146 -->
+      <!-- (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=????">Bug
+      ????</a>) -->
+      <br>
+      Versions affected: 0.10.13 to 1.0.13, 1.2.0 to 1.2.8
+      <br>
+      <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-2284">CVE-2010-2284</a>
+    
+    <li>
+      The SMB PIPE dissector could dereference a NULL pointer on some platforms.
+      <!-- Fixed in trunk: r32848 -->
+      <!-- Fixed in trunk-1.2: r33120 -->
+      <!-- Fixed in trunk-1.0: r33143 -->
+      <!-- (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=????">Bug
+      ????</a>) -->
+      <br>
+      Versions affected: 0.8.20 to 1.0.13, 1.2.0 to 1.2.8
+      <br>
+      <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-2285">CVE-2010-2285</a>
+    
+    <li>
+      The SigComp Universal Decompressor Virtual Machine could go into an infinite loop.
+      <!-- Fixed in trunk: r33061, r33065 -->
+      <!-- Fixed in trunk-1.2: r33131 -->
+      <!-- Fixed in trunk-1.0: r33147 -->
+      (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4826">Bug
+      4826</a>)
+      <br>
+      Versions affected: 0.10.7 to 1.0.13, 1.2.0 to 1.2.8
+      <br>
+      <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-2286">CVE-2010-2286</a>
+    
+    <li>
+      The SigComp Universal Decompressor Virtual Machine could overrun a buffer.
+      <!-- Fixed in trunk: r33087, r33090 -->
+      <!-- Fixed in trunk-1.2: r33134 -->
+      <!-- Fixed in trunk-1.0: r33149 -->
+      (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4837">Bug
+      4837</a>)
+      <br>
+      Versions affected: 0.10.8 to 1.0.13, 1.2.0 to 1.2.8
+      <br>
+      <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-2287">CVE-2010-2287</a>
+    
+    </ul>
+    </p>
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark crash, hang, or execute code by injecting a
+    series of malformed packets onto the wire or by convincing someone to read a
+    malformed packet trace file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark {{ fixed_version }} or later.
+    Due to the nature of these bugs we do not recommend trying to work around the
+    problem by disabling dissectors.
+    </p>

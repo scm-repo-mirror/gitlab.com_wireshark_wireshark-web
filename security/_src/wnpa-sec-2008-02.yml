@@ -1,101 +1,101 @@
 file_date: March 31, 2008
 fixed_version: 1.0.0
-body: 
-<h1>Summary</h1>
-
-<p>
-<b>Name:</b> Multiple problems in Wireshark<super>&#174;</super> versions 0.99.2 to 0.99.8
-</p>
-<p>
-<b>Docid:</b> {{ document_id }}
-</p>
-<p>
-<b>Date:</b> {{ file_date }}
-</p>
-<p>
-<b>Versions affected:</b> 0.99.2 up to and including 0.99.8
-</p>
-<p>
-<b>Fixed in:</b> {{ fixed_version }}
-</p>
-
-<h1>Details</h1>
-
-<h2>Description</h2>
-
-<p>
-Wireshark 1.0.0 fixes the following vulnerabilities:
-</p>
-
-<ul>
-
-<li>
-  The X.509sat dissector could crash.
-  <!-- Fixed in r24543 -->
-  (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2329" name="2329">)
-  <br />
-  Versions affected: 0.99.5 to 0.99.8
-  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????">CVE-2008-????</ulink> -->
-
-<li>
-  The Roofnet dissector could crash on Windows, Solaris, and
-  other platforms.
-  <!-- Fixed in r24555 -->
-  (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2331" name="2331">)
-  <br />
-  Versions affected: 0.99.5 to 0.99.8
-  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????">CVE-2008-????</ulink> -->
-
-<li>
-  The LDAP dissector could crash on Windows and other platforms.
-  <!-- Fixed in 24660 -->
-  (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1613" name="1613">)
-  <br />
-  Versions affected: 0.99.2 to 0.99.8
-  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????">CVE-2008-????</ulink> -->
-
-<li>
-  The SCCP dissector could crash while using the "decode as" feature.
-  <!-- Fixed in 24740 -->
-  (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2392" name="2392">)
-  <br />
-  Versions affected: 0.99.6 to 0.99.8
-  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????">CVE-2008-????</ulink> -->
-
-</ul>
-
-<h2>Impact</h2>
-
-<p>
-It may be possible to make Wireshark crashby injecting a purposefully malformed
-packet onto the wire or by convincing someone to read a malformed packet trace
-file.
-</p>
-
-<h2>Resolution</h2>
-
-<p>
-Upgrade to Wireshark 1.0.0 or later.
-</p>
-
-<p>
-If are running Wireshark 0.99.8 or earlier and
-cannot upgrade, you can work around each of the problems listed above
-by doing the following:
-</p>
-
-<ul class="item_list">
-
-  <li>Disable the LDAP, Roofnet, and X.509sat dissectors:
-
+body: | 
+    <h1>Summary</h1>
+    
+    <p>
+    <b>Name:</b> Multiple problems in Wireshark<super>&#174;</super> versions 0.99.2 to 0.99.8
+    </p>
+    <p>
+    <b>Docid:</b> {{ document_id }}
+    </p>
+    <p>
+    <b>Date:</b> {{ file_date }}
+    </p>
+    <p>
+    <b>Versions affected:</b> 0.99.2 up to and including 0.99.8
+    </p>
+    <p>
+    <b>Fixed in:</b> {{ fixed_version }}
+    </p>
+    
+    <h1>Details</h1>
+    
+    <h2>Description</h2>
+    
+    <p>
+    Wireshark 1.0.0 fixes the following vulnerabilities:
+    </p>
+    
     <ul>
-
-      <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
-
-      <li>Make sure "LDAP," "Roofnet," and "X509SAT" are un-checked.
-
-      <li>Click "Save", then click "OK".
-
+    
+    <li>
+      The X.509sat dissector could crash.
+      <!-- Fixed in r24543 -->
+      (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2329" name="2329">)
+      <br />
+      Versions affected: 0.99.5 to 0.99.8
+      <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????">CVE-2008-????</ulink> -->
+    
+    <li>
+      The Roofnet dissector could crash on Windows, Solaris, and
+      other platforms.
+      <!-- Fixed in r24555 -->
+      (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2331" name="2331">)
+      <br />
+      Versions affected: 0.99.5 to 0.99.8
+      <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????">CVE-2008-????</ulink> -->
+    
+    <li>
+      The LDAP dissector could crash on Windows and other platforms.
+      <!-- Fixed in 24660 -->
+      (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1613" name="1613">)
+      <br />
+      Versions affected: 0.99.2 to 0.99.8
+      <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????">CVE-2008-????</ulink> -->
+    
+    <li>
+      The SCCP dissector could crash while using the "decode as" feature.
+      <!-- Fixed in 24740 -->
+      (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2392" name="2392">)
+      <br />
+      Versions affected: 0.99.6 to 0.99.8
+      <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????">CVE-2008-????</ulink> -->
+    
     </ul>
-
-</ul>
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark crashby injecting a purposefully malformed
+    packet onto the wire or by convincing someone to read a malformed packet trace
+    file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark 1.0.0 or later.
+    </p>
+    
+    <p>
+    If are running Wireshark 0.99.8 or earlier and
+    cannot upgrade, you can work around each of the problems listed above
+    by doing the following:
+    </p>
+    
+    <ul class="item_list">
+    
+      <li>Disable the LDAP, Roofnet, and X.509sat dissectors:
+    
+        <ul>
+    
+          <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
+    
+          <li>Make sure "LDAP," "Roofnet," and "X509SAT" are un-checked.
+    
+          <li>Click "Save", then click "OK".
+    
+        </ul>
+    
+    </ul>
