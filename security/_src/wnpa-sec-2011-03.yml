@@ -1,16 +1,6 @@
-#include "pageparts.wml"
-<define-tag wireshark:docid><subst-in-string <__file__> ".wml">
-<set-var fileinfo=<get-file-properties <__file__>>>
 
 date: March 1, 2011
-<define-tag wireshark:startver>1.2.0
-<define-tag wireshark:endver>1.2.14
 fixed_version: nbody: 1.2.15
-
-<wireshark:page-header page-title="<wireshark:docid />">
-<wireshark:top-navbar>
-
-<wireshark:left-column>
 
 body: 
 
@@ -46,7 +36,6 @@ Wireshark <wireshark:fixver /> fixes the following vulnerabilities:
 <p>
 <ul>
 
-
 <li>
   Huzaifa Sidhpurwala of the Red Hat Security Response Team discovered
   that Wireshark could free an uninitialized pointer while reading a
@@ -61,7 +50,6 @@ Wireshark <wireshark:fixver /> fixes the following vulnerabilities:
 
   <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-0538">CVE-2011-0538</a>
   </br>
-
 
 <li>
   Huzaifa Sidhpurwala of the Red Hat Security Response Team discovered
@@ -78,7 +66,6 @@ Wireshark <wireshark:fixver /> fixes the following vulnerabilities:
   <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-????">CVE-2011-????</a>
   </br>
   -->
-
 
 <li>
   Wireshark could overflow a buffer while reading a Nokia DCT3
@@ -110,7 +97,6 @@ Wireshark <wireshark:fixver /> fixes the following vulnerabilities:
   </br>
   -->
 
-
 <li>
   Xiaopeng Zhang of Fortinet's Fortiguard Labs discovered that large
   LDAP Filter strings can consume excessive amounts of memory.
@@ -126,7 +112,6 @@ Wireshark <wireshark:fixver /> fixes the following vulnerabilities:
   <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-????">CVE-2011-????</a>
   </br>
   -->
-
 
 </ul>
 </p>
