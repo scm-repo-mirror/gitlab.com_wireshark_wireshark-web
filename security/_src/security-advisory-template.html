@@ -14,6 +14,27 @@ ${variable_definitions}
     <div class="ws-well">
       <div class="ws-well-heading">{{ document_id }} · {{ name }}</div>
 
+<h1>Summary</h1>
+
+    <p>
+    <strong>Name:</strong> {{ name }}
+    </p>
+    <p>
+    <strong>Docid:</strong> {{ document_id }}
+    </p>
+    <p>
+    <strong>Date:</strong> {{ file_date }}
+    </p>
+    <p>
+    <strong>Affected versions:</strong> {{ start_version }} up to and including
+    {{ end_version }}
+    </p>
+    <p>
+    <strong>Fixed versions:</strong> {{ fixed_version }}
+    </p>
+
+
+<h1>Details</h1>
 ${body}
 
   </div>{# ws-well #}
