@@ -1,0 +1,128 @@
+{% extends 'layout.html' %}
+
+{# $Id$
+#}
+
+
+{% block title %}${headline}{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">${headline}</div>
+
+<h1>{{ ${timestamp}|date('%B %-d, %Y') }}</h1>
+
+<h1>Summary</h1>
+
+<p>
+<strong>Name:</strong> {{ name }}
+{{ start_version }}
+</p>
+<p>
+<strong>Docid:</strong> {{ document_id }}
+</p>
+<p>
+<strong>Date:</strong> {{ file_date }}
+</p>
+<p>
+<strong>Versions affected:</strong> {{ start_version }} up to and including
+{{ end_version }}
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+Wireshark {{ fixed_version }} fixes the following vulnerabilities:
+</p>
+
+<ul>
+
+<li>
+  The GSM A RR dissector could crash.
+  <!-- Fixed in trunk: r29403 -->
+  <!-- Fixed in trunk-1.2: r29099 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=3893">Bug
+  3893</a>)<br>
+  Versions affected: 1.2.0 to 1.2.1
+  <!--
+    <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-????">CVE-2009-????</ulink>
+  -->
+
+<li>
+  The OpcUa dissector could use excessive CPU and memory.
+  <!-- Fixed in trunk: r29813 -->
+  <!-- Fixed in trunk-1.2: r29826 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=3986">Bug
+  3986</a>)<br>
+  Versions affected: 0.99.6 to 1.0.8, 1.2.0 to 1.2.1
+  <!--
+    <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-????">CVE-2009-????</ulink>
+  -->
+
+<li>
+  The TLS dissector could crash on some platforms.
+  <!-- Fixed in trunk: r29906 -->
+  <!-- Fixed in trunk-1.2: r29907 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4008">Bug
+  4008</a>)<br>
+  Versions affected: 1.2.0 to 1.2.1
+  <!--
+    <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-????">CVE-2009-????</ulink>
+  -->
+
+
+</ul>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash remotely or by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark {{ fixed_version }} or later.
+</p>
+
+<p>
+If are running Wireshark {{ end_version }} or earlier (including Ethereal)
+and cannot upgrade, you can work around each of the problems listed above by
+doing the following:
+</p>
+
+<ul class="item_list">
+
+  <li>Disable the affected dissectors:
+
+    <ul>
+
+      <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+
+      <li>Make sure "GSM CCCH", "OpcUa", and "SSL" are all un-checked.
+
+      <li>Click "Save", then click "OK".
+
+    </ul>
+
+</ul>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

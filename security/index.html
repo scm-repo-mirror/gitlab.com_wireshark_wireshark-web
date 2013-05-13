@@ -1,5 +1,5 @@
 {% extends 'layout.html' %}
-{% import 'news_list.html' as news_list %}
+{% import 'security_advisory_list.html' as security_advisory_list %}
 
 {# $Id$
 #}
@@ -18,13 +18,24 @@
   are running a vulnerable version of Wireshark you should consider upgrading.
   </p>
 
-  <ul class="item-list">
 
-<include command="./list-advisories">
+{% for section in security_advisory_list.security_advisories %}
 
-  </ul>
+<h1>{{ section.year }}</h1>
 
-  <h1>Reporting Security Problems</h1>
+{% for advisory in section.advisories %}
+<div class="security-advisory-entry">
+  <a href="{{ advisory.document_id }}.html">{{ advisory.document_id }}</a>.
+  {{ advisory.name }}.
+  Fixed in {{ advisory.fixed_version }}.
+</div>
+{% endfor %} {# advisory #}
+{% endfor %} {# section #}
+
+  </div>{# ws-well #}
+
+  <div class="ws-well">
+    <div class="ws-well-heading">Reporting Security Problems</div>
 
   <p>
   If you've found a security problem with Wireshark we want to hear

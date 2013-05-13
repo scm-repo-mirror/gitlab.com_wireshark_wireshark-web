@@ -1,0 +1,105 @@
+{% extends 'layout.html' %}
+
+{# $Id$
+#}
+
+
+{% block title %}${headline}{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">${headline}</div>
+
+<h1>{{ ${timestamp}|date('%B %-d, %Y') }}</h1>
+
+<h1>Summary</h1>
+
+<p>
+<strong>Name:</strong> {{ name }}
+{{ start_version }}
+</p>
+<p>
+<strong>Docid:</strong> {{ document_id }}
+</p>
+<p>
+<strong>Date:</strong> {{ file_date }}
+</p>
+<p>
+<strong>Versions affected:</strong> {{ start_version }} up to and including
+{{ end_version }}
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+Wireshark {{ fixed_version }} fixes the following vulnerabilities:
+</p>
+
+<ul>
+
+<li>
+  Babi discovered several buffer overflows in the LWRES dissector.
+  <!-- Fixed in trunk: r31524 -->
+  <!-- Fixed in trunk-1.2: r31596 -->
+  <!-- Fixed in trunk-1.0: r31671 -->
+  <br>
+  Versions affected: 0.9.15 to 1.0.10, 1.2.0 to 1.2.5
+  <!--
+  <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-????">CVE-2009-????</ulink>
+  -->
+
+</ul>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash remotely or by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark {{ fixed_version }} or later.
+</p>
+
+<p>
+If are running Wireshark {{ end_version }} or earlier (including Ethereal)
+and cannot upgrade, you can work around each of the problems listed above by
+doing the following:
+</p>
+
+<ul class="item_list">
+
+  <li>Disable the LWRES dissector:
+
+    <ul>
+
+      <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+
+      <li>Make sure "LWRES" is un-checked.
+
+      <li>Click "Save", then click "OK".
+
+    </ul>
+
+</ul>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

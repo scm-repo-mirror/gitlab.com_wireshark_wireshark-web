@@ -1,0 +1,77 @@
+{% extends 'layout.html' %}
+
+{# $Id$
+#}
+
+
+{% block title %}${headline}{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">${headline}</div>
+
+<h1>{{ ${timestamp}|date('%B %-d, %Y') }}</h1>
+
+<h1>Summary</h1>
+
+<p>
+<strong>Name:</strong> {{ name }}
+</p>
+<p>
+<strong>Docid:</strong> {{ document_id }}
+</p>
+<p>
+<strong>Date:</strong> {{ file_date }}
+</p>
+<p>
+<strong>Versions affected:</strong> 1.8.0 to 1.8.3
+</p>
+<p>
+<strong>Fixed in:</strong> {{ fixed_version }}
+</p>
+<p>
+<strong>References:</strong>
+<!--<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-X">CVE-2012-X</a>-->
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+Wireshark could leak potentially sensitive host name resolution
+information when working with multiple pcap-ng files. Discovered by
+Laura Chappell.
+<!-- Fixed in trunk: r45511, r45674, r46238 -->
+<!-- Fixed in trunk-1.8: r46211, r46241 -->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+Pcap-ng files created with Wireshark could contain sensitive host name
+information.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark {{ fixed_version }} or later.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

@@ -1,68 +1,31 @@
-#include "pageparts.wml"
-<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
-<set-var fileinfo=<get-file-properties <__file__>>>
+{% extends 'layout.html' %}
 
-<define-tag wireshark:filedate>, 2013</define-tag>
-<define-tag wireshark:fixver>1.8.X, 1.6.X</define-tag>
+{# $Id$
+#}
 
-<wireshark:page-header page-title="<wireshark:docid />">
-<wireshark:top-navbar>
 
-<wireshark:left-column>
+{% block title %}${headline}{% endblock %}
 
-<wireshark:right-column-start>
+{% block content %}
 
-<h1>Summary</h1>
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">${headline}</div>
 
-<p>
-<b>Name:</b> XXXX
-</p>
-<p>
-<b>Docid:</b> <wireshark:docid />
-</p>
-<p>
-<b>Date:</b> <wireshark:filedate />
-</p>
-<p>
-<b>Versions affected:</b> 1.8.0 to 1.8.X, 1.6.0 to 1.6.X
-</p>
-<p>
-<b>Fixed in:</b> <wireshark:fixver />
-</p>
-<p>
-<b>References:</b>
-<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=X">Wireshark bug X</a>
-<!--
-<br/>
-<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=GENERIC-MAP-NOMATCH">GENERIC-MAP-NOMATCH</a>
--->
-</p>
+<h1>{{ ${timestamp}|date('%B %-d, %Y') }}</h1>
 
-<h1>Details</h1>
+${body}
 
-<h2>Description</h2>
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
 
-<p>
-XXXXX
-<!-- Fixed in trunk: rXXXXX -->
-<!-- Fixed in trunk-1.8: rXXXXX -->
-<!-- Fixed in trunk-1.6: rXXXXX -->
-</p>
+  <div class="col col-lg-4">
 
-<h2>Impact</h2>
+    {% include 'enhancements.html' %}
 
-<p>
-It may be possible to make Wireshark consume excessive CPU resources by
-injecting a malformed packet onto the wire or by convincing someone to read a
-malformed packet trace file.
-</p>
+  </div>
 
-<h2>Resolution</h2>
+</div>
 
-<p>
-Upgrade to Wireshark <wireshark:fixver /> or later.
-</p>
-
-<wireshark:right-column-end>
-
-<wireshark:page-footer>
+{% endblock content %}

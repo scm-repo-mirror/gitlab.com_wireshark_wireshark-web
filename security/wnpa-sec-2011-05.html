@@ -1,0 +1,116 @@
+{% extends 'layout.html' %}
+
+{# $Id$
+#}
+
+
+{% block title %}${headline}{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">${headline}</div>
+
+<h1>{{ ${timestamp}|date('%B %-d, %Y') }}</h1>
+
+<h1>Summary</h1>
+
+<p>
+<strong>Name:</strong> {{ name }}
+{{ start_version }}
+</p>
+<p>
+<strong>Docid:</strong> {{ document_id }}
+</p>
+<p>
+<strong>Date:</strong> {{ file_date }}
+</p>
+<p>
+<strong>Versions affected:</strong> {{ start_version }} up to and including
+{{ end_version }}
+</p>
+<p>
+<strong>Related:</strong> <a href="wnpa-sec-2011-06.html">wnpa-sec-2011-06</a>
+(DECT, NFS, and X.509if vulnerabilities in Wireshark<super>&#174;</super> version 1.4.0 to 1.4.4 )
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+Wireshark {{ fixed_version }} fixes the following vulnerability:
+</p>
+
+<p>
+<ul>
+
+<li>
+    The X.509if dissector could crash.
+    <!-- Fixed in trunk: r36608 -->
+    <!-- Fixed in trunk-1.4: r36611 -->
+    <!-- Fixed in trunk-1.2: r36612 -->
+    (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=5754">Bug
+    5754</a>,
+    <a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=5793">Bug
+    5793</a>)
+    </br>
+    Versions affected: 1.2.0 to 1.2.15 and 1.4.0 to 1.4.4.
+    <!--
+    <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-????">CVE-2010-????</a>
+    -->
+
+</ul>
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash by injecting a series of malformed
+packets onto the wire or by convincing someone to read a malformed packet trace
+file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark {{ fixed_version }} or later.
+</p>
+
+<p>
+If are running Wireshark {{ end_version }} or earlier (including Ethereal)
+and cannot upgrade, you can work around each of the problems listed above by
+doing the following:
+</p>
+
+<ul class="item_list">
+
+  <li>Disable the X.509if dissector:
+
+    <ul>
+
+      <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+
+      <li>Make sure "X.509if" is un-checked.
+
+      <li>Click "Save", then click "OK".
+
+    </ul>
+
+</ul>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}
