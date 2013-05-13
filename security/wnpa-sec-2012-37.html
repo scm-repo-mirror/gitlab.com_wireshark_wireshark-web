@@ -3,17 +3,16 @@
 {# $Id$
 #}
 
+${variable_definitions}
 
-{% block title %}${headline}{% endblock %}
+{% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
 
 {% block content %}
 
 <div class="row">
   <div class="col col-lg-8">
     <div class="ws-well">
-      <div class="ws-well-heading">${headline}</div>
-
-<h1>{{ ${timestamp}|date('%B %-d, %Y') }}</h1>
+      <div class="ws-well-heading">{{ document_id }} &#183; {{ name }}</div>
 
 <h1>Summary</h1>
 
