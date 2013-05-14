@@ -28,7 +28,7 @@ adv_keys = [
     'document_id',
     'end_version',
     'file_date',
-    'fixed_version',
+    'fixed_versions',
     'name',
     'start_version',
     ]
@@ -101,7 +101,7 @@ def main():
         'document_id': '%(document_id)s',
         'name': '%(name)s',
         'file_date': '%(file_date)s',
-        'fixed_version': '%(fixed_version)s'
+        'fixed_versions': '%(fixed_versions)s'
       },
 ''' % advisory)
 
