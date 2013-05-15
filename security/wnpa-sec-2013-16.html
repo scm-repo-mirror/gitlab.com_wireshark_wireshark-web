@@ -3,10 +3,12 @@
 {# $Id$
 #}
 
+{%- set affected_versions = '1.8.0 to 1.8.5, 1.6.0 to 1.6.13' -%}
 {%- set document_id = 'wnpa-sec-2013-16' -%}
 {%- set file_date = 'March 6, 2013' -%}
 {%- set fixed_versions = '1.8.6, 1.6.14' -%}
 {%- set name = 'Mount dissector crash' -%}
+{%- set references = '<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8335">Wireshark bug 8335</a> <br/> <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-2481">CVE-2013-2481</a>' -%}
 
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
@@ -20,47 +22,45 @@
 
 <h1>Summary</h1>
 
+{# Required #}
     <p>
     <strong>Name:</strong> {{ name }}
     </p>
+
     <p>
     <strong>Docid:</strong> {{ document_id }}
     </p>
+
     <p>
     <strong>Date:</strong> {{ file_date }}
     </p>
+
     <p>
-    <strong>Affected versions:</strong> {{ start_version }} up to and including
-    {{ end_version }}
+    <strong>Affected versions:</strong>
+    {% if affected_versions %}
+      {{ affected_versions }}
+    {% else %}
+      {{ start_version }} up to and including {{ end_version }}
+    {% endif %}
     </p>
+
     <p>
-    <strong>Fixed versions:</strong> {{ fixed_version }}
+    <strong>Fixed versions:</strong> {{ fixed_versions }}
     </p>
 
+{# Optional #}
 
-<h1>Details</h1>
-<h1>Summary</h1>
+    {% if related %}
+    <p>
+    <strong>Related:</strong> {{ related }}
+    </p>
+    {% endif %}
 
-<p>
-<strong>Name:</strong> {{ name }}
-</p>
-<p>
-<strong>Docid:</strong> {{ document_id }}
-</p>
-<p>
-<strong>Date:</strong> {{ file_date }}
-</p>
-<p>
-</p>
-<p>
-<strong>Fixed in:</strong> {{ fixed_version }}
-</p>
-<p>
-<strong>References:</strong>
-<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8335">Wireshark bug 8335</a>
-<br/>
-<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-2481">CVE-2013-2481</a>
-</p>
+    {% if references %}
+    <p>
+    <strong>References:</strong> {{ references }}
+    </p>
+    {% endif %}
 
 <h1>Details</h1>
 
@@ -84,7 +84,7 @@ malformed packet trace file.
 <h2>Resolution</h2>
 
 <p>
-Upgrade to Wireshark {{ fixed_version }} or later.
+Upgrade to Wireshark {{ fixed_versions }} or later.
 </p>
 
 

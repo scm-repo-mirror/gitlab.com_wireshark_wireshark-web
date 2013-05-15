@@ -3,10 +3,12 @@
 {# $Id$
 #}
 
+{%- set affected_versions = '1.6.0 to 1.6.2' -%}
 {%- set document_id = 'wnpa-sec-2011-17' -%}
 {%- set file_date = 'November 1, 2011' -%}
 {%- set fixed_versions = '1.6.3' -%}
 {%- set name = 'Wireshark CSN.1 dissector vulnerability' -%}
+{%- set references = '<ulink url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=6351">Wireshark bug 6351</ulink> <!-- <br/> <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-3482">CVE-2011-3482</ulink> -->' -%}
 
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
@@ -20,48 +22,45 @@
 
 <h1>Summary</h1>
 
+{# Required #}
     <p>
     <strong>Name:</strong> {{ name }}
     </p>
+
     <p>
     <strong>Docid:</strong> {{ document_id }}
     </p>
+
     <p>
     <strong>Date:</strong> {{ file_date }}
     </p>
+
     <p>
-    <strong>Affected versions:</strong> {{ start_version }} up to and including
-    {{ end_version }}
+    <strong>Affected versions:</strong>
+    {% if affected_versions %}
+      {{ affected_versions }}
+    {% else %}
+      {{ start_version }} up to and including {{ end_version }}
+    {% endif %}
     </p>
+
     <p>
-    <strong>Fixed versions:</strong> {{ fixed_version }}
+    <strong>Fixed versions:</strong> {{ fixed_versions }}
     </p>
 
+{# Optional #}
 
-<h1>Details</h1>
-<h1>Summary</h1>
+    {% if related %}
+    <p>
+    <strong>Related:</strong> {{ related }}
+    </p>
+    {% endif %}
 
-<p>
-<strong>Name:</strong> {{ name }}
-</p>
-<p>
-<strong>Docid:</strong> {{ document_id }}
-</p>
-<p>
-<strong>Date:</strong> {{ file_date }}
-</p>
-<p>
-</p>
-<p>
-<strong>Fixed in:</strong> {{ fixed_version }}
-</p>
-<p>
-<strong>References:</strong>
-<ulink url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=6351">Wireshark
-bug 6351</ulink>
-<!-- <br/>
-<ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-3482">CVE-2011-3482</ulink> -->
-</p>
+    {% if references %}
+    <p>
+    <strong>References:</strong> {{ references }}
+    </p>
+    {% endif %}
 
 <h1>Details</h1>
 
@@ -83,7 +82,7 @@ the wire or by convincing someone to read a malformed packet trace file.
 <h2>Resolution</h2>
 
 <p>
-Upgrade to Wireshark {{ fixed_version }} or later.
+Upgrade to Wireshark {{ fixed_versions }} or later.
 </p>
 
 

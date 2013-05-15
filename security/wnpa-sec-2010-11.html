@@ -3,11 +3,13 @@
 {# $Id$
 #}
 
+{%- set affected_versions = '{{ start_version }} up to and including {{ end_version }}' -%}
 {%- set document_id = 'wnpa-sec-2010-11' -%}
 {%- set end_version = '1.2.11' -%}
 {%- set file_date = 'October 11, 2010' -%}
 {%- set fixed_versions = '1.2.12' -%}
 {%- set name = 'Vulnerabilities in Wireshark' -%}
+{%- set related = '<a href="wnpa-sec-2010-12.html">wnpa-sec-2010-12</a> (ASN.1 BER vulnerability in Wireshark version 1.4.0 )' -%}
 {%- set start_version = '1.2.0' -%}
 
 
@@ -22,49 +24,52 @@
 
 <h1>Summary</h1>
 
+{# Required #}
     <p>
     <strong>Name:</strong> {{ name }}
     </p>
+
     <p>
     <strong>Docid:</strong> {{ document_id }}
     </p>
+
     <p>
     <strong>Date:</strong> {{ file_date }}
     </p>
+
     <p>
-    <strong>Affected versions:</strong> {{ start_version }} up to and including
-    {{ end_version }}
+    <strong>Affected versions:</strong>
+    {% if affected_versions %}
+      {{ affected_versions }}
+    {% else %}
+      {{ start_version }} up to and including {{ end_version }}
+    {% endif %}
     </p>
+
     <p>
-    <strong>Fixed versions:</strong> {{ fixed_version }}
+    <strong>Fixed versions:</strong> {{ fixed_versions }}
     </p>
 
+{# Optional #}
 
-<h1>Details</h1>
-<h1>Summary</h1>
+    {% if related %}
+    <p>
+    <strong>Related:</strong> {{ related }}
+    </p>
+    {% endif %}
 
-<p>
-<strong>Name:</strong> {{ name }}
-{{ start_version }} to {{ end_version }}
-</p>
-<p>
-<strong>Docid:</strong> {{ document_id }}
-</p>
-<p>
-<strong>Date:</strong> {{ file_date }}
-</p>
-<p>
-<strong>Versions affected:</strong> {{ start_version }} up to and including
-{{ end_version }}
-</p>
-<p>
+    {% if references %}
+    <p>
+    <strong>References:</strong> {{ references }}
+    </p>
+    {% endif %}
 
 <h1>Details</h1>
 
 <h2>Description</h2>
 
 <p>
-Wireshark {{ fixed_version }} fixes the following vulnerability:
+Wireshark {{ fixed_versions }} fixes the following vulnerability:
 </p>
 
 <p>
@@ -96,7 +101,7 @@ file.
 <h2>Resolution</h2>
 
 <p>
-Upgrade to Wireshark {{ fixed_version }} or later.
+Upgrade to Wireshark {{ fixed_versions }} or later.
 Due to the nature of these bugs we do not recommend trying to work around the
 problem by disabling dissectors.
 </p>

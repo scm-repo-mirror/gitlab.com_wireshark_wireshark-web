@@ -3,10 +3,11 @@
 {# $Id$
 #}
 
+{%- set affected_versions = '0.8.16 up to and including 0.99.0' -%}
 {%- set document_id = 'wnpa-sec-2006-01' -%}
 {%- set file_date = 'July 17, 2006' -%}
 {%- set fixed_versions = '0.99.2' -%}
-{%- set name = 'Multiple problems in Ethereal versions 0.8.16 to 0.99.0' -%}
+{%- set name = 'Multiple problems in Ethereal' -%}
 
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
@@ -20,42 +21,45 @@
 
 <h1>Summary</h1>
 
+{# Required #}
     <p>
     <strong>Name:</strong> {{ name }}
     </p>
+
     <p>
     <strong>Docid:</strong> {{ document_id }}
     </p>
+
     <p>
     <strong>Date:</strong> {{ file_date }}
     </p>
+
     <p>
-    <strong>Affected versions:</strong> {{ start_version }} up to and including
-    {{ end_version }}
+    <strong>Affected versions:</strong>
+    {% if affected_versions %}
+      {{ affected_versions }}
+    {% else %}
+      {{ start_version }} up to and including {{ end_version }}
+    {% endif %}
     </p>
+
     <p>
-    <strong>Fixed versions:</strong> {{ fixed_version }}
+    <strong>Fixed versions:</strong> {{ fixed_versions }}
     </p>
 
+{# Optional #}
 
-<h1>Details</h1>
-<h1>Summary</h1>
+    {% if related %}
+    <p>
+    <strong>Related:</strong> {{ related }}
+    </p>
+    {% endif %}
 
-<p>
-<strong>Name:</strong> {{ name }}
-</p>
-<p>
-<strong>Docid:</strong> {{ document_id }}
-</p>
-<p>
-<strong>Date:</strong> {{ file_date }}
-</p>
-<p>
-<strong>Versions affected:</strong> 0.8.16 up to and including 0.99.0
-</p>
-<p>
-<strong>Fixed in:</strong> {{ fixed_version }}
-</p>
+    {% if references %}
+    <p>
+    <strong>References:</strong> {{ references }}
+    </p>
+    {% endif %}
 
 <h1>Details</h1>
 
@@ -65,7 +69,7 @@
 Wireshark 0.99.2 fixes the following vulnerabilities:
 </p>
 
-<ul class="item-list">
+<ul class="item_list">
 
 <li>
     The GSM BSSMAP dissector could crash.
@@ -78,7 +82,7 @@ Wireshark 0.99.2 fixes the following vulnerabilities:
 
       Ilja van Sprundel discovered the following vulnerabilities:
 
-<ul class="item-list">
+<ul class="item_list">
 
 <li>
     The ANSI MAP dissector was vulnerable to a format string overflow.
@@ -168,11 +172,11 @@ If are running Ethereal 0.99.0 or earlier and cannot upgrade, you can disable
 each of the dissectors listed above by doing the following:
 </p>
 
-<ul class="item-list">
+<ul class="item_list">
 
-  <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+  <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
 
-  <li>Make sure <strong>every</strong> protocol listed above is un-checked.
+  <li>Make sure <b>every</b> protocol listed above is un-checked.
 
   <li>Click "Save", then click "OK".
 

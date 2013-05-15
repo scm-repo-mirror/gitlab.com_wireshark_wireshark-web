@@ -16,25 +16,50 @@ ${variable_definitions}
 
 <h1>Summary</h1>
 
+{# Required #}
     <p>
     <strong>Name:</strong> {{ name }}
     </p>
+
     <p>
     <strong>Docid:</strong> {{ document_id }}
     </p>
+
     <p>
     <strong>Date:</strong> {{ file_date }}
     </p>
+
     <p>
-    <strong>Affected versions:</strong> {{ start_version }} up to and including
-    {{ end_version }}
-    </p>
-    <p>
-    <strong>Fixed versions:</strong> {{ fixed_version }}
+    <strong>Affected versions:</strong>
+    {% if affected_versions %}
+      {{ affected_versions }}
+    {% else %}
+      {{ start_version }} up to and including {{ end_version }}
+    {% endif %}
     </p>
 
+    <p>
+    <strong>Fixed versions:</strong> {{ fixed_versions }}
+    </p>
+
+{# Optional #}
+
+    {% if related %}
+    <p>
+    <strong>Related:</strong> {{ related }}
+    </p>
+    {% endif %}
+
+    {% if references %}
+    <p>
+    <strong>References:</strong> {{ references }}
+    </p>
+    {% endif %}
 
 <h1>Details</h1>
+
+<h2>Description</h2>
+
 ${body}
 
   </div>{# ws-well #}

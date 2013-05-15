@@ -3,10 +3,11 @@
 {# $Id$
 #}
 
+{%- set affected_versions = '0.10.3 up to and including 1.0.3' -%}
 {%- set document_id = 'wnpa-sec-2008-06' -%}
 {%- set file_date = 'October 20, 2008' -%}
 {%- set fixed_versions = '1.0.4' -%}
-{%- set name = 'Multiple problems in Wireshark versions 0.10.3 to 1.0.3' -%}
+{%- set name = 'Multiple problems in Wireshark' -%}
 
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
@@ -20,49 +21,52 @@
 
 <h1>Summary</h1>
 
+{# Required #}
     <p>
     <strong>Name:</strong> {{ name }}
     </p>
+
     <p>
     <strong>Docid:</strong> {{ document_id }}
     </p>
+
     <p>
     <strong>Date:</strong> {{ file_date }}
     </p>
+
     <p>
-    <strong>Affected versions:</strong> {{ start_version }} up to and including
-    {{ end_version }}
+    <strong>Affected versions:</strong>
+    {% if affected_versions %}
+      {{ affected_versions }}
+    {% else %}
+      {{ start_version }} up to and including {{ end_version }}
+    {% endif %}
     </p>
+
     <p>
-    <strong>Fixed versions:</strong> {{ fixed_version }}
+    <strong>Fixed versions:</strong> {{ fixed_versions }}
     </p>
 
+{# Optional #}
 
-<h1>Details</h1>
-<h1>Summary</h1>
+    {% if related %}
+    <p>
+    <strong>Related:</strong> {{ related }}
+    </p>
+    {% endif %}
 
-<p>
-<strong>Name:</strong> {{ name }}
-</p>
-<p>
-<strong>Docid:</strong> {{ document_id }}
-</p>
-<p>
-<strong>Date:</strong> {{ file_date }}
-</p>
-<p>
-<strong>Versions affected:</strong> 0.10.3 up to and including 1.0.3
-</p>
-<p>
-<strong>Fixed in:</strong> {{ fixed_version }}
-</p>
+    {% if references %}
+    <p>
+    <strong>References:</strong> {{ references }}
+    </p>
+    {% endif %}
 
 <h1>Details</h1>
 
 <h2>Description</h2>
 
 <p>
-Wireshark {{ fixed_version }} fixes the following vulnerabilities:
+Wireshark {{ fixed_versions }} fixes the following vulnerabilities:
 </p>
 
 <ul>

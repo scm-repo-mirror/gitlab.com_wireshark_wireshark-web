@@ -25,11 +25,15 @@ from string import Template
 adv_re = re.compile(r'(wnpa-sec-([12][90]\d\d)-\d\d).yml')
 
 adv_keys = [
+    'affected_versions',
+#    'body',
     'document_id',
     'end_version',
     'file_date',
     'fixed_versions',
     'name',
+    'references',
+    'related',
     'start_version',
     ]
 
@@ -84,11 +88,14 @@ def main():
             advisory = yaml.load(yadv_data)
             advisory['document_id'] = document_id
             advisory['filename'] = os.path.splitext(os.path.basename(yadv))[0] + '.html'
-            advisory['name'] = advisory['name'].replace("'", r"\'")
 
             # Advisory file
             for key in adv_keys:
                 if advisory.has_key(key):
+                    advisory[key] = advisory[key].strip()
+                    advisory[key] = advisory[key].replace('\n', ' ')
+                    advisory[key] = advisory[key].replace('\r', '')
+                    advisory[key] = advisory[key].replace("'", r"\'")
                     template_vars['variable_definitions'] += '{%- set ' + key + " = '" + advisory[key] + "' -%}\n"
             template_vars['body'] = advisory['body'].replace("'", r"\'")
             hadv_f = open(advisory['filename'], 'w')

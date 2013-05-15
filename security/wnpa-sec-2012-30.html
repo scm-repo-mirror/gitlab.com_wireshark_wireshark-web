@@ -3,10 +3,12 @@
 {# $Id$
 #}
 
+{%- set affected_versions = '1.8.0 to 1.8.3' -%}
 {%- set document_id = 'wnpa-sec-2012-30' -%}
 {%- set file_date = 'November 28, 2012' -%}
 {%- set fixed_versions = '1.8.4' -%}
 {%- set name = 'Wireshark pcap-ng host name disclosure' -%}
+{%- set references = '<!--<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-X">CVE-2012-X</a>-->' -%}
 
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
@@ -20,45 +22,45 @@
 
 <h1>Summary</h1>
 
+{# Required #}
     <p>
     <strong>Name:</strong> {{ name }}
     </p>
+
     <p>
     <strong>Docid:</strong> {{ document_id }}
     </p>
+
     <p>
     <strong>Date:</strong> {{ file_date }}
     </p>
+
     <p>
-    <strong>Affected versions:</strong> {{ start_version }} up to and including
-    {{ end_version }}
+    <strong>Affected versions:</strong>
+    {% if affected_versions %}
+      {{ affected_versions }}
+    {% else %}
+      {{ start_version }} up to and including {{ end_version }}
+    {% endif %}
     </p>
+
     <p>
-    <strong>Fixed versions:</strong> {{ fixed_version }}
+    <strong>Fixed versions:</strong> {{ fixed_versions }}
     </p>
 
+{# Optional #}
 
-<h1>Details</h1>
-<h1>Summary</h1>
+    {% if related %}
+    <p>
+    <strong>Related:</strong> {{ related }}
+    </p>
+    {% endif %}
 
-<p>
-<strong>Name:</strong> {{ name }}
-</p>
-<p>
-<strong>Docid:</strong> {{ document_id }}
-</p>
-<p>
-<strong>Date:</strong> {{ file_date }}
-</p>
-<p>
-</p>
-<p>
-<strong>Fixed in:</strong> {{ fixed_version }}
-</p>
-<p>
-<strong>References:</strong>
-<!--<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-X">CVE-2012-X</a>-->
-</p>
+    {% if references %}
+    <p>
+    <strong>References:</strong> {{ references }}
+    </p>
+    {% endif %}
 
 <h1>Details</h1>
 
@@ -82,7 +84,7 @@ information.
 <h2>Resolution</h2>
 
 <p>
-Upgrade to Wireshark {{ fixed_version }} or later.
+Upgrade to Wireshark {{ fixed_versions }} or later.
 </p>
 
 
