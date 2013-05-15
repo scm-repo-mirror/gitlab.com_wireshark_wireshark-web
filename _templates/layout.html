@@ -20,6 +20,10 @@
     <script src="{{ get_asset('js/html5shiv.js') }}"></script>
     <script src="{{ get_asset('js/respond.min.js') }}"></script>
     <![endif]-->
+
+{% if self.rss_title and self.rss_url -%}
+    <link rel="alternate" type="application/rss+xml"  href="{{ self.rss_url }}" title="{{ self.rss_title }}" />
+{% endif %}
 </head>
 
 <body>

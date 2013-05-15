@@ -1,3 +1,7 @@
+{% extends 'layout.html' %}
+
+{# $Id$
+
 #include "pageparts.wml"
 <wireshark:page-header page-title="%(cap_name)s Archives" rss-title="%(cap_name)s" rss-url="http://www.wireshark.org/lists/%(list_name).rss">
 <wireshark:top-navbar>
@@ -5,8 +9,19 @@
 <wireshark:left-column>
 
 <wireshark:right-column-start>
+#}
 
-<h1>%(cap_name)s Archives</h1>
+{% block title %}%(cap_name)s Archives{% endblock %}
+{% set rss-title='%(cap_name)s' %}
+{% set rss-url='http://www.wireshark.org/lists/%(list_name).rss' %}
+
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">%(cap_name)s Archives</div>
 
 <p>
 <b>Note:</b> This archive is from the project's previous web site, ethereal.com.
@@ -28,6 +43,15 @@ For more information about all of the Wireshark mailing lists see the
 %(archive_table)s
 </p>
 
-<wireshark:right-column-end>
+  </div>{# ws-well #}
+  </div>{# col-lg-8 #}
 
-<wireshark:page-footer>
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

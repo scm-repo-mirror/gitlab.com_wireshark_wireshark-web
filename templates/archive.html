@@ -1,4 +1,3 @@
-#include "pageparts.wml"
 <!-- MHonArc Resource File -->
 <!-- $Id: date.mrc,v 1.4 2003/10/06 22:04:23 ehood Exp $
      Originally taken from the "date.mrc" example from the MHonArc
@@ -72,14 +71,28 @@ rss.mrc
 
 <!-- Begin main index page -->
 <idxpgbegin>
+{% extends 'layout.html' %}
+
+{# $Id$
+
 <wireshark:page-header page-title="$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$" rss-title="$WS_CAPNAME$" rss-url="http://www.wireshark.org/lists/$WS_LISTNAME$.rss">
 <wireshark:top-navbar>
 
 <wireshark:left-column>
 
 <wireshark:right-column-start>
+#}
 
-<h1>$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$</h1>
+{% block title %}$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR${% endblock %}
+{% set rss-title='$WS_CAPNAME$' %}
+{% set rss-url='http://www.wireshark.org/lists/$WS_LISTNAME$.rss' %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$</div>
 
 <div class="listmenu">
   <a href="$TIDXFNAME$">Thread Index</a>
@@ -115,8 +128,18 @@ rss.mrc
 
 <!-- Close out a message index page. -->
 <idxpgend>
-<wireshark:right-column-end>
-<wireshark:page-footer>
+  </div>{# ws-well #}
+  </div>{# col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}
 </idxpgend>
 
 
