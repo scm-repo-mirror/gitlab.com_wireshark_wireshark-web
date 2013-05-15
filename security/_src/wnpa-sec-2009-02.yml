@@ -1,33 +1,27 @@
-name: Multiple problems in Wireshark
+
 file_date: April 6, 2009
 start_version: 0.9.6
 end_version: 1.0.6
 fixed_versions: 1.0.7
-affected_versions: 0.9.6 to 1.0.6
-body: | 
-    <h1>Summary</h1>
-    
-    <p>
-    <strong>Name:</strong> {{ name }}
+
+<h1>Summary</h1>
+
+name: |
+    Multiple problems in Wireshark versions
     {{ start_version }} to {{ end_version }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    <strong>Versions affected:</strong> {{ start_version }} up to and including
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    {{ start_version }} up to and including
     {{ end_version }}
-    </p>
+
+body: |
     
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
     
     <p>
-    Wireshark {{ fixed_version }} fixes the following vulnerabilities:
+    Wireshark {{ fixed_versions }} fixes the following vulnerabilities:
     </p>
     
     <ul>
@@ -80,7 +74,7 @@ body: |
     <h2>Resolution</h2>
     
     <p>
-    Upgrade to Wireshark {{ fixed_version }} or later.
+    Upgrade to Wireshark {{ fixed_versions }} or later.
     </p>
     
     <p>
@@ -89,7 +83,7 @@ body: |
     following:
     </p>
     
-    <ul class="item-list">
+    <ul class="item_list">
     
       <li>For each user that will run Wireshark (including root if you're running
       Wireshark as a privileged user), make sure the HOME environment variable
@@ -98,4 +92,6 @@ body: |
       <li>Don't open any Tektronix K12 text or NetScreen capture files.</li>
     
     </ul>
+    
+    
     

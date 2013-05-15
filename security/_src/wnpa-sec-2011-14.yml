@@ -1,34 +1,30 @@
-name: Wireshark buffer exception handling vulnerability
+
 file_date: September 7, 2011
 fixed_versions: 1.6.2
-body: | 
-    <h1>Summary</h1>
-    
-    <p>
-    <strong>Name:</strong> {{ name }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    </p>
-    <p>
-    <strong>Fixed in:</strong> {{ fixed_version }}
-    </p>
-    <p>
-    <strong>References:</strong>
+
+<h1>Summary</h1>
+
+name: |
+    Wireshark buffer exception handling vulnerability
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    1.6.0 to 1.6.1
+
+<b>Fixed in:</b> |
+    {{ fixed_versions }}
+
+<b>References:</b> |
+   
     <ulink url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=6135">Bug
     6135</ulink>
     <br/>
     <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-3483">CVE-2011-3483</ulink>
-    </p>
+
+body: |
     
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
     
     <p>
     A malformed capture file could result in an invalid root tvbuff and cause a crash.
@@ -46,6 +42,7 @@ body: |
     <h2>Resolution</h2>
     
     <p>
-    Upgrade to Wireshark {{ fixed_version }} or later.
+    Upgrade to Wireshark {{ fixed_versions }} or later.
     </p>
+    
     

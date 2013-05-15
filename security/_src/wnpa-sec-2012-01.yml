@@ -1,26 +1,23 @@
-name: Multiple Wireshark file parser vulnerabilities
+
 file_date: January 10, 2012
 fixed_versions: 1.4.11, 1.6.5
-affected_versions: 1.4.0 to 1.4.10, 1.6.0 to 1.6.4
-body: | 
-    <h1>Summary</h1>
-    
-    <p>
-    <strong>Name:</strong> {{ name }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    </p>
-    <p>
-    <strong>Fixed in:</strong> {{ fixed_version }}
-    </p>
-    <p>
-    <strong>References:</strong>
+
+<h1>Summary</h1>
+
+name: |
+    Multiple Wireshark file parser vulnerabilities
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    1.4.0 to 1.4.10, 1.6.0 to 1.6.4
+
+<b>Fixed in:</b> |
+    {{ fixed_versions }}
+
+<b>References:</b> |
+   
     <a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=6663">Wireshark bug 6663</a>,
     <a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=6666">Wireshark bug 6666</a>,
     <a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=6667">Wireshark bug 6667</a>,
@@ -29,11 +26,9 @@ body: |
     <a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=6670">Wireshark bug 6670</a>
     <!-- <br/>
     <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-????">CVE-2012-????</a> -->
-    </p>
+
+body: |
     
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
     
     <p>
     Laurent Butti discovered that Wireshark failed to properly check
@@ -53,6 +48,7 @@ body: |
     <h2>Resolution</h2>
     
     <p>
-    Upgrade to Wireshark {{ fixed_version }} or later.
+    Upgrade to Wireshark {{ fixed_versions }} or later.
     </p>
+    
     

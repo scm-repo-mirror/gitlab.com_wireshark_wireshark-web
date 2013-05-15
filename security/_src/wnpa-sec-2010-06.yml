@@ -1,36 +1,30 @@
-name: Multiple vulnerabilities in Wireshark
+
 file_date: June 9, 2010
 start_version: 1.2.0
 end_version: 1.2.8
 fixed_versions: 1.2.9
-affected_versions: 0.99.6 to 1.0.13, 1.2.0 to 1.2.8
-body: | 
-    <h1>Summary</h1>
-    
-    <p>
-    <strong>Name:</strong> {{ name }}
+
+<h1>Summary</h1>
+
+name: |
+    Multiple vulnerabilities in Wireshark version
     {{ start_version }} to {{ end_version }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    <strong>Versions affected:</strong> {{ start_version }} up to and including
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    {{ start_version }} up to and including
     {{ end_version }}
-    </p>
-    <p>
-    <strong>Related:</strong> <a href="wnpa-sec-2010-05.html">wnpa-sec-2010-05</a> (Multiple in Wireshark<super>&#174;</super> version 0.8.20 to 1.0.13 )
-    </p>
+
+related: |
+    <a href="wnpa-sec-2010-05.html">wnpa-sec-2010-05</a> (Multiple in Wireshark version 0.8.20 to 1.0.13 )
+
+body: |
     
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
     
     <p>
-    Wireshark {{ fixed_version }} fixes the following vulnerabilities:
+    Wireshark {{ fixed_versions }} fixes the following vulnerabilities:
     </p>
     
     <p>
@@ -110,8 +104,9 @@ body: |
     <h2>Resolution</h2>
     
     <p>
-    Upgrade to Wireshark {{ fixed_version }} or later.
+    Upgrade to Wireshark {{ fixed_versions }} or later.
     Due to the nature of these bugs we do not recommend trying to work around the
     problem by disabling dissectors.
     </p>
+    
     

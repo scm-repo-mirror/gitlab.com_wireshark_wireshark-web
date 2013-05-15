@@ -1,37 +1,31 @@
-name: MAC-LTE, ENTTEC, and ASN.1 BER vulnerabilities in Wireshark
+
 file_date: January 11, 2011
 start_version: 1.4.0
 end_version: 1.4.2
 fixed_versions: 1.4.3
-affected_versions: 1.2.0 to 1.2.13, 1.4.0 to 1.4.2
-body: | 
-    <h1>Summary</h1>
+
+<h1>Summary</h1>
+
+name: |
+    MAC-LTE, ENTTEC, and ASN.1 BER vulnerabilities in Wireshark version
+    {{ start_version }} <!-- to {{ end_version }} -->
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    {{ start_version }} <!-- up to and including
+    {{ end_version }} -->
+
+related: |
+    <a href="wnpa-sec-2010-13.html">wnpa-sec-2010-13</a>
+    (MAC-LTE and ENTTEC vulnerabilities in Wireshark version 1.2.0 to 1.2.12 )
+
+body: |
+    
     
     <p>
-    <strong>Name:</strong> {{ name }}
-    {{ start_version }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    <strong>Versions affected:</strong> {{ start_version }} <!-- up to and including
-    {{ end_version }}
-    </p>
-    <p>
-    <strong>Related:</strong> <a href="wnpa-sec-2010-13.html">wnpa-sec-2010-13</a>
-    (MAC-LTE and ENTTEC vulnerabilities in Wireshark<super>&#174;</super> version 1.2.0 to 1.2.12 )
-    </p>
-    
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
-    
-    <p>
-    Wireshark {{ fixed_version }} fixes the following vulnerabilities:
+    Wireshark {{ fixed_versions }} fixes the following vulnerabilities:
     </p>
     
     <p>
@@ -81,7 +75,7 @@ body: |
     <h2>Resolution</h2>
     
     <p>
-    Upgrade to Wireshark {{ fixed_version }} or later.
+    Upgrade to Wireshark {{ fixed_versions }} or later.
     </p>
     
     <p>
@@ -90,13 +84,13 @@ body: |
     doing the following:
     </p>
     
-    <ul class="item-list">
+    <ul class="item_list">
     
       <li>Disable the ENTTEC and MAC-LTE dissectors (there is no workaround for the BER issue):
     
         <ul>
     
-          <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+          <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
     
           <li>Make sure "ENTTEC" and "MAC-LTE" are un-checked.
     
@@ -105,4 +99,5 @@ body: |
         </ul>
     
     </ul>
+    
     

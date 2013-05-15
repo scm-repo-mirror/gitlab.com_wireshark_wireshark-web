@@ -1,36 +1,31 @@
-name: Wireshark ERF dissector flaws
+
 file_date: August 15, 2012
 fixed_versions: 1.8.2
-affected_versions: 1.8.0 to 1.8.1
-body: | 
-    <h1>Summary</h1>
-    
-    <p>
-    <strong>Name:</strong> {{ name }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    </p>
-    <p>
-    <strong>Fixed in:</strong> {{ fixed_version }}
-    </p>
-    <p>
-    <strong>References:</strong>
+
+<h1>Summary</h1>
+
+name: |
+    Wireshark ERF dissector flaws
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    1.8.0 to 1.8.1
+
+<b>Fixed in:</b> |
+    {{ fixed_versions }}
+
+<b>References:</b> |
+   
     <a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=7563">Wireshark bug 7563</a>
     <br/>
     <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-4294">CVE-2012-4294</a>
     <br/>
     <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-4295">CVE-2012-4295</a>
-    </p>
+
+body: |
     
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
     
     <p>
     The ERF dissector could overflow a buffer. Reported by Laurent Butti.
@@ -49,6 +44,7 @@ body: |
     <h2>Resolution</h2>
     
     <p>
-    Upgrade to Wireshark {{ fixed_version }} or later.
+    Upgrade to Wireshark {{ fixed_versions }} or later.
     </p>
+    
     

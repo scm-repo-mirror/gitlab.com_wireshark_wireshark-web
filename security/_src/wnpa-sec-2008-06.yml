@@ -1,32 +1,26 @@
-name: Multiple problems in Wireshark versions 0.10.3 to 1.0.3
+
 file_date: October 20, 2008
 fixed_versions: 1.0.4
-affected_versions: 0.10.3 to 1.0.3
-body: | 
-    <h1>Summary</h1>
+
+<h1>Summary</h1>
+
+name: |
+    Multiple problems in Wireshark versions 0.10.3 to 1.0.3
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    0.10.3 up to and including 1.0.3
+
+<b>Fixed in:</b> |
+    {{ fixed_versions }}
+
+body: |
+    
     
     <p>
-    <strong>Name:</strong> {{ name }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    <strong>Versions affected:</strong> 0.10.3 up to and including 1.0.3
-    </p>
-    <p>
-    <strong>Fixed in:</strong> {{ fixed_version }}
-    </p>
-    
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
-    
-    <p>
-    Wireshark {{ fixed_version }} fixes the following vulnerabilities:
+    Wireshark {{ fixed_versions }} fixes the following vulnerabilities:
     </p>
     
     <ul>
@@ -90,4 +84,5 @@ body: |
     Upgrade to Wireshark 1.0.4 or later. Due to the nature of the  bugs, there is
     no workaround for previous versions.
     </p>
+    
     

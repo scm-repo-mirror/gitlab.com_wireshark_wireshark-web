@@ -1,34 +1,29 @@
-name: MS-MMC dissector crash
+
 file_date: January 29, 2013
 fixed_versions: 1.8.5, 1.6.13
-affected_versions: 1.8.0 to 1.8.4, 1.6.0 to 1.6.12
-body: | 
-    <h1>Summary</h1>
-    
-    <p>
-    <strong>Name:</strong> {{ name }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    </p>
-    <p>
-    <strong>Fixed in:</strong> {{ fixed_version }}
-    </p>
-    <p>
-    <strong>References:</strong>
+
+<h1>Summary</h1>
+
+name: |
+    MS-MMC dissector crash
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    1.8.0 to 1.8.4, 1.6.0 to 1.6.12
+
+<b>Fixed in:</b> |
+    {{ fixed_versions }}
+
+<b>References:</b> |
+   
     <a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8112">Wireshark bug 8112</a>
     <br/>
     <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-1585">CVE-2013-1585</a>
-    </p>
+
+body: |
     
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
     
     <p>
     The MS-MMC dissector (and possibly others) could crash.
@@ -48,6 +43,7 @@ body: |
     <h2>Resolution</h2>
     
     <p>
-    Upgrade to Wireshark {{ fixed_version }} or later.
+    Upgrade to Wireshark {{ fixed_versions }} or later.
     </p>
+    
     

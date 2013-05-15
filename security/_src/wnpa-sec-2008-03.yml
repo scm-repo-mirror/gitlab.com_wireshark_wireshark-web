@@ -1,32 +1,26 @@
-name: Multiple problems in Wireshark versions 0.9.5 to 1.0.0
+
 file_date: June 30, 2008
 fixed_versions: 1.0.1
-affected_versions: 0.9.5 to 1.0.0
-body: | 
-    <h1>Summary</h1>
+
+<h1>Summary</h1>
+
+name: |
+    Multiple problems in Wireshark versions 0.9.5 to 1.0.0
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    0.9.5 up to and including 1.0.0
+
+<b>Fixed in:</b> |
+    {{ fixed_versions }}
+
+body: |
+    
     
     <p>
-    <strong>Name:</strong> {{ name }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    <strong>Versions affected:</strong> 0.9.5 up to and including 1.0.0
-    </p>
-    <p>
-    <strong>Fixed in:</strong> {{ fixed_version }}
-    </p>
-    
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
-    
-    <p>
-    Wireshark {{ fixed_version }} fixes the following vulnerabilities:
+    Wireshark {{ fixed_versions }} fixes the following vulnerabilities:
     </p>
     
     <ul>
@@ -97,13 +91,13 @@ body: |
     doing the following:
     </p>
     
-    <ul class="item-list">
+    <ul class="item_list">
     
       <li>Disable the GSM SMS, PANA, KISMET, RTMPT, and RMI dissectors:
     
         <ul>
     
-          <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+          <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
     
           <li>Make sure "GSM SMS," "PANA," "Kismet," "RTMPT," and "RMI" are un-checked.
     
@@ -112,4 +106,5 @@ body: |
         </ul>
     
     </ul>
+    
     

@@ -1,33 +1,27 @@
-name: LWRES vulnerability in Wireshark
+
 file_date: January 27, 2010
 start_version: 0.9.0
 end_version: 1.2.5
 fixed_versions: 1.2.6
-affected_versions: 0.9.15 to 1.0.10, 1.2.0 to 1.2.5
-body: | 
-    <h1>Summary</h1>
-    
-    <p>
-    <strong>Name:</strong> {{ name }}
+
+<h1>Summary</h1>
+
+name: |
+    LWRES vulnerability in Wireshark version
     {{ start_version }} to {{ end_version }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    <strong>Versions affected:</strong> {{ start_version }} up to and including
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    {{ start_version }} up to and including
     {{ end_version }}
-    </p>
+
+body: |
     
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
     
     <p>
-    Wireshark {{ fixed_version }} fixes the following vulnerabilities:
+    Wireshark {{ fixed_versions }} fixes the following vulnerabilities:
     </p>
     
     <ul>
@@ -55,7 +49,7 @@ body: |
     <h2>Resolution</h2>
     
     <p>
-    Upgrade to Wireshark {{ fixed_version }} or later.
+    Upgrade to Wireshark {{ fixed_versions }} or later.
     </p>
     
     <p>
@@ -64,13 +58,13 @@ body: |
     doing the following:
     </p>
     
-    <ul class="item-list">
+    <ul class="item_list">
     
       <li>Disable the LWRES dissector:
     
         <ul>
     
-          <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+          <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
     
           <li>Make sure "LWRES" is un-checked.
     
@@ -79,5 +73,6 @@ body: |
         </ul>
     
     </ul>
+    
     
     

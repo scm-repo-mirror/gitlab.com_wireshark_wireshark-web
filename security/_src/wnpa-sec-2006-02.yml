@@ -1,35 +1,29 @@
-name: Multiple problems in Wireshark (Ethereal) versions 0.7.9 to 0.99.2
+
 file_date: August 23, 2006
 fixed_versions: 0.99.3
-affected_versions: 0.7.9 to 0.99.2
-body: | 
-    <h1>Summary</h1>
+
+<h1>Summary</h1>
+
+name: |
+    Multiple problems in Wireshark (Ethereal) versions 0.7.9 to 0.99.2
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    0.7.9 up to and including 0.99.2
+
+<b>Fixed in:</b> |
+    {{ fixed_versions }}
+
+body: |
     
-    <p>
-    <strong>Name:</strong> {{ name }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    <strong>Versions affected:</strong> 0.7.9 up to and including 0.99.2
-    </p>
-    <p>
-    <strong>Fixed in:</strong> {{ fixed_version }}
-    </p>
-    
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
     
     <p>
     Wireshark 0.99.3 fixes the following vulnerabilities:
     </p>
     
-    <ul class="item-list">
+    <ul class="item_list">
     
     <li>
         The SCSI dissector could crash.
@@ -58,7 +52,7 @@ body: |
     
     <li>
         If the SSCOP dissector has a port range configured
-        <strong>and</strong> the SSCOP payload protocol is
+        <b>and</b> the SSCOP payload protocol is
         Q.2931, a malformed packet could make the Q.2931 dissector
         use up available memory.  No port range is configured
         by default.
@@ -88,14 +82,14 @@ body: |
     by doing the following:
     </p>
     
-    <ul class="item-list">
+    <ul class="item_list">
     
       <li>Disable the SCSI and Q.2931 dissectors.  If you're running
       Wireshark under Windows, disable the DHCP dissector.
     
-        <ul class="item-list">
+        <ul class="item_list">
     
-          <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+          <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
     
           <li>Make sure "SCSI", "Q.2931", and "BOOTP/DHCP" (if needed)
           are un-checked.
@@ -107,10 +101,10 @@ body: |
       <li>If your copy of Wireshark has ESP decryption compiled in, make
       sure it's disabled.
     
-        <ul class="item-list">
+        <ul class="item_list">
     
-          <li>Select <em>Edit&#8594;Preferences</em>, then
-          <em>Protocols&#8594;ESP</em> from the menu.
+          <li>Select <i>Edit&#8594;Preferences</i>, then
+          <i>Protocols&#8594;ESP</i> from the menu.
     
           <li>Make sure "Attempt to detect/decode encrypted ESP payloads"
           is un-checked.
@@ -118,4 +112,5 @@ body: |
         </ul>
     
     </ul>
+    
     

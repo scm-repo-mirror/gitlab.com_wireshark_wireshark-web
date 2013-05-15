@@ -1,37 +1,31 @@
-name: LDSS and ZigBee ZCL vulnerabilities in Wireshark
+
 file_date: November 18, 2010
 start_version: 1.4.0
 end_version: 1.4.1
 fixed_versions: 1.4.2
-affected_versions: 1.2.0 to 1.2.12 and 1.4.0 to 1.4.1
-body: | 
-    <h1>Summary</h1>
+
+<h1>Summary</h1>
+
+name: |
+    LDSS and ZigBee ZCL vulnerabilities in Wireshark version
+    {{ start_version }} <!-- to {{ end_version }} -->
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    {{ start_version }} <!-- up to and including
+    {{ end_version }} -->
+
+related: |
+    <a href="wnpa-sec-2010-13.html">wnpa-sec-2010-13</a>
+    (LDSS vulnerability in Wireshark version 1.2.0 to 1.2.12 )
+
+body: |
+    
     
     <p>
-    <strong>Name:</strong> {{ name }}
-    {{ start_version }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    <strong>Versions affected:</strong> {{ start_version }} <!-- up to and including
-    {{ end_version }}
-    </p>
-    <p>
-    <strong>Related:</strong> <a href="wnpa-sec-2010-13.html">wnpa-sec-2010-13</a>
-    (LDSS vulnerability in Wireshark<super>&#174;</super> version 1.2.0 to 1.2.12 )
-    </p>
-    
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
-    
-    <p>
-    Wireshark {{ fixed_version }} fixes the following vulnerability:
+    Wireshark {{ fixed_versions }} fixes the following vulnerability:
     </p>
     
     <p>
@@ -71,7 +65,7 @@ body: |
     <h2>Resolution</h2>
     
     <p>
-    Upgrade to Wireshark {{ fixed_version }} or later.
+    Upgrade to Wireshark {{ fixed_versions }} or later.
     </p>
     
     <p>
@@ -80,13 +74,13 @@ body: |
     doing the following:
     </p>
     
-    <ul class="item-list">
+    <ul class="item_list">
     
       <li>Disable the LDSS and ZigBee ZCL dissectors:
     
         <ul>
     
-          <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+          <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
     
           <li>Make sure "LDSS" and "ZigBee ZCL" are un-checked.
     
@@ -95,4 +89,5 @@ body: |
         </ul>
     
     </ul>
+    
     

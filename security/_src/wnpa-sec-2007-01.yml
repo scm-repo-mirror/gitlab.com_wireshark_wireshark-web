@@ -1,29 +1,23 @@
-name: Multiple problems in Wireshark (formerly Ethereal) versions 0.10.14 to 0.99.4
+
 file_date: February 1, 2007
 fixed_versions: 0.99.5
-affected_versions: 0.10.14 to 0.99.4
-body: | 
-    <h1>Summary</h1>
+
+<h1>Summary</h1>
+
+name: |
+    Multiple problems in Wireshark (formerly Ethereal) versions 0.10.14 to 0.99.4
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    0.10.14 up to and including 0.99.4
+
+<b>Fixed in:</b> |
+    {{ fixed_versions }}
+
+body: |
     
-    <p>
-    <strong>Name:</strong> {{ name }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    <strong>Versions affected:</strong> 0.10.14 up to and including 0.99.4
-    </p>
-    <p>
-    <strong>Fixed in:</strong> {{ fixed_version }}
-    </p>
-    
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
     
     <p>
     Wireshark 0.99.5 fixes the following vulnerabilities:
@@ -90,13 +84,13 @@ body: |
     by doing the following:
     </p>
     
-    <ul class="item-list">
+    <ul class="item_list">
     
       <li>Disable the HTTP, IEEE 802.11, and LLT dissectors.
     
-        <ul class="item-list">
+        <ul class="item_list">
     
-          <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+          <li>Select <i>Analyze&#8594;Enabled Protocols...</i> from the menu.
     
           <li>Make sure "HTTP", "IEEE 802.11", and "LLT"
           are un-checked.
@@ -106,4 +100,5 @@ body: |
         </ul>
     
     </ul>
+    
     

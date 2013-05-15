@@ -1,35 +1,31 @@
-name: Vulnerabilities in Wireshark
+
 file_date: October 11, 2010
 start_version: 1.2.0
 end_version: 1.2.11
 fixed_versions: 1.2.12
-affected_versions: 0.10.2 to 1.2.11, 1.4.0
-related: <a href="wnpa-sec-2010-12.html">wnpa-sec-2010-12</a>
-body: | 
-    <h1>Summary</h1>
-    
-    <p>
-    <strong>Name:</strong> {{ name }}
+
+<h1>Summary</h1>
+
+name: |
+    Vulnerabilities in Wireshark version
     {{ start_version }} to {{ end_version }}
-    </p>
-    <p>
-    <strong>Docid:</strong> {{ document_id }}
-    </p>
-    <p>
-    <strong>Date:</strong> {{ file_date }}
-    </p>
-    <p>
-    <strong>Versions affected:</strong> {{ start_version }} up to and including
+
+file_date: |
+    {{ file_date }}
+
+affected_versions: |
+    {{ start_version }} up to and including
     {{ end_version }}
-    </p>
+
+related: |
+    <a href="wnpa-sec-2010-12.html">wnpa-sec-2010-12</a>
+    (ASN.1 BER vulnerability in Wireshark version 1.4.0 )
+
+body: |
+    
+    
     <p>
-    
-    <h1>Details</h1>
-    
-    <h2>Description</h2>
-    
-    <p>
-    Wireshark {{ fixed_version }} fixes the following vulnerability:
+    Wireshark {{ fixed_versions }} fixes the following vulnerability:
     </p>
     
     <p>
@@ -61,8 +57,9 @@ body: |
     <h2>Resolution</h2>
     
     <p>
-    Upgrade to Wireshark {{ fixed_version }} or later.
+    Upgrade to Wireshark {{ fixed_versions }} or later.
     Due to the nature of these bugs we do not recommend trying to work around the
     problem by disabling dissectors.
     </p>
+    
     
