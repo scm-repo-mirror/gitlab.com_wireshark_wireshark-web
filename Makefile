@@ -46,7 +46,6 @@ SUBDIRS=\
 	js		\
 	tools		\
 	templates	\
-	university	\
 	update		\
 	$(SLOW_SUBDIRS)
 
