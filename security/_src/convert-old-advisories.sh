@@ -1,8 +1,8 @@
 #!/bin/bash
 
-cd /Users/gerald/Development/wswebdev/security/_src
+cd $HOME/Development/wswebdev/security/_src
 
-for wfil in /Users/gerald/Development/wsweb/security/wnpa-sec-*.wml ; do
+for wfil in $HOME/Development/wsweb/security/wnpa-sec-*.wml ; do
     yfil=`basename $wfil .wml`.yml
     cp $wfil $yfil
 done
