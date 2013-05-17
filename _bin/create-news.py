@@ -100,6 +100,7 @@ def main():
             else:
                 article['body_escaped'] = 'none'
 
+            print year, month, day, article['headline']
 
             # Article file
             hart_f = open(article['filename'], 'w')

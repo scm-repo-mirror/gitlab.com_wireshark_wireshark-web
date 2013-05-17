@@ -4,6 +4,10 @@
 get-version-info - Generate Jinja2 macros for version numbers, dates, and sizes.
 '''
 
+#
+# Imports
+#
+
 import urllib2
 import os.path
 import time
@@ -11,16 +15,24 @@ import sys
 import traceback
 from email.utils import parsedate
 
+#
+# Global variables
+#
 
 url_pfx = 'http://www.wireshark.org/download/'
 version_info = {
-    'stable':      '1.8.6',
-    'oldstable':   '1.6.14',
-    'development': '1.9.2',
+    'stable':      '1.8.7',
+    'oldstable':   '1.6.15',
+    'development': '1.10.0rc1',
     'generator':   os.path.basename(__file__)
 }
 
+#
+# Functions
+#
+
 def main():
+    version_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
     try:
         req = urllib2.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['stable'] + '.exe')
         req.get_method = lambda : 'HEAD'
@@ -285,8 +297,13 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
 
 ''' % version_info
 
-    sys.stdout.write(content.encode('utf-8'))
+    version_info_f = open(os.path.join(version_path, 'versions.html'), 'w')
+    version_info_f.write(content.encode('utf-8'))
     return 0
+
+#
+# On with the show
+#
 
 if __name__ == "__main__":
     sys.exit(main())

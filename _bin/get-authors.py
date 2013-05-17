@@ -1,17 +1,33 @@
 #!/usr/bin/env python
+# -*- coding: utf-8 -*-
 #
-# genauthors.py
+# get-authors.py
 #
 # Given the path to the AUTHORS file in the Wireshark distribution,
 # generate a list of authors suitable for inclusion in about.html.
 #
 # $Id: genauthors.py,v 1.1 2004/02/08 20:08:55 gerald Exp $
 
+#
+# Imports
+#
+
+import os.path
 import sys
 import re
 import urllib
 
+#
+# Global variables
+#
+
 svn_url = 'http://anonsvn.wireshark.org/wireshark/'
+version = 'trunk'
+authors_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
+
+#
+# Functions
+#
 
 def try_url(url):
     authors = []	# Too bad dictionaries don't preserve sequence order
@@ -25,7 +41,10 @@ def try_url(url):
     authfile.close()
     return authors
 
-version = 'trunk'
+#
+# On with the show
+#
+
 if len(sys.argv) < 1:
     version = sys.argv[1]
 
@@ -50,19 +69,20 @@ Where <version> is 'trunk' or a valid wireshark version under
 authors.reverse()
 fmt_str = '    <tr><td>%s</td><td>&lt;%s&gt;</td></tr>'
 
-print ''' \
+authors_f = open(os.path.join(authors_path, 'authors.html'), 'w')
+authors_f.write(''' \
 {% block authors %}
 
 <tr><th colspan="2">Original Author</th></tr>
-'''
+''')
 
 name = authors.pop()
 addr = authors.pop()
-print fmt_str % (name, addr)
+authors_f.write(fmt_str % (name, addr))
 
-print '''
+authors_f.write(''' \
 <tr><th colspan="2">Contributors</th></tr>
-'''
+''')
 
 
 while len(authors) > 1:
@@ -71,9 +91,9 @@ while len(authors) > 1:
     if name == '':
         name = '<i>Name unknown</i>'
     addr = authors.pop()
-    print fmt_str % (name, addr)
+    authors_f.write(fmt_str % (name, addr))
 
-print '''
+authors_f.write('''
 
 {% endblock %} {# authors #}
-'''
+''')
