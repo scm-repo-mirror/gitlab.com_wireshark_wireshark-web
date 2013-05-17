@@ -1,0 +1,67 @@
+#include "pageparts.wml"
+<define-tag wireshark:docid><subst-in-string <__file__> ".wml"></define-tag>
+<set-var fileinfo=<get-file-properties <__file__>>>
+
+<define-tag wireshark:filedate>May 17, 2013</define-tag>
+<define-tag wireshark:fixver>1.8.7</define-tag>
+
+<wireshark:page-header page-title="<wireshark:docid />">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>Summary</h1>
+
+<p>
+<b>Name:</b> GTPv2 dissector crash
+</p>
+<p>
+<b>Docid:</b> <wireshark:docid />
+</p>
+<p>
+<b>Date:</b> <wireshark:filedate />
+</p>
+<p>
+<b>Versions affected:</b> 1.8.0 to 1.8.6
+</p>
+<p>
+<b>Fixed in:</b> <wireshark:fixver />
+</p>
+<p>
+<b>References:</b>
+<br/><a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8493">Wireshark bug 8493</a>
+<!--
+<br/>
+<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=GENERIC-MAP-NOMATCH">GENERIC-MAP-NOMATCH</a>
+-->
+</p>
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+The GTPv2 dissector could crash.
+<!-- Fixed in trunk: r48393 -->
+<!-- Fixed in trunk-1.8: r49208 -->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash by
+injecting a malformed packet onto the wire or by convincing someone to read a
+malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark <wireshark:fixver /> or later.
+</p>
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>
