@@ -8,6 +8,7 @@
 . replace raquo with <span class="glyphicon glyphicon-arrow-right"></span> →
 - Make hero units big ol' links
 + Add rss to head
+- Switch to Font Awesome
 
 Elliott:
 . Create a small logo for the navbar (where "Wireshark" currently resides)
@@ -84,7 +85,13 @@ Subdirectories:
 - templates
   - create idxpg.html, threadpg.html, and msgpg.html
   - sync templates to ../templates
-- tools
+. tools
+  . modelines
+  - oui-lookup
+  - string-cf
+  - v46status
+  - wpa-psk
+  x helpdesk
 x university (→ Laura)
 - update
 
@@ -92,12 +99,13 @@ x university (→ Laura)
 Migration:
 
 Prep:
-  [ ] Switch in SVN.
   [ ] Create staging signals & slots.
   [ ] 
-  [ ] Remove /university/ (redirect to Laura)
+  [+] Remove /university/ (redirect to Laura)
 
 Migration:
+  [ ] Save trunk to a branch (or _old_trunk).
+  [ ] Copy dev to trunk.
   [ ] Sync staging to live.
   [ ] Test.
 

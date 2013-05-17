@@ -1,0 +1,110 @@
+#include "pageparts.wml"
+<wireshark:page-header page-title="WPA PSK Generator">
+<wireshark:top-navbar>
+
+<script type="text/javascript" src="sha1.js"></script>
+<script type="text/javascript" src="pbkdf2.js"></script>
+<script type="text/javascript">
+<!--
+
+var pct_sfx = Array("00", "10", "20", "30", "40", "50", "60", "70", "80", "90");
+var steps = 25;
+
+function print_psk(key) {
+    document.getElementById("psk").innerHTML = key;
+}
+
+function status_cb(done) {
+    var progress = '';
+
+    for (var i = 0; i < steps; i++) {
+        progress += '<span style="width: 5px; background: ';
+        if (done - 1.5 > (i * 100.0) / steps) {
+            progress += '#11b6f3;';
+        } else {
+            progress += '#d0fcca;';
+        }
+        progress += '">&nbsp</span>\n';
+    }
+
+    print_psk(progress);
+}
+
+function gen_psk() {
+	var passphrase = document.pskform.passphrase.value;
+	var ssid = document.pskform.ssid.value;
+
+	// Sanity checks
+	if (!passphrase || !ssid)
+		return print_psk('<i>Please fill in both values</i>');
+
+	var pskgen = new PBKDF2(passphrase, ssid, 4096, 256 / 8);
+	pskgen.deriveKey(status_cb, print_psk);
+}
+
+function init_psk() {
+    print_psk('<i>Unknown</i>');
+}
+
+//-->
+</script>
+
+<protect>
+<script type="text/javascript">
+$(document).ready(function(){
+  init_psk();
+});
+</script>
+</protect>
+
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>WPA PSK (Raw Key) Generator</h1>
+
+<p>
+The Wireshark WPA Pre-shared Key Generator provides an easy way to convert
+a WPA passphrase and SSID to the 256-bit pre-shared ("raw") key used for key
+derivation.
+</p>
+
+<p>
+<b>Directions</b>:<br>
+Type or paste in your WPA passphrase and SSID below. <strong>Wait a
+while</strong>. The PSK will be calculated by your browser. Javascript
+isn't known for its blistering crypto speed. <strong>None</strong> of this
+information will be sent over the network. Run a trace with Wireshark if
+you don't believe us.
+</p>
+
+<form name="pskform">
+<table border="0">
+<tr>
+  <td>Passphrase</td>
+  <td><input type="text" id="passphrase" size="30"></td>
+</tr>
+<tr>
+  <td>SSID</td>
+  <td><input type="text" id="ssid" size="30"></td>
+</tr>
+<tr>
+  <td>PSK</td>
+  <td>
+     <div id="psk"></div>
+   </td>
+</tr>
+</table>
+
+<input type="button" value="Generate PSK" onclick="gen_psk()">
+</form>
+
+<p>
+This page uses <href url="http://anandam.name/pbkdf2/"
+name="pbkdf2.js"> by Parvez Anandam and <href url="http://pajhome.org.uk/crypt/md5/" name="sha1.js"> by Paul Johnston.
+</p>
+
+<wireshark:right-column-end>
+
+<wireshark:page-footer>
