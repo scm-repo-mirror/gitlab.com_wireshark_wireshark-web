@@ -127,6 +127,7 @@ function show_status() {
 	});
 
 	cur_ms += interval_ms;
+	console.log("v46 interval", cur_ms, v4_ok, v4_err, v6_ok, v6_err);
 	if (cur_ms >= timeout_ms && (v4_ok || v4_err) && (v6_ok ||v6_err)) {
 		clearInterval(interval_id);
 		$("#wrapper .v4status").each(function(idx, el) {
@@ -144,6 +145,7 @@ function v46_init() {
 	var v4_url = 'http://ipv4.' + site_suf + img_path + 'ipv4.gif?id=' + id;
 	var v6_url = 'http://ipv6.' + site_suf + img_path + 'ipv6.gif?id=' + id;
 	
+	console.log("v46: loading images");
 	$("#v46img").html(
 		'<img id="v4img" src="' + v4_url + '" width="1" height="1">' +
 		'<img id="v6img" src="' + v6_url + '" width="1" height="1">'
