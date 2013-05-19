@@ -119,10 +119,10 @@ function set_bg(el, ver, distance) {
 function show_status() {
 	var distance = cur_ms / timeout_ms;
 	
-	$("#wrapper .v4status").each(function(idx, el) {
+	$("#content .v4status").each(function(idx, el) {
 		set_bg(el, 4, distance)
 	});
-	$("#wrapper .v6status").each(function(idx, el) {
+	$("#content .v6status").each(function(idx, el) {
 		set_bg(el, 6, distance)
 	});
 
@@ -130,10 +130,10 @@ function show_status() {
 	console.log("v46 interval", cur_ms, v4_ok, v4_err, v6_ok, v6_err);
 	if (cur_ms >= timeout_ms && (v4_ok || v4_err) && (v6_ok ||v6_err)) {
 		clearInterval(interval_id);
-		$("#wrapper .v4status").each(function(idx, el) {
+		$("#content .v4status").each(function(idx, el) {
 			set_bg(el, 4, 1)
 		});
-		$("#wrapper .v6status").each(function(idx, el) {
+		$("#content .v6status").each(function(idx, el) {
 			set_bg(el, 6, 1)
 		});
 	}
@@ -151,8 +151,8 @@ function v46_init() {
 		'<img id="v6img" src="' + v6_url + '" width="1" height="1">'
 	);
 
-	$("#wrapper .v46status").fill_table();
-	$("#wrapper .v4status, #wrapper .v6status").each(function(idx, el) {
+	$("#content .v46status").fill_table();
+	$("#content .v4status, #content .v6status").each(function(idx, el) {
 		set_bg_range(el)
 	});
 
