@@ -137,6 +137,10 @@ function show_status() {
 			set_bg(el, 6, 1)
 		});
 	}
+	// Fallback in case things go wrong.
+	if (cur_ms >= timeout_ms * 2) {
+		clearInterval(interval_id);
+	}		
 }
 
 
@@ -145,7 +149,7 @@ function v46_init() {
 	var v4_url = 'http://ipv4.' + site_suf + img_path + 'ipv4.gif?id=' + id;
 	var v6_url = 'http://ipv6.' + site_suf + img_path + 'ipv6.gif?id=' + id;
 	
-	console.log("v46: loading images");
+	console.log("v46: loading images", v4_url, v6_url);
 	$("#v46img").html(
 		'<img id="v4img" src="' + v4_url + '" width="1" height="1">' +
 		'<img id="v6img" src="' + v6_url + '" width="1" height="1">'
