@@ -259,6 +259,19 @@
 <script src="/mirrors.js"></script>
 <script src="{{ get_asset('/js/fill_dl.js') }}"></script>
 <script>
+$(function() {
+
+  $('.accordion').on('show', function (e) {
+    console.log('show ' + e);
+    $(e.target).prev('.accordion-heading').find('.accordion-toggle').addClass('active');
+  });
+
+  $('.accordion').on('hide', function (e) {
+    console.log('hide ' + e);
+    $(this).find('.accordion-toggle').not($(e.target)).removeClass('active');
+  });
+
+});​
 $(document).ready(function(){
   var stable_ver = "{{ versions.stable }}";
   var oldstable_ver = "{{ versions.oldstable }}";
