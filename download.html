@@ -260,15 +260,15 @@
 <script src="{{ get_asset('/js/fill_dl.js') }}"></script>
 <script>
 $(function() {
-
-  $('*').on('shown', function (e) {
+  $('div#dl_box').on('shown', function (e) {
     console.log('shown', $(e.target).attr('class'), $(e.target).attr('id'));
-    $(e.target).prev('.accordion-heading').find('.accordion-toggle').addClass('active');
+    $(e.target).prev('.accordion-heading').addClass('active');
   });
 
-  $('.accordion-body').on('hidden', function (e) {
+  $('div#dl_box').on('hidden', function (e) {
     console.log('hidden', $(e.target).attr('class'), $(e.target).attr('id'));
-    $(this).find('.accordion-toggle').not($(e.target)).removeClass('active');
+//    $(this).find('.accordion-toggle').not($(e.target)).removeClass('active');
+    $(e.target).prev('.accordion-heading').removeClass('active');
   });
 
 });
@@ -279,6 +279,8 @@ $(document).ready(function(){
 
   fill_dl_box("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
   fill_dl_mirrors("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
+
+
 });
 </script>
 
