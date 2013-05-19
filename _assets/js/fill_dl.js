@@ -286,7 +286,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
 
     var acc_html = '';
     var acc_in = ' in'
-    var acc_in = ' active'
+    var acc_active = ' active'
     var activate_header = 0;
 
     if (document.location.hash == "#oldstable-release") {
