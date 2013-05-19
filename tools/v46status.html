@@ -1,14 +1,16 @@
-#include "pageparts.wml"
-<wireshark:page-header page-title="IPv4 / IPv6 Connectivity Test">
-<wireshark:top-navbar>
+{% extends 'layout.html' %}
 
+{# $Id$
+#}
 
-<wireshark:left-column>
+{% block title %}IPv4 / IPv6 Connectivity Test{% endblock %}
 
-<wireshark:right-column-start>
+{% block content %}
 
-
-<h1>IPv4 and IPv6 Connectivity Test</h1>
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">IPv4 and IPv6 Connectivity Test</div>
 
 <div id="big46" class="v46status"></div>
 
@@ -35,6 +37,15 @@ href="http://en.wikipedia.org/wiki/Tick_%28check_mark%29">HEAVY CHECK MARK</a>
 characters, particularly older ones.
 </p>
 
-<wireshark:right-column-end>
+  </div>{# ws-well #}
+  </div>{# col-lg-8 #}
 
-<wireshark:page-footer>
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

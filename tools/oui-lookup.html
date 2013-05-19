@@ -1,6 +1,9 @@
-#include "pageparts.wml"
-<wireshark:page-header page-title="OUI Lookup Tool">
-<wireshark:top-navbar>
+{% extends 'layout.html' %}
+
+{# $Id$
+#}
+
+{% block title %}OUI Lookup Tool{% endblock %}
 
 <script type="text/javascript" src="manuf.js"></script>
 <script type="text/javascript">
@@ -120,11 +123,10 @@
 //-->
 </script>
 
-<wireshark:left-column>
-
-<wireshark:right-column-start>
-
-<h1>OUI Lookup Tool</h1>
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">OUI Lookup Tool</div>
 
   <p>
   The Wireshark OUI lookup tool provides an easy way to look up
@@ -163,6 +165,15 @@
       <i>No matches</i>
       </div>
 
-<wireshark:right-column-end>
+  </div>{# ws-well #}
+  </div>{# col-lg-8 #}
 
-<wireshark:page-footer>
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

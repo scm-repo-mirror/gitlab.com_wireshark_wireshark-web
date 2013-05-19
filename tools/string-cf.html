@@ -1,12 +1,12 @@
-#include "pageparts.wml"
-<wireshark:page-header page-title="String-Matching Capture Filter Generator">
-<wireshark:top-navbar>
+{% extends 'layout.html' %}
 
-<wireshark:left-column>
+{# $Id$
+#}
 
-<wireshark:right-column-start>
+{% block title %}String-Matching Capture Filter Generator{% endblock %}
 
-<protect>
+{% block content %}
+
 <style type="text/css">
 /* Status messages */
 #stringFilter {
@@ -23,9 +23,11 @@
     margin-top: 1em;
 }
 </style>
-</protect>
 
-<h1>String-Matching Capture Filter Generator</h1>
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">String-Matching Capture Filter Generator</div>
 
 <h2 class="dark_blue">1. Enter the string you want to match</h2>
 <form>
@@ -90,7 +92,6 @@ explanation</a> for more details.
 Probably.
 </p>
 
-<protect>
 <script type="text/javascript">
 <!--
 
@@ -181,8 +182,16 @@ $(document).ready(function(){
 });
 //-->
 </script>
-</protect>
 
-<wireshark:right-column-end>
+  </div>{# ws-well #}
+  </div>{# col-lg-8 #}
 
-<wireshark:page-footer>
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}

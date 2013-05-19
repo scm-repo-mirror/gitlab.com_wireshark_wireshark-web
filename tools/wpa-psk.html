@@ -1,9 +1,14 @@
-#include "pageparts.wml"
-<wireshark:page-header page-title="WPA PSK Generator">
-<wireshark:top-navbar>
+{% extends 'layout.html' %}
 
-<script type="text/javascript" src="sha1.js"></script>
-<script type="text/javascript" src="pbkdf2.js"></script>
+{# $Id$
+#}
+
+{% block title %}WPA PSK Generator{% endblock %}
+
+{% block content %}
+
+<script type="text/javascript" src="{{ get_asset('js/sha1.js') }}"></script>
+<script type="text/javascript" src="{{ get_asset('js/pbkdf2.js') }}"></script>
 <script type="text/javascript">
 <!--
 
@@ -49,20 +54,17 @@ function init_psk() {
 //-->
 </script>
 
-<protect>
 <script type="text/javascript">
 $(document).ready(function(){
   init_psk();
 });
 </script>
-</protect>
 
 
-<wireshark:left-column>
-
-<wireshark:right-column-start>
-
-<h1>WPA PSK (Raw Key) Generator</h1>
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">WPA PSK (Raw Key) Generator</div>
 
 <p>
 The Wireshark WPA Pre-shared Key Generator provides an easy way to convert
@@ -101,10 +103,19 @@ you don't believe us.
 </form>
 
 <p>
-This page uses <href url="http://anandam.name/pbkdf2/"
-name="pbkdf2.js"> by Parvez Anandam and <href url="http://pajhome.org.uk/crypt/md5/" name="sha1.js"> by Paul Johnston.
+This page uses <a href="http://anandam.name/pbkdf2/">pbkdf2.js</a> by Parvez Anandam and
+<a href="http://pajhome.org.uk/crypt/md5/">sha1.js</a> by Paul Johnston.
 </p>
 
-<wireshark:right-column-end>
+  </div>{# ws-well #}
+  </div>{# col-lg-8 #}
 
-<wireshark:page-footer>
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}
