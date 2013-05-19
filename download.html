@@ -261,13 +261,13 @@
 <script>
 $(function() {
 
-  $('*').on('shown', function (e) {
-    console.log('shown', e.target.nodeName, $(e.target).attr('class'));
+  $('.accordion-body').on('shown', function (e) {
+    console.log('shown', $(e.target).attr('class'), $(e.target).attr('id'));
     $(e.target).prev('.accordion-heading').find('.accordion-toggle').addClass('active');
   });
 
-  $('.accordion').on('hidden', function (e) {
-    console.log('hidden ' + e);
+  $('.accordion-body').on('hidden', function (e) {
+    console.log('hidden', $(e.target).attr('class'), $(e.target).attr('id'));
     $(this).find('.accordion-toggle').not($(e.target)).removeClass('active');
   });
 
