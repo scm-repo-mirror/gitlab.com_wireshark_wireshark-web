@@ -1,0 +1,177 @@
+// Some code based on http://www.braintrust.co.nz/ipv6wwwtest/
+
+// Requires jQuery.
+
+var site_suf = 'wireshark.org';		// Domain suffix, e.g. example.com
+var timeout_ms = 10 * 1000;		// Connectivity timeout, milliseconds
+var interval_ms = 250;			// Connectivity check interval, milliseconds
+var img_path = '/image/';		// Path to images 
+
+var cur_ms = 0;
+var interval_id;
+var v4_ok = false;
+var v6_ok = false;
+var v4_err = false;
+var v6_err = false;
+
+function parse_color(color) {
+	var copied_from='http://www.adaptavist.com/display/jQuery/Colour+Library';
+	// Look for rgb(int,int,int) or rgba(int,int,int,float)
+	if ( (m = /^\s*rgb(a)?\(\s*([0-9]{1,3})\s*,\s*([0-9]{1,3})\s*,\s*([0-9]{1,3})\s*(?:,\s*([0-9]+(?:\.[0-9]+)?)\s*)?\)\s*$/.exec(color)) && !m[1] === !m[5] ) {
+		return [parseInt(m[2],10), parseInt(m[3],10), parseInt(m[4],10), m[5] ? parseFloat(m[5]) : 1];
+	}
+
+	// Look for rgb(float%,float%,float%) or rgba(float%,float%,float%,float)
+	if ( (m = /^\s*rgb(a)?\(\s*([0-9]+(?:\.[0-9]+)?)\%\s*,\s*([0-9]+(?:\.[0-9]+)?)\%\s*,\s*([0-9]+(?:\.[0-9]+)?)\%\s*(?:,\s*([0-9]+(?:\.[0-9]+)?)\s*)?\)\s*$/.exec(color)) && !m[1] === !m[5] ) {
+		return [parseFloat(m[2])*255/100, parseFloat(m[3])*255/100, parseFloat(m[4])*255/100, m[5] ? parseFloat(m[5]) : 1];
+	}
+
+	// Look for #a0b1c2
+	if ( (m = /^\s*#([a-fA-F0-9]{2})([a-fA-F0-9]{2})([a-fA-F0-9]{2})\s*$/.exec(color)) ) {
+		return [parseInt(m[1],16), parseInt(m[2],16), parseInt(m[3],16), 1];
+	}
+
+	// Look for #fff
+	if ( (m = /^\s*#([a-fA-F0-9])([a-fA-F0-9])([a-fA-F0-9])\s*$/.exec(color)) ) {
+		return [parseInt(m[1]+m[1],16), parseInt(m[2]+m[2],16), parseInt(m[3]+m[3],16), 1];
+	}
+
+	// Look for hsl(int,float%,float%) or hsla(int,float%,float%,float)
+	if ( (m = /^\s*hsl(a)?\(\s*([0-9]{1,3})\s*,\s*([0-9]+(?:\.[0-9]+)?)\%\s*,\s*([0-9]+(?:\.[0-9]+)?)\%\s*(?:,\s*([0-9]+(?:\.[0-9]+)?)\s*)?\)\s*$/.exec(color)) && !m[1] === !m[5] ) {
+		return [parseInt(m[2],10)/360, parseFloat(m[3])/100, parseFloat(m[4])/100, m[5] ? parseFloat(m[5]) : 1];
+	}
+
+	// Force a valid (dark) color.
+	return [255,255,255];
+}
+
+$.fn.fill_table = function() {
+	$(this).html(
+		"<table><tbody><tr>" +
+		"<td class=\"v4status\">IPv4 ?</td>" +
+		"<td class=\"v6status\">IPv6 ?</td>" +
+		"</tr></tbody><table>"
+		);
+
+}
+
+// We need: start bg, good bg, bad bg.
+// We have: start bg.
+
+function set_bg_range(el) {
+	var rgb = $(el).css("backgroundColor");
+	//var parts = rgb.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+	var parts = parse_color(rgb);
+	// http://stackoverflow.com/questions/596216/formula-to-determine-brightness-of-rgb-color
+	// http://en.wikipedia.org/wiki/Luma_(video)
+	var luminance = parts[1] * 0.299 + parts[2] * 0.587 + parts[3] * 0.112;
+
+	$(el).data('start_r', parts[1]);
+	$(el).data('start_g', parts[2]);
+	$(el).data('start_b', parts[3]);
+	if (luminance > 127) { // Light background
+		$(el).data('end_t_r', 0x8a);
+		$(el).data('end_t_g', 0xe2);
+		$(el).data('end_t_b', 0x34);
+		$(el).data('end_f_r', 0xef);
+		$(el).data('end_f_g', 0x39);
+		$(el).data('end_f_b', 0x39);
+	} else {	// Dark background
+		$(el).data('end_t_r', 0x4e);
+		$(el).data('end_t_g', 0x9a);
+		$(el).data('end_t_b', 0x06);
+		$(el).data('end_f_r', 0xa4);
+		$(el).data('end_f_g', 0x00);
+		$(el).data('end_f_b', 0x00);
+	}
+}
+
+function set_bg(el, ver, distance) {
+	var ok = (ver == 4) ? v4_ok : v6_ok;
+	var error = (ver == 4) ? v4_err : v6_err;
+	if (ok) {
+		$(el).css("background-color",
+			  "rgb(" +
+				$(el).data('end_t_r') + "," +
+				$(el).data('end_t_g') + "," +
+				$(el).data('end_t_b') + ")"
+				);
+		$(el).html("IPv" + ver + " ✔");
+	} else {
+		if (distance > 1 || error) {
+			distance = 1;
+		}
+		cur_r = (1 - distance) * $(el).data('start_r') + distance * $(el).data('end_f_r');
+		cur_g = (1 - distance) * $(el).data('start_g') + distance * $(el).data('end_f_g');
+		cur_b = (1 - distance) * $(el).data('start_b') + distance * $(el).data('end_f_b');
+		$(el).css("background-color",
+			  "rgb(" +
+				parseInt(cur_r) + "," +
+				parseInt(cur_g) + "," +
+				parseInt(cur_b) + ")"
+				);
+		if (distance == 1) {
+			$(el).html("IPv" + ver + " ✘");
+		}
+	}
+}
+
+function show_status() {
+	var distance = cur_ms / timeout_ms;
+	
+	$("#wrapper .v4status").each(function(idx, el) {
+		set_bg(el, 4, distance)
+	});
+	$("#wrapper .v6status").each(function(idx, el) {
+		set_bg(el, 6, distance)
+	});
+
+	cur_ms += interval_ms;
+	if (cur_ms >= timeout_ms && (v4_ok || v4_err) && (v6_ok ||v6_err)) {
+		clearInterval(interval_id);
+		$("#wrapper .v4status").each(function(idx, el) {
+			set_bg(el, 4, 1)
+		});
+		$("#wrapper .v6status").each(function(idx, el) {
+			set_bg(el, 6, 1)
+		});
+	}
+}
+
+
+function v46_init() {
+	var id = Math.floor(Math.random()*Math.pow(2,31));
+	var v4_url = 'http://ipv4.' + site_suf + img_path + 'ipv4.gif?id=' + id;
+	var v6_url = 'http://ipv6.' + site_suf + img_path + 'ipv6.gif?id=' + id;
+	
+	$("#v46img").html(
+		'<img id="v4img" src="' + v4_url + '" width="1" height="1">' +
+		'<img id="v6img" src="' + v6_url + '" width="1" height="1">'
+	);
+
+	$("#wrapper .v46status").fill_table();
+	$("#wrapper .v4status, #wrapper .v6status").each(function(idx, el) {
+		set_bg_range(el)
+	});
+
+	$("#v4img").load(function() {
+		v4_ok = true;
+	});
+	$("#v6img").load(function() {
+		v6_ok = true;
+	});
+	$("#v4img").error(function() {
+		v4_err = true;
+	});
+	$("#v6img").error(function() {
+		v6_err = true;
+	});
+
+	interval_id = setInterval(show_status, interval_ms);
+}
+
+
+// ...and away we go!
+$(document).ready(function(){
+	v46_init();
+});

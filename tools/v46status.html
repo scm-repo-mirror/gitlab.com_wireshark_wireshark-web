@@ -48,4 +48,12 @@ characters, particularly older ones.
 
 </div>
 
+<script type="text/javascript">
+if (document.location.protocol == 'http:') {
+  jQuery(window).load(function(){
+    $.ajax({ cache: true, dataType: "script", url: "{{ get_asset('/js/v46status.js') }}" });
+  });
+}
+</script>
+
 {% endblock content %}
