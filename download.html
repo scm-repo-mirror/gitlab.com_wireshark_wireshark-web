@@ -262,7 +262,7 @@
 $(function() {
 
   $('*').on('shown', function (e) {
-    console.log('shown ' + e);
+    console.log('shown ' + e.name);
     $(e.target).prev('.accordion-heading').find('.accordion-toggle').addClass('active');
   });
 
