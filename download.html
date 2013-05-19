@@ -261,7 +261,7 @@
 <script>
 $(function() {
 
-  $(/*'.accordion'*/).on('shown', function (e) {
+  $('*').on('shown', function (e) {
     console.log('shown ' + e);
     $(e.target).prev('.accordion-heading').find('.accordion-toggle').addClass('active');
   });
