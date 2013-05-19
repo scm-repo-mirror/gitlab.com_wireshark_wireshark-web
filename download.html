@@ -260,14 +260,13 @@
 <script src="{{ get_asset('/js/fill_dl.js') }}"></script>
 <script>
 $(function() {
-  $('div#dl_box').on('shown', function (e) {
-    console.log('shown', $(e.target).attr('class'), $(e.target).attr('id'));
+  $('div#dl_box').on('show', function (e) {
+    console.log('show', $(e.target).attr('class'), $(e.target).attr('id'));
     $(e.target).prev('.accordion-heading').addClass('active');
   });
 
   $('div#dl_box').on('hidden', function (e) {
     console.log('hidden', $(e.target).attr('class'), $(e.target).attr('id'));
-//    $(this).find('.accordion-toggle').not($(e.target)).removeClass('active');
     $(e.target).prev('.accordion-heading').removeClass('active');
   });
 
