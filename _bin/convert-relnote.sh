@@ -25,20 +25,23 @@ if [ -z "$VERSION" ] ; then
     exit 1
 fi
 
-WMLFILE="wireshark-$VERSION.wml"
+JINJAFILE="wireshark-$VERSION.wml"
 
-echo "Converting $RELNOTE to $WMLFILE"
+echo "Converting $RELNOTE to $JINJAFILE"
 
-cd $BASEDIR
+cd $BASEDIR/../docs/relnotes
 
-cat > "$WMLFILE" <<FIN
-#include "pageparts.wml"
-<wireshark:page-header page-title="Wireshark $VERSION Release Notes">
-<wireshark:top-navbar>
+cat > "$JINJAFILE" <<FIN
+{% extends 'layout.html' %}
 
-<wireshark:left-column>
+{# $Id$ #}
 
-<wireshark:right-column-start>
+{% block title %}Wireshark $VERSION Release Notes{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
 
 FIN
 
@@ -47,12 +50,21 @@ FIN
 cat $WSDIR/$RELNOTE | \
     sed -e 's/^<html.*<body[^>]*>//' | \
     sed -e 's:</body></html>::' \
-    >> $WMLFILE
+    >> $JINJAFILE
 
-cat >> $WMLFILE <<FIN
+cat >> $JINJAFILE <<FIN
 
-<wireshark:right-column-end>
-<wireshark:page-footer>
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}
 FIN
 
-svn info $WMLFILE > /dev/null 2>&1 || svn add $WMLFILE
+svn info $JINJAFILE > /dev/null 2>&1 || svn add $JINJAFILE
