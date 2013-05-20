@@ -2,9 +2,10 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>rawshark - The Wireshark Network Analyzer 1.8.0</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>rawshark - The Wireshark Network Analyzer 1.10.0</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:_mdnsresponder@b1026.apple.com" />
 </head>
 
 <body>
@@ -87,15 +88,21 @@ file on disk.</p>
         uint32_t len;         /* &quot;On the wire&quot; length of the packet */
         uint8_t data[caplen]; /* Packet data */
     };</pre>
-<p>If <strong>-p</strong> is supplied <strong>rawshark</strong> expects the following format. This matches the
-pcap_pkthdr struct and packet data used in libpcap. Note that the time stamp
-value will match the previous format on some systems but not others.</p>
+<p>If <strong>-p</strong> is supplied <strong>rawshark</strong> expects the following format.  This
+matches the <em>struct pcap_pkthdr</em> structure and packet data used in
+libpcap.  This structure's format is platform-dependent; the size of the
+<em>tv_sec</em> field in the <em>struct timeval</em> structure could be 32 bits or
+64 bits.  For <strong>rawshark</strong> to work, the layout of the structure in the
+input must match the layout of the structure in <strong>rawshark</strong>.  Note that
+this format will probably be the same as the previous format if
+<strong>rawshark</strong> is a 32-bit program, but will not necessarily be the same if
+<strong>rawshark</strong> is a 64-bit program.</p>
 <pre>
     struct rawshark_rec_s {
         struct timeval ts;    /* Time stamp */
         uint32_t caplen;      /* Length of the packet buffer */
         uint32_t len;         /* &quot;On the wire&quot; length of the packet */
-        uint8_t *data;        /* Packet data */
+        uint8_t data[caplen]; /* Packet data */
     };</pre>
 <p>In either case, the endianness (byte ordering) of each integer must match the
 system on which <strong>rawshark</strong> is running.</p>
@@ -193,6 +200,8 @@ turned on.</p>
 <p>The argument is a string that may contain the letters:</p>
 <p><strong>m</strong> to enable MAC address resolution</p>
 <p><strong>n</strong> to enable network address resolution</p>
+<p><strong>N</strong> to enable using external resolvers (e.g., DNS) for network address
+resolution</p>
 <p><strong>t</strong> to enable transport-layer port number resolution</p>
 <p><strong>C</strong> to enable concurrent (asynchronous) DNS lookups</p>
 </dd>
@@ -447,6 +456,15 @@ This comes at the expense of significant extra memory usage.</p>
 per-file memory is initialized to 0xBADDCAFE when the memory is allocated
 and is reset to 0xDEADBEEF when the memory is freed.  This functionality is
 useful mainly to developers looking for bugs in the way memory is handled.</p>
+</dd>
+<dt><strong><a name="wireshark_debug_wmem_override" class="item">WIRESHARK_DEBUG_WMEM_OVERRIDE</a></strong></dt>
+
+<dd>
+<p>Setting this environment variable forces the wmem framework to use the
+specified allocator backend for *all* allocations, regardless of which
+backend is normally specified by the code. This is mainly useful to developers
+when testing or debugging. See <em>README.wmem</em> in the source distribution for
+details.</p>
 </dd>
 <dt><strong><a name="wireshark_run_from_build_directory" class="item">WIRESHARK_RUN_FROM_BUILD_DIRECTORY</a></strong></dt>
 

@@ -2,9 +2,10 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>editcap - The Wireshark Network Analyzer 1.8.0</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>editcap - The Wireshark Network Analyzer 1.10.0</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:_mdnsresponder@b1026.apple.com" />
 </head>
 
 <body>
@@ -49,7 +50,6 @@
 [&nbsp;<strong>-E</strong>&nbsp;&lt;error&nbsp;probability&gt;&nbsp;]
 [&nbsp;<strong>-F</strong>&nbsp;&lt;file&nbsp;format&gt;&nbsp;]
 [&nbsp;<strong>-h</strong>&nbsp;]
-[&nbsp;<strong>-H</strong>&nbsp;&lt;input&nbsp;hosts&nbsp;file&lt;gt ]&gt;
 [&nbsp;<strong>-i</strong>&nbsp;&lt;seconds&nbsp;per&nbsp;file&gt;&nbsp;]
 [&nbsp;<strong>-r</strong>&nbsp;]
 [&nbsp;<strong>-s</strong>&nbsp;&lt;snaplen&gt;&nbsp;]
@@ -57,7 +57,6 @@
 [&nbsp;<strong>-t</strong>&nbsp;&lt;time&nbsp;adjustment&gt;&nbsp;]
 [&nbsp;<strong>-T</strong>&nbsp;&lt;encapsulation&nbsp;type&gt;&nbsp;]
 [&nbsp;<strong>-v</strong>&nbsp;]
-[&nbsp;<strong>-W</strong>&nbsp;&lt;file&nbsp;format&nbsp;option&gt;]
 <em>infile</em>
 <em>outfile</em>
 [&nbsp;<em>packet#</em>[-<em>packet#</em>]&nbsp;...&nbsp;]</p>
@@ -179,14 +178,6 @@ is the <strong>libpcap</strong> format.</p>
 <dd>
 <p>Prints the version and options and exits.</p>
 </dd>
-<dt><strong><a name="h_input_hosts_file" class="item">-H  &lt;input &quot;hosts&quot; file&gt;</a></strong></dt>
-
-<dd>
-<p>Read a list of address to host name mappings and include the result in
-the output file. Implies <strong>-W n</strong>.</p>
-<p>The input file format is described at
-<a href="http://en.wikipedia.org/wiki/Hosts_%28file%29">http://en.wikipedia.org/wiki/Hosts_%28file%29</a>.</p>
-</dd>
 <dt><strong><a name="i_seconds_per_file" class="item">-i  &lt;seconds per file&gt;</a></strong></dt>
 
 <dd>
@@ -306,19 +297,6 @@ result in very long processing times for <strong>editcap</strong>.</p>
 <p>NOTE: The <strong>-w</strong> option assumes that the packets are in chronological order.
 If the packets are NOT in chronological order then the <strong>-w</strong> duplication
 removal option may not identify some duplicates.</p>
-</dd>
-<dt><strong><a name="w_file_format_option" class="item">-W  &lt;file format option&gt;</a></strong></dt>
-
-<dd>
-<p>Save extra information in the file if the format supports it. For
-example,</p>
-<pre>
-  -F pcapng -W n</pre>
-<p>will save host name resolution records along with captured packets.</p>
-<p>Future versions of Wireshark may automatically change the capture format to
-<strong>pcapng</strong> as needed.</p>
-<p>The argument is a string that may contain the following letter:</p>
-<p><strong>n</strong> write network address resolution information (pcapng only)</p>
 </dd>
 </dl>
 <p>

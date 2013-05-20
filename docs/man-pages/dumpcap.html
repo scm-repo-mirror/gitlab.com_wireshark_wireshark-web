@@ -2,9 +2,10 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>dumpcap - The Wireshark Network Analyzer 1.8.0</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>dumpcap - The Wireshark Network Analyzer 1.10.0</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:_mdnsresponder@b1026.apple.com" />
 </head>
 
 <body>
@@ -46,20 +47,24 @@
 [&nbsp;<strong>-b</strong>&nbsp;&lt;capture&nbsp;ring&nbsp;buffer&nbsp;option&gt;]&nbsp;...
 [&nbsp;<strong>-B</strong>&nbsp;&lt;capture&nbsp;buffer&nbsp;size&gt;&nbsp;]&nbsp;
 [&nbsp;<strong>-c</strong>&nbsp;&lt;capture&nbsp;packet&nbsp;count&gt;&nbsp;]
+[&nbsp;<strong>-C</strong>&nbsp;&lt;byte&nbsp;limit&gt;&nbsp;]
 [&nbsp;<strong>-d</strong>&nbsp;]
 [&nbsp;<strong>-D</strong>&nbsp;]
 [&nbsp;<strong>-f</strong>&nbsp;&lt;capture&nbsp;filter&gt;&nbsp;]
+[&nbsp;<strong>-g</strong>&nbsp;]
 [&nbsp;<strong>-h</strong>&nbsp;]
-[&nbsp;<strong>-i</strong>&nbsp;&lt;capture&nbsp;interface&gt;|-&nbsp;]
+[&nbsp;<strong>-i</strong>&nbsp;&lt;capture&nbsp;interface&gt;|rpcap://&lt;host&gt;/&lt;capture&nbsp;interface&gt;|TCP@&lt;host&gt;:&lt;port&gt;|-&nbsp;]
 [&nbsp;<strong>-I</strong>&nbsp;]
 [&nbsp;<strong>-L</strong>&nbsp;]
 [&nbsp;<strong>-M</strong>&nbsp;]
 [&nbsp;<strong>-n</strong>&nbsp;]
+[&nbsp;<strong>-N</strong>&nbsp;&lt;packet&nbsp;limit&gt;&nbsp;]
 [&nbsp;<strong>-p</strong>&nbsp;]
 [&nbsp;<strong>-P</strong>&nbsp;]
 [&nbsp;<strong>-q</strong>&nbsp;]
 [&nbsp;<strong>-s</strong>&nbsp;&lt;capture&nbsp;snaplen&gt;&nbsp;]
 [&nbsp;<strong>-S</strong>&nbsp;]
+[&nbsp;<strong>-t</strong>&nbsp;]
 [&nbsp;<strong>-v</strong>&nbsp;]
 [&nbsp;<strong>-w</strong>&nbsp;&lt;outfile&gt;&nbsp;]
 [&nbsp;<strong>-y</strong>&nbsp;&lt;capture&nbsp;link&nbsp;type&gt;&nbsp;]</p>
@@ -137,11 +142,11 @@ of size one megabyte.</p>
 <dt><strong><a name="b_capture_buffer_size" class="item">-B  &lt;capture buffer size&gt;</a></strong></dt>
 
 <dd>
-<p>Set capture buffer size (in MB, default is 1MB).  This is used by the
+<p>Set capture buffer size (in MB, default is 2MB).  This is used by the
 the capture driver to buffer packet data until that data can be written
 to disk.  If you encounter packet drops while capturing, try to increase
 this size.  Note that, while <strong>Dumpcap</strong> attempts to set the buffer size
-to 1MB by default, and can be told to set it to a larger value, the
+to 2MB by default, and can be told to set it to a larger value, the
 system or interface on which you're capturing might silently limit the
 capture buffer size to a lower value or raise it to a higher value.</p>
 <p>This is available on UNIX systems with libpcap 1.0.0 or later and on
@@ -159,6 +164,14 @@ the default capture buffer size is used if provided.</p>
 <dd>
 <p>Set the maximum number of packets to read when capturing live
 data.</p>
+</dd>
+<dt><strong><a name="c_byte_limit" class="item">-C  &lt;byte limit&gt;</a></strong></dt>
+
+<dd>
+<p>Limit the amount of memory in bytes used for storing captured packets
+in memory while processing it.
+If used in combination with the <strong>-N</strong> option, both limits will apply.
+Setting this limit will enable the usage of the separate thread per interface.</p>
 </dd>
 <dt><strong><a name="d" class="item">-d</a></strong></dt>
 
@@ -198,12 +211,19 @@ the interface specified by the last <strong>-i</strong> option occurring before
 this option. If the capture filter expression is not set specifically,
 the default capture filter expression is used if provided.</p>
 </dd>
+<dt><strong><a name="g" class="item">-g</a></strong></dt>
+
+<dd>
+<p>This option causes the output file(s) to be created with group-read permission
+(meaning that the output file(s) can be read by other members of the calling
+user's group).</p>
+</dd>
 <dt><strong><a name="h" class="item">-h</a></strong></dt>
 
 <dd>
 <p>Print the version and options and exits.</p>
 </dd>
-<dt><strong><a name="i_capture_interface" class="item">-i  &lt;capture interface&gt;|-</a></strong></dt>
+<dt><strong><a name="i_capture_interface_rpcap_host_capture_interface_tcp_host_port" class="item">-i  &lt;capture interface&gt;|rpcap://&lt;host&gt;/&lt;capture interface&gt;|TCP@&lt;host&gt;:&lt;port&gt;|-</a></strong></dt>
 
 <dd>
 <p>Set the name of the network interface or pipe to use for live packet
@@ -261,6 +281,14 @@ The machine-readable output is intended to be read by <strong>Wireshark</strong>
 <dd>
 <p>Save files as pcap-ng. This is the default.</p>
 </dd>
+<dt><strong><a name="n_packet_limit" class="item">-N  &lt;packet limit&gt;</a></strong></dt>
+
+<dd>
+<p>Limit the number of packets used for storing captured packets
+in memory while processing it.
+If used in combination with the <strong>-C</strong> option, both limits will apply.
+Setting this limit will enable the usage of the separate thread per interface.</p>
+</dd>
 <dt><strong><a name="p" class="item">-p</a></strong></dt>
 
 <dd>
@@ -314,6 +342,11 @@ the default snapshot length is used if provided.</p>
 
 <dd>
 <p>Print statistics for each interface once every second.</p>
+</dd>
+<dt><strong><a name="t" class="item">-t</a></strong></dt>
+
+<dd>
+<p>Use a separate thread per interface.</p>
 </dd>
 <dt><strong><a name="v" class="item">-v</a></strong></dt>
 

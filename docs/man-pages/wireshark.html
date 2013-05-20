@@ -2,9 +2,10 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>The Wireshark Network Analyzer 1.8.0</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>The Wireshark Network Analyzer 1.10.0</title>
+<link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:_mdnsresponder@b1026.apple.com" />
 </head>
 
 <body>
@@ -54,10 +55,9 @@
 <p><strong>wireshark</strong>
 [&nbsp;<strong>-a</strong>&nbsp;&lt;capture&nbsp;autostop&nbsp;condition&gt;&nbsp;]&nbsp;...
 [&nbsp;<strong>-b</strong>&nbsp;&lt;capture&nbsp;ring&nbsp;buffer&nbsp;option&gt;&nbsp;]&nbsp;...
-[&nbsp;<strong>-B</strong>&nbsp;&lt;capture&nbsp;buffer&nbsp;size&nbsp;(Win32&nbsp;only)&gt;&nbsp;]&nbsp;
+[&nbsp;<strong>-B</strong>&nbsp;&lt;capture&nbsp;buffer&nbsp;size&gt;&nbsp;]&nbsp;
 [&nbsp;<strong>-c</strong>&nbsp;&lt;capture&nbsp;packet&nbsp;count&gt;&nbsp;]
 [&nbsp;<strong>-C</strong>&nbsp;&lt;configuration&nbsp;profile&gt;&nbsp;]
-[&nbsp;<strong>-d</strong>&nbsp;&lt;display&nbsp;filter&gt;&nbsp;]
 [&nbsp;<strong>-D</strong>&nbsp;]
 [&nbsp;<strong>--display=</strong>&lt;X&nbsp;display&nbsp;to&nbsp;use&gt;&nbsp;]&nbsp;
 [&nbsp;<strong>-f</strong>&nbsp;&lt;capture&nbsp;filter&gt;&nbsp;]
@@ -87,6 +87,7 @@
 [&nbsp;<strong>-w</strong>&nbsp;&lt;outfile&gt;&nbsp;]
 [&nbsp;<strong>-X</strong>&nbsp;&lt;eXtension&nbsp;option&gt;&nbsp;]
 [&nbsp;<strong>-y</strong>&nbsp;&lt;capture&nbsp;link&nbsp;type&gt;&nbsp;]
+[&nbsp;<strong>-Y</strong>&nbsp;&lt;displaY&nbsp;filter&gt;&nbsp;]
 [&nbsp;<strong>-z</strong>&nbsp;&lt;statistics&gt;&nbsp;]
 [&nbsp;&lt;infile&gt;&nbsp;]</p>
 <p>
@@ -213,6 +214,12 @@ and various other tools using libpcap's/tcpdump's capture format</a></strong>
 instruments</a></strong>
 
 </li>
+<li><strong><a name="mpeg_2_transport_streams_as_defined_in_iso_iec_13818_1" class="item">MPEG-2 Transport Streams as defined in ISO/IEC 13818-1</a></strong>
+
+</li>
+<li><strong><a name="rabbit_labs_cam_inspector_files" class="item">Rabbit Labs CAM Inspector files</a></strong>
+
+</li>
 </ul>
 <p>There is no need to tell <strong>Wireshark</strong> what type of
 file you are reading; it will determine the file type by itself.
@@ -297,11 +304,11 @@ of size one megabyte.</p>
 <dt><strong><a name="b_capture_buffer_size" class="item">-B  &lt;capture buffer size&gt;</a></strong></dt>
 
 <dd>
-<p>Set capture buffer size (in MB, default is 1MB).  This is used by the
+<p>Set capture buffer size (in MB, default is 2MB).  This is used by the
 the capture driver to buffer packet data until that data can be written
 to disk.  If you encounter packet drops while capturing, try to increase
-this size.  Note that, while <strong>Tshark</strong> attempts to set the buffer size
-to 1MB by default, and can be told to set it to a larger value, the
+this size.  Note that, while <strong>Wireshark</strong> attempts to set the buffer size
+to 2MB by default, and can be told to set it to a larger value, the
 system or interface on which you're capturing might silently limit the
 capture buffer size to a lower value or raise it to a higher value.</p>
 <p>This is available on UNIX systems with libpcap 1.0.0 or later and on
@@ -324,11 +331,6 @@ data.</p>
 
 <dd>
 <p>Start with the given configuration profile.</p>
-</dd>
-<dt><strong><a name="d_display_filter" class="item">-d  &lt;display filter&gt;</a></strong></dt>
-
-<dd>
-<p>Start with the given display filter.</p>
 </dd>
 <dt><strong><a name="d" class="item">-D</a></strong></dt>
 
@@ -488,6 +490,8 @@ are turned on.</p>
 <p>The argument is a string that may contain the letters:</p>
 <p><strong>m</strong> to enable MAC address resolution</p>
 <p><strong>n</strong> to enable network address resolution</p>
+<p><strong>N</strong> to enable using external resolvers (e.g., DNS) for network address
+resolution</p>
 <p><strong>t</strong> to enable transport-layer port number resolution</p>
 <p><strong>C</strong> to enable concurrent (asynchronous) DNS lookups</p>
 </dd>
@@ -620,6 +624,11 @@ If used after an <strong>-i</strong> option, it sets the capture link type for
 the interface specified by the last <strong>-i</strong> option occurring before
 this option.  If the capture link type is not set specifically,
 the default capture link type is used if provided.</p>
+</dd>
+<dt><strong><a name="y_display_filter" class="item">-Y  &lt;displaY filter&gt;</a></strong></dt>
+
+<dd>
+<p>Start with the given display filter.</p>
 </dd>
 <dt><strong><a name="z_statistics" class="item">-z  &lt;statistics&gt;</a></strong></dt>
 
@@ -2694,6 +2703,15 @@ per-file memory is initialized to 0xBADDCAFE when the memory is allocated
 and is reset to 0xDEADBEEF when the memory is freed.  This functionality is
 useful mainly to developers looking for bugs in the way memory is handled.</p>
 </dd>
+<dt><strong><a name="wireshark_debug_wmem_override" class="item">WIRESHARK_DEBUG_WMEM_OVERRIDE</a></strong></dt>
+
+<dd>
+<p>Setting this environment variable forces the wmem framework to use the
+specified allocator backend for *all* allocations, regardless of which
+backend is normally specified by the code. This is mainly useful to developers
+when testing or debugging. See <em>README.wmem</em> in the source distribution for
+details.</p>
+</dd>
 <dt><strong><a name="wireshark_run_from_build_directory" class="item">WIRESHARK_RUN_FROM_BUILD_DIRECTORY</a></strong></dt>
 
 <dd>
@@ -2795,9 +2813,8 @@ text2pcap(1), pcap-filter(7) or <code>tcpdump(8)</code> if it doesn't exist.</p>
 <p>
 </p>
 <hr />
-<h1><a name="authors__for_html__pre_">AUTHORS
-=for html &lt;pre&gt;</a></h1>
-<p>Original Author
+<h1><a name="authors">AUTHORS</a></h1>
+<pre><p>Original Author
 -------- ------
 Gerald Combs            &lt;gerald[AT]wireshark.org&gt;</p>
 <p>Contributors
@@ -2806,7 +2823,7 @@ Gilbert Ramirez         &lt;gram[AT]alumni.rice.edu&gt;
 Thomas Bottom           &lt;tom.bottom[AT]labxtechnologies.com&gt; 
 Chris Pane              &lt;chris.pane[AT]labxtechnologies.com&gt; 
 Hannes R. Boehm         &lt;hannes[AT]boehm.org&gt; 
-Mike Hall               &lt;mike [AT] hallzone.net&gt; 
+Mike Hall               &lt;mike[AT]hallzone.net&gt; 
 Bobo Rajec              &lt;bobo[AT]bsp-consulting.sk&gt; 
 Laurent Deniel          &lt;laurent.deniel[AT]free.fr&gt; 
 Don Lafontaine          &lt;lafont02[AT]cn.ca&gt; 
@@ -2853,18 +2870,18 @@ Florian Lohoff          &lt;flo[AT]rfc822.org&gt;
 Jochen Friedrich        &lt;jochen+ethereal[AT]scram.de&gt; 
 Paul Welchinski         &lt;paul.welchinski[AT]telusplanet.net&gt; 
 Doug Nazar              &lt;nazard[AT]dragoninc.on.ca&gt; 
-Andreas Sikkema         &lt;h323 [AT] ramdyne.nl&gt; 
+Andreas Sikkema         &lt;h323[AT]ramdyne.nl&gt; 
 Mark Muhlestein         &lt;mmm[AT]netapp.com&gt; 
 Graham Bloice           &lt;graham.bloice[AT]trihedral.com&gt; 
 Ralf Schneider          &lt;ralf.schneider[AT]alcatel.se&gt; 
-Yaniv Kaul              &lt;mykaul [AT] gmail.com&gt; 
+Yaniv Kaul              &lt;mykaul[AT]gmail.com&gt; 
 Paul Ionescu            &lt;paul[AT]acorp.ro&gt; 
 Mark Burton             &lt;markb[AT]ordern.com&gt; 
 Stefan Raab             &lt;sraab[AT]cisco.com&gt; 
 Mark Clayton            &lt;clayton[AT]shore.net&gt; 
 Michael Rozhavsky       &lt;mike[AT]tochna.technion.ac.il&gt; 
 Dug Song                &lt;dugsong[AT]monkey.org&gt; 
-Michael T&uuml;xen           &lt;tuexen [AT] fh-muenster.de&gt; 
+Michael T&uuml;xen           &lt;tuexen[AT]fh-muenster.de&gt; 
 Bruce Korb              &lt;bkorb[AT]sco.com&gt; 
 Jose Pedro Oliveira     &lt;jpo[AT]di.uminho.pt&gt; 
 David Frascone          &lt;dave[AT]frascone.com&gt; 
@@ -2880,7 +2897,7 @@ Santeri Paavolainen     &lt;santtu[AT]ssh.com&gt;
 Ulrich Kiermayr         &lt;uk[AT]ap.univie.ac.at&gt; 
 Neil Hunter             &lt;neil.hunter[AT]energis-squared.com&gt; 
 Ralf Holzer             &lt;ralf[AT]well.com&gt; 
-Craig Rodrigues         &lt;rodrigc [AT] attbi.com&gt; 
+Craig Rodrigues         &lt;rodrigc[AT]attbi.com&gt; 
 Ed Warnicke             &lt;hagbard[AT]physics.rutgers.edu&gt; 
 Johan Jorgensen         &lt;johan.jorgensen[AT]axis.com&gt; 
 Frank Singleton         &lt;frank.singleton[AT]ericsson.com&gt; 
@@ -2917,7 +2934,7 @@ Juan Toledo             &lt;toledo[AT]users.sourceforge.net&gt;
 Jean-Christian Pennetier &lt;jeanchristian.pennetier[AT]rd.francetelecom.fr&gt; 
 Jian Yu                 &lt;bgp4news[AT]yahoo.com&gt; 
 Eran Mann               &lt;emann[AT]opticalaccess.com&gt; 
-Andy Hood               &lt;ajhood [AT] fl.net.au&gt; 
+Andy Hood               &lt;ajhood[AT]fl.net.au&gt; 
 Randy McEoin            &lt;rmceoin[AT]ahbelo.com&gt; 
 Edgar Iglesias          &lt;edgar.iglesias[AT]axis.com&gt; 
 Martina Obermeier       &lt;Martina.Obermeier[AT]icn.siemens.de&gt; 
@@ -2932,7 +2949,7 @@ Aamer Akhter            &lt;aakhter[AT]cisco.com&gt;
 Pekka Savola            &lt;pekkas[AT]netcore.fi&gt; 
 David Eisner            &lt;cradle[AT]Glue.umd.edu&gt; 
 Steve Dickson           &lt;steved[AT]talarian.com&gt; 
-Markus Seehofer         &lt;Markus.Seehofer [AT] hirschmann.de&gt; 
+Markus Seehofer         &lt;Markus.Seehofer[AT]hirschmann.de&gt; 
 Lee Berger              &lt;lberger[AT]roy.org&gt; 
 Motonori Shindo         &lt;motonori[AT]shin.do&gt; 
 Terje Krogdahl          &lt;tekr[AT]nextra.com&gt; 
@@ -2952,7 +2969,7 @@ Gordon McKinney         &lt;gordon[AT]night-ray.com&gt;
 Pavel Novotny           &lt;Pavel.Novotny[AT]icn.siemens.de&gt; 
 Shinsuke Suzuki         &lt;suz[AT]kame.net&gt; 
 Andrew C. Feren         &lt;acferen[AT]yahoo.com&gt; 
-Tomas Kukosa            &lt;tomas.kukosa [AT] siemens.com&gt; 
+Tomas Kukosa            &lt;tomas.kukosa[AT]siemens.com&gt; 
 Andreas Stockmeier      &lt;a.stockmeier[AT]avm.de&gt; 
 Pekka Nikander          &lt;pekka.nikander[AT]nomadiclab.com&gt; 
 Hamish Moffatt          &lt;hamish[AT]cloud.net.au&gt; 
@@ -3014,7 +3031,7 @@ Peter Hawkins           &lt;peter[AT]hawkins.emu.id.au&gt;
 Bill Fumerola           &lt;billf[AT]FreeBSD.org&gt; 
 Chris Waters            &lt;chris[AT]waters.co.nz&gt; 
 Solomon Peachy          &lt;pizza[AT]shaftnet.org&gt; 
-Jaime Fournier          &lt;Jaime.Fournier [AT] hush.com&gt; 
+Jaime Fournier          &lt;Jaime.Fournier[AT]hush.com&gt; 
 Markus Steinmann        &lt;ms[AT]seh.de&gt; 
 Tsutomu Mieno           &lt;iitom[AT]utouto.com&gt; 
 Yasuhiro Shirasaki      &lt;yasuhiro[AT]gnome.gr.jp&gt; 
@@ -3038,558 +3055,589 @@ Ulf Lamping             &lt;ulf.lamping[AT]web.de&gt;
 Matthew Smart           &lt;smart[AT]monkey.org&gt; 
 Luke Howard             &lt;lukeh[AT]au.padl.com&gt; 
 PC Drew                 &lt;drewpc[AT]ibsncentral.com&gt; 
-Renzo Tomas             &lt;renzo.toma [AT] xs4all.nl&gt; 
-Clive A. Stubbings      &lt;eth [AT] vjet.demon.co.uk&gt; 
-Steve Langasek          &lt;vorlon [AT] netexpress.net&gt; 
+Renzo Tomas             &lt;renzo.toma[AT]xs4all.nl&gt; 
+Clive A. Stubbings      &lt;eth[AT]vjet.demon.co.uk&gt; 
+Steve Langasek          &lt;vorlon[AT]netexpress.net&gt; 
 Brad Hards              &lt;bhards[AT]bigpond.net.au&gt; 
 cjs 2895                &lt;cjs2895[AT]hotmail.com&gt; 
-Lutz Jaenicke           &lt;Lutz.Jaenicke [AT] aet.TU-Cottbus.DE&gt; 
-Senthil Kumar Nagappan  &lt;sknagappan [AT] yahoo.com&gt; 
-Jason House             &lt;jhouse [AT] mitre.org&gt; 
-Peter Fales             &lt;psfales [AT] lucent.com&gt; 
-Fritz Budiyanto         &lt;fritzb88 [AT] yahoo.com&gt; 
-Jean-Baptiste Marchand  &lt;Jean-Baptiste.Marchand [AT] hsc.fr&gt; 
-Andreas Trauer          &lt;andreas.trauer [AT] siemens.com&gt; 
-Ronald Henderson        &lt;Ronald.Henderson [AT] CognicaseUSA.com&gt; 
-Brian Ginsbach          &lt;ginsbach [AT] cray.com&gt; 
-Dave Richards           &lt;d_m_richards [AT] comcast.net&gt; 
-Martin Regner           &lt;martin.regner [AT] chello.se&gt; 
-Jason Greene            &lt;jason [AT] inetgurus.net&gt; 
-Marco Molteni           &lt;mmolteni [AT] cisco.com&gt; 
-James Harris            &lt;jharris [AT] fourhorsemen.org&gt; 
-rmkml                   &lt;rmkml [AT] wanadoo.fr&gt; 
-Anders Broman           &lt;anders.broman [AT] ericsson.com&gt; 
-Christian Falckenberg   &lt;christian.falckenberg [AT] nortelnetworks.com&gt; 
-Huagang Xie             &lt;xie [AT] lids.org&gt; 
-Pasi Kovanen            &lt;Pasi.Kovanen [AT] tahoenetworks.fi&gt; 
-Teemu Rinta-aho         &lt;teemu.rinta-aho [AT] nomadiclab.com&gt; 
-Martijn Schipper        &lt;mschipper [AT] globespanvirata.com&gt; 
-Wayne Parrott           &lt;wayne_p [AT] pacific.net.au&gt; 
-Laurent Meyer           &lt;laurent.meyer6 [AT] wanadoo.fr&gt; 
-Lars Roland             &lt;Lars.Roland [AT] gmx.net&gt; 
-Miha Jemec              &lt;m.jemec [AT] iskratel.si&gt; 
-Markus Friedl           &lt;markus [AT] openbsd.org&gt; 
-Todd Montgomery         &lt;tmontgom [AT] tibco.com&gt; 
-emre                    &lt;emre [AT] flash.net&gt; 
-Stephen Shelley         &lt;steve.shelley [AT] attbi.com&gt; 
-Erwin Rol               &lt;erwin [AT] erwinrol.com&gt; 
-Duncan Laurie           &lt;duncan [AT] sun.com&gt; 
-Tony Schene             &lt;schene [AT] pcisys.net&gt; 
-Matthijs Melchior       &lt;mmelchior [AT] xs4all.nl&gt; 
-Garth Bushell           &lt;gbushell [AT] elipsan.com&gt; 
-Mark C. Brown           &lt;mbrown [AT] hp.com&gt; 
-Can Erkin Acar          &lt;canacar [AT] eee.metu.edu.tr&gt; 
-Martin Warnes           &lt;martin.warnes [AT] ntlworld.com&gt; 
-J Bruce Fields          &lt;bfields [AT] fieldses.org&gt; 
-tz                      &lt;tz1 [AT] mac.com&gt; 
-Jeff Liu                &lt;jqliu [AT] broadcom.com&gt; 
-Niels Koot              &lt;Niels.Koot [AT] logicacmg.com&gt; 
-Lionel Ains             &lt;lains [AT] gmx.net&gt; 
-Joakim Wiberg           &lt;jow [AT] hms-networks.com&gt; 
-Jeff Rizzo              &lt;riz [AT] boogers.sf.ca.us&gt; 
-Christoph Wiest         &lt;ch.wiest [AT] tesionmail.de&gt; 
-Xuan Zhang              &lt;xz [AT] aemail4u.com&gt; 
-Thierry Martin          &lt;thierry.martin [AT] accellent-group.com&gt; 
-Oleg Terletsky          &lt;oleg.terletsky [AT] comverse.com&gt; 
-Michael Lum             &lt;mlum [AT] telostech.com&gt; 
-Shiang-Ming Huang       &lt;smhuang [AT] pcs.csie.nctu.edu.tw&gt; 
-Tony Lindstrom          &lt;tony.lindstrom [AT] ericsson.com&gt; 
-Niklas Ogren            &lt;niklas.ogren [AT] 71.se&gt; 
-Jesper Peterson         &lt;jesper [AT] endace.com&gt; 
-Giles Scott             &lt;gscott [AT] arubanetworks.com&gt; 
-Vincent Jardin          &lt;vincent.jardin [AT] 6wind.com&gt; 
-Jean-Michel Fayard      &lt;jean-michel.fayard [AT] moufrei.de&gt; 
-Josef Korelus           &lt;jkor [AT] quick.cz&gt; 
-Brian K. Teravskis      &lt;Brian_Teravskis [AT] Cargill.com&gt; 
-Nathan Jennings         &lt;njen [AT] triad.rr.com&gt; 
-Hans Viens              &lt;hviens [AT] mediatrix.com&gt; 
-Kevin A. Noll           &lt;kevin.noll [AT] versatile.com&gt; 
-Emanuele Caratti        &lt;wiz [AT] libero.it&gt; 
-Graeme Reid             &lt;graeme.reid [AT] norwoodsystems.com&gt; 
-Lars Ruoff              &lt;lars.ruoff [AT] sxb.bsf.alcatel.fr&gt; 
-Samuel Qu               &lt;samuel.qu [AT] utstar.com&gt; 
-Baktha Muralitharan     &lt;muralidb [AT] cisco.com&gt; 
-Lo&iuml;c Minier             &lt;lool [AT] dooz.org&gt; 
-Marcel Holtmann         &lt;marcel [AT] holtmann.org&gt; 
-Scott Emberley          &lt;scotte [AT] netinst.com&gt; 
-Brian Fundakowski Feldman &lt;bfeldman [AT] fla.fujitsu.com&gt; 
-Yuriy Sidelnikov        &lt;ysidelnikov [AT] hotmail.com&gt; 
-Matthias Drochner       &lt;M.Drochner [AT] fz-juelich.de&gt; 
-Dave Sclarsky           &lt;dave_sclarsky [AT] cnt.com&gt; 
-Scott Hovis             &lt;scott.hovis [AT] ums.msfc.nasa.gov&gt; 
-David Fort              &lt;david.fort [AT] irisa.fr&gt; 
-Felix Fei               &lt;felix.fei [AT] utstar.com&gt; 
-Christoph Neusch        &lt;christoph.neusch [AT] nortelnetworks.com&gt; 
-Jan Kiszka              &lt;jan.kiszka [AT] web.de&gt; 
-Joshua Craig Douglas    &lt;jdouglas [AT] enterasys.com&gt; 
-Dick Gooris             &lt;gooris [AT] alcatel-lucent.com&gt; 
-Michael Shuldman        &lt;michaels [AT] inet.no&gt; 
-Tadaaki Nagao           &lt;nagao [AT] iij.ad.jp&gt; 
-Aaron Woo               &lt;woo [AT] itd.nrl.navy.mil&gt; 
-Chris Wilson            &lt;chris [AT] mxtelecom.com&gt; 
-Rolf Fiedler            &lt;Rolf.Fiedler [AT] Innoventif.com&gt; 
-Alastair Maw            &lt;ethereal [AT] almaw.com&gt; 
-Sam Leffler             &lt;sam [AT] errno.com&gt; 
-Martin Mathieson        &lt;martin.r.mathieson [AT] googlemail.com&gt; 
-Christian Wagner        &lt;Christian.Wagner [AT] stud.uni-karlsruhe.de&gt; 
-Edwin Calo              &lt;calo [AT] fusemail.com&gt; 
-Ian Schorr              &lt;ischorr [AT] comcast.net&gt; 
+Lutz Jaenicke           &lt;Lutz.Jaenicke[AT]aet.TU-Cottbus.DE&gt; 
+Senthil Kumar Nagappan  &lt;sknagappan[AT]yahoo.com&gt; 
+Jason House             &lt;jhouse[AT]mitre.org&gt; 
+Peter Fales             &lt;psfales[AT]lucent.com&gt; 
+Fritz Budiyanto         &lt;fritzb88[AT]yahoo.com&gt; 
+Jean-Baptiste Marchand  &lt;Jean-Baptiste.Marchand[AT]hsc.fr&gt; 
+Andreas Trauer          &lt;andreas.trauer[AT]siemens.com&gt; 
+Ronald Henderson        &lt;Ronald.Henderson[AT]CognicaseUSA.com&gt; 
+Brian Ginsbach          &lt;ginsbach[AT]cray.com&gt; 
+Dave Richards           &lt;d_m_richards[AT]comcast.net&gt; 
+Martin Regner           &lt;martin.regner[AT]chello.se&gt; 
+Jason Greene            &lt;jason[AT]inetgurus.net&gt; 
+Marco Molteni           &lt;mmolteni[AT]cisco.com&gt; 
+James Harris            &lt;jharris[AT]fourhorsemen.org&gt; 
+rmkml                   &lt;rmkml[AT]wanadoo.fr&gt; 
+Anders Broman           &lt;anders.broman[AT]ericsson.com&gt; 
+Christian Falckenberg   &lt;christian.falckenberg[AT]nortelnetworks.com&gt; 
+Huagang Xie             &lt;xie[AT]lids.org&gt; 
+Pasi Kovanen            &lt;Pasi.Kovanen[AT]tahoenetworks.fi&gt; 
+Teemu Rinta-aho         &lt;teemu.rinta-aho[AT]nomadiclab.com&gt; 
+Martijn Schipper        &lt;mschipper[AT]globespanvirata.com&gt; 
+Wayne Parrott           &lt;wayne_p[AT]pacific.net.au&gt; 
+Laurent Meyer           &lt;laurent.meyer6[AT]wanadoo.fr&gt; 
+Lars Roland             &lt;Lars.Roland[AT]gmx.net&gt; 
+Miha Jemec              &lt;m.jemec[AT]iskratel.si&gt; 
+Markus Friedl           &lt;markus[AT]openbsd.org&gt; 
+Todd Montgomery         &lt;tmontgom[AT]tibco.com&gt; 
+emre                    &lt;emre[AT]flash.net&gt; 
+Stephen Shelley         &lt;steve.shelley[AT]attbi.com&gt; 
+Erwin Rol               &lt;erwin[AT]erwinrol.com&gt; 
+Duncan Laurie           &lt;duncan[AT]sun.com&gt; 
+Tony Schene             &lt;schene[AT]pcisys.net&gt; 
+Matthijs Melchior       &lt;mmelchior[AT]xs4all.nl&gt; 
+Garth Bushell           &lt;gbushell[AT]elipsan.com&gt; 
+Mark C. Brown           &lt;mbrown[AT]hp.com&gt; 
+Can Erkin Acar          &lt;canacar[AT]eee.metu.edu.tr&gt; 
+Martin Warnes           &lt;martin.warnes[AT]ntlworld.com&gt; 
+J Bruce Fields          &lt;bfields[AT]fieldses.org&gt; 
+tz                      &lt;tz1[AT]mac.com&gt; 
+Jeff Liu                &lt;jqliu[AT]broadcom.com&gt; 
+Niels Koot              &lt;Niels.Koot[AT]logicacmg.com&gt; 
+Lionel Ains             &lt;lains[AT]gmx.net&gt; 
+Joakim Wiberg           &lt;jow[AT]hms-networks.com&gt; 
+Jeff Rizzo              &lt;riz[AT]boogers.sf.ca.us&gt; 
+Christoph Wiest         &lt;ch.wiest[AT]tesionmail.de&gt; 
+Xuan Zhang              &lt;xz[AT]aemail4u.com&gt; 
+Thierry Martin          &lt;thierry.martin[AT]accellent-group.com&gt; 
+Oleg Terletsky          &lt;oleg.terletsky[AT]comverse.com&gt; 
+Michael Lum             &lt;mlum[AT]telostech.com&gt; 
+Shiang-Ming Huang       &lt;smhuang[AT]pcs.csie.nctu.edu.tw&gt; 
+Tony Lindstrom          &lt;tony.lindstrom[AT]ericsson.com&gt; 
+Niklas Ogren            &lt;niklas.ogren[AT]71.se&gt; 
+Jesper Peterson         &lt;jesper[AT]endace.com&gt; 
+Giles Scott             &lt;gscott[AT]arubanetworks.com&gt; 
+Vincent Jardin          &lt;vincent.jardin[AT]6wind.com&gt; 
+Jean-Michel Fayard      &lt;jean-michel.fayard[AT]moufrei.de&gt; 
+Josef Korelus           &lt;jkor[AT]quick.cz&gt; 
+Brian K. Teravskis      &lt;Brian_Teravskis[AT]Cargill.com&gt; 
+Nathan Jennings         &lt;njgm890[AT]gmail.com&gt; 
+Hans Viens              &lt;hviens[AT]mediatrix.com&gt; 
+Kevin A. Noll           &lt;kevin.noll[AT]versatile.com&gt; 
+Emanuele Caratti        &lt;wiz[AT]libero.it&gt; 
+Graeme Reid             &lt;graeme.reid[AT]norwoodsystems.com&gt; 
+Lars Ruoff              &lt;lars.ruoff[AT]sxb.bsf.alcatel.fr&gt; 
+Samuel Qu               &lt;samuel.qu[AT]utstar.com&gt; 
+Baktha Muralitharan     &lt;muralidb[AT]cisco.com&gt; 
+Lo&iuml;c Minier             &lt;lool[AT]dooz.org&gt; 
+Marcel Holtmann         &lt;marcel[AT]holtmann.org&gt; 
+Scott Emberley          &lt;scotte[AT]netinst.com&gt; 
+Brian Fundakowski Feldman &lt;bfeldman[AT]fla.fujitsu.com&gt; 
+Yuriy Sidelnikov        &lt;ysidelnikov[AT]hotmail.com&gt; 
+Matthias Drochner       &lt;M.Drochner[AT]fz-juelich.de&gt; 
+Dave Sclarsky           &lt;dave_sclarsky[AT]cnt.com&gt; 
+Scott Hovis             &lt;scott.hovis[AT]ums.msfc.nasa.gov&gt; 
+David Fort              &lt;david.fort[AT]irisa.fr&gt; 
+Felix Fei               &lt;felix.fei[AT]utstar.com&gt; 
+Christoph Neusch        &lt;christoph.neusch[AT]nortelnetworks.com&gt; 
+Jan Kiszka              &lt;jan.kiszka[AT]web.de&gt; 
+Joshua Craig Douglas    &lt;jdouglas[AT]enterasys.com&gt; 
+Dick Gooris             &lt;gooris[AT]alcatel-lucent.com&gt; 
+Michael Shuldman        &lt;michaels[AT]inet.no&gt; 
+Tadaaki Nagao           &lt;nagao[AT]iij.ad.jp&gt; 
+Aaron Woo               &lt;woo[AT]itd.nrl.navy.mil&gt; 
+Chris Wilson            &lt;chris[AT]mxtelecom.com&gt; 
+Rolf Fiedler            &lt;Rolf.Fiedler[AT]Innoventif.com&gt; 
+Alastair Maw            &lt;ethereal[AT]almaw.com&gt; 
+Sam Leffler             &lt;sam[AT]errno.com&gt; 
+Martin Mathieson        &lt;martin.r.mathieson[AT]googlemail.com&gt; 
+Christian Wagner        &lt;Christian.Wagner[AT]stud.uni-karlsruhe.de&gt; 
+Edwin Calo              &lt;calo[AT]fusemail.com&gt; 
+Ian Schorr              &lt;ischorr[AT]comcast.net&gt; 
 Rowan McFarland         &lt;rmcfarla[AT]cisco.com&gt; 
-John Engelhart          &lt;johne [AT] zang.com&gt; 
-Ryuji Somegawa          &lt;ryuji-so [AT] is.aist-nara.ac.jp&gt; 
-metatech                &lt;metatechbe [AT] gmail.com&gt; 
-Brian Wheeler           &lt;Brian.Wheeler [AT] arrisi.com&gt; 
-Josh Bailey             &lt;joshbailey [AT] lucent.com&gt; 
-Jelmer Vernooij         &lt;jelmer [AT] samba.org&gt; 
-Duncan Sargeant         &lt;dunc-ethereal-dev [AT] rcpt.to&gt; 
-Love H&ouml;rnquist &Aring;strand  &lt;lha [AT] it.su.se&gt; 
-Lukas Pokorny           &lt;maskis [AT] seznam.cz&gt; 
-Carlos Pignataro        &lt;cpignata [AT] cisco.com&gt; 
-Thomas Anders           &lt;thomas.anders [AT] blue-cable.de&gt; 
-Rich Coe                &lt;Richard.Coe [AT] med.ge.com&gt; 
-Dominic B&eacute;chaz          &lt;bdo [AT] zhwin.ch&gt; 
-Richard van der Hoff	&lt;richardv [AT] mxtelecom.com&gt; 
-Shaun Jackman		&lt;sjackman [AT] gmail.com&gt; 
-Jon Oberheide           &lt;jon [AT] oberheide.org&gt; 
-Henry Ptasinski		&lt;henryp [AT] broadcom.com&gt; 
-Roberto Morro		&lt;roberto.morro [AT] telecomitalia.it&gt; 
-Chris Maynard		&lt;Christopher.Maynard [AT] GTECH.COM&gt; 
-SEKINE Hideki		&lt;sekineh [AT] gf7.so-net.ne.jp&gt; 
-Jeff Connelly		&lt;shellreef+mp2p [AT] gmail.com&gt; 
-Irene R&uuml;ngeler		&lt;i.ruengeler [AT] fh-muenster.de 
-M. Ortega y Strupp	&lt;moys [AT] loplof.de&gt; 
-Kelly Byrd		&lt;kbyrd-ethereal [AT] memcpy.com&gt; 
+John Engelhart          &lt;johne[AT]zang.com&gt; 
+Ryuji Somegawa          &lt;ryuji-so[AT]is.aist-nara.ac.jp&gt; 
+metatech                &lt;metatechbe[AT]gmail.com&gt; 
+Brian Wheeler           &lt;Brian.Wheeler[AT]arrisi.com&gt; 
+Josh Bailey             &lt;joshbailey[AT]lucent.com&gt; 
+Jelmer Vernooij         &lt;jelmer[AT]samba.org&gt; 
+Duncan Sargeant         &lt;dunc-ethereal-dev[AT]rcpt.to&gt; 
+Love H&ouml;rnquist &Aring;strand  &lt;lha[AT]it.su.se&gt; 
+Lukas Pokorny           &lt;maskis[AT]seznam.cz&gt; 
+Carlos Pignataro        &lt;cpignata[AT]cisco.com&gt; 
+Thomas Anders           &lt;thomas.anders[AT]blue-cable.de&gt; 
+Rich Coe                &lt;Richard.Coe[AT]med.ge.com&gt; 
+Dominic B&eacute;chaz          &lt;bdo[AT]zhwin.ch&gt; 
+Richard van der Hoff	&lt;richardv[AT]mxtelecom.com&gt; 
+Shaun Jackman		&lt;sjackman[AT]gmail.com&gt; 
+Jon Oberheide           &lt;jon[AT]oberheide.org&gt; 
+Henry Ptasinski		&lt;henryp[AT]broadcom.com&gt; 
+Roberto Morro		&lt;roberto.morro[AT]telecomitalia.it&gt; 
+Chris Maynard		&lt;Christopher.Maynard[AT]GTECH.COM&gt; 
+SEKINE Hideki		&lt;sekineh[AT]gf7.so-net.ne.jp&gt; 
+Jeff Connelly		&lt;shellreef+mp2p[AT]gmail.com&gt; 
+Irene R&uuml;ngeler		&lt;i.ruengeler[AT]fh-muenster.de 
+M. Ortega y Strupp	&lt;moys[AT]loplof.de&gt; 
+Kelly Byrd		&lt;kbyrd-ethereal[AT]memcpy.com&gt; 
 Luis Ontanon		&lt;luis.ontanon[AT]gmail.com&gt; 
-Luca Deri		&lt;deri [AT] ntop.org&gt; 
-Viorel Suman		&lt;vsuman [AT] avmob.ro&gt; 
-Alejandro Vaquero	&lt;alejandro.vaquero [AT] verso.com&gt; 
-Francesco Fondelli	&lt;francesco.fondelli [AT] gmail.com&gt; 
-Artem Tamazov           &lt;artem.tamazov [AT] tellabs.com&gt; 
-Dmitry Trebich          &lt;dmitry.trebich [AT] gmail.com&gt; 
-Bill Meier		&lt;wmeier [AT] newsguy.com&gt; 
-Susanne Edlund		&lt;Susanne.Edlund [AT] ericsson.com&gt; 
-Victor Stratan		&lt;hidralisk [AT] yahoo.com&gt; 
-Peter Johansson		&lt;PeterJohansson73 [AT] gmail.com&gt; 
-Stefan Metzmacher	&lt;metze [AT] samba.org&gt; 
-Abhijit Menon-Sen	&lt;ams [AT] oryx.com&gt; 
-James Fields		&lt;jvfields [AT] tds.net&gt; 
-Kevin Johnson		&lt;kjohnson [AT] secureideas.net&gt; 
-Mike Duigou		&lt;bondolo [AT] dev.java.net&gt; 
-Deepak Jain		&lt;jain1971 [AT] yahoo.com&gt; 
-Stefano Pettini		&lt;spettini [AT] users.sourceforge.net&gt; 
-Jon Ringle		&lt;ml-ethereal [AT] ringle.org&gt; 
-Tim Endean		&lt;endeant [AT] hotmail.com&gt; 
-Charlie Lenahan		&lt;clenahan [AT] fortresstech.com&gt; 
-Takeshi Nakashima	&lt;T.Nakashima [AT] jp.yokogawa.com&gt; 
-Shoichi Sakane		&lt;sakane [AT] tanu.org&gt; 
-Michael Richardson 	&lt;Michael.Richardson [AT] protiviti.com&gt; 
-Olivier Jacques		&lt;olivier.jacques [AT] hp.com&gt; 
-Francisco Alcoba	&lt;francisco.alcoba [AT] ericsson.com&gt; 
-Nils O. Sel&aring;sdal	&lt;noselasd [AT] asgaard.homelinux.org&gt; 
-Guillaume Chazarain 	&lt;guichaz [AT] yahoo.fr&gt; 
+Luca Deri		&lt;deri[AT]ntop.org&gt; 
+Viorel Suman		&lt;vsuman[AT]avmob.ro&gt; 
+Alejandro Vaquero	&lt;alejandro.vaquero[AT]verso.com&gt; 
+Francesco Fondelli	&lt;francesco.fondelli[AT]gmail.com&gt; 
+Artem Tamazov           &lt;artem.tamazov[AT]tellabs.com&gt; 
+Dmitry Trebich          &lt;dmitry.trebich[AT]gmail.com&gt; 
+Bill Meier		&lt;wmeier[AT]newsguy.com&gt; 
+Susanne Edlund		&lt;Susanne.Edlund[AT]ericsson.com&gt; 
+Victor Stratan		&lt;hidralisk[AT]yahoo.com&gt; 
+Peter Johansson		&lt;PeterJohansson73[AT]gmail.com&gt; 
+Stefan Metzmacher	&lt;metze[AT]samba.org&gt; 
+Abhijit Menon-Sen	&lt;ams[AT]oryx.com&gt; 
+James Fields		&lt;jvfields[AT]tds.net&gt; 
+Kevin Johnson		&lt;kjohnson[AT]secureideas.net&gt; 
+Mike Duigou		&lt;bondolo[AT]dev.java.net&gt; 
+Deepak Jain		&lt;jain1971[AT]yahoo.com&gt; 
+Stefano Pettini		&lt;spettini[AT]users.sourceforge.net&gt; 
+Jon Ringle		&lt;ml-ethereal[AT]ringle.org&gt; 
+Tim Endean		&lt;endeant[AT]hotmail.com&gt; 
+Charlie Lenahan		&lt;clenahan[AT]fortresstech.com&gt; 
+Takeshi Nakashima	&lt;T.Nakashima[AT]jp.yokogawa.com&gt; 
+Shoichi Sakane		&lt;sakane[AT]tanu.org&gt; 
+Michael Richardson	&lt;Michael.Richardson[AT]protiviti.com&gt; 
+Olivier Jacques		&lt;olivier.jacques[AT]hp.com&gt; 
+Francisco Alcoba	&lt;francisco.alcoba[AT]ericsson.com&gt; 
+Nils O. Sel&aring;sdal	&lt;noselasd[AT]asgaard.homelinux.org&gt; 
+Guillaume Chazarain 	&lt;guichaz[AT]yahoo.fr&gt; 
 Angelo Bannack		&lt;angelo.bannack[AT]siemens.com&gt; 
-Paolo Frigo		&lt;paolofrigo [AT] gmail.com&gt; 
-Jeremy J Ouellette	&lt;jouellet [AT] scires.com&gt; 
-Aboo Valappil		&lt;valappil_aboo [AT] emc.com&gt; 
-Fred Hoekstra		&lt;fred.hoekstra [AT] philips.com&gt; 
-Ankur Aggarwal		&lt;ankur [AT] in.athenasemi.com&gt; 
-Lucian Piros		&lt;lpiros [AT] avmob.ro&gt; 
-Juan Gonzalez		&lt;juan.gonzalez [AT] pikatech.com&gt; 
-Brian Bogora		&lt;brian_bogora [AT] mitel.com&gt; 
-Jim Young		&lt;sysjhy [AT] langate.gsu.edu&gt; 
-Jeff Snyder		&lt;jeff [AT] mxtelecom.com&gt; 
-William Fiveash		&lt;William.Fiveash [AT] sun.com&gt; 
-Graeme Lunt		&lt;graeme.lunt [AT] smhs.co.uk&gt; 
-Menno Andriesse		&lt;s5066 [AT] nc3a.nato.int&gt; 
-Stig Bj&oslash;rlykke		&lt;stig [AT] bjorlykke.org&gt; 
-Kyle J. Harms		&lt;kyle.j.harms [AT] boeing.com&gt; 
-Eric Wedel		&lt;ewedel [AT] bluearc.com&gt; 
+Paolo Frigo		&lt;paolofrigo[AT]gmail.com&gt; 
+Jeremy J Ouellette	&lt;jouellet[AT]scires.com&gt; 
+Aboo Valappil		&lt;valappil_aboo[AT]emc.com&gt; 
+Fred Hoekstra		&lt;fred.hoekstra[AT]philips.com&gt; 
+Ankur Aggarwal		&lt;ankur[AT]in.athenasemi.com&gt; 
+Lucian Piros		&lt;lpiros[AT]avmob.ro&gt; 
+Juan Gonzalez		&lt;juan.gonzalez[AT]pikatech.com&gt; 
+Brian Bogora		&lt;brian_bogora[AT]mitel.com&gt; 
+Jim Young		&lt;sysjhy[AT]langate.gsu.edu&gt; 
+Jeff Snyder		&lt;jeff[AT]mxtelecom.com&gt; 
+William Fiveash		&lt;William.Fiveash[AT]sun.com&gt; 
+Graeme Lunt		&lt;graeme.lunt[AT]smhs.co.uk&gt; 
+Menno Andriesse		&lt;s5066[AT]nc3a.nato.int&gt; 
+Stig Bj&oslash;rlykke		&lt;stig[AT]bjorlykke.org&gt; 
+Kyle J. Harms		&lt;kyle.j.harms[AT]boeing.com&gt; 
+Eric Wedel		&lt;ewedel[AT]bluearc.com&gt; 
 Secfire			&lt;secfire[AT]gmail.com&gt; 
 Eric Hultin		&lt;Eric.Hultin[AT]arrisi.com&gt; 
-Paolo Abeni		&lt;paolo.abeni [AT] email.it&gt; 
-W. Borgert		&lt;debacle [AT] debian.org&gt; 
-Frederic Roudaut	&lt;frederic.roudaut [AT] irisa.fr&gt; 
-Christoph Scholz	&lt;scholz_ch [AT] web.de&gt; 
-Wolfgang Hansmann	&lt;hansmann [AT] cs.uni-bonn.de&gt; 
-Kees Cook		&lt;kees [AT] outflux.net&gt; 
-Thomas Dreibholz	&lt;dreibh [AT] iem.uni-due.de&gt; 
-Authesserre Samuel	&lt;sauthess [AT] gmail.com&gt; 
-Balint Reczey		&lt;balint.reczey [AT] ericsson.com&gt; 
-Stephen Fisher		&lt;steve [AT] stephen-fisher.com&gt; 
-Krzysztof Burghardt	&lt;krzysztof [AT] burghardt.pl&gt; 
-Peter Racz		&lt;racz [AT] ifi.unizh.ch&gt; 
-Jakob Bratkovic		&lt;j.bratkovic [AT] iskratel.si&gt; 
-Mark Lewis		&lt;mlewis [AT] altera.com&gt; 
-David Buechi		&lt;bhd [AT] zhwin.ch&gt; 
-Bill Florac		&lt;bill.florac [AT] etcconnect.com&gt; 
-Alex Burlyga		&lt;Alex.Burlyga [AT] netapp.com&gt; 
-Douglas Pratley		&lt;Douglas.pratley [AT] detica.com&gt; 
-Giorgio Tino		&lt;giorgio.tino [AT] cacetech.com&gt; 
-Davide Schiera		&lt;davide.schiera [AT] riverbed.com&gt; 
-Sebastien Tandel	&lt;sebastien [AT] tandel.be&gt; 
-Clay Jones		&lt;clay.jones [AT] email.com&gt; 
-Kriang Lerdsuwanakij	&lt;lerdsuwa [AT] users.sourceforge.net&gt; 
-Abhik Sarkar 		&lt;sarkar.abhik [AT] gmail.com&gt; 
-Robin Seggelmann	&lt;seggelmann [AT] fh-muenster.de&gt; 
-Chris Bontje		&lt;cbontje [AT] gmail.com&gt; 
-Ryan Wamsley		&lt;wamslers [AT] sbcglobal.net&gt; 
-Dave Butt		&lt;davidbutt [AT] mxtelecom.com&gt; 
-Julian Cable		&lt;julian_cable [AT] yahoo.com&gt; 
-Joost Yervante Damad	&lt;joost [AT] teluna.org&gt; 
-Martin Sustrik		&lt;sustrik [AT] imatix.com&gt;  
-Jon Smirl		&lt;jonsmirl [AT] gmail.com&gt; 
-David Kennedy		&lt;sgsguy [AT] gmail.com&gt; 
-Matthijs Mekking	&lt;matthijs [AT] mlnetlabs.nl&gt; 
-Dustin Johnson		&lt;dustin [AT] dustinj.us&gt; 
-Victor Fajardo		&lt;vfajardo [AT] tari.toshiba.com&gt; 
-Tamas Regos		&lt;tamas.regos [AT] ericsson.com&gt; 
-M&ocirc;she van der Sterre	&lt;moshevds [AT] gmail.com&gt; 
-Rob Casey		&lt;rcasey [AT] gmail.com&gt; 
-Ted Percival		&lt;ted [AT] midg3t.net&gt; 
-Marc Petit-Huguenin	&lt;marc [AT] petit-huguenin.org&gt; 
-Florent Drouin		&lt;florent.drouin [AT] alcatel-lucent.fr&gt; 
-Karen Feng		&lt;kfeng [AT] fas.harvard.edu&gt; 
-Stephen Croll		&lt;croll [AT] mobilemetrics.net&gt; 
-Jens Br&auml;uer		&lt;jensb [AT] cs.tu-berlin.de&gt; 
-Sake Blok		&lt;sake [AT] euronet.nl&gt; 
-Fulko Hew		&lt;fulko.hew [AT] gmail.com&gt; 
-Yukiyo Akisada		&lt;Yukiyo.Akisada [AT] jp.yokogawa.com&gt; 
-Andy Chu		&lt;chu.dev [AT] gmail.com&gt; 
-Shane Kearns		&lt;shane.kearns [AT] symbian.com&gt; 
-Loris Degioanni		&lt;loris.degioanni [AT] riverbed.com&gt; 
-Sven Meier		&lt;msv [AT] zhwin.ch&gt; 
-Holger Pfrommer		&lt;hpfrommer [AT] hilscher.com&gt; 
-Hariharan Ananthakrishnan &lt;hariharan.a [AT] gmail.com&gt; 
-Hannes K&auml;lber		&lt;hannes.kaelber--wireshark [AT] x2e.de&gt; 
-Stephen Donnelly	&lt;stephen [AT] endace.com&gt; 
-Philip Frey		&lt;frey.philip [AT] gmail.com&gt; 
-Yves Geissbuehler	&lt;yves.geissbuehler [AT] gmail.com&gt; 
-Shigeo Nakamura		&lt;naka_shigeo [AT] yahoo.co.jp&gt; 
-Sven Eckelmann		&lt;sven [AT] narfation.org&gt; 
-Edward J. Paradise	&lt;pdice [AT] cisco.com&gt; 
-Brian Stormont		&lt;nospam [AT] stormyprods.com&gt; 
-Vincent Helfre		&lt;vincent.helfre [AT] ericsson.com&gt; 
-Brooss			&lt;brooss.teambb [AT] gmail.com&gt; 
+Paolo Abeni		&lt;paolo.abeni[AT]email.it&gt; 
+W. Borgert		&lt;debacle[AT]debian.org&gt; 
+Frederic Roudaut	&lt;frederic.roudaut[AT]irisa.fr&gt; 
+Christoph Scholz	&lt;scholz_ch[AT]web.de&gt; 
+Wolfgang Hansmann	&lt;hansmann[AT]cs.uni-bonn.de&gt; 
+Kees Cook		&lt;kees[AT]outflux.net&gt; 
+Thomas Dreibholz	&lt;dreibh[AT]iem.uni-due.de&gt; 
+Authesserre Samuel	&lt;sauthess[AT]gmail.com&gt; 
+Balint Reczey		&lt;balint[AT]balintreczey.hu&gt; 
+Stephen Fisher		&lt;stephenfisher-wireshark[AT]outlook.com&gt; 
+Krzysztof Burghardt	&lt;krzysztof[AT]burghardt.pl&gt; 
+Peter Racz		&lt;racz[AT]ifi.unizh.ch&gt; 
+Jakob Bratkovic		&lt;j.bratkovic[AT]iskratel.si&gt; 
+Mark Lewis		&lt;mlewis[AT]altera.com&gt; 
+David Buechi		&lt;bhd[AT]zhwin.ch&gt; 
+Bill Florac		&lt;bill.florac[AT]etcconnect.com&gt; 
+Alex Burlyga		&lt;Alex.Burlyga[AT]netapp.com&gt; 
+Douglas Pratley		&lt;Douglas.pratley[AT]detica.com&gt; 
+Giorgio Tino		&lt;giorgio.tino[AT]cacetech.com&gt; 
+Davide Schiera		&lt;davide.schiera[AT]riverbed.com&gt; 
+Sebastien Tandel	&lt;sebastien[AT]tandel.be&gt; 
+Clay Jones		&lt;clay.jones[AT]email.com&gt; 
+Kriang Lerdsuwanakij	&lt;lerdsuwa[AT]users.sourceforge.net&gt; 
+Abhik Sarkar 		&lt;sarkar.abhik[AT]gmail.com&gt; 
+Robin Seggelmann	&lt;seggelmann[AT]fh-muenster.de&gt; 
+Chris Bontje		&lt;cbontje[AT]gmail.com&gt; 
+Ryan Wamsley		&lt;wamslers[AT]sbcglobal.net&gt; 
+Dave Butt		&lt;davidbutt[AT]mxtelecom.com&gt; 
+Julian Cable		&lt;julian_cable[AT]yahoo.com&gt; 
+Joost Yervante Damad	&lt;joost[AT]teluna.org&gt; 
+Martin Sustrik		&lt;sustrik[AT]imatix.com&gt;  
+Jon Smirl		&lt;jonsmirl[AT]gmail.com&gt; 
+David Kennedy		&lt;sgsguy[AT]gmail.com&gt; 
+Matthijs Mekking	&lt;matthijs[AT]mlnetlabs.nl&gt; 
+Dustin Johnson		&lt;dustin[AT]dustinj.us&gt; 
+Victor Fajardo		&lt;vfajardo[AT]tari.toshiba.com&gt; 
+Tamas Regos		&lt;tamas.regos[AT]ericsson.com&gt; 
+M&ocirc;she van der Sterre	&lt;moshevds[AT]gmail.com&gt; 
+Rob Casey		&lt;rcasey[AT]gmail.com&gt; 
+Ted Percival		&lt;ted[AT]midg3t.net&gt; 
+Marc Petit-Huguenin	&lt;marc[AT]petit-huguenin.org&gt; 
+Florent Drouin		&lt;florent.drouin[AT]alcatel-lucent.fr&gt; 
+Karen Feng		&lt;kfeng[AT]fas.harvard.edu&gt; 
+Stephen Croll		&lt;croll[AT]mobilemetrics.net&gt; 
+Jens Br&auml;uer		&lt;jensb[AT]cs.tu-berlin.de&gt; 
+Sake Blok		&lt;sake[AT]euronet.nl&gt; 
+Fulko Hew		&lt;fulko.hew[AT]gmail.com&gt; 
+Yukiyo Akisada		&lt;Yukiyo.Akisada[AT]jp.yokogawa.com&gt; 
+Andy Chu		&lt;chu.dev[AT]gmail.com&gt; 
+Shane Kearns		&lt;shane.kearns[AT]symbian.com&gt; 
+Loris Degioanni		&lt;loris.degioanni[AT]riverbed.com&gt; 
+Sven Meier		&lt;msv[AT]zhwin.ch&gt; 
+Holger Pfrommer		&lt;hpfrommer[AT]hilscher.com&gt; 
+Hariharan Ananthakrishnan &lt;hariharan.a[AT]gmail.com&gt; 
+Hannes K&auml;lber		&lt;hannes.kaelber--wireshark[AT]x2e.de&gt; 
+Stephen Donnelly	&lt;stephen[AT]endace.com&gt; 
+Philip Frey		&lt;frey.philip[AT]gmail.com&gt; 
+Yves Geissbuehler	&lt;yves.geissbuehler[AT]gmail.com&gt; 
+Shigeo Nakamura		&lt;naka_shigeo[AT]yahoo.co.jp&gt; 
+Sven Eckelmann		&lt;sven[AT]narfation.org&gt; 
+Edward J. Paradise	&lt;pdice[AT]cisco.com&gt; 
+Brian Stormont		&lt;nospam[AT]stormyprods.com&gt; 
+Vincent Helfre		&lt;vincent.helfre[AT]ericsson.com&gt; 
+Brooss			&lt;brooss.teambb[AT]gmail.com&gt; 
 Joan Rami&oacute;		&lt;joan[AT]ramio.cat&gt; 
-David Castleford	&lt;david.castleford [AT] orange-ftgroup.com&gt; 
+David Castleford	&lt;david.castleford[AT]orange-ftgroup.com&gt; 
 Peter Harris		&lt;pharris[AT]opentext.com&gt; 
-Martin Lutz		&lt;MartinL [AT] copadata.at&gt; 
-Johnny Mitrevski	&lt;mitrevj [AT] hotmail.com&gt; 
-Neil Horman		&lt;nhorman [AT] tuxdriver.com&gt; 
-Andreas Schuler		&lt;krater [AT] badterrorist.com&gt; 
-Matthias Wenzel		&lt;dect [AT] mazzoo.de&gt; 
-Christian Durrer	&lt;christian.durrer [AT] sensemail.ch&gt; 
-Naoyoshi Ueda		&lt;piyomaru3141 [AT] gmail.com&gt; 
-Javier Cardona		&lt;javier [AT] cozybit.com&gt; 
-Jens Steinhauser	&lt;jens.steinhauser [AT] omicron.at&gt; 
-Julien Kerihuel		&lt;j.kerihuel [AT] openchange.org&gt; 
-Vincenzo Condoleo	&lt;vcondole [AT] hsr.ch&gt; 
-Mohammad Ebrahim Mohammadi Panah &lt;mebrahim [AT] gmail.com&gt; 
-Greg Schwendimann	&lt;gregs [AT] iol.unh.edu&gt; 
-Nick Lewis		&lt;nick.lewis [AT] atltelecom.com&gt; 
-Fred Fierling		&lt;fff [AT] exegin.com&gt; 
-Samu Varjonen		&lt;samu.varjonen [AT] hiit.fi&gt; 
-Alexis La Goutte	&lt;alexis.lagoutte [AT] gmail.com&gt; 
-Varun Notibala		&lt;nbvarun [AT] gmail.com&gt; 
-Nathan Hartwell		&lt;nhartwell [AT] gmail.com&gt; 
-Don Chirieleison	&lt;donc [AT] mitre.org&gt; 
-Harald Welte		&lt;laforge [AT] gnumonks.org&gt; 
-Chris Costa		&lt;chcosta75 [AT] hotmail.com&gt; 
-Bruno Pr&eacute;mont		&lt;bonbons [AT] linux-vserver.org&gt; 
-Florian Forster		&lt;octo [AT] verplant.org&gt; 
-Ivan Sy Jr.		&lt;ivan_jr [AT] yahoo.com&gt; 
-Matthieu Patou		&lt;mat [AT] matws.net&gt; 
-Kovarththanan Rajaratnam &lt;kovarththanan.rajaratnam [AT] gmail.com&gt; 
-Matt Watchinski		&lt;mwatchinski [AT] sourcefire.com&gt; 
-Ravi Kondamuru		&lt;Ravi.Kondamuru [AT] citrix.com&gt; 
-Jan Gerbecks		&lt;jan.gerbecks [AT] stud.uni-due.de&gt; 
-Vladimir Smrekar	&lt;vladimir.smrekar [AT] gmail.com&gt; 
-Tobias Erichsen 	&lt;t.erichsen [AT] gmx.de&gt; 
-Erwin van Eijk		&lt;erwin.vaneijk [AT] gmail.com&gt; 
-Venkateshwaran Dorai	&lt;venkateshwaran.d [AT] gmail.com&gt; 
-Ben Greear		&lt;greearb [AT] candelatech.com&gt; 
-Richard K&uuml;mmel		&lt;r.kuemmel [AT] beckhoff.de&gt; 
-Yi Yu			&lt;yiyu.inbox [AT] gmail.com&gt; 
-Aniruddha A		&lt;aniruddha.a [AT] gmail.com&gt; 
-David Aggeler		&lt;david_aggeler [AT] hispeed.ch&gt; 
-Jens Kilian		&lt;jjk [AT] acm.org&gt; 
-David Bond		&lt;mokon [AT] mokon.net&gt; 
-Paul J. Metzger		&lt;pjm [AT] ll.mit.edu&gt; 
-Robert Hogan		&lt;robert [AT] roberthogan.net&gt; 
-Torrey Atcitty		&lt;torrey.atcitty [AT] harman.com&gt; 
-Dave Olsen		&lt;dave.olsen [AT] harman.com&gt; 
-Craig Gunther		&lt;craig.gunther [AT] harman.com&gt; 
-Levi Pearson		&lt;levi.pearson [AT] harman.com&gt; 
-Allan M. Madsen		&lt;allan.m [AT] madsen.mail.dk&gt; 
-Slava			&lt;slavak [AT] gmail.com&gt; 
-H.sivank		&lt;hsivank [AT] gmail.com&gt; 
-Edgar Gladkich		&lt;edgar.gladkich [AT] inacon.de&gt; 
-Michael Bernhard	&lt;michael.bernhard [AT] bfh.ch&gt; 
-Holger Hans Peter Freyther	&lt;zecke [AT] selfish.org&gt; 
-Jose Pico		&lt;jose [AT] taddong.com&gt; 
-David Perez		&lt;david [AT] taddong.com&gt; 
-H&aring;kon Nessj&oslash;en		&lt;haakon.nessjoen [AT] gmail.com&gt; 
-Herbert Lischka		&lt;herbert [AT] lischka-berlin.de&gt; 
-Felix Kr&auml;mer		&lt;sauter-cumulus [AT] de.sauter-bc.com&gt; 
-Tom Hughes		&lt;tom [AT] compton.nu&gt; 
-Owen Kirby		&lt;osk [AT] exegin.com&gt; 
-Colin O'Flynn		&lt;coflynn [AT] newae.com&gt; 
-Juha Siltanen		&lt;juha.siltanen [AT] nsn.com&gt; 
-Cal Turney		&lt;turney_cal [AT] emc.com&gt; 
-Lukasz Kotasa		&lt;lukasz.kotasa [AT] tieto.com&gt; 
-Jason Masker		&lt;jason [AT] masker.net&gt; 
-Giuliano Fabris		&lt;giuliano.fabris [AT] appeartv.com&gt; 
-Alexander Koeppe	&lt;format_c [AT] online.de&gt; 
-Holger Grandy 		&lt;Holger.Grandy [AT] bmw-carit.de&gt; 
-Hadriel Kaplan		&lt;hadrielk [AT] yahoo.com&gt; 
-Srinivasa Pradeep	&lt;sippyemail-wireshark [AT] yahoo.com&gt; 
-Lori Tribble		&lt;ljtconsulting [AT] gmail.com&gt; 
-Thomas Boehne		&lt;TBoehne [AT] ADwin.de&gt; 
-Gerhard Gappmeier	&lt;gerhard.gappmeier [AT] ascolab.com&gt; 
-David Katz		&lt;dkatz [AT] airspan.com&gt; 
-Toralf F&ouml;rster		&lt;toralf.foerster [AT] gmx.de&gt; 
-St&eacute;phane Bryant		&lt;stephane [AT] glycon.org&gt; 
-Emil Wojak		&lt;emil [AT] wojak.eu&gt; 
-Steve Huston		&lt;shuston [AT] riverace.com&gt; 
-Lor&aacute;nd Jakab		&lt;ljakab [AT] ac.upc.edu&gt; 
-Grzegorz Szczytowski	&lt;Grzegorz.Szczytowski [AT] gmail.com&gt;  
-Martin Kaiser		&lt;martin [AT] kaiser.cx&gt; 
-Jakub Zawadzki		&lt;darkjames-ws [AT] darkjames.pl&gt; 
-Roland Knall		&lt;rknall [AT] gmail.com&gt; 
-Xiao Xiangquan		&lt;xiaoxiangquan [AT] gmail.com&gt; 
-Hans-Christoph Schemmel	&lt;hans-christoph.schemmel [AT] cinterion.com&gt; 
-Tyson Key		&lt;tyson.key [AT] gmail.com&gt; 
-Johannes Jochen		&lt;johannes.jochen [AT] belden.com&gt; 
-Florian Fainelli	&lt;florian [AT] openwrt.org&gt; 
-Daniel Willmann		&lt;daniel [AT] totalueberwachung.de&gt; 
-Brian Cavagnolo		&lt;brian [AT] cozybit.com&gt; 
-Allison			&lt;aobourn [AT] isilon.com&gt; 
-Edwin Groothuis		&lt;wireshark [AT] mavetju.org&gt; 
-Andrew Kampjes		&lt;andrew.kampjes [AT] endace.com&gt; 
-Kurnia Hendrawan	&lt;kurnia.hendrawan [AT] consistec.de&gt; 
-Leonard Tracy		&lt;letracy [AT] cisco.com&gt; 
-Elliott Aldrich		&lt;elliott [AT] aldrichart.com&gt; 
-Glenn Matthews		&lt;glenn.matthews [AT] cisco.com&gt; 
-Donnie Savage		&lt;dsavage [AT] cisco.com&gt; 
-Spenser Sheng		&lt;spenser.sheng [AT] ericsson.com&gt; 
-Benjamin Stocks		&lt;bmstocks [AT] ra.rockwell.com&gt; 
-Florian Reichert	&lt;refl [AT] zhaw.ch&gt; 
-Martin Renold		&lt;reld [AT] zhaw.ch&gt; 
-Iain Arnell		&lt;iarnell [AT] epo.org&gt; 
-Mariusz Okr&oacute;j		&lt;okrojmariusz [AT] gmail.com&gt; 
-Ivan Lawrow		&lt;ivan.lawrow [AT] jennic.com&gt; 
-Kari Vatjus-Anttila	&lt;kari.vatjus-anttila [AT] cie.fi&gt; 
-Shobhank Sharma		&lt;ssharma5 [AT] ncsu.edu&gt; 
-Salil Kanitkar		&lt;sskanitk [AT] ncsu.edu&gt; 
-Michael Sakaluk		&lt;mdsakalu [AT] ncsu.edu&gt; 
-Mayuresh Raut		&lt;msraut [AT] ncsu.edu&gt; 
-Sheetal Kshirsagar	&lt;sdkshirs [AT] ncsu.edu&gt; 
-Andrew Williams		&lt;anwilli5 [AT] ncsu.edu&gt; 
-Per Liedberg		&lt;per.liedberg [AT] ericsson.com&gt; 
-Gaurav Tungatkar	&lt;gauravstt [AT] gmail.com&gt; 
-Paul Erkkila		&lt;pee [AT] erkkila.org&gt; 
-Bill Schiller		&lt;bill.schiller [AT] emerson.com&gt; 
-Aditya Ambadkar		&lt;arambadk [AT] ncsu.edu&gt; 
-Diana Chris		&lt;dvchris [AT] ncsu.edu&gt; 
-Guy Martin		&lt;gmsoft [AT] tuxicoman.be&gt; 
-Deepti Ragha		&lt;dlragha [AT] ncsu.edu&gt; 
-Niels de Vos		&lt;ndevos [AT] redhat.com&gt; 
-Clement MARRAST 	clement.marrast [AT] molex.com 
-and by:</p>
-<p>Pavel Roskin            &lt;proski [AT] gnu.org&gt;
-Georgi Guninski         &lt;guninski [AT] guninski.com&gt;
-Jason Copenhaver        &lt;jcopenha [AT] typedef.org&gt;
-Eric Perie              &lt;eric.perie [AT] colubris.com&gt;
-David Yon               &lt;yon [AT] tacticalsoftware.com&gt;
-Marcio Franco           &lt;franco.marcio [AT] rd.francetelecom.fr&gt;
-Kaloian Stoilov         &lt;kalkata [AT] yahoo.com&gt;
-Steven Lass             &lt;stevenlass [AT] mail.com&gt;
-Gregory Stark           &lt;gsstark [AT] mit.edu&gt;
-Darren Steele           &lt;steeley [AT] steeley.co.uk&gt;
-Michael Kopp            &lt;michael.kopp [AT] isarnet.de&gt;
-Bernd Leibing           &lt;bernd.leibing [AT] kiz.uni-ulm.de&gt;
-Chris Heath             &lt;chris [AT] heathens.co.nz&gt;
-Gisle Vanem             &lt;giva [AT] bgnett.no&gt;
-Ritchie                 &lt;ritchie [AT] tipsybottle.com&gt;
-Aki Immonen             &lt;aki.immonen [AT] golftalma.fi&gt;
-David E. Weekly         &lt;david [AT] weekly.org&gt;
-Steve Ford              &lt;sford [AT] geeky-boy.com&gt;
-Masaki Chikama          &lt;masaki-c [AT] is.aist-nara.ac.jp&gt;
-Mohammad Hanif          &lt;mhanif [AT] nexthop.com&gt;
-Reinhard Speyerer       &lt;rspmn [AT] arcor.de&gt;
-Patrick Kursawe         &lt;phosphan [AT] gentoo.org&gt;
-Arsen Chaloyan          &lt;achaloyan [AT] yahoo.com&gt;
-	                &lt;melerski [AT] poczta.onet.pl&gt;
-Arnaud Jacques          &lt;webmaster [AT] securiteinfo.com&gt;
-D. Manzella             &lt;manzella [AT] lucent.com&gt;
-Jari Mustajarvi         &lt;jari.mustajarvi [AT] nokia.com&gt;
-Pierre Juhen            &lt;pierre.juhen [AT] wanadoo.fr&gt;
-David Richards          &lt;drichards [AT] alum.mit.edu&gt;
-Shusaku Ueda            &lt;ueda [AT] sra.co.jp&gt;
-Jonathan Perkins        &lt;jonathan.perkins [AT] ipaccess.com&gt;
-Holger Schurig          &lt;h.schurig [AT] mn-logistik.de&gt;
-Peter J. Creath         &lt;peter-ethereal [AT] creath.net&gt;
-Magnus Hansson          &lt;mah [AT] hms.se&gt;
-Pavel Kankovsky         &lt;kan [AT] dcit.cz&gt;
-Nick Black              &lt;dank [AT] reflexsecurity.com&gt;
-Bill Guyton             &lt;guyton [AT] bguyton.com&gt;
-Chernishov Yury         &lt;Chernishov [AT] iskrauraltel.ru&gt;
-Thomas Palmer           &lt;Thomas.Palmer [AT] Gunter.AF.mil&gt;
-Clinton Work            &lt;clinton [AT] scripty.com&gt;
-Joe Marcus Clarke       &lt;marcus [AT] marcuscom.com&gt;
-Kendy Kutzner           &lt;kutzner[AT]tm.uka.de&gt;
-James H. Cloos Jr.      &lt;cloos [AT] jhcloos.com&gt;
-Tim Farley              &lt;tfarley[AT]iss.net&gt;
-Daniel Thompson         &lt;daniel.thompson[AT]st.com&gt;
-Chris Jepeway           &lt;thai-dragon[AT]eleven29.com&gt;
-Matthew Bradley         &lt;matthew.bradley [AT] cnsonline.net&gt;
-Nathan Alger            &lt;nathan [AT] wasted.com&gt;
-Stas Grabois            &lt;sagig [AT] radware.com&gt;
-Ainsley Pereira         &lt;APereira [AT] Witness.com&gt;
-Philippe Mazeau         &lt;philippe.mazeau [AT] swissvoice.net&gt;
-Carles Kishimoto        &lt;ckishimo [AT] ac.upc.es&gt;
-Dennis Lim              &lt;Dennis.Lim [AT] motorola.com&gt;
-			&lt;postadal [AT] suse.cz&gt;
-Martin van der Werff	&lt;martin [AT] vanderwerff.org&gt;
-Marco van den Bovenkamp	&lt;marco [AT] linuxgoeroe.dhs.org&gt;
-Ming Zhang		&lt;mingz [AT] ele.uri.edu&gt;
-Neil Piercy		&lt;Neil.Piercy [AT] ipaccess.com&gt;
-R&eacute;mi Denis-Courmont	&lt;courmisch [AT] via.ecp.fr&gt;
-Thomas Palmer		&lt;tpalmer [AT] elmore.rr.com&gt;
-M&aring;rten Svantesson	&lt;f95-msv [AT] f.kth.se&gt;
-Steve Sommars		(e-mail address removed at contributor's request)
-Kestutis Kupciunas	&lt;kesha [AT] soften.ktu.lt&gt;
-Ren&eacute; Pilz		&lt;rene.pilz [AT] ftw.at&gt;
-Laurent Constantin	&lt;laurent.constantin [AT] aql.fr&gt;
-Martin Pichlmaier	&lt;martin.pichlmaier [AT] siemens.com&gt;
-Mark Phillips		&lt;msp [AT] nortelnetworks.com&gt;
-Nils Ohlmeier		&lt;lists [AT] ohlmeier.org&gt;
-Ignacio Goyret		&lt;igoyret [AT] lucent.com&gt;
-Bart Braem		&lt;bart.braem [AT] gmail.com&gt;
-Shingo Horisawa		&lt;name4n5 [AT] hotmail.com&gt;
-Lane Hu			&lt;lane.hu [AT] utstar.com&gt;
-Marc Poulhi&egrave;s		&lt;marc.poulhies [AT] epfl.ch&gt;
-Tomasz Mrugalski	&lt;thomson [AT] klub.com.pl&gt;
-Brett Kuskie		&lt;mstrprgmmr [AT] chek.com&gt;
-Brian Caswell		&lt;bmc [AT] sourcefire.com&gt;
-Yann			&lt;yann_eads [AT] hotmail.com&gt;
-Julien Leproust		&lt;julien [AT] via.ecp.fr&gt;
-Mutsuya Irie		&lt;irie [AT] sakura-catv.ne.jp&gt;
-Yoshihiro Oyama		&lt;y.oyama [AT] netagent.co.jp&gt;
-Chris Eagle		&lt;cseagle [AT] nps.edu&gt;
-Dominique Bastien	&lt;dbastien [AT] accedian.com&gt;
-Nicolas Dichtel		&lt;nicolas.dichtel [AT] 6wind.com&gt;
-Ricardo Muggli		&lt;ricardo.muggli [AT] mnsu.edu&gt;
-Vladimir Kondratiev	&lt;vladimir.kondratiev [AT] gmail.com&gt;
-Jaap Keuter		&lt;jaap.keuter [AT] xs4all.nl&gt;
-Frederic Peters		&lt;fpeters [AT] debian.org&gt;
-Anton Ivanov		&lt;anthony_johnson [AT] mail.ru&gt;
-Ilya Konstantinov	&lt;future [AT] shiny.co.il&gt;
-Neil Kettle 		&lt;mu-b [AT] 65535.com&gt;
-Steve Karg		&lt;skarg [AT] users.sourceforge.net&gt;
-Javier Acuna		&lt;javier.acuna [AT] sixbell.cl&gt;
-Miklos Szurdi		&lt;szurdimiklos [AT] yahoo.com&gt;
-Cvetan Ivanov		&lt;zezo [AT] spnet.net&gt;
-Vasanth Manickam	&lt;vasanth.manickam [AT] bt.com&gt;
-Julian Onions		&lt;julian.onions [AT] gmail.com&gt;
-Samuel Thibault		&lt;samuel.thibault [AT] ens-lyon.org&gt;
-Peter Kov&aacute;ř		&lt;peter.kovar [AT] gmail.com&gt;
-Paul Ollis		&lt;paul.ollis [AT] roke.co.uk&gt;
-Dominik Kuhlen		&lt;dkuhlen [AT] gmx.net&gt;
-Karl Knoebl		&lt;karl.knoebl [AT] siemens.com&gt;
-Maria-Luiza Crivat	&lt;luizacri [AT] gmail.com&gt;
-Brice Augustin		&lt;bricecotte [AT] gmail.com&gt;
-Matt Thornton		&lt;MATT_THORNTON [AT] appsig.com&gt;
-Timo Metsala		&lt;timo.metsala [AT] gmail.com&gt;
-Tomer Shani		&lt;thetour [AT] japan.com&gt;
-Manu Pathak		&lt;mapathak [AT] cisco.com&gt;
-John Sullivan		&lt;john [AT] kanargh.force9.co.uk&gt;
-Martin Andr&eacute;		&lt;andre [AT] clarinet.u-strasbg.fr&gt;
-Andrei Emeltchenko	&lt;Andrei.Emeltchenko [AT] nokia.com&gt;
-Kirby Files		&lt;kfiles [AT] masergy.com&gt;
-Ravi Valmikam           &lt;rvalmikam [AT] airvananet.com&gt;
-Diego Petten&ograve;		&lt;flameeyes [AT] gentoo.org&gt;
-Daniel Black		&lt;dragonheart [AT] gentoo.org&gt;
-Christoph Werle		&lt;Christoph.Werle [AT] ira.uka.de&gt;
-Aaron Christensen	&lt;aaronmf [AT] gmail.com&gt;
-Ian Abel		&lt;ianabel [AT] mxtelecom.com&gt;
-Bryant Eastham		&lt;beastham [AT] slc.mew.com&gt;
-Taner Kurtulus		&lt;taner.kurtulus [AT] tubitak.gov.tr&gt;
-Joe Breher		&lt;linux [AT] q-music.com&gt;
-Patrick vd Lageweg	&lt;patrick [AT] bitwizard.nl&gt;
-Thomas Sillaber		&lt;Thomas.Sillaber [AT] gmx.de&gt;
-Mike Davies		&lt;m.davies [AT] btinternet.com&gt;
-Boris Misenov		&lt;Boris.Misenov [AT] oktelabs.ru&gt;
-Joe McEachern		&lt;joe [AT] qacafe.com&gt;
-Charles Lepple		&lt;clepple [AT] gmail.com&gt;
-Tuomas Maattanen	&lt;maattanen [AT] iki.fi&gt;
-Joe Eykholt		&lt;joe [AT] nuovasystems.com&gt;
-Ian Brumby		&lt;ian.brumby [AT] baesystems.com&gt;
-Todd J Martin		&lt;todd.martin [AT] acm.org&gt;
-Scott Robinson		&lt;scott.robinson [AT] flukenetworks.com&gt;
-Martin Peylo		&lt;wireshark [AT] izac.de&gt;
-St&eacute;phane Loeuillet	&lt;leroutier [AT] gmail.com&gt;
-Andrei Rubaniuk		&lt;rubaniuk [AT] mail.ru&gt;
-Mikael Magnusson	&lt;mikma264 [AT] gmail.com&gt;
-Timo Ter&auml;s		&lt;timo.teras [AT] iki.fi&gt;
-M&aacute;rton N&eacute;meth		&lt;nm127 [AT] freemail.hu&gt;
-Kai Blin		&lt;kai [AT] samba.org&gt;
-Olivier Montanuy	&lt;olivier.montanuy [AT] orange-ftgroup.com&gt;
-Thomas Morin		&lt;thomas.morin [AT] orange-ftgroup.com&gt;
-Jesus Roman		&lt;jroman [AT] teldat.com&gt;
-Giodi Giorgi		&lt;g.giorgi [AT] gmail.com&gt;
-Peter Hertting		&lt;Peter.Hertting [AT] gmx.net&gt;
-Jess Balint		&lt;jbalint [AT] gmail.com&gt;
-Bahaa Naamneh		&lt;b.naamneh [AT] gmail.com&gt;
-Magnus S&ouml;rman		&lt;magnus.sorman [AT] ericsson.com
-Pascal Quantin		&lt;pascal.quantin [AT] gmail.com&gt;
-Roy Marples		&lt;roy [AT] marples.name&gt;
-Ward van Wanrooij	&lt;ward [AT] ward.nu&gt;
-Federico Mena Quintero	&lt;federico [AT] novell.com&gt;
-Andreas Heise		&lt;andreas.heise [AT] nextiraone.de&gt;
-Alex Lindberg		&lt;alindber [AT] yahoo.com&gt;
-Rama Chitta		&lt;rama [AT] gear6.com&gt;
-Roberto Mariani		&lt;jelot-wireshark [AT] jelot.it&gt;
-Sandhya Gopinath	&lt;Sandhya.Gopinath [AT] citrix.com&gt;
-Raghav SN		&lt;Raghav.SN [AT] citrix.com&gt;
-Murali Raja		&lt;Murali.Raja [AT] citrix.com&gt;
-Devesh Prakash		&lt;Devesh.Prakash [AT] citrix.com&gt;
-Darryl Champagne	&lt;dchampagne [AT] sta.samsung.com&gt;
-Michael Speck		&lt;Michael.Speck [AT] avl.com&gt;
-Gerasimos Dimitriadis	&lt;dimeg [AT] intracom.gr&gt;
-Robert Simac		&lt;rsimac [AT] cronsult.com&gt;
-Johanna Sochos		&lt;johanna.sochos [AT] swissqual.com&gt;
-Felix Obenhuber		&lt;felix [AT] obenhuber.de&gt;
-Hilko Bengen		&lt;bengen--wireshark [AT] hilluzination.de&gt;
-Hadar Shoham		&lt;hadar [AT] ti.com&gt;
-Robert Bullen		&lt;robert [AT] bitcricket.com&gt;
-Chuck Kristofek		&lt;chuck.kristofek [AT] ngc.com&gt;
-Markus Renz		&lt;Markus.Renz [AT] hirschmann.de&gt;
-Toshihiro Kataoka	&lt;kataoka.toshihiro [AT] gmail.com&gt;
-Petr Lautrbach		&lt;plautrba [AT] redhat.com&gt;
-Frank Lahm		&lt;franklahm [AT] googlemail.com&gt;
-Jon Ellch		&lt;jellch [AT] harris.com&gt;
-Alex Badea		&lt;vamposdecampos [AT] gmail.com&gt;
-Dirk Jagdmann		&lt;doj [AT] cubic.org&gt;
-RSA  			&lt;ryazanov.s.a [AT] gmail.com&gt;
-Juliusz Chroboczek	&lt;jch [AT] pps.jussieu.fr&gt;
-Vladimir Kazansky	&lt;vovjo [AT] yandex.ru&gt;
-Peter Paluch 		&lt;peter.paluch [AT] fri.uniza.sk&gt;
-Tom Brezinski		&lt;tombr [AT] netinst.com&gt;
-Nick Glass		&lt;nick.glass [AT] lycos.com&gt;
-Michael Mann		&lt;mmann78 [AT] netscape.net&gt;
-Romain Fliedel		&lt;romain.fliedel+wireshark [AT] gmail.com&gt;
-Michael Chen		&lt;michaelc [AT] idssoftware.com&gt;
-Paul Stath		&lt;pstath [AT] axxcelera.com&gt;
-DeCount			&lt;aatrade [AT] libero.it&gt;
-Andras Veres-Szentkiralyi	&lt;vsza [AT] vsza.hu&gt;
-Jakob Hirsch 		&lt;jh.wireshark-bugzilla [AT] plonk.de&gt;
-Роман Донченко		&lt;DXDragon [AT] yandex.ru&gt;
-			&lt;billyjeans [AT] gmail.com&gt;
-Evan Huus		&lt;eapache [AT] gmail.com&gt;
-Tom Cook		&lt;tcook [AT] ixiacom.com&gt;
-Tom Alexander		&lt;talexander [AT] ixiacom.com&gt;
-Klaus Heckelmann	&lt;klaus.heckelmann [AT] nashtech.com&gt;</p>
+Martin Lutz		&lt;MartinL[AT]copadata.at&gt; 
+Johnny Mitrevski	&lt;mitrevj[AT]hotmail.com&gt; 
+Neil Horman		&lt;nhorman[AT]tuxdriver.com&gt; 
+Andreas Schuler		&lt;krater[AT]badterrorist.com&gt; 
+Matthias Wenzel		&lt;dect[AT]mazzoo.de&gt; 
+Christian Durrer	&lt;christian.durrer[AT]sensemail.ch&gt; 
+Naoyoshi Ueda		&lt;piyomaru3141[AT]gmail.com&gt; 
+Javier Cardona		&lt;javier[AT]cozybit.com&gt; 
+Jens Steinhauser	&lt;jens.steinhauser[AT]omicron.at&gt; 
+Julien Kerihuel		&lt;j.kerihuel[AT]openchange.org&gt; 
+Vincenzo Condoleo	&lt;vcondole[AT]hsr.ch&gt; 
+Mohammad Ebrahim Mohammadi Panah &lt;mebrahim[AT]gmail.com&gt; 
+Greg Schwendimann	&lt;gregs[AT]iol.unh.edu&gt; 
+Nick Lewis		&lt;nick.lewis[AT]atltelecom.com&gt; 
+Fred Fierling		&lt;fff[AT]exegin.com&gt; 
+Samu Varjonen		&lt;samu.varjonen[AT]hiit.fi&gt; 
+Alexis La Goutte	&lt;alexis.lagoutte[AT]gmail.com&gt; 
+Varun Notibala		&lt;nbvarun[AT]gmail.com&gt; 
+Nathan Hartwell		&lt;nhartwell[AT]gmail.com&gt; 
+Don Chirieleison	&lt;donc[AT]mitre.org&gt; 
+Harald Welte		&lt;laforge[AT]gnumonks.org&gt; 
+Chris Costa		&lt;chcosta75[AT]hotmail.com&gt; 
+Bruno Pr&eacute;mont		&lt;bonbons[AT]linux-vserver.org&gt; 
+Florian Forster		&lt;octo[AT]verplant.org&gt; 
+Ivan Sy Jr.		&lt;ivan_jr[AT]yahoo.com&gt; 
+Matthieu Patou		&lt;mat[AT]matws.net&gt; 
+Kovarththanan Rajaratnam &lt;kovarththanan.rajaratnam[AT]gmail.com&gt; 
+Matt Watchinski		&lt;mwatchinski[AT]sourcefire.com&gt; 
+Ravi Kondamuru		&lt;Ravi.Kondamuru[AT]citrix.com&gt; 
+Jan Gerbecks		&lt;jan.gerbecks[AT]stud.uni-due.de&gt; 
+Vladimir Smrekar	&lt;vladimir.smrekar[AT]gmail.com&gt; 
+Tobias Erichsen 	&lt;t.erichsen[AT]gmx.de&gt; 
+Erwin van Eijk		&lt;erwin.vaneijk[AT]gmail.com&gt; 
+Venkateshwaran Dorai	&lt;venkateshwaran.d[AT]gmail.com&gt; 
+Ben Greear		&lt;greearb[AT]candelatech.com&gt; 
+Richard K&uuml;mmel		&lt;r.kuemmel[AT]beckhoff.de&gt; 
+Yi Yu			&lt;yiyu.inbox[AT]gmail.com&gt; 
+Aniruddha A		&lt;aniruddha.a[AT]gmail.com&gt; 
+David Aggeler		&lt;david_aggeler[AT]hispeed.ch&gt; 
+Jens Kilian		&lt;jjk[AT]acm.org&gt; 
+David Bond		&lt;mokon[AT]mokon.net&gt; 
+Paul J. Metzger		&lt;pjm[AT]ll.mit.edu&gt; 
+Robert Hogan		&lt;robert[AT]roberthogan.net&gt; 
+Torrey Atcitty		&lt;torrey.atcitty[AT]harman.com&gt; 
+Dave Olsen		&lt;dave.olsen[AT]harman.com&gt; 
+Craig Gunther		&lt;craig.gunther[AT]harman.com&gt; 
+Levi Pearson		&lt;levi.pearson[AT]harman.com&gt; 
+Allan M. Madsen		&lt;allan.m[AT]madsen.dk&gt; 
+Slava			&lt;slavak[AT]gmail.com&gt; 
+H.sivank		&lt;hsivank[AT]gmail.com&gt; 
+Edgar Gladkich		&lt;edgar.gladkich[AT]inacon.de&gt; 
+Michael Bernhard	&lt;michael.bernhard[AT]bfh.ch&gt; 
+Holger Hans Peter Freyther	&lt;zecke[AT]selfish.org&gt; 
+Jose Pico		&lt;jose[AT]taddong.com&gt; 
+David Perez		&lt;david[AT]taddong.com&gt; 
+H&aring;kon Nessj&oslash;en		&lt;haakon.nessjoen[AT]gmail.com&gt; 
+Herbert Lischka		&lt;herbert[AT]lischka-berlin.de&gt; 
+Felix Kr&auml;mer		&lt;sauter-cumulus[AT]de.sauter-bc.com&gt; 
+Tom Hughes		&lt;tom[AT]compton.nu&gt; 
+Owen Kirby		&lt;osk[AT]exegin.com&gt; 
+Colin O'Flynn		&lt;coflynn[AT]newae.com&gt; 
+Juha Siltanen		&lt;juha.siltanen[AT]nsn.com&gt; 
+Cal Turney		&lt;turney_cal[AT]emc.com&gt; 
+Lukasz Kotasa		&lt;lukasz.kotasa[AT]tieto.com&gt; 
+Jason Masker		&lt;jason[AT]masker.net&gt; 
+Giuliano Fabris		&lt;giuliano.fabris[AT]appeartv.com&gt; 
+Alexander Koeppe	&lt;format_c[AT]online.de&gt; 
+Holger Grandy 		&lt;Holger.Grandy[AT]bmw-carit.de&gt; 
+Hadriel Kaplan		&lt;hadrielk[AT]yahoo.com&gt; 
+Srinivasa Pradeep	&lt;sippyemail-wireshark[AT]yahoo.com&gt; 
+Lori Tribble		&lt;ljtconsulting[AT]gmail.com&gt; 
+Thomas Boehne		&lt;TBoehne[AT]ADwin.de&gt; 
+Gerhard Gappmeier	&lt;gerhard.gappmeier[AT]ascolab.com&gt; 
+David Katz		&lt;dkatz[AT]airspan.com&gt; 
+Toralf F&ouml;rster		&lt;toralf.foerster[AT]gmx.de&gt; 
+St&eacute;phane Bryant		&lt;stephane[AT]glycon.org&gt; 
+Emil Wojak		&lt;emil[AT]wojak.eu&gt; 
+Steve Huston		&lt;shuston[AT]riverace.com&gt; 
+Lor&aacute;nd Jakab		&lt;ljakab[AT]ac.upc.edu&gt; 
+Grzegorz Szczytowski	&lt;Grzegorz.Szczytowski[AT]gmail.com&gt;  
+Martin Kaiser		&lt;martin[AT]kaiser.cx&gt; 
+Jakub Zawadzki		&lt;darkjames-ws[AT]darkjames.pl&gt; 
+Roland Knall		&lt;rknall[AT]gmail.com&gt; 
+Xiao Xiangquan		&lt;xiaoxiangquan[AT]gmail.com&gt; 
+Hans-Christoph Schemmel	&lt;hans-christoph.schemmel[AT]cinterion.com&gt; 
+Tyson Key		&lt;tyson.key[AT]gmail.com&gt; 
+Johannes Jochen		&lt;johannes.jochen[AT]belden.com&gt; 
+Florian Fainelli	&lt;florian[AT]openwrt.org&gt; 
+Daniel Willmann		&lt;daniel[AT]totalueberwachung.de&gt; 
+Brian Cavagnolo		&lt;brian[AT]cozybit.com&gt; 
+Allison			&lt;aobourn[AT]isilon.com&gt; 
+Edwin Groothuis		&lt;wireshark[AT]mavetju.org&gt; 
+Andrew Kampjes		&lt;andrew.kampjes[AT]endace.com&gt; 
+Kurnia Hendrawan	&lt;kurnia.hendrawan[AT]consistec.de&gt; 
+Leonard Tracy		&lt;letracy[AT]cisco.com&gt; 
+Elliott Aldrich		&lt;elliott[AT]aldrichart.com&gt; 
+Glenn Matthews		&lt;glenn.matthews[AT]cisco.com&gt; 
+Donnie Savage		&lt;dsavage[AT]cisco.com&gt; 
+Spenser Sheng		&lt;spenser.sheng[AT]ericsson.com&gt; 
+Benjamin Stocks		&lt;bmstocks[AT]ra.rockwell.com&gt; 
+Florian Reichert	&lt;refl[AT]zhaw.ch&gt; 
+Martin Renold		&lt;reld[AT]zhaw.ch&gt; 
+Iain Arnell		&lt;iarnell[AT]epo.org&gt; 
+Mariusz Okr&oacute;j		&lt;okrojmariusz[AT]gmail.com&gt; 
+Ivan Lawrow		&lt;ivan.lawrow[AT]jennic.com&gt; 
+Kari Vatjus-Anttila	&lt;kari.vatjus-anttila[AT]cie.fi&gt; 
+Shobhank Sharma		&lt;ssharma5[AT]ncsu.edu&gt; 
+Salil Kanitkar		&lt;sskanitk[AT]ncsu.edu&gt; 
+Michael Sakaluk		&lt;mdsakalu[AT]ncsu.edu&gt; 
+Mayuresh Raut		&lt;msraut[AT]ncsu.edu&gt; 
+Sheetal Kshirsagar	&lt;sdkshirs[AT]ncsu.edu&gt; 
+Andrew Williams		&lt;anwilli5[AT]ncsu.edu&gt; 
+Per Liedberg		&lt;per.liedberg[AT]ericsson.com&gt; 
+Gaurav Tungatkar	&lt;gauravstt[AT]gmail.com&gt; 
+Bill Schiller		&lt;bill.schiller[AT]emerson.com&gt; 
+Aditya Ambadkar		&lt;arambadk[AT]ncsu.edu&gt; 
+Diana Chris		&lt;dvchris[AT]ncsu.edu&gt; 
+Guy Martin		&lt;gmsoft[AT]tuxicoman.be&gt; 
+Deepti Ragha		&lt;dlragha[AT]ncsu.edu&gt; 
+Niels de Vos		&lt;ndevos[AT]redhat.com&gt; 
+Clement Marrast		&lt;clement.marrast[AT]molex.com&gt; 
+Jacob Nordgren		&lt;jnordgren[AT]gmail.com&gt; 
+Rishie Sharma		&lt;rishie[AT]kth.se&gt; 
+Richard Stearn		&lt;richard[AT]rns-stearn.demon.co.uk&gt; 
+Tobias Rutz		&lt;tobias.rutz[AT]work-microwave.de&gt; 
+Michal Labedzki		&lt;michal.labedzki[AT]tieto.com&gt; 
+Wido Kelling		&lt;kellingwido[AT]aol.com&gt; 
+Kaushal Shah		&lt;kshah3[AT]ncsu.edu&gt; 
+Subramanian Ramachandran &lt;sramach6[AT]ncsu.edu&gt; 
+Manuel Hofer		&lt;manuel[At]mnlhfr.at&gt; 
+Gaurav Patwardhan	&lt;gspatwar[AT]ncsu.edu&gt; 
+Peter Hatina		&lt;phatina[AT]redhat.com&gt; 
+Tomasz Moń		&lt;desowin[AT]gmail.com&gt;</p>
+<p>and by:</p>
+<p><table cellspacing="0" cellpadding="0"><tr><td>Georgi Guninski<td>&lt;guninski[AT]guninski.com&gt;
+<tr><td>Jason Copenhaver<td>&lt;jcopenha[AT]typedef.org&gt;
+<tr><td>Eric Perie<td>&lt;eric.perie[AT]colubris.com&gt;
+<tr><td>David Yon<td>&lt;yon[AT]tacticalsoftware.com&gt;
+<tr><td>Marcio Franco<td>&lt;franco.marcio[AT]rd.francetelecom.fr&gt;
+<tr><td>Kaloian Stoilov<td>&lt;kalkata[AT]yahoo.com&gt;
+<tr><td>Steven Lass<td>&lt;stevenlass[AT]mail.com&gt;
+<tr><td>Gregory Stark<td>&lt;gsstark[AT]mit.edu&gt;
+<tr><td>Darren Steele<td>&lt;steeley[AT]steeley.co.uk&gt;
+<tr><td>Michael Kopp<td>&lt;michael.kopp[AT]isarnet.de&gt;
+<tr><td>Bernd Leibing<td>&lt;bernd.leibing[AT]kiz.uni-ulm.de&gt;
+<tr><td>Chris Heath<td>&lt;chris[AT]heathens.co.nz&gt;
+<tr><td>Gisle Vanem<td>&lt;gvanem[AT]broadpark.no&gt;
+<tr><td>Ritchie<td>&lt;ritchie[AT]tipsybottle.com&gt;
+<tr><td>Aki Immonen<td>&lt;aki.immonen[AT]golftalma.fi&gt;
+<tr><td>David E. Weekly<td>&lt;david[AT]weekly.org&gt;
+<tr><td>Steve Ford<td>&lt;sford[AT]geeky-boy.com&gt;
+<tr><td>Masaki Chikama<td>&lt;masaki-c[AT]is.aist-nara.ac.jp&gt;
+<tr><td>Mohammad Hanif<td>&lt;mhanif[AT]nexthop.com&gt;
+<tr><td>Reinhard Speyerer<td>&lt;rspmn[AT]arcor.de&gt;
+<tr><td>Patrick Kursawe<td>&lt;phosphan[AT]gentoo.org&gt;
+<tr><td>Arsen Chaloyan<td>&lt;achaloyan[AT]yahoo.com&gt;
+<tr><td><td>&lt;melerski[AT]poczta.onet.pl&gt;
+<tr><td>Arnaud Jacques<td>&lt;webmaster[AT]securiteinfo.com&gt;
+<tr><td>D. Manzella<td>&lt;manzella[AT]lucent.com&gt;
+<tr><td>Jari Mustajarvi<td>&lt;jari.mustajarvi[AT]nokia.com&gt;
+<tr><td>Pierre Juhen<td>&lt;pierre.juhen[AT]wanadoo.fr&gt;
+<tr><td>David Richards<td>&lt;drichards[AT]alum.mit.edu&gt;
+<tr><td>Shusaku Ueda<td>&lt;ueda[AT]sra.co.jp&gt;
+<tr><td>Jonathan Perkins<td>&lt;jonathan.perkins[AT]ipaccess.com&gt;
+<tr><td>Holger Schurig<td>&lt;h.schurig[AT]mn-logistik.de&gt;
+<tr><td>Peter J. Creath<td>&lt;peter-ethereal[AT]creath.net&gt;
+<tr><td>Magnus Hansson<td>&lt;mah[AT]hms.se&gt;
+<tr><td>Pavel Kankovsky<td>&lt;kan[AT]dcit.cz&gt;
+<tr><td>Nick Black<td>&lt;dank[AT]reflexsecurity.com&gt;
+<tr><td>Bill Guyton<td>&lt;guyton[AT]bguyton.com&gt;
+<tr><td>Chernishov Yury<td>&lt;Chernishov[AT]iskrauraltel.ru&gt;
+<tr><td>Thomas Palmer<td>&lt;Thomas.Palmer[AT]Gunter.AF.mil&gt;
+<tr><td>Clinton Work<td>&lt;clinton[AT]scripty.com&gt;
+<tr><td>Joe Marcus Clarke<td>&lt;marcus[AT]marcuscom.com&gt;
+<tr><td>Kendy Kutzner<td>&lt;kutzner[AT]tm.uka.de&gt;
+<tr><td>James H. Cloos Jr.<td>&lt;cloos[AT]jhcloos.com&gt;
+<tr><td>Tim Farley<td>&lt;tfarley[AT]iss.net&gt;
+<tr><td>Daniel Thompson<td>&lt;daniel.thompson[AT]st.com&gt;
+<tr><td>Chris Jepeway<td>&lt;thai-dragon[AT]eleven29.com&gt;
+<tr><td>Matthew Bradley<td>&lt;matthew.bradley[AT]cnsonline.net&gt;
+<tr><td>Nathan Alger<td>&lt;nathan[AT]wasted.com&gt;
+<tr><td>Stas Grabois<td>&lt;sagig[AT]radware.com&gt;
+<tr><td>Ainsley Pereira<td>&lt;APereira[AT]Witness.com&gt;
+<tr><td>Philippe Mazeau<td>&lt;philippe.mazeau[AT]swissvoice.net&gt;
+<tr><td>Carles Kishimoto<td>&lt;ckishimo[AT]ac.upc.es&gt;
+<tr><td>Dennis Lim<td>&lt;Dennis.Lim[AT]motorola.com&gt;
+<tr><td><td>&lt;postadal[AT]suse.cz&gt;
+<tr><td>Martin van der Werff<td>&lt;martin[AT]vanderwerff.org&gt;
+<tr><td>Marco van den Bovenkamp<td>&lt;marco[AT]linuxgoeroe.dhs.org&gt;
+<tr><td>Ming Zhang<td>&lt;mingz[AT]ele.uri.edu&gt;
+<tr><td>Neil Piercy<td>&lt;Neil.Piercy[AT]ipaccess.com&gt;
+<tr><td>R&eacute;mi Denis-Courmont<td>&lt;courmisch[AT]via.ecp.fr&gt;
+<tr><td>Thomas Palmer<td>&lt;tpalmer[AT]elmore.rr.com&gt;
+<tr><td>M&aring;rten Svantesson<td>&lt;f95-msv[AT]f.kth.se&gt;
+<tr><td>Steve Sommars<td>(e-mail address removed at contributor's request)
+<tr><td>Kestutis Kupciunas<td>&lt;kesha[AT]soften.ktu.lt&gt;
+<tr><td>Ren&eacute; Pilz<td>&lt;rene.pilz[AT]ftw.at&gt;
+<tr><td>Laurent Constantin<td>&lt;laurent.constantin[AT]aql.fr&gt;
+<tr><td>Martin Pichlmaier<td>&lt;martin.pichlmaier[AT]siemens.com&gt;
+<tr><td>Mark Phillips<td>&lt;msp[AT]nortelnetworks.com&gt;
+<tr><td>Nils Ohlmeier<td>&lt;lists[AT]ohlmeier.org&gt;
+<tr><td>Ignacio Goyret<td>&lt;igoyret[AT]lucent.com&gt;
+<tr><td>Bart Braem<td>&lt;bart.braem[AT]gmail.com&gt;
+<tr><td>Shingo Horisawa<td>&lt;name4n5[AT]hotmail.com&gt;
+<tr><td>Lane Hu<td>&lt;lane.hu[AT]utstar.com&gt;
+<tr><td>Marc Poulhi&egrave;s<td>&lt;marc.poulhies[AT]epfl.ch&gt;
+<tr><td>Tomasz Mrugalski<td>&lt;thomson[AT]klub.com.pl&gt;
+<tr><td>Brett Kuskie<td>&lt;mstrprgmmr[AT]chek.com&gt;
+<tr><td>Brian Caswell<td>&lt;bmc[AT]sourcefire.com&gt;
+<tr><td>Yann<td>&lt;yann_eads[AT]hotmail.com&gt;
+<tr><td>Julien Leproust<td>&lt;julien[AT]via.ecp.fr&gt;
+<tr><td>Mutsuya Irie<td>&lt;irie[AT]sakura-catv.ne.jp&gt;
+<tr><td>Yoshihiro Oyama<td>&lt;y.oyama[AT]netagent.co.jp&gt;
+<tr><td>Chris Eagle<td>&lt;cseagle[AT]nps.edu&gt;
+<tr><td>Dominique Bastien<td>&lt;dbastien[AT]accedian.com&gt;
+<tr><td>Nicolas Dichtel<td>&lt;nicolas.dichtel[AT]6wind.com&gt;
+<tr><td>Ricardo Muggli<td>&lt;ricardo.muggli[AT]mnsu.edu&gt;
+<tr><td>Vladimir Kondratiev<td>&lt;vladimir.kondratiev[AT]gmail.com&gt;
+<tr><td>Jaap Keuter<td>&lt;jaap.keuter[AT]xs4all.nl&gt;
+<tr><td>Frederic Peters<td>&lt;fpeters[AT]debian.org&gt;
+<tr><td>Anton Ivanov<td>&lt;anthony_johnson[AT]mail.ru&gt;
+<tr><td>Ilya Konstantinov<td>&lt;future[AT]shiny.co.il&gt;
+<tr><td>Neil Kettle <td>&lt;mu-b[AT]65535.com&gt;
+<tr><td>Steve Karg<td>&lt;skarg[AT]users.sourceforge.net&gt;
+<tr><td>Javier Acuna<td>&lt;javier.acuna[AT]sixbell.cl&gt;
+<tr><td>Miklos Szurdi<td>&lt;szurdimiklos[AT]yahoo.com&gt;
+<tr><td>Cvetan Ivanov<td>&lt;zezo[AT]spnet.net&gt;
+<tr><td>Vasanth Manickam<td>&lt;vasanth.manickam[AT]bt.com&gt;
+<tr><td>Julian Onions<td>&lt;julian.onions[AT]gmail.com&gt;
+<tr><td>Samuel Thibault<td>&lt;samuel.thibault[AT]ens-lyon.org&gt;
+<tr><td>Peter Kov&aacute;ř<td>&lt;peter.kovar[AT]gmail.com&gt;
+<tr><td>Paul Ollis<td>&lt;paul.ollis[AT]roke.co.uk&gt;
+<tr><td>Dominik Kuhlen<td>&lt;dkuhlen[AT]gmx.net&gt;
+<tr><td>Karl Knoebl<td>&lt;karl.knoebl[AT]siemens.com&gt;
+<tr><td>Maria-Luiza Crivat<td>&lt;luizacri[AT]gmail.com&gt;
+<tr><td>Brice Augustin<td>&lt;bricecotte[AT]gmail.com&gt;
+<tr><td>Matt Thornton<td>&lt;MATT_THORNTON[AT]appsig.com&gt;
+<tr><td>Timo Metsala<td>&lt;timo.metsala[AT]gmail.com&gt;
+<tr><td>Tomer Shani<td>&lt;thetour[AT]japan.com&gt;
+<tr><td>Manu Pathak<td>&lt;mapathak[AT]cisco.com&gt;
+<tr><td>John Sullivan<td>&lt;john[AT]kanargh.force9.co.uk&gt;
+<tr><td>Martin Andr&eacute;<td>&lt;andre[AT]clarinet.u-strasbg.fr&gt;
+<tr><td>Andrei Emeltchenko<td>&lt;Andrei.Emeltchenko[AT]nokia.com&gt;
+<tr><td>Kirby Files<td>&lt;kfiles[AT]masergy.com&gt;
+<tr><td>Ravi Valmikam<td>&lt;rvalmikam[AT]airvananet.com&gt;
+<tr><td>Diego Petten&ograve;<td>&lt;flameeyes[AT]gentoo.org&gt;
+<tr><td>Daniel Black<td>&lt;dragonheart[AT]gentoo.org&gt;
+<tr><td>Christoph Werle<td>&lt;Christoph.Werle[AT]ira.uka.de&gt;
+<tr><td>Aaron Christensen<td>&lt;aaronmf[AT]gmail.com&gt;
+<tr><td>Ian Abel<td>&lt;ianabel[AT]mxtelecom.com&gt;
+<tr><td>Bryant Eastham<td>&lt;beastham[AT]slc.mew.com&gt;
+<tr><td>Taner Kurtulus<td>&lt;taner.kurtulus[AT]tubitak.gov.tr&gt;
+<tr><td>Joe Breher<td>&lt;linux[AT]q-music.com&gt;
+<tr><td>Patrick vd Lageweg<td>&lt;patrick[AT]bitwizard.nl&gt;
+<tr><td>Thomas Sillaber<td>&lt;Thomas.Sillaber[AT]gmx.de&gt;
+<tr><td>Mike Davies<td>&lt;m.davies[AT]btinternet.com&gt;
+<tr><td>Boris Misenov<td>&lt;Boris.Misenov[AT]oktelabs.ru&gt;
+<tr><td>Joe McEachern<td>&lt;joe[AT]qacafe.com&gt;
+<tr><td>Charles Lepple<td>&lt;clepple[AT]gmail.com&gt;
+<tr><td>Tuomas Maattanen<td>&lt;maattanen[AT]iki.fi&gt;
+<tr><td>Joe Eykholt<td>&lt;joe[AT]nuovasystems.com&gt;
+<tr><td>Ian Brumby<td>&lt;ian.brumby[AT]baesystems.com&gt;
+<tr><td>Todd J Martin<td>&lt;todd.martin[AT]acm.org&gt;
+<tr><td>Scott Robinson<td>&lt;scott.robinson[AT]flukenetworks.com&gt;
+<tr><td>Martin Peylo<td>&lt;wireshark[AT]izac.de&gt;
+<tr><td>St&eacute;phane Loeuillet<td>&lt;leroutier[AT]gmail.com&gt;
+<tr><td>Andrei Rubaniuk<td>&lt;rubaniuk[AT]mail.ru&gt;
+<tr><td>Mikael Magnusson<td>&lt;mikma264[AT]gmail.com&gt;
+<tr><td>Timo Ter&auml;s<td>&lt;timo.teras[AT]iki.fi&gt;
+<tr><td>M&aacute;rton N&eacute;meth<td>&lt;nm127[AT]freemail.hu&gt;
+<tr><td>Kai Blin<td>&lt;kai[AT]samba.org&gt;
+<tr><td>Olivier Montanuy<td>&lt;olivier.montanuy[AT]orange-ftgroup.com&gt;
+<tr><td>Thomas Morin<td>&lt;thomas.morin[AT]orange-ftgroup.com&gt;
+<tr><td>Jesus Roman<td>&lt;jroman[AT]teldat.com&gt;
+<tr><td>Giodi Giorgi<td>&lt;g.giorgi[AT]gmail.com&gt;
+<tr><td>Peter Hertting<td>&lt;Peter.Hertting[AT]gmx.net&gt;
+<tr><td>Jess Balint<td>&lt;jbalint[AT]gmail.com&gt;
+<tr><td>Bahaa Naamneh<td>&lt;b.naamneh[AT]gmail.com&gt;
+<tr><td>Magnus S&ouml;rman<td>&lt;magnus.sorman[AT]ericsson.com
+<tr><td>Pascal Quantin<td>&lt;pascal.quantin[AT]gmail.com&gt;
+<tr><td>Roy Marples<td>&lt;roy[AT]marples.name&gt;
+<tr><td>Ward van Wanrooij<td>&lt;ward[AT]ward.nu&gt;
+<tr><td>Federico Mena Quintero<td>&lt;federico[AT]novell.com&gt;
+<tr><td>Andreas Heise<td>&lt;andreas.heise[AT]nextiraone.de&gt;
+<tr><td>Alex Lindberg<td>&lt;alindber[AT]yahoo.com&gt;
+<tr><td>Rama Chitta<td>&lt;rama[AT]gear6.com&gt;
+<tr><td>Roberto Mariani<td>&lt;jelot-wireshark[AT]jelot.it&gt;
+<tr><td>Sandhya Gopinath<td>&lt;Sandhya.Gopinath[AT]citrix.com&gt;
+<tr><td>Raghav SN<td>&lt;Raghav.SN[AT]citrix.com&gt;
+<tr><td>Murali Raja<td>&lt;Murali.Raja[AT]citrix.com&gt;
+<tr><td>Devesh Prakash<td>&lt;Devesh.Prakash[AT]citrix.com&gt;
+<tr><td>Darryl Champagne<td>&lt;dchampagne[AT]sta.samsung.com&gt;
+<tr><td>Michael Speck<td>&lt;Michael.Speck[AT]avl.com&gt;
+<tr><td>Gerasimos Dimitriadis<td>&lt;dimeg[AT]intracom.gr&gt;
+<tr><td>Robert Simac<td>&lt;rsimac[AT]cronsult.com&gt;
+<tr><td>Johanna Sochos<td>&lt;johanna.sochos[AT]swissqual.com&gt;
+<tr><td>Felix Obenhuber<td>&lt;felix[AT]obenhuber.de&gt;
+<tr><td>Hilko Bengen<td>&lt;bengen--wireshark[AT]hilluzination.de&gt;
+<tr><td>Hadar Shoham<td>&lt;hadar[AT]ti.com&gt;
+<tr><td>Robert Bullen<td>&lt;robert[AT]bitcricket.com&gt;
+<tr><td>Chuck Kristofek<td>&lt;chuck.kristofek[AT]ngc.com&gt;
+<tr><td>Markus Renz<td>&lt;Markus.Renz[AT]hirschmann.de&gt;
+<tr><td>Toshihiro Kataoka<td>&lt;kataoka.toshihiro[AT]gmail.com&gt;
+<tr><td>Petr Lautrbach<td>&lt;plautrba[AT]redhat.com&gt;
+<tr><td>Frank Lahm<td>&lt;franklahm[AT]googlemail.com&gt;
+<tr><td>Jon Ellch<td>&lt;jellch[AT]harris.com&gt;
+<tr><td>Alex Badea<td>&lt;vamposdecampos[AT]gmail.com&gt;
+<tr><td>Dirk Jagdmann<td>&lt;doj[AT]cubic.org&gt;
+<tr><td>RSA  <td>&lt;ryazanov.s.a[AT]gmail.com&gt;
+<tr><td>Juliusz Chroboczek<td>&lt;jch[AT]pps.jussieu.fr&gt;
+<tr><td>Vladimir Kazansky<td>&lt;vovjo[AT]yandex.ru&gt;
+<tr><td>Peter Paluch <td>&lt;peter.paluch[AT]fri.uniza.sk&gt;
+<tr><td>Tom Brezinski<td>&lt;tombr[AT]netinst.com&gt;
+<tr><td>Nick Glass<td>&lt;nick.glass[AT]lycos.com&gt;
+<tr><td>Michael Mann<td>&lt;mmann78[AT]netscape.net&gt;
+<tr><td>Romain Fliedel<td>&lt;romain.fliedel+wireshark[AT]gmail.com&gt;
+<tr><td>Michael Chen<td>&lt;michaelc[AT]idssoftware.com&gt;
+<tr><td>Paul Stath<td>&lt;pstath[AT]axxcelera.com&gt;
+<tr><td>DeCount<td>&lt;aatrade[AT]libero.it&gt;
+<tr><td>Andras Veres-Szentkiralyi<td>&lt;vsza[AT]vsza.hu&gt;
+<tr><td>Jakob Hirsch <td>&lt;jh.wireshark-bugzilla[AT]plonk.de&gt;
+<tr><td>Роман Донченко<td>&lt;DXDragon[AT]yandex.ru&gt;
+<tr><td><td>&lt;billyjeans[AT]gmail.com&gt;
+<tr><td>Evan Huus<td>&lt;eapache[AT]gmail.com&gt;
+<tr><td>Tom Cook<td>&lt;tcook[AT]ixiacom.com&gt;
+<tr><td>Tom Alexander<td>&lt;talexander[AT]ixiacom.com&gt;
+<tr><td>Klaus Heckelmann<td>&lt;klaus.heckelmann[AT]nashtech.com&gt;
+<tr><td>Ben Bowen<td>&lt;bbowen[AT]godaddy.com&gt;
+<tr><td>Bodo Petermann<td>&lt;bp245[AT]hotmail.com&gt;
+<tr><td>Martin Kupec<td>&lt;martin.kupec[AT]kupson.cz&gt;
+<tr><td>Litao Gao<td>&lt;ltgao[AT]juniper.net&gt;
+<tr><td>Niels Widger<td>&lt;niels[AT]qacafe.com&gt;
+<tr><td>Pontus Fuchs<td>&lt;pontus.fuchs[AT]gmail.com&gt;
+<tr><td>Bill Parker<td>&lt;wp02855[AT]gmail.com&gt;
+<tr><td>Tomofumi Hayashi<td>&lt;s1061123[AT]gmail.com&gt;
+<tr><td>Tim Hentenaar<td>&lt;tim.hentenaar[AT]gmail.com&gt;
+<tr><td>Krishnamurthy Mayya<td>&lt;krishnamurthymayya[AT]gmail.com&gt;
+<tr><td>Nikitha Malgi<td>&lt;nikitha01[AT]gmail.com&gt;
+<tr><td>Adam Butcher<td>&lt;adam[AT]jessamine.co.uk&gt;
+<tr><td>Hendrik Uhlmann<td>&lt;Hendrik.Uhlmann[AT]rheinmetall.com&gt;
+<tr><td>Alex Gaertner<td>&lt;gaertner.alex[AT]gmx.de&gt;
+<tr><td>Sebastiano Di Paola<td>&lt;sebastiano.dipaola[AT]gmail.com&gt;
+<tr><td>Steven J. Magnani<td>&lt;steve[AT]digidescorp.com&gt;
+<tr><td>David Arnold<td>&lt;davida[AT]pobox.com&gt;
+<tr><td>Dario Lombardo<td>&lt;lomato[AT]gmail.com&gt;
+<tr><td>Alexander Chemeris<td>&lt;alexander.chemeris[AT]gmail.com&gt;
+<tr><td>Ivan Klyuchnikov<td>&lt;kluchnikovi[AT]gmail.com&gt;
+<tr><td>Max Baker<td>&lt;max[AT]warped.org&gt;</table></p>
 <p>Dan Lasley &lt;dlasley[AT]promus.com&gt; gave permission for his
 <code>dumpit()</code> hex-dump routine to be used.</p>
 <p>Mattia Cazzola &lt;mattiac[AT]alinet.it&gt; provided a patch to the

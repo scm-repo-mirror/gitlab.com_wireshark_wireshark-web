@@ -2,9 +2,10 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>text2pcap - The Wireshark Network Analyzer 1.8.0</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>text2pcap - The Wireshark Network Analyzer 1.10.0</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:_mdnsresponder@b1026.apple.com" />
 </head>
 
 <body>
@@ -43,10 +44,12 @@
 <p><strong>text2pcap</strong>
 [&nbsp;<strong>-a</strong>&nbsp;]
 [&nbsp;<strong>-d</strong>&nbsp;]
+[&nbsp;<strong>-D</strong>&nbsp;]
 [&nbsp;<strong>-e</strong>&nbsp;&lt;l3pid&gt;&nbsp;]
 [&nbsp;<strong>-h</strong>&nbsp;]
 [&nbsp;<strong>-i</strong>&nbsp;&lt;proto&gt;&nbsp;]
 [&nbsp;<strong>-l</strong>&nbsp;&lt;typenum&gt;&nbsp;]
+[&nbsp;<strong>-n</strong>&nbsp;]
 [&nbsp;<strong>-m</strong>&nbsp;&lt;max-packet&gt;&nbsp;]
 [&nbsp;<strong>-o</strong>&nbsp;hex|oct|dec&nbsp;]
 [&nbsp;<strong>-q</strong>&nbsp;]
@@ -133,6 +136,13 @@ the ASCII text dump and not include it in the packet even if it looks like HEX.<
 <p>Displays debugging information during the process. Can be used
 multiple times to generate more debugging information.</p>
 </dd>
+<dt><strong><a name="d" class="item">-D</a></strong></dt>
+
+<dd>
+<p>The text before the packet starts either with an I or O indicating that
+the packet is inbound or outbound.
+This is only stored if the output format is PCAP-NG.</p>
+</dd>
 <dt><strong><a name="e_l3pid" class="item">-e &lt;l3pid&gt;</a></strong></dt>
 
 <dd>
@@ -174,12 +184,17 @@ packets.</p>
 <dt><strong><a name="m_max_packet" class="item">-m &lt;max-packet&gt;</a></strong></dt>
 
 <dd>
-<p>Set the maximum packet length, default is 64000.
+<p>Set the maximum packet length, default is 65535.
 Useful for testing various packet boundaries when only an application
 level datastream is available.  Example:</p>
-<p><em>od -Ax -tx1 stream | text2pcap -m1460 -T1234,1234 - stream.pcap</em></p>
+<p><em>od -Ax -tx1 -v stream | text2pcap -m1460 -T1234,1234 - stream.pcap</em></p>
 <p>will convert from plain datastream format to a sequence of Ethernet
 TCP packets.</p>
+</dd>
+<dt><strong><a name="n" class="item">-n</a></strong></dt>
+
+<dd>
+<p>Write PCAP-NG file instead of a PCAP.</p>
 </dd>
 <dt><strong><a name="o_hex_oct_dec" class="item">-o hex|oct|dec</a></strong></dt>
 

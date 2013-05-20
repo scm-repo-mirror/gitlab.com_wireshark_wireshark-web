@@ -2,9 +2,10 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>tshark - The Wireshark Network Analyzer 1.8.0</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>tshark - The Wireshark Network Analyzer 1.10.0</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:_mdnsresponder@b1026.apple.com" />
 </head>
 
 <body>
@@ -57,6 +58,7 @@
 [&nbsp;<strong>-E</strong>&nbsp;&lt;field&nbsp;print&nbsp;option&gt;&nbsp;]
 [&nbsp;<strong>-f</strong>&nbsp;&lt;capture&nbsp;filter&gt;&nbsp;]
 [&nbsp;<strong>-F</strong>&nbsp;&lt;file&nbsp;format&gt;&nbsp;]
+[&nbsp;<strong>-g</strong>&nbsp;]
 [&nbsp;<strong>-h</strong>&nbsp;]
 [&nbsp;<strong>-H</strong>&nbsp;&lt;input&nbsp;hosts&nbsp;file&gt;&nbsp;]
 [&nbsp;<strong>-i</strong>&nbsp;&lt;capture&nbsp;interface&gt;|-&nbsp;]
@@ -71,8 +73,10 @@
 [&nbsp;<strong>-p</strong>&nbsp;]
 [&nbsp;<strong>-P</strong>&nbsp;]
 [&nbsp;<strong>-q</strong>&nbsp;]
+[&nbsp;<strong>-Q</strong>&nbsp;]
 [&nbsp;<strong>-r</strong>&nbsp;&lt;infile&gt;&nbsp;]
-[&nbsp;<strong>-R</strong>&nbsp;&lt;read&nbsp;(display)&nbsp;filter&gt;&nbsp;]
+[&nbsp;<strong>-R</strong>&nbsp;&lt;Read&nbsp;filter&gt;&nbsp;]
+[&nbsp;<strong>-Y</strong>&nbsp;&lt;displaY&nbsp;filter&gt;&nbsp;]
 [&nbsp;<strong>-s</strong>&nbsp;&lt;capture&nbsp;snaplen&gt;&nbsp;]
 [&nbsp;<strong>-S</strong>&nbsp;&lt;separator&gt;&nbsp;]
 [&nbsp;<strong>-t</strong>&nbsp;ad|a|r|d|dd|e&nbsp;]
@@ -87,7 +91,7 @@
 [&nbsp;<strong>-z</strong>&nbsp;&lt;statistics&gt;&nbsp;]
 [&nbsp;&lt;capture&nbsp;filter&gt;&nbsp;]</p>
 <p><strong>tshark</strong>
-<strong>-G</strong> [fields|fields2|fields3|protocols|values|decodes|defaultprefs|currentprefs]</p>
+<strong>-G</strong> [fields|protocols|values|decodes|defaultprefs|currentprefs]</p>
 <p>
 </p>
 <hr />
@@ -175,7 +179,10 @@ to dump one of several types of internal glossaries and then exit.</p>
 <dt><strong><a name="2" class="item">-2</a></strong></dt>
 
 <dd>
-<p>Perform a two-pass analysis.</p>
+<p>Perform a two-pass analysis. This causes tshark to buffer output until the
+entire first pass is done, but allows it to fill in fields that require future
+knowledge, such as 'response in frame #' fields. Also permits reassembly
+frame dependencies to be calculated correctly.</p>
 </dd>
 <dt><strong><a name="a_capture_autostop_condition" class="item">-a  &lt;capture autostop condition&gt;</a></strong></dt>
 
@@ -230,11 +237,11 @@ of size one megabyte.</p>
 <dt><strong><a name="b_capture_buffer_size" class="item">-B  &lt;capture buffer size&gt;</a></strong></dt>
 
 <dd>
-<p>Set capture buffer size (in MB, default is 1MB).  This is used by the
+<p>Set capture buffer size (in MB, default is 2MB).  This is used by the
 the capture driver to buffer packet data until that data can be written
 to disk.  If you encounter packet drops while capturing, try to increase
 this size.  Note that, while <strong>Tshark</strong> attempts to set the buffer size
-to 1MB by default, and can be told to set it to a larger value, the
+to 2MB by default, and can be told to set it to a larger value, the
 system or interface on which you're capturing might silently limit the
 capture buffer size to a lower value or raise it to a higher value.</p>
 <p>This is available on UNIX systems with libpcap 1.0.0 or later and on
@@ -267,6 +274,10 @@ layer type should be dissected.  If the layer type in question (for example,
 selector value, packets should be dissected as the specified protocol.</p>
 <p>Example: <strong>-d tcp.port==8888,http</strong> will decode any traffic running over
 TCP port 8888 as HTTP.</p>
+<p>Example: <strong>-d tcp.port==8888:3,http</strong> will decode any traffic running over
+TCP ports 8888, 8889 or 8890 as HTTP.</p>
+<p>Example: <strong>-d tcp.port==8888-8890,http</strong> will decode any traffic running over
+TCP ports 8888, 8889 or 8890 as HTTP.</p>
 <p>Using an invalid selector or protocol will print out a list of valid selectors
 and protocol names, respectively.</p>
 <p>Example: <strong>-d .</strong> is a quick way to get a list of valid selectors.</p>
@@ -297,8 +308,8 @@ from such an account, it will not list any interfaces.</p>
 <p>Add a field to the list of fields to display if <strong>-T fields</strong> is
 selected.  This option can be used multiple times on the command line.
 At least one field must be provided if the <strong>-T fields</strong> option is
-selected.</p>
-<p>Example: <strong>-e frame.number -e ip.addr -e udp</strong></p>
+selected. Column names may be used prefixed with &quot;col.&quot;</p>
+<p>Example: <strong>-e frame.number -e ip.addr -e udp -e col.info</strong></p>
 <p>Giving a protocol rather than a single field will print multiple items
 of data about the protocol as a single field.  Fields are separated by
 tab characters by default.  <strong>-E</strong> controls the format of the printed
@@ -348,7 +359,14 @@ option.  The output written with the <strong>-w</strong> option is raw packet da
 text, so there is no <strong>-F</strong> option to request text output.  The option <strong>-F</strong>
 without a value will list the available formats.</p>
 </dd>
-<dt><strong><a name="g_fields_fields2_fields3_protocols_values_decodes_defaultprefs_currentprefs" class="item">-G  [fields|fields2|fields3|protocols|values|decodes|defaultprefs|currentprefs]</a></strong></dt>
+<dt><strong><a name="g" class="item">-g</a></strong></dt>
+
+<dd>
+<p>This option causes the output file(s) to be created with group-read permission
+(meaning that the output file(s) can be read by other members of the calling
+user's group).</p>
+</dd>
+<dt><strong><a name="g_fields_protocols_values_decodes_defaultprefs_currentprefs" class="item">-G  [fields|protocols|values|decodes|defaultprefs|currentprefs]</a></strong></dt>
 
 <dd>
 <p>The <strong>-G</strong> option will cause <strong>Tshark</strong> to dump one of several types of glossaries
@@ -373,15 +391,9 @@ The fields are tab-delimited.</p>
  * Field 3 = field abbreviation
  * Field 4 = type ( textual representation of the ftenum type )
  * Field 5 = parent protocol abbreviation
- * Field 6 = blurb describing field</pre>
-<p><strong>fields2</strong>  Same as the <strong>fields</strong> report but includes two additional columns.</p>
-<pre>
- * Field 7 = base for display (for integer types); &quot;parent bitfield width&quot; for FT_BOOLEAN
- * Field 8 = blurb describing field (yes, apparently we repeated this accidentally)</pre>
-<p><strong>fields3</strong>  Same as the <strong>fields</strong> report but includes two additional columns.</p>
-<pre>
- * Field 7 = base for display (for integer types); &quot;parent bitfield width&quot; for FT_BOOLEAN
- * Field 8 = bitmask: format: hex: 0x....</pre>
+ * Field 6 = base for display (for integer types); &quot;parent bitfield width&quot; for FT_BOOLEAN
+ * Field 7 = bitmask: format: hex: 0x....
+ * Field 8 = blurb describing field</pre>
 <p><strong>protocols</strong> Dumps the protocols in the registration database to stdout.
 An independent program can take this output and format it into nice tables
 or HTML or whatever.  There is one record per line.  The fields are tab-delimited.</p>
@@ -434,7 +446,7 @@ There is one record per line.  The fields are tab-delimited.</p>
 
 <dd>
 <p>Read a list of entries from a &quot;hosts&quot; file, which will then be written
-to a capture file.  Implies <strong>-W n</strong>.</p>
+to a capture file.  Implies <strong>-W n</strong>. Can be called multiple times.</p>
 <p>The &quot;hosts&quot; file format is documented at
 <a href="http://en.wikipedia.org/wiki/Hosts_(file)">http://en.wikipedia.org/wiki/Hosts_(file)</a>.</p>
 </dd>
@@ -526,6 +538,8 @@ are turned on.</p>
 <p>The argument is a string that may contain the letters:</p>
 <p><strong>m</strong> to enable MAC address resolution</p>
 <p><strong>n</strong> to enable network address resolution</p>
+<p><strong>N</strong> to enable using external resolvers (e.g., DNS) for network address
+resolution</p>
 <p><strong>t</strong> to enable transport-layer port number resolution</p>
 <p><strong>C</strong> to enable concurrent (asynchronous) DNS lookups</p>
 </dd>
@@ -565,8 +579,8 @@ promiscuous mode.</p>
 <dt><strong><a name="p" class="item">-P</a></strong></dt>
 
 <dd>
-<p>Decode and display packets even while writing raw packet data using the
-<strong>-w</strong> option.</p>
+<p>Decode and display the packet summary, even if writing raw packet data using
+the <strong>-w</strong> option.</p>
 </dd>
 <dt><strong><a name="q" class="item">-q</a></strong></dt>
 
@@ -584,6 +598,13 @@ don't print packet information; this is useful if you're using a <strong>-z</str
 option to calculate statistics and don't want the packet information
 printed, just the statistics.</p>
 </dd>
+<dt><strong><a name="q" class="item">-Q</a></strong></dt>
+
+<dd>
+<p>When capturing packets, only display true errors.  This outputs less
+than the <strong>-q</strong> option, so the interface name and total packet
+count and the end of a capture are not sent to stderr.</p>
+</dd>
 <dt><strong><a name="r_infile" class="item">-r  &lt;infile&gt;</a></strong></dt>
 
 <dd>
@@ -591,13 +612,31 @@ printed, just the statistics.</p>
 (including gzipped files).  It's <strong>not</strong> possible to use named pipes
 or stdin here!</p>
 </dd>
-<dt><strong><a name="read" class="item">-R  &lt;read (display) filter&gt;</a></strong></dt>
+<dt><strong><a name="r_read_filter" class="item">-R  &lt;Read filter&gt;</a></strong></dt>
+
+<dd>
+<p>Cause the specified filter (which uses the syntax of read/display filters,
+rather than that of capture filters) to be applied during the first pass of
+analysis. Packets not matching the filter are not considered for future
+passes. Only makes sense with multiple passes, see -2. For regular filtering
+on single-pass dissect see -Y instead.</p>
+<p>Note that forward-looking fields such as 'response in frame #' cannot be used
+with this filter, since they will not have been calculate when this filter is
+applied.</p>
+</dd>
+<dt><strong><a name="y_display_filter" class="item">-Y  &lt;displaY filter&gt;</a></strong></dt>
 
 <dd>
 <p>Cause the specified filter (which uses the syntax of read/display filters,
 rather than that of capture filters) to be applied before printing a
-decoded form of packets or writing packets to a file; packets not
-matching the filter are discarded rather than being printed or written.</p>
+decoded form of packets or writing packets to a file.  Packets matching the
+filter are printed or written to file; packets that the matching packets
+depend upon (e.g., fragments), are not printed but are written to file;
+packets not matching the filter nor depended upon are discarded rather
+than being printed or written.</p>
+<p>Use this instead of -R for filtering using single-pass analysis. If doing
+two-pass analysis (see -2) then only packets matching the read filter (if there
+is one) will be checked against this filter.</p>
 </dd>
 <dt><strong><a name="s_capture_snaplen" class="item">-s  &lt;capture snaplen&gt;</a></strong></dt>
 
@@ -668,8 +707,7 @@ into your favorite spreadsheet program.</p>
 <dt><strong><a name="v" class="item">-V</a></strong></dt>
 
 <dd>
-<p>Cause <strong>TShark</strong> to print a view of the packet details rather
-than a one-line summary of the packet.</p>
+<p>Cause <strong>TShark</strong> to print a view of the packet details.</p>
 </dd>
 <dt><strong><a name="w_outfile" class="item">-w  &lt;outfile&gt; | -</a></strong></dt>
 
@@ -697,7 +735,7 @@ example,</p>
 
 <dd>
 <p>Cause <strong>TShark</strong> to print a hex and ASCII dump of the packet data
-after printing the summary or details.</p>
+after printing the summary and/or details, if either are also being displayed.</p>
 </dd>
 <dt><strong><a name="x_extension_options" class="item">-X &lt;eXtension options&gt;</a></strong></dt>
 
@@ -736,10 +774,21 @@ cause packet detail information rather than packet summary information
 to be printed.</p>
 <p>Currently implemented statistics are:</p>
 <dl>
+<dt><strong><a name="z_help" class="item"><strong>-z help</strong></a></strong></dt>
+
+<dd>
+<p>Display all possible values for <strong>-z</strong>.</p>
+</dd>
 <dt><strong><a name="z_afp_srt_filter" class="item"><strong>-z</strong> afp,srt[,<em>filter</em>]</a></strong></dt>
 
 <dt><strong><a name="z_camel_srt" class="item"><strong>-z</strong> camel,srt</a></strong></dt>
 
+<dt><strong><a name="z_compare_start_stop_ttl_0_1_order_0_1_variance_filter" class="item"><strong>-z</strong> compare,<em>start</em>,<em>stop</em>,<em>ttl[0|1]</em>,<em>order[0|1]</em>,<em>variance</em>[,<em>filter</em>]</a></strong></dt>
+
+<dd>
+<p>If the optional <em>filter</em> is specified, only those packets that match the
+filter will be used in the calculations.</p>
+</dd>
 <dt><strong><a name="z_conv_type_filter" class="item"><strong>-z</strong> conv,<em>type</em>[,<em>filter</em>]</a></strong></dt>
 
 <dd>
@@ -830,7 +879,8 @@ sent by the second node is prefixed with a tab to differentiate it from the
 data sent by the first node.</p>
 <p><em>prot</em> specifies the transport protocol.  It can be one of:
   <strong>tcp</strong>   TCP
-  <strong>udp</strong>   UDP</p>
+  <strong>udp</strong>   UDP
+  <strong>ssl</strong>   SSL</p>
 <p><em>mode</em> specifies the output mode.  It can be one of:
   <strong>ascii</strong> ASCII output with dots for non-printable characters
   <strong>hex</strong>   Hexadecimal and ASCII data with offsets
@@ -908,6 +958,32 @@ and IPv6 addresses are dumped by default.</p>
 <p>Addresses are collected from a number of sources, including standard &quot;hosts&quot;
 files and captured traffic.</p>
 </dd>
+<dt><strong><a name="z_http_stat" class="item"><strong>-z</strong> http,stat,</a></strong></dt>
+
+<dd>
+<p>Calculate the HTTP statistics distribution. Displayed values are
+the HTTP status codes and the HTTP request methods.</p>
+</dd>
+<dt><strong><a name="z_http_tree" class="item"><strong>-z</strong> http,tree</a></strong></dt>
+
+<dd>
+<p>Calculate the HTTP packet distribution. Displayed values are the
+HTTP request modes and the HTTP status codes.</p>
+</dd>
+<dt><strong><a name="z_http_req_tree" class="item"><strong>-z</strong> http_req,tree</a></strong></dt>
+
+<dd>
+<p>Calculate the HTTP requests by server. Displayed values are the
+server name and the URI path.</p>
+</dd>
+<dt><strong><a name="z_http_srv_tree" class="item"><strong>-z</strong> http_srv,tree</a></strong></dt>
+
+<dd>
+<p>Calculate the HTTP requests and responses by server. For the HTTP
+requests, displayed values are the server IP address and server
+hostname. For the HTTP responses, displayed values are the server
+IP address and status.</p>
+</dd>
 <dt><strong><a name="z_icmp_srt_filter" class="item"><strong>-z</strong> icmp,srt[,<em>filter</em>]</a></strong></dt>
 
 <dd>
@@ -933,7 +1009,7 @@ for ICMPv6 echo request packets originating from a specific host.</p>
 <dd>
 <p>Create Protocol Hierarchy Statistics listing both number of packets and bytes.
 If no <em>filter</em> is specified the statistics will be calculated for all packets.
-If a <em>filter</em> is specified statistics will be only calculated for those
+If a <em>filter</em> is specified statistics will only be calculated for those
 packets that match the filter.</p>
 <p>This option can be used multiple times on the command line.</p>
 </dd>
@@ -1427,6 +1503,15 @@ This comes at the expense of significant extra memory usage.</p>
 per-file memory is initialized to 0xBADDCAFE when the memory is allocated
 and is reset to 0xDEADBEEF when the memory is freed.  This functionality is
 useful mainly to developers looking for bugs in the way memory is handled.</p>
+</dd>
+<dt><strong><a name="wireshark_debug_wmem_override" class="item">WIRESHARK_DEBUG_WMEM_OVERRIDE</a></strong></dt>
+
+<dd>
+<p>Setting this environment variable forces the wmem framework to use the
+specified allocator backend for *all* allocations, regardless of which
+backend is normally specified by the code. This is mainly useful to developers
+when testing or debugging. See <em>README.wmem</em> in the source distribution for
+details.</p>
 </dd>
 <dt><strong><a name="wireshark_run_from_build_directory" class="item">WIRESHARK_RUN_FROM_BUILD_DIRECTORY</a></strong></dt>
 

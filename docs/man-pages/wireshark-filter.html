@@ -2,9 +2,10 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>wireshark-filter - The Wireshark Network Analyzer 1.8.0</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>wireshark-filter - The Wireshark Network Analyzer 1.10.0</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:_mdnsresponder@b1026.apple.com" />
 </head>
 
 <body>
@@ -126,13 +127,7 @@ you can write:</p>
 be specified with the <strong>(?</strong>option<strong>)</strong> construct. For instance, <strong>(?i)</strong> performs
 a case-insensitive pattern match. More information on PCRE can be found in the
 <code>pcrepattern(3)</code> man page (Perl Regular Expressions are explained in
-<a href="http://www.perldoc.com/perl5.8.0/pod/perlre.html">http://www.perldoc.com/perl5.8.0/pod/perlre.html</a>).</p>
-<p>Note: the &quot;matches&quot; operator is only available if <strong>Wireshark</strong> or <strong>TShark</strong>
-have been compiled with the PCRE library. This can be checked by running:</p>
-<pre>
-    wireshark -v
-    tshark -v</pre>
-<p>or selecting the &quot;About Wireshark&quot; item from the &quot;Help&quot; menu in <strong>Wireshark</strong>.</p>
+<a href="http://perldoc.perl.org/perlre.html">http://perldoc.perl.org/perlre.html</a>).</p>
 <p>
 </p>
 <h2><a name="functions">Functions</a></h2>
@@ -419,8 +414,8 @@ can find references and examples at the following locations:</p>
 <p>The <strong>wireshark-filters</strong> manpage is part of the <strong>Wireshark</strong> distribution.
 The latest version of <strong>Wireshark</strong> can be found at
 <a href="http://www.wireshark.org">http://www.wireshark.org</a>.</p>
-<p>Regular expressions in the &quot;matches&quot; operator are provided with <strong>libpcre</strong>,
-the Perl-Compatible Regular Expressions library: see <strong><a href="http://www.pcre.org/">http://www.pcre.org/</a></strong>.</p>
+<p>Regular expressions in the &quot;matches&quot; operator are provided by GRegex in GLib.
+See <a href="http://developer.gnome.org/glib/2.32/glib-regex-syntax.html/">http://developer.gnome.org/glib/2.32/glib-regex-syntax.html/</a> or <a href="http://www.pcre.org/">http://www.pcre.org/</a> for more information.</p>
 <p>This manpage does not describe the capture filter syntax, which is
 different. See the manual page of pcap-filter(7) or, if that doesn't exist,
 <code>tcpdump(8)</code>, or, if that doesn't exist, <a href="http://wiki.wireshark.org/CaptureFilters">http://wiki.wireshark.org/CaptureFilters</a>

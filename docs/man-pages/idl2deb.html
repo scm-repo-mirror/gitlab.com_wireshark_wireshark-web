@@ -1,0 +1,128 @@
+<?xml version="1.0" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>The Wireshark Network Analyzer 1.10.0</title>
+<link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:_mdnsresponder@b1026.apple.com" />
+</head>
+
+<body>
+
+
+<!-- INDEX BEGIN -->
+<div name="index">
+<p><a name="__index__"></a></p>
+<!--
+
+<ul>
+
+	<li><a href="#name">NAME</a></li>
+	<li><a href="#synopsis">SYNOPSIS</a></li>
+	<li><a href="#description">DESCRIPTION</a></li>
+	<li><a href="#options">OPTIONS</a></li>
+	<li><a href="#examples">EXAMPLES</a></li>
+	<li><a href="#see_also">SEE ALSO</a></li>
+	<li><a href="#copying">COPYING</a></li>
+	<li><a href="#author">AUTHOR</a></li>
+	<li><a href="#copyright">COPYRIGHT</a></li>
+</ul>
+
+-->
+
+
+</div>
+<!-- INDEX END -->
+
+<p>
+</p>
+<h1><a name="name">NAME</a></h1>
+<p>idl2deb - create a Debian package for CORBA monitoring from IDL</p>
+<p>
+</p>
+<hr />
+<h1><a name="synopsis">SYNOPSIS</a></h1>
+<p><strong>idl2deb</strong> [<strong>-d </strong><em>opts</em>] [<strong>--dbopts=</strong><em>opts</em>] [<strong>-e </strong><em>address</em>] [<strong>--email=</strong><em>address</em>] [-i <em>idlfile</em>]
+[--idl=<em>idlfile</em>] [<strong>-h</strong>] [<strong>--help</strong>] [<strong>-n </strong><em>name</em>] [<strong>--name=</strong><em>name</em>] [<strong>-p</strong>] [<strong>--preserve</strong>] [<strong>-v</strong>] [<strong>--version</strong>]</p>
+<p>
+</p>
+<hr />
+<h1><a name="description">DESCRIPTION</a></h1>
+<p>This manual page documents briefly the <strong>idl2deb</strong> command. <strong>idl2deb</strong>
+takes an CORBA IDL file as input and creates a Debian package from it. The
+package contains a loadable module for the wireshark network analyser.</p>
+<p>
+</p>
+<hr />
+<h1><a name="options">OPTIONS</a></h1>
+<dl>
+<dt><strong><a name="dopts_dbopts_opts" class="item"><strong>-d</strong><em>opts</em> <strong>--dbopts=</strong><em>opts</em></a></strong></dt>
+
+<dd>
+<p>options for dpkg-buildpackage.</p>
+</dd>
+<dt><strong><a name="e_address_email_address" class="item"><strong>-e </strong><em>address</em> <strong>--email=</strong><em>address</em></a></strong></dt>
+
+<dd>
+<p>use e-mail address.</p>
+</dd>
+<dt><strong><a name="i_idlfile_idl_idlfile" class="item"><strong>-i </strong><em>idlfile</em> <strong>--idl=</strong><em>idlfile</em></a></strong></dt>
+
+<dd>
+<p>IDL file to use (mandatory)</p>
+</dd>
+<dt><strong><a name="h_help" class="item"><strong>-h</strong> <strong>--help</strong></a></strong></dt>
+
+<dd>
+<p>print help and exit.</p>
+</dd>
+<dt><strong><a name="n_name_name_name" class="item"><strong>-n </strong><em>name</em> <strong>--name=</strong><em>name</em></a></strong></dt>
+
+<dd>
+<p>use user name.</p>
+</dd>
+<dt><strong><a name="p_preserve" class="item"><strong>-p</strong> <strong>--preserve</strong></a></strong></dt>
+
+<dd>
+<p>do not overwrite files.</p>
+</dd>
+<dt><strong><a name="v_version" class="item"><strong>-v</strong> <strong>--version</strong></a></strong></dt>
+
+<dd>
+<p>print version and exit.</p>
+</dd>
+</dl>
+<p>
+</p>
+<hr />
+<h1><a name="examples">EXAMPLES</a></h1>
+<p>/usr/bin/idl2deb -e <a href="mailto:me@foo.net">me@foo.net</a> -i bar.idl \-n &quot;My Name&quot; -d &quot;-rfakeroot -uc -us&quot;-d &quot;-rfakeroot -uc -us&quot;</p>
+<p>
+</p>
+<hr />
+<h1><a name="see_also">SEE ALSO</a></h1>
+<p>A lot of tools are used, which you have to <strong>apt-get install</strong>: wireshark-dev, python, cdbs, autotools-dev, debhelper, dpkg-dev.</p>
+<p>
+</p>
+<hr />
+<h1><a name="copying">COPYING</a></h1>
+<p>This manual page was written by W. Borgert <a href="mailto:debacle@debian.org">debacle@debian.org</a>
+for Debian GNU/Linux (but may be used by others). Permission is granted
+to copy, distribute and/or modify this document under the terms of the
+GNU General Public License, Version 2 or any later version published by
+the Free Software Foundation.</p>
+<p>
+</p>
+<hr />
+<h1><a name="author">AUTHOR</a></h1>
+<p><strong>W. Borgert</strong> Author.</p>
+<p>
+</p>
+<hr />
+<h1><a name="copyright">COPYRIGHT</a></h1>
+<p>Copyright (C) 2003, 2005 W. Borger</p>
+
+</body>
+
+</html>

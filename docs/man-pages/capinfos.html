@@ -2,9 +2,10 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>capinfos - The Wireshark Network Analyzer 1.8.0</title>
-<link rel="stylesheet" href="ws.css" type="text/css" />
+<title>capinfos - The Wireshark Network Analyzer 1.10.0</title>
+<link rel="stylesheet" href="../docbook/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rev="made" href="mailto:_mdnsresponder@b1026.apple.com" />
 </head>
 
 <body>
@@ -57,6 +58,7 @@
 [&nbsp;<strong>-l</strong>&nbsp;]
 [&nbsp;<strong>-L</strong>&nbsp;]
 [&nbsp;<strong>-m</strong>&nbsp;]
+[&nbsp;<strong>-M</strong>&nbsp;]
 [&nbsp;<strong>-N</strong>&nbsp;]
 [&nbsp;<strong>-o</strong>&nbsp;]
 [&nbsp;<strong>-q</strong>&nbsp;]
@@ -200,6 +202,12 @@ if packets exist &quot;out-of-order&quot;, time-wise, in the capture,
 <dd>
 <p>Displays the average data rate, in bits/sec</p>
 </dd>
+<dt><strong><a name="k" class="item">-k</a></strong></dt>
+
+<dd>
+<p>Displays the capture comment. For pcapng files, this is the comment from the
+section header block.</p>
+</dd>
 <dt><strong><a name="l" class="item">-l</a></strong></dt>
 
 <dd>
@@ -222,6 +230,13 @@ human to use.</p>
 is only useful when generating a table style report (-T).
 The various info values will be separated (delimited)
 from one another with a single comma &quot;,&quot; character.</p>
+</dd>
+<dt><strong><a name="m" class="item">-M</a></strong></dt>
+
+<dd>
+<p>Print raw (machine readable) numeric values in long reports.
+By default capinfos prints human-readable values with SI
+suffixes. Table reports (-T) always print raw values.</p>
 </dd>
 <dt><strong><a name="n" class="item">-N</a></strong></dt>
 
