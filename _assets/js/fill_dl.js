@@ -340,7 +340,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
 };
 
 function fill_dl_mirrors() {
-  var mirr_html = '<ul>\n';
+  var mirr_html = '<ul class="item-list">\n';
   locations.sort(name_sort);
   $.each(locations, function(loc) {
     mirr_html += '<li><a href="' + locations[loc].url + '">' + locations[loc].name + '</a></li>';
