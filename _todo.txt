@@ -65,14 +65,14 @@ x news
 + wireshark-pad
 
 Subdirectories:
-- docs
++ docs
   + index
     + videos
   + dfref
     + Build asynchronously
     + Link target size in index
     + CSS in index
-  . man-pages
+  + man-pages
     + ws.css
   + relnotes
 + lists
@@ -87,8 +87,8 @@ Subdirectories:
   + normalize summary info and convert to YAML variables
     + convert via a replicatable script
 . templates
-  - create idxpg.html, threadpg.html, and msgpg.html
-  - sync templates to ../templates
+  - create idxpg.mrc.html, threadpg.mrc.html, and msgpg.mrc.html
+  + sync templates to ../templates
 + tools
   + modelines
   + oui-lookup
@@ -106,6 +106,7 @@ Prep:
   [ ] Create staging signals & slots.
   [ ] Copy remaining material from trunk to dev.
   [+] Remove /university/ (redirect to Laura).
+  [ ] Migrate list-idx{-old}.tmpl to list-idx{-old}.tmpl.html.
 
 Migration:
   [ ] Save trunk to a branch (or _old_trunk).
