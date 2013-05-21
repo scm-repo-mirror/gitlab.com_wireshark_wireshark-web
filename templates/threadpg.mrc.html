@@ -1,3 +1,10 @@
+{% extends 'layout.html' %}
+
+{% block title %}$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR${% endblock %}
+{% set rss_title='$WS_CAPNAME$' %}
+{% set rss_url='http://www.wireshark.org/lists/$WS_LISTNAME$.rss' %}
+
+{%- block document_prefix -%}
 <!--
   Thread pages look like:
 
@@ -9,15 +16,14 @@
   tidxpgend
 -->
 <!-- Thread index page -->
-<tidxpgbegin>
-<wireshark:page-header page-title="$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$" rss-title="$WS_CAPNAME$" rss-url="http://www.wireshark.org/lists/$WS_LISTNAME$.rss">
-<wireshark:top-navbar>
+{%- endblock document_prefix -%}
 
-<wireshark:left-column>
+{% block content %}
 
-<wireshark:right-column-start>
-
-<h1>$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$</h1>
+<div class="row">
+  <div class="col col-lg-10">
+    <div class="ws-well">
+      <div class="ws-well-heading">$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$</div>
 
 <div class="listmenu">
   <a href="$IDXFNAME$">Date Index</a>
@@ -39,6 +45,21 @@
 </tfoot>
 
 <tidxpgend>
-<wireshark:right-column-end>
-<wireshark:page-footer>
+    </div>{# ws-well #}
+  </div> {# col col-lg-10 #}
+
+  <div class="col col-lg-2">
+
+    {% include 'adrotate.html' %}
+
+  </div> {# col col-lg-2 #}
+
+  </div>
+
+</div>
+
+{% endblock content %}
+
+{%- block document_suffix -%}
 </tidxpgend>
+{%- endblock document_suffix -%}

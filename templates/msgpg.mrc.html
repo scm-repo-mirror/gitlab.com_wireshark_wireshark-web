@@ -1,12 +1,20 @@
+{% extends 'layout.html' %}
+
+{% block title %}$WS_CAPNAME$: $SUBJECTNA:100${% endblock %}
+{% set rss_title='$WS_CAPNAME$' %}
+{% set rss_url='http://www.wireshark.org/lists/$WS_LISTNAME$.rss' %}
+
+{%- block document_prefix -%}
 <msgpgbegin>
-<wireshark:page-header page-title="$WS_CAPNAME$: $SUBJECTNA:100$" rss-title="$WS_CAPNAME$" rss-url="http://www.wireshark.org/lists/$WS_LISTNAME$.rss">
-<wireshark:top-navbar>
+{%- endblock document_prefix -%}
 
-<wireshark:left-column>
+{% block content %}
 
-<wireshark:right-column-start>
+<div class="row">
+  <div class="col col-lg-10">
+    <div class="ws-well">
+      <div class="ws-well-heading">$WS_CAPNAME$: $SUBJECTNA:80$</div>
 
-<h1>$WS_CAPNAME$: $SUBJECTNA$</h1>
 </msgpgbegin>
 
 <toplinks>
@@ -57,8 +65,21 @@
 </msgbodyend>
 
 <msgpgend>
+    </div>{# ws-well #}
+  </div> {# col col-lg-10 #}
+
+  <div class="col col-lg-2">
+
+    {% include 'adrotate.html' %}
+
+  </div> {# col col-lg-2 #}
+
+  </div>
+
 </div>
 
-<wireshark:right-column-end>
-<wireshark:page-footer>
+{% endblock content %}
+
+{%- block document_suffix -%}
 </msgpgend>
+{%- endblock document_suffix -%}
