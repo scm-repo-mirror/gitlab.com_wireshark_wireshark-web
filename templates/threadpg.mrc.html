@@ -1,0 +1,44 @@
+<!--
+  Thread pages look like:
+
+  tidxpgbegin
+    thead
+      tlitxt
+      [ tlitxt ]
+    tfoot
+  tidxpgend
+-->
+<!-- Thread index page -->
+<tidxpgbegin>
+<wireshark:page-header page-title="$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$" rss-title="$WS_CAPNAME$" rss-url="http://www.wireshark.org/lists/$WS_LISTNAME$.rss">
+<wireshark:top-navbar>
+
+<wireshark:left-column>
+
+<wireshark:right-column-start>
+
+<h1>$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$</h1>
+
+<div class="listmenu">
+  <a href="$IDXFNAME$">Date Index</a>
+  <a href="..">Other Months</a>
+  <a href="/lists/">All Mailing Lists</a>
+</div>
+</tidxpgbegin>
+
+<thead>
+<table border=0>
+<div class="list_thread">
+<ul>
+</thead>
+
+<tfoot>
+</ul>
+</div>
+</table>
+</tfoot>
+
+<tidxpgend>
+<wireshark:right-column-end>
+<wireshark:page-footer>
+</tidxpgend>

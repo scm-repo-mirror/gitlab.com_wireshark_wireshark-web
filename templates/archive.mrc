@@ -55,93 +55,10 @@ rss.mrc
 %B %d, %Y
 </MsgLocalDateFmt>
 
-
-<!--
-  Main (index) pages look like:
-
-  idxpgbegin
-    listbegin
-      daybegin
-      litemplate
-      dayend
-      [ daybegin + litemplate + dayend ]
-    listend
-  idxpgend
--->
-
 <!-- Begin main index page -->
-<idxpgbegin>
-{% extends 'layout.html' %}
-
-{# $Id$
-
-<wireshark:page-header page-title="$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$" rss-title="$WS_CAPNAME$" rss-url="http://www.wireshark.org/lists/$WS_LISTNAME$.rss">
-<wireshark:top-navbar>
-
-<wireshark:left-column>
-
-<wireshark:right-column-start>
-#}
-
-{% block title %}$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR${% endblock %}
-{% set rss_title='$WS_CAPNAME$' %}
-{% set rss_url='http://www.wireshark.org/lists/$WS_LISTNAME$.rss' %}
-
-{% block content %}
-
-<div class="row">
-  <div class="col col-lg-8">
-    <div class="ws-well">
-      <div class="ws-well-heading">$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$</div>
-
-<div class="listmenu">
-  <a href="$TIDXFNAME$">Thread Index</a>
-  <a href="..">Other Months</a>
-  <a href="/lists/">All Mailing Lists</a>
-</div>
-</idxpgbegin>
-
-<!-- Begin message list.  Follows <idxpgbegin> -->
-<ListBegin>
-<table border=0>
-</ListBegin>
-
-<!-- Begin a day's message.  Follows <listbegin> -->
-<DayBegin>
-<tr><td colspan=4><strong>$MSGLOCALDATE$</strong></td></tr>
-</DayBegin>
-
-<!-- Message list entry.  Follows <daybegin> -->
-<LiTemplate>
-<tr valign=top>
-<td>$MSGLOCALDATE(CUR;%H:%M)$</td>
-<td><b>$SUBJECT$</b></td>
-<td>$FROMNAME$</td>
-<td>$NOTE$</td>
-</tr>
-</LiTemplate>
-
-<!-- Close out a message list.  Follows last <dayend> -->
-<ListEnd>
-</table>
-</ListEnd>
-
-<!-- Close out a message index page. -->
-<idxpgend>
-  </div>{# ws-well #}
-  </div>{# col-lg-8 #}
-
-  <div class="col col-lg-4">
-
-    {% include 'enhancements.html' %}
-
-  </div>
-
-</div>
-
-{% endblock content %}
-</idxpgend>
-
+<include>
+idxpg.mrc.html
+</include>
 
 <!--
   Thread pages look like:
