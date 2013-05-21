@@ -1,3 +1,10 @@
+{% extends 'layout.html' %}
+
+{% block title %}$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR${% endblock %}
+{% set rss_title='$WS_CAPNAME$' %}
+{% set rss_url='http://www.wireshark.org/lists/$WS_LISTNAME$.rss' %}
+
+{% block document_prefix %}
 <!--
   Main (index) pages look like:
 
@@ -10,14 +17,11 @@
     listend
   idxpgend
 -->
+{% endblock document_prefix %}
 
 <!-- Begin main index page -->
 <idxpgbegin>
-{% extends 'layout.html' %}
 
-{% block title %}$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR${% endblock %}
-{% set rss_title='$WS_CAPNAME$' %}
-{% set rss_url='http://www.wireshark.org/lists/$WS_LISTNAME$.rss' %}
 
 {% block content %}
 
@@ -74,4 +78,7 @@
 </div>
 
 {% endblock content %}
+
+{% block document_suffix %}
 </idxpgend>
+{% endblock document_suffix %}
