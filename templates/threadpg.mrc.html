@@ -4,7 +4,7 @@
 {% set rss_title='$WS_CAPNAME$' %}
 {% set rss_url='http://www.wireshark.org/lists/$WS_LISTNAME$.rss' %}
 
-{%- block document_prefix -%}
+{% block document_prefix %}
 <!--
   Thread pages look like:
 
@@ -16,7 +16,7 @@
   tidxpgend
 -->
 <!-- Thread index page -->
-{%- endblock document_prefix -%}
+{% endblock document_prefix %}
 
 {% block content %}
 
@@ -60,6 +60,6 @@
 
 {% endblock content %}
 
-{%- block document_suffix -%}
+{% block document_suffix %}
 </tidxpgend>
-{%- endblock document_suffix -%}
+{% endblock document_suffix %}
