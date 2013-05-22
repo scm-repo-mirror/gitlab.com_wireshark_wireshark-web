@@ -67,7 +67,7 @@ def main(minimize=True):
         cfld = feed['feed']
         if 'link' in feed:
             content += u'''\
-              <p><a class="more" href="%(link)s" title="%(title)s&#8230;"><b>%(title)s Blog &raquo;</b></a></p>
+              <p><a class="more" href="%(link)s" title="%(title)s&#8230;"><b>%(title)s Blog <span class="link-arrow"></span></b></a></p>
     '''         % cfld
 
     except:
