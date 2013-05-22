@@ -68,3 +68,5 @@ cat >> $JINJAFILE <<FIN
 FIN
 
 svn info $JINJAFILE > /dev/null 2>&1 || svn add $JINJAFILE
+
+$BASEDIR/create-relnote-list.py
