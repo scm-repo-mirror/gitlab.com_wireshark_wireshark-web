@@ -6,7 +6,7 @@
 # Given the path to the AUTHORS file in the Wireshark distribution,
 # generate a list of authors suitable for inclusion in about.html.
 #
-# $Id: genauthors.py,v 1.1 2004/02/08 20:08:55 gerald Exp $
+# $Id$
 
 #
 # Imports

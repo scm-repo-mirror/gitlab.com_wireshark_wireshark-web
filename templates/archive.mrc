@@ -1,5 +1,5 @@
 <!-- MHonArc Resource File -->
-<!-- $Id: date.mrc,v 1.4 2003/10/06 22:04:23 ehood Exp $
+<!-- $Id$
      Originally taken from the "date.mrc" example from the MHonArc
      distribution, written by Earl Hood <earl @ earlhood . com>
   -->
