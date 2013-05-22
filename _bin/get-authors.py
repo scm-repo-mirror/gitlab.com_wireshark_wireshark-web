@@ -70,11 +70,17 @@ authors.reverse()
 fmt_str = '    <tr><td>%s</td><td>&lt;%s&gt;</td></tr>'
 
 authors_f = open(os.path.join(authors_path, 'authors.html'), 'w')
-authors_f.write(''' \
-{% block authors %}
+authors_f.write('''\
+{#
+    Author list
+    = DO NOT EDIT =
+    Automatically generated using %(generator)s
+    $Id$
+#}
+{%% block authors %%}
 
 <tr><th colspan="2">Original Author</th></tr>
-''')
+''' % { 'generator' : os.path.basename(__file__) } )
 
 name = authors.pop()
 addr = authors.pop()

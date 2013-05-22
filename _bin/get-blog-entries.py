@@ -4,8 +4,9 @@ get-blog-entries - Generates a Jinja2 macro listing recent blog entries.
 '''
 
 import feedparser
-import time
+import os.path
 import sys
+import time
 import traceback
 
 #sys.path.append('/web/staging.wireshark.org/wsweb/js/')
@@ -30,8 +31,14 @@ cat_img_default = 'default'
 
 def main(minimize=True):
     content = '''\
-{% macro list() %}
-'''
+{#
+    Blog entries
+    = DO NOT EDIT =
+    Automatically generated using %(generator)s
+    $Id$
+#}
+{%% macro list() %%}
+''' % { 'generator' : os.path.basename(__file__) }
     fdata = {}
     num_entries = 0
     try:
