@@ -19,16 +19,16 @@ for pyart in py_files:
 
     sticky = None
     headline = None
-    body = None
+    article = None
     execfile(pyart)
     if sticky is None:
         sys.exit('no sticky')
     if headline is None:
         sys.exit('no headline')
-    if body is None:
+    if article is None:
         sys.exit('no body')
 
-    body = body.strip()
+    body = article.strip()
     ymlf = open(ymlart, 'w')
     ymlf.write('''\
 ---
