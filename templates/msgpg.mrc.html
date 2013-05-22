@@ -5,6 +5,26 @@
 {% set rss_url='http://www.wireshark.org/lists/$WS_LISTNAME$.rss' %}
 
 {% block document_prefix -%}
+<!--
+MSGPGSSMARKUP
+MSGPGBEGIN
+    MSGHEAD
+    TOPLINKS
+    SUBJECTHEADER
+    Converted message header
+    HEADBODYSEP
+    Converted message body
+    MSGBODYEND
+    (FOLUPBEGIN
+	FOLUPLITXT+
+     FOLUPEND)?
+    (REFSBEGIN
+	REFSLITXT+
+     REFSEND)?
+    BOTLINKS
+    MSGFOOT
+MSGPGEND
+-->
 <msgpgbegin>
 {% endblock document_prefix %}
 
@@ -15,6 +35,7 @@
     <div class="ws-well">
       <div class="ws-well-heading">$WS_CAPNAME$: $SUBJECTNA:80$</div>
 
+$WS_LIST_NOTE$
 </msgpgbegin>
 
 <toplinks>
