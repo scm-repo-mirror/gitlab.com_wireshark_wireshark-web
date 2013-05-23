@@ -1,5 +1,4 @@
-#include "versions.wml"
-<if <not <var-exists target>> <exit "need to specify a target">>
+{% import 'versions.html' as versions %}
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
 <channel>
@@ -8,11 +7,11 @@
     <description>The latest development build of Wireshark.</description>
     <language>en</language>
     <item>
-      <title>Version <wireshark:development-version></title>
-      <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-<wireshark:development-version>.html</sparkle:releaseNotesLink>
+      <title>Version {{ versions.development }}</title>
+      <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ versions.development }}.html</sparkle:releaseNotesLink>
       <pubDate><wireshark:development-relrfc822date></pubDate>
-      <enclosure url="http://wiresharkdownloads.riverbed.com/wireshark/<get-var target>/Wireshark-<get-var target>-<wireshark:development-version>.exe"
-                 sparkle:version="<wireshark:development-version>"
+      <enclosure url="http://wiresharkdownloads.riverbed.com/wireshark/<get-var target>/Wireshark-<get-var target>-{{ versions.development }}.exe"
+                 sparkle:version="{{ versions.development }}"
                  type="application/octet-stream">
       </enclosure>
     </item>

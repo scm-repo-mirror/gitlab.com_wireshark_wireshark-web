@@ -1,0 +1,19 @@
+{% import 'versions.html' as versions %}
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+<channel>
+    <title>Wireshark Development Releases</title>
+    <link>http://www.wireshark.org/development.html</link>
+    <description>The latest development build of Wireshark.</description>
+    <language>en</language>
+    <item>
+      <title>Version {{ versions.development }}</title>
+      <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ versions.development }}.html</sparkle:releaseNotesLink>
+      <pubDate><wireshark:development-relrfc822date></pubDate>
+      <enclosure url="http://wiresharkdownloads.riverbed.com/wireshark/<get-var target>/Wireshark-<get-var target>-{{ versions.development }}.exe"
+                 sparkle:version="{{ versions.development }}"
+                 type="application/octet-stream">
+      </enclosure>
+    </item>
+  </channel>
+</rss>
