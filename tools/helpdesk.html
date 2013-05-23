@@ -497,7 +497,7 @@
 		document.Eliza.input.focus();
 		write();
 		if( ! loaded ){ setTimeout("init()", 1000); }
-		setTimeout("hello()", 4500);
+		setTimeout("hello()", 1500);
 	}
 
 // Fake time thinking to allow for user self reflection
@@ -558,8 +558,6 @@
 
 // --></script>
 
-<wireshark:left-column>
-
 <div class="row">
   <div class="col col-lg-8">
     <div class="ws-well">
@@ -569,13 +567,11 @@
 <h2>GET A FIRM GRIP, PEOPLE! THIS WAS AN APRIL FOOL'S JOKE!</h2>
 
 <p>
-This page was added on <href
-url="http://en.wikipedia.org/wiki/April_Fools%27_Day" name="April 1,
-2007">.  It was inspired by a chat session with Comcast technical
-support in which it became <href
-url="http://en.wikipedia.org/wiki/Turing_test" name="increasingly
+This page was added on <a href="http://en.wikipedia.org/wiki/April_Fools%27_Day">April 1,
+2007</a>.  It was inspired by a chat session with Comcast technical
+support in which it became <a href="http://en.wikipedia.org/wiki/Turing_test">increasingly
 difficult to tell if the other end of the chat was a human or
-computer">.
+computer</a>.
 </p>
 </div>
 
@@ -615,5 +611,11 @@ you with your problem.
   </div>
 
 </div>
+
+<script>
+$(window).load(function(){
+  init();
+});
+</script>
 
 {% endblock content %}
