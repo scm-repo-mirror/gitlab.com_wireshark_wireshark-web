@@ -5273,18 +5273,6 @@ a.ws-hero .ws-hero-icon {
   }
 }
 
-a.ws-hero .ws-hero-icon:hover,
-a.ws-hero .ws-hero-icon:focus {
-  background: url("/assets/images/hero_sprite_hover.png");
-}
-
-@media only screen and (-webkit-min-device-pixel-ratio: 1.3), only screen and (min--moz-device-pixel-ratio: 1.3), only screen and (-o-min-device-pixel-ratio: 3/2), only screen and (min-device-pixel-ratio: 1.3) {
-  a.ws-hero .ws-hero-icon:hover,
-  a.ws-hero .ws-hero-icon:focus {
-    background: url("/assets/images/hero_sprite_hover_2x.png");
-  }
-}
-
 a.ws-hero #ws-hero-download {
   width: 70px;
   height: 60px;
@@ -5308,6 +5296,18 @@ a.btn.ws-hero:hover,
 a.btn.ws-hero:focus {
   color: #00234b;
   box-shadow: inset 0 0 5px 0 rgba(0, 35, 75, 0.15);
+}
+
+a.btn.ws-hero:hover .ws-hero-icon,
+a.btn.ws-hero:focus .ws-hero-icon {
+  background: url("/assets/images/hero_sprite_hover.png");
+}
+
+@media only screen and (-webkit-min-device-pixel-ratio: 1.3), only screen and (min--moz-device-pixel-ratio: 1.3), only screen and (-o-min-device-pixel-ratio: 3/2), only screen and (min-device-pixel-ratio: 1.3) {
+  a.btn.ws-hero:hover .ws-hero-icon,
+  a.btn.ws-hero:focus .ws-hero-icon {
+    background: url("/assets/images/hero_sprite_hover_2x.png");
+  }
 }
 
 .hidden-md-inline {
