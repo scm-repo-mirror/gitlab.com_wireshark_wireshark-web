@@ -88,8 +88,8 @@ Subdirectories:
   + modify create-advisories.py to create advisories and index template
   + normalize summary info and convert to YAML variables
     + convert via a replicatable script
-. templates
-  . create idxpg.mrc.html, threadpg.mrc.html, and msgpg.mrc.html
++ templates
+  + create idxpg.mrc.html, threadpg.mrc.html, and msgpg.mrc.html
   + sync templates to ../templates
 + tools
   + modelines
@@ -99,8 +99,8 @@ Subdirectories:
   + wpa-psk
   x helpdesk (→ tools/)
 x university (→ Laura)
-. update
-  . sync update to ../update
++ update
+  + sync update to ../update
 
 
 Migration:
@@ -115,6 +115,7 @@ Prep:
 Migration:
   [ ] Save trunk to a branch (or _old_trunk).
   [ ] Copy dev to trunk.
+  [ ] Create incrontab entries for staging.
   [ ] Sync staging to live.
   [ ] Update wiki and bugs to point to new CSS.
   [ ] Test.
@@ -125,4 +126,5 @@ Post:
   [ ] Test / fix tools/oui-lookup
   [+] Test / fix download.html mirrors .item_list
   [ ] Add back CDN?
-  [+] Convert convert-relnote
+  [+] Convert convert-relnote.
+  [ ] Tear down dev signals.
