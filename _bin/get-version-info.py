@@ -42,6 +42,7 @@ def main():
         version_info['stable_win32inst_kilobytes'] = float(version_info['stable_win32inst_bytes']) / 1024
         version_info['stable_win32inst_megabytes'] = float(version_info['stable_win32inst_bytes']) / 1024 / 1024
         stable_win32inst_time = parsedate(headers['last-modified'])
+        print('Got date', str(stable_win32inst_time), 'for', version_info['stable'])
         version_info['stable_win32inst_ts'] = time.mktime(stable_win32inst_time)
         version_info['stable_win32inst_isodate'] = time.strftime('%Y-%m-%d', stable_win32inst_time)
 
@@ -51,18 +52,20 @@ def main():
         resp = urllib2.urlopen(req)
         headers = dict(resp.info())
         version_info['oldstable_win32inst_bytes'] = int(headers['content-length'])
-        stable_win32inst_time = parsedate(headers['last-modified'])
-        version_info['oldstable_win32inst_ts'] = time.mktime(stable_win32inst_time)
-        version_info['oldstable_win32inst_isodate'] = time.strftime('%Y-%m-%d', stable_win32inst_time)
+        oldstable_win32inst_time = parsedate(headers['last-modified'])
+        print('Got date', str(oldstable_win32inst_time), 'for', version_info['oldstable'])
+        version_info['oldstable_win32inst_ts'] = time.mktime(oldstable_win32inst_time)
+        version_info['oldstable_win32inst_isodate'] = time.strftime('%Y-%m-%d', oldstable_win32inst_time)
 
         req = urllib2.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['development'] + '.exe')
         req.get_method = lambda : 'HEAD'
         resp = urllib2.urlopen(req)
         headers = dict(resp.info())
         version_info['development_win32inst_bytes'] = int(headers['content-length'])
-        stable_win32inst_time = parsedate(headers['last-modified'])
-        version_info['development_win32inst_ts'] = time.mktime(stable_win32inst_time)
-        version_info['development_win32inst_isodate'] = time.strftime('%Y-%m-%d', stable_win32inst_time)
+        development_win32inst_time = parsedate(headers['last-modified'])
+        print('Got date', str(development_win32inst_time), 'for', version_info['development'])
+        version_info['development_win32inst_ts'] = time.mktime(development_win32inst_time)
+        version_info['development_win32inst_isodate'] = time.strftime('%Y-%m-%d', development_win32inst_time)
 
     except:
         traceback.print_exc()
