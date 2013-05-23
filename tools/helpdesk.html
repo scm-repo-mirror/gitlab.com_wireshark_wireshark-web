@@ -1,18 +1,11 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Redirecting</title>
-    <meta http-equiv="refresh" content="0;URL='/tools/'">
-</head>
-<body>
-  Redirecting.
-</body>
-</html>
-{#
-#include "pageparts.wml"
-<wireshark:page-header page-title="Live! Helpdesk">
-<wireshark:top-navbar>
+{% extends 'layout.html' %}
+
+{# $Id: modelines.html 3456 2013-05-22 23:34:42Z gerald $
+#}
+
+{% block title %}Live! Helpdesk{% endblock %}
+
+{% block content %}
 
 <script language="JavaScript"><!--
 
@@ -567,13 +560,12 @@
 
 <wireshark:left-column>
 
-<wireshark:right-column-start>
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Wireshark! Live! Helpdesk</div>
 
-<h1>Wireshark! Live! Helpdesk</h1>
-
-<!-- contents -->
-
-<div id="motd_yellow">
+<div class="alert">
 <h2>GET A FIRM GRIP, PEOPLE! THIS WAS AN APRIL FOOL'S JOKE!</h2>
 
 <p>
@@ -613,7 +605,15 @@ you with your problem.
 </tbody>
 </table>
 
-<wireshark:right-column-end>
+  </div>{# ws-well #}
+  </div>{# col-lg-8 #}
 
-<wireshark:page-footer>
-#}
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}
