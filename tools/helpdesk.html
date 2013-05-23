@@ -493,11 +493,11 @@
 		for( i = 0; i < chatmax; i++){ chatter[i] = ""; }
 		chatter[chatpoint] = "  You are number " +
 			(Math.round(Math.random() * 200 + 50)).toString() +
-			" in the queue.  Please wait.";
+			" in the queue.  Please wait…";
 		document.Eliza.input.focus();
 		write();
 		if( ! loaded ){ setTimeout("init()", 1000); }
-		setTimeout("hello()", 1500);
+		setTimeout("hello()", 2500);
 	}
 
 // Fake time thinking to allow for user self reflection
