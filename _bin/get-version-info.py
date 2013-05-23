@@ -31,6 +31,7 @@ version_info = {
 # Functions
 #
 
+# XXX Mynt uses GMT-based date functions. We might want to add a local-fudged time value.
 def main():
     version_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
     try:
