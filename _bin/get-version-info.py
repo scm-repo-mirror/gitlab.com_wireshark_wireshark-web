@@ -13,7 +13,7 @@ import os.path
 import time
 import sys
 import traceback
-from email.utils import parsedate
+from email.utils import parsedate_tz, mktime_tz
 
 #
 # Global variables
@@ -41,10 +41,10 @@ def main():
         version_info['stable_win32inst_bytes'] = int(headers['content-length'])
         version_info['stable_win32inst_kilobytes'] = float(version_info['stable_win32inst_bytes']) / 1024
         version_info['stable_win32inst_megabytes'] = float(version_info['stable_win32inst_bytes']) / 1024 / 1024
-        stable_win32inst_time = parsedate(headers['last-modified'])
+        version_info['stable_win32inst_rfc2822date'] = headers['last-modified']
+        stable_win32inst_time = parsedate_tz(headers['last-modified'])
         print('Got date', str(stable_win32inst_time), 'for', version_info['stable'])
-        version_info['stable_win32inst_ts'] = time.mktime(stable_win32inst_time)
-        version_info['stable_win32inst_isodate'] = time.strftime('%Y-%m-%d', stable_win32inst_time)
+        version_info['stable_win32inst_ts'] = mktime_tz(stable_win32inst_time)
 
         # XXX - Fix after the 1.8 -> 1.10 transition
         req = urllib2.Request(url_pfx + 'win32/wireshark-win32-' + version_info['oldstable'] + '.exe')
@@ -52,20 +52,20 @@ def main():
         resp = urllib2.urlopen(req)
         headers = dict(resp.info())
         version_info['oldstable_win32inst_bytes'] = int(headers['content-length'])
-        oldstable_win32inst_time = parsedate(headers['last-modified'])
+        version_info['oldstable_win32inst_rfc2822date'] = headers['last-modified']
+        oldstable_win32inst_time = parsedate_tz(headers['last-modified'])
         print('Got date', str(oldstable_win32inst_time), 'for', version_info['oldstable'])
-        version_info['oldstable_win32inst_ts'] = time.mktime(oldstable_win32inst_time)
-        version_info['oldstable_win32inst_isodate'] = time.strftime('%Y-%m-%d', oldstable_win32inst_time)
+        version_info['oldstable_win32inst_ts'] = mktime_tz(oldstable_win32inst_time)
 
         req = urllib2.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['development'] + '.exe')
         req.get_method = lambda : 'HEAD'
         resp = urllib2.urlopen(req)
         headers = dict(resp.info())
         version_info['development_win32inst_bytes'] = int(headers['content-length'])
-        development_win32inst_time = parsedate(headers['last-modified'])
+        version_info['development_win32inst_rfc2822date'] = headers['last-modified']
+        development_win32inst_time = parsedate_tz(headers['last-modified'])
         print('Got date', str(development_win32inst_time), 'for', version_info['development'])
-        version_info['development_win32inst_ts'] = time.mktime(development_win32inst_time)
-        version_info['development_win32inst_isodate'] = time.strftime('%Y-%m-%d', development_win32inst_time)
+        version_info['development_win32inst_ts'] = mktime_tz(development_win32inst_time)
 
     except:
         traceback.print_exc()
@@ -87,9 +87,9 @@ def main():
 {%% set stable_win32inst_kilobytes = '%(stable_win32inst_kilobytes).1f' %%}
 {%% set stable_win32inst_megabytes = '%(stable_win32inst_megabytes).1f' %%}
 
-{%% set stable_win32inst_date = %(stable_win32inst_ts).1f %%} ## %(stable_win32inst_isodate)s
-{%% set oldstable_win32inst_date = %(oldstable_win32inst_ts).1f %%} ## %(oldstable_win32inst_isodate)s
-{%% set development_win32inst_date = %(development_win32inst_ts).1f %%} ## %(development_win32inst_isodate)s
+{%% set stable_win32inst_date = %(stable_win32inst_ts).1f %%} ## %(stable_win32inst_rfc2822date)s
+{%% set oldstable_win32inst_date = %(oldstable_win32inst_ts).1f %%} ## %(oldstable_win32inst_rfc2822date)s
+{%% set development_win32inst_date = %(development_win32inst_ts).1f %%} ## %(development_win32inst_rfc2822date)s
 
 {#
 
