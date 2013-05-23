@@ -484,14 +484,14 @@
 		chatpoint = 1;
 		return write();
 	}
-	function init(){
+	function helpdesk_init(){
 		for( i = 0; i < chatmax; i++){ chatter[i] = ""; }
 		chatter[chatpoint] = "  You are number " +
 			(Math.round(Math.random() * 200 + 50)).toString() +
 			" in the queue.  Please wait.";
 		document.Eliza.input.focus();
 		write();
-		if( ! loaded ){ setTimeout("init()", 1000); }
+		if( ! loaded ){ setTimeout("helpdesk_init()", 1000); }
 		setTimeout("hello()", 4500);
 	}
 
@@ -607,7 +607,7 @@ you with your problem.
 <protect>
 # Load and execute dynamically.
 jQuery(window).load(function(){
-  init();
+  helpdesk_init();
 });
 </protect>
 </script>
