@@ -106,18 +106,19 @@ x university (→ Laura)
 Migration:
 
 Prep:
-  [.] Create staging signals & slots.
-  [.] Copy remaining material from trunk to dev.
+  [+] Create staging signals & slots.
+  [+] Copy remaining material from trunk to dev.
   [+] Remove /university/ (redirect to Laura).
   [+] Migrate list-idx{-old}.tmpl to list-idx{-old}.tmpl.html.
-  [ ] Clean dev.wireshark.org/{docroot,stage-build} and retest.
+  [+] Clean dev.wireshark.org/{docroot,stage-build} and retest.
+  [+] Create a sync-ws script.
 
 Migration:
-  [ ] Save trunk to a branch (or _old_trunk).
-  [ ] Copy dev to trunk.
-  [ ] Create incrontab entries for staging.
+  [+] Move trunk to branches/trunk-old-2013.
+  [+] Copy branches/refresh-2013 to trunk.
+  [+] Create incrontab entries for staging.
+  [ ] Manually dry-run the sync-ws script.
   [ ] Sync staging to live.
-  [ ] Update wiki and bugs to point to new CSS.
   [ ] Test.
   [ ] Update URLs/artwork on wiki.wireshark.org.
   [ ] Update URLs/artwork on ask.wireshark.org.
