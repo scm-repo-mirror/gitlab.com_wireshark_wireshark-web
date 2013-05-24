@@ -76,6 +76,8 @@ if (document.location.protocol == 'http:') {
   $(window).load(function(){
     $.ajax({ cache: true, dataType: "script", url: "{{ get_asset('/js/v46status.js') }}" });
   });
+} else {
+  $("#v46img").html('Sorry, we only support http at this time (you\'re using https).');
 }
 </script>
 
