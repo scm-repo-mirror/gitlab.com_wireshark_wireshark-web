@@ -60,24 +60,12 @@ rss.mrc
 idxpg.mrc.html
 </include>
 
-<!--
-  Thread pages look like:
-
-  tidxpgbegin
-    thead
-      tlitxt
-      [ tlitxt ]
-    tfoot
-  tidxpgend
--->
 <!-- Thread index page -->
 <include>
 tidxpg.mrc.html
 </include>
 
-
-<msgpgbegin>
+<!-- Message page -->
 <include>
 msgpg.mrc.html
 </include>
-
