@@ -25,10 +25,10 @@ systems and HTML files via the "Start" menu on Windows systems.
 
 <p>
 {% for man_page in manpage_list.man_pages %}
-<div class="manpage-entry">
+<p class="manpage-entry">
   <code><a href="{{ man_page.file_name }}">{{ man_page.name }}</a></code> -
   {{ man_page.description }}
-</div>
+</p>
 {% endfor %} {# version #}
 </p>
 
