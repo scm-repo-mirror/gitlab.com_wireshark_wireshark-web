@@ -62,7 +62,7 @@ idxpg.mrc.html
 
 <!-- Thread index page -->
 <include>
-tidxpg.mrc.html
+threadpg.mrc.html
 </include>
 
 <!-- Message page -->
