@@ -5840,17 +5840,21 @@ div.list-menu button {
   min-width: 10em;
   padding: 8px 12px;
   padding: 5px 10px;
+  padding: 1.5px 6px;
   margin-bottom: 0;
   font-size: 14px;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.428571429;
   line-height: 1.5;
+  color: #ffffff;
   text-align: center;
   white-space: nowrap;
   vertical-align: middle;
   cursor: pointer;
+  background-color: #428bca;
   border: 1px solid transparent;
+  border-color: #428bca;
   border-radius: 4px;
   border-radius: 3px;
 }
@@ -5898,4 +5902,44 @@ div.list-menu a .badge,
 div.list-menu button .badge {
   position: relative;
   top: -1px;
+}
+
+div.list-menu a:hover,
+div.list-menu button:hover,
+div.list-menu a:focus,
+div.list-menu button:focus,
+div.list-menu a:active,
+div.list-menu button:active,
+div.list-menu a.active,
+div.list-menu button.active {
+  background-color: #357ebd;
+  border-color: #3071a9;
+}
+
+div.list-menu a.disabled:hover,
+div.list-menu button.disabled:hover,
+div.list-menu a[disabled]:hover,
+div.list-menu button[disabled]:hover,
+fieldset[disabled] div.list-menu a:hover,
+fieldset[disabled] div.list-menu button:hover,
+div.list-menu a.disabled:focus,
+div.list-menu button.disabled:focus,
+div.list-menu a[disabled]:focus,
+div.list-menu button[disabled]:focus,
+fieldset[disabled] div.list-menu a:focus,
+fieldset[disabled] div.list-menu button:focus,
+div.list-menu a.disabled:active,
+div.list-menu button.disabled:active,
+div.list-menu a[disabled]:active,
+div.list-menu button[disabled]:active,
+fieldset[disabled] div.list-menu a:active,
+fieldset[disabled] div.list-menu button:active,
+div.list-menu a.disabled.active,
+div.list-menu button.disabled.active,
+div.list-menu a[disabled].active,
+div.list-menu button[disabled].active,
+fieldset[disabled] div.list-menu a.active,
+fieldset[disabled] div.list-menu button.active {
+  background-color: #428bca;
+  border-color: #428bca;
 }
