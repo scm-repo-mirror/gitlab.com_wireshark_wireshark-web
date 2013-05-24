@@ -1,3 +1,4 @@
+{%- macro cdn_asset(asset_name) %}http://ws.cf.wireshark.net/assets/{{ asset }}{% endmacro -%}
 {%- block document_prefix -%}{%- endblock -%}
 <!DOCTYPE html>
 <html>
@@ -165,4 +166,3 @@ $(window).load(function(){
 </body>
 </html>
 {%- block document_suffix -%}{% endblock -%}
-{%- macro cdn_asset(asset_name) %}http://ws.cf.wireshark.net/assets/{{ asset }}{% endmacro -%}
