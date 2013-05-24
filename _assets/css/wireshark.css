@@ -5551,7 +5551,7 @@ span.link-arrow:after {
   margin-top: 0;
   margin-left: 1em;
   text-align: center;
-  border: 1px solid #ddd;
+  border-left: 1px solid #ddd;
 }
 
 #dlawards h3 {
@@ -5832,4 +5832,73 @@ a.dfref-index-entry {
 
 .tool-entry {
   text-indent: 1em;
+}
+
+div.list-menu a,
+div.list-menu button {
+  display: inline-block;
+  padding: 8px 12px;
+  padding: 1.5px 6px;
+  margin-bottom: 0;
+  font-size: 14px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.428571429;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  border-radius: 3px;
+}
+
+div.list-menu a:focus,
+div.list-menu button:focus {
+  outline: thin dotted #333;
+  outline: 5px auto -webkit-focus-ring-color;
+  outline-offset: -2px;
+}
+
+div.list-menu a:hover,
+div.list-menu button:hover,
+div.list-menu a:focus,
+div.list-menu button:focus {
+  color: #fff;
+  text-decoration: none;
+}
+
+div.list-menu a:active,
+div.list-menu button:active,
+div.list-menu a.active,
+div.list-menu button.active {
+  background-image: none;
+  outline: 0;
+  -webkit-box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+          box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+}
+
+div.list-menu a.disabled,
+div.list-menu button.disabled,
+div.list-menu a[disabled],
+div.list-menu button[disabled],
+fieldset[disabled] div.list-menu a,
+fieldset[disabled] div.list-menu button {
+  pointer-events: none;
+  cursor: default;
+  opacity: 0.65;
+  filter: alpha(opacity=65);
+  -webkit-box-shadow: none;
+          box-shadow: none;
+}
+
+div.list-menu a .badge,
+div.list-menu button .badge {
+  position: relative;
+  top: -1px;
+}
+
+div.list-menu a .badge,
+div.list-menu button .badge {
+  top: 0;
 }
