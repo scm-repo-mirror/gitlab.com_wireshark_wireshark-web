@@ -245,28 +245,38 @@ $(document).ready(function(){
 
 <ul class="list-unstyled">
   <li>
-    <input type="radio" name="indentWidth" id="iwDontCare" value="-1" onChange="getModes();" />
-    <label for="iwDontCare">I don't care</label>
+    <label class="radio">
+      <input type="radio" name="indentWidth" id="iwDontCare" value="-1" onChange="getModes();" />
+      I don't care
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="indentWidth" id="iw2" value="2" onChange="getModes();" />
-    <label for="iw2">2</label>
+    <label class="radio">
+      <input type="radio" name="indentWidth" id="iw2" value="2" onChange="getModes();" />
+      2
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="indentWidth" id="iw4" value="4" onChange="getModes();" checked/>
-    <label for="iw4">4</label>
+    <label class="radio">
+      <input type="radio" name="indentWidth" id="iw4" value="4" onChange="getModes();" checked/>
+      4
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="indentWidth" id="iw8" value="8" onChange="getModes();" />
-    <label for="iw8">8</label>
+    <label class="radio">
+      <input type="radio" name="indentWidth" id="iw8" value="8" onChange="getModes();" />
+      8
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="indentWidth" id="iwFreak" value="-2" onChange="getModes();" />
-    <label for="iwFreak">I am a freak with special needs:</label>
+    <label class="radio">
+      <input type="radio" name="indentWidth" id="iwFreak" value="-2" onChange="getModes();" />
+      I am a freak with special needs:
+    </label>
     <input type="text" name="customIndentWidth" id="iwCustom" size="4" onChange="getModes();" onkeyup="getModes();">
   </li>
 </ul>
@@ -276,28 +286,38 @@ character (U+0009) should advance the cursor to the next multiple of...</h4>
 
 <ul class="list-unstyled">
   <li>
-    <input type="radio" name="tabWidth" id="twDontCare" value="-1" onChange="getModes();" />
-    <label for="twDontCare">I don't care</label>
+    <label class="radio">
+      <input type="radio" name="tabWidth" id="twDontCare" value="-1" onChange="getModes();" />
+      I don't care
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="tabWidth" id="tw2" value="2" onChange="getModes();" />
-    <label for="tw2">2</label>
+    <label class="radio">
+      <input type="radio" name="tabWidth" id="tw2" value="2" onChange="getModes();" />
+      2
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="tabWidth" id="tw4" value="4" onChange="getModes();" />
-    <label for="tw4">4</label>
+    <label class="radio">
+      <input type="radio" name="tabWidth" id="tw4" value="4" onChange="getModes();" />
+      4
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="tabWidth" id="tw8" value="8" onChange="getModes();" checked />
-    <label for="tw8">8</label>
+    <label class="radio">
+      <input type="radio" name="tabWidth" id="tw8" value="8" onChange="getModes();" checked />
+      8
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="tabWidth" id="twFreak" value="-2" onChange="getModes();" />
-    <label for="twFreak">I am a freak with special needs:</label>
+    <label class="radio">
+      <input type="radio" name="tabWidth" id="twFreak" value="-2" onChange="getModes();" />
+      I am a freak with special needs:
+    </label>
     <input type="text" name="customTabWidth" id="twCustom" size="4" onChange="getModes();" onkeyup="getModes();">
   </li>
 </ul>
@@ -307,18 +327,24 @@ character (U+0009) should advance the cursor to the next multiple of...</h4>
 
 <ul class="list-unstyled">
   <li>
-    <input type="radio" name="doExpand" id="deDontCare" value="dontcare" onChange="getModes();" />
-    <label for="deDontCare">I don't care</label>
+    <label class="radio">
+      <input type="radio" name="doExpand" id="deDontCare" value="dontcare" onChange="getModes();" />
+      I don't care
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="doExpand" id="deYes" value="yes" onChange="getModes();" checked />
-    <label for="deYes">Yes</label>
+    <label class="radio">
+      <input type="radio" name="doExpand" id="deYes" value="yes" onChange="getModes();" checked />
+      Yes
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="doExpand" id="deNo" value="no" onChange="getModes();" />
-    <label for="deNo">No</label>
+    <label class="radio">
+      <input type="radio" name="doExpand" id="deNo" value="no" onChange="getModes();" />
+      No
+    </label>
   </li>
 
 </ul>
@@ -327,38 +353,52 @@ character (U+0009) should advance the cursor to the next multiple of...</h4>
 
 <ul class="list-unstyled">
   <li>
-    <input type="radio" name="commentType" id="ctC" value="c" onChange="getModes();" checked />
-    <label for="ctC">/* */ (C-style)</label>
+    <label class="radio">
+      <input type="radio" name="commentType" id="ctC" value="c" onChange="getModes();" checked />
+      /* */ (C-style)
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="commentType" id="ctCPP" value="c++" onChange="getModes();" />
-    <label for="ctCPP">// (C++-style)</label>
+    <label class="radio">
+      <input type="radio" name="commentType" id="ctCPP" value="c++" onChange="getModes();" />
+      // (C++-style)
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="commentType" id="ctScript" value="script" onChange="getModes();" />
-    <label for="ctScript"># (Most scripting languages)</label>
+    <label class="radio">
+      <input type="radio" name="commentType" id="ctScript" value="script" onChange="getModes();" />
+      # (Most scripting languages)
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="commentType" id="ctXml" value="xml" onChange="getModes();" />
-    <label for="ctXml">&lt;!-- --&gt; (XML)</label>
+    <label class="radio">
+      <input type="radio" name="commentType" id="ctXml" value="xml" onChange="getModes();" />
+      &lt;!-- --&gt; (XML)
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="commentType" id="ctSql" value="sql" onChange="getModes();" />
-    <label for="ctSql">-- (SQL)</label>
+    <label class="radio">
+      <input type="radio" name="commentType" id="ctSql" value="sql" onChange="getModes();" />
+      -- (SQL)
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="commentType" id="ctVB" value="vb" onChange="getModes();" />
-    <label for="ctVB">' (Microsoft Visual Basic)</label>
+    <label class="radio">
+      <input type="radio" name="commentType" id="ctVB" value="vb" onChange="getModes();" />
+      ' (Microsoft Visual Basic)
+    </label>
   </li>
 
   <li>
-    <input type="radio" name="commentType" id="ctBasic" value="basic" onChange="getModes();" />
-    <label for="ctBasic">REM (Surely you jest?)</label>
+    <label class="radio">
+      <input type="radio" name="commentType" id="ctBasic" value="basic" onChange="getModes();" />
+      REM (Surely you jest?)
+    </label>
   </li>
 </ul>
 
