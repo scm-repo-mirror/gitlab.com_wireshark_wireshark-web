@@ -15,7 +15,7 @@ if [ ! -s $RELNOTE ] ; then
 fi
 
 VERSION=`\
-    grep '<title>Wireshark .* Release Notes</title>' $RELNOTE | \
+    xmllint --html --xpath '/html/head/title' $RELNOTE | \
     head -1 | \
     sed -e 's:^.*<title>Wireshark ::' | \
     sed -e 's: Release Notes</title>.*$::' \
@@ -47,10 +47,15 @@ FIN
 
 #    sed -e '1,2d' | \
 
-cat $WSDIR/$RELNOTE | \
-    sed -e 's/^<html.*<body[^>]*>//' | \
-    sed -e 's:</body></html>::' \
-    >> $JINJAFILE
+xmllint \
+    --html \
+    --xpath '/html/body/div[@class="article"]' \
+    $WSDIR/$RELNOTE >> $JINJAFILE
+
+#cat $WSDIR/$RELNOTE | \
+#    sed -e 's/^<html.*<body[^>]*>//' | \
+#    sed -e 's:</body></html>::' \
+#    >> $JINJAFILE
 
 cat >> $JINJAFILE <<FIN
 
