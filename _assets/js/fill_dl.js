@@ -177,15 +177,15 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
         'tbcontent': {
           'win64': {
             'name': 'Windows Installer (64-bit)',
-            'url': '/win64/wireshark-win64-' + oldstable_ver + '.exe'
+            'url': '/win64/Wireshark-win64-' + oldstable_ver + '.exe'
           },
           'win32': {
             'name': 'Windows Installer (32-bit)',
-            'url': '/win32/wireshark-win32-' + oldstable_ver + '.exe'
+            'url': '/win32/Wireshark-win32-' + oldstable_ver + '.exe'
           },
           'win32u3p': {
             'name': 'Windows U3 (32-bit)',
-            'url': '/win32/wireshark-' + oldstable_ver + '.u3p'
+            'url': '/win32/Wireshark-' + oldstable_ver + '.u3p'
           },
           'win32papps': {
             'name': 'Windows PortableApps (32-bit)',
