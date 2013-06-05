@@ -21,8 +21,8 @@ from email.utils import parsedate_tz, mktime_tz
 
 url_pfx = 'http://www.wireshark.org/download/'
 version_info = {
-    'stable':      '1.8.7',
-    'oldstable':   '1.6.15',
+    'stable':      '1.10.0',
+    'oldstable':   '1.8.7',
     'development': '1.10.0rc2',
     'generator':   os.path.basename(__file__)
 }
@@ -47,8 +47,7 @@ def main():
         print('Got date', str(stable_win32inst_time), 'for', version_info['stable'])
         version_info['stable_win32inst_ts'] = mktime_tz(stable_win32inst_time)
 
-        # XXX - Fix after the 1.8 -> 1.10 transition
-        req = urllib2.Request(url_pfx + 'win32/wireshark-win32-' + version_info['oldstable'] + '.exe')
+        req = urllib2.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['oldstable'] + '.exe')
         req.get_method = lambda : 'HEAD'
         resp = urllib2.urlopen(req)
         headers = dict(resp.info())
