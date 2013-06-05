@@ -3,143 +3,143 @@ field_count: 69
 protocol_description: Datagram Transport Layer Security
 protocol_fields:
 - {field_data_type: Label, field_descr: Alert Message, field_name: dtls.alert_message,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Description, field_name: dtls.alert_message.desc,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Level, field_name: dtls.alert_message.level,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Encrypted Application Data, field_name: dtls.app_data,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: Change Cipher Spec Message, field_name: dtls.change_cipher_spec,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Frame number, field_descr: Message fragment, field_name: dtls.fragment,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Message fragment count,
-  field_name: dtls.fragment.count, field_versions: 1.8.0 to 1.8.7}
+  field_name: dtls.fragment.count, field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: Frame number, field_descr: Message defragmentation error, field_name: dtls.fragment.error,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Message has multiple tail fragments, field_name: dtls.fragment.multiple_tails,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Message fragment overlap, field_name: dtls.fragment.overlap,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Message fragment overlapping with conflicting
-    data, field_name: dtls.fragment.overlap.conflicts, field_versions: 1.0.0 to 1.8.7}
+    data, field_name: dtls.fragment.overlap.conflicts, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Message fragment too long, field_name: dtls.fragment.too_long_fragment,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: Message fragments, field_name: dtls.fragments,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: Handshake Protocol, field_name: dtls.handshake,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Certificate type, field_name: dtls.handshake.cert_type,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: Certificate types, field_name: dtls.handshake.cert_types,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Certificate types count,
-  field_name: dtls.handshake.cert_types_count, field_versions: 1.0.0 to 1.8.7}
+  field_name: dtls.handshake.cert_types_count, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Certificate, field_name: dtls.handshake.certificate,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: Certificate Length,
-  field_name: dtls.handshake.certificate_length, field_versions: 1.0.0 to 1.8.7}
+  field_name: dtls.handshake.certificate_length, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: Certificates, field_name: dtls.handshake.certificates,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: Certificates Length,
-  field_name: dtls.handshake.certificates_length, field_versions: 1.0.0 to 1.8.7}
+  field_name: dtls.handshake.certificates_length, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Cipher Suites Length,
-  field_name: dtls.handshake.cipher_suites_length, field_versions: 1.0.0 to 1.8.7}
+  field_name: dtls.handshake.cipher_suites_length, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Cipher Suite, field_name: dtls.handshake.ciphersuite,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: Cipher Suites, field_name: dtls.handshake.ciphersuites,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Version, field_name: dtls.handshake.client_version,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Compression Method, field_name: dtls.handshake.comp_method,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: Compression Methods, field_name: dtls.handshake.comp_methods,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Compression Methods Length,
-  field_name: dtls.handshake.comp_methods_length, field_versions: 1.0.0 to 1.8.7}
+  field_name: dtls.handshake.comp_methods_length, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Cookie, field_name: dtls.handshake.cookie,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Cookie Length, field_name: dtls.handshake.cookie_length,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Distinguished Name, field_name: dtls.handshake.dname,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Distinguished Name Length,
-  field_name: dtls.handshake.dname_len, field_versions: 1.0.0 to 1.8.7}
+  field_name: dtls.handshake.dname_len, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: Distinguished Names, field_name: dtls.handshake.dnames,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Distinguished Names
-    Length, field_name: dtls.handshake.dnames_len, field_versions: 1.0.0 to 1.8.7}
+    Length, field_name: dtls.handshake.dnames_len, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Data, field_name: dtls.handshake.extension.data,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Mode, field_name: dtls.handshake.extension.heartbeat.mode,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Length, field_name: dtls.handshake.extension.len,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Type, field_name: dtls.handshake.extension.type,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Extensions Length, field_name: dtls.handshake.extensions_length,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: Fragment Length, field_name: dtls.handshake.fragment_length,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: Fragment Offset, field_name: dtls.handshake.fragment_offset,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: Length, field_name: dtls.handshake.length,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: MD5 Hash, field_name: dtls.handshake.md5_hash,
   field_versions: 1.0.0 to 1.8.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Message Sequence, field_name: dtls.handshake.message_seq,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: Random.bytes, field_name: dtls.handshake.random,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Date and time, field_descr: Random.gmt_unix_time, field_name: dtls.handshake.random_time,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Version, field_name: dtls.handshake.server_version,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Session ID, field_name: dtls.handshake.session_id,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Session ID Length, field_name: dtls.handshake.session_id_length,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Session Ticket, field_name: dtls.handshake.session_ticket,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Session Ticket Length,
-  field_name: dtls.handshake.session_ticket_length, field_versions: 1.8.0 to 1.8.7}
+  field_name: dtls.handshake.session_ticket_length, field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Session Ticket Lifetime
     Hint, field_name: dtls.handshake.session_ticket_lifetime_hint, field_versions: 1.8.0
-    to 1.8.7}
+    to 1.10.0}
 - {field_data_type: Label, field_descr: SHA-1 Hash, field_name: dtls.handshake.sha_hash,
   field_versions: 1.0.0 to 1.8.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Handshake Type, field_name: dtls.handshake.type,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: Verify Data, field_name: dtls.handshake.verify_data,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Version, field_name: dtls.handshake.version,
   field_versions: 1.0.0 to 1.6.15}
 - {field_data_type: Label, field_descr: Heartbeat Message, field_name: dtls.heartbeat_message,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Payload Length, field_name: dtls.heartbeat_message.padding,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Payload Length, field_name: dtls.heartbeat_message.payload,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Payload Length, field_name: dtls.heartbeat_message.payload_length,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Type, field_name: dtls.heartbeat_message.type,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: Frame number, field_descr: Reassembled in, field_name: dtls.reassembled.in,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Reassembled DTLS length,
-  field_name: dtls.reassembled.length, field_versions: 1.4.0 to 1.8.7}
+  field_name: dtls.reassembled.length, field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: Label, field_descr: Record Layer, field_name: dtls.record, field_versions: 1.0.0
-    to 1.8.7}
+    to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Content Type, field_name: dtls.record.content_type,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Epoch, field_name: dtls.record.epoch,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Length, field_name: dtls.record.length,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Floating point (double-precision), field_descr: Sequence Number,
-  field_name: dtls.record.sequence_number, field_versions: 1.0.0 to 1.8.7}
+  field_name: dtls.record.sequence_number, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Version, field_name: dtls.record.version,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.10.0}
 protocol_name: dtls
-protocol_versions: 1.0.0 to 1.8.7
+protocol_versions: 1.0.0 to 1.10.0
