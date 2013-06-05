@@ -3,8 +3,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <script>
+    var OPNET_ARXS={startJS:Number(new Date()), clientId:"692BC78ED005E7BB",appId:156190}; (function(){ var w=window,l=w.addEventListener,m=w.attachEvent, d=document,s='script',t='load',o=OPNET_ARXS, p=("onpagehide" in w),e=p?"pageshow":t, j=d.createElement(s),x=d.getElementsByTagName(s)[0], h=function(y){o.ldJS=new Date();o.per=y.persisted;}, i=function(y){o.ld=1;};j.async=1;j.src= ((o.https_snippet||'https:'==d.location.protocol)? 'https://c309424.ssl':'http://c309424.r24')+ '.cf1.rackcdn.com/opnet_arx_saas.js'; x.parentNode.insertBefore(j, x); if(l){l(e,h,false);if(p){l(t,i,false);}}else if(m) {m("on"+e,h);if(p){m("on"+t,i);}} })();
+  </script>
 
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <title>{{ site.title }} · {% if self.title is defined %}{{ self.title() }}{% else %}{{ site.subtitle }}{% endif %}</title>
 
   <link rel="dns-prefetch" href="//ws.cf.wireshark.net" />
@@ -33,9 +36,6 @@
   <script src="{{ get_asset('js/respond.min.js') }}"></script>
   <![endif]-->
 
-  <script>
-    var OPNET_ARXS={startJS:Number(new Date()), clientId:"692BC78ED005E7BB",appId:156190}; (function(){ var w=window,l=w.addEventListener,m=w.attachEvent, d=document,s='script',t='load',o=OPNET_ARXS, p=("onpagehide" in w),e=p?"pageshow":t, j=d.createElement(s),x=d.getElementsByTagName(s)[0], h=function(y){o.ldJS=new Date();o.per=y.persisted;}, i=function(y){o.ld=1;};j.async=1;j.src= ((o.https_snippet||'https:'==d.location.protocol)? 'https://c309424.ssl':'http://c309424.r24')+ '.cf1.rackcdn.com/opnet_arx_saas.js'; x.parentNode.insertBefore(j, x); if(l){l(e,h,false);if(p){l(t,i,false);}}else if(m) {m("on"+e,h);if(p){m("on"+t,i);}} })();
-  </script>
 {% if self.rss_title and self.rss_url -%}
     <link rel="alternate" type="application/rss+xml"  href="{{ self.rss_url }}" title="{{ self.rss_title }}" />
 {% endif %}
