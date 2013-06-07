@@ -3,7 +3,7 @@ field_count: 1595
 protocol_description: GSM Mobile Application
 protocol_fields:
 - {field_data_type: Character string, field_descr: Address digits, field_name: gsm_map._locationnumber.digits,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: accessNetworkProtocolId,
   field_name: gsm_map.accessNetworkProtocolId, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: Address digits, field_name: gsm_map.address.digits,
@@ -303,7 +303,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Discrimination parameter,
   field_name: gsm_map.disc_par, field_versions: 1.2.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: DLCI, field_name: gsm_map.dlci,
-  field_versions: '1.6.15, 1.8.7 to 1.10.0'}
+  field_versions: '1.6.15 to 1.6.16, 1.8.7 to 1.10.0'}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: absentSubscriberDiagnosticSM,
   field_name: gsm_map.er.absentSubscriberDiagnosticSM, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: absentSubscriberReason,
@@ -535,7 +535,7 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: imsi, field_name: gsm_map.imsi,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: IMSI digits, field_name: gsm_map.imsi_digits,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: Label, field_descr: imsi-WithLMSI, field_name: gsm_map.imsi_WithLMSI,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: ISDN Address digits, field_name: gsm_map.isdn.address.digits,
@@ -888,7 +888,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: backward-data-sending-indicator, field_name: gsm_map.ms.backward-data-sending-indicator,
   field_versions: 1.10.0}
 - {field_data_type: Boolean, field_descr: backward-sending-indicator, field_name: gsm_map.ms.backward-sending-indicator,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: baoc, field_name: gsm_map.ms.baoc, field_versions: 1.4.0
     to 1.10.0}
 - {field_data_type: Boolean, field_descr: barring-OutgoingCalls, field_name: gsm_map.ms.barring-OutgoingCalls,
@@ -1268,7 +1268,7 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: ggsn-Number, field_name: gsm_map.ms.ggsn_Number,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: globalCallReference, field_name: gsm_map.ms.globalCallReference,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: gmlc-List, field_name: gsm_map.ms.gmlc_List,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: GMLC-List, field_name: gsm_map.ms.GMLC_List_item,
@@ -1800,7 +1800,7 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: pdp-Type, field_name: gsm_map.ms.pdp_Type,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: permission-indicator, field_name: gsm_map.ms.permission-indicator,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: permission-indicator-not-allowed-bit, field_name: gsm_map.ms.permission-indicator-not-allowed-bit,
   field_versions: 1.10.0}
 - {field_data_type: Boolean, field_descr: permission-indicator-spare-bit, field_name: gsm_map.ms.permission-indicator-spare-bit,
@@ -2253,7 +2253,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: updateLocation, field_name: gsm_map.ms.updateLocation,
   field_versions: 1.10.0}
 - {field_data_type: Boolean, field_descr: updateMME, field_name: gsm_map.ms.updateMME,
-  field_versions: 1.2.0 to 1.8.7}
+  field_versions: 1.2.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: usedRAT-Type, field_name: gsm_map.ms.usedRAT_Type,
   field_versions: 1.2.0 to 1.10.0}
 - {field_data_type: Label, field_descr: userCSGInformation, field_name: gsm_map.ms.userCSGInformation,
@@ -2620,7 +2620,7 @@ protocol_fields:
 - {field_data_type: Label, field_descr: pcs-Extensions, field_name: gsm_map.pcs_Extensions,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: PDP Type Number, field_name: gsm_map.pdp_type_number,
-  field_versions: '1.6.15, 1.8.7 to 1.10.0'}
+  field_versions: '1.6.15 to 1.6.16, 1.8.7 to 1.10.0'}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: PDP Type Organization,
   field_name: gsm_map.pdp_type_org, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: PlmnContainer, field_name: gsm_map.PlmnContainer,
@@ -2747,7 +2747,7 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: mw-Status, field_name: gsm_map.sm.mw_Status,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: mwd-Set, field_name: gsm_map.sm.mwd_Set,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: Sequence of bytes, field_descr: networkNode-Number, field_name: gsm_map.sm.networkNode_Number,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: networkNodeDiameterAddress, field_name: gsm_map.sm.networkNodeDiameterAddress,

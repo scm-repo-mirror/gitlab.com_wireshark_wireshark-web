@@ -49,7 +49,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: AlarmCRType, field_name: pn_io.alarmcr_type,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: AlarmSequenceNumber,
-  field_name: pn_io.AlarmSequenceNumber, field_versions: 1.8.0 to 1.8.7}
+  field_name: pn_io.AlarmSequenceNumber, field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: Label, field_descr: API, field_name: pn_io.api, field_versions: 1.0.0
     to 1.10.0}
 - {field_data_type: Label, field_descr: 'ARDATA for AR:', field_name: pn_io.ar_data,
@@ -62,7 +62,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: CompanionAR, field_name: pn_io.ar_properties.companion_ar,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: DataRate, field_name: pn_io.ar_properties.data_rate,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: DeviceAccess, field_name: pn_io.ar_properties.device_access,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: ParametrizationServer,
@@ -126,10 +126,10 @@ protocol_fields:
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: MaintenanceDemanded,
   field_name: pn_io.channel_properties.maintenance_demanded, field_versions: 1.0.0
-    to 1.6.15}
+    to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: MaintenanceRequired,
   field_name: pn_io.channel_properties.maintenance_required, field_versions: 1.0.0
-    to 1.6.15}
+    to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Specifier, field_name: pn_io.channel_properties.specifier,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Type, field_name: pn_io.channel_properties.type,
@@ -155,7 +155,7 @@ protocol_fields:
 - {field_data_type: Ethernet or other MAC address, field_descr: CMResponderMacAdd,
   field_name: pn_io.cmresponder_macadd, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: CMResponderrStationName, field_name: pn_io.cmresponder_station_name,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: CMResponderUDPRTPort,
   field_name: pn_io.cmresponder_udprtport, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: ControlBlockProperties,
@@ -232,7 +232,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: ErrorDecode, field_name: pn_io.error_decode,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: ErrorDropBudget, field_name: pn_io.error_drop_budget,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: ErrorPowerBudget, field_name: pn_io.error_power_budget,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Ethertype, field_name: pn_io.ethertype,
@@ -306,7 +306,7 @@ protocol_fields:
 - {field_data_type: Globally Unique Identifier, field_descr: FSParameterUUID, field_name: pn_io.fs_parameter_uuid,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: GreenPeriodBegin, field_name: pn_io.green_period_begin,
-  field_versions: 1.2.0 to 1.8.7}
+  field_versions: 1.2.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: 'GreenPeriodBegin [RX]',
   field_name: pn_io.green_period_begin_rx, field_versions: 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: 'GreenPeriodBegin [TX]',
@@ -394,9 +394,9 @@ protocol_fields:
 - {field_data_type: Label, field_descr: IOCR, field_name: pn_io.iocr_tree, field_versions: 1.0.0
     to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: IOCRTxPorts.Port, field_name: pn_io.iocr_txports_port,
-  field_versions: 1.4.0 to 1.8.7}
+  field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: IOCRTxPorts.RedundantPort,
-  field_name: pn_io.iocr_txports_redundantport, field_versions: 1.4.0 to 1.8.7}
+  field_name: pn_io.iocr_txports_redundantport, field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: IOCRType, field_name: pn_io.iocr_type,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: IOCSFrameOffset, field_name: pn_io.iocs_frame_offset,
@@ -448,11 +448,11 @@ protocol_fields:
 - {field_data_type: Ethernet or other MAC address, field_descr: MACAddress, field_name: pn_io.macadd,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: MaintenanceDemandedDropBudget,
-  field_name: pn_io.maintenance_demanded_drop_budget, field_versions: 1.0.0 to 1.8.7}
+  field_name: pn_io.maintenance_demanded_drop_budget, field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: MaintenanceDemandedPowerBudget,
   field_name: pn_io.maintenance_demanded_power_budget, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: MaintenanceRequiredDropBudget,
-  field_name: pn_io.maintenance_required_drop_budget, field_versions: 1.0.0 to 1.8.7}
+  field_name: pn_io.maintenance_required_drop_budget, field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: MaintenanceRequiredPowerBudget,
   field_name: pn_io.maintenance_required_power_budget, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: MaintenanceStatus, field_name: pn_io.maintenance_status,
@@ -588,7 +588,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Operation, field_name: pn_io.opnum,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: OrangePeriodBegin, field_name: pn_io.orange_period_begin,
-  field_versions: 1.2.0 to 1.8.7}
+  field_versions: 1.2.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: 'OrangePeriodBegin [RX]',
   field_name: pn_io.orange_period_begin_rx, field_versions: 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: 'OrangePeriodBegin [TX]',
@@ -600,7 +600,7 @@ protocol_fields:
 - {field_data_type: Character string, field_descr: OwnPortID, field_name: pn_io.own_port_id,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: SFCRC16, field_name: pn_io.packedframe.sfcrc,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: Globally Unique Identifier, field_descr: ParameterServerObjectUUID,
   field_name: pn_io.parameter_server_objectuuid, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: ParameterServerStationName, field_name: pn_io.parameter_server_station_name,
@@ -698,7 +698,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: RecordDataLength, field_name: pn_io.record_data_length,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: RedOrangePeriodBegin,
-  field_name: pn_io.red_orange_period_begin, field_versions: 1.2.0 to 1.8.7}
+  field_name: pn_io.red_orange_period_begin, field_versions: 1.2.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: 'RedOrangePeriodBegin
     [RX]', field_name: pn_io.red_orange_period_begin_rx, field_versions: 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: 'RedOrangePeriodBegin
@@ -720,7 +720,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: RTATimeoutFactor, field_name: pn_io.rta_timeoutfactor,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: RXPhaseAssignment, field_name: pn_io.rx_phase_assignment,
-  field_versions: 1.2.0 to 1.8.7}
+  field_versions: 1.2.0 to 1.8.8}
 - {field_data_type: Label, field_descr: RXPhaseAssignment, field_name: pn_io.rx_phase_assignment_sub,
   field_versions: 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: RXPort, field_name: pn_io.rx_port,
@@ -891,7 +891,7 @@ protocol_fields:
     Administrative number for application profiles', field_name: pn_io.tructidentifier_api_not_0,
   field_versions: 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: TXPhaseAssignment, field_name: pn_io.tx_phase_assignment,
-  field_versions: 1.2.0 to 1.8.7}
+  field_versions: 1.2.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: AssignedValueForReservedBegin,
   field_name: pn_io.tx_phase_assignment_begin_value, field_versions: 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: AssignedValueForReservedEnd,

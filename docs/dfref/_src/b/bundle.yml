@@ -3,35 +3,35 @@ field_count: 100
 protocol_description: Bundle Protocol
 protocol_fields:
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Time of Signal, field_name: bundle.admin.signal.time,
-  field_versions: 1.4.0 to 1.8.7}
+  field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: Reporting Node Accepted Custody, field_name: bundle.admin.status.accept,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Time of Custody Acceptance,
-  field_name: bundle.admin.status.accepttime, field_versions: 1.4.0 to 1.8.7}
+  field_name: bundle.admin.status.accepttime, field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: Acknowledged by Application, field_name: bundle.admin.status.ack,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Time of Acknowledgement,
-  field_name: bundle.admin.status.acktime, field_versions: 1.4.0 to 1.8.7}
+  field_name: bundle.admin.status.acktime, field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: Reporting Node Deleted Bundle, field_name: bundle.admin.status.delete,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Time of Deletion, field_name: bundle.admin.status.deletetime,
-  field_versions: 1.4.0 to 1.8.7}
+  field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: Reporting Node Delivered Bundle, field_name: bundle.admin.status.delivered,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Time of Delivery, field_name: bundle.admin.status.deliverytime,
-  field_versions: 1.4.0 to 1.8.7}
+  field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Administrative Record
     Status Flags, field_name: bundle.admin.status.flag, field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Reporting Node Forwarded Bundle, field_name: bundle.admin.status.forward,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Time of Forwarding,
-  field_name: bundle.admin.status.forwardtime, field_versions: 1.4.0 to 1.8.7}
+  field_name: bundle.admin.status.forwardtime, field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: Reporting Node Received Bundle, field_name: bundle.admin.status.rcvd,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Time of Receipt, field_name: bundle.admin.status.receipttime,
-  field_versions: 1.4.0 to 1.8.7}
+  field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Copy of Creation Timestamp,
-  field_name: bundle.admin.status.timecopy, field_versions: 1.4.0 to 1.8.7}
+  field_name: bundle.admin.status.timecopy, field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: Delete Bundle if Block Can\'t be Processeed,
   field_name: bundle.block.control.delete, field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Discard Block If Can\'t Process, field_name: bundle.block.control.discard,
@@ -117,7 +117,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Destination SSP Offset,
   field_name: bundle.primary.destssspoff, field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Bundle Header Length,
-  field_name: bundle.primary.len, field_versions: 1.4.0 to 1.8.7}
+  field_name: bundle.primary.len, field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Lifetime, field_name: bundle.primary.lifetime,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Request Acknowledgement by Application,
@@ -125,7 +125,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: Administrative Record, field_name: bundle.primary.proc.admin,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Cloass of Service Flags,
-  field_name: bundle.primary.proc.cos, field_versions: 1.4.0 to 1.8.7}
+  field_name: bundle.primary.proc.cos, field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: Do Not Fragment Bundle, field_name: bundle.primary.proc.dontfrag,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Primary Header Processing
@@ -133,11 +133,11 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: Bundle is a Fragment, field_name: bundle.primary.proc.frag,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: General Flags, field_name: bundle.primary.proc.gen,
-  field_versions: 1.4.0 to 1.8.7}
+  field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: Destination is Singleton, field_name: bundle.primary.proc.single,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Status Report Flags,
-  field_name: bundle.primary.proc.status, field_versions: 1.4.0 to 1.8.7}
+  field_name: bundle.primary.proc.status, field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: Request Custody Transfer, field_name: bundle.primary.proc.xferreq,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: Report, field_name: bundle.primary.report,

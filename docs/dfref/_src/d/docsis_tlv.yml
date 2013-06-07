@@ -9,7 +9,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: 29 Privacy Enable, field_name: docsis_tlv.bpi_en,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 56 Channel Assignment Configuration
-    Settings, field_name: docsis_tlv.ch_asgn, field_versions: 1.6.0 to 1.8.7}
+    Settings, field_name: docsis_tlv.ch_asgn, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: .2 Rx Frequency, field_name: docsis_tlv.ch_asgn.rx_freq,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .1 Upstream Channel ID,
@@ -17,7 +17,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: .6 Activation State, field_name: docsis_tlv.clsfr.actstate,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .11 802.1Q Classifier Encodings,
-  field_name: docsis_tlv.clsfr.dot1q, field_versions: 1.0.0 to 1.8.7}
+  field_name: docsis_tlv.clsfr.dot1q, field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: ..2 VLAN id, field_name: docsis_tlv.clsfr.dot1q.ethertype,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: ..1 User Priority, field_name: docsis_tlv.clsfr.dot1q.userpri,
@@ -27,7 +27,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .7 DSC Action, field_name: docsis_tlv.clsfr.dscact,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .8 Error Encodings, field_name: docsis_tlv.clsfr.err,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: ..2 Error Code, field_name: docsis_tlv.clsfr.err.code,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: ..3 Error Message, field_name: docsis_tlv.clsfr.err.msg,
@@ -35,7 +35,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: ..1 Param Subtype, field_name: docsis_tlv.clsfr.err.param,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .10 Ethernet Classifier Encodings,
-  field_name: docsis_tlv.clsfr.eth, field_versions: 1.0.0 to 1.8.7}
+  field_name: docsis_tlv.clsfr.eth, field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: Ethernet or other MAC address, field_descr: ..1 Dest Mac Address,
   field_name: docsis_tlv.clsfr.eth.dmac, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: ..3 Ethertype, field_name: docsis_tlv.clsfr.eth.ethertype,
@@ -45,7 +45,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: .2 Classifier ID, field_name: docsis_tlv.clsfr.id,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .9 IP Classifier Encodings, field_name: docsis_tlv.clsfr.ip,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: IPv4 address, field_descr: ..6 Destination Mask, field_name: docsis_tlv.clsfr.ip.dmask,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: ..10 Dest Port End,
@@ -81,7 +81,7 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: 6 CM MIC, field_name: docsis_tlv.cmmic,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 64 CMTS Static Multicast Session
-    Encoding, field_name: docsis_tlv.cmts_mc_sess_enc, field_versions: 1.6.0 to 1.8.7}
+    Encoding, field_name: docsis_tlv.cmts_mc_sess_enc, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: IPX network number, field_descr: .1 Multicast Group Address, field_name: docsis_tlv.cmts_mc_sess_enc.grp,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: IPX network number, field_descr: .2 Source IP Address, field_name: docsis_tlv.cmts_mc_sess_enc.src,
@@ -89,7 +89,7 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: 7 CMTS MIC, field_name: docsis_tlv.cmtsmic,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 4 COS Encodings, field_name: docsis_tlv.cos,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .1 Class ID, field_name: docsis_tlv.cos.id,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: .2 Max Downstream Rate
@@ -111,18 +111,18 @@ protocol_fields:
 - {field_data_type: Ethernet or other MAC address, field_descr: 14 CPE Ethernet Addr,
   field_name: docsis_tlv.cpe_ether, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 23 Downstream Classifier, field_name: docsis_tlv.downclsfr,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: 1 Downstream Frequency,
   field_name: docsis_tlv.downfreq, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 25 Downstream Service Flow, field_name: docsis_tlv.downsflow,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: 41 Downstream Channel List, field_name: docsis_tlv.dschlist,
-  field_versions: 1.6.0 to 1.8.7}
+  field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: .3 Default Scanning
     Timeout, field_name: docsis_tlv.dschlist.defaulttimeout, field_versions: 1.6.0
     to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .2 Downstream Frequency Range,
-  field_name: docsis_tlv.dschlist.range, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.dschlist.range, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: ..3 Frequency Start,
   field_name: docsis_tlv.dschlist.range.end, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: ..2 Frequency Start,
@@ -132,17 +132,17 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: ..1 Timeout, field_name: docsis_tlv.dschlist.range.timeout,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .1 Single Downstream Channel,
-  field_name: docsis_tlv.dschlist.single, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.dschlist.single, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: ..2 Timeout, field_name: docsis_tlv.dschlist.single.freq,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: ..1 Timeout, field_name: docsis_tlv.dschlist.single.timeout,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 50 DSID Encodings, field_name: docsis_tlv.dsid,
-  field_versions: 1.6.0 to 1.8.7}
+  field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .2 DSID Action, field_name: docsis_tlv.dsid.action,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .3 Downstream Resequencing Encodings,
-  field_name: docsis_tlv.dsid.ds_reseq, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.dsid.ds_reseq, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: ..2 Downstream Resequencing Channel
     List, field_name: docsis_tlv.dsid.ds_reseq.ch_lst, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: ..1 Resequencing DSID,
@@ -159,9 +159,9 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: .1 Downstream Service
     Identifier (DSID), field_name: docsis_tlv.dsid.id, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .4 Multicast Encodings, field_name: docsis_tlv.dsid.mc,
-  field_versions: 1.6.0 to 1.8.7}
+  field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: ..1 Client MAC Address Encodings,
-  field_name: docsis_tlv.dsid.mc.addr, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.dsid.mc.addr, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: '...1 Client MAC Address
     Action', field_name: docsis_tlv.dsid.mc.addr.action, field_versions: 1.6.0 to
     1.10.0}
@@ -172,9 +172,9 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: ..3 Multicast Group MAC Addresses,
   field_name: docsis_tlv.dsid.mc.group, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: ..26 Payload Header Suppression
-    Encodings, field_name: docsis_tlv.dsid.mc.phs, field_versions: 1.6.0 to 1.8.7}
+    Encodings, field_name: docsis_tlv.dsid.mc.phs, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: 45 Downstream Unencrypted Traffic
-    Filtering Encoding, field_name: docsis_tlv.dut, field_versions: 1.6.0 to 1.8.7}
+    Filtering Encoding, field_name: docsis_tlv.dut, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: .2 DUT CMIM, field_name: docsis_tlv.dut.cmim,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: .1 DUT Control, field_name: docsis_tlv.dut.control,
@@ -196,7 +196,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: '18 Max # of CPE\''s',
   field_name: docsis_tlv.maxcpe, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 5 Modem Capabilities, field_name: docsis_tlv.mcap,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .26 2.56 Msps Upstream
     Transmit Channel Support, field_name: docsis_tlv.mcap.256mspsutc, field_versions: 1.8.0
     to 1.10.0}
@@ -322,7 +322,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: 3 Network Access, field_name: docsis_tlv.netaccess,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 26 PHS Rules, field_name: docsis_tlv.phs,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: .2 Classifier Id, field_name: docsis_tlv.phs.classid,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .1 Classifier Reference,
@@ -330,7 +330,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .5 DSC Action, field_name: docsis_tlv.phs.dscaction,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .6 Error Encodings, field_name: docsis_tlv.phs.err,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: ..2 Error Code, field_name: docsis_tlv.phs.err.code,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: ..3 Error Message, field_name: docsis_tlv.phs.err.msg,
@@ -346,7 +346,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .10 PHS Size, field_name: docsis_tlv.phs.phss,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: .11 PHS Verify, field_name: docsis_tlv.phs.phsv,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: .4 Service flow Id,
   field_name: docsis_tlv.phs.sflowid, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: .3 Service flow reference,
@@ -354,9 +354,9 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: .43 PHS Vendor Specific, field_name: docsis_tlv.phs.vendorspec,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 49 Receive Channel Configuration,
-  field_name: docsis_tlv.rcc, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.rcc, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: .254 RCC Error Encodings, field_name: docsis_tlv.rcc.err,
-  field_versions: 1.6.0 to 1.8.7}
+  field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .4 Error Code, field_name: docsis_tlv.rcc.err.code,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .2 Receive Modul/Channel
@@ -371,11 +371,11 @@ protocol_fields:
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .6 Partial Service Downstream
     Channels, field_name: docsis_tlv.rcc.part_serv_ds_ch, field_versions: 1.6.0 to
-    1.8.7}
+    1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: ..1 Receive Module Index,
   field_name: docsis_tlv.rcc.rcc_rcv_mod_enc.idx, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .5 Receive Channel, field_name: docsis_tlv.rcc.rcv_ch,
-  field_versions: 1.6.0 to 1.8.7}
+  field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: ..2 Receive Channel Connectivity,
   field_name: docsis_tlv.rcc.rcv_ch.conn, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: ..4 Receive Channel
@@ -387,16 +387,16 @@ protocol_fields:
     Channel Indicator, field_name: docsis_tlv.rcc.rcv_ch.prim_ds_ch_ind, field_versions: 1.6.0
     to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .4 Receive Module Assignment,
-  field_name: docsis_tlv.rcc.rcv_mod_enc, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.rcc.rcv_mod_enc, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: ..6 Receive Module Connectivity,
   field_name: docsis_tlv.rcc.rcv_mod_enc.conn, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: ..4 First Channel Center
     Frequency Assignment, field_name: docsis_tlv.rcc.rcv_mod_enc.ctr_freq_asgn, field_versions: 1.6.0
     to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .43 Vendor Specific Encodings,
-  field_name: docsis_tlv.rcc.vendorspec, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.rcc.vendorspec, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: 48 Receive Channel Profile, field_name: docsis_tlv.rcp,
-  field_versions: 1.6.0 to 1.8.7}
+  field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .3 RCP Center Frequency
     Spacing, field_name: docsis_tlv.rcp.freq_spc, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .1 RCP-ID, field_name: docsis_tlv.rcp.id,
@@ -404,7 +404,7 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: .2 RCP Name, field_name: docsis_tlv.rcp.name,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .5 Receive Channel, field_name: docsis_tlv.rcp.rcv_ch,
-  field_versions: 1.6.0 to 1.8.7}
+  field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: ..2 Receive Channel Connectivity,
   field_name: docsis_tlv.rcp.rcv_ch.conn, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: ..3 Receive Channel Connected
@@ -415,11 +415,11 @@ protocol_fields:
     Channel Indicator, field_name: docsis_tlv.rcp.rcv_ch.prim_ds_ch_ind, field_versions: 1.6.0
     to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .4 Receive Module Capability,
-  field_name: docsis_tlv.rcp.rcv_mod_enc, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.rcp.rcv_mod_enc, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: ..2 Adjacent Channels,
-  field_name: docsis_tlv.rcp.rcv_mod_enc.adj_ch, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.rcp.rcv_mod_enc.adj_ch, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: ..3 Channel Block Range, field_name: docsis_tlv.rcp.rcv_mod_enc.ch_bl_rng,
-  field_versions: 1.6.0 to 1.8.7}
+  field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: '...2 Maximum Center
     Frequency', field_name: docsis_tlv.rcp.rcv_mod_enc.ch_bl_rng.max_ctr_freq, field_versions: 1.6.0
     to 1.10.0}
@@ -437,14 +437,14 @@ protocol_fields:
     Capability, field_name: docsis_tlv.rcp.rcv_mod_enc.rsq_ch_subs_cap, field_versions: 1.6.0
     to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .43 Vendor Specific Encodings,
-  field_name: docsis_tlv.rcp.vendorspec, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.rcp.vendorspec, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: ..4 First Channel Center
     Frequency Assignment, field_name: docsis_tlv.rcv_mod_enc.ctr_freq_asgn, field_versions: '1.6.14
-    to 1.6.15, 1.8.6 to 1.10.0'}
+    to 1.6.16, 1.8.6 to 1.10.0'}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Ranging Technique, field_name: docsis_tlv.rng_tech,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 51 Security Association Encodings,
-  field_name: docsis_tlv.sec_assoc, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.sec_assoc, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .1 SA Action, field_name: docsis_tlv.sec_assoc.action,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .23 SA Descriptor, field_name: docsis_tlv.sec_assoc.desc,
@@ -461,7 +461,7 @@ protocol_fields:
 - {field_data_type: Character string, field_descr: .4 Service Class Name, field_name: docsis_tlv.sflow.cname,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .5 Error Encodings, field_name: docsis_tlv.sflow.err,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: ..2 Error Code, field_name: docsis_tlv.sflow.err.code,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: ..3 Error Message, field_name: docsis_tlv.sflow.err.msg,
@@ -518,13 +518,13 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: .43 Vendor Specific Encodings,
   field_name: docsis_tlv.sflow.vendorspec, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 47 Service Flow SID Cluster Assignments,
-  field_name: docsis_tlv.sid, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.sid, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: .2 SID Cluster Encodings, field_name: docsis_tlv.sid.enc,
-  field_versions: 1.6.0 to 1.8.7}
+  field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: ..1 SID Cluster ID, field_name: docsis_tlv.sid.enc.id,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: ..2 SID-to-Channel Mapping, field_name: docsis_tlv.sid.enc.map,
-  field_versions: 1.6.0 to 1.8.7}
+  field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: '...3 SID-to-Channel
     Mapping Action', field_name: docsis_tlv.sid.enc.map.action, field_versions: 1.6.0
     to 1.10.0}
@@ -535,7 +535,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: .1 Service Flow ID,
   field_name: docsis_tlv.sid.sfid, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .3 SID Cluster Switchover Criteria,
-  field_name: docsis_tlv.sid.socrit, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.sid.socrit, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: ..2 Maximum Outstanding
     Bytes per SID Cluster, field_name: docsis_tlv.sid.socrit.maxoutbytes, field_versions: 1.6.0
     to 1.10.0}
@@ -590,11 +590,11 @@ protocol_fields:
 - {field_data_type: IPv6 address, field_descr: 58 Software Upgrade Server IPv6, field_name: docsis_tlv.sw_upg_srvr_ipv6,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 46 Transmit Channel Configuration,
-  field_name: docsis_tlv.tcc, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.tcc, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .9 Dynamic Range Window,
   field_name: docsis_tlv.tcc.dynrngwin, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .10 TCC Error Encodings, field_name: docsis_tlv.tcc.err,
-  field_versions: 1.6.0 to 1.8.7}
+  field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: ..2 Error Code, field_name: docsis_tlv.tcc.err.code,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: ..3 Error Message, field_name: docsis_tlv.tcc.err.msg,
@@ -608,7 +608,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .1 TCC Reference ID,
   field_name: docsis_tlv.tcc.refid, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .8 Ranging Parameters, field_name: docsis_tlv.tcc.rngparms,
-  field_versions: 1.6.0 to 1.8.7}
+  field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: ..5 Frequency Offset,
   field_name: docsis_tlv.tcc.rngparms.freqoff, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: ..4 Power Offset, field_name: docsis_tlv.tcc.rngparms.poweroff,
@@ -625,7 +625,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: .6 Ranging SID, field_name: docsis_tlv.tcc.rngsid,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: .5 Upstream Channel Decsriptor,
-  field_name: docsis_tlv.tcc.ucd, field_versions: 1.6.0 to 1.8.7}
+  field_name: docsis_tlv.tcc.ucd, field_versions: 1.6.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .2 Upstream Channel Action,
   field_name: docsis_tlv.tcc.uschact, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .3 Upstream Channel ID,
@@ -640,9 +640,9 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: 2 Upstream Channel ID,
   field_name: docsis_tlv.upchid, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 22 Upstream Classifier, field_name: docsis_tlv.upclsfr,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: 24 Upstream Service Flow, field_name: docsis_tlv.upsflow,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: 60 Upstream Drop Packet Classification
     Encoding, field_name: docsis_tlv.us_drop_clfy, field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 62 Upstream Drop Classifier Group
@@ -650,6 +650,6 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: 8 Vendor ID, field_name: docsis_tlv.vendorid,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: 43 Vendor Specific Encodings,
-  field_name: docsis_tlv.vendorspec, field_versions: 1.0.0 to 1.8.7}
+  field_name: docsis_tlv.vendorspec, field_versions: 1.0.0 to 1.8.8}
 protocol_name: docsis_tlv
 protocol_versions: 1.0.0 to 1.10.0

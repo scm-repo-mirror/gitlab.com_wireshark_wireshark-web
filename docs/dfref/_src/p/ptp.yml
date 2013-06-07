@@ -76,10 +76,10 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: associatedSequenceId,
   field_name: ptp.fu.associatedsequenceid, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Time offset, field_descr: preciseOriginTimestamp, field_name: ptp.fu.hf_ptp_fu_preciseorigintimestamp,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: preciseOriginTimestamp
     (seconds), field_name: ptp.fu.hf_ptp_fu_preciseorigintimestamp_seconds, field_versions: 1.0.0
-    to 1.6.15}
+    to 1.6.16}
 - {field_data_type: Time offset, field_descr: preciseOriginTimestamp, field_name: ptp.fu.preciseorigintimestamp,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: preciseOriginTimestamp
@@ -191,7 +191,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: managementMessageKey,
   field_name: ptp.mm.managementmessagekey, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: messageParameters, field_name: ptp.mm.messageparameters,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: parameterLength, field_name: ptp.mm.parameterlength,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: grandmasterCommunicationTechnology,
@@ -307,7 +307,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: currentUtcOffset, field_name: ptp.mm.update.global.time.properties.currentutcoffset,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: epochNumber, field_name: ptp.mm.update.global.time.properties.epochnumber,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: leap59, field_name: ptp.mm.update.global.time.properties.leap59,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: leap61, field_name: ptp.mm.update.global.time.properties.leap61,
@@ -414,7 +414,7 @@ protocol_fields:
 - {field_data_type: 'Signed integer, 2 bytes', field_descr: originCurrentUTCOffset,
   field_name: ptp.v2.an.origincurrentutcoffset, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Time offset, field_descr: originTimestamp, field_name: ptp.v2.an.origintimestamp,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: originTimestamp (nanoseconds),
   field_name: ptp.v2.an.origintimestamp.nanoseconds, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: originTimestamp (seconds),
@@ -438,7 +438,7 @@ protocol_fields:
 - {field_data_type: Floating point (double-precision), field_descr: correctionSubNs,
   field_name: ptp.v2.correction.subns, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Time offset, field_descr: receiveTimestamp, field_name: ptp.v2.dr.receivetimestamp,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: receiveTimestamp (nanoseconds),
   field_name: ptp.v2.dr.receivetimestamp.nanoseconds, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: receiveTimestamp (seconds),
@@ -474,7 +474,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: PTP_UTC_REASONABLE, field_name: ptp.v2.flags.utcreasonable,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Time offset, field_descr: preciseOriginTimestamp, field_name: ptp.v2.fu.preciseorigintimestamp,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: preciseOriginTimestamp
     (nanoseconds), field_name: ptp.v2.fu.preciseorigintimestamp.nanoseconds, field_versions: 1.0.0
     to 1.10.0}
@@ -551,11 +551,11 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: length, field_name: ptp.v2.mm.faultName.length,
   field_versions: 1.0.5 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: fault record, field_name: ptp.v2.mm.faultRecord,
-  field_versions: 1.0.5 to 1.8.7}
+  field_versions: 1.0.5 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: fault record length,
   field_name: ptp.v2.mm.faultRecordLength, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Time offset, field_descr: Fault time, field_name: ptp.v2.mm.faultTime,
-  field_versions: 1.0.5 to 1.8.7}
+  field_versions: 1.0.5 to 1.8.8}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: Fault time (nanoseconds),
   field_name: ptp.v2.mm.faultTime.nanoseconds, field_versions: 1.0.5 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Fault time (seconds),
@@ -780,7 +780,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: requestingSourcePortId,
   field_name: ptp.v2.pdfu.requestingsourceportid, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Time offset, field_descr: responseOriginTimestamp, field_name: ptp.v2.pdfu.responseorigintimestamp,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: responseOriginTimestamp
     (nanoseconds), field_name: ptp.v2.pdfu.responseorigintimestamp.nanoseconds, field_versions: 1.0.0
     to 1.10.0}
@@ -788,7 +788,7 @@ protocol_fields:
     (seconds), field_name: ptp.v2.pdfu.responseorigintimestamp.seconds, field_versions: 1.0.0
     to 1.10.0}
 - {field_data_type: Time offset, field_descr: originTimestamp, field_name: ptp.v2.pdrq.origintimestamp,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: originTimestamp (nanoseconds),
   field_name: ptp.v2.pdrq.origintimestamp.nanoseconds, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: originTimestamp (seconds),
@@ -798,7 +798,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: requestingSourcePortId,
   field_name: ptp.v2.pdrs.requestingsourceportid, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Time offset, field_descr: requestreceiptTimestamp, field_name: ptp.v2.pdrs.requestreceipttimestamp,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: requestreceiptTimestamp
     (nanoseconds), field_name: ptp.v2.pdrs.requestreceipttimestamp.nanoseconds, field_versions: 1.0.0
     to 1.10.0}
@@ -806,7 +806,7 @@ protocol_fields:
     (seconds), field_name: ptp.v2.pdrs.requestreceipttimestamp.seconds, field_versions: 1.0.0
     to 1.10.0}
 - {field_data_type: Time offset, field_descr: originTimestamp, field_name: ptp.v2.sdr.origintimestamp,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: originTimestamp (nanoseconds),
   field_name: ptp.v2.sdr.origintimestamp.nanoseconds, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: originTimestamp (seconds),

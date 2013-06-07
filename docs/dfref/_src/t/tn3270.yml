@@ -10,7 +10,7 @@ protocol_fields:
     of the viewport relative to the top edge of the usable area', field_name: hf_tn3270_partition_rv,
   field_versions: 1.4.0 to 1.4.15}
 - {field_data_type: Unknown, field_descr: TN3270E Header Data, field_name: tn3270..tn3270e_header_data,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Maximum transmission
     size allowed outbound, field_name: tn3270.3270_tranlim, field_versions: 1.4.0
     to 1.10.0}
@@ -188,13 +188,13 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Cursor Address, field_name: tn3270.cursor_address,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Cursor X, field_name: tn3270.cursor_x,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Cursor Y, field_name: tn3270.cursor_y,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Column Offset of Window
     Origin, field_name: tn3270.cw, field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Mask, field_name: tn3270.data_chain_bitmask,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Data Chain Fields, field_name: tn3270.data_chain_fields,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Data Chain Group, field_name: tn3270.data_chain_group,
@@ -206,17 +206,17 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Default background color
     identifier, field_name: tn3270.db_cidef, field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Both, field_name: tn3270.dc_both, field_versions: 1.4.0
-    to 1.6.15}
+    to 1.6.16}
 - {field_data_type: Boolean, field_descr: From Device Only, field_name: tn3270.dc_device,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Indicates which direction
     can use the Data Chain structured field., field_name: tn3270.dc_dir, field_versions: 1.8.0
     to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Indicates which direction
     can use the Data Chain structured field., field_name: tn3270.dc_dir_flags, field_versions: 1.4.0
-    to 1.6.15}
+    to 1.6.16}
 - {field_data_type: Boolean, field_descr: To Device Only, field_name: tn3270.dc_to_device,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: DDM subset identifier,
   field_name: tn3270.ddm_ddmss, field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Flags (Reserved), field_name: tn3270.ddm_flags,
@@ -228,7 +228,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Number of subsets supported,
   field_name: tn3270.ddm_nss, field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Mask, field_name: tn3270.destination_or_origin_bitmask,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: DOID, field_name: tn3270.destination_or_origin_doid,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Input Control, field_name: tn3270.destination_or_origin_flags_input_control,
@@ -246,7 +246,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Number of subsets supported,
   field_name: tn3270.dia_nfs, field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Structured Field, field_name: tn3270.double_byte_sf_id,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Default Data Stream,
   field_name: tn3270.ds_default_sfid, field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Supported Data Stream,
@@ -289,9 +289,9 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Graphic Convert, field_name: tn3270.fa.graphic_convert,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Graphic Convert1, field_name: tn3270.fa.graphic_convert1,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: Boolean, field_descr: Graphic Convert2, field_name: tn3270.fa.graphic_convert2,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: Boolean, field_descr: Modified, field_name: tn3270.fa.modified,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Numeric, field_name: tn3270.fa.numeric,
@@ -317,7 +317,7 @@ protocol_fields:
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: 3270 Field validation_mandatory_trigger,
   field_name: tn3270.field_validation_mandatory_trigger, field_versions: 1.4.0 to
-    1.6.15}
+    1.6.16}
 - {field_data_type: Boolean, field_descr: 3270 Field validation_trigger, field_name: tn3270.field_validation_trigger,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Flags, field_name: tn3270.fo_flags,
@@ -497,7 +497,7 @@ protocol_fields:
 - {field_data_type: Character string, field_descr: User assigned name, field_name: tn3270.oem_uname,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Operation Type, field_name: tn3270.operation_type,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Order Code, field_name: tn3270.order_code,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Initial format controls, field_name: tn3270.outbound_text_header_hdr,
@@ -586,7 +586,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Type codes for the attribute
     types, field_name: tn3270.reply_mode_attr_list, field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Request Type, field_name: tn3270.reqtyp,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Flags (Reserved), field_name: tn3270.res_twobytes,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Flags (Reserved), field_name: tn3270.resbyte,
@@ -628,13 +628,13 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Structured Field, field_name: tn3270.sf_id,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Structured Field, field_name: tn3270.sf_inbound_id,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Structured Field, field_name: tn3270.sf_inbound_outbound_id,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Structured Field Length,
   field_name: tn3270.sf_length, field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Structured Field, field_name: tn3270.sf_outbound_id,
-  field_versions: 1.4.0 to 1.6.15}
+  field_versions: 1.4.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Query Reply, field_name: tn3270.sf_query_reply,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Height of the character

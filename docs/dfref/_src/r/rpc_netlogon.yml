@@ -19,9 +19,9 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Auditing Mode, field_name: netlogon.auditing_mode,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Auth Data, field_name: netlogon.auth.data,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Auth Size, field_name: netlogon.auth.size,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Auth Flags, field_name: netlogon.auth_flags,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Authoritative, field_name: netlogon.authoritative,
@@ -127,7 +127,7 @@ protocol_fields:
 - {field_data_type: Character string, field_descr: DNS Host, field_name: netlogon.dns_host,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: DnsDomainInfo, field_name: netlogon.dnsdomaininfo,
-  field_versions: 1.2.0 to 1.8.7}
+  field_versions: 1.2.0 to 1.8.8}
 - {field_data_type: Character string, field_descr: Domain, field_name: netlogon.domain,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Date and time, field_descr: Domain Create Time, field_name: netlogon.domain_create_time,
@@ -275,9 +275,9 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Length, field_name: netlogon.lsapolicy.length,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Pointer, field_name: netlogon.lsapolicy.pointer,
-  field_versions: 1.4.0 to 1.8.7}
+  field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Referent ID, field_name: netlogon.lsapolicy.referentID,
-  field_versions: 1.4.0 to 1.8.7}
+  field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Max Audit Event Count,
   field_name: netlogon.max_audit_event_count, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Max Log Size, field_name: netlogon.max_log_size,
@@ -299,7 +299,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Non-Paged Pool Limit,
   field_name: netlogon.nonpaged_pool_limit, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: NT Chal resp, field_name: netlogon.nt_chal_resp,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: NT Pwd, field_name: netlogon.nt_owf_pwd,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: NT PWD Present, field_name: netlogon.nt_pwd_present,
@@ -323,9 +323,9 @@ protocol_fields:
 - {field_data_type: Character string, field_descr: OS version, field_name: netlogon.os.version,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Pac Data, field_name: netlogon.pac.data,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Pac Size, field_name: netlogon.pac.size,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Page File Limit, field_name: netlogon.page_file_limit,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Paged Pool Limit, field_name: netlogon.paged_pool_limit,
@@ -341,7 +341,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: PDC Connection Status,
   field_name: netlogon.pdc_connection_status, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: Principal, field_name: netlogon.principal,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Priv, field_name: netlogon.priv,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Privilege Control, field_name: netlogon.privilege_control,
@@ -627,7 +627,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: Cross forest trust, field_name: ntlmssp.neg_flags.na80000,
   field_versions: 1.4.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Not used 8000000, field_name: ntlmssp.neg_flags.na800000,
-  field_versions: 1.4.0 to 1.8.7}
+  field_versions: 1.4.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: Authenticated RPC supported, field_name: ntlmssp.neg_flags.na8000000,
   field_versions: 1.4.0 to 1.10.0}
 protocol_name: rpc_netlogon

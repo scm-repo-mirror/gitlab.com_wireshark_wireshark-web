@@ -190,7 +190,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: PC Card manufacturer
     code, field_name: dvb-ci.cis.tplmid_manf, field_versions: 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: CIS tuple code, field_name: dvb-ci.cistpl_code,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Session Status, field_name: dvb-ci.close_session_status,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: COR address, field_name: dvb-ci.cor_address,
@@ -268,7 +268,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Tag, field_name: dvb-ci.lsc.media_tag,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Message, field_name: dvb-ci.lsc.message,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Protocol, field_name: dvb-ci.lsc.protocol,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Retry count, field_name: dvb-ci.lsc.retry_count,
@@ -350,7 +350,7 @@ protocol_fields:
 - {field_data_type: Character string, field_descr: Language code, field_name: dvb-ci.opp.lang_code,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: NIT, field_name: dvb-ci.opp.nit,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: NIT loop length, field_name: dvb-ci.opp.nit_loop_len,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: NIT version, field_name: dvb-ci.opp.nit_ver,
@@ -449,60 +449,60 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Reassembled tpdu length,
   field_name: dvb-ci.tpdu_reassembled.length, field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: APDU Tag, field_name: dvbci.apdu_tag,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Application manufacturer,
-  field_name: dvbci.application_manufacturer, field_versions: 1.6.0 to 1.6.15}
+  field_name: dvbci.application_manufacturer, field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Application type, field_name: dvbci.application_type,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Buffer Size, field_name: dvbci.buf_size,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Command TPDU Tag, field_name: dvbci.c_tpdu_tag,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: CA descriptor length,
-  field_name: dvbci.ca_desc_len, field_versions: 1.6.0 to 1.6.15}
+  field_name: dvbci.ca_desc_len, field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: CA PID, field_name: dvbci.ca_pid,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: CA PMT command ID, field_name: dvbci.ca_pmt_cmd_id,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: CA PMT list management,
-  field_name: dvbci.ca_pmt_list_management, field_versions: 1.6.0 to 1.6.15}
+  field_name: dvbci.ca_pmt_list_management, field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: CA system ID, field_name: dvbci.ca_system_id,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Session Status, field_name: dvbci.close_session_status,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Elementary stream PID,
-  field_name: dvbci.elementary_pid, field_versions: 1.6.0 to 1.6.15}
+  field_name: dvbci.elementary_pid, field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Elementary stream info
-    length, field_name: dvbci.es_info_length, field_versions: 1.6.0 to 1.6.15}
+    length, field_name: dvbci.es_info_length, field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Hardware event, field_name: dvbci.hw_event,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Manufacturer code, field_name: dvbci.manufacturer_code,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Menu string length, field_name: dvbci.menu_string_length,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: More/Last indicator,
-  field_name: dvbci.more_last, field_versions: 1.6.0 to 1.6.15}
+  field_name: dvbci.more_last, field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Program info length,
-  field_name: dvbci.program_info_length, field_versions: 1.6.0 to 1.6.15}
+  field_name: dvbci.program_info_length, field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Program number, field_name: dvbci.program_number,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Response TPDU Tag, field_name: dvbci.r_tpdu_tag,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: SB Value, field_name: dvbci.sb_value,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Session Number, field_name: dvbci.session_nb,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Session Status, field_name: dvbci.session_status,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: SPDU Tag, field_name: dvbci.spdu_tag,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Stream type, field_name: dvbci.stream_type,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Transport Connection
-    ID, field_name: dvbci.t_c_id, field_versions: 1.6.0 to 1.6.15}
+    ID, field_name: dvbci.t_c_id, field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Transport Connection
-    ID, field_name: dvbci.tcid, field_versions: 1.6.0 to 1.6.15}
+    ID, field_name: dvbci.tcid, field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: 'Version, current next
-    indicator', field_name: dvbci.ver_cn_ind, field_versions: 1.6.0 to 1.6.15}
+    indicator', field_name: dvbci.ver_cn_ind, field_versions: 1.6.0 to 1.6.16}
 protocol_name: dvb-ci
 protocol_versions: 1.6.0 to 1.10.0

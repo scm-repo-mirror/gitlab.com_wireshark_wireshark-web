@@ -15,7 +15,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Bitmap, field_name: afp.access_bitmap,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: ACE, field_name: afp.ace_applicable,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Flags, field_name: afp.ace_flags,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Allow, field_name: afp.ace_flags.allow,
@@ -33,7 +33,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: Only inherit, field_name: afp.ace_flags.only_inherit,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Rights, field_name: afp.ace_rights,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Bitmap, field_name: afp.acl_access_bitmap,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Append data/create subdir, field_name: afp.acl_access_bitmap.append_data,
@@ -89,11 +89,11 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: UUID, field_name: afp.acl_list_bitmap.UUID,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: Count, field_name: afp.actual_count,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Flags, field_name: afp.afp_login_flags,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Character string, field_descr: AFP Version, field_name: afp.AFPVersion,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Index, field_name: afp.appl_index,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Tag, field_name: afp.appl_tag,
@@ -161,7 +161,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: Rename inhibit, field_name: afp.dir_attribute.rename_inhibit,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Set, field_name: afp.dir_attribute.set_clear,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Boolean, field_descr: Share point, field_name: afp.dir_attribute.share,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: System, field_name: afp.dir_attribute.system,
@@ -401,7 +401,7 @@ protocol_fields:
 - {field_data_type: 'Signed integer, 8 bytes', field_descr: Count, field_name: afp.reqcount64,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Request bitmap, field_name: afp.request_bitmap,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Boolean, field_descr: Attributes, field_name: afp.request_bitmap.attributes,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Backup date, field_name: afp.request_bitmap.backup_date,
@@ -461,9 +461,9 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Flags, field_name: afp.spotlight.flags,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: mdquery string, field_name: afp.spotlight.mds,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: End marker, field_name: afp.spotlight.query_end,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Length, field_name: afp.spotlight.reqlen,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Padding, field_name: afp.spotlight.reserved,

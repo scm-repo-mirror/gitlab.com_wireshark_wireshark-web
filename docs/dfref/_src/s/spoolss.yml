@@ -3,21 +3,21 @@ field_count: 334
 protocol_description: Microsoft Spool Subsystem
 protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Length, field_name: secdescbuf.len,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Max len, field_name: secdescbuf.max_len,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Undocumented, field_name: secdescbuf.undoc,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Sequence of bytes, field_descr: Data, field_name: setprinterdataex.data,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Max len, field_name: setprinterdataex.max_len,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Real len, field_name: setprinterdataex.real_len,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Devmode pointer, field_name: spoolprinterinfo.devmode_ptr,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Secdesc pointer, field_name: spoolprinterinfo.secdesc_ptr,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Boolean, field_descr: Job admin, field_name: spoolss.access_mask.job_admin,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Printer admin, field_name: spoolss.access_mask.printer_admin,
@@ -31,7 +31,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Access required, field_name: spoolss.access_required,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: Architecture name, field_name: spoolss.architecture,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Sequence of bytes, field_descr: Buffer data, field_name: spoolss.buffer.data,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Buffer size, field_name: spoolss.buffer.size,
@@ -213,13 +213,13 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Value size offered,
   field_name: spoolss.enumprinterdata.value_offered, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: Name, field_name: spoolss.enumprinterdataex.name,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Name len, field_name: spoolss.enumprinterdataex.name_len,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Name offset, field_name: spoolss.enumprinterdataex.name_offset,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Num values, field_name: spoolss.enumprinterdataex.num_values,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: DWORD value (high),
   field_name: spoolss.enumprinterdataex.val_dword.high, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: DWORD value (low), field_name: spoolss.enumprinterdataex.val_dword.low,
@@ -229,7 +229,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Value offset, field_name: spoolss.enumprinterdataex.value_offset,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Value type, field_name: spoolss.enumprinterdataex.value_type,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Flags, field_name: spoolss.enumprinters.flags,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Enum connections, field_name: spoolss.enumprinters.flags.enum_connections,
@@ -317,7 +317,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Job total pages, field_name: spoolss.job.totalpages,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Key Buffer data, field_name: spoolss.keybuffer.data,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Key Buffer size, field_name: spoolss.keybuffer.size,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: Machine name, field_name: spoolss.machinename,
@@ -519,7 +519,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Type, field_name: spoolss.printerdata.type,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: SZ value, field_name: spoolss.printerdata.val_sz,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Character string, field_descr: Value, field_name: spoolss.printerdata.value,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: Printer description, field_name: spoolss.printerdesc,

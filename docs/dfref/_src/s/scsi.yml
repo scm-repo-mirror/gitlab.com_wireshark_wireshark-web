@@ -115,7 +115,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: Removable, field_name: scsi.inquiry.removable,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Reserved, field_name: scsi.inquiry.reserved,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Inquiry RMB Flags, field_name: scsi.inquiry.rmbflags,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: SCCS, field_name: scsi.inquiry.sccs, field_versions: 1.0.0
@@ -123,7 +123,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Inquiry SCCS Flags, field_name: scsi.inquiry.sccsflags,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Sync, field_name: scsi.inquiry.sync, field_versions: 1.0.0
-    to 1.8.7}
+    to 1.8.8}
 - {field_data_type: Boolean, field_descr: 3PC, field_name: scsi.inquiry.tpc, field_versions: 1.0.0
     to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: TPGS, field_name: scsi.inquiry.tpgs,
@@ -357,53 +357,53 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: Third-Party ID, field_name: scsi.release.thirdpartyid,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: LUN, field_name: scsi.reportluns.lun,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: Multi-level LUN, field_name: scsi.reportluns.mlun,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: Frame number, field_descr: Request in, field_name: scsi.request_frame,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Frame number, field_descr: Response in, field_name: scsi.response_frame,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: ANC_SUP, field_name: scsi.sbc.anc_sup, field_versions: 1.8.0
-    to 1.8.7}
+    to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Maximum Compare And Write
-    Length, field_name: scsi.sbc.bl.mcawl, field_versions: 1.8.0 to 1.8.7}
+    Length, field_name: scsi.sbc.bl.mcawl, field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Optimal Prefetch/Xdread/Xdwrite
-    Transfer Length, field_name: scsi.sbc.bl.mpl, field_versions: 1.8.0 to 1.8.7}
+    Transfer Length, field_name: scsi.sbc.bl.mpl, field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Maximum Transfer Length,
-  field_name: scsi.sbc.bl.mtl, field_versions: 1.8.0 to 1.8.7}
+  field_name: scsi.sbc.bl.mtl, field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Maximum Unmap Block
-    Descriptor Count, field_name: scsi.sbc.bl.mubdc, field_versions: 1.8.0 to 1.8.7}
+    Descriptor Count, field_name: scsi.sbc.bl.mubdc, field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Maximum Unmap LBA Count,
-  field_name: scsi.sbc.bl.mulc, field_versions: 1.8.0 to 1.8.7}
+  field_name: scsi.sbc.bl.mulc, field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Maximum Write Same Length,
-  field_name: scsi.sbc.bl.mwsl, field_versions: 1.8.0 to 1.8.7}
+  field_name: scsi.sbc.bl.mwsl, field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Optimal Transfer Length,
-  field_name: scsi.sbc.bl.otl, field_versions: 1.8.0 to 1.8.7}
+  field_name: scsi.sbc.bl.otl, field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Optimal Transfer Length
-    Granularity, field_name: scsi.sbc.bl.otlg, field_versions: 1.8.0 to 1.8.7}
+    Granularity, field_name: scsi.sbc.bl.otlg, field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Optimal Unmap Block
-    Granularity, field_name: scsi.sbc.bl.oug, field_versions: 1.8.0 to 1.8.7}
+    Granularity, field_name: scsi.sbc.bl.oug, field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Unmap Granularity Alignment,
-  field_name: scsi.sbc.bl.uga, field_versions: 1.8.0 to 1.8.7}
+  field_name: scsi.sbc.bl.uga, field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: UGAVALID, field_name: scsi.sbc.bl.ugavalid,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: WSNZ, field_name: scsi.sbc.bl.wsnz, field_versions: 1.8.0
-    to 1.8.7}
+    to 1.8.8}
 - {field_data_type: Boolean, field_descr: DP, field_name: scsi.sbc.dp, field_versions: 1.8.0
-    to 1.8.7}
+    to 1.8.8}
 - {field_data_type: Boolean, field_descr: LBPRZ, field_name: scsi.sbc.lbprz, field_versions: 1.8.0
-    to 1.8.7}
+    to 1.8.8}
 - {field_data_type: Boolean, field_descr: LBPU, field_name: scsi.sbc.lbpu, field_versions: 1.8.0
-    to 1.8.7}
+    to 1.8.8}
 - {field_data_type: Boolean, field_descr: LBPWS, field_name: scsi.sbc.lbpws, field_versions: 1.8.0
-    to 1.8.7}
+    to 1.8.8}
 - {field_data_type: Boolean, field_descr: LBPWS10, field_name: scsi.sbc.lbpws10, field_versions: 1.8.0
-    to 1.8.7}
+    to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Provisioning Type, field_name: scsi.sbc.ptype,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Treshold Exponent, field_name: scsi.sbc.treshold_exponent,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Additional Sense Length,
   field_name: scsi.sns.addlen, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Additional Sense Code,

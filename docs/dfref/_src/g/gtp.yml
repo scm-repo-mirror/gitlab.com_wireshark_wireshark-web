@@ -72,7 +72,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: Prohibit Payload Compression, field_name: gtp.cmn_flg.ppc,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: RAN Procedures Ready, field_name: gtp.cmn_flg.ran_pcd_rd,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Boolean, field_descr: Upgrade QoS Supported, field_name: gtp.cmn_flg.upgrd_qos_sup,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Direct Tunnel Indicator
@@ -118,7 +118,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Flags, field_name: gtp.flags,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Header length, field_name: gtp.flags._hdr_length,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: 'Is Next Extension Header present?', field_name: gtp.flags.e,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Header length, field_name: gtp.flags.hdr_length,
@@ -188,19 +188,19 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: MBMS 2G/3G Indicator,
   field_name: gtp.mbs_2g_3g_ind, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: MCC, field_name: gtp.mcc,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Message Type, field_name: gtp.message,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: MNC, field_name: gtp.mnc,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: MS not reachable reason,
   field_name: gtp.ms_reason, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: MS validated, field_name: gtp.ms_valid,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Character string, field_descr: MSISDN, field_name: gtp.msisdn,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Next extension header
-    type, field_name: gtp.next, field_versions: 1.0.0 to 1.8.7}
+    type, field_name: gtp.next, field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Number of MBMS service
     area codes, field_name: gtp.no_of_mbms_sa_codes, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: No of Vectors, field_name: gtp.no_of_vectors,
@@ -338,7 +338,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: SNDCP N-PDU LLC Number,
   field_name: gtp.sndcp_number, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Spare, field_name: gtp.spare,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Source Statistics Descriptor,
   field_name: gtp.src_stat_desc, field_versions: 1.2.0 to 1.10.0}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: Subscribed UE-AMBR for
@@ -392,7 +392,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Uplink TEID Data I,
   field_name: gtp.ulink_teid_data, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Unknown data (length),
-  field_name: gtp.unknown, field_versions: 1.0.0 to 1.6.15}
+  field_name: gtp.unknown, field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: PDP type organization,
   field_name: gtp.user_addr_pdp_org, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: PDP type number, field_name: gtp.user_addr_pdp_type,

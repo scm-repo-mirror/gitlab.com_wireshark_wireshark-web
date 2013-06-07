@@ -73,7 +73,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Chain Offset, field_name: smb2.create.chain_offset,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Data Length, field_name: smb2.create.data_length,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Disposition, field_name: smb2.create.disposition,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: ExtraInfo, field_name: smb2.create.extrainfo,
@@ -177,7 +177,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: InfoLevel, field_name: smb2.file_info.infolevel,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: SMB2_FILE_INFO_0f, field_name: smb2.file_info_0f,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: Label, field_descr: SMB2_FILE_INTERNAL_INFO, field_name: smb2.file_internal_info,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: Label, field_descr: SMB2_FILE_MODE_INFO, field_name: smb2.file_mode_info,
@@ -221,7 +221,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Info Level, field_name: smb2.find.infolevel,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: FileNameInfo, field_name: smb2.find.name_info,
-  field_versions: 1.2.0 to 1.6.15}
+  field_versions: 1.2.0 to 1.6.16}
 - {field_data_type: Character string, field_descr: Search Pattern, field_name: smb2.find.pattern,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Reopen, field_name: smb2.find.reopen, field_versions: 1.2.0
@@ -271,13 +271,13 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: Reserved, field_name: smb2.header.transform.reserved,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Session ID, field_name: smb2.header.transform.sessionid,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: Signature, field_name: smb2.header.transform.signature,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Header Length, field_name: smb2.header_len,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Reserved, field_name: smb2.hf_smb2_dhnq_buffer_reserved,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: Character string, field_descr: Host, field_name: smb2.host, field_versions: 1.0.0
     to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Impersonation, field_name: smb2.impersonation.level,
@@ -414,7 +414,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: NT Status, field_name: smb2.nt_status,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: VC Num, field_name: smb2.num_vc,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Globally Unique Identifier, field_descr: ObjectId, field_name: smb2.object_id,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Length, field_name: smb2.olb.length,
@@ -444,11 +444,11 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: Reserved, field_name: smb2.reserved,
   field_versions: 1.6.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Response Buffer Offset,
-  field_name: smb2.response_buffer_offset, field_versions: 1.0.0 to 1.6.15}
+  field_name: smb2.response_buffer_offset, field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Frame number, field_descr: Response in, field_name: smb2.response_in,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Response Size, field_name: smb2.response_size,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Frame number, field_descr: Response to, field_name: smb2.response_to,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: InfoLevel, field_name: smb2.sec_info.infolevel,
@@ -464,9 +464,9 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: Security Blob, field_name: smb2.security_blob,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Security Blob Length,
-  field_name: smb2.security_blob_len, field_versions: 1.0.0 to 1.6.15}
+  field_name: smb2.security_blob_len, field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Security Blob Offset,
-  field_name: smb2.security_blob_offset, field_versions: 1.0.0 to 1.6.15}
+  field_name: smb2.security_blob_offset, field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: 'Signed integer, 8 bytes', field_descr: Command Sequence Number,
   field_name: smb2.seq_num, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Globally Unique Identifier, field_descr: Server Guid, field_name: smb2.server_guid,
@@ -510,7 +510,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: DFS root, field_name: smb2.share_flags.dfs_root,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Enable hash, field_name: smb2.share_flags.enable_hash,
-  field_versions: 1.6.0 to 1.6.15}
+  field_versions: 1.6.0 to 1.6.16}
 - {field_data_type: Boolean, field_descr: Enable hash V1, field_name: smb2.share_flags.enable_hash_v1,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: Enable hash V2, field_name: smb2.share_flags.enable_hash_v2,
@@ -532,61 +532,61 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: Signature, field_name: smb2.signature,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Label, field_descr: SMB2_FILE_ACCESS_INFO, field_name: smb2.smb2_file_access_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_ALIGNMENT_INFO, field_name: smb2.smb2_file_alignment_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_ALL_INFO, field_name: smb2.smb2_file_all_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_ALLOCATION_INFO, field_name: smb2.smb2_file_allocation_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_ALTERNATE_NAME_INFO, field_name: smb2.smb2_file_alternate_name_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_ATTRIBUTE_TAG_INFO, field_name: smb2.smb2_file_attribute_tag_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_BASIC_INFO, field_name: smb2.smb2_file_basic_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_COMPRESSION_INFO, field_name: smb2.smb2_file_compression_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_DISPOSITION_INFO, field_name: smb2.smb2_file_disposition_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_EA_INFO, field_name: smb2.smb2_file_ea_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_ENDOFFILE_INFO, field_name: smb2.smb2_file_endoffile_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_INFO_0f, field_name: smb2.smb2_file_info_0f,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_INTERNAL_INFO, field_name: smb2.smb2_file_internal_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_MODE_INFO, field_name: smb2.smb2_file_mode_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_NETWORK_OPEN_INFO, field_name: smb2.smb2_file_network_open_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_PIPE_INFO, field_name: smb2.smb2_file_pipe_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_POSITION_INFO, field_name: smb2.smb2_file_position_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_RENAME_INFO, field_name: smb2.smb2_file_rename_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_STANDARD_INFO, field_name: smb2.smb2_file_standard_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FILE_STREAM_INFO, field_name: smb2.smb2_file_stream_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FS_INFO_01, field_name: smb2.smb2_fs_info_01,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FS_INFO_03, field_name: smb2.smb2_fs_info_03,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FS_INFO_04, field_name: smb2.smb2_fs_info_04,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FS_INFO_05, field_name: smb2.smb2_fs_info_05,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FS_INFO_06, field_name: smb2.smb2_fs_info_06,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FS_INFO_07, field_name: smb2.smb2_fs_info_07,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_FS_OBJECTID_INFO, field_name: smb2.smb2_fs_objectid_info,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Label, field_descr: SMB2_SEC_INFO_00, field_name: smb2.smb2_sec_info_00,
-  field_versions: 1.0.0 to 1.6.15}
+  field_versions: 1.0.0 to 1.6.16}
 - {field_data_type: Character string, field_descr: Tag, field_name: smb2.tag, field_versions: 1.0.0
     to 1.10.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Connected in Frame,
@@ -630,16 +630,16 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Write Offset, field_name: smb2.write_offset,
   field_versions: 1.0.0 to 1.0.16}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Socket Family, field_name: windows.sockaddr.family,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: IPv4 address, field_descr: Socket IPv4, field_name: windows.sockaddr.in.addr,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: IPv6 address, field_descr: Socket IPv6, field_name: windows.sockaddr.in6.addr,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: IPv6 Flow Info, field_name: windows.sockaddr.in6.flow_info,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: IPv6 Scope ID, field_name: windows.sockaddr.in6.scope_id,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Socket Port, field_name: windows.sockaddr.port,
-  field_versions: 1.8.0 to 1.8.7}
+  field_versions: 1.8.0 to 1.8.8}
 protocol_name: smb2
 protocol_versions: 1.0.0 to 1.10.0

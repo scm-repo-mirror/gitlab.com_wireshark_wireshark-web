@@ -59,7 +59,7 @@ protocol_fields:
 - {field_data_type: Frame number, field_descr: This is a continuation to the PDU in
     frame, field_name: tcp.continuation_to, field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: TCP segment data, field_name: tcp.data,
-  field_versions: 1.4.5 to 1.8.7}
+  field_versions: 1.4.5 to 1.8.8}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Destination Port, field_name: tcp.dstport,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Flags, field_name: tcp.flags,
@@ -99,13 +99,13 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: TCP CC Option, field_name: tcp.options.cc,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: TCP CC Echo Option, field_name: tcp.options.ccecho,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: TCP CC New Option, field_name: tcp.options.ccnew,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: TCP Echo Option, field_name: tcp.options.echo,
   field_versions: 1.0.0 to 1.10.0}
 - {field_data_type: Boolean, field_descr: TCP Echo Reply Option, field_name: tcp.options.echo_reply,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: Sequence of bytes, field_descr: TCP Option - Experimental, field_name: tcp.options.experimental,
   field_versions: 1.8.0 to 1.10.0}
 - {field_data_type: Sequence of bytes, field_descr: Data, field_name: tcp.options.experimental.data,
@@ -113,7 +113,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Magic Number, field_name: tcp.options.experimental.magic_number,
   field_versions: 1.10.0}
 - {field_data_type: Boolean, field_descr: TCP MD5 Option, field_name: tcp.options.md5,
-  field_versions: 1.0.0 to 1.8.7}
+  field_versions: 1.0.0 to 1.8.8}
 - {field_data_type: Boolean, field_descr: TCP Mood Option, field_name: tcp.options.mood,
   field_versions: '1.4.0 to 1.4.10, 1.6.0 to 1.6.4'}
 - {field_data_type: Character string, field_descr: TCP Mood Option Value, field_name: tcp.options.mood_val,
