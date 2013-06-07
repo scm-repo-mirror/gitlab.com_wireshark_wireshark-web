@@ -22,7 +22,7 @@ from email.utils import parsedate_tz, mktime_tz
 url_pfx = 'http://www.wireshark.org/download/'
 version_info = {
     'stable':      '1.10.0',
-    'oldstable':   '1.8.7',
+    'oldstable':   '1.8.8',
     'development': '1.10.0rc2',
     'generator':   os.path.basename(__file__)
 }
@@ -44,7 +44,7 @@ def main():
         version_info['stable_win32inst_megabytes'] = float(version_info['stable_win32inst_bytes']) / 1024 / 1024
         version_info['stable_win32inst_rfc2822date'] = headers['last-modified']
         stable_win32inst_time = parsedate_tz(headers['last-modified'])
-        print('Got date', str(stable_win32inst_time), 'for', version_info['stable'])
+        print('Got date ' + str(stable_win32inst_time) + ' for ' + version_info['stable'])
         version_info['stable_win32inst_ts'] = mktime_tz(stable_win32inst_time)
 
         req = urllib2.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['oldstable'] + '.exe')
@@ -54,7 +54,7 @@ def main():
         version_info['oldstable_win32inst_bytes'] = int(headers['content-length'])
         version_info['oldstable_win32inst_rfc2822date'] = headers['last-modified']
         oldstable_win32inst_time = parsedate_tz(headers['last-modified'])
-        print('Got date', str(oldstable_win32inst_time), 'for', version_info['oldstable'])
+        print('Got date ' + str(oldstable_win32inst_time) + ' for ' + version_info['oldstable'])
         version_info['oldstable_win32inst_ts'] = mktime_tz(oldstable_win32inst_time)
 
         req = urllib2.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['development'] + '.exe')
@@ -64,7 +64,7 @@ def main():
         version_info['development_win32inst_bytes'] = int(headers['content-length'])
         version_info['development_win32inst_rfc2822date'] = headers['last-modified']
         development_win32inst_time = parsedate_tz(headers['last-modified'])
-        print('Got date', str(development_win32inst_time), 'for', version_info['development'])
+        print('Got date ' + str(development_win32inst_time) + ' for ' + version_info['development'])
         version_info['development_win32inst_ts'] = mktime_tz(development_win32inst_time)
 
     except:
