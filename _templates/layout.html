@@ -10,16 +10,16 @@
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <title>{{ site.title }} · {% if self.title is defined %}{{ self.title() }}{% else %}{{ site.subtitle }}{% endif %}</title>
 
-  <link rel="dns-prefetch" href="//ws.cf.wireshark.net" />
   <link rel="dns-prefetch" href="//font.cf.wireshark.net" />
   <link rel="dns-prefetch" href="//themes.googleusercontent.com" />
 {#
+  <link rel="dns-prefetch" href="//ws.cf.wireshark.net" />
   <link rel="dns-prefetch" href="//fonts.googleapis.com" />
   <link rel="dns-prefetch" href="//ajax.googleapis.com" />
  #}
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="shortcut icon" href="{{ get_asset('images/favicon.ico') }}" type="image/x-icon">
+  <link rel="shortcut icon" href="http://ws.cf.wireshark.net/assets/images/favicon.ico" type="image/x-icon">
 
   <link href='//fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>
   <link href='//fonts.googleapis.com/css?family=Open+Sans+Condensed:300,700' rel='stylesheet' type='text/css'>
@@ -51,7 +51,7 @@
     </a>
 
     {#  Site title  -#}
-    <a class="navbar-brand" href="{{ get_url('/') }}"></a>
+    <a class="navbar-brand" href="/"></a>
 
     {#  Menu  -#}
     <div class="nav-collapse collapse">
