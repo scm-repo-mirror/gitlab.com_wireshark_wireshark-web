@@ -106,7 +106,7 @@ def main():
             advisory_list_f.write('''\
       {
         'document_id': '%(document_id)s',
-        'name': '%(name)s',
+        'filename': '%(filename)s',
         'file_date': '%(file_date)s',
         'fixed_versions': '%(fixed_versions)s'
       },

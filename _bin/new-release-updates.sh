@@ -8,6 +8,9 @@ ROOTDIR="$BINDIR/.."
 $BINDIR/get-version-info.py || exit 1
 $BINDIR/get-authors.py || exit 1
 
+$BINDIR/create-advisories.py || exit 1
+svn add $ROOTDIR/security/wnpa-sec-[0-9][0-9][0-9][0-9]-[0-9][0-9]*.html 2> /dev/null
+
 $BINDIR/create-news.py || exit 1
 svn add $ROOTDIR/news/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.html 2> /dev/null
 svn propset svn:keywords Id $ROOTDIR/news/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.html > /dev/null 2>&1
