@@ -74,4 +74,6 @@ FIN
 
 svn info $JINJAFILE > /dev/null 2>&1 || svn add $JINJAFILE
 
+grep 'target="_top"' *.html
+
 $BASEDIR/create-relnote-list.py
