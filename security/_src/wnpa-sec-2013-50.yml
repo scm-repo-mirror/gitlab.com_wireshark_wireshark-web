@@ -1,0 +1,31 @@
+file_date: July 26, 2013
+fixed_versions: 1.10.1, 1.8.9
+affected_versions: 1.10.0, 1.8.0 to 1.8.8
+
+name: GSM A Common dissector crash
+
+references: |
+    <br/><a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8940">Wireshark bug 8940</a>
+    <br/><a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-4932">CVE-2013-4932</a>
+
+body: | 
+    <p>
+    The GSM A Common dissector could crash.
+    <!-- Fixed in trunk: r50672 -->
+    <!-- Fixed in trunk-1.10: r50673 -->
+    <!-- Fixed in trunk-1.8: r50675 -->
+    </p>
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark crash
+    by injecting a malformed packet onto the wire or by convincing
+    someone to read a malformed packet trace file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>

@@ -1,0 +1,32 @@
+file_date: July 26, 2013
+fixed_versions: 1.10.1, 1.8.9
+affected_versions: 1.10.0, 1.8.0 to 1.8.8
+
+name: Netmon file parser crash
+
+references: |
+    <br/><a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8742">Wireshark bug 8742X</a>
+    <br/><a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-4933">CVE-2013-4933</a>
+    <br/><a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-4934">CVE-2013-4934</a>
+
+body: | 
+    <p>
+    The Netmon file parser could crash. Discovered by G. Geshev.
+    <!-- Fixed in trunk: r49697 -->
+    <!-- Fixed in trunk-1.10: r50683 -->
+    <!-- Fixed in trunk-1.8: r50684 -->
+    </p>
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark crash
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
