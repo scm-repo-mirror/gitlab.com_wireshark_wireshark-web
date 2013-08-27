@@ -67,7 +67,7 @@ Where <version> is 'trunk' or a valid wireshark version under
     sys.exit(1)
 
 authors.reverse()
-fmt_str = '    <tr><td>%s</td><td>&lt;%s&gt;</td></tr>'
+fmt_str = '    <tr><td>%s</td><td>&lt;%s&gt;</td></tr>\n'
 
 authors_f = open(os.path.join(authors_path, 'authors.html'), 'w')
 authors_f.write('''\
