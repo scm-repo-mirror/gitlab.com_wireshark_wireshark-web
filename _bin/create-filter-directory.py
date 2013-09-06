@@ -114,6 +114,7 @@ def data_type_descr(dtype):
     '''
     data_types = {
         'FT_ABSOLUTE_TIME':	'Date and time',
+        'FT_AX25':	'AX.25 address',
         'FT_BOOLEAN':	'Boolean',
         'FT_BYTES':	'Sequence of bytes',
         'FT_DOUBLE':	'Floating point (double-precision)',
@@ -127,9 +128,9 @@ def data_type_descr(dtype):
         'FT_INT32':	'Signed integer, 4 bytes',
         'FT_INT64':	'Signed integer, 8 bytes',
         'FT_INT8':	'Signed integer, 1 byte',
+        'FT_IPXNET':	'IPX network number',
         'FT_IPv4':	'IPv4 address',
         'FT_IPv6':	'IPv6 address',
-        'FT_IPXNET':	'IPX network number',
         'FT_NONE':	'Label',
         'FT_OID':	'ASN.1 object identifier',
         'FT_PCRE':	'Compiled Perl-Compatible Regular Expression (GRegex) object',
@@ -144,10 +145,17 @@ def data_type_descr(dtype):
         'FT_UINT8':	'Unsigned integer, 1 byte',
         'FT_UINT_BYTES':	'Sequence of bytes',
         'FT_UINT_STRING':	'Character string',
+        'FT_VINES':	'VINES address',
+        # 1.[02]
+        'GUID':	'Globally Unique Identifier',
+        'OID':	'ASN.1 object identifier',
+        # 1.[246]
+        'FT_EBCDIC':    'EBCDIC character string',
     }
     if data_types.has_key(dtype):
         return data_types[dtype]
     else:
+        sys.stderr.write('Unknown field type ' + dtype + '\n')
         return "Unknown"
 
 #
