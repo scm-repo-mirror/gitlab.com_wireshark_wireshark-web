@@ -50,7 +50,9 @@ FIN
 xmllint \
     --html \
     --xpath '/html/body/div[@class="article"]' \
-    $WSDIR/$RELNOTE >> $JINJAFILE
+    $WSDIR/$RELNOTE \
+    | sed -e 's/ *target="_top"//g' \
+    >> $JINJAFILE
 
 #cat $WSDIR/$RELNOTE | \
 #    sed -e 's/^<html.*<body[^>]*>//' | \
@@ -74,6 +76,7 @@ FIN
 
 svn info $JINJAFILE > /dev/null 2>&1 || svn add $JINJAFILE
 
-grep 'target="_top"' *.html
+grep 'target="_top"' *.html > /dev/null && echo "Remove _top from these files:"
+grep -l 'target="_top"' *.html
 
 $BASEDIR/create-relnote-list.py
