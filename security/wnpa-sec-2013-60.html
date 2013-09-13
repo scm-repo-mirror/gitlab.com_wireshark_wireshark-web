@@ -8,7 +8,7 @@
 {%- set file_date = 'September 10, 2013' -%}
 {%- set fixed_versions = '1.10.2, 1.8.10' -%}
 {%- set name = 'Netmon file parser crash' -%}
-{%- set references = '<br/><a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8742">Wireshark bug 8742</a> <!-- <br/><a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=GENERIC-MAP-NOMATCH">GENERIC-MAP-NOMATCH</a> -->' -%}
+{%- set references = '<br/><a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8742">Wireshark bug 8742</a> <br/><a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-4933">CVE-2013-4933</a> <br/><a href="wnpa-sec-2013-51.html">wnpa-sec-2013-51</a>' -%}
 
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
@@ -84,6 +84,9 @@ by injecting a malformed packet onto the wire or
 -->
 by convincing
 someone to read a malformed packet trace file.
+</p>
+<p>
+This is a complete fix for <a href="wnpa-sec-2013-51.html">wnpa-sec-2013-51</a>.
 </p>
 
 <h2>Resolution</h2>
