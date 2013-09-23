@@ -5,6 +5,7 @@
 
 BASEDIR=`dirname $0`
 WSDIR=`pwd`
+UPDATEDIR="$BASEDIR/update/relnotes"
 RELNOTE=release-notes.html
 
 make $RELNOTE || exit 1
@@ -26,6 +27,12 @@ if [ -z "$VERSION" ] ; then
 fi
 
 JINJAFILE="wireshark-$VERSION.html"
+
+echo "Copying $RELNOTE to $UPDATEDIR/$JINJAFILE"
+
+cp $RELNOTE $UPDATEDIR/$JINJAFILE
+
+svn info $UPDATEDIR/$JINJAFILE > /dev/null 2>&1 || svn add $UPDATEDIR/$JINJAFILE
 
 echo "Converting $RELNOTE to $JINJAFILE"
 
