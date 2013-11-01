@@ -50,9 +50,19 @@ ${variable_definitions}
     </p>
     {% endif %}
 
-    {% if references %}
+    {% if references or bug_ids or cve_ids %}
     <p>
     <strong>References:</strong> {{ references }}
+      {% if bug_ids %}
+	{% for bug_id in bug_ids %}
+      <br/><a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id={{ bug_id }}">Wireshark bug {{ bug_id }}</a>
+	{% endfor %}
+      {% endif %}
+      {% if cve_ids %}
+	{% for cve_id in cve_ids %}
+      <br/><a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-{{ cve_id }}">{{ cve_id }}</a>
+	{% endfor %}
+      {% endif %}
     </p>
     {% endif %}
 

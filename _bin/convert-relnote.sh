@@ -5,7 +5,7 @@
 
 BASEDIR=`dirname $0`
 WSDIR=`pwd`
-UPDATEDIR="$BASEDIR/update/relnotes"
+UPDATEDIR="$BASEDIR/../update/relnotes"
 RELNOTE=release-notes.html
 
 make $RELNOTE || exit 1
@@ -30,7 +30,7 @@ JINJAFILE="wireshark-$VERSION.html"
 
 echo "Copying $RELNOTE to $UPDATEDIR/$JINJAFILE"
 
-cp $RELNOTE $UPDATEDIR/$JINJAFILE
+cp $RELNOTE $UPDATEDIR/$JINJAFILE || exit 1
 
 svn info $UPDATEDIR/$JINJAFILE > /dev/null 2>&1 || svn add $UPDATEDIR/$JINJAFILE
 

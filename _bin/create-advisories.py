@@ -27,6 +27,8 @@ adv_re = re.compile(r'(wnpa-sec-([12][90]\d\d)-\d\d).yml')
 adv_keys = [
     'affected_versions',
 #    'body',
+    'bug_ids',
+    'cve_ids',
     'document_id',
     'end_version',
     'file_date',
@@ -92,7 +94,7 @@ def main():
             # Advisory file
             for key in adv_keys:
                 if advisory.has_key(key):
-                    advisory[key] = advisory[key].strip()
+                    advisory[key] = str(advisory[key]).strip()
                     advisory[key] = advisory[key].replace('\n', ' ')
                     advisory[key] = advisory[key].replace('\r', '')
                     advisory[key] = advisory[key].replace("'", r"\'")

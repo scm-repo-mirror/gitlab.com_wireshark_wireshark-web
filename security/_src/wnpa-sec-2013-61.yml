@@ -1,0 +1,42 @@
+file_date: November 1, 2013
+fixed_versions: 1.10.3, 1.8.11
+affected_versions: 1.10.0 to 1.10.2, 1.8.0 to 1.8.10
+
+name: IEEE 802.15.4 dissector crash
+
+#references: |
+#    <br/><a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=9139">Wireshark bug 9139</a>
+#    <!--
+#    <br/><a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=GENERIC-MAP-NOMATCH">GENERIC-MAP-NOMATCH</a>
+#    -->
+
+bug_ids: ['9139']
+
+cve_ids: ['2013-6336']
+
+body: | 
+    <p>
+    The IEEE 802.15.4 dissector could crash.
+    <!-- Fixed in trunk: r52036 -->
+    <!-- Fixed in trunk-1.10: r52954 -->
+    <!-- Fixed in trunk-1.8: r52956 -->
+    </p>
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
