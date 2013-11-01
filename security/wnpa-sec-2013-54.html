@@ -1,6 +1,6 @@
 {% extends 'layout.html' %}
 
-{# $Id: security-advisory-template.html 3648 2013-11-01 19:14:08Z gerald $
+{# $Id: security-advisory-template.html 3650 2013-11-01 19:42:40Z gerald $
 #}
 
 {%- set affected_versions = '1.10.0 to 1.10.1' -%}
@@ -66,7 +66,7 @@
       {% endif %}
       {% if cve_ids %}
 	{% for cve_id in cve_ids %}
-      <br/><a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-{{ cve_id }}">{{ cve_id }}</a>
+      <br/><a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-{{ cve_id }}">CVE-{{ cve_id }}</a>
 	{% endfor %}
       {% endif %}
     </p>

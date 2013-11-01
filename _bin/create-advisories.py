@@ -56,7 +56,7 @@ def prep_str(s):
     s = s.replace('\n', ' ')
     s = s.replace('\r', '')
     s = s.replace("'", r"\'")
-    return "'%s'" % s
+    return "'%s'" % (s)
 
 def main():
     security_path = os.path.join(os.path.dirname(__file__), '..', 'security')
@@ -103,7 +103,8 @@ def main():
             # Advisory file
             for key in str_keys:
                 if advisory.has_key(key):
-                    template_vars['variable_definitions'] += '{%- set ' + key + " = " + prep_str(advisory[key]) + " -%}\n"
+                    advisory[key] = prep_str(advisory[key])
+                    template_vars['variable_definitions'] += '{%- set ' + key + " = " + advisory[key] + " -%}\n"
             for key in list_keys:
                 if advisory.has_key(key):
                     jlist = '[ ' + ', '.join(map(prep_str, advisory[key])) + ' ]'
@@ -116,10 +117,10 @@ def main():
             # Advisory entry
             advisory_list_f.write('''\
       {
-        'document_id': '%(document_id)s',
-        'name': '%(name)s',
-        'file_date': '%(file_date)s',
-        'fixed_versions': '%(fixed_versions)s'
+        'document_id': %(document_id)s,
+        'name': %(name)s,
+        'file_date': %(file_date)s,
+        'fixed_versions': %(fixed_versions)s
       },
 ''' % advisory)
 
