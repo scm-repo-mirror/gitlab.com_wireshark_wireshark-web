@@ -24,11 +24,9 @@ from string import Template
 
 adv_re = re.compile(r'(wnpa-sec-([12][90]\d\d)-\d\d).yml')
 
-adv_keys = [
+str_keys = [
     'affected_versions',
 #    'body',
-    'bug_ids',
-    'cve_ids',
     'document_id',
     'end_version',
     'file_date',
@@ -39,6 +37,11 @@ adv_keys = [
     'start_version',
     ]
 
+list_keys = [
+    'bug_ids',
+    'cve_ids',
+]
+
 #
 # Functions
 #
@@ -48,6 +51,12 @@ def exit_err(msg=None):
     print >>sys.stderr, __doc__
     sys.exit(1)
 
+def prep_str(s):
+    s = s.strip()
+    s = s.replace('\n', ' ')
+    s = s.replace('\r', '')
+    s = s.replace("'", r"\'")
+    return "'%s'" % s
 
 def main():
     security_path = os.path.join(os.path.dirname(__file__), '..', 'security')
@@ -92,13 +101,13 @@ def main():
             advisory['filename'] = os.path.splitext(os.path.basename(yadv))[0] + '.html'
 
             # Advisory file
-            for key in adv_keys:
+            for key in str_keys:
                 if advisory.has_key(key):
-                    advisory[key] = str(advisory[key]).strip()
-                    advisory[key] = advisory[key].replace('\n', ' ')
-                    advisory[key] = advisory[key].replace('\r', '')
-                    advisory[key] = advisory[key].replace("'", r"\'")
-                    template_vars['variable_definitions'] += '{%- set ' + key + " = '" + advisory[key] + "' -%}\n"
+                    template_vars['variable_definitions'] += '{%- set ' + key + " = " + prep_str(advisory[key]) + " -%}\n"
+            for key in list_keys:
+                if advisory.has_key(key):
+                    jlist = '[ ' + ', '.join(map(prep_str, advisory[key])) + ' ]'
+                    template_vars['variable_definitions'] += '{%- set ' + key + " = " + jlist + " -%}\n"
             template_vars['body'] = advisory['body'].replace("'", r"\'")
             hadv_f = open(advisory['filename'], 'w')
             hadv_f.write(Template(tmpl_data).safe_substitute(template_vars))
