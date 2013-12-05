@@ -4,9 +4,9 @@
 
 //var dl_arrow = '<img src="/image/dlarrow.png">';
 var dl_arrow = '<i class="glyphicon glyphicon-download"></i>';
+var rand_weight = 0;
 
 function weighted_random_location() {
-  var rand_weight = 0;
   var cur_weight = 0;
 
   for (i = 0; i < locations.length; i++) {
@@ -332,7 +332,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
         acc_html += '  </div>\n';
         acc_in = acc_active = '';
     });
-    acc_html += '</div>\n';
+    acc_html += '</div><!-- rw ' + rand_weight + ' -->\n';
 
     $("#dl_box").html(acc_html);
 //    $("#stable-rel").collapse('show');
