@@ -93,7 +93,7 @@ function fill_mirrors(stable_ver, oldstable_ver, development_ver) {
     if (el) {
         for (i = 0; i < locations.length; i++) {
             mirrorContent += '<li><a href="' + locations[i]['url'] + '">' +
-                locations[i]['name'] + '</a></li>';
+                locations[i]['name'] + '</a></li><!-- ' + locations[i]['weight'] + ' -->';
 
         }
         el.innerHTML = mirrorContent;
