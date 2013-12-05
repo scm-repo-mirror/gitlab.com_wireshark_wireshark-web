@@ -26,12 +26,13 @@ function weighted_random_location() {
   return locations[i];
 }
 
+var wr_loc = weighted_random_location();
+
 function name_sort(a, b) {
     return ( a.name.toLowerCase() > b.name.toLowerCase() );
 }
 function fill_mirrors(stable_ver, oldstable_ver, development_ver) {
     var mirrorContent = '';
-    var wr_loc = weighted_random_location();
 
     if (locations.length < 1) {
         return;
@@ -124,9 +125,9 @@ function find_platform() {
   }
 };
 
-function rand_sort(a, b) {
-    return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
-}
+//function rand_sort(a, b) {
+//    return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
+//}
 
 function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
     // Download page menu tree
@@ -282,8 +283,8 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
       }
     };
 
-    locations.sort(rand_sort);
-    url_pfx = locations[0]['url'];
+    //locations.sort(rand_sort);
+    url_pfx = wr_loc['url'];
 
     var acc_html = '';
     var acc_in = ' in'
