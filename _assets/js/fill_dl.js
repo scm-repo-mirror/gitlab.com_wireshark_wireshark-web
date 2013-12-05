@@ -95,7 +95,7 @@ function fill_mirrors(stable_ver, oldstable_ver, development_ver) {
     if (el) {
         for (i = 0; i < locations.length; i++) {
             mirrorContent += '<li><a href="' + locations[i]['url'] + '">' +
-                locations[i]['name'] + '</a></li><!-- ' + locations[i]['weight'] + ' -->\n';
+                locations[i]['name'] + '</a></li>\n';
 
         }
         el.innerHTML = mirrorContent;
@@ -334,11 +334,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
         acc_html += '  </div>\n';
         acc_in = acc_active = '';
     });
-    acc_html += '</div><!--'
-      + ' t ' + total_weight
-      + ' r ' + rand_weight
-      + ' c ' + cur_weight
-      + ' -->\n';
+    acc_html += '</div>\n';
 
     $("#dl_box").html(acc_html);
 //    $("#stable-rel").collapse('show');
