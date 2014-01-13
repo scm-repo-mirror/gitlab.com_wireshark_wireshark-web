@@ -21,8 +21,14 @@ import urllib
 # Global variables
 #
 
-svn_url = 'http://anonsvn.wireshark.org/wireshark/'
-version = 'trunk'
+# svn_url = 'http://anonsvn.wireshark.org/wireshark/'
+# version = 'trunk'
+
+# https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=HEAD
+# https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=refs/heads/master
+# https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=refs/heads/master-1.10
+git_url_pfx = 'https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb='
+version = 'master'
 authors_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
 
 #
@@ -48,13 +54,13 @@ def try_url(url):
 if len(sys.argv) < 1:
     version = sys.argv[1]
 
-if version.startswith('trunk'):
-    authors = try_url(svn_url + 'trunk/AUTHORS')
-else:
-    authors = try_url(svn_url + 'releases/wireshark-' + sys.argv[1] + '/AUTHORS')
+if version.startswith('master'):
+    authors = try_url(git_url_pfx + version)
+#else:
+#    authors = try_url(svn_url + 'releases/wireshark-' + sys.argv[1] + '/AUTHORS')
 
 if len(authors) < 300:
-    authors = try_url(svn_url + 'trunk-' + sys.argv[1] + '/AUTHORS')
+    authors = try_url(git_url_pfx + 'master-' + sys.argv[1])
 
 if len(authors) < 300:
     print >>sys.stderr, '''\
@@ -63,7 +69,7 @@ Usage: %s <version>
 
 Where <version> is 'trunk' or a valid wireshark version under
 %s
-    ''' % (sys.argv[0], svn_url)
+    ''' % (sys.argv[0], git_url_pfx)
     sys.exit(1)
 
 authors.reverse()
