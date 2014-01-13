@@ -3,14 +3,17 @@
 '''\
 gen-js-oui - Generates a list of OUIs formatted as a JavaScript array.
 '''
+# $Id: get-authors.py 3632 2013-08-27 19:06:19Z gerald $
+
+#
+# Imports
+#
 
 import os.path
 import re
 import sys
 import urllib
 
-#sys.path.append('/web/staging.wireshark.org/wsweb/js/')
-sys.path.append('/home/gerald/bin')
 import jsmin
 
 manuf_js = os.path.join(os.path.dirname(__file__), '..', '_assets', 'js', 'manuf.js')
