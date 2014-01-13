@@ -4,6 +4,9 @@
 
 BINDIR=`dirname $0`
 ROOTDIR="$BINDIR/.."
+WSDEVDIR=~/Development/wireshark
+
+$WSDEVDIR/help/faq.py -b > $ROOTDIR/_templates/faq_contents.html
 
 $BINDIR/get-version-info.py || exit 1
 $BINDIR/get-authors.py || exit 1
