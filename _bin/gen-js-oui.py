@@ -13,7 +13,7 @@ import urllib
 sys.path.append('/home/gerald/bin')
 import jsmin
 
-manuf_js = os.path.join(os.path.dirname(__file__), '..', 'tools', 'manuf.js')
+manuf_js = os.path.join(os.path.dirname(__file__), '..', '_assets', 'js', 'manuf.js')
 
 re_l = []
 # xx:xx:xx    shortdesc
@@ -25,11 +25,11 @@ re_l.append( re.compile('([0-9a-f][0-9a-f]-[0-9a-f-]+)\s+(.*)', re.I) )
 # xx-xx-xx/xx longdesc
 re_l.append( re.compile('([0-9a-f][0-9a-f]-[0-9a-f-]+)/(\d+)\s+(.*)', re.I) )
 
-min_entries = 1000
-entry_count = 0
-
 def main():
+    min_entries = 1000
+    entry_count = 0
     content = 'var oui = new Array('
+
     try:
         mf = open('manuf')
         comma = ''
