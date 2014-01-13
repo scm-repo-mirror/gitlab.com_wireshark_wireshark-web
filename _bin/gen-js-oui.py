@@ -3,7 +3,7 @@
 '''\
 gen-js-oui - Generates a list of OUIs formatted as a JavaScript array.
 '''
-# $Id: get-authors.py 3632 2013-08-27 19:06:19Z gerald $
+# $Id$
 
 #
 # Imports
@@ -16,6 +16,7 @@ import urllib
 
 import jsmin
 
+manuf_url = 'https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=manuf;hb=refs/heads/master'
 manuf_js = os.path.join(os.path.dirname(__file__), '..', '_assets', 'js', 'manuf.js')
 
 re_l = []
@@ -34,7 +35,8 @@ def main():
     content = 'var oui = new Array('
 
     try:
-        mf = open('manuf')
+        print('Fetching manuf.')
+        mf = urllib.urlopen(manuf_url)
         comma = ''
         for line in mf:
             entry = {'comma': comma}
@@ -72,6 +74,7 @@ def main():
         return 1
     
     content += '\n);'
+    print('%d entries. Minifying.' % entry_count)
     mincontent = jsmin.jsmin(content)
 
     try:
