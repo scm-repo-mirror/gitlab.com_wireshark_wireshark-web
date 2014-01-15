@@ -14,6 +14,15 @@
     <div class="ws-well">
       <div class="ws-well-heading">Get Involved With Wireshark</div>
 
+  <div class="panel panel-warning">
+    <p>We are migrating from Subversion to Git</p>
+    <p>
+      The information on this page is in flux. We are doing our
+      best to keep it up to date but some of it may be old or incorrect.
+    </p>
+    <p>Please check back periodically for updates.</p>
+  </div>
+
   <h1>Get the Code</h1>
 
   <h2>Using your Browser</h2>
@@ -31,6 +40,28 @@
   {{ link.self_link('http://anonsvn.wireshark.org/wireshark') }}.
   </p>
   #}
+
+  <h2>Using Git</h2>
+
+  <p>
+  Wireshark's code repository and review system can be found at
+  {{ link.self_link('https://code.wireshark.org/review') }}.
+  </p>
+
+  <p>
+  To clone the repository run
+  </p>
+
+  <pre class="term">
+  git clone https://code.wireshark.org/review/wireshark
+  </pre>
+
+  <p>
+  To contribute changes back to Wireshark you must create an account
+  on the <a href="https://code.wireshark.org/review/">code review
+  site</a> and <a href="https://code.wireshark.org/review/Documentation/user-upload.html">upload
+  a change</a>.
+  </p>
 
   <h2>Using Subversion (Currently recommended, soon to be deprecated)</h2>
 
@@ -68,25 +99,6 @@
   unless you want to spend the day downloading every file from every branch
   and release.
   </p>
-
-  <h2>Using Git</h2>
-
-  <p>
-    <i>Note: We will migrate to Git+Gerrit soon. The Git repository will be read-only until then.</i>
-  </p>
-
-  <p>
-  Wireshark's code repository and review system can be found at.
-  {{ link.self_link('https://code.wireshark.org/review') }}.
-  </p>
-
-  <p>
-  To clone the repository run
-  </p>
-
-  <pre class="term">
-  git clone https://code.wireshark.org/review/wireshark
-  </pre>
 
   <h2>Work From A Source Package</h2>
 
