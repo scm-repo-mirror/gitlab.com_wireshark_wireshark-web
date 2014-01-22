@@ -135,17 +135,17 @@
   <h1>Send Us Your Code</h1>
 
   <p>
-  If you have changes you want included in Wireshark, please attach
-  it to a {{ link.href('https://bugs.wireshark.org/', 'bug report') }}
-  and mark it for review.
+  If you have changes you want included in Wireshark, please
+  {{ link.href('https://code.wireshark.org/review/Documentation/user-upload.html#push_create', 'create a change') }}
+  on the {{ link.href('https://code.wireshark.org/review', 'code review site') }}.
   </p>
 
   <p>
-  The easiest way to create a patch is to use "svn diff", e.g.
+  The easiest way to create a change is to push to a magical <code>refs/for</code> branch, e.g.
   </p>
 
   <pre class="term">
-  svn diff &gt; my-new-protocol.patch
+  git push origin HEAD:refs/for/master/my-awesome-new-feature
   </pre>
 
   <p>
