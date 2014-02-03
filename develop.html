@@ -14,13 +14,13 @@
     <div class="ws-well">
       <div class="ws-well-heading">Get Involved With Wireshark</div>
 
-  <div class="alert alert-warning">
-    <p><strong>We are migrating from Subversion to Git</strong></p>
+  <div class="alert alert-info">
+    <p><strong>We migrated from Subversion to Git</strong></p>
     <p>
-      The information on this page is in flux. We are doing our
-      best to keep it up to date but some of it may be old or incorrect.
+      We're in the process of cleaning up our developer documentation,
+      but if you run into erroneous or outdated information please
+      <a href="https://bugs.wireshark.org/">let us know.</a>
     </p>
-    <p>Please check back periodically for updates.</p>
   </div>
 
   <h1>Get the Code</h1>
@@ -32,14 +32,6 @@
   revisions and changes at
   {{ link.self_link('https://code.wireshark.org/review/gitweb?p=wireshark.git;a=tree') }}.
   </p>
-
-  {#
-  <p>
-  You can also browse the latest version of the source code
-  repository at
-  {{ link.self_link('http://anonsvn.wireshark.org/wireshark') }}.
-  </p>
-  #}
 
   <h2>Using Git</h2>
 
@@ -63,6 +55,7 @@
   a change</a>.
   </p>
 
+  {#
   <h2>Using Subversion (Currently recommended, soon to be deprecated)</h2>
 
   <p>
@@ -99,11 +92,12 @@
   unless you want to spend the day downloading every file from every branch
   and release.
   </p>
+  #}
 
   <h2>Work From A Source Package</h2>
 
   <p>
-  If you cannot use Subversion you can download the source code for
+  If you cannot use Git you can download the source code for
   {{ link.href('/download/src/', 'each official release') }} and for
   {{ link.href('/download/automated/src/', 'recent development commits') }}.
   </p>
@@ -124,9 +118,9 @@
 
   <ul class="item-list">
 
-    <li>{{ link.href('http://buildbot.wireshark.org/trunk/waterfall', '1.11 (development) trunk') }}
-    <li>{{ link.href('http://buildbot.wireshark.org/trunk-1.10/waterfall', '1.10 (stable) trunk') }}
-    <li>{{ link.href('http://buildbot.wireshark.org/trunk-1.8/waterfall', '1.8 (old stable) trunk') }}
+    <li>{{ link.href('http://buildbot.wireshark.org/trunk/waterfall', '1.11 (development) branch') }}
+    <li>{{ link.href('http://buildbot.wireshark.org/trunk-1.10/waterfall', '1.10 (stable) branch') }}
+    <li>{{ link.href('http://buildbot.wireshark.org/trunk-1.8/waterfall', '1.8 (old stable) branch') }}
 {#    <li>{{ link.href('http://buildbot.wireshark.org/trunk-1.6/', '1.6 (old stable) trunk') }} #}
 {#    <li>{{ link.href('http://buildbot.wireshark.org/trunk-1.4/', '1.4 (legacy) trunk') }} #}
 
