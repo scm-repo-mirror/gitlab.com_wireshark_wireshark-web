@@ -27,7 +27,7 @@ import urllib
 # https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=HEAD
 # https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=refs/heads/master
 # https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=refs/heads/master-1.10
-git_url_pfx = 'https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb='
+git_url_pfx = 'https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS'
 version = 'master'
 authors_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
 

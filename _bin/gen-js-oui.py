@@ -16,7 +16,7 @@ import urllib
 
 import jsmin
 
-manuf_url = 'https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=manuf;hb=refs/heads/master'
+manuf_url = 'https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=manuf'
 manuf_js = os.path.join(os.path.dirname(__file__), '..', '_assets', 'js', 'manuf.js')
 
 re_l = []

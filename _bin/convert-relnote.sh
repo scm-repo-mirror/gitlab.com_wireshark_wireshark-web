@@ -16,7 +16,7 @@ if [ ! -s $RELNOTE ] ; then
 fi
 
 VERSION=`\
-    xmllint --html --xpath '/html/head/title' $RELNOTE | \
+    xmllint --html --format --xpath '/html/head/title' $RELNOTE | \
     head -1 | \
     sed -e 's:^.*<title>Wireshark ::' | \
     sed -e 's: Release Notes</title>.*$::' \
