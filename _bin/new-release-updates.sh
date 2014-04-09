@@ -11,6 +11,7 @@ $WSDEVDIR/help/faq.py -b > $ROOTDIR/_templates/faq_contents.html
 $BINDIR/get-version-info.py || exit 1
 $BINDIR/get-authors.py || exit 1
 $BINDIR/gen-js-oui.py || exit 1
+$BINDIR/get-blog-entries.py > $ROOTDIR/_templates/blog-entries.html
 
 $BINDIR/create-advisories.py || exit 1
 svn add $ROOTDIR/security/wnpa-sec-[0-9][0-9][0-9][0-9]-[0-9][0-9]*.html 2> /dev/null
