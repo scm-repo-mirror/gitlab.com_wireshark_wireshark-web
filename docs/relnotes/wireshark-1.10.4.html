@@ -10,18 +10,67 @@
   <div class="col col-lg-8">
 
 <div xml:lang="en" class="article" title="Wireshark 1.10.4 Release Notes" lang="en"><div class="titlepage"><div><div><h2 class="title"><a id="idp9807024"></a>Wireshark 1.10.4 Release Notes</h2></div></div><hr></div><div class="toc"><p><strong>Table of Contents</strong></p><dl><dt><span class="section"><a href="#_what_is_wireshark">1. What is Wireshark?</a></span></dt><dt><span class="section"><a href="#_what_8217_s_new">2. What’s New</a></span></dt><dd><dl><dt><span class="section"><a href="#_bug_fixes">2.1. Bug Fixes</a></span></dt><dt><span class="section"><a href="#_new_and_updated_features">2.2. New and Updated Features</a></span></dt><dt><span class="section"><a href="#_new_protocol_support">2.3. New Protocol Support</a></span></dt><dt><span class="section"><a href="#_updated_protocol_support">2.4. Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#_new_and_updated_capture_file_support">2.5. New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#_getting_wireshark">3. Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#_vendor_supplied_packages">3.1. Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#_file_locations">4. File Locations</a></span></dt><dt><span class="section"><a href="#_known_problems">5. Known Problems</a></span></dt><dt><span class="section"><a href="#_getting_help">6. Getting Help</a></span></dt><dt><span class="section"><a href="#_frequently_asked_questions">7. Frequently Asked Questions</a></span></dt></dl></div><div class="section" title="1. What is Wireshark?"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="_what_is_wireshark"></a>1. What is Wireshark?</h2></div></div></div><p>Wireshark is the world’s most popular network protocol analyzer. It is
-used for troubleshooting, analysis, development and education.</p></div><div class="section" title="2. What’s New"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="_what_8217_s_new"></a>2. What’s New</h2></div></div></div><div class="section" title="2.1. Bug Fixes"><div class="titlepage"><div><div><h3 class="title"><a id="_bug_fixes"></a>2.1. Bug Fixes</h3></div></div></div><p>The following vulnerabilities have been fixed.</p><div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem"><p class="simpara">
-<a class="ulink" href="https://www.wireshark.org/security/wnpa-sec-2013-66.html">wnpa-sec-2013-66</a>
-</p><p class="simpara">The SIP dissector could go into an infinite loop. Discovered by Alain Botti.
+used for troubleshooting, analysis, development and education.</p></div><div class="section" title="2. What’s New"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="_what_8217_s_new"></a>2. What’s New</h2></div></div></div><div class="section" title="2.1. Bug Fixes"><div class="titlepage"><div><div><h3 class="title"><a id="_bug_fixes"></a>2.1. Bug Fixes</h3></div></div></div><p>The following vulnerabilities have been fixed.</p>
 
 
-(<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=9388">Bug 9388</a>)</p><p class="simpara">Versions affected: 1.10.0 to 1.10.3, 1.8.0 to 1.8.11</p><p class="simpara"><a class="ulink" href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-7112">CVE-2013-7112</a></p></li><li class="listitem"><p class="simpara">
-<a class="ulink" href="https://www.wireshark.org/security/wnpa-sec-2013-67.html">wnpa-sec-2013-67</a>
-</p><p class="simpara">The BSSGP dissector could crash. Discovered by Laurent Butti.
+<div class="itemizedlist">
+  <ul class="itemizedlist" type="disc">
+    <li class="listitem">
+      <p class="simpara"><a class="ulink" href=
+      "https://www.wireshark.org/security/wnpa-sec-2013-66.html">wnpa-sec-2013-66</a></p>
 
-(<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=9488">Bug 9488</a>)</p><p class="simpara">Versions affected: 1.10.0 to 1.10.3</p><p class="simpara"><a class="ulink" href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-7113">CVE-2013-7113</a></p></li><li class="listitem"><p class="simpara">
-<a class="ulink" href="https://www.wireshark.org/security/wnpa-sec-2013-68.html">wnpa-sec-2013-68</a>
-</p><p class="simpara">The NTLMSSP v2 dissector could crash. Discovered by Garming Sam.</p><p class="simpara">Versions affected: 1.10.0 to 1.10.3, 1.8.0 to 1.8.11</p><p class="simpara"><a class="ulink" href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-7114">CVE-2013-7114</a></p></li></ul></div><p>The following bugs have been fixed:</p><div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem">
+      <p class="simpara">The SIP dissector could go into an infinite loop. Discovered
+      by Alain Botti. (<a class="ulink" href=
+      "https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=9388">Bug 9388</a>)</p>
+
+      <p class="simpara">Versions affected: 1.10.0 to 1.10.3, 1.8.0 to 1.8.11</p>
+
+      <p class="simpara"><a class="ulink" href=
+      "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-7112">CVE-2013-7112</a></p>
+    </li>
+
+    <li class="listitem">
+      <p class="simpara"><a class="ulink" href=
+      "https://www.wireshark.org/security/wnpa-sec-2013-67.html">wnpa-sec-2013-67</a></p>
+
+      <p class="simpara">The BSSGP dissector could crash. Discovered by Laurent Butti.
+      (<a class="ulink" href=
+      "https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=9488">Bug 9488</a>)</p>
+
+      <p class="simpara">Versions affected: 1.10.0 to 1.10.3</p>
+
+      <p class="simpara"><a class="ulink" href=
+      "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-7113">CVE-2013-7113</a></p>
+    </li>
+
+    <li class="listitem">
+      <p class="simpara"><a class="ulink" href=
+      "https://www.wireshark.org/security/wnpa-sec-2013-68.html">wnpa-sec-2013-68</a></p>
+
+      <p class="simpara">The NTLMSSP v2 dissector could crash. Discovered by Garming
+      Sam.</p>
+
+      <p class="simpara">Versions affected: 1.10.0 to 1.10.3, 1.8.0 to 1.8.11</p>
+
+      <p class="simpara"><a class="ulink" href=
+      "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-7114">CVE-2013-7114</a></p>
+    </li>
+
+    <li class="listitem">
+      <p class="simpara"><a class="ulink" href=
+      "https://www.wireshark.org/security/wnpa-sec-2014-05.html">wnpa-sec-2014-05</a></p>
+
+      <p class="simpara">The libpcap file parser could crash. Discovered by Jeremy Brown.</p>
+
+      <p class="simpara">Versions affected: 1.10.0 to 1.10.3</p>
+
+      <p class="simpara"><a class="ulink" href=
+      "http://technet.microsoft.com/en-US/dn613815">MSVR 449</a></p>
+    </li>
+  </ul>
+</div>
+
+<p>The following bugs have been fixed:</p><div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem">
 "On-the-wire" packet lengths are limited to 65535 bytes. (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8808">Bug 8808</a>, <a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=9390">bug 9390</a>)
 </li><li class="listitem">
 Tx MCS set is not interpreted properly in WLAN beacon frame. (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8894">Bug 8894</a>)
