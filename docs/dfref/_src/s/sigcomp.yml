@@ -3,134 +3,134 @@ field_count: 61
 protocol_description: Signaling Compression
 protocol_fields:
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Output_start[memory
-    address]', field_name: sigcomp.addr.output.start, field_versions: 1.0.0 to 1.10.6}
+    address]', field_name: sigcomp.addr.output.start, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Code length, field_name: sigcomp.code.len,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Compression ratio (%),
-  field_name: sigcomp.compression-ratio, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.compression-ratio, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Destination, field_name: sigcomp.destination,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Partial state id length,
-  field_name: sigcomp.length, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.length, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Memory size, field_name: sigcomp.memory_size,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Minimum access length',
-  field_name: sigcomp.min.acc.len, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.min.acc.len, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Cycles Per Bit, field_name: sigcomp.nack.cycles_per_bit,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: OPCODE of failed instruction,
-  field_name: sigcomp.nack.failed_op_code, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.nack.failed_op_code, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: PC of failed instruction,
-  field_name: sigcomp.nack.pc, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.nack.pc, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Reason Code, field_name: sigcomp.nack.reason,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: Sequence of bytes, field_descr: SHA-1 Hash of failed message,
-  field_name: sigcomp.nack.sha1, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.nack.sha1, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: Sequence of bytes, field_descr: State ID (6 - 20 bytes), field_name: sigcomp.nack.state_id,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: NACK Version, field_name: sigcomp.nack.ver,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Output_length', field_name: sigcomp.output.length,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Output_length[memory
-    address]', field_name: sigcomp.output.length.addr, field_versions: 1.0.0 to 1.10.6}
+    address]', field_name: sigcomp.output.length.addr, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Output_start', field_name: sigcomp.output.start,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: Character string, field_descr: Partial state identifier, field_name: sigcomp.partial.state.identifier,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Remaining SigComp message
-    bytes, field_name: sigcomp.remaining-bytes, field_versions: 1.0.0 to 1.10.6}
+    bytes, field_name: sigcomp.remaining-bytes, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Requested feedback
-    location', field_name: sigcomp.req.feedback.loc, field_versions: 1.0.0 to 1.10.6}
+    location', field_name: sigcomp.req.feedback.loc, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Returned parameters
-    location', field_name: sigcomp.ret.param.loc, field_versions: 1.0.0 to 1.10.6}
+    location', field_name: sigcomp.ret.param.loc, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: Sequence of bytes, field_descr: Returned_feedback item, field_name: sigcomp.returned.feedback.item,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Returned feedback item
     length, field_name: sigcomp.returned.feedback.item.len, field_versions: 1.0.0
-    to 1.10.6}
+    to 1.10.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: T bit, field_name: sigcomp.t.bit,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Destination[memory
     address]', field_name: sigcomp.udvm.addr.destination, field_versions: 1.0.0 to
-    1.10.6}
+    1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%j[memory address]',
-  field_name: sigcomp.udvm.addr.j, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.udvm.addr.j, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Length[memory address]',
-  field_name: sigcomp.udvm.addr.length, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.udvm.addr.length, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Offset[memory address]',
-  field_name: sigcomp.udvm.addr.offset, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.udvm.addr.offset, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '@Address(mem_add_of_inst
     + D) mod 2^16)', field_name: sigcomp.udvm.at.address, field_versions: 1.0.0 to
-    1.10.6}
+    1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Bits', field_name: sigcomp.udvm.bits,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: Label, field_descr: Uploaded UDVM bytecode, field_name: sigcomp.udvm.byte-code,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Destination', field_name: sigcomp.udvm.destination,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: Label, field_descr: UDVM execution trace, field_name: sigcomp.udvm.execution-trace,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: UDVM instruction code,
-  field_name: sigcomp.udvm.instr, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.udvm.instr, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%j', field_name: sigcomp.udvm.j,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Length', field_name: sigcomp.udvm.length,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: UDVM bytecode, field_name: sigcomp.udvm.lit.bytecode,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '#n', field_name: sigcomp.udvm.literal-num,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Lower bound', field_name: sigcomp.udvm.lower.bound,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: UDVM bytecode, field_name: sigcomp.udvm.multyt.bytecode,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Offset', field_name: sigcomp.udvm.offset,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: UDVM operand, field_name: sigcomp.udvm.operand,
-  field_versions: 1.0.0 to 1.8.13}
+  field_versions: 1.0.0 to 1.8.14}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '$Operand 1[memory address]',
-  field_name: sigcomp.udvm.operand.1, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.udvm.operand.1, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Operand 2', field_name: sigcomp.udvm.operand.2,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Operand 2[memory address]',
-  field_name: sigcomp.udvm.operand.2.addr, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.udvm.operand.2.addr, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Partial identifier
     length', field_name: sigcomp.udvm.partial.identifier.length, field_versions: 1.0.0
-    to 1.10.6}
+    to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Partial identifier
     start', field_name: sigcomp.udvm.partial.identifier.start, field_versions: 1.0.0
-    to 1.10.6}
+    to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Position', field_name: sigcomp.udvm.position,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: UDVM bytecode, field_name: sigcomp.udvm.ref.bytecode,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '$Destination[memory
     address]', field_name: sigcomp.udvm.ref.destination, field_versions: 1.0.0 to
-    1.10.6}
+    1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%State address', field_name: sigcomp.udvm.start.address,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%State address[memory
     address]', field_name: sigcomp.udvm.start.address.addr, field_versions: 1.0.0
-    to 1.10.6}
+    to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%State instruction',
-  field_name: sigcomp.udvm.start.instr, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.udvm.start.instr, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Start value', field_name: sigcomp.udvm.start.value,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%State begin', field_name: sigcomp.udvm.state.begin,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%State length', field_name: sigcomp.udvm.state.length,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%State length[memory
     address]', field_name: sigcomp.udvm.state.length.addr, field_versions: 1.0.0 to
-    1.10.6}
+    1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%State retention priority',
-  field_name: sigcomp.udvm.state.ret.pri, field_versions: 1.0.0 to 1.10.6}
+  field_name: sigcomp.udvm.state.ret.pri, field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Uncompressed', field_name: sigcomp.udvm.uncompressed,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Upper bound', field_name: sigcomp.udvm.upper.bound,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%Value', field_name: sigcomp.udvm.value,
-  field_versions: 1.0.0 to 1.10.6}
+  field_versions: 1.0.0 to 1.10.7}
 protocol_name: sigcomp
-protocol_versions: 1.0.0 to 1.10.6
+protocol_versions: 1.0.0 to 1.10.7
