@@ -1,0 +1,41 @@
+file_date: April 22, 2014
+fixed_versions: 1.10.7
+affected_versions: 1.10.0 to 1.10.6
+
+name: RTP dissector crash
+
+#references: |
+#    <br/><a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=X">Wireshark bug X</a>
+#    <!--
+#    <br/><a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=GENERIC-MAP-NOMATCH">GENERIC-MAP-NOMATCH</a>
+#    -->
+
+bug_ids: ['9885']
+
+cve_ids: ['2014-2907']
+
+body: | 
+    <p>
+    The RTP dissector could crash.
+    <!-- Fixed in master: g30ba425 -->
+    <!-- Fixed in master-1.10: g1559f77f -->
+    </p>
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
