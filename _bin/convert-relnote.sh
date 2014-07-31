@@ -56,6 +56,7 @@ FIN
 
 xmllint \
     --html \
+    --format \
     --xpath '/html/body/div[@class="article"]' \
     $WSDIR/$RELNOTE \
     | sed -e 's/ *target="_top"//g' \

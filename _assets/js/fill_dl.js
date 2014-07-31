@@ -150,10 +150,10 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
             'name': 'Windows Installer (32-bit)',
             'url': '/win32/Wireshark-win32-' + stable_ver + '.exe'
           },
-          'win32u3p': {
-            'name': 'Windows U3 (32-bit)',
-            'url': '/win32/Wireshark-' + stable_ver + '.u3p'
-          },
+          //'win32u3p': {
+          //  'name': 'Windows U3 (32-bit)',
+          //  'url': '/win32/Wireshark-' + stable_ver + '.u3p'
+          //},
           'win32papps': {
             'name': 'Windows PortableApps (32-bit)',
             'url': '/win32/WiresharkPortable-' + stable_ver + '.paf.exe'
@@ -208,10 +208,10 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
             'name': 'OS X 10.5 and later Intel 32-bit .dmg',
             'url': '/osx/Wireshark ' + oldstable_ver + ' Intel 32.dmg'
           },
-          'macppc': {
-            'name': 'OS X 10.5 and later PPC 32-bit .dmg',
-            'url': '/osx/Wireshark ' + oldstable_ver + ' PPC 32.dmg'
-          },
+          //'macppc': {
+          //  'name': 'OS X 10.5 and later PPC 32-bit .dmg',
+          //  'url': '/osx/Wireshark ' + oldstable_ver + ' PPC 32.dmg'
+          //},
 
           'source': {
             'name': 'Source Code',

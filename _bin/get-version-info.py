@@ -21,8 +21,8 @@ from email.utils import parsedate_tz, mktime_tz
 
 url_pfx = 'http://www.wireshark.org/download/'
 version_info = {
-    'stable':      '1.10.8',
-    'oldstable':   '1.8.15',
+    'stable':      '1.12.0',
+    'oldstable':   '1.10.9',
     'development': '1.12.0rc3',
     'generator':   os.path.basename(__file__)
 }
@@ -153,10 +153,6 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
     </tr>
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/win32/Wireshark-{{ stable }}.u3p">Windows U3</a></td>
-    </tr>
-    <tr>
-      <td class="dl_arrow"> </td>
 
       <td><a class="dl_link" href="/download/win32/WiresharkPortable-{{ stable }}.paf.exe">Windows PortableApps</a></td>
     </tr>
@@ -168,10 +164,6 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
     <tr>
       <td class="dl_arrow"> </td>
       <td><a class="dl_link" href="/download/osx/Wireshark {{ stable }} Intel 32.dmg">OS X 10.5 and later Intel 32-bit .dmg</a></td>
-    </tr>
-    <tr>
-      <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/osx/Wireshark {{ stable }} PPC 32.dmg">OS X 10.5 and later PPC 32-bit .dmg</a></td>
     </tr>
 
     <tr>
@@ -211,10 +203,6 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
       <td class="dl_arrow"> </td>
       <td><a class="dl_link" href="/download/osx/Wireshark {{ oldstable }} Intel 32.dmg">OS X 10.5 and later Intel 32-bit .dmg</a></td>
     </tr>
-    <tr>
-      <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/osx/Wireshark {{ oldstable }} PPC 32.dmg">OS X 10.5 and later PPC 32-bit .dmg</a></td>
-    </tr>
 
     <tr>
       <td class="dl_arrow"> </td>
@@ -236,10 +224,6 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
     </tr>
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/win32/Wireshark-{{ development }}.u3p">Windows U3</a></td>
-    </tr>
-    <tr>
-      <td class="dl_arrow"> </td>
       <td><a class="dl_link" href="/download/win32/WiresharkPortable-{{ development }}.paf.exe">Windows PortableApps</a></td>
     </tr>
 
@@ -250,10 +234,6 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
     <tr>
       <td class="dl_arrow"> </td>
       <td><a class="dl_link" href="/download/osx/Wireshark {{ development }} Intel 32.dmg">OS X 10.5 and later Intel 32-bit .dmg</a></td>
-    </tr>
-    <tr>
-      <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/osx/Wireshark {{ development }} PPC 32.dmg">OS X 10.5 and later PPC 32-bit .dmg</a></td>
     </tr>
 
     <tr>
