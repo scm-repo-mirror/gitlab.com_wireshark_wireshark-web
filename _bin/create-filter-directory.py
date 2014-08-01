@@ -112,6 +112,7 @@ def data_type_descr(dtype):
     '''
     Given a data type, return its name
     '''
+    # tshark -G ftypes
     data_types = {
         'FT_ABSOLUTE_TIME':	'Date and time',
         'FT_AX25':	'AX.25 address',
@@ -136,8 +137,11 @@ def data_type_descr(dtype):
         'FT_PCRE':	'Compiled Perl-Compatible Regular Expression (GRegex) object',
         'FT_PROTOCOL':	'Protocol',
         'FT_RELATIVE_TIME':	'Time offset',
+        'FT_REL_OID':	'ASN.1 relative object identifier',
         'FT_STRING':	'Character string',
         'FT_STRINGZ':	'Character string',
+        'FT_STRINGZPAD':	'Character string',
+        'FT_SYSTEM_ID':	'OSI System-ID',
         'FT_UINT16':	'Unsigned integer, 2 bytes',
         'FT_UINT24':	'Unsigned integer, 3 bytes',
         'FT_UINT32':	'Unsigned integer, 4 bytes',
@@ -146,11 +150,14 @@ def data_type_descr(dtype):
         'FT_UINT_BYTES':	'Sequence of bytes',
         'FT_UINT_STRING':	'Character string',
         'FT_VINES':	'VINES address',
-        # 1.[02]
-        'GUID':	'Globally Unique Identifier',
-        'OID':	'ASN.1 object identifier',
-        # 1.[246]
+
+        # 1.[02] only
+        'GUID': 'Globally Unique Identifier',
+        'OID':  'ASN.1 object identifier',
+
+        # 1.[246] only
         'FT_EBCDIC':    'EBCDIC character string',
+
     }
     if data_types.has_key(dtype):
         return data_types[dtype]
