@@ -21,9 +21,6 @@ import urllib
 # Global variables
 #
 
-# svn_url = 'http://anonsvn.wireshark.org/wireshark/'
-# version = 'trunk'
-
 # https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=HEAD
 # https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=refs/heads/master
 # https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=refs/heads/master-1.10

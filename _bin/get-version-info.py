@@ -19,10 +19,10 @@ from email.utils import parsedate_tz, mktime_tz
 # Global variables
 #
 
-url_pfx = 'http://www.wireshark.org/download/'
+url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
-    'stable':      '1.12.0',
-    'oldstable':   '1.10.9',
+    'stable':      '1.12.1',
+    'oldstable':   '1.10.10',
     'development': '1.12.0rc3',
     'generator':   os.path.basename(__file__)
 }
