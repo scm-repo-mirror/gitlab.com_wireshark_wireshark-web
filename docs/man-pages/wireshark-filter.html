@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>wireshark-filter - The Wireshark Network Analyzer 1.10.0</title>
+<title>wireshark-filter - The Wireshark Network Analyzer 1.12.2</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <link rev="made" href="mailto:_mdnsresponder@b1026.apple.com" />
@@ -73,7 +73,7 @@ fields, and check the existence of specified fields or protocols.</p>
 packet list colorization (the latter is only available to <strong>Wireshark</strong>). This
 manual page describes their syntax. A comprehensive reference of filter fields
 can be found within Wireshark and in the display filter reference at
-<a href="http://www.wireshark.org/docs/dfref/">http://www.wireshark.org/docs/dfref/</a>.</p>
+<a href="https://www.wireshark.org/docs/dfref/">https://www.wireshark.org/docs/dfref/</a>.</p>
 <p>
 </p>
 <hr />
@@ -91,7 +91,7 @@ operator.</p>
 </p>
 <h2><a name="comparison_operators">Comparison operators</a></h2>
 <p>Fields can also be compared against values.  The comparison operators
-can be expressed either through English-like abbreviations or through 
+can be expressed either through English-like abbreviations or through
 C-like symbols:</p>
 <pre>
     eq, ==    Equal
@@ -113,7 +113,7 @@ characters, expressed as a string (quoted or unquoted), or bytes,
 expressed as a byte array.  For example, to search for a given HTTP
 URL in a capture, the following filter can be used:</p>
 <pre>
-    http contains &quot;<a href="http://www.wireshark.org&quot">http://www.wireshark.org&quot</a>;</pre>
+    http contains &quot;https://www.wireshark.org&quot;</pre>
 <p>The &quot;contains&quot; operator cannot be used on atomic fields,
 such as numbers or IP addresses.</p>
 <p>The &quot;matches&quot; operator allows a filter to apply to a specified
@@ -165,7 +165,7 @@ comparisons. For example:</p>
     Signed integer, 1, 2, 3, 4, or 8 bytes
     Time offset
     Unsigned integer, 1, 2, 3, 4, or 8 bytes</pre>
-<p>An integer may be expressed in decimal, octal, or hexadecimal notation. 
+<p>An integer may be expressed in decimal, octal, or hexadecimal notation.
 The following three display filters are equivalent:</p>
 <pre>
     frame.pkt_len &gt; 10
@@ -237,7 +237,7 @@ double quotes.</p>
 </p>
 <h2><a name="the_slice_operator">The slice operator</a></h2>
 <p>You can take a slice of a field if the field is a text string or a
-byte array. 
+byte array.
 For example, you can filter on
 the vendor portion of an ethernet address (the first three bytes) like
 this:</p>
@@ -269,7 +269,7 @@ Here's how to check the last four bytes of a frame:</p>
 <p>or</p>
 <pre>
     frame[-4:] == 0.1.2.3</pre>
-<p>A slice is alwasy compared against either a string or a byte sequence.
+<p>A slice is always compared against either a string or a byte sequence.
 As a special case, when the slice is only 1 byte wide, you can compare
 it against a hex integer that 0xff or less (which means it fits inside
 one byte). This is not allowed for byte sequences greater than one byte,
@@ -321,7 +321,7 @@ have the same number of bytes as the slice itself, as in:</p>
 <p>
 </p>
 <h2><a name="logical_expressions">Logical expressions</a></h2>
-<p>Tests can be combined using logical expressions. 
+<p>Tests can be combined using logical expressions.
 These too are expressible in C-like syntax or with English-like
 abbreviations:</p>
 <pre>
@@ -389,31 +389,27 @@ multiply occurring fields was discussed.</p>
 <h1><a name="filter_field_reference">FILTER FIELD REFERENCE</a></h1>
 <p>The entire list of display filters is too large to list here. You can
 can find references and examples at the following locations:</p>
-<dl>
-<dt>
-<dd>
-<p>The online Display Filter Reference: <a href="http://www.wireshark.org/docs/dfref/">http://www.wireshark.org/docs/dfref/</a></p>
-</dd>
-<dt>
-<dd>
+<ul>
+<li>
+<p>The online Display Filter Reference: <a href="https://www.wireshark.org/docs/dfref/">https://www.wireshark.org/docs/dfref/</a></p>
+</li>
+<li>
 <p><em>Help:Supported Protocols</em> in Wireshark</p>
-</dd>
-<dt>
-<dd>
+</li>
+<li>
 <p><code>tshark -G fields</code> on the command line</p>
-</dd>
-<dt>
-<dd>
+</li>
+<li>
 <p>The Wireshark wiki: <a href="http://wiki.wireshark.org/DisplayFilters">http://wiki.wireshark.org/DisplayFilters</a></p>
-</dd>
-</dl>
+</li>
+</ul>
 <p>
 </p>
 <hr />
 <h1><a name="notes">NOTES</a></h1>
 <p>The <strong>wireshark-filters</strong> manpage is part of the <strong>Wireshark</strong> distribution.
 The latest version of <strong>Wireshark</strong> can be found at
-<a href="http://www.wireshark.org">http://www.wireshark.org</a>.</p>
+<a href="https://www.wireshark.org">https://www.wireshark.org</a>.</p>
 <p>Regular expressions in the &quot;matches&quot; operator are provided by GRegex in GLib.
 See <a href="http://developer.gnome.org/glib/2.32/glib-regex-syntax.html/">http://developer.gnome.org/glib/2.32/glib-regex-syntax.html/</a> or <a href="http://www.pcre.org/">http://www.pcre.org/</a> for more information.</p>
 <p>This manpage does not describe the capture filter syntax, which is

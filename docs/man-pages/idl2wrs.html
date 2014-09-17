@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>idl2wrs - The Wireshark Network Analyzer 1.10.0</title>
+<title>idl2wrs - The Wireshark Network Analyzer 1.12.2</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <link rev="made" href="mailto:_mdnsresponder@b1026.apple.com" />
@@ -43,19 +43,27 @@
 </p>
 <hr />
 <h1><a name="synopsis">SYNOPSIS</a></h1>
-<p><strong>idl2wrs</strong> filename</p>
+<p><strong>idl2wrs</strong> &lt;filename&gt;</p>
 <p>
 </p>
 <hr />
 <h1><a name="description">DESCRIPTION</a></h1>
-<p><strong>idl2wrs</strong> is a program that takes a user specified <strong>CORBA IDL</strong> 
+<p><strong>idl2wrs</strong> is a program that takes a user specified <strong>CORBA IDL</strong>
 file and generates <strong>&quot;C&quot;</strong> source code for a <strong>Wireshark</strong> &quot;plugin&quot;.</p>
 <p>This resulting file can be compiled as a <strong>Wireshark</strong> plugin, and
 used to monitor <strong>GIOP/IIOP</strong> traffic that is using this IDL.</p>
-<p><strong>idl2wrs</strong> is actually a shell script wrapper for two <strong>Python</strong> programs.</p>
-<p>These programs are:</p>
-<p><strong>wireshark_be.py</strong>  - Contains the main IDL Visitor Class</p>
-<p><strong>wireshark_gen.py</strong> - Contains the Source Code Generator Class</p>
+<p><strong>idl2wrs</strong> is actually a shell script wrapper for two <strong>Python</strong> programs.
+These programs are:</p>
+<ul>
+<li><strong><a name="wireshark_be_py" class="item"><strong>wireshark_be.py</strong></a></strong>
+
+<p>Contains the main IDL Visitor Class</p>
+</li>
+<li><strong><a name="wireshark_gen_py" class="item"><strong>wireshark_gen.py</strong></a></strong>
+
+<p>Contains the Source Code Generator Class</p>
+</li>
+</ul>
 <p><strong>idl2wrs</strong> supports heuristic dissection of GIOP/IIOP traffic,
 and some experimental code for explicit dissection, based on
 Object Key &lt;-&gt; Repository Id mapping.
@@ -85,7 +93,7 @@ directory <strong>./</strong></p>
 <p>The <strong>-p</strong> option passed to omniidl (inside <strong>idl2wrs</strong>) indicates where
 <strong>wireshark_be.py</strong> and <strong>wireshark_gen.py</strong> will be searched.  This may
 need tweaking if you place these files somewhere else.</p>
-<p>If it complains about being unable to find some modules (eg tempfile.py), 
+<p>If it complains about being unable to find some modules (eg tempfile.py),
 you may want to check if PYTHONPATH is set correctly.</p>
 <p>eg:  PYTHONPATH=/usr/lib/python1.5/</p>
 <p>
@@ -97,9 +105,9 @@ you may want to check if PYTHONPATH is set correctly.</p>
 </p>
 <hr />
 <h1><a name="notes">NOTES</a></h1>
-<p><strong>idl2wrs</strong> (including <strong>wireshark_be.py</strong> and <strong>wireshark_gen.py</strong>) are part of 
-the <strong>Wireshark</strong> distribution.  The latest version of <strong>Wireshark</strong> can 
-be found at <a href="http://www.wireshark.org">http://www.wireshark.org</a>.</p>
+<p><strong>idl2wrs</strong> (including <strong>wireshark_be.py</strong> and <strong>wireshark_gen.py</strong>) are part of
+the <strong>Wireshark</strong> distribution.  The latest version of <strong>Wireshark</strong> can
+be found at <a href="https://www.wireshark.org">https://www.wireshark.org</a>.</p>
 <p><strong>idl2wrs</strong> uses <strong>omniidl</strong>, an IDL parser, and can be found at
 <a href="http://omniorb.sourceforge.net/">http://omniorb.sourceforge.net/</a></p>
 <p>
