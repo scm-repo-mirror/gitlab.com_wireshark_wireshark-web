@@ -1,0 +1,99 @@
+{% extends 'layout.html' %}
+
+{# $Id$
+#}
+
+
+{% block title %}Wireshark 1.99.0 Development Release{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Wireshark 1.99.0 Development Release</div>
+
+<h1>{{ 1412665200.0|date('%B %-d, %Y') }}</h1>
+
+<p>
+Wireshark 1.99.0 has been released.
+This is an experimental release intended to test features that will go into
+Wireshark 2.0.
+Installers for Windows, OS X, and source code
+are now available.
+</p>
+
+<p>The following features are new (or have been significantly updated)
+since version 1.12.0:</p>
+<div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem">
+The I/O Graph in the Gtk+ UI now supports an unlimited number of data points
+(up from 100k).
+</li><li class="listitem">
+TShark now resets its state when changing files in ring-buffer mode.
+</li><li class="listitem">
+Expert Info severities can now be configured.
+</li><li class="listitem">
+Wireshark now supports external capture interfaces.  External capture
+interfaces can be anything from a tcpdump-over-ssh pipe to a program that
+captures from proprietary or non-standard hardware.  This functionality is not
+available in the Qt UI yet.
+</li><li class="listitem"><p class="simpara">
+Qt port:
+</p><div class="itemizedlist"><ul class="itemizedlist" type="circle"><li class="listitem">
+The Qt UI is now the default (program name is wireshark).
+</li><li class="listitem">
+A Polish translation has been added.
+</li><li class="listitem">
+The Interfaces dialog has been added.
+</li><li class="listitem">
+The interface list is now updated when interfaces appear or disappear.
+</li><li class="listitem">
+The Conversations and Endpoints dialogs have been added.
+</li><li class="listitem">
+A Japanese translation has been added.
+</li><li class="listitem">
+It is now possible to manage remote capture interfaces.
+</li><li class="listitem">
+Windows: taskbar progress support has been added.
+</li><li class="listitem">
+Most toolbar actions are in place and work.
+</li><li class="listitem">
+More command line options are now supported
+</li></ul></div></li></ul></div></div><div class="section" title="2.2.&#160;New Protocol Support"><div class="titlepage"><div><div><h3 class="title"><a id="_new_protocol_support"></a>2.2.&#160;New Protocol Support</h3></div></div></div><p>ceph,
+corosync/totemnet,
+corosync/totemsrp,
+CP &#8220;Cooper&#8221; 2179,
+Dynamic Source Routing (RFC 4728),
+Generic Network Virtualization Encapsulation (Geneve),
+IPMI Trace,
+iSER,
+KNXnetIP,
+OptoMMP,
+S7 Communication,
+and Stateless Transport Tunneling</p></div><div class="section" title="2.3.&#160;Updated Protocol Support"><div class="titlepage"><div><div><h3 class="title"><a id="_updated_protocol_support"></a>2.3.&#160;Updated Protocol Support</h3></div></div></div><p>Too many protocols have been updated to list here.</p></div><div class="section" title="2.4.&#160;New and Updated Capture File Support"><div class="titlepage"><div><div><h3 class="title"><a id="_new_and_updated_capture_file_support"></a>2.4.&#160;New and Updated Capture File Support</h3></div></div></div><p>Android logcat text files,
+and Wireshark now supports nanosecond timestamp resolution in PCAP-NG files.</p></div><div class="section" title="2.5.&#160;Major API Changes"><div class="titlepage"><div><div><h3 class="title"><a id="_major_api_changes"></a>2.5.&#160;Major API Changes</h3></div></div></div><p>The libwireshark API has undergone some major changes:</p><div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem">
+Many of the ep_ and se_ memory allocation routines have been removed.
+</li><li class="listitem">
+The (long-since-broken) Python bindings support has been removed.  If
+you want to write dissectors in something other than C, use Lua.
+</li></ul></div>
+          <p>
+    </p>
+<p>
+Official releases are available right now from the
+<a href="../download.html">download page</a>.
+</p>
+
+
+  </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}
