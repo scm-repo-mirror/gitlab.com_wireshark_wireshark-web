@@ -161,12 +161,12 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
 
           'macintel64': {
             'name': 'OS X 10.6 and later Intel 64-bit .dmg',
-            'url': '/osx/Wireshark ' + stable_ver + ' Intel 64.dmg',
-            'extra': ' (you might want to try the development release instead)'
+            'url': '/osx/Wireshark ' + stable_ver + ' Intel 64.dmg'
           },
           'macintel': {
             'name': 'OS X 10.5 and later Intel 32-bit .dmg',
-            'url': '/osx/Wireshark ' + stable_ver + ' Intel 32.dmg'
+            'url': '/osx/Wireshark ' + stable_ver + ' Intel 32.dmg',
+            'extra': '(OS X users might want to try the development release instead)'
           },
           //'macppc': {
           //  'name': 'OS X 10.5 and later PPC 32-bit .dmg',
@@ -203,12 +203,12 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
 
           'macintel64': {
             'name': 'OS X 10.6 and later Intel 64-bit .dmg',
-            'url': '/osx/Wireshark ' + oldstable_ver + ' Intel 64.dmg',
-            'extra': ' (you might want to try the development release instead)'
+            'url': '/osx/Wireshark ' + oldstable_ver + ' Intel 64.dmg'
           },
           'macintel': {
             'name': 'OS X 10.5 and later Intel 32-bit .dmg',
-            'url': '/osx/Wireshark ' + oldstable_ver + ' Intel 32.dmg'
+            'url': '/osx/Wireshark ' + oldstable_ver + ' Intel 32.dmg',
+            'extra': '(OS X users might want to try the development release instead)'
           },
           //'macppc': {
           //  'name': 'OS X 10.5 and later PPC 32-bit .dmg',
@@ -320,10 +320,6 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
         acc_html += '<ul class="list-unstyled">\n';
         $.each(acc_val.tbcontent, function(tc_key, tc_val){
             var url_path = tc_val.url;
-            var li_extra = '';
-            if (typeof tc_val.extra != 'undefined') {
-              li_extra = tc_val.extra;
-            }
             if (prefix.toLowerCase().match('sourceforge')) {
               url_path = tc_val.url.replace(/^\/[a-z0-9]+\//i, '/');
             }
@@ -333,7 +329,10 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
                 this_platform = '';
             }
             acc_html += '  <li class="' + this_platform + '"><a href="' + prefix + url_path + '">' +
-                tc_val.name + '</a>' + li_extra + '</li>\n';
+                tc_val.name + '</a></li>\n';
+            if (typeof tc_val.extra != 'undefined') {
+              acc_html += '  <li>' + tc_val.extra + '</li>\n';
+            }
         });
         acc_html += '</ul>\n';
 
