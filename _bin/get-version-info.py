@@ -224,7 +224,7 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
     </tr>
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/win32/WiresharkPortable-{{ development }}.paf.exe">Windows PortableApps</a></td>
+      <td><a class="dl_link" href="/download/win32/WiresharkPortable_{{ development }}.paf.exe">Windows PortableApps</a></td>
     </tr>
 
     <tr>

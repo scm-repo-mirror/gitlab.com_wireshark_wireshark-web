@@ -238,7 +238,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
           //},
           'win32papps': {
             'name': 'Windows PortableApps',
-            'url': '/win32/WiresharkPortable-' + development_ver + '.paf.exe'
+            'url': '/win32/WiresharkPortable_' + development_ver + '.paf.exe'
           },
 
           'macintel64': {
