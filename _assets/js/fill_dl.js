@@ -208,7 +208,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
           'macintel': {
             'name': 'OS X 10.5 and later Intel 32-bit .dmg',
             'url': '/osx/Wireshark ' + oldstable_ver + ' Intel 32.dmg',
-            'extra': '(OS X users might want to try the development release instead)'
+            'extra': '<span class="label label-default">OS X users might want to try the development release below</span>'
           },
           //'macppc': {
           //  'name': 'OS X 10.5 and later PPC 32-bit .dmg',
