@@ -1,0 +1,41 @@
+file_date: March 4, 2015
+fixed_versions: 1.12.4
+affected_versions: 1.12.0 to 1.12.3
+
+name: SCSI OSD dissector infinite loop
+
+#references: |
+#    <br/><a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=X">Wireshark bug X</a>
+#    <!--
+#    <br/><a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=GENERIC-MAP-NOMATCH">GENERIC-MAP-NOMATCH</a>
+#    -->
+
+bug_ids: ['11024']
+
+cve_ids: ['2015-2192']
+
+body: | 
+    <p>
+    The SCSI OSD dissector could go into an infinite loop. Discovered by Vlad Tsyrklevich.
+    <!-- Fixed in master: gc35ca6c -->
+    <!-- Fixed in master-1.12: g957412f -->
+    </p>
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark
+    <!--
+    crash
+    -->
+    consume excessive CPU resources
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
