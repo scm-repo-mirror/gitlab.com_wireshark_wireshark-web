@@ -74,7 +74,7 @@ def main():
     content = u'''\
 {#
     Version definitions and macros
-    = DO NOT EDIT =
+    = Do not edit =
     Automatically generated using %(generator)s
     $Id$
 #}
@@ -159,7 +159,7 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
 
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/osx/Wireshark {{ stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a> <span class="label label-default">OS X users might want to try the development release below</span></td>
+      <td><a class="dl_link" href="/download/osx/Wireshark {{ stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a> <span class="label label-info">OS X users might want to try the development release below</span></td>
     </tr>
     <tr>
       <td class="dl_arrow"> </td>
@@ -197,7 +197,7 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
 
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/osx/Wireshark {{ oldstable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a> <span class="label label-default">OS X users might want to try the development release below</span></td>
+      <td><a class="dl_link" href="/download/osx/Wireshark {{ oldstable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a> <span class="label label-info">OS X users might want to try the development release below</span></td>
     </tr>
     <tr>
       <td class="dl_arrow"> </td>
