@@ -2,10 +2,11 @@
 
 // Requires jQuery.
 
-var site_suf = 'wireshark.org';		// Domain suffix, e.g. example.com
+var site_suf = 'google.com';		// Domain suffix, e.g. example.com
+//var site_suf = 'wireshark.org';		// Domain suffix, e.g. example.com
 var timeout_ms = 10 * 1000;		// Connectivity timeout, milliseconds
 var interval_ms = 250;			// Connectivity check interval, milliseconds
-var img_path = '/image/';		// Path to images 
+var img_path = '/images/';		// Path to images
 
 var cur_ms = 0;
 var interval_id;
@@ -146,8 +147,10 @@ function show_status() {
 
 function v46_init() {
 	var id = Math.floor(Math.random()*Math.pow(2,31));
-	var v4_url = 'http://ipv4.' + site_suf + img_path + 'ipv4.gif?id=' + id;
-	var v6_url = 'http://ipv6.' + site_suf + img_path + 'ipv6.gif?id=' + id;
+//	var v4_url = 'http://ipv4.' + site_suf + img_path + 'ipv4.gif?id=' + id;
+//	var v6_url = 'http://ipv6.' + site_suf + img_path + 'ipv6.gif?id=' + id;
+	var v4_url = 'http://ipv4.' + site_suf + img_path + 'google_favicon_128.png?id=' + id;
+	var v6_url = 'http://ipv6.' + site_suf + img_path + 'google_favicon_128.png?id=' + id;
 	
 	//console.log("v46: loading images", v4_url, v6_url);
 	$("#v46img").html(
