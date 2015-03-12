@@ -53,8 +53,8 @@ failure.
 
 <p>
 We draw a Unicode <a
-href="http://en.wikipedia.org/wiki/Tick_%28check_mark%29">HEAVY CHECK MARK</a>
-(U+2714) to indicate success and a <a href="http://en.wikipedia.org/wiki/X_mark">HEAVY BALLOT X</a>
+href="https://en.wikipedia.org/wiki/Tick_%28check_mark%29">HEAVY CHECK MARK</a>
+(U+2714) to indicate success and a <a href="https://en.wikipedia.org/wiki/X_mark">HEAVY BALLOT X</a>
 (U+2718) to indicate failure. Some browsers or operating systems may not be able to display those
 characters, particularly older ones. If this is the case for you you might try installing
 <a href="http://dejavu-fonts.org/wiki/Main_Page">DejaVu</a>.
@@ -73,13 +73,9 @@ characters, particularly older ones. If this is the case for you you might try i
 
 <div id="v46img"></div>
 <script type="text/javascript">
-if (document.location.protocol == 'http:') {
   $(window).load(function(){
     $.ajax({ cache: true, dataType: "script", url: "{{ get_asset('/js/v46status.js') }}" });
   });
-} else {
-  $("#big46").html('Sorry, we only support http at this time (you\'re using https).');
-}
 </script>
 
 {% endblock content %}

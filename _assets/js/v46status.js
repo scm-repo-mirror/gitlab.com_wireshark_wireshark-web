@@ -149,8 +149,8 @@ function v46_init() {
 	var id = Math.floor(Math.random()*Math.pow(2,31));
 //	var v4_url = 'http://ipv4.' + site_suf + img_path + 'ipv4.gif?id=' + id;
 //	var v6_url = 'http://ipv6.' + site_suf + img_path + 'ipv6.gif?id=' + id;
-	var v4_url = 'http://ipv4.' + site_suf + img_path + 'google_favicon_128.png?id=' + id;
-	var v6_url = 'http://ipv6.' + site_suf + img_path + 'google_favicon_128.png?id=' + id;
+	var v4_url = 'https://ipv4.' + site_suf + img_path + 'google_favicon_128.png?id=' + id;
+	var v6_url = 'https://ipv6.' + site_suf + img_path + 'google_favicon_128.png?id=' + id;
 	
 	//console.log("v46: loading images", v4_url, v6_url);
 	$("#v46img").html(
