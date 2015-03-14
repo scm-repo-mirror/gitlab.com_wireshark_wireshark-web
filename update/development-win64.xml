@@ -3,14 +3,14 @@
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
 <channel>
     <title>Wireshark Development Release</title>
-    <link>http://www.wireshark.org/development.html</link>
+    <link>https://www.wireshark.org/development.html</link>
     <description>The latest development build of Wireshark.</description>
     <language>en</language>
     <item>
       <title>Version {{ versions.development }}</title>
       <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ versions.development }}.html</sparkle:releaseNotesLink>
       <pubDate>{{ versions.development_win32inst_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
-      <enclosure url="http://wiresharkdownloads.riverbed.com/wireshark/win64/Wireshark-win64-{{ versions.development }}.exe"
+      <enclosure url="https://1.na.dl.wireshark.org/win64/Wireshark-win64-{{ versions.development }}.exe"
                  sparkle:version="{{ versions.development }}"
                  type="application/octet-stream">
       </enclosure>
