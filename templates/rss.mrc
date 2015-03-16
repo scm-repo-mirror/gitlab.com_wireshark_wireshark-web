@@ -23,14 +23,14 @@
 <idxpgbegin>
 [channel]
 title: $WS_CAPNAME$ mailing list
-link: http://www.wireshark.org/lists/
+link: https://www.wireshark.org/lists/
 description: Email archive for $WS_CAPNAME$.
 language: en-us
 
 [image]
 title: Wireshark
-url: http://www.wireshark.org/image/wsbadge30.png
-link: http://www.wireshark.org/lists/
+url: https://www.wireshark.org/image/wsbadge30.png
+link: https://www.wireshark.org/lists/
 width: 88
 height: 30
 </idxpgbegin>
@@ -39,8 +39,8 @@ height: 30
 [msg.$WS_YYYYMM$.$MSGNUM$]
 title: $SUBJECTNA:100$
 pubDate: $MSGGMTDATE(CUR;%a, %d %h %Y %H:%M:%S GMT)$
-link: http://www.wireshark.org/lists/$WS_LISTNAME$/$WS_YYYYMM$/$MSG$
-guid: http://www.wireshark.org/lists/$WS_LISTNAME$/$WS_YYYYMM$/$MSG$
+link: https://www.wireshark.org/lists/$WS_LISTNAME$/$WS_YYYYMM$/$MSG$
+guid: https://www.wireshark.org/lists/$WS_LISTNAME$/$WS_YYYYMM$/$MSG$
 </litemplate>
 
 <idxpgend>
