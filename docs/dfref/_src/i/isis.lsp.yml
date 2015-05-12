@@ -4,263 +4,263 @@ protocol_description: ISO 10589 ISIS Link State Protocol Data Unit
 protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: 32-Bit Administrative
     tag, field_name: isis.lsp.32_bit_administrative_tag, field_versions: 1.12.0 to
-    1.12.4}
+    1.12.5}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: 64-Bit Administrative
     tag, field_name: isis.lsp.64_bit_administrative_tag, field_versions: 1.12.0 to
-    1.12.4}
+    1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Attachment, field_name: isis.lsp.att,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Label, field_descr: Expert Info, field_name: isis.lsp.authentication.unknown,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Checksum, field_name: isis.lsp.checksum,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Bad Checksum, field_name: isis.lsp.checksum_bad,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Label, field_descr: Expert Info, field_name: isis.lsp.checksum_bad.expert,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Good Checksum, field_name: isis.lsp.checksum_good,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: IPv4 address, field_descr: IPv4 interface address, field_name: isis.lsp.clv_ipv4_int_addr,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: IPv6 address, field_descr: IPv6 interface address, field_name: isis.lsp.clv_ipv6_int_addr,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: MT-ID, field_name: isis.lsp.clv_mt,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: IPv4 address, field_descr: Traffic Engineering Router ID, field_name: isis.lsp.clv_te_router_id,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Default metric, field_name: isis.lsp.default_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Delay metric, field_name: isis.lsp.delay_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Default Metric, field_name: isis.lsp.eis_neighbors.default_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Default Metric, field_name: isis.lsp.eis_neighbors.default_metric_ie,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Delay Metric, field_name: isis.lsp.eis_neighbors.delay_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Delay Metric, field_name: isis.lsp.eis_neighbors.delay_metric_ie,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Error Metric, field_name: isis.lsp.eis_neighbors.error_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Error Metric, field_name: isis.lsp.eis_neighbors.error_metric_ie,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Error Metric, field_name: isis.lsp.eis_neighbors.error_metric_supported,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: OSI System-ID, field_descr: ES Neighbor ID, field_name: isis.lsp.eis_neighbors.es_neighbor_id,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Expense Metric, field_name: isis.lsp.eis_neighbors.expense_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Expense Metric, field_name: isis.lsp.eis_neighbors.expense_metric_ie,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Expense Metric, field_name: isis.lsp.eis_neighbors.expense_metric_supported,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: OSI System-ID, field_descr: IS Neighbor, field_name: isis.lsp.eis_neighbors.is_neighbor,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Reserved, field_name: isis.lsp.eis_neighbors_clv_inner.reserved,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Delay Metric, field_name: isis.lsp.eis_neighbors_delay_metric.supported,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Error metric, field_name: isis.lsp.error_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Expense metric, field_name: isis.lsp.expense_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Distribution, field_name: isis.lsp.ext_ip_reachability.distribution,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: IPv4 address, field_descr: IPv4 prefix, field_name: isis.lsp.ext_ip_reachability.ipv4_prefix,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Metric, field_name: isis.lsp.ext_ip_reachability.metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: IPv4 address, field_descr: IPv4 interface address, field_name: isis.lsp.ext_is_reachability.ipv4_interface_address,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: IPv4 address, field_descr: IPv4 neighbor address, field_name: isis.lsp.ext_is_reachability.ipv4_neighbor_address,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: OSI System-ID, field_descr: IS neighbor ID, field_name: isis.lsp.ext_is_reachability.is_neighbor_id,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Link Local Identifier,
   field_name: isis.lsp.ext_is_reachability.link_local_identifier, field_versions: 1.12.0
-    to 1.12.4}
+    to 1.12.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Link Remote Identifier,
   field_name: isis.lsp.ext_is_reachability.link_remote_identifier, field_versions: 1.12.0
-    to 1.12.4}
+    to 1.12.5}
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: Metric, field_name: isis.lsp.ext_is_reachability.metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: Traffic engineering
     default metric, field_name: isis.lsp.ext_is_reachability.traffic_engineering_default_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Sequence of bytes, field_descr: Group Address, field_name: isis.lsp.grp_address.group_address,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Length, field_name: isis.lsp.grp_address.length,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Number of records, field_name: isis.lsp.grp_address.number_of_records,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Number of sources, field_name: isis.lsp.grp_address.number_of_sources,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Sequence of bytes, field_descr: Source Address, field_name: isis.lsp.grp_address.source_address,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Topology ID, field_name: isis.lsp.grp_address.topology_id,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: VLAN ID, field_name: isis.lsp.grp_address.vlan_id,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Character string, field_descr: Hostname, field_name: isis.lsp.hostname,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Default Metric, field_name: isis.lsp.ip_reachability.default_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Default Metric IE, field_name: isis.lsp.ip_reachability.default_metric_ie,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Delay Metric, field_name: isis.lsp.ip_reachability.delay_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Delay Metric, field_name: isis.lsp.ip_reachability.delay_metric_ie,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Delay Metric, field_name: isis.lsp.ip_reachability.delay_metric_support,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Distribution, field_name: isis.lsp.ip_reachability.distribution,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Error Metric, field_name: isis.lsp.ip_reachability.error_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Error Metric, field_name: isis.lsp.ip_reachability.error_metric_ie,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Error Metric, field_name: isis.lsp.ip_reachability.error_metric_support,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Expense Metric, field_name: isis.lsp.ip_reachability.expense_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Expense Metric, field_name: isis.lsp.ip_reachability.expense_metric_ie,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Expense Metric, field_name: isis.lsp.ip_reachability.expense_metric_support,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: IPv4 address, field_descr: IPv4 prefix, field_name: isis.lsp.ip_reachability.ipv4_prefix,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Distribution, field_name: isis.lsp.ipv6_reachability.distribution,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Distribution, field_name: isis.lsp.ipv6_reachability.distribution_internal,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: IPv6 address, field_descr: IPv6 prefix, field_name: isis.lsp.ipv6_reachability.ipv6_prefix,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Metric, field_name: isis.lsp.ipv6_reachability.metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Reserved bits, field_name: isis.lsp.ipv6_reachability.reserved_bits,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Type of Intermediate
-    System, field_name: isis.lsp.is_type, field_versions: 1.12.0 to 1.12.4}
+    System, field_name: isis.lsp.is_type, field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Label, field_descr: Expert Info, field_name: isis.lsp.long_packet,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: OSI System-ID, field_descr: LSP-ID, field_name: isis.lsp.lsp_id,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Floating point (single-precision), field_descr: Maximum link bandwidth,
-  field_name: isis.lsp.maximum_link_bandwidth, field_versions: 1.12.0 to 1.12.4}
+  field_name: isis.lsp.maximum_link_bandwidth, field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: MTID, field_name: isis.lsp.mt_cap.mtid,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: SPSourceId, field_name: isis.lsp.mt_cap.spsourceid,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Bridge Priority, field_name: isis.lsp.mt_cap_spb_instance.bridge_priority,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: CIST External Root Path
     Cost, field_name: isis.lsp.mt_cap_spb_instance.cist_external_root_path_cost, field_versions: 1.12.0
-    to 1.12.4}
+    to 1.12.5}
 - {field_data_type: Sequence of bytes, field_descr: CIST Root Identifier, field_name: isis.lsp.mt_cap_spb_instance.cist_root_identifier,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Number of Trees, field_name: isis.lsp.mt_cap_spb_instance.number_of_trees,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: V, field_name: isis.lsp.mt_cap_spb_instance.v,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Ethernet or other MAC address, field_descr: B-MAC, field_name: isis.lsp.mt_cap_spbm_service_identifier.b_mac,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Base-VID, field_name: isis.lsp.mt_cap_spbm_service_identifier.base_vid,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: MT ID, field_name: isis.lsp.mt_id,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Overload bit, field_name: isis.lsp.overload,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: OSI System-ID, field_descr: Partition designated L2 IS, field_name: isis.lsp.partition_designated_l2_is,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: Partition Repair, field_name: isis.lsp.partition_repair,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: PDU length, field_name: isis.lsp.pdu_length,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Remaining lifetime,
-  field_name: isis.lsp.remaining_life, field_versions: 1.12.0 to 1.12.4}
+  field_name: isis.lsp.remaining_life, field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Floating point (single-precision), field_descr: Reservable link
     bandwidth, field_name: isis.lsp.reservable_link_bandwidth, field_versions: 1.12.0
-    to 1.12.4}
+    to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Reserved, field_name: isis.lsp.reserved,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Root Bridge ID, field_name: isis.lsp.root.id,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Appointed forward state
     lost counter, field_name: isis.lsp.rt_capable.interested_vlans.afs_lost_counter,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Length, field_name: isis.lsp.rt_capable.interested_vlans.length,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: IPv4 multicast router, field_name: isis.lsp.rt_capable.interested_vlans.multicast_ipv4,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Boolean, field_descr: IPv6 multicast router, field_name: isis.lsp.rt_capable.interested_vlans.multicast_ipv6,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Nickname, field_name: isis.lsp.rt_capable.interested_vlans.nickname,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Vlan end id, field_name: isis.lsp.rt_capable.interested_vlans.vlan_end_id,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Vlan start id, field_name: isis.lsp.rt_capable.interested_vlans.vlan_start_id,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Length, field_name: isis.lsp.rt_capable.nickname.length,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Nickname, field_name: isis.lsp.rt_capable.nickname.nickname,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Nickname priority, field_name: isis.lsp.rt_capable.nickname.nickname_priority,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Tree root priority,
   field_name: isis.lsp.rt_capable.nickname.tree_root_priority, field_versions: 1.12.0
-    to 1.12.4}
+    to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Length, field_name: isis.lsp.rt_capable.tree_root_id.length,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Nickname, field_name: isis.lsp.rt_capable.tree_root_id.nickname,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Starting tree no, field_name: isis.lsp.rt_capable.tree_root_id.starting_tree_no,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Length, field_name: isis.lsp.rt_capable.tree_used_id.length,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Nickname, field_name: isis.lsp.rt_capable.tree_used_id.nickname,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Starting tree no, field_name: isis.lsp.rt_capable.tree_used_id.starting_tree_no,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Length, field_name: isis.lsp.rt_capable.trees.length,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Maximum nof. trees to
     compute, field_name: isis.lsp.rt_capable.trees.maximum_nof_trees_to_compute, field_versions: 1.12.0
-    to 1.12.4}
+    to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Nof. trees to compute,
   field_name: isis.lsp.rt_capable.trees.nof_trees_to_compute, field_versions: 1.12.0
-    to 1.12.4}
+    to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Nof. trees to use, field_name: isis.lsp.rt_capable.trees.nof_trees_to_use,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Length, field_name: isis.lsp.rt_capable.trill.length,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Maximum version, field_name: isis.lsp.rt_capable.trill.maximum_version,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Length, field_name: isis.lsp.rt_capable.vlan_group.length,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: '%dth secondary vlan
     id', field_name: isis.lsp.rt_capable.vlan_group.nth_secondary_vlan_id, field_versions: 1.12.0
-    to 1.12.4}
+    to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Primary vlan id, field_name: isis.lsp.rt_capable.vlan_group.primary_vlan_id,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Secondary vlan id, field_name: isis.lsp.rt_capable.vlan_group.secondary_vlan_id,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Sequence number, field_name: isis.lsp.sequence_number,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Label, field_descr: Expert Info, field_name: isis.lsp.short_packet,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: SPB Link Metric, field_name: isis.lsp.spb.link_metric,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Number of Ports, field_name: isis.lsp.spb.port_count,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Port Id, field_name: isis.lsp.spb.port_id,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: SPVID, field_name: isis.lsp.spb.spvid,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: SR Bit, field_name: isis.lsp.spb.sr_bit,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Label, field_descr: Expert Info, field_name: isis.lsp.subtlv.unknown,
-  field_versions: 1.12.0 to 1.12.4}
+  field_versions: 1.12.0 to 1.12.5}
 - {field_data_type: Floating point (single-precision), field_descr: priority level,
-  field_name: isis.lsp.unrsv_bw.priority_level, field_versions: 1.12.0 to 1.12.4}
+  field_name: isis.lsp.unrsv_bw.priority_level, field_versions: 1.12.0 to 1.12.5}
 protocol_name: isis.lsp
-protocol_versions: 1.12.0 to 1.12.4
+protocol_versions: 1.12.0 to 1.12.5
