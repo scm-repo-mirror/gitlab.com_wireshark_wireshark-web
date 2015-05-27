@@ -1,0 +1,188 @@
+{% extends 'layout.html' %}
+{% import 'versions.html' as versions %}
+{% import 'blog-entries.html' as blog_entries %}
+{% import 'videos.html' as videos %}
+
+{# $Id$ #}
+
+{% set rss_title='Wireshark News' %}
+{% set rss_url='https://www.wireshark.org/news.rss' %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col col-lg-4">
+    <a href="/download.html" class="btn btn-block ws-hero" title="Download Wireshark">
+      <div class="ws-hero-text">
+        <div class="ws-hero-icon" id="ws-hero-download"></div>
+        <h1>Download</h1>
+        Get Started Now
+      </div>
+    </a>
+  </div>
+  <div class="col col-lg-4">
+    <a href="/docs/" class="btn btn-block ws-hero" title="Learn Wireshark">
+      <div class="ws-hero-text">
+        <div class="ws-hero-icon" id="ws-hero-learn"></div>
+        <h1>Learn</h1>
+        Knowledge is Power
+      </div>
+    </a>
+  </div>
+  <div class="col col-lg-4">
+    <a href="http://www.riverbed.com/us/products/cascade/wireshark_enhancements/" class="btn btn-block ws-hero" title="Enhance Wireshark">
+      <div class="ws-hero-text">
+        <div class="ws-hero-icon" id="ws-hero-enhance"></div>
+        <h1>Enhance</h1>
+        With Riverbed<span class="hidden-md-inline"> Technology</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col col-lg-4">
+    <div class="ws-well">
+      <div class="ws-well-heading">News And Events<a class="rss" href="https://www.wireshark.org/news.rss" title="RSS…"><span>RSS</span></a></div>
+
+      <h1 class="title"><a href="http://sharkfest.wireshark.org/">Join us at SHARKFEST '15!</a></h1>
+      <p>
+
+      {#
+<div id="sharkfest-banner">
+<a id="sharkfest-banner-sm" href="http://sharkfest.wireshark.org"><img src="{{ get_asset('images/sharkfest14_sm.jpg')}}"></a>
+<a id="sharkfest-banner-md" href="http://sharkfest.wireshark.org"><img src="{{ get_asset('images/sharkfest14_med.jpg')}}"></a>
+<a id="sharkfest-banner-lg" href="http://sharkfest.wireshark.org"><img src="{{ get_asset('images/sharkfest14_lg.jpg')}}"></a>
+</div>#}
+
+SHARKFEST '15 will be held from June 22 – 25 at the Computer History Museum in Mountain View, CA.
+      </p>
+
+      <p class="more"><a href="http://sharkfest.wireshark.org/" title="Lean More…">Learn More <span class="link-arrow"></span></a></p>
+      
+      {#
+      <h1 class="title"><a href="http://techhubly.com/riverbedwireshark/?social">Enhance Your Wireshark Experience Pt 2</a></h1>
+      <p>
+
+      <a href="http://techhubly.com/riverbedwireshark/?social">On
+      June 11</a> Gerald Combs and Hansang Bae will host part two of a live event showing how
+      to quickly and efficiently troubleshoot problems with Wireshark. Sign up
+      today!
+
+      </p>
+      <p class="more"><a href="http://techhubly.com/riverbedwireshark/?social" title="Find out more…">More information <span class="link-arrow"></span></a></p>
+      #}
+      
+      {# #}
+      <h1 class="title"><a href="http://www.wiresharkbook.com/">Troubleshooting with Wireshark</a></h1>
+
+      <a class="pull-right" href="http://www.wiresharkbook.com/"><img src="{{ cdn.asset('images/troubleshooting_with_wireshark_book.png') }}"></a>
+
+      <p>
+
+By Laura Chappell<br/>
+
+Foreword by Gerald Combs<br/>
+
+Edited by Jim Aragon<br/>
+
+      </p>
+      <p>
+
+This book focuses on the tips and techniques used to identify the symptoms and
+determine possible causes of lousy network performance using Wireshark. Join
+Laura for the live course as well!
+
+      </p>
+
+      <p class="more"><a href="http://wiresharkbook.com/troubleshooting.html" title="Book Info…">Book Info <span class="link-arrow"></span></a></p>
+      <p class="more"><a href="http://wiresharktraining.com/troubleshooting2014.html" title="Course Info…">Course Info <span class="link-arrow"></span></a></p>
+      {# #}
+
+<!--
+        <h3 class="title"><a href="http://sectools.org" title="">#1 on SecTools.Org</a></h3>
+        <p class="postinfo">November 7, 2011</p>
+        <p>
+Fyodor (of <href url="http://www.insecure.org/" name="Nmap"> fame)
+recently revamped <href url="http://sectools.org" name="SecTools.Org">.
+After <href url="/news/20060621.html" name="hovering for years in the second spot">
+Wireshark is finally number one!
+        </p>
+        <p>
+Thanks to all of the users and developers for making this happen!
+        </p>
+-->
+
+      <p class="more"><a href="/news/" title="More News…">More News <span class="link-arrow"></span></a></p>
+    </div>
+
+    <div class="ws-well">
+      <div class="ws-well-heading">Latest Release<a class="rss" href="https://www.wireshark.org/lists/wireshark-announce.rss" title="RSS…"><span>RSS</span></a></div>
+      <h1 class="title">
+        <a href="/download.html">Stable: Wireshark {{ versions.stable }}</a>
+      </h1>
+      <p class="postinfo">
+        <a href="/news/20150512.html">{{ versions.stable_win32inst_date|date('%B %-d, %Y') }}</a>
+      </p>
+      <p>
+Wireshark {{ versions.stable }} has been released. Installers for
+Windows, Mac OS X 10.6 and above, and source code are
+now available.
+      </p>
+
+      <h1 class="title">
+        <a href="/download.html#oldstable_release">Old Stable: Wireshark {{ versions.oldstable }}</a>
+      </h1>
+      <p class="postinfo">
+        <a href="/news/20150512.html">{{ versions.oldstable_win32inst_date|date('%B %-d, %Y') }}</a>
+      </p>
+
+      <h1 class="title">
+        <a href="/download.html#development_release">Development: Wireshark {{ versions.development }}</a>
+      </h1>
+      <p class="postinfo">
+        <a href="/news/20150320.html">{{ versions.development_win32inst_date|date('%B %-d, %Y') }}</a>
+      </p>
+
+      <p class="more"><a href="/download.html" title="Download Page…">Download Page <span class="link-arrow"></span></a></p>
+    </div>
+  </div>
+
+
+  <div class="col col-lg-4">
+
+    <div class="ws-well">
+      <div class="ws-well-heading">Wireshark Blog<a class="rss" href="https://blog.wireshark.org/feed/" title="RSS…"><span>RSS</span></a></div>
+
+{{ blog_entries.list() }}
+
+      <p class="more">
+        <a href="https://blog.wireshark.org/" title="View More Wireshark Blog Entries…">More Blog Entries <span class="link-arrow"></span></a>
+      </p>
+    </div>
+
+    <div class="ws-well">
+      <div class="ws-well-heading">Videos</div>
+
+{#-
+;;; http://www.reelseo.com/youtube-thumbnail-image/
+;;; http://img.youtube.com/vi/U0QABcTD-xc/0.jpg
+-#}
+
+{{ videos.catalog(3) }}
+
+<p class="more">
+  <a href="/docs/" title="All Wireshark Videos…">View All Wireshark Videos <span class="link-arrow"></span></a>
+</p>
+
+    </div>
+  </div>
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+</div>
+
+{% endblock content %}
