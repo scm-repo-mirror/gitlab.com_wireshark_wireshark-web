@@ -287,6 +287,9 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
       }
     };
 
+    // Uncomment if Old Stable is EOLed.
+    delete dl_tree['oldstable-rel'];
+
     //locations.sort(rand_sort);
     url_pfx = wr_loc['url'];
 
