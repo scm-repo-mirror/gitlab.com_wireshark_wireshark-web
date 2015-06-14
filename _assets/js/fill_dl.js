@@ -180,6 +180,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
         }
       },
 
+{#
       'oldstable-rel': {
         'name': 'Old Stable Release (' + oldstable_ver + ')',
         'add_prefix': true,
@@ -221,6 +222,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
           }
         }
       },
+#}
 
       'development-rel': {
         'name':   'Development Release (' + development_ver + ')',
