@@ -7,7 +7,7 @@
 
 {% set stable = '1.12.5' %}
 {% set oldstable = '1.10.14' %}
-{% set development = '1.99.5' %}
+{% set development = '1.99.6' %}
 
 {% set stable_win32inst_bytes = '23597072' %}
 {% set stable_win32inst_kilobytes = '23044.0' %}
@@ -15,7 +15,7 @@
 
 {% set stable_win32inst_date = 1431465360.0 %} ## Tue, 12 May 2015 21:16:00 GMT
 {% set oldstable_win32inst_date = 1431464493.0 %} ## Tue, 12 May 2015 21:01:33 GMT
-{% set development_win32inst_date = 1426811919.0 %} ## Fri, 20 Mar 2015 00:38:39 GMT
+{% set development_win32inst_date = 1432843346.0 %} ## Thu, 28 May 2015 20:02:26 GMT
 
 {#
 
@@ -100,6 +100,7 @@ document.write("<p><span class=\"loading\">Loading…</span></p>");
   </tbody></table>
   </li>
 
+  {#
   <li>Old Stable Release ({{ oldstable }})
   <table>
     <tbody>
@@ -136,6 +137,7 @@ document.write("<p><span class=\"loading\">Loading…</span></p>");
     </tr>
   </tbody></table>
   </li>
+  #}
 
   <li>Development Release ({{ development }})
     <table>
@@ -203,4 +205,3 @@ document.write("<p><span class=\"loading\">Loading…</span></p>");
 </ul>
 </div>
 {% endmacro %} ## download_box
-

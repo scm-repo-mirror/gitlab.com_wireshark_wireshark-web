@@ -53,8 +53,6 @@ if len(sys.argv) < 1:
 
 if version.startswith('master'):
     authors = try_url(git_url_pfx + version)
-#else:
-#    authors = try_url(svn_url + 'releases/wireshark-' + sys.argv[1] + '/AUTHORS')
 
 if len(authors) < 300:
     authors = try_url(git_url_pfx + 'master-' + sys.argv[1])

@@ -32,7 +32,8 @@ echo "Copying $RELNOTE to $UPDATEDIR/$JINJAFILE"
 
 cp $RELNOTE $UPDATEDIR/$JINJAFILE || exit 1
 
-svn info $UPDATEDIR/$JINJAFILE > /dev/null 2>&1 || svn add $UPDATEDIR/$JINJAFILE
+# svn info $UPDATEDIR/$JINJAFILE > /dev/null 2>&1 || svn add $UPDATEDIR/$JINJAFILE
+git add $UPDATEDIR/$JINJAFILE
 
 echo "Converting $RELNOTE to $JINJAFILE"
 

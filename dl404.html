@@ -1,6 +1,5 @@
 {% import 'versions.html' as versions %}
 
-{# $Id$ #}
 <!DOCTYPE html>
 <html>
 <head>
@@ -74,10 +73,6 @@ If you're looking for an automated build, an older release, or another file, try
 <script src="{{ get_asset('/js/fill_dl.js') }}"></script>
 <script>
 $(document).ready(function(){
-  //var stable_ver = "{{ versions.stable }}";
-  //var oldstable_ver = "{{ versions.oldstable }}";
-  //var devleopment_ver = "{{ versions.development }}";
-
   fill_dl_box("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
   fill_dl_mirrors("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
 });
