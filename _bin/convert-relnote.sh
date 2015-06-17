@@ -33,7 +33,7 @@ echo "Copying $RELNOTE to $UPDATEDIR/$JINJAFILE"
 cp $RELNOTE $UPDATEDIR/$JINJAFILE || exit 1
 
 # svn info $UPDATEDIR/$JINJAFILE > /dev/null 2>&1 || svn add $UPDATEDIR/$JINJAFILE
-git add $UPDATEDIR/$JINJAFILE
+( cd $UPDATEDIR && git add $JINJAFILE )
 
 echo "Converting $RELNOTE to $JINJAFILE"
 
@@ -83,7 +83,7 @@ cat >> $JINJAFILE <<FIN
 {% endblock content %}
 FIN
 
-svn info $JINJAFILE > /dev/null 2>&1 || svn add $JINJAFILE
+#svn info $JINJAFILE > /dev/null 2>&1 || svn add $JINJAFILE
 
 grep 'target="_top"' *.html > /dev/null && echo "Remove _top from these files:"
 grep -l 'target="_top"' *.html
