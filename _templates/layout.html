@@ -168,12 +168,17 @@ $(window).load(function() {
 <!-- / Google Analytics -->
 
 <script>
-$(window).load(function(){
-  $.ajax({ cache: true, dataType: "script",
-    url: 'https://www.google.com/cse/brand?form=cse-search-box&amp;lang=en'
-  });
-});
+  (function() {
+    var cx = 'partner-pub-8797272874272241:rr0bun-xdwz';
+    var gcse = document.createElement('script');
+    gcse.type = 'text/javascript';
+    gcse.async = true;
+    gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(gcse, s);
+  })();
 </script>
+<gcse:search></gcse:search>
 
 </body>
 </html>
