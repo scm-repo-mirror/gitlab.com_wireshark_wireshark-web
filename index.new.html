@@ -1,5 +1,11 @@
-{# $Id$
-#}
+{% extends 'layout.html' %}
+{% import 'versions.html' as versions %}
+{% import 'blog-entries.html' as blog_entries %}
+{% import 'videos.html' as videos %}
+
+{% set rss_title='Wireshark News' %}
+{% set rss_url='https://www.wireshark.org/news.rss' %}
+
 {% block content %}
 <html lang="en">
     <head>
