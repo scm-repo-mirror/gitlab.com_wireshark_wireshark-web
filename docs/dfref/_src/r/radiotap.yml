@@ -3,323 +3,323 @@ field_count: 158
 protocol_description: IEEE 802.11 Radiotap Capture header
 protocol_fields:
 - {field_data_type: Label, field_descr: A-MPDU status, field_name: radiotap.ampdu,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: A-MPDU subframe delimiter
-    CRC, field_name: radiotap.ampdu.delim_crc, field_versions: 1.10.0 to 1.12.5}
+    CRC, field_name: radiotap.ampdu.delim_crc, field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: A-MPDU flags, field_name: radiotap.ampdu.flags,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Delimiter CRC error on this subframe, field_name: radiotap.ampdu.flags.delim_crc_error,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: This is a 0-length subframe, field_name: radiotap.ampdu.flags.is_zerolen,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: This is the last subframe of this A-MPDU,
-  field_name: radiotap.ampdu.flags.last, field_versions: 1.10.0 to 1.12.5}
+  field_name: radiotap.ampdu.flags.last, field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Last subframe of this A-MPDU is known, field_name: radiotap.ampdu.flags.lastknown,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Driver reports 0-length subframes in this
     A-MPDU, field_name: radiotap.ampdu.flags.report_zerolen, field_versions: 1.10.0
-    to 1.12.5}
+    to 1.12.7}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: A-MPDU reference number,
-  field_name: radiotap.ampdu.reference, field_versions: 1.10.0 to 1.12.5}
+  field_name: radiotap.ampdu.reference, field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Antenna, field_name: radiotap.antenna,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Channel, field_name: radiotap.channel,
   field_versions: 1.0.0 to 1.8.15}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Channel frequency, field_name: radiotap.channel.freq,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Channel type, field_name: radiotap.channel.type,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: 2 GHz spectrum, field_name: radiotap.channel.type.2ghz,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: 5 GHz spectrum, field_name: radiotap.channel.type.5ghz,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Complementary Code Keying (CCK), field_name: radiotap.channel.type.cck,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Dynamic CCK-OFDM, field_name: radiotap.channel.type.dynamic,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Gaussian Frequency Shift Keying (GFSK),
-  field_name: radiotap.channel.type.gfsk, field_versions: 1.0.0 to 1.12.5}
+  field_name: radiotap.channel.type.gfsk, field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: GSM (900MHz), field_name: radiotap.channel.type.gsm,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Half Rate Channel (10MHz Channel Width),
-  field_name: radiotap.channel.type.half, field_versions: 1.0.0 to 1.12.5}
+  field_name: radiotap.channel.type.half, field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Orthogonal Frequency-Division Multiplexing
-    (OFDM), field_name: radiotap.channel.type.ofdm, field_versions: 1.0.0 to 1.12.5}
+    (OFDM), field_name: radiotap.channel.type.ofdm, field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Passive, field_name: radiotap.channel.type.passive,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Quarter Rate Channel (5MHz Channel Width),
-  field_name: radiotap.channel.type.quarter, field_versions: 1.0.0 to 1.12.5}
+  field_name: radiotap.channel.type.quarter, field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Static Turbo, field_name: radiotap.channel.type.sturbo,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Turbo, field_name: radiotap.channel.type.turbo,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Passive, field_name: radiotap.channel.xtype.passive,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Label, field_descr: Expert Info, field_name: radiotap.data_past_header,
-  field_versions: 1.12.0 to 1.12.5}
+  field_versions: 1.12.0 to 1.12.7}
 - {field_data_type: Floating point (single-precision), field_descr: Data rate (Mb/s),
-  field_name: radiotap.datarate, field_versions: 1.0.0 to 1.12.5}
+  field_name: radiotap.datarate, field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: SSI Noise, field_name: radiotap.db_antnoise,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: SSI Signal, field_name: radiotap.db_antsignal,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Transmit attenuation
-    (dB), field_name: radiotap.db_txattenuation, field_versions: 1.0.0 to 1.12.5}
+    (dB), field_name: radiotap.db_txattenuation, field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: SSI Noise, field_name: radiotap.dbm_antnoise,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: SSI Signal, field_name: radiotap.dbm_antsignal,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: 802.11 FCS, field_name: radiotap.fcs,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Bad FCS, field_name: radiotap.fcs_bad, field_versions: 1.0.0
-    to 1.12.5}
+    to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: FHSS Hop Set, field_name: radiotap.fhss.hopset,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: FHSS Pattern, field_name: radiotap.fhss.pattern,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Flags, field_name: radiotap.flags,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Bad FCS, field_name: radiotap.flags.badfcs,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: CFP, field_name: radiotap.flags.cfp, field_versions: 1.0.0
-    to 1.12.5}
+    to 1.12.7}
 - {field_data_type: Boolean, field_descr: Data Pad, field_name: radiotap.flags.datapad,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: FCS at end, field_name: radiotap.flags.fcs,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Fragmentation, field_name: radiotap.flags.frag,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Preamble, field_name: radiotap.flags.preamble,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Short GI, field_name: radiotap.flags.shortgi,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: WEP, field_name: radiotap.flags.wep, field_versions: 1.0.0
-    to 1.12.5}
+    to 1.12.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Header length, field_name: radiotap.length,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: MAC timestamp, field_name: radiotap.mactime,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Label, field_descr: MCS information, field_name: radiotap.mcs,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Bandwidth, field_name: radiotap.mcs.bw,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: FEC, field_name: radiotap.mcs.fec,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Format, field_name: radiotap.mcs.format,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Guard interval, field_name: radiotap.mcs.gi,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Bandwidth, field_name: radiotap.mcs.have_bw,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: FEC, field_name: radiotap.mcs.have_fec,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Format, field_name: radiotap.mcs.have_format,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Guard interval, field_name: radiotap.mcs.have_gi,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Group ID, field_name: radiotap.mcs.have_gid,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: MCS index, field_name: radiotap.mcs.have_index,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Partial AID, field_name: radiotap.mcs.have_paid,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: STBC, field_name: radiotap.mcs.have_stbc,
-  field_versions: 1.8.0 to 1.12.5}
+  field_versions: 1.8.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: MCS index, field_name: radiotap.mcs.index,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Known MCS information,
-  field_name: radiotap.mcs.known, field_versions: 1.6.0 to 1.12.5}
+  field_name: radiotap.mcs.known, field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: STBC, field_name: radiotap.mcs.stbc, field_versions: 1.8.0
-    to 1.12.5}
+    to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Header pad, field_name: radiotap.pad,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Label, field_descr: Present flags, field_name: radiotap.present,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: A-MPDU Status, field_name: radiotap.present.ampdu,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Antenna, field_name: radiotap.present.antenna,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Channel, field_name: radiotap.present.channel,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: dB Antenna Noise, field_name: radiotap.present.db_antnoise,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: dB Antenna Signal, field_name: radiotap.present.db_antsignal,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: dB TX Attenuation, field_name: radiotap.present.db_tx_attenuation,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: dBm Antenna Noise, field_name: radiotap.present.dbm_antnoise,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: dBm Antenna Signal, field_name: radiotap.present.dbm_antsignal,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: DBM TX Attenuation, field_name: radiotap.present.dbm_tx_attenuation,
   field_versions: '1.0.0 to 1.4.11, 1.6.0 to 1.6.5'}
 - {field_data_type: Boolean, field_descr: dBm TX Power, field_name: radiotap.present.dbm_tx_power,
-  field_versions: '1.4.12 to 1.4.15, 1.6.6 to 1.12.5'}
+  field_versions: '1.4.12 to 1.4.15, 1.6.6 to 1.12.7'}
 - {field_data_type: Boolean, field_descr: Ext, field_name: radiotap.present.ext, field_versions: 1.0.0
-    to 1.12.5}
+    to 1.12.7}
 - {field_data_type: Boolean, field_descr: FCS in header, field_name: radiotap.present.fcs,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: FHSS, field_name: radiotap.present.fhss,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Flags, field_name: radiotap.present.flags,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Lock Quality, field_name: radiotap.present.lock_quality,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: HT information, field_name: radiotap.present.mcs,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: Label, field_descr: Expert Info, field_name: radiotap.present.radiotap_and_vendor,
-  field_versions: 1.12.0 to 1.12.5}
+  field_versions: 1.12.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Rate, field_name: radiotap.present.rate,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Reserved, field_name: radiotap.present.reserved,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Label, field_descr: Expert Info, field_name: radiotap.present.reserved.unknown,
-  field_versions: 1.12.0 to 1.12.5}
+  field_versions: 1.12.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Radiotap NS next, field_name: radiotap.present.rtap_ns,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: RX flags, field_name: radiotap.present.rxflags,
-  field_versions: 1.2.0 to 1.12.5}
+  field_versions: 1.2.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: TSFT, field_name: radiotap.present.tsft,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: TX Attenuation, field_name: radiotap.present.tx_attenuation,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Vendor NS next, field_name: radiotap.present.vendor_ns,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: VHT information, field_name: radiotap.present.vht,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Channel+, field_name: radiotap.present.xchannel,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Signal Quality, field_name: radiotap.quality,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: RX flags, field_name: radiotap.rxflags,
-  field_versions: 1.2.0 to 1.12.5}
+  field_versions: 1.2.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Bad PLCP, field_name: radiotap.rxflags.badplcp,
-  field_versions: 1.2.0 to 1.12.5}
+  field_versions: 1.2.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Transmit attenuation,
-  field_name: radiotap.txattenuation, field_versions: 1.0.0 to 1.12.5}
+  field_name: radiotap.txattenuation, field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Signed integer, 4 bytes', field_descr: Transmit power, field_name: radiotap.txpower,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Label, field_descr: Vendor data, field_name: radiotap.vendor_data,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Vendor data length,
-  field_name: radiotap.vendor_data_len, field_versions: 1.6.0 to 1.12.5}
+  field_name: radiotap.vendor_data_len, field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: Sequence of bytes, field_descr: Vendor namespace, field_name: radiotap.vendor_namespace,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: Sequence of bytes, field_descr: Vendor OUI, field_name: radiotap.vendor_oui,
-  field_versions: 1.6.0 to 1.12.5}
+  field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Vendor sub namespace,
-  field_name: radiotap.vendor_subns, field_versions: 1.6.0 to 1.12.5}
+  field_name: radiotap.vendor_subns, field_versions: 1.6.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Header revision, field_name: radiotap.version,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Label, field_descr: VHT information, field_name: radiotap.vht,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Beamformed, field_name: radiotap.vht.beamformed,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Bandwidth, field_name: radiotap.vht.bw,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Coding 0, field_name: radiotap.vht.coding.0,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Coding 1, field_name: radiotap.vht.coding.1,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Coding 2, field_name: radiotap.vht.coding.2,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Coding 3, field_name: radiotap.vht.coding.3,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Floating point (single-precision), field_descr: Data rate (Mb/s)
-    0, field_name: radiotap.vht.datarate.0, field_versions: 1.10.0 to 1.12.5}
+    0, field_name: radiotap.vht.datarate.0, field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Floating point (single-precision), field_descr: Data rate (Mb/s)
-    1, field_name: radiotap.vht.datarate.1, field_versions: 1.10.0 to 1.12.5}
+    1, field_name: radiotap.vht.datarate.1, field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Floating point (single-precision), field_descr: Data rate (Mb/s)
-    2, field_name: radiotap.vht.datarate.2, field_versions: 1.10.0 to 1.12.5}
+    2, field_name: radiotap.vht.datarate.2, field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Floating point (single-precision), field_descr: Data rate (Mb/s)
-    3, field_name: radiotap.vht.datarate.3, field_versions: 1.10.0 to 1.12.5}
+    3, field_name: radiotap.vht.datarate.3, field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Guard interval, field_name: radiotap.vht.gi,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Group Id, field_name: radiotap.vht.gid,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Beamformed, field_name: radiotap.vht.have_beamformed,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Guard interval, field_name: radiotap.vht.have_gi,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: SGI Nsym disambiguation, field_name: radiotap.vht.have_sgi_nsym_da,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: STBC, field_name: radiotap.vht.have_stbc,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: TXOP_PS_NOT_ALLOWED, field_name: radiotap.vht.have_txop_ps,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Known VHT information,
-  field_name: radiotap.vht.known, field_versions: 1.10.0 to 1.12.5}
+  field_name: radiotap.vht.known, field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: LDPC extra OFDM symbol, field_name: radiotap.vht.ldpc_extra,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: MCS index 0, field_name: radiotap.vht.mcs.0,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: MCS index 1, field_name: radiotap.vht.mcs.1,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: MCS index 2, field_name: radiotap.vht.mcs.2,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: MCS index 3, field_name: radiotap.vht.mcs.3,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Spatial streams 0, field_name: radiotap.vht.nss.0,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Spatial streams 1, field_name: radiotap.vht.nss.1,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Spatial streams 2, field_name: radiotap.vht.nss.2,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Spatial streams 3, field_name: radiotap.vht.nss.3,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Space-time streams 0,
-  field_name: radiotap.vht.nsts.0, field_versions: 1.10.0 to 1.12.5}
+  field_name: radiotap.vht.nsts.0, field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Space-time streams 1,
-  field_name: radiotap.vht.nsts.1, field_versions: 1.10.0 to 1.12.5}
+  field_name: radiotap.vht.nsts.1, field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Space-time streams 2,
-  field_name: radiotap.vht.nsts.2, field_versions: 1.10.0 to 1.12.5}
+  field_name: radiotap.vht.nsts.2, field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Space-time streams 3,
-  field_name: radiotap.vht.nsts.3, field_versions: 1.10.0 to 1.12.5}
+  field_name: radiotap.vht.nsts.3, field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Partial AID, field_name: radiotap.vht.paid,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: SGI Nsym disambiguation, field_name: radiotap.vht.sgi_nsym_da,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: STBC, field_name: radiotap.vht.stbc, field_versions: 1.10.0
-    to 1.12.5}
+    to 1.12.7}
 - {field_data_type: Boolean, field_descr: TXOP_PS_NOT_ALLOWED, field_name: radiotap.vht.txop_ps,
-  field_versions: 1.10.0 to 1.12.5}
+  field_versions: 1.10.0 to 1.12.7}
 - {field_data_type: Label, field_descr: User, field_name: radiotap.vht.user, field_versions: 1.10.0
-    to 1.12.5}
+    to 1.12.7}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Channel number, field_name: radiotap.xchannel,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Channel type, field_name: radiotap.xchannel.flags,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Channel frequency, field_name: radiotap.xchannel.freq,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: 2 GHz spectrum, field_name: radiotap.xchannel.type.2ghz,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: 5 GHz spectrum, field_name: radiotap.xchannel.type.5ghz,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Complementary Code Keying (CCK), field_name: radiotap.xchannel.type.cck,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Dynamic CCK-OFDM, field_name: radiotap.xchannel.type.dynamic,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Gaussian Frequency Shift Keying (GFSK),
-  field_name: radiotap.xchannel.type.gfsk, field_versions: 1.0.0 to 1.12.5}
+  field_name: radiotap.xchannel.type.gfsk, field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: GSM (900MHz), field_name: radiotap.xchannel.type.gsm,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Half Rate Channel (10MHz Channel Width),
-  field_name: radiotap.xchannel.type.half, field_versions: 1.0.0 to 1.12.5}
+  field_name: radiotap.xchannel.type.half, field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: HT Channel (20MHz Channel Width), field_name: radiotap.xchannel.type.ht20,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: HT Channel (40MHz Channel Width with Extension
     channel below), field_name: radiotap.xchannel.type.ht40d, field_versions: 1.0.0
-    to 1.12.5}
+    to 1.12.7}
 - {field_data_type: Boolean, field_descr: HT Channel (40MHz Channel Width with Extension
     channel above), field_name: radiotap.xchannel.type.ht40u, field_versions: 1.0.0
-    to 1.12.5}
+    to 1.12.7}
 - {field_data_type: Boolean, field_descr: Orthogonal Frequency-Division Multiplexing
-    (OFDM), field_name: radiotap.xchannel.type.ofdm, field_versions: 1.0.0 to 1.12.5}
+    (OFDM), field_name: radiotap.xchannel.type.ofdm, field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Quarter Rate Channel (5MHz Channel Width),
-  field_name: radiotap.xchannel.type.quarter, field_versions: 1.0.0 to 1.12.5}
+  field_name: radiotap.xchannel.type.quarter, field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Static Turbo, field_name: radiotap.xchannel.type.sturbo,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 - {field_data_type: Boolean, field_descr: Turbo, field_name: radiotap.xchannel.type.turbo,
-  field_versions: 1.0.0 to 1.12.5}
+  field_versions: 1.0.0 to 1.12.7}
 protocol_name: radiotap
-protocol_versions: 1.0.0 to 1.12.5
+protocol_versions: 1.0.0 to 1.12.7

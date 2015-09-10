@@ -21,4 +21,5 @@ git add $ROOTDIR/news/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.html 2> /dev/nul
 # svn propset svn:keywords Id $ROOTDIR/news/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.html > /dev/null 2>&1
 git add $ROOTDIR/news/_src/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.yml 2> /dev/null
 # svn propset svn:keywords Id $ROOTDIR/news/_src/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.yml > /dev/null 2>&1
+git add $ROOTDIR/_templates/news_list.html
 

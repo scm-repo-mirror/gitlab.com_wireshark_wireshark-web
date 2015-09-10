@@ -21,9 +21,9 @@ from email.utils import parsedate_tz, mktime_tz
 
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
-    'stable':      '1.12.5',
+    'stable':      '1.12.7',
     'oldstable':   '1.10.14',
-    'development': '1.99.6',
+    'development': '1.99.9',
     'generator':   os.path.basename(__file__)
 }
 
@@ -159,11 +159,11 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
 
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/osx/Wireshark {{ stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a> <span class="label label-info">OS X users might want to try the development release below</span></td>
+      <td><a class="dl_link" href="/download/osx/Wireshark {{ stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a> <span class="label label-info">OS X users should try the development release below first</span></td>
     </tr>
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/osx/Wireshark {{ stable }} Intel 32.dmg">OS X 10.5 and later Intel 32-bit .dmg</a></td>
+      <td><a class="dl_link" href="/download/osx/Wireshark {{ stable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a></td>
     </tr>
 
     <tr>
