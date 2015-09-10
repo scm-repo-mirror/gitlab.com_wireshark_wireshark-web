@@ -8,8 +8,6 @@
 
 {% block content %}
 
-<div class="alert alert-success">This is the new home page. <small>...and this should be removed before we go live.</small></div>
-
 <article>
 <section class="section swatch-black section-text-shadow section-inner-shadow" style="padding: 80px">
 <div class=background-media style="background-image: url('assets/theme-2015/images/home-intro.jpg'); background-repeat: no-repeat; background-size: cover; background-attachment: fixed; background-position: 50%;" data-start="background-position:50% 50%" data-70-top-bottom="background-position:50% 70%">
@@ -275,6 +273,7 @@ Videos and Presentations
 <a href="http://sharkfest.wireshark.org/">SharkFest</a> features presentations from a variety of knowledgeable, informative speakers.
 </p>
 <ul class=learnList>
+<li><a href="http://sharkfest.wireshark.org/sf15.html">SharkFest'15</a></li>
 <li><a href="http://sharkfest.wireshark.org/sf14.html">SharkFest'14</a></li>
 <li><a href="http://sharkfest.wireshark.org/sf13.html">SharkFest'13</a></li>
 <li><a href="http://sharkfest.wireshark.org/sf12.html">SharkFest'12</a></li>
@@ -393,11 +392,14 @@ Edit by <strong>Jim Aragon</strong>
 </h1>
 </header>
 <p style="text-shadow: 1px 1px 1px #000; font-size: 18px; text-align: center;"><strong>
-The current stable release of Wireshark is 1.12.2. It supersedes all previous releases. You can also download the latest development release (1.99.0) and documentation.</strong></p>
+The current stable release of Wireshark is 1.12.2. It supersedes all previous releases.</strong></p>
+<p style="text-shadow: 1px 1px 1px #000; font-size: 18px; text-align: center;"><strong>
+You can also download the latest development release (1.99.0) and documentation.</strong></p>
 <div id=accordion_836 class="panel-group  element-short-top element-short-bottom os-animation" data-os-animation=fadeInLeft data-os-animation-delay=0s>
+
 <div class="panel panel-primary">
 <div class=panel-heading>
-<a href="#group_873" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle=collapse>Stable Release (1.12.2) • <span class=weak>November 12, 2014</span></a>
+<a href="#group_873" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle=collapse>Stable Release ({{ versions.stable }}) • <span class=weak>{{ versions.stable_win32inst_date|date('%B %-d, %Y') }}</span></a>
 </div>
 <div id=group_873 class="panel-collapse collapse ">
 <div class=panel-body>
@@ -421,9 +423,11 @@ The current stable release of Wireshark is 1.12.2. It supersedes all previous re
 </div>
 </div>
 </div>
+
+{#
 <div class="panel panel-primary">
 <div class=panel-heading>
-<a href="#group_890" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle=collapse>Old Stable Release (1.10.11) • <span class=weak>November 12, 2014</span></a>
+<a href="#group_890" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle=collapse>Old Stable Release ({{ versions.oldstable }}) • <span class=weak>{{ versions.oldstable_win32inst_date|date('%B %-d, %Y') }}</span></a>
 </div>
 <div id=group_890 class="panel-collapse collapse ">
 <div class=panel-body>
@@ -449,9 +453,10 @@ The current stable release of Wireshark is 1.12.2. It supersedes all previous re
 </div>
 </div>
 </div>
+#}
 <div class="panel panel-primary">
 <div class=panel-heading>
-<a href="#group_899" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle=collapse>Development Release (1.99.0) • <span class=weak>October 7, 2014</span></a>
+<a href="#group_899" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle=collapse>Development Release ({{ versions.development }}) • <span class=weak>{{ versions.development_win32inst_date|date('%B %-d, %Y') }}</span></a>
 </div>
 <div id=group_899 class="panel-collapse collapse ">
 <div class=panel-body>
