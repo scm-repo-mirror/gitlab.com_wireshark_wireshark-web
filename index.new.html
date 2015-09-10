@@ -1,4 +1,4 @@
-{% extends 'layout.html' %}
+{% extends 'layout-home.html' %}
 {% import 'versions.html' as versions %}
 {% import 'blog-entries.html' as blog_entries %}
 {% import 'videos.html' as videos %}
@@ -7,34 +7,6 @@
 {% set rss_url='https://www.wireshark.org/news.rss' %}
 
 {% block content %}
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Wireshark &#183; Go Deep.</title>
-        <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <meta content="yes" name="apple-mobile-web-app-capable">
-        <link rel="stylesheet" href="assets/css/demo/switcher.min.css" media="screen">
-        <link href='http://fonts.googleapis.com/css?family=Source+Sans+Pro:200,300,400,600,700,900,300italic,400italic,600italic' rel='stylesheet' type='text/css'>
-        <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-        <link rel="stylesheet" href="assets/css/theme.css" media="screen">
-        <link rel="stylesheet" type="text/css" href="assets/css/swatch-white.css" media="screen">
-        <link rel="stylesheet" href="assets/css/color-defaults.min.css" media="screen">
-        <link rel="stylesheet" href="assets/css/swatch-white.min.css" media="screen">
-        <link rel="stylesheet" href="assets/css/custom.css" media="screen">
-        <link rel="stylesheet" href="assets/css/swatch-blue.min.css" media="screen">
-        <link rel="stylesheet" href="assets/css/swatch-gray.min.css" media="screen">
-        <link rel="stylesheet" href="assets/css/swatch-black.min.css" media="screen">
-        <link rel="stylesheet" href="assets/css/swatch-white-black.min.css" media="screen">
-        <link rel="stylesheet" href="assets/css/swatch-white-green.min.css" media="screen">
-        <link rel="stylesheet" href="assets/css/swatch-white-red.min.css" media="screen">
-        <link rel="stylesheet" href="assets/css/fonts.min.css" media="screen">
-        <style>
-        body {
-            background-color: #252B28;
-        }
-        </style>
-    </head>
-    <body class="normal-header">
         <div id="masthead" class="navbar navbar-static-top swatch-white navbar-sticky" role="banner">
             <div class="container">
                 <div class="navbar-header">
