@@ -1,10 +1,22 @@
+{#
+  For our purposes this generate the header and footer from _templates/layout-home.
+#}
 {% extends 'layout-home.html' %}
+
+{#
+  Software versions, e.g. {{ versions.stable }}
+#}
 {% import 'versions.html' as versions %}
 {% import 'blog-entries.html' as blog_entries %}
 {% import 'videos.html' as videos %}
 
 {% set rss_title='Wireshark News' %}
 {% set rss_url='https://www.wireshark.org/news.rss' %}
+
+{#
+  The default prefix for each of the downloads below. fill_dl.js
+  will replace this with the nearest mirror.
+#}
 {% set download_prefix='https://1.na.dl.wireshark.org' %}
 
 {% block content %}
@@ -453,7 +465,11 @@
                                 <p style="text-shadow: 1px 1px 1px #000; font-size: 18px; text-align: center;"><strong>
                                 The current stable release of Wireshark is {{ versions.stable }}. It supersedes all previous releases. You can also download the latest development release ({{ versions.development }}) and documentation.</strong></p>
                          <div id="accordion_836" class="panel-group  element-short-top element-short-bottom os-animation" data-os-animation="fadeInLeft" data-os-animation-delay="0s">
-                            <div class="panel panel-primary download-panel">
+{#
+  Contents of panel-ws-download are updated with the nearest download prefix
+  via update_dl_elements below.
+#}
+                            <div class="panel panel-primary panel-ws-download">
                                         <div class="panel-heading">
                                             <a href="#group_873" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Stable Release ({{ versions.stable }}) • <span class="weak">{{ versions.stable_win32inst_date|date('%B %-d, %Y') }}</span></a>
                                         </div>
@@ -474,14 +490,13 @@
                                                         <a href="#group_899" class="btn btn-default btn-sm element-no-top element-no-bottom" target="_self" data-os-animation="none" data-os-animation-delay="0s ">OS X users might want to try the development release below</a><br>
                                                       
                                                         <a href="{{ download_prefix }}/src/wireshark-{{ versions.stable }}.tar.bz2">Source Code</a>
-                                                        <br>
                                                     </p>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                             {#
-                                    <div class="panel panel-primary">
+                                    <div class="panel panel-primary  panel-ws-download">
                                         <div class="panel-heading">
                                             <a href="#group_890" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Old Stable Release (1.10.11) • <span class="weak">November 12, 2014</span></a>
                                         </div>
@@ -489,28 +504,24 @@
                                             <div class="panel-body">
                                                 <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
                                                     <p>
-                                                        <a href="">Windows Installer (64-bit)</a>
+                                                        <a href="{{ download_prefix }}/win64/Wireshark-win64-{{ versions.oldstable }}.exe">Windows Installer (64-bit)</a>
                                                         <br>
-                                                        <a href="">Windows Installer (32-bit)</a>
+                                                        <a href="{{ download_prefix }}/win32/Wireshark-win32-{{ versions.oldstable }}.exe">Windows Installer (32-bit)</a>
                                                         <br>
-                                                        <a href="">Windows U3 (32-bit)</a>
+                                                        <a href="{{ download_prefix }}/win32/WiresharkPortable-{{ versions.oldstable }}.paf.exe">Windows PortableApps (32-bit)</a>
                                                         <br>
-                                                        <a href="">Windows PortableApps (32-bit)</a>
+                                                        <a href="{{ download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
                                                         <br>
-                                                        <a href="">OS X 10.6 and later Intel 64-bit .dmg</a>
-                                                        <br>
-                                                        <a href="">OS X 10.5 and later Intel 32-bit .dmg</a>
-                                                        <br>
-                                                        <a href="#" class="btn btn-default btn-sm element-no-top element-no-bottom" target="_self" data-os-animation="none" data-os-animation-delay="0s ">OS X users might want to try the development release below</a><br>
-                                                        <a href="">Source Code</a>
-                                                        <br>
+                                                        <a href="{{ download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
+							<br>
+                                                        <a href="{{ download_prefix }}/src/wireshark-{{ versions.oldstable }}.tar.bz2">Source Code</a>
                                                     </p>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                             #}
-                                    <div class="panel panel-primary">
+                                    <div class="panel panel-primary panel-ws-download">
                                         <div class="panel-heading">
                                             <a href="#group_899" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Development Release ({{ versions.development }}) • <span class="weak">{{ versions.development_win32inst_date|date('%B %-d, %Y') }}</span></a>
                                         </div>
@@ -518,19 +529,17 @@
                                             <div class="panel-body">
                                                 <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
                                                     <p>
-                                                        <a href="">Windows Installer (64-bit)</a>
+                                                        <a href="{{ download_prefix }}/win64/Wireshark-win64-{{ versions.development }}.exe">Windows Installer (64-bit)</a>
                                                         <br>
-                                                        <a href="">Windows Installer (32-bit)</a>
+                                                        <a href="{{ download_prefix }}/win32/Wireshark-win32-{{ versions.development }}.exe">Windows Installer (32-bit)</a>
                                                         <br>
-                                                        <a href="">Windows PortableApps (32-bit)</a>
+                                                        <a href="{{ download_prefix }}/win32/WiresharkPortable-{{ versions.development }}.paf.exe">Windows PortableApps (32-bit)</a>
                                                         <br>
-                                                        <a href="">OS X 10.6 and later Intel 64-bit .dmg</a>
+                                                        <a href="{{ download_prefix }}/osx/Wireshark {{ versions.development }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
                                                         <br>
-                                                        <a href="">OS X 10.5 and later Intel 32-bit .dmg</a>
-                                                        <br>
-                                                        
-                                                        <a href="">Source Code</a>
-                                                        <br>
+                                                        <a href="{{ download_prefix }}/osx/Wireshark {{ versions.development }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
+							<br>
+                                                        <a href="{{ download_prefix }}/src/wireshark-{{ versions.development }}.tar.bz2">Source Code</a>
                                                     </p>
                                                 </div>
                                             </div>
@@ -725,7 +734,7 @@ packaging system on that platform.
 <script src="{{ get_asset('/js/fill_dl.js') }}"></script>
 <script>
 $(document).ready(function(){
-  update_dl_elements(".download-panel", "{{ download_prefix }}");
+  update_dl_elements(".panel-ws-download", "{{ download_prefix }}");
 });
 </script>
 
