@@ -333,13 +333,11 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
 };
 
 function update_dl_elements(selector, url_pfx) {
-  var re = new RegExp(url_pfx, 'g');
-  $.each(selector, function(index) {
-    var el_html = $(this).html();
-    console.log("el_html " + index + ": " + el_html);
-    el_html.replace(re, wr_loc['url']);
-    $(this).html(el_html);
-    console.log("Replacing " + index + " from " + url_pfx + " with " + wr_loc['url'] + " using " + re);
+  var re = new RegExp(url_pfx, 'gm');
+  $(selector).each(function() {
+    var pre_html = $(this).html();
+    var post_html = pre_html.replace(re, wr_loc['url']);
+    $(this).html(post_html);
   });
 }
 
