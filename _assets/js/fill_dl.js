@@ -332,13 +332,15 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
 
 };
 
-function update_dl_element(selector, url_pfx) {
-  var el_html = $(selector).html();
-  console.log("el_html : " + el_html);
+function update_dl_elements(selector, url_pfx) {
   var re = new RegExp(url_pfx, 'g');
-  el_html.replace(re, wr_loc['url']);
-  $(selector).html(el_html);
-  console.log("Replacing " + selector + " from " + url_pfx + " with " + wr_loc['url'] + " using " + re);
+  $.each(selector, function(index) {
+    var el_html = $(this).html();
+    console.log("el_html " + index + ": " + el_html);
+    el_html.replace(re, wr_loc['url']);
+    $(this).html(el_html);
+    console.log("Replacing " + index + " from " + url_pfx + " with " + wr_loc['url'] + " using " + re);
+  });
 }
 
 function fill_dl_mirrors() {

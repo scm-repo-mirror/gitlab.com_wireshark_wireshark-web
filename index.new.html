@@ -453,7 +453,7 @@
                                 <p style="text-shadow: 1px 1px 1px #000; font-size: 18px; text-align: center;"><strong>
                                 The current stable release of Wireshark is {{ versions.stable }}. It supersedes all previous releases. You can also download the latest development release ({{ versions.development }}) and documentation.</strong></p>
                          <div id="accordion_836" class="panel-group  element-short-top element-short-bottom os-animation" data-os-animation="fadeInLeft" data-os-animation-delay="0s">
-                            <div class="panel panel-primary">
+                            <div class="panel panel-primary download-panel">
                                         <div class="panel-heading">
                                             <a href="#group_873" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Stable Release ({{ versions.stable }}) • <span class="weak">{{ versions.stable_win32inst_date|date('%B %-d, %Y') }}</span></a>
                                         </div>
@@ -725,7 +725,7 @@ packaging system on that platform.
 <script src="{{ get_asset('/js/fill_dl.js') }}"></script>
 <script>
 $(document).ready(function(){
-  update_dl_element("section#download", "{{ download_prefix }}");
+  update_dl_elements(".download-panel", "{{ download_prefix }}");
 });
 </script>
 
