@@ -338,6 +338,11 @@ function update_dl_elements(selector, url_pfx) {
     var pre_html = $(this).html();
     var post_html = pre_html.replace(re, wr_loc['url']);
     $(this).html(post_html);
+
+    var platform_selector = ".dl_arrow#" + platform;
+    if ($(platform_selector).length) {
+      $(platform_selector).html(dl_arrow);
+    }
   });
 }
 
