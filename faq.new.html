@@ -7,17 +7,18 @@
 {% block title %}Frequently Asked Questions{% endblock %}
 
 {% block content %}
-
-<div class="row">
-  <div class="col-md-8">
-    <div class="ws-well">
-      <h2>Wireshark Frequently Asked Questions</h2>
+<section class="section swatch white">
+	<div class="container">
+		<div class="row">
+  			<div class="col-md-8">
+    			<div class="ws-well">
+      			<h2>Wireshark Frequently Asked Questions</h2>
 
 {# ../wireshark/help/faq.py -b > _templates/faq_contents.html #}
 {% include 'faq_contents.html' %}
 
-  </div>{# ws-well #}
-  </div>{# col-md-8 #}
+  				</div>{# ws-well #}
+  			</div>{# col-md-8 #}
 
   <div class="col-md-4">
 
@@ -25,6 +26,7 @@
 
   </div>
 
-</div>
-
+		</div>
+	</div>
+</section>
 {% endblock content %}
