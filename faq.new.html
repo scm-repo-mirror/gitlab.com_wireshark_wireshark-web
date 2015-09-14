@@ -1,0 +1,30 @@
+{% extends 'layout-home.html' %}
+
+{# $Id$
+#include "pageparts.wml"
+#}
+
+{% block title %}Frequently Asked Questions{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="ws-well">
+      <h2>Wireshark Frequently Asked Questions</h2>
+
+{# ../wireshark/help/faq.py -b > _templates/faq_contents.html #}
+{% include 'faq_contents.html' %}
+
+  </div>{# ws-well #}
+  </div>{# col-md-8 #}
+
+  <div class="col-md-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+
+{% endblock content %}
