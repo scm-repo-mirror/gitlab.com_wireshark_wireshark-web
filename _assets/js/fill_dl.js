@@ -334,6 +334,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
 
 function update_dl_element(selector, url_pfx) {
   var el_html = $(selector).html();
+  console.log("Replacing in " + selector + " : " + el_html);
   var re = "|" + url_pfx + "|" + wr_loc['url'] + "|g";
   el_html.replace(re);
   $(selector).html(el_html);
