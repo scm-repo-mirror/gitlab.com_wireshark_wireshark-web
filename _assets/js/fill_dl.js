@@ -76,13 +76,6 @@ function fill_mirrors(stable_ver, oldstable_ver, development_ver) {
         el.innerHTML = loc_name;
     }
 
-    // Windows u3p on download page
-    var el = document.getElementById('fill_dl_winu3p');
-    if (el) {
-        el.href = u3p_url;
-        el.innerHTML = loc_name;
-    }
-
     // Windows paf on download page
     var el = document.getElementById('fill_dl_winpaf');
     if (el) {
@@ -150,10 +143,6 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
             'name': 'Windows Installer (32-bit)',
             'url': '/win32/Wireshark-win32-' + stable_ver + '.exe'
           },
-          //'win32u3p': {
-          //  'name': 'Windows U3 (32-bit)',
-          //  'url': '/win32/Wireshark-' + stable_ver + '.u3p'
-          //},
           'win32papps': {
             'name': 'Windows PortableApps (32-bit)',
             'url': '/win32/WiresharkPortable-' + stable_ver + '.paf.exe'
@@ -168,10 +157,6 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
             'url': '/osx/Wireshark ' + stable_ver + ' Intel 32.dmg',
             'extra': '<span class="label label-info">OS X users should try the development release below first</span>'
           },
-          //'macppc': {
-          //  'name': 'OS X 10.5 and later PPC 32-bit .dmg',
-          //  'url': '/osx/Wireshark ' + stable_ver + ' PPC 32.dmg'
-          //},
 
           'source': {
             'name': 'Source Code',
@@ -210,10 +195,6 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
             'url': '/osx/Wireshark ' + oldstable_ver + ' Intel 32.dmg',
             'extra': '<span class="label label-info">OS X users might want to try the development release below</span>'
           },
-          //'macppc': {
-          //  'name': 'OS X 10.5 and later PPC 32-bit .dmg',
-          //  'url': '/osx/Wireshark ' + oldstable_ver + ' PPC 32.dmg'
-          //},
 
           'source': {
             'name': 'Source Code',
@@ -350,6 +331,14 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
 //    $("#stable-rel").collapse('show');
 
 };
+
+function update_dl_element(selector, url_pfx) {
+  var el_html = $(selector).innerHTML;
+  var re = "|" + url_pfx + "|" + wr_loc['url'] + "|g";
+  el_html.replace(re);
+  $(selector).innerHTML = el_html;
+  console.log("Replacing " + selector + " from " + url_pfx + " to " + wr_loc['url']);
+}
 
 function fill_dl_mirrors() {
   var mirr_html = '<ul class="item-list">\n';

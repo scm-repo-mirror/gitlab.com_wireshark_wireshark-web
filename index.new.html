@@ -5,6 +5,7 @@
 
 {% set rss_title='Wireshark News' %}
 {% set rss_url='https://www.wireshark.org/news.rss' %}
+{% set download_prefix 'https://1.na.dl.wireshark.org' %}
 
 {% block content %}
             <article>
@@ -460,18 +461,18 @@
                                             <div class="panel-body">
                                                 <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
                                                     <p>
-                                                        <a href="">Windows Installer (64-bit)</a>
+                                                        <a href="{{ download_prefix }}/win64/Wireshark-win64-{{ versions.stable }}.exe">Windows Installer (64-bit)</a>
                                                         <br>
-                                                        <a href="">Windows Installer (32-bit)</a>
+                                                        <a href="{{ download_prefix }}/win32/Wireshark-win32-{{ versions.stable }}.exe">Windows Installer (32-bit)</a>
                                                         <br>
-                                                        <a href="">Windows PortableApps (32-bit)</a>
+                                                        <a href="{{ download_prefix }}/win32/WiresharkPortable-{{ versions.stable }}.paf.exe">Windows PortableApps (32-bit)</a>
                                                         <br>
-                                                        <a href="">OS X 10.6 and later Intel 64-bit .dmg</a>
+                                                        <a href="{{ download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
                                                         <br>
-                                                        <a href="">OS X 10.5 and later Intel 32-bit .dmg</a>
+                                                        <a href="{{ download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
+                                                        <a href="#" class="btn btn-default btn-sm element-no-top element-no-bottom" target="_self" data-os-animation="none" data-os-animation-delay="0s ">OS X users might want to try the development release below</a><br>
                                                         <br>
-                                                        <a href="#group_899" class="btn btn-default btn-sm element-no-top element-no-bottom" target="_self" data-os-animation="none" data-os-animation-delay="0s ">OS X users might want to try the development release below</a><br>
-                                                        <a href="">Source Code</a>
+                                                        <a href="{{ download_prefix }}">Source Code</a>
                                                         <br>
                                                     </p>
                                                 </div>
@@ -718,5 +719,13 @@ packaging system on that platform.
                     </div>
                 </section>
                 
+
+<script src="/mirrors.js?geo=1"></script>
+<script src="{{ get_asset('/js/fill_dl.js') }}"></script>
+<script>
+$(document).ready(function(){
+  update_dl_element("section#download", "{{ download_prefix }}");
+});
+</script>
 
 {% endblock content %}
