@@ -1,4 +1,11 @@
-{% extends 'layout.html' %}
+{#
+  For our purposes this generate the header and footer from _templates/layout-home.
+#}
+{% extends 'layout-home.html' %}
+
+{#
+  Software versions, e.g. {{ versions.stable }}
+#}
 {% import 'versions.html' as versions %}
 {% import 'blog-entries.html' as blog_entries %}
 {% import 'videos.html' as videos %}
@@ -7,182 +14,751 @@
 {% set rss_url='https://www.wireshark.org/news.rss' %}
 
 {% block content %}
+            <article>
+                <section class="section swatch-black section-text-shadow section-inner-shadow" style="padding: 80px">
+                    <div class="background-media" style="background-image: url('/assets/theme-2015/images/home-intro.jpg'); background-repeat: no-repeat; background-size: cover; background-attachment: fixed; background-position: 50%;" data-start="background-position:50% 50%"
+                    data-70-top-bottom="background-position:50% 70%">
+                    </div>
+                    <div class="background-overlay grid-overlay-70 "></div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12 text-center">
+                                <header class="element-tall-top element-normal-bottom condensed" data-start="opacity:1" data-center="opacity:1" data-100-top-bottom="opacity:0">
+                                    <!--<h1 style="margin-bottom:20px;" class="super hairline bordered-normal">
 
-<div class="row">
-  <div class="col col-lg-4">
-    <a href="/download.html" class="btn btn-block ws-hero" title="Download Wireshark">
-      <div class="ws-hero-text">
-        <div class="ws-hero-icon" id="ws-hero-download"></div>
-        <h1>Download</h1>
-        Get Started Now
-      </div>
-    </a>
-  </div>
-  <div class="col col-lg-4">
-    <a href="/docs/" class="btn btn-block ws-hero" title="Learn Wireshark">
-      <div class="ws-hero-text">
-        <div class="ws-hero-icon" id="ws-hero-learn"></div>
-        <h1>Learn</h1>
-        Knowledge is Power
-      </div>
-    </a>
-  </div>
-  <div class="col col-lg-4">
-    <a href="http://www.riverbed.com/us/products/cascade/wireshark_enhancements/" class="btn btn-block ws-hero" title="Enhance Wireshark">
-      <div class="ws-hero-text">
-        <div class="ws-hero-icon" id="ws-hero-enhance"></div>
-        <h1>Enhance</h1>
-        With Riverbed<span class="hidden-md-inline"> Technology</span>
-      </div>
-    </a>
-  </div>
-</div>
+                </h1> -->
+                <div class="row " data-os-animation="" data-os-animation-delay="">
+                                    <div class="col-md-4 ">
+                                        <div class="element-medium-top element-medium-bottom text-center os-animation" data-os-animation="fadeInUp" data-os-animation-delay=".0s">
+                                            <div class="box box-round box-normal element-medium-top element-short-bottom os-animation">
+                                                <div class="box-dummy"></div>
+                                                <a class="box-inner grid-overlay-10" href="#download" style="background-color:#e9e9e9;">
+                                                    <i id="blueIcon" class="fa fa-download"></i>
+                                                </a>
+                                            </div>
+                                            <h1 class="normal bold bordered bordered-small ">
 
-<div class="row">
-  <div class="col col-lg-4">
-    <div class="ws-well">
-      <div class="ws-well-heading">News And Events<a class="rss" href="https://www.wireshark.org/news.rss" title="RSS…"><span>RSS</span></a></div>
+            Download
 
-      <h1 class="title"><a href="http://sharkfest.wireshark.org/">Join us at SHARKFEST '15!</a></h1>
-      <p>
+    </h1>
+                                            <h3 class="">Get Started Now</h3>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 ">
+                                        <div class="element-medium-top element-medium-bottom text-center os-animation" data-os-animation="fadeInUp" data-os-animation-delay=".3s">
+                                            <div class="box box-round box-normal">
+                                                <div class="box-dummy"></div>
+                                                <a class="box-inner grid-overlay-10" href="#learnWS" style="background-color:#e9e9e9;">
+                                                    <i id="blueIcon" class="fa fa-book"></i>
+                                                </a>
+                                            </div>
+                                            <h1 class="normal bold bordered bordered-small ">
 
-      {#
-<div id="sharkfest-banner">
-<a id="sharkfest-banner-sm" href="http://sharkfest.wireshark.org"><img src="{{ get_asset('images/sharkfest14_sm.jpg')}}"></a>
-<a id="sharkfest-banner-md" href="http://sharkfest.wireshark.org"><img src="{{ get_asset('images/sharkfest14_med.jpg')}}"></a>
-<a id="sharkfest-banner-lg" href="http://sharkfest.wireshark.org"><img src="{{ get_asset('images/sharkfest14_lg.jpg')}}"></a>
-</div>#}
+            Learn
 
-SHARKFEST '15 will be held from June 22 – 25 at the Computer History Museum in Mountain View, CA.
-      </p>
+    </h1>
+                                            <h3 class="">Knowledge is Power</h3>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 ">
+                                        <div class="element-medium-top element-medium-bottom text-center os-animation" data-os-animation="fadeInUp" data-os-animation-delay=".6s">
+                                            <div class="box box-round box-normal">
+                                                <div class="box-dummy"></div>
+                                                <a class="box-inner grid-overlay-10" href="#aboutWS" style="background-color:#e9e9e9;">
+                                                    <i id="blueIcon" class="fa fa-tachometer"></i>
+                                                </a>
+                                            </div>
+                                            <h1 class="normal bold bordered bordered-small ">
 
-      <p class="more"><a href="http://sharkfest.wireshark.org/" title="Lean More…">Learn More <span class="link-arrow"></span></a></p>
+            Go Beyond
 
-      {#
-      <h1 class="title"><a href="http://techhubly.com/riverbedwireshark/?social">Enhance Your Wireshark Experience Pt 2</a></h1>
-      <p>
+    </h1>
+                                            <h3 class="">With Riverbed Technology</h3>
+                                        </div>
+                                    </div>
+                                </header>
 
-      <a href="http://techhubly.com/riverbedwireshark/?social">On
-      June 11</a> Gerald Combs and Hansang Bae will host part two of a live event showing how
-      to quickly and efficiently troubleshoot problems with Wireshark. Sign up
-      today!
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-      </p>
-      <p class="more"><a href="http://techhubly.com/riverbedwireshark/?social" title="Find out more…">More information <span class="link-arrow"></span></a></p>
-      #}
+                <section id="aboutWS" class="section swatch-white">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12 ">
 
-      {# #}
-      <h1 class="title"><a href="http://www.wiresharkbook.com/">Troubleshooting with Wireshark</a></h1>
+                                <header class="text-center element-tall-top element-no-bottom os-animation condensed" data-os-animation="fadeIn" data-os-animation-delay="0s">
+                                    <h1 class="bigger hairline bordered bordered-normal">About Wireshark
 
-      <a class="pull-right" href="http://www.wiresharkbook.com/"><img src="{{ cdn.asset('images/troubleshooting_with_wireshark_book.png') }}"></a>
+                </h1>
 
-      <p>
+                                </header>
+                                <div style="margin-bottom: 20px;" class="col-md-12">
+                                <div style="margin-bottom: 20px!important; margin-top: 40px!important" class="element-normal-top element-normal-bottom os-animation" data-os-animation="fadeInLeft" data-os-animation-delay="0s">
+                                    <div class="tabbable tabls-below">
+                                        <ul class="nav nav-tabs" data-tabs="tabs">
+                                            <!-- Nav tabs -->
+                                            <li class="active"><a href="#1398253364-1-69" data-toggle="tab">About</a>
+                                            </li>
+                                            <li><a href="#1398253364-2-66" data-toggle="tab">Features</a>
+                                            </li>
+                                            <li ><a href="#1398253522514-2-10" data-toggle="tab">Awards and Accolades</a>
+                                            </li>
+                                            <li><a data-toggle="tab" href="#12345">Authors</a></li>
+                                            <li><a href="#11111" data-toggle="tab">SharkFest</a></li>
+                                        </ul>
+                                        <div class="tab-content">
+                                            <!-- Tab panes -->
+                                            <div class="tab-pane fade in active" id="1398253364-1-69">
+                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                                    <p>
+                                                        <strong>Wireshark</strong> is the world's foremost network protocol analyzer. It lets you see what's happening on your network at a microscopic level. It is the de facto (and often de jure) standard across many industries and educational institutions.
+                                                    </p>
+                                                    <p>
+                                                        <strong>Wireshark</strong> development thrives thanks to the contributions of networking experts across the globe. It is the continuation of a project that started in 1998.
+                                                    </p>
 
-By Laura Chappell<br/>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane fade" id="1398253364-2-66">
+                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                                    <p>
+                                                        <strong>Wireshark</strong> has a rich feature set which includes the following:
+                                                    </p>
+                                                    <ul>
+                                                        <li>Deep inspection of hundreds of protocols, with more being added all the time</li>
+                                                        <li>Live capture and offline analysis</li>
+                                                        <li>Standard three-pane packet browser</li>
+                                                        <li>Multi-platform: Runs on Windows, Linux, OS X, Solaris, FreeBSD, NetBSD, and many others</li>
+                                                        <li>Captured network data can be browsed via a GUI, or via the TTY-mode TShark utility</li>
+                                                        <li>The most powerful display filters in the industry</li>
+                                                        <li>Rich VoIP analysis</li>
+                                                        <li>Read/write many different capture file formats: tcpdump (libpcap), Pcap NG, Catapult DCT2000, Cisco Secure IDS iplog, Microsoft Network Monitor, Network General Sniffer® (compressed and uncompressed), Sniffer® Pro, and NetXray®, Network Instruments Observer, NetScreen snoop, Novell LANalyzer, RADCOM WAN/LAN Analyzer, Shomiti/Finisar Surveyor, Tektronix K12xx, Visual Networks Visual UpTime, WildPackets EtherPeek/TokenPeek/AiroPeek, and many others</li>
+                                                        <li>Capture files compressed with gzip can be decompressed on the fly</li>
+                                                        <li>Live data can be read from Ethernet, IEEE 802.11, PPP/HDLC, ATM, Bluetooth, USB, Token Ring, Frame Relay, FDDI, and others (depending on your platform)</li>
+                                                        <li>Decryption support for many protocols, including IPsec, ISAKMP, Kerberos, SNMPv3, SSL/TLS, WEP, and WPA/WPA2</li>
+                                                        <li>Coloring rules can be applied to the packet list for quick, intuitive analysis</li>
+                                                        <li>Output can be exported to XML, PostScript®, CSV, or plain text</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane fade" id="1398253522514-2-10">
+                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                                    <p>
+                                                        <a href="http://www.eweek.com/c/a/Linux-and-Open-Source/The-Most-Important-OpenSource-Apps-of-All-Time/5/">eWeek • The Most Important Open-Source Apps of All Time</a>
+                                                        <br>
+                                                        <a href="http://www.pcmag.com/article2/0,2817,2360038,00.asp">PC Magazine • Editor's Choice</a><br>
+                                                        <a href="http://www.siteadvisor.com/sites/wireshark.org">McAfee SiteAdvisor</a>
+                                                        <br>
+                                                        <a href="http://sectools.org/">Insecure.Org / Sectools.Org</a>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane fade" id="12345">
+                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                                    <table class="table table-condensed table-greenbar">
+                                                    {% include 'authors.html' %}
+                                                    </table>
 
-Foreword by Gerald Combs<br/>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane fade" id="11111">
+                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                                    <p>
+                                                        <a href="http://sharkfest.wireshark.org">SharkFest</a>
+                                                        is an annual 4-day educational conference focused on sharing knowledge, experience and best practices among members of the Wireshark global developer and user communities. Participants come together to hone their skills in the art of packet analysis by attending a rich and varied schedule of sessions taught by the most seasoned experts in the industry.</p>
+                                                        <p>
+                                                        Click <a href="http://sharkfest.wireshark.org">HERE</a> to find out more!
+                                                    </p>
+                                                </div>
+                                            </div>
 
-Edited by Jim Aragon<br/>
+                                        </div>
+                                    </div>
+                                </div>
+                                </li>
+                                </ul>
+                                </div>
+                                <div class="panel panel-danger  element-medium-top element-medium-bottom os-animation" data-os-animation="fadeInUp" data-os-animation-delay="1s">
 
-      </p>
-      <p>
+                                    <div class="col-md-12">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">
+                                            Take Wireshark to New <strike>Depths</strike> Heights with Riverbed Technology
+                                        </h3>
+                                    </div>
+                                    <div class="panel-body swatch-gray" style="margin-top: -10px;margin-bottom: 40px;">
+                                        <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
 
-This book focuses on the tips and techniques used to identify the symptoms and
-determine possible causes of lousy network performance using Wireshark. Join
-Laura for the live course as well!
+                                                    <h4 style="text-align: center;">
+                                                        Riverbed is Wireshark's primary sponsor and provides our funding. <a href="http://www.riverbed.com/products-solutions/products/network-performance-management/">They also make great products.</a></h4>
 
-      </p>
+                                                        <div style="margin-top: 20px;" class="col-md-6">
+                                                        <span id="enhanceTXT"><i>I have a lot of traffic...</i></span>
 
-      <p class="more"><a href="http://wiresharkbook.com/troubleshooting.html" title="Book Info…">Book Info <span class="link-arrow"></span></a></p>
-      <p class="more"><a href="http://wiresharktraining.com/troubleshooting2014.html" title="Course Info…">Course Info <span class="link-arrow"></span></a></p>
-      {# #}
-
-<!--
-        <h3 class="title"><a href="http://sectools.org" title="">#1 on SecTools.Org</a></h3>
-        <p class="postinfo">November 7, 2011</p>
-        <p>
-Fyodor (of <href url="http://www.insecure.org/" name="Nmap"> fame)
-recently revamped <href url="http://sectools.org" name="SecTools.Org">.
-After <href url="/news/20060621.html" name="hovering for years in the second spot">
-Wireshark is finally number one!
-        </p>
-        <p>
-Thanks to all of the users and developers for making this happen!
-        </p>
--->
-
-      <p class="more"><a href="/news/" title="More News…">More News <span class="link-arrow"></span></a></p>
-    </div>
-
-    <div class="ws-well">
-      <div class="ws-well-heading">Latest Release<a class="rss" href="https://www.wireshark.org/lists/wireshark-announce.rss" title="RSS…"><span>RSS</span></a></div>
-      <h1 class="title">
-        <a href="/download.html">Stable: Wireshark {{ versions.stable }}</a>
-      </h1>
-      <p class="postinfo">
-        <a href="/news/20150812.html">{{ versions.stable_win32inst_date|date('%B %-d, %Y') }}</a>
-      </p>
-      <p>
-Wireshark {{ versions.stable }} has been released. Installers for
-Windows, Mac OS X 10.6 and above, and source code are
-now available.
-      </p>
-
-      {#
-      <h1 class="title">
-        <a href="/download.html#oldstable_release">Old Stable: Wireshark {{ versions.oldstable }}</a>
-      </h1>
-      <p class="postinfo">
-        <a href="/news/20150512.html">{{ versions.oldstable_win32inst_date|date('%B %-d, %Y') }}</a>
-      </p>
-      #}
-
-      <h1 class="title">
-        <a href="/download.html#development_release">Development: Wireshark {{ versions.development }}</a>
-      </h1>
-      <p class="postinfo">
-        <a href="/news/20150902.html">{{ versions.development_win32inst_date|date('%B %-d, %Y') }}</a>
-      </p>
-
-      <p class="more"><a href="/download.html" title="Download Page…">Download Page <span class="link-arrow"></span></a></p>
-    </div>
-  </div>
+                                                        <h4 style="margin-top: 4px; margin-bottom: 4px;">ANSWER: <span id="enhanceTXT2">SteelCentral&#8482; Packet Analyzer PE $29.95/yr</span></h4>
 
 
-  <div class="col col-lg-4">
+                                                        <ul style="padding: 0;list-style-type: none;">
+                                                            <li>• Visually rich, powerful LAN analyzer</li>
+                                                            <li>• Quickly access very large pcap files</li>
+                                                            <li>• Professional, customizable reports</li>
+                                                            <li>• Advanced triggers and alerts</li>
+                                                            <li>• Fully integrated with Wireshark and AirPcap&#8482;</li>
+                                                        </ul>
 
-    <div class="ws-well">
-      <div class="ws-well-heading">Wireshark Blog<a class="rss" href="https://blog.wireshark.org/feed/" title="RSS…"><span>RSS</span></a></div>
 
-{{ blog_entries.list() }}
 
-      <p class="more">
-        <a href="https://blog.wireshark.org/" title="View More Wireshark Blog Entries…">More Blog Entries <span class="link-arrow"></span></a>
-      </p>
-    </div>
+                                                        <a href="http://www.riverbed.com/go/SteelCentral_PacketAnalyzer.html" id="sponsorButton" class="btn btn-default btn-sm element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s ">Buy $29.95 Annual Subscription Now</a></p>
+                                                        </div>
 
-    <div class="ws-well">
-      <div class="ws-well-heading">Videos</div>
 
-{#-
-;;; http://www.reelseo.com/youtube-thumbnail-image/
-;;; http://img.youtube.com/vi/U0QABcTD-xc/0.jpg
--#}
+                                                        <div class="col-md-6">
+                                                            <img style="padding: 15px; margin-top: 12px;" src="assets/theme-2015/images/analyzer.png">
+                                                        </div>
+                                                    </div>
+                                                    <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                                        <div class="col-md-7">
+                                                            <h4 style="margin-bottom: 9px;"><span id="enhanceTXT"><i> I need to capture wireless traffic...</i></span>
+                                                            <h4>ANSWER: <span id="enhanceTXT2"> AirPcap&#8482; 802.11 Packet Capture</span></h4>
 
-{{ videos.catalog(3) }}
+                                                        <ul style="padding: 0;list-style-type: none; margin-top: 4px;">
+                                                            <li>• WLAN packet capture and transmission</li>
+                                                            <li>• Full 802.11 a/b/g/n support</li>
+                                                            <li>• View management, control and data frames</li>
+                                                            <li>• Multi-channel aggregation (with multiple adapters)</li>
+                                                        </ul>
+                                                        <a href="http://www.riverbed.com/products-solutions/products/performance-management/wireshark-enhancement-products/Wireless-Traffic-Packet-Capture.html" id="sponsorButton" class="btn btn-default btn-sm element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s ">Learn More</a>
+                                                        <a href="https://www.cacetech.com/products/catalog/product_info.php?products_id=69" id="sponsorButton" class="btn btn-default btn-sm element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s ">Buy Now</a>
+                                                        </div>
+                                                        <div class="col-md-5">
+                                                            <img style="margin-top:20px;" src="assets/theme-2015/images/airpcap.png">
+                                                        </div>
+                                                    </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
 
-<p class="more">
-  <a href="/docs/" title="All Wireshark Videos…">View All Wireshark Videos <span class="link-arrow"></span></a>
-</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="learnWS" class="section swatch-blue">
+                    <div class="background-overlay grid-overlay-20 " style="background-color: rgba(0,0,0,0.2);"></div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12 ">
 
-    </div>
-  </div>
+                                <header class="text-center element-tall-top element-no-bottom os-animation condensed" data-os-animation="fadeIn" data-os-animation-delay="0s">
+                                    <h1 class="bigger hairline bordered bordered-normal">Learn Wireshark
 
-  <div class="col col-lg-4">
+                </h1>
 
-    {% include 'enhancements.html' %}
+                                </header></div>
+                                <div class="col-md-6">
+                                <div id="learn" class="panel panel-primary  element-normal-top element-short-bottom os-animation" data-os-animation="fadeInUp" data-os-animation-delay="0.2s">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">
+                                        Wireshark Training
+                                        </h3>
+                                    </div>
+                                    <div class="panel-body swatch-gray">
+                                        <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                            <h4><a href="http://www.wiresharktraining.com/"><u>Wireshark University</u></a></h4>
+                                            <p>Co-founded by Laura Chappell, inspirational instructor, consultant, and Wireshark expert, provides training, Network Analyst Certification, and resources for all levels of Wireshark users.</p>
+                                            <p>Visit <a href="http://www.wiresharktraining.com/">http://www.wiresharktraining.com/</a>.</p>
+                                            <h4><a href="http://www.wiresharkbook.com/"><u>Wireshark Network Analysis</u></a></h4>
+                                            <p>The Official Wireshark Certified Network Analyst Study Guide is now available. Get your copy today!</p>
+                                            <h4><a href="http://www.wiresharkbook.com/epg.html"><u>Wireshark Certified Network Analyst: Official Exam Prep Guide</u></a></h4>
+                                            <p>Want to become a Wireshark Certified Network Analyst? This book gives you 300 practice questions along with an accompanying practice CD.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-13">
+                                <div id="learnDOC" class="panel panel-primary  element-normal-top element-short-bottom os-animation" data-os-animation="fadeInUp" data-os-animation-delay="0.2s">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">
+                                        User Documentation
+                                        </h3>
+                                    </div>
+                                    <div class="panel-body swatch-gray">
+                                        <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                            <h4><a href="https://www.wireshark.org/docs/wsug_html_chunked">User's Guide</a></h4>
+                                            <p>
+                                                <strong>The Wireshark User's Guide is available in several formats: </strong>
+                                                <br>
+                                                Web pages (browseable): <a href="https://www.wireshark.org/docs/wsug_html">One huge page</a> or <a href="https://www.wireshark.org/docs/wsug_html_chunked">multiple pages</a><br>
+                                                Web pages (ZIP file):  <a href="https://www.wireshark.org/download/docs/wsug_html.zip">One huge page</a> or <a href="https://www.wireshark.org/download/docs/wsug_html_chunked.zip">multiple pages</a><br>
+                                                PDF: <a href="https://www.wireshark.org/download/docs/user-guide-us.pdf">US</a>or <a href="https://www.wireshark.org/download/docs/user-guide-a4.pdf">A4</a><br>
+                                                Windows help: <a href="https://www.wireshark.org/download/docs/user-guide.chm">CHM file</a>
 
-  </div>
-</div>
+                                            </p>
+                                            <h4><a href="/docs/man-pages/">Command-line Manual Pages</a></h4>
+                                            <p>UNIX-style man pages for Wireshark, TShark, dumpcap, and other utilities</p>
+                                            <h4><a href="/docs/dfref/">Display Filter Reference</a></h4>
+                                            <p>All of Wireshark's display filters, from version 1.0.0 to present.</p>
+                                            <h4><a href="/docs/relnotes/">Release Notes</a></h4>
+                                            <p>Version 0.99.2
+                                            <h4><a href="/security/">Security Advisories</a></h4>
+                                            <p>Information about vulnerabilities in past releases and how to report a vulnerability</p>
+                                            <h4><a href="/bibliography.html">Bibliography</a></h4>
+                                            <p>Books, articles, videos and more!</p>
+                                            <h4><a href="/mirror.html">Mirroring Instructions</a></h4>
+                                            <p>How to set up a wireshark.org mirror</p>
+                                            <h4><a href="/export.html">Export Regulations</a></h4>
+                                            <p>Our primary distribution point and how it affects you</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                </div>
+
+
+                                </div>
+                                <div class="col-md-6">
+                                <div id="learn" class="panel panel-primary  element-normal-top element-short-bottom os-animation" data-os-animation="fadeInUp" data-os-animation-delay="0.2s">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">
+                                        Videos and Presentations
+                                        </h3>
+                                    </div>
+                                    <div class="panel-body swatch-gray">
+                                        <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                        <h4><a href="http://sharkfest.wireshark.org/">SharkFest Presentations</a></h4>
+                                            <p>
+                                                <a href="http://sharkfest.wireshark.org/">SharkFest</a> features presentations from a variety of knowledgeable, informative speakers.
+                                            </p>
+                                            <ul class="learnList">
+                                                <li><a href="http://sharkfest.wireshark.org/sf15.html">SharkFest'15</a></li>
+                                                <li><a href="http://sharkfest.wireshark.org/sf14.html">SharkFest'14</a></li>
+                                                <li><a href="http://sharkfest.wireshark.org/sf13.html">SharkFest'13</a></li>
+                                                <li><a href="http://sharkfest.wireshark.org/sf12.html">SharkFest'12</a></li>
+                                                <li><a href="http://sharkfest.wireshark.org/sf11.html">SharkFest'11</a></li>
+                                                <li><a href="http://sharkfest.wireshark.org/sf10.html">SharkFest'10</a></li>
+                                                <li><a href="http://sharkfest.wireshark.org/sf09.html">SharkFest'09</a></li>
+                                                <li><a href="http://sharkfest.wireshark.org/sf08.html">SharkFest'08</a></li>
+                                            </ul>
+                                            <h4>Videos</h4>
+                                            <p><strong>Hands on with Wireshark</strong> (11m 43s)<br>
+                                            <span>Hansang Bae shows you tips and tricks used by insiders and veterans. First in a series.</span></p>
+					    {# http://i4.ytimg.com/vi/U0QABcTD-xc/maxresdefault.jpg #}
+					    <a href="https://www.youtube.com/embed/U0QABcTD-xc"><img src="/assets/images/video_hansang_hands_on.jpg"></a>
+                                            {#<iframe width="300" height="169" src="https://www.youtube.com/embed/U0QABcTD-xc" frameborder="0" allowfullscreen></iframe>#}
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-13">
+                                <div id="learn" class="panel panel-primary  element-normal-top element-short-bottom os-animation" data-os-animation="fadeInUp" data-os-animation-delay="0.2s">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">
+                                        More Resources
+                                        </h3>
+                                    </div>
+                                    <div class="panel-body swatch-gray">
+                                        <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                            <h4><a href="http://ask.wireshark.org/">Wireshark Q&A <i class="fa fa-external-link"></i></a></h4>
+                                            <h4><a href="faq.html">Frequently Asked Questions <i class="fa fa-external-link"></i></a></h4>
+                                            <h4><a href="/lists/">Mailing Lists <i class="fa fa-external-link"></i></a></h4>
+                                            <h4><a href="/tools/">Online Tools <i class="fa fa-external-link"></i></a></h4>
+                                            <h4><a href="http://wiki.wireshark.org/">Wireshark Wiki <i class="fa fa-external-link"></i></a></h4>
+                                            <h4><a href="https://bugs.wireshark.org/">Bug Tracker <i class="fa fa-external-link"></i></a></h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                                <div class="col-md-13">
+                                <div id="learn" class="panel panel-primary  element-normal-top element-short-bottom os-animation" data-os-animation="fadeInUp" data-os-animation-delay="0.2s">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">
+                                        Development
+                                        </h3>
+                                    </div>
+                                    <div class="panel-body swatch-gray">
+                                        <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                            <h4><a href="https://www.wireshark.org/docs/wsdg_html_chunked">Developer's Guide</a></h4>
+                                            <p>
+                                                <strong>The Wireshark User's Guide is available in several formats: </strong>
+                                                <br>
+                                                Web pages (browseable): <a href="https://www.wireshark.org/docs/wsug_html">One huge page</a> or <a href="https://www.wireshark.org/docs/wsug_html_chunked">multiple pages</a><br>
+                                                Web pages (ZIP file):  <a href="https://www.wireshark.org/download/docs/wsug_html.zip">One huge page</a> or <a href="https://www.wireshark.org/download/docs/wsug_html_chunked.zip">multiple pages</a><br>
+                                                PDF: <a href="https://www.wireshark.org/download/docs/user-guide-us.pdf">US </a>or <a href="https://www.wireshark.org/download/docs/user-guide-a4.pdf">A4</a><br>
+                                                Windows help: <a href="https://www.wireshark.org/download/docs/user-guide.chm">CHM file</a>
+                                            </p>
+                                            <h4>Other Development Resources</h4>
+                                            <p><a href="http://www.protomatics.com/wireshark_dissector.html">Protomatics TSN.1 Tutorial</a></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                                </div>
+
+                    </div>
+                </section>
+                <section class="section swatch-gray">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-6 ">
+                                        <div class="figure element-medium-top element-no-bottom os-animation text-center" data-os-animation="fadeInLeft" data-os-animation-delay="0.3s">
+                                            <span class="figure-image">
+                            <img src="assets/theme-2015/images/troubleshooting.png" style="margin-left: 75px; margin-top: -20px; margin-bottom: 20px;" alt="Devices">
+                        </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 ">
+                                        <header class="text-left element-tall-top element-medium-bottom os-animation condensed" data-os-animation="fadeIn" data-os-animation-delay="0s">
+                                            <h1 class="bigger hairline bordered bordered-small">
+                            News and Events
+                        </h1>
+                                        </header>
+                                        <ul class="features-list element-no-top element-no-bottom features-white" data-linecolor="" data-os-animation="none" data-os-animation-delay="0s">
+                                            <li class="element-no-top element-short-bottom os-animation" data-os-animation="fadeInRight" data-os-animation-delay="0s">
+                                                <div class="features-list-icon">
+                                                    <i class="fa fa-align-justify"></i>
+                                                </div>
+                                                <h3>
+                Troubleshooting with Wireshark
+            </h3>
+                                                <p>
+                                                    By <strong> Laura Chappell</strong><br>
+                                                    Foreword by <strong>Gerald Combs</strong><br>
+                                                    Edit by <strong>Jim Aragon</strong>
+                                                </p>
+                                                <p>This book focuses on the tips and techniques used to identify the symptoms and determine possible causes of lousy network performance using Wireshark. Join Laura for the live course as well!</p>
+                                                <a class="link" href="http://wiresharkbook.com/troubleshooting.html">Book Info <span style="font-size: 10px;">&#9654;</span></a>
+                                                <br>
+                                                <a class="link" href="http://wiresharktraining.com/troubleshooting2014.html">Course Info <span style="font-size: 10px;">&#9654;</span></a>
+                                                <br>
+                                                <a class="link" href="https://www.wireshark.org/news/">More News <span style="font-size: 10px;">&#9654;</span></a>
+                                            </li>
+
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="download" class="section swatch-black section-text-shadow section-inner-shadow">
+                    <div class="background-media" style="background-image: url('assets/theme-2015/images/background1.jpg'); background-repeat: no-repeat; background-size: cover; background-attachment: fixed; background-position: 50%;" data-start="background-position:50% 50%"
+                    data-70-top-bottom="background-position:50% 70%">
+                    </div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12 text-left">
+
+                                <header class="text-center  element-normal-top element-no-bottom not-condensed os-animation" data-os-animation="fadeInUp" data-os-animation-delay="0s">
+                                    <h1 style="text-shadow: 1px 2px 1px #000;" class="bigger hairline bordered bordered-normal">
+                    <strong>Download Wireshark</strong>
+
+                </h1>
+                                </header>
+                                <p style="text-shadow: 1px 1px 1px #000; font-size: 18px; text-align: center;"><strong>
+                                The current stable release of Wireshark is {{ versions.stable }}.
+				</strong></p>
+                                <p style="text-shadow: 1px 1px 1px #000; font-size: 18px; text-align: center;"><strong>
+				You can also download the latest development release ({{ versions.development }}) and documentation.
+				</strong></p>
+                         <div id="accordion_836" class="panel-group  element-short-top element-short-bottom os-animation" data-os-animation="fadeInLeft" data-os-animation-delay="0s">
+{#
+  Contents of panel-ws-download are updated with the nearest download prefix
+  via update_dl_elements below.
+#}
+                            <div class="panel panel-primary panel-ws-download">
+                                        <div class="panel-heading">
+                                            <a href="#group_873" class="accordion-toggle" data-parent="#accordion_836" data-toggle="collapse">Stable Release ({{ versions.stable }}) • <span class="weak">{{ versions.stable_win32inst_date|date('%B %-d, %Y') }}</span></a>
+                                        </div>
+                                        <div id="group_873" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                                    <p>
+							<span class="dl_arrow" id="win64"></span>
+                                                        <a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.stable }}.exe">Windows Installer (64-bit)</a>
+                                                        <br>
+							<span class="dl_arrow" id="win32"></span>
+                                                        <a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.stable }}.exe">Windows Installer (32-bit)</a>
+                                                        <br>
+							<span class="dl_arrow"></span>
+                                                        <a href="{{ versions.download_prefix }}/win32/WiresharkPortable-{{ versions.stable }}.paf.exe">Windows PortableApps (32-bit)</a>
+                                                        <br>
+							<span class="dl_arrow" id="macintel64"></span>
+                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
+                                                        <br>
+							<span class="dl_arrow" id="macintel"></span>
+                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
+
+                                                        <div class="osx-encouragement btn btn-default btn-sm element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s ">OS X users should try the development release below first</div>
+							<br>
+
+							<span class="dl_arrow"></span>
+                                                        <a <style="color: rgb(99, 229, 253)" href="{{ versions.download_prefix }}/src/wireshark-{{ versions.stable }}.tar.bz2">Source Code</a>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                            {#
+                                    <div class="panel panel-primary  panel-ws-download">
+                                        <div class="panel-heading">
+                                            <a href="#group_890" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Old Stable Release (1.10.11) • <span class="weak">November 12, 2014</span></a>
+                                        </div>
+                                        <div id="group_890" class="panel-collapse collapse ">
+                                            <div class="panel-body">
+                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                                    <p>
+							<span class="dl_arrow" id="win64"></span>
+                                                        <a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.oldstable }}.exe">Windows Installer (64-bit)</a>
+                                                        <br>
+							<span class="dl_arrow" id="win32"></span>
+                                                        <a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.oldstable }}.exe">Windows Installer (32-bit)</a>
+                                                        <br>
+							<span class="dl_arrow"></span>
+                                                        <a href="{{ versions.download_prefix }}/win32/WiresharkPortable-{{ versions.oldstable }}.paf.exe">Windows PortableApps (32-bit)</a>
+                                                        <br>
+							<span class="dl_arrow" id="macintel64"></span>
+                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
+                                                        <br>
+							<span class="dl_arrow" id="macintel"></span>
+                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
+							<br>
+							<span class="dl_arrow"></span>
+                                                        <a style="color: rgb(99, 229, 253)" href="{{ versions.download_prefix }}/src/wireshark-{{ versions.oldstable }}.tar.bz2">Source Code</a>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                            #}
+                                    <div class="panel panel-primary panel-ws-download">
+                                        <div class="panel-heading">
+                                            <a href="#group_899" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Development Release ({{ versions.development }}) • <span class="weak">{{ versions.development_win32inst_date|date('%B %-d, %Y') }}</span></a>
+                                        </div>
+                                        <div id="group_899" class="panel-collapse collapse ">
+                                            <div class="panel-body">
+                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                                    <p>
+							<span class="dl_arrow" id="win64"></span>
+                                                        <a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.development }}.exe">Windows Installer (64-bit)</a>
+                                                        <br>
+							<span class="dl_arrow" id="win64"></span>
+                                                        <a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.development }}.exe">Windows Installer (32-bit)</a>
+                                                        <br>
+							<span class="dl_arrow"></span>
+                                                        <a href="{{ versions.download_prefix }}/win32/WiresharkPortable_{{ versions.development }}.paf.exe">Windows PortableApps (32-bit)</a>
+                                                        <br>
+							<span class="dl_arrow" id="macintel64"></span>
+                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
+                                                        <br>
+							<span class="dl_arrow" id="macintel"></span>
+                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
+							<br>
+							<span class="dl_arrow"></span>
+                                                        <a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.development }}.tar.bz2">Source Code</a>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="panel panel-primary">
+                                        <div class="panel-heading">
+                                            <a href="#group_898" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Documentation</a>
+                                        </div>
+                                        <div id="group_898" class="panel-collapse collapse ">
+                                            <div class="panel-body">
+                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                                    <p>
+                                                        <a href="/docs/wsug_html_chunked/">Online (Multiple Pages)</a>
+                                                        <br>
+                                                        <a href="/docs/wsug_html/">Online (Single Page)</a>
+                                                        <br>
+                                                        <a href="/docs/">All Documentation</a><br>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+{#
+                                    <div class="panel panel-primary">
+                                        <div class="panel-heading">
+                                            <a href="#group_897" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Having Problems?</a>
+                                        </div>
+                                        <div id="group_897" class="panel-collapse collapse ">
+                                            <div class="panel-body">
+                                                <div id="highlightedA" class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                                    <p><a href="#spelunking">Explore our download area</a> or look in our <a href="#thirdparty">third party package list below.</a></p>
+
+                                                    <h3>Installation Notes</h3>
+                                                    <p>For a complete list of system requirements and supported platforms, please consult the<a href="https://www.wireshark.org/docs/wsug_html_chunked/ChIntroPlatforms.html"> User's Guide.</a>
+                                                    <br>
+                                                    Information about each release can be found in the release notes.
+                                                    <br>
+                                                    Each Windows package comes with the latest stable release of <a href="http://www.winpcap.org/">WinPcap</a>, which is required for live packet capture. If needed you can install the latest development release from the<a href="http://www.winpcap.org/install/default.htm"> WinPcap download page. </a>
+                                                    </p>
+
+                                                    <h3>Live on the Bleeding Edge</h3>
+                                                    <p>You can download source code packages and Windows installers which are automatically created each time code is checked into the <a href="https://code.wireshark.org/review/#/admin/projects/wireshark">source code repository.</a> These packages are available in the<a href="https://www.wireshark.org/download/automated/"> automated build section</a> of our download area.</p>
+
+                                                    <h3 id="spelunking">Go Spelunking</h3>
+                                                    <ul>
+                                                    <li><a href="http://wireshark.askapache.com/download">askApache (http, us)</a></li>
+                                                    <li><a href="ftp://ftp.uni-kl.de/pub/wireshark">University of Kaiserslautern (ftp, de)</a></li>
+                                                    <li><a href="http://ftp.uni-kl.de/pub/wireshark">University of Kaiserslautern (http, de)</a></li>
+                                                    <li><a href="http://nervion.us.es/wsdownload/">University of Seville (http, es)</a></li>
+                                                    <li><a href="https://1.as.dl.wireshark.org/">Wireshark AS 1 (https, sg)</a></li>
+                                                    <li><a href="https://1.eu.dl.wireshark.org/">Wireshark EU 1 (https, nl)</a></li>
+                                                    <li><a href="https://1.na.dl.wireshark.org/">Wireshark NA 1 (https, us)</a></li>
+                                                    <li><a href="https://2.na.dl.wireshark.org/">Wireshark NA 2 (https, us)</a></li>
+                                                    <li><a href="https://www.wireshark.org/download">Wireshark.org (https, us)</a></li>
+                                                    <li><a href="http://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/">Yamagata University (http, jp)</a></li>
+                                                    </ul>
+
+                                                    <h3>Stay Current</h3>
+
+                                                    <p>You can stay informed about new Wireshark releases by subscribing to the wireshark-announce mailing list. We also provide a <a href="https://www.wireshark.org/wireshark-pad.xml"> PAD file</a> to make automated checking easier.</p>
+
+                                                    <h3>Verify Downloads</h3>
+                                                    <p>File hashes for the 1.12.7 release can be found in the <a href="https://www.wireshark.org/download/SIGNATURES-1.12.7.txt"> signatures file.</a> It is signed with <a href="https://www.wireshark.org/download/gerald_at_wireshark_dot_org.gpg"> key id 0x21F2949A.</a></p>
+
+                                                    <h3>Stay Legal</h3>
+                                                    <p>Wireshark is subject to U.S. export regulations. Take heed. Consult a lawyer if you have any questions.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+#}
+{#
+                                    <div class="panel panel-primary" style="margin-bottom: 40px;">
+                                        <div class="panel-heading">
+                                            <a href="#group_896" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Third-Party Packages</a>
+                                        </div>
+                                        <div id="group_896" class="panel-collapse collapse ">
+                                            <div class="panel-body">
+                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                                                    <p>Wireshark packages are available for most platforms, including the ones listed below.</p>
+                                                    <table id="highlightedA" class="table table-condensed table-greenbar">
+<tbody>
+<tr><th>Vendor / Platform</th><th>Sources</th></tr>
+<tr><td>Apple / Mac OS X</td>
+<td>
+<a href="https://github.com/mxcl/homebrew/blob/master/Library/Formula/wireshark.rb">Homebrew</a><br>
+<a href="https://www.macports.org/">MacPorts</a><br>
+<a href="http://pdb.finkproject.org/pdb/package.php/wireshark">Fink</a>
+</td></tr>
+<tr><td>Arch Linux / Arch Linux</td>
+<td>
+<a href="https://www.archlinux.org/packages/?sort=&amp;q=wireshark">Standard package</a>
+</td>
+</tr>
+<tr><td>Canonical / Ubuntu</td>
+<td>
+<a href="https://launchpad.net/ubuntu/+source/wireshark">Standard package</a><br>
+<a href="https://launchpad.net/~wireshark-dev/+archive/ubuntu/stable">Latest stable PPA</a>
+</td>
+</tr>
+<tr>
+<td>Debian / Debian GNU/Linux</td>
+<td>
+<a href="https://packages.qa.debian.org/w/wireshark.html">Standard package</a>
+</td>
+</tr>
+<tr>
+<td>The FreeBSD Project / FreeBSD</td>
+<td>
+<a href="https://www.freshports.org/net/wireshark/">Standard package</a>
+</td>
+</tr>
+<tr>
+<td>Gentoo Foundation / Gentoo Linux</td>
+<td>
+<a href="https://packages.gentoo.org/package/net-analyzer/wireshark">Standard package</a>
+</td>
+</tr>
+<tr><td>HP / HP-UX</td>
+<td>
+<a href="http://hpux.connect.org.uk/">Porting And Archive Centre for HP-UX</a>
+</td></tr>
+<tr><td>Mandriva / Mandriva Linux</td> <td>Standard package</td></tr>
+<tr>
+<td>NetBSD Foundation / NetBSD</td>
+<td>
+<a href="ftp://ftp.netbsd.org/pub/pkgsrc/current/pkgsrc/net/wireshark/">Standard package</a>
+</td>
+</tr>
+<tr><td>Novell / openSUSE, SUSE Linux</td> <td>Standard package</td></tr>
+<tr>
+<td>OpenPKG / OpenPKG Project</td>
+<td>
+<a href="http://www.openpkg.org/product/packages/?package=wireshark">Standard package</a>
+</td>
+</tr>
+<tr>
+<td>PC-BSD Software · iXsystems / PC-BSD</td>
+<td>
+<a href="http://pbidir.com/bt/pbi/67/wireshark">Push Button Installer</a>
+</td>
+</tr>
+<tr><td>PCLinuxOS / PCLinuxOS</td> <td>Standard package</td></tr>
+<tr>
+<td>Red Hat / Fedora</td>
+<td>
+<a href="https://admin.fedoraproject.org/pkgdb/acls/name/wireshark">Standard package</a>
+</td>
+</tr>
+<tr><td>Red Hat / Red Hat Enterprise Linux</td> <td>Standard package</td></tr>
+<tr><td>rPath / rPath Linux</td> <td>Standard package</td></tr>
+<tr><td>Slackware Linux / Slackware</td>
+<td>
+<a href="http://slackbuilds.org/">SlackBuilds.org</a>
+</td></tr>
+<tr><td>Oracle / Solaris</td>
+<td>
+<a href="https://www.opencsw.org/">CSW</a><br>
+<a href="https://www.sunfreeware.com/">Sunfreeware.com</a><br>
+<a href="https://unixpackages.com/">UNIX Packages</a>
+</td></tr>
+<tr><td>* / *</td>
+<td>
+<a href="http://www.thewrittenword.com/">The Written Word</a>
+</td></tr>
+<caption>
+<strong>Standard package</strong>: Wireshark is available via the default
+packaging system on that platform.
+</caption>
+</tbody>
+</table>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+#}
+                                <p style="text-shadow: 1px 1px 1px #000; font-size: 18px; text-align: center;"><strong>
+                                More downloads and documentation can be found on the <a href="/download.html">downloads page</a>.
+				</strong></p>
+
+                                </div>
+
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+<script src="/mirrors.js?geo=1"></script>
+<script src="{{ get_asset('/js/fill_dl.js') }}"></script>
+<script>
+$(document).ready(function(){
+  update_dl_elements(".table-ws-download", "{{ versions.download_prefix }}");
+});
+</script>
 
 {% endblock content %}
