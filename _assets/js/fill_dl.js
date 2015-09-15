@@ -3,7 +3,8 @@
 // Requires variables stable_ver, oldstable_ver, development_ver
 
 //var dl_arrow = '<img src="/image/dlarrow.png">';
-var dl_arrow = '<i class="glyphicon glyphicon-download"></i>';
+//var dl_arrow = '<i class="glyphicon glyphicon-download"></i>';
+var dl_arrow = '<i class="fa fa-download"></i>';
 var total_weight = 0;
 var rand_weight = 0;
 var cur_weight = 0;
