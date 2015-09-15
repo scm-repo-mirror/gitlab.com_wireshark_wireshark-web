@@ -1,16 +1,15 @@
-{% extends 'layout.html' %}
+{% extends 'layout-home.html' %}
 {% import 'link.html' as link %}
-
-{#
-#include "pageparts.wml"
-#}
 
 {% block title %}Get Involved{% endblock %}
 
 {% block content %}
 
+<section id="development_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">Get Involved With Wireshark</div>
 
@@ -132,14 +131,18 @@
   <ul>
 
   </div>{# ws-well #}
-  </div>{# col-lg-8 #}
+  </div>{# col-md-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col col-md-4">
 
     {% include 'enhancements.html' %}
 
-  </div>
+  </div>{# col-md-4 #}
 
 </div>
+
+    </div>{# container #}
+</section>
+
 
 {% endblock content %}
