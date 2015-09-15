@@ -1,15 +1,15 @@
-{% extends 'layout.html' %}
+{% extends 'layout-home.html' %}
 {% import 'security_advisory_list.html' as security_advisory_list %}
-
-{# $Id$
-#}
 
 {% block title %}Security Advisories{% endblock %}
 
 {% block content %}
 
+<section id="security_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">{{ self.title() }}</div>
 
@@ -58,14 +58,17 @@
   </ul>
 
     </div>{# ws-well #}
-  </div>{# col col-lg-8 #}
+  </div>{# col col-md-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col col-md-4">
 
     {% include 'enhancements.html' %}
 
   </div>
 
-</div>
+</div>{# row #}
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}
