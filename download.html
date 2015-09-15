@@ -26,7 +26,82 @@
 
     </div>
 
-{{ versions.download_box() }}
+<div id="dl_box"><div class="accordion" id="dl-accordion">
+
+  <div class="accordion-group">
+    <div class="accordion-heading active" id="stable-rel-heading">
+      <a class="accordion-toggle" data-parent="#dl-accordion" data-toggle="collapse" href="#stable-rel">Stable Release ({{ versions.stable }})</a>    </div>
+    <div class="accordion-body collapse in" id="stable-rel">
+      <div class="accordion-inner">
+	<ul class="list-unstyled">
+	  <li><span class="dl_arrow" id="win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.stable }}.exe">Windows Installer (64-bit)</a></li>
+	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.stable }}.exe">Windows Installer (32-bit)</a></li>
+	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/win32/WiresharkPortable-{{ versions.stable }}.paf.exe">Windows PortableApps (32-bit)</a></li>
+	  <li><span class="dl_arrow" id="macintel64"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></li>
+	  <li><span class="dl_arrow" id="macintel"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a></li>
+	  <li><span class="dl_arrow"><span class="label label-info">OS X users should try the development release below first</span></li>
+	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.stable }}.tar.bz2">Source Code</a></li>
+	</ul>
+      </div>
+    </div>
+  </div>
+
+  {#
+  <div class="accordion-group">
+    <div class="accordion-heading active" id="stable-rel-heading">
+      <a class="accordion-toggle" data-parent="#dl-accordion" data-toggle="collapse" href="#stable-rel">Stable Release ({{ versions.oldstable }})</a>    </div>
+    <div class="accordion-body collapse in" id="stable-rel">
+      <div class="accordion-inner">
+	<ul class="list-unstyled">
+	  <li><span class="dl_arrow" id="win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.oldstable }}.exe">Windows Installer (64-bit)</a></li>
+	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.oldstable }}.exe">Windows Installer (32-bit)</a></li>
+	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/win32/WiresharkPortable-{{ versions.oldstable }}.paf.exe">Windows PortableApps (32-bit)</a></li>
+	  <li><span class="dl_arrow" id="macintel64"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></li>
+	  <li><span class="dl_arrow" id="macintel"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a></li>
+	  <li><span class="dl_arrow"><span class="label label-info">OS X users should try the development release below first</span></li>
+	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.oldstable }}.tar.bz2">Source Code</a></li>
+	</ul>
+      </div>
+    </div>
+  </div>
+  #}
+
+  <div class="accordion-group">
+    <div class="accordion-heading" id="development-rel-heading">
+      <a class="accordion-toggle" data-parent="#dl-accordion" data-toggle="collapse" href="#development-rel">Development Release ({{ versions.development }})</a>    </div>
+    <div class="accordion-body collapse" id="development-rel">
+      <div class="accordion-inner">
+	<ul class="list-unstyled">
+	  <li><span class="dl_arrow" id="win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.development }}.exe">Windows Installer (64-bit)</a></li>
+	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.development }}.exe">Windows Installer (32-bit)</a></li>
+	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/win32/WiresharkPortable_{{ versions.development }}.paf.exe">Windows PortableApps</a></li>
+	  <li><span class="dl_arrow" id="macintel64"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></li>
+	  <li><span class="dl_arrow" id="macintel"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 32.dmg">OS X 10.5 and later Intel 32-bit .dmg</a></li>
+	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.development }}.tar.bz2">Source Code</a></li>
+	</ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-group">
+    <div class="accordion-heading" id="documentation-heading">
+      <a class="accordion-toggle" data-parent="#dl-accordion" data-toggle="collapse" href="#documentation">Documentation</a>    </div>
+    <div class="accordion-body collapse" id="documentation">
+      <div class="accordion-inner">
+	<ul class="list-unstyled">
+	  <li><a href="/docs/wsug_html_chunked/">Online (Multiple Pages)</a></li>
+	  <li><a href="/docs/wsug_html/">Online (Single Page)</a></li>
+	  <li><a href="/download/docs/user-guide-us.pdf">U.S. PDF</a></li>
+	  <li><a href="/download/docs/user-guide-a4.pdf">A4 PDF</a></li>
+	  <li><a href="/download/docs/user-guide.chm">Windows HTML Help</a></li>
+	  <li><a href="/docs/">All Documentation</a></li>
+	</ul>
+      </div>
+    </div>
+  </div>
+  
+</div>
+</div>
 
     <div class="ws-well">
       <div class="ws-well-heading">Having Problems?</div>
