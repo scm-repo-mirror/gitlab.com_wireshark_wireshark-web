@@ -24,9 +24,10 @@
 
 
 <div id="accordion_download" class="panel-group">
+  
   <div class="panel panel-primary panel-ws-download">
     <div class="panel-heading">
-	<a href="#group_accordion_stable" class="accordion-toggle" data-parent="#accordion_836" data-toggle="collapse">Stable Release ({{ versions.stable }})</a>
+	<a href="#group_accordion_stable" class="accordion-toggle" data-parent="#accordion_download" data-toggle="collapse">Stable Release ({{ versions.stable }})</a>
     </div>
     <div id="group_accordion_stable" class="panel-collapse collapse in">
       <div class="panel-body">
@@ -45,24 +46,45 @@
   </div>
 
   {#
-  <div class="accordion-group">
-    <div class="accordion-heading active" id="stable-rel-heading">
-      <a class="accordion-toggle" data-parent="#dl-accordion" data-toggle="collapse" href="#stable-rel">Stable Release ({{ versions.oldstable }})</a>    </div>
-    <div class="accordion-body collapse in" id="stable-rel">
-      <div class="accordion-inner">
+  <div class="panel panel-primary panel-ws-download">
+    <div class="panel-heading">
+	<a href="#group_accordion_oldstable" class="accordion-toggle" data-parent="#accordion_download" data-toggle="collapse">Old Stable Release ({{ versions.oldstable }})</a>
+    </div>
+    <div id="group_accordion_oldstable" class="panel-collapse collapse">
+      <div class="panel-body">
+
 	<ul class="list-unstyled list-ws-download">
 	  <li><span class="dl_arrow" id="win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.oldstable }}.exe">Windows Installer (64-bit)</a></li>
 	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.oldstable }}.exe">Windows Installer (32-bit)</a></li>
 	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/win32/WiresharkPortable-{{ versions.oldstable }}.paf.exe">Windows PortableApps (32-bit)</a></li>
 	  <li><span class="dl_arrow" id="macintel64"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></li>
 	  <li><span class="dl_arrow" id="macintel"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a></li>
-	  <li><span class="dl_arrow"><span class="label label-info">OS X users should try the development release below first</span></li>
 	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.oldstable }}.tar.bz2">Source Code</a></li>
 	</ul>
       </div>
     </div>
   </div>
+
   #}
+
+  <div class="panel panel-primary panel-ws-download">
+    <div class="panel-heading">
+	<a href="#group_accordion_development" class="accordion-toggle" data-parent="#accordion_download" data-toggle="collapse">Old Stable Release ({{ versions.development }})</a>
+    </div>
+    <div id="group_accordion_development" class="panel-collapse collapse">
+      <div class="panel-body">
+
+	<ul class="list-unstyled list-ws-download">
+	  <li><span class="dl_arrow" id="win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.development }}.exe">Windows Installer (64-bit)</a></li>
+	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.development }}.exe">Windows Installer (32-bit)</a></li>
+	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/win32/WiresharkPortable-{{ versions.development }}.paf.exe">Windows PortableApps (32-bit)</a></li>
+	  <li><span class="dl_arrow" id="macintel64"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></li>
+	  <li><span class="dl_arrow" id="macintel"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a></li>
+	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.development }}.tar.bz2">Source Code</a></li>
+	</ul>
+      </div>
+    </div>
+  </div>
 
   <div class="accordion-group">
     <div class="accordion-heading" id="development-rel-heading">
@@ -351,7 +373,7 @@ $(document).ready(function(){
   //var devleopment_ver = "{{ versions.development }}";
 
   //fill_dl_box("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
-  update_dl_elements(".list-ws-download", "{{ download_prefix }}");
+  update_dl_elements(".list-ws-download", "{{ versions.download_prefix }}");
   fill_dl_mirrors("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
 });
 </script>
