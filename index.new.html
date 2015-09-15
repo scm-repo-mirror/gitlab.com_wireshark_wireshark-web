@@ -13,12 +13,6 @@
 {% set rss_title='Wireshark News' %}
 {% set rss_url='https://www.wireshark.org/news.rss' %}
 
-{#
-  The default prefix for each of the downloads below. fill_dl.js
-  will replace this with the nearest mirror.
-#}
-{% set download_prefix='https://1.na.dl.wireshark.org' %}
-
 {% block content %}
             <article>
                 <section class="section swatch-black section-text-shadow section-inner-shadow" style="padding: 80px">
@@ -485,25 +479,25 @@
                                                 <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
                                                     <p>
 							<span class="dl_arrow" id="win64"></span>
-                                                        <a href="{{ download_prefix }}/win64/Wireshark-win64-{{ versions.stable }}.exe">Windows Installer (64-bit)</a>
+                                                        <a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.stable }}.exe">Windows Installer (64-bit)</a>
                                                         <br>
 							<span class="dl_arrow" id="win32"></span>
-                                                        <a href="{{ download_prefix }}/win32/Wireshark-win32-{{ versions.stable }}.exe">Windows Installer (32-bit)</a>
+                                                        <a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.stable }}.exe">Windows Installer (32-bit)</a>
                                                         <br>
 							<span class="dl_arrow"></span>
-                                                        <a href="{{ download_prefix }}/win32/WiresharkPortable-{{ versions.stable }}.paf.exe">Windows PortableApps (32-bit)</a>
+                                                        <a href="{{ versions.download_prefix }}/win32/WiresharkPortable-{{ versions.stable }}.paf.exe">Windows PortableApps (32-bit)</a>
                                                         <br>
 							<span class="dl_arrow" id="macintel64"></span>
-                                                        <a href="{{ download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
+                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
                                                         <br>
 							<span class="dl_arrow" id="macintel"></span>
-                                                        <a href="{{ download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
+                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
 
                                                         <div class="osx-encouragement btn btn-default btn-sm element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s ">OS X users should try the development release below first</div>
 							<br>
 
 							<span class="dl_arrow"></span>
-                                                        <a <style="color: rgb(99, 229, 253)" href="{{ download_prefix }}/src/wireshark-{{ versions.stable }}.tar.bz2">Source Code</a>
+                                                        <a <style="color: rgb(99, 229, 253)" href="{{ versions.download_prefix }}/src/wireshark-{{ versions.stable }}.tar.bz2">Source Code</a>
                                                     </p>
                                                 </div>
                                             </div>
@@ -519,22 +513,22 @@
                                                 <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
                                                     <p>
 							<span class="dl_arrow" id="win64"></span>
-                                                        <a href="{{ download_prefix }}/win64/Wireshark-win64-{{ versions.oldstable }}.exe">Windows Installer (64-bit)</a>
+                                                        <a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.oldstable }}.exe">Windows Installer (64-bit)</a>
                                                         <br>
 							<span class="dl_arrow" id="win32"></span>
-                                                        <a href="{{ download_prefix }}/win32/Wireshark-win32-{{ versions.oldstable }}.exe">Windows Installer (32-bit)</a>
+                                                        <a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.oldstable }}.exe">Windows Installer (32-bit)</a>
                                                         <br>
 							<span class="dl_arrow"></span>
-                                                        <a href="{{ download_prefix }}/win32/WiresharkPortable-{{ versions.oldstable }}.paf.exe">Windows PortableApps (32-bit)</a>
+                                                        <a href="{{ versions.download_prefix }}/win32/WiresharkPortable-{{ versions.oldstable }}.paf.exe">Windows PortableApps (32-bit)</a>
                                                         <br>
 							<span class="dl_arrow" id="macintel64"></span>
-                                                        <a href="{{ download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
+                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
                                                         <br>
 							<span class="dl_arrow" id="macintel"></span>
-                                                        <a href="{{ download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
+                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
 							<br>
 							<span class="dl_arrow"></span>
-                                                        <a style="color: rgb(99, 229, 253)" href="{{ download_prefix }}/src/wireshark-{{ versions.oldstable }}.tar.bz2">Source Code</a>
+                                                        <a style="color: rgb(99, 229, 253)" href="{{ versions.download_prefix }}/src/wireshark-{{ versions.oldstable }}.tar.bz2">Source Code</a>
                                                     </p>
                                                 </div>
                                             </div>
@@ -550,22 +544,22 @@
                                                 <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
                                                     <p>
 							<span class="dl_arrow" id="win64"></span>
-                                                        <a href="{{ download_prefix }}/win64/Wireshark-win64-{{ versions.development }}.exe">Windows Installer (64-bit)</a>
+                                                        <a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.development }}.exe">Windows Installer (64-bit)</a>
                                                         <br>
 							<span class="dl_arrow" id="win64"></span>
-                                                        <a href="{{ download_prefix }}/win32/Wireshark-win32-{{ versions.development }}.exe">Windows Installer (32-bit)</a>
+                                                        <a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.development }}.exe">Windows Installer (32-bit)</a>
                                                         <br>
 							<span class="dl_arrow"></span>
-                                                        <a href="{{ download_prefix }}/win32/WiresharkPortable_{{ versions.development }}.paf.exe">Windows PortableApps (32-bit)</a>
+                                                        <a href="{{ versions.download_prefix }}/win32/WiresharkPortable_{{ versions.development }}.paf.exe">Windows PortableApps (32-bit)</a>
                                                         <br>
 							<span class="dl_arrow" id="macintel64"></span>
-                                                        <a href="{{ download_prefix }}/osx/Wireshark {{ versions.development }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
+                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
                                                         <br>
 							<span class="dl_arrow" id="macintel"></span>
-                                                        <a href="{{ download_prefix }}/osx/Wireshark {{ versions.development }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
+                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
 							<br>
 							<span class="dl_arrow"></span>
-                                                        <a href="{{ download_prefix }}/src/wireshark-{{ versions.development }}.tar.bz2">Source Code</a>
+                                                        <a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.development }}.tar.bz2">Source Code</a>
                                                     </p>
                                                 </div>
                                             </div>
@@ -763,7 +757,7 @@ packaging system on that platform.
 <script src="{{ get_asset('/js/fill_dl.js') }}"></script>
 <script>
 $(document).ready(function(){
-  update_dl_elements(".panel-ws-download", "{{ download_prefix }}");
+  update_dl_elements(".table-ws-download", "{{ versions.download_prefix }}");
 });
 </script>
 

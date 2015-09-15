@@ -1,6 +1,12 @@
 {% extends 'layout.html' %}
 {% import 'versions.html' as versions %}
 
+{#
+  The default prefix for each of the downloads below. fill_dl.js
+  will replace this with the nearest mirror.
+#}
+{% set download_prefix='https://1.na.dl.wireshark.org' %}
+
 {% block title %}Download{% endblock %}
 
 {% block content %}
@@ -271,7 +277,8 @@ $(document).ready(function(){
   //var oldstable_ver = "{{ versions.oldstable }}";
   //var devleopment_ver = "{{ versions.development }}";
 
-  fill_dl_box("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
+  //fill_dl_box("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
+  update_dl_elements(".panel-ws-download", "{{ download_prefix }}");
   fill_dl_mirrors("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
 });
 </script>

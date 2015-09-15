@@ -128,6 +128,7 @@ function find_platform() {
 //    return ( (Math.random() * b["weight"]) - (Math.random() * a["weight"]) );
 //}
 
+// Deprecated -- use update_dl_elements instead.
 function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
     // Download page menu tree
     var dl_tree = {
