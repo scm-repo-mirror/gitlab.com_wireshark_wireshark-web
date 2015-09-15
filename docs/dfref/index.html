@@ -1,4 +1,4 @@
-{% extends 'layout.html' %}
+{% extends 'layout-home.html' %}
 {% import 'proto_list.html' as proto_list %}
 
 {# $Id$
@@ -7,12 +7,13 @@
 {% block title %}Display Filter Reference: Index{% endblock %}
 
 {% block content %}
-
+<section id="FAQbackground" class="section swatch-white">
+<div class="container">
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">Display Filter Reference</div>
-      
+
 <p>
 Wireshark's most powerful feature is its vast array of display filters (over
 {{ proto_list.num_fields // 1000 * 1000 }} fields in
@@ -53,12 +54,13 @@ manual page or the <a href="../">User's Guide</a>.
   </div>{# ws-well #}
   </div>{# col col-lg-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
 
 </div>
-
+</div>
+</section>
 {% endblock content %}
