@@ -1,0 +1,74 @@
+{% extends 'layout-home.html' %}
+{% import 'security_advisory_list.html' as security_advisory_list %}
+
+{# $Id$
+#}
+
+{% block title %}Security Advisories{% endblock %}
+
+{% block content %}
+<section id="FAQbackground" class="section swatch-white">
+<div class="container">
+<div class="row">
+  <div class="col-md-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">{{ self.title() }}</div>
+
+  <p>
+  The following Wireshark releases fix serious security vulnerabilities. If you
+  are running a vulnerable version of Wireshark you should consider upgrading.
+  </p>
+
+
+{% for section in security_advisory_list.security_advisories %}
+
+<h1>{{ section.year }}</h1>
+
+{% for advisory in section.advisories %}
+<div class="security-advisory-entry">
+  <a href="{{ advisory.document_id }}.html">{{ advisory.document_id }}</a>.
+  {{ advisory.name }}.
+  Fixed in {{ advisory.fixed_versions }}.
+</div>
+{% endfor %} {# advisory #}
+{% endfor %} {# section #}
+
+  </div>{# ws-well #}
+
+  <div class="ws-well">
+    <div class="ws-well-heading">Reporting Security Problems</div>
+
+  <p>
+  If you've found a security problem with Wireshark we want to hear
+  about it. You can let us know about security-related issues via the
+  following channels:
+  </p>
+
+  <p>
+    <strong>Email</strong>. security[AT]wireshark.org. In cases where
+    confidentiality is a concern, you can use our
+    <a href="https://www.wireshark.org/download/gerald_at_wireshark_dot_org.gpg">GPG key (id 0x21F2949A)</a>.
+  </p>
+
+  <p>
+    <strong>Web</strong>. Our
+    <a href="https://bugs.wireshark.org">bug tracking system</a>.
+    Bugs can be marked <em>private</em> if needed.
+  </p>
+
+  </ul>
+
+    </div>{# ws-well #}
+  </div>{# col col-lg-8 #}
+
+  <div class="col-md-4">
+
+    {% include 'enhancements.new.html' %}
+
+  </div>
+
+</div>
+</div>
+</section>
+
+{% endblock content %}
