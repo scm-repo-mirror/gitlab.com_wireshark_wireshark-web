@@ -33,7 +33,7 @@
       <a class="accordion-toggle" data-parent="#dl-accordion" data-toggle="collapse" href="#stable-rel">Stable Release ({{ versions.stable }})</a>    </div>
     <div class="accordion-body collapse in" id="stable-rel">
       <div class="accordion-inner">
-	<ul class="list-unstyled">
+	<ul class="list-unstyled list-ws-download">
 	  <li><span class="dl_arrow" id="win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.stable }}.exe">Windows Installer (64-bit)</a></li>
 	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.stable }}.exe">Windows Installer (32-bit)</a></li>
 	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/win32/WiresharkPortable-{{ versions.stable }}.paf.exe">Windows PortableApps (32-bit)</a></li>
@@ -52,7 +52,7 @@
       <a class="accordion-toggle" data-parent="#dl-accordion" data-toggle="collapse" href="#stable-rel">Stable Release ({{ versions.oldstable }})</a>    </div>
     <div class="accordion-body collapse in" id="stable-rel">
       <div class="accordion-inner">
-	<ul class="list-unstyled">
+	<ul class="list-unstyled list-ws-download">
 	  <li><span class="dl_arrow" id="win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.oldstable }}.exe">Windows Installer (64-bit)</a></li>
 	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.oldstable }}.exe">Windows Installer (32-bit)</a></li>
 	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/win32/WiresharkPortable-{{ versions.oldstable }}.paf.exe">Windows PortableApps (32-bit)</a></li>
@@ -71,7 +71,7 @@
       <a class="accordion-toggle" data-parent="#dl-accordion" data-toggle="collapse" href="#development-rel">Development Release ({{ versions.development }})</a>    </div>
     <div class="accordion-body collapse" id="development-rel">
       <div class="accordion-inner">
-	<ul class="list-unstyled">
+	<ul class="list-unstyled list-ws-download">
 	  <li><span class="dl_arrow" id="win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.development }}.exe">Windows Installer (64-bit)</a></li>
 	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.development }}.exe">Windows Installer (32-bit)</a></li>
 	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/win32/WiresharkPortable_{{ versions.development }}.paf.exe">Windows PortableApps</a></li>
@@ -353,7 +353,7 @@ $(document).ready(function(){
   //var devleopment_ver = "{{ versions.development }}";
 
   //fill_dl_box("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
-  update_dl_elements(".panel-ws-download", "{{ download_prefix }}");
+  update_dl_elements(".list-ws-download", "{{ download_prefix }}");
   fill_dl_mirrors("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
 });
 </script>
