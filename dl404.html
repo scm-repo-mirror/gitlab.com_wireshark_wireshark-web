@@ -57,10 +57,8 @@ We couldn't find the file you requested.
 
 <p>
 If you're looking for the latest version of Wireshark, try
-<a href="/download.html">the download page</a> or one of the links below.
+<a href="/download.html">the download page</a>.
 </p>
-
-{{ versions.download_box() }}
 
 <p>
 If you're looking for an automated build, an older release, or another file, try
@@ -68,15 +66,6 @@ If you're looking for an automated build, an older release, or another file, try
 </p>
 
 </div>
-
-<script src="/mirrors.js?geo=1"></script>
-<script src="{{ get_asset('/js/fill_dl.js') }}"></script>
-<script>
-$(document).ready(function(){
-  fill_dl_box("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
-  fill_dl_mirrors("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
-});
-</script>
 
 </body>
 </html>
