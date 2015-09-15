@@ -5,8 +5,10 @@
 
 {% block content %}
 
+<section id="download_background" class="section swatch-white">
+<div class="container">
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">Download Wireshark</div>
 
@@ -204,15 +206,15 @@
   </div>
   </div>
 
-  <div class="col col-lg-4">
+  <div class="col col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
 
 </div>
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">Third-Party Packages</div>
 
@@ -336,6 +338,9 @@
     </div>
   </div>
 </div>
+
+    </div>{# container #}
+</section>
 
 <script src="/mirrors.js?geo=1"></script>
 <script src="{{ get_asset('/js/fill_dl.js') }}"></script>
