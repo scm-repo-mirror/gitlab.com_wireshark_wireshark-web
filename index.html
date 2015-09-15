@@ -470,7 +470,9 @@
   Contents of panel-ws-download are updated with the nearest download prefix
   via update_dl_elements below.
 #}
-                            <div class="panel panel-primary panel-ws-download">
+{% set download_selector='panel-ws-download' %}
+
+                            <div class="panel panel-primary {{ download_selector }}">
                                         <div class="panel-heading">
                                             <a href="#group_873" class="accordion-toggle" data-parent="#accordion_836" data-toggle="collapse">Stable Release ({{ versions.stable }}) • <span class="weak">{{ versions.stable_win32inst_date|date('%B %-d, %Y') }}</span></a>
                                         </div>
@@ -757,7 +759,7 @@ packaging system on that platform.
 <script src="{{ get_asset('/js/fill_dl.js') }}"></script>
 <script>
 $(document).ready(function(){
-  update_dl_elements(".table-ws-download", "{{ versions.download_prefix }}");
+  update_dl_elements(".{{ download_selector }}", "{{ versions.download_prefix }}");
 });
 </script>
 
