@@ -1,4 +1,4 @@
-{% extends 'layout.html' %}
+{% extends 'layout-home.html' %}
 {% import 'bib_cover.html' as bib_cover %}
 
 {% block title %}Bibliography{% endblock %}
@@ -8,9 +8,10 @@
 <!--
   http://en.wikipedia.org/wiki/Wikipedia:Citing_sources/example_style
 -->
-
+<section id="FAQbackground" class="section swatch-white">
+<div class="container">
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">Bibliography</div>
 
@@ -365,12 +366,14 @@
   </div>{# ws-well #}
   </div>{# col-lg-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
 
 </div>
+</div>
+<section>
 
 {% endblock content %}
