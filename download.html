@@ -69,7 +69,7 @@
 
   <div class="panel panel-primary panel-ws-download">
     <div class="panel-heading">
-	<a href="#group_accordion_development" class="accordion-toggle" data-parent="#accordion_download" data-toggle="collapse">Old Stable Release ({{ versions.development }})</a>
+	<a href="#group_accordion_development" class="accordion-toggle" data-parent="#accordion_download" data-toggle="collapse">Development Release ({{ versions.development }})</a>
     </div>
     <div id="group_accordion_development" class="panel-collapse collapse">
       <div class="panel-body">
@@ -86,28 +86,13 @@
     </div>
   </div>
 
-  <div class="accordion-group">
-    <div class="accordion-heading" id="development-rel-heading">
-      <a class="accordion-toggle" data-parent="#dl-accordion" data-toggle="collapse" href="#development-rel">Development Release ({{ versions.development }})</a>    </div>
-    <div class="accordion-body collapse" id="development-rel">
-      <div class="accordion-inner">
-	<ul class="list-unstyled list-ws-download">
-	  <li><span class="dl_arrow" id="win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.development }}.exe">Windows Installer (64-bit)</a></li>
-	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.development }}.exe">Windows Installer (32-bit)</a></li>
-	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/win32/WiresharkPortable_{{ versions.development }}.paf.exe">Windows PortableApps</a></li>
-	  <li><span class="dl_arrow" id="macintel64"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></li>
-	  <li><span class="dl_arrow" id="macintel"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 32.dmg">OS X 10.5 and later Intel 32-bit .dmg</a></li>
-	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.development }}.tar.bz2">Source Code</a></li>
-	</ul>
-      </div>
+  <div class="panel panel-primary">
+    <div class="panel-heading">
+	<a href="#group_accordion_documentation" class="accordion-toggle" data-parent="#accordion_download" data-toggle="collapse">Documentation</a>
     </div>
-  </div>
+    <div id="group_accordion_documentation" class="panel-collapse collapse">
+      <div class="panel-body">
 
-  <div class="accordion-group">
-    <div class="accordion-heading" id="documentation-heading">
-      <a class="accordion-toggle" data-parent="#dl-accordion" data-toggle="collapse" href="#documentation">Documentation</a>    </div>
-    <div class="accordion-body collapse" id="documentation">
-      <div class="accordion-inner">
 	<ul class="list-unstyled">
 	  <li><a href="/docs/wsug_html_chunked/">Online (Multiple Pages)</a></li>
 	  <li><a href="/docs/wsug_html/">Online (Single Page)</a></li>
