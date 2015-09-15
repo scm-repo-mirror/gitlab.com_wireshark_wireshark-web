@@ -1,7 +1,4 @@
-{% extends 'layout.html' %}
-
-{# $Id$
-#}
+{% extends 'layout-home.html' %}
 
 {%- set affected_versions = '1.10.0' -%}
 {%- set document_id = 'wnpa-sec-2013-53' -%}
@@ -15,8 +12,11 @@
 
 {% block content %}
 
+<section id="advisory_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">{{ document_id }} &#183; {{ name }}</div>
 
@@ -107,5 +107,8 @@ Upgrade to Wireshark {{ fixed_versions }} or later.
   </div>
 
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}

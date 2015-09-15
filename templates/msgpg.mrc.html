@@ -59,8 +59,11 @@ MSGPGEND
 
 {% block content %}
 
+<section id="message_page_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-9">
+  <div class="col col-md-9">
     <div class="ws-well">
       <div class="ws-well-heading">$WS_CAPNAME$: $SUBJECTNA:80$</div>
 
@@ -118,17 +121,19 @@ $WS_LIST_NOTE$
 <msgpgend>
 </div>{# .list_thread #}
     </div>{# ws-well #}
-  </div> {# col col-lg-9 #}
+  </div> {# col col-md-9 #}
 
-  <div class="col col-lg-3">
+  <div class="col col-md-3">
 
     {% include 'adrotate.html' %}
 
-  </div> {# col col-lg-3 #}
+  </div> {# col col-md-3 #}
 
   </div>
-
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}
 

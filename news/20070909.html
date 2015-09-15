@@ -1,15 +1,14 @@
-{% extends 'layout.html' %}
-
-{# $Id$
-#}
-
+{% extends 'layout-home.html' %}
 
 {% block title %}New Article: SPAN Port or TAP? CSO Beware{% endblock %}
 
 {% block content %}
 
+<section id="news_article_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">New Article: SPAN Port or TAP? CSO Beware</div>
 
@@ -22,14 +21,16 @@ recently posted an <a href="http://www.lovemytool.com/blog/2007/08/span-ports-or
 
 
   </div>{# ws-well #}
-  </div>{# col col-lg-8 #}
+  </div>{# col col-md-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
-
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}

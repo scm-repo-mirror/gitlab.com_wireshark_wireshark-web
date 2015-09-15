@@ -1,15 +1,14 @@
-{% extends 'layout.html' %}
-
-{# $Id$
-#}
-
+{% extends 'layout-home.html' %}
 
 {% block title %}New Mirror in Germany{% endblock %}
 
 {% block content %}
 
+<section id="news_article_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">New Mirror in Germany</div>
 
@@ -24,14 +23,16 @@ added a download mirror for Wireshark, available via HTTP at
 
 
   </div>{# ws-well #}
-  </div>{# col col-lg-8 #}
+  </div>{# col col-md-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
-
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}

@@ -1,15 +1,14 @@
-{% extends 'layout.html' %}
-
-{# $Id$
-#}
-
+{% extends 'layout-home.html' %}
 
 {% block title %}Sign Up Now for Laura Chappell's Troubleshooting and Security Summit{% endblock %}
 
 {% block content %}
 
+<section id="news_article_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">Sign Up Now for Laura Chappell's Troubleshooting and Security Summit</div>
 
@@ -32,14 +31,16 @@ troubleshooting and security.  Get the WSU03 self-paced course for free!
 
 
   </div>{# ws-well #}
-  </div>{# col col-lg-8 #}
+  </div>{# col col-md-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
-
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}

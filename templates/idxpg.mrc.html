@@ -24,8 +24,11 @@
 
 {% block content %}
 
+<section id="index_page_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-9">
+  <div class="col col-md-9">
     <div class="ws-well">
       <div class="ws-well-heading">$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$</div>
 
@@ -65,17 +68,20 @@ $WS_LIST_NOTE$
 <!-- Close out a message index page. -->
 <idxpgend>
     </div>{# ws-well #}
-  </div> {# col col-lg-9 #}
+  </div> {# col col-md-9 #}
 
-  <div class="col col-lg-3">
+  <div class="col col-md-3">
 
     {% include 'adrotate.html' %}
 
-  </div> {# col col-lg-3 #}
+  </div> {# col col-md-3 #}
 
   </div>
 
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}
 

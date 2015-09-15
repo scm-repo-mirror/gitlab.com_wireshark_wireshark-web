@@ -1,8 +1,5 @@
-{% extends 'layout.html' %}
+{% extends 'layout-home.html' %}
 {% import 'news_list.html' as news_list %}
-
-{# $Id$
-#}
 
 {% set article_split = 2 %} {# Full vs headline-only #}
 
@@ -10,8 +7,11 @@
 
 {% block content %}
 
+<section id="news_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">What's New</div>
 
@@ -43,14 +43,16 @@
 {% endfor %} {# section #}
 
     </div>{# ws-well #}
-  </div>{# col col-lg-8 #}
+  </div>{# col col-md-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
-
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}

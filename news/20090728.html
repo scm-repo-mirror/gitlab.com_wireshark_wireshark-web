@@ -1,15 +1,14 @@
-{% extends 'layout.html' %}
-
-{# $Id$
-#}
-
+{% extends 'layout-home.html' %}
 
 {% block title %}CACE Pilot 2.0 Released{% endblock %}
 
 {% block content %}
 
+<section id="news_article_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">CACE Pilot 2.0 Released</div>
 
@@ -25,14 +24,16 @@ are analyzed.
 
 
   </div>{# ws-well #}
-  </div>{# col col-lg-8 #}
+  </div>{# col col-md-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
-
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}

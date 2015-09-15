@@ -1,7 +1,4 @@
-{% extends 'layout.html' %}
-
-{# $Id$
-#}
+{% extends 'layout-home.html' %}
 
 {%- set affected_versions = '0.9.5 up to and including 1.0.0' -%}
 {%- set document_id = 'wnpa-sec-2008-03' -%}
@@ -14,8 +11,11 @@
 
 {% block content %}
 
+<section id="advisory_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">{{ document_id }} &#183; {{ name }}</div>
 
@@ -174,5 +174,8 @@ doing the following:
   </div>
 
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}

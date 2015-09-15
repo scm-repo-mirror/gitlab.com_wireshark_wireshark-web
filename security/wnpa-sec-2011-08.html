@@ -1,7 +1,4 @@
-{% extends 'layout.html' %}
-
-{# $Id$
-#}
+{% extends 'layout-home.html' %}
 
 {%- set affected_versions = '{{ start_version }} up to and including {{ end_version }}' -%}
 {%- set document_id = 'wnpa-sec-2011-08' -%}
@@ -17,8 +14,11 @@
 
 {% block content %}
 
+<section id="advisory_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">{{ document_id }} &#183; {{ name }}</div>
 
@@ -172,5 +172,8 @@ problem by disabling individual dissectors.</p>
   </div>
 
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}

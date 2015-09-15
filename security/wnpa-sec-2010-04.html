@@ -1,7 +1,4 @@
-{% extends 'layout.html' %}
-
-{# $Id$
-#}
+{% extends 'layout-home.html' %}
 
 {%- set affected_versions = '{{ start_version }} up to and including {{ end_version }} <p> <strong>Related:</strong> <a href="wnpa-sec-2010-03.html">wnpa-sec-2010-03</a> (DOCSIS vulnerabilities in Wireshark version 0.9.6 to 1.0.12)' -%}
 {%- set document_id = 'wnpa-sec-2010-04' -%}
@@ -17,8 +14,11 @@
 
 {% block content %}
 
+<section id="advisory_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">{{ document_id }} &#183; {{ name }}</div>
 
@@ -149,5 +149,8 @@ doing the following:
   </div>
 
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}

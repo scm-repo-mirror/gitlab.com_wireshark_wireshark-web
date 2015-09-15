@@ -1,16 +1,16 @@
-{% extends 'layout.html' %}
+{% extends 'layout-home.html' %}
 {% import 'proto_list.html' as proto_list %}
-
-{# $Id$
-#}
 
 
 {% block title %}Display Filter Reference: ${protocol_description}{% endblock %}
 
 {% block content %}
 
+<section id="filter_page_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">Display Filter Reference: ${protocol_description}</div>
       
@@ -38,14 +38,17 @@ ${protocol_field_rows}
 </table>
 
   </div>{# ws-well #}
-  </div>{# col col-lg-8 #}
+  </div>{# col col-md-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
 
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}

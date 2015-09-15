@@ -1,7 +1,4 @@
-{% extends 'layout.html' %}
-
-{# $Id$
-#}
+{% extends 'layout-home.html' %}
 
 ${variable_definitions}
 
@@ -9,8 +6,11 @@ ${variable_definitions}
 
 {% block content %}
 
+<section id="advisory_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">{{ document_id }} · {{ name }}</div>
 
@@ -77,10 +77,13 @@ ${body}
 
   <div class="col col-lg-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
 
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}

@@ -1,15 +1,14 @@
-{% extends 'layout.html' %}
-
-{# $Id$
-#}
-
+{% extends 'layout-home.html' %}
 
 {% block title %}Nmap is 10{% endblock %}
 
 {% block content %}
 
+<section id="news_article_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">Nmap is 10</div>
 
@@ -22,14 +21,16 @@ is 10 years old. Congratulations to Fyodor and the rest of the Nmap team!
 
 
   </div>{# ws-well #}
-  </div>{# col col-lg-8 #}
+  </div>{# col col-md-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
-
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}
