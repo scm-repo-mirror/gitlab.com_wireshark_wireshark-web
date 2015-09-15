@@ -20,13 +20,17 @@
 
     </div>
 
-<div id="dl_box"><div class="accordion" id="dl-accordion">
+<div id="dl_box">
 
-  <div class="accordion-group">
-    <div class="accordion-heading active" id="stable-rel-heading">
-      <a class="accordion-toggle" data-parent="#dl-accordion" data-toggle="collapse" href="#stable-rel">Stable Release ({{ versions.stable }})</a>    </div>
-    <div class="accordion-body collapse in" id="stable-rel">
-      <div class="accordion-inner">
+
+<div id="accordion_download" class="panel-group">
+  <div class="panel panel-primary panel-ws-download">
+    <div class="panel-heading">
+	<a href="#group_accordion_stable" class="accordion-toggle" data-parent="#accordion_836" data-toggle="collapse">Stable Release ({{ versions.stable }})</a>
+    </div>
+    <div id="group_accordion_stable" class="panel-collapse collapse in">
+      <div class="panel-body">
+
 	<ul class="list-unstyled list-ws-download">
 	  <li><span class="dl_arrow" id="win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.stable }}.exe">Windows Installer (64-bit)</a></li>
 	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.stable }}.exe">Windows Installer (32-bit)</a></li>
