@@ -1,0 +1,156 @@
+{% extends 'layout-home.html' %}
+{% import 'link.html' as link %}
+
+{# $Id$
+#include "pageparts.wml"
+#}
+
+{% block title %}Mirror This Site{% endblock %}
+
+{% block content %}
+<section id="FAQbackground" class="section swatch-white">
+<div class="container">
+<div class="row">
+  <div class="col-md-8">
+    <div class="ws-well">
+
+
+<h1>Mirrors</h1>
+
+  <p>
+  We are grateful to the following for providing mirrors:
+  </p>
+
+  <h2>Web site mirrors</h2>
+
+  <ul class="item-list">
+
+    <li>
+      {{ link.self_link('http://wireshark.askapache.com') }}:
+      askApache, United States
+
+    <li>
+      {{ link.self_link('http://wireshark.cbn.net.id') }}:
+      CBN, Indonesia
+
+    <li>
+      {{ link.self_link('http://wireshark.kn.vutbr.cz/') }}:
+      KolejNet - Brno University of technology, Czech Republic
+
+    <li>
+      {{ link.self_link('http://wireshark.cs.pu.edu.tw') }}:
+      Providence University, Taiwan
+
+  </ul>
+
+  <h2>Download Mirrors</h2>
+
+  <ul class="item-list">
+
+    <!--
+    <li>{{ link.self_link('https://wireshark.newworldorder.com.es/') }}: AX mirror, Hungary
+    -->
+
+    <li>
+      {{ link.self_link('https://1.as.dl.wireshark.org/') }}: Riverbed Technology, Asia
+
+    <li>
+      {{ link.self_link('https://1.eu.dl.wireshark.org/') }}: Riverbed Technology, Europe
+
+    <li>
+      {{ link.self_link('https://1.na.dl.wireshark.org/') }}: Riverbed Technology, North America
+
+    <li>
+      {{ link.self_link('https://2.na.dl.wireshark.org/') }}: Riverbed Technology, North America
+
+    <li>
+      {{ link.self_link('https://wireshark.kn.vutbr.cz/download/') }} /
+      {{ link.self_link('ftp://mirror.kn.vutbr.cz/pub/wireshark/') }}: KolejNet - Brno University of Technology, Czech Republic</li>
+
+    <li>
+      {{ link.self_link('http://ftp.uni-kl.de/pub/wireshark/') }} /
+      {{ link.self_link('ftp://ftp.uni-kl.de/pub/wireshark/') }}:
+      University
+      of Kaiserslautern (Technische Universität Kaiserslauter), Germany
+
+    <!--
+    <li>{{ link.self_link('http://mirror.sourceshare.org/wiresharkdl/') }}: Sourceshare, United States
+    -->
+
+    <li>
+      {{ link.self_link('http://nervion.us.es/wsdownload/') }}:
+      University of Seville, Spain
+
+    <li>
+      {{ link.self_link('http://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/') }} /
+      {{ link.self_link('ftp://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/') }} /
+      {{ link.self_link('rsync://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/') }}:
+      Yamagata University, Japan
+
+  </ul>
+
+  <a name="howto"></a>
+  <h1>Mirror This Site</h1>
+
+  <p>
+  You are welcome to mirror this site using
+  {{ link.href('http://rsync.samba.org/', 'rsync') }}.  We recommend against
+  using HTTP &#8212; it's horribly inefficient for this sort of
+  thing.
+  </p>
+
+  <p>
+  The site contents can be mirrored using the following URLs:
+  </p>
+
+  <ul class="item-list">
+
+    <li><code>rsync://rsync.wireshark.org/wsweb</code> <i>(Wireshark web site sans downloads)</i>
+    <li><code>rsync://rsync.wireshark.org/wsdl</code>  <i>(Wireshark download area)</i>
+
+  </ul>
+
+  <p>
+  To mirror the entire web site you could do something like this:
+  </p>
+
+  <pre class="term">
+  mkdir -p wsweb/download
+  rsync -rtlvz --delete --exclude=download \
+    rsync://rsync.wireshark.org/wsweb wsweb
+  rsync -rtlvz --delete rsync://rsync.wireshark.org/wsdl wsweb/download
+  </pre>
+
+  <p>
+  (the "--exclude=" bit ensures that the "--delete" flag doesn't
+  clobber the download area each time).
+  </p>
+
+  <p>
+  If you only want to mirror the download area you could do something
+  like this:
+  </p>
+
+  <pre class="term">
+  mkdir wsdownload
+  rsync -rtlvz rsync://rsync.wireshark.org/wsdl wsdownload
+  </pre>
+
+  <p>
+  We recommend updating the mirror between one and four times
+  a day.
+  </p>
+
+  </div>{# ws-well #}
+  </div>{# col-lg-8 #}
+
+  <div class="col col-lg-4">
+
+    {% include 'enhancements.html' %}
+
+  </div>
+
+</div>
+</div>
+</section>
+{% endblock content %}
