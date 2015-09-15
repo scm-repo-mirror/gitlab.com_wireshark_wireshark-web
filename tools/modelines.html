@@ -1,4 +1,4 @@
-{% extends 'layout.html' %}
+{% extends 'layout-home.html' %}
 
 {# $Id$
 #}
@@ -211,11 +211,12 @@ $(document).ready(function(){
 
 //-->
 </script>
-
+<section id="FAQbackground" class="section swatch-white">
+<div class="container">
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col-md-8">
     <div class="ws-well">
-      <div class="ws-well-heading">Editor Modeline Generator</div>
+      <h3>Editor Modeline Generator</h3>
 
 <p>
   Suppose you have some code which may be editied by people with different text
@@ -543,12 +544,12 @@ Place this at the end of your file:<br>
   </div>{# ws-well #}
   </div>{# col-lg-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
-
 </div>
-
+</div>
+</section>
 {% endblock content %}
