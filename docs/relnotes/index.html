@@ -1,4 +1,4 @@
-{% extends 'layout.html' %}
+{% extends 'layout-home.html' %}
 {% import 'relnote_list.html' as relnote_list %}
 
 {# $Id$
@@ -7,9 +7,10 @@
 {% block title %}Release Notes{% endblock %}
 
 {% block content %}
-
+<section id="FAQbackground" class="section swatch-white">
+<div class="container">
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">Release Notes</div>
 
@@ -31,12 +32,13 @@ Release notes are available for the following versions of Wireshark:
   </div>{# ws-well #}
   </div>{# col col-lg-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
 
 </div>
-
+</div>
+</section>
 {% endblock content %}
