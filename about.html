@@ -1,11 +1,14 @@
-{% extends 'layout.html' %}
+{% extends 'layout-home.html' %}
 
 {% block title %}About{% endblock %}
 
 {% block content %}
 
+<section id="download_background" class="section swatch-white">
+<div class="container">
+
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md-8">
     <div class="ws-well">
       <div class="ws-well-heading">About Wireshark</div>
 
@@ -180,14 +183,16 @@ respective owners.
 </p>
 
   </div>{# ws-well #}
-  </div>{# col-lg-8 #}
+  </div>{# col-md-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
-
 </div>
+
+    </div>{# container #}
+</section>
 
 {% endblock content %}

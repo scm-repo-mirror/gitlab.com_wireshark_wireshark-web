@@ -40,7 +40,7 @@ echo "Converting $RELNOTE to $JINJAFILE"
 cd $BASEDIR/../docs/relnotes
 
 cat > "$JINJAFILE" <<FIN
-{% extends 'layout.html' %}
+{% extends 'layout-home.html' %}
 
 {# \$Id\$ #}
 
@@ -70,11 +70,11 @@ xmllint \
 
 cat >> $JINJAFILE <<FIN
 
-  </div>{# col col-lg-8 #}
+  </div>{# col col-md-8 #}
 
-  <div class="col col-lg-4">
+  <div class="col col-md-4">
 
-    {% include 'enhancements.html' %}
+    {% include 'enhancements.new.html' %}
 
   </div>
 
