@@ -154,7 +154,7 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
     <tr>
       <td class="dl_arrow"> </td>
 
-      <td><a class="dl_link" href="/download/win32/WiresharkPortable-{{ stable }}.paf.exe">Windows PortableApps</a></td>
+      <td><a class="dl_link" href="/download/win32/WiresharkPortable-{{ stable }}.paf.exe">Windows PortableApps&reg;</a></td>
     </tr>
 
     <tr>
@@ -192,7 +192,7 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
     <tr>
       <td class="dl_arrow"> </td>
 
-      <td><a class="dl_link" href="/download/win32/WiresharkPortable-{{ oldstable }}.paf.exe">Windows PortableApps</a></td>
+      <td><a class="dl_link" href="/download/win32/WiresharkPortable-{{ oldstable }}.paf.exe">Windows PortableApps&reg;</a></td>
     </tr>
 
     <tr>
@@ -224,7 +224,7 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
     </tr>
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/win32/WiresharkPortable_{{ development }}.paf.exe">Windows PortableApps</a></td>
+      <td><a class="dl_link" href="/download/win32/WiresharkPortable_{{ development }}.paf.exe">Windows PortableApps&reg;</a></td>
     </tr>
 
     <tr>

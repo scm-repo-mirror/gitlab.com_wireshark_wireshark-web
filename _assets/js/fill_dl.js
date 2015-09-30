@@ -146,7 +146,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
             'url': '/win32/Wireshark-win32-' + stable_ver + '.exe'
           },
           'win32papps': {
-            'name': 'Windows PortableApps (32-bit)',
+            'name': 'Windows PortableApps&reg; (32-bit)',
             'url': '/win32/WiresharkPortable-' + stable_ver + '.paf.exe'
           },
 
@@ -184,7 +184,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
             'url': '/win32/Wireshark-' + oldstable_ver + '.u3p'
           },
           'win32papps': {
-            'name': 'Windows PortableApps (32-bit)',
+            'name': 'Windows PortableApps&reg; (32-bit)',
             'url': '/win32/WiresharkPortable-' + oldstable_ver + '.paf.exe'
           },
 
@@ -218,7 +218,7 @@ function fill_dl_box(stable_ver, oldstable_ver, development_ver) {
             'url': '/win32/Wireshark-win32-' + development_ver + '.exe'
           },
           'win32papps': {
-            'name': 'Windows PortableApps',
+            'name': 'Windows PortableApps&reg;',
             'url': '/win32/WiresharkPortable_' + development_ver + '.paf.exe'
           },
 
