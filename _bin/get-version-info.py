@@ -23,7 +23,7 @@ url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'stable':      '1.12.8',
     'oldstable':   '1.10.14',
-    'development': '1.99.9',
+    'development': '2.0.0rc1',
     'generator':   os.path.basename(__file__)
 }
 
@@ -94,7 +94,7 @@ def main():
   The default prefix for each of the downloads below. fill_dl.js
   will replace this with the nearest mirror.
 #}
-{% set download_prefix='https://1.na.dl.wireshark.org' %}
+{%% set download_prefix='https://1.na.dl.wireshark.org' %%}
 
 {#
 
@@ -138,11 +138,11 @@ set development-relrfc822date whitespace=delete>
 
 
 {# Deprecated #}
-{% macro download_box() %}
+{%% macro download_box() %%}
   <div id="dl_box">
 
 <script type="text/javascript">
-document.write("<p><span class=\"loading\">Loading…</span></p>");
+document.write("<p><span class=\\"loading\\">Loading…</span></p>");
 </script>
 <ul>
 
@@ -284,7 +284,7 @@ document.write("<p><span class=\"loading\">Loading…</span></p>");
   </li>
 </ul>
 </div>
-{% endmacro %} ## download_box
+{%% endmacro %%} ## download_box
 
 ''' % version_info
 
