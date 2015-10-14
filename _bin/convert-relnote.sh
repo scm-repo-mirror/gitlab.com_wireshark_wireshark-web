@@ -40,9 +40,7 @@ echo "Converting $RELNOTE to $JINJAFILE"
 cd $BASEDIR/../docs/relnotes
 
 cat > "$JINJAFILE" <<FIN
-{% extends 'layout-home.html' %}
-
-{# \$Id\$ #}
+{% extends 'layout.html' %}
 
 {% block title %}Wireshark $VERSION Release Notes{% endblock %}
 
