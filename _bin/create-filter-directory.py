@@ -372,7 +372,10 @@ def main():
     #make_f.write('\n')
     #make_f.close()
 
-    call(['git', 'add', proto_list_path)
+    add_cmd = ['git', 'add', proto_list_path]
+    add_cmd.extend(glob.glob('_db/dfilter-list-*.txt'))
+    add_cmd.extend(glob.glob('_src/?/*.yml'))
+    call(add_cmd)
 
 #
 # On with the show
