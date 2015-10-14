@@ -72,7 +72,7 @@ cat >> $JINJAFILE <<FIN
 
   <div class="col col-lg-4">
 
-    {% include 'enhancements.new.html' %}
+    {% include 'enhancements.html' %}
 
   </div>
 
