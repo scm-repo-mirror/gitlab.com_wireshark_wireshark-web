@@ -165,7 +165,7 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
 
     <tr>
       <td class="dl_arrow" id="macintel64"> </td>
-      <td><a class="dl_link" href="{{ download_prefix }}/download/osx/Wireshark {{ stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a> <span class="label label-info">OS X users should try the development release below first</span></td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/osx/Wireshark {{ stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></td>
     </tr>
     <tr>
       <td class="dl_arrow" id="macintel"> </td>
