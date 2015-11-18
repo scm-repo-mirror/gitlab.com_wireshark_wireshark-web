@@ -1,7 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Wireshark 2.0.0 Release Notes</title><link rel="stylesheet" type="text/css" href="ws.css" /><meta name="generator" content="DocBook XSL Stylesheets V1.78.1" /></head><body><div xml:lang="en" class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a id="idm54251374720"></a>Wireshark 2.0.0 Release Notes</h2></div></div><hr /></div><div class="toc"><p><strong>Table of Contents</strong></p><dl class="toc"><dt><span class="section"><a href="#_what_is_wireshark">1. What is Wireshark?</a></span></dt><dt><span class="section"><a href="#_what_8217_s_new">2. What’s New</a></span></dt><dd><dl><dt><span class="section"><a href="#_new_and_updated_features">2.1. New and Updated Features</a></span></dt><dt><span class="section"><a href="#_new_file_format_decoding_support">2.2. New File Format Decoding Support</a></span></dt><dt><span class="section"><a href="#_new_protocol_support">2.3. New Protocol Support</a></span></dt><dt><span class="section"><a href="#_updated_protocol_support">2.4. Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#_new_and_updated_capture_file_support">2.5. New and Updated Capture File Support</a></span></dt><dt><span class="section"><a href="#_new_and_updated_capture_interfaces_support">2.6. New and Updated Capture Interfaces support</a></span></dt><dt><span class="section"><a href="#_major_api_changes">2.7. Major API Changes</a></span></dt></dl></dd><dt><span class="section"><a href="#_getting_wireshark">3. Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#_vendor_supplied_packages">3.1. Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#_file_locations">4. File Locations</a></span></dt><dt><span class="section"><a href="#_known_problems">5. Known Problems</a></span></dt><dt><span class="section"><a href="#_getting_help">6. Getting Help</a></span></dt><dt><span class="section"><a href="#_frequently_asked_questions">7. Frequently Asked Questions</a></span></dt></dl></div><p>This is the second release candidate for Wireshark 2.0.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="_what_is_wireshark"></a>1. What is Wireshark?</h2></div></div></div><p>Wireshark is the world’s most popular network protocol analyzer. It is
-used for troubleshooting, analysis, development and education.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="_what_8217_s_new"></a>2. What’s New</h2></div></div></div><p>Wireshark 2.0 features a new user interface which should provide a
-smoother, faster user experience.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="_new_and_updated_features"></a>2.1. New and Updated Features</h3></div></div></div><p>The following features are new (or have been significantly updated)
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Wireshark 2.0.0 Release Notes</title><link rel="stylesheet" type="text/css" href="ws.css" /><meta name="generator" content="DocBook XSL Stylesheets V1.78.1" /></head><body><div xml:lang="en" class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a id="idm510536889664"></a>Wireshark 2.0.0 Release Notes</h2></div></div><hr /></div><div class="toc"><p><strong>Table of Contents</strong></p><dl class="toc"><dt><span class="section"><a href="#_what_is_wireshark">1. What is Wireshark?</a></span></dt><dt><span class="section"><a href="#_what_8217_s_new">2. What’s New</a></span></dt><dd><dl><dt><span class="section"><a href="#_new_and_updated_features">2.1. New and Updated Features</a></span></dt><dt><span class="section"><a href="#_new_file_format_decoding_support">2.2. New File Format Decoding Support</a></span></dt><dt><span class="section"><a href="#_new_protocol_support">2.3. New Protocol Support</a></span></dt><dt><span class="section"><a href="#_updated_protocol_support">2.4. Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#_new_and_updated_capture_file_support">2.5. New and Updated Capture File Support</a></span></dt><dt><span class="section"><a href="#_new_and_updated_capture_interfaces_support">2.6. New and Updated Capture Interfaces support</a></span></dt><dt><span class="section"><a href="#_major_api_changes">2.7. Major API Changes</a></span></dt></dl></dd><dt><span class="section"><a href="#_getting_wireshark">3. Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#_vendor_supplied_packages">3.1. Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#_file_locations">4. File Locations</a></span></dt><dt><span class="section"><a href="#_known_problems">5. Known Problems</a></span></dt><dt><span class="section"><a href="#_getting_help">6. Getting Help</a></span></dt><dt><span class="section"><a href="#_frequently_asked_questions">7. Frequently Asked Questions</a></span></dt></dl></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="_what_is_wireshark"></a>1. What is Wireshark?</h2></div></div></div><p>Wireshark is the world’s most popular network protocol analyzer. It is
+used for troubleshooting, analysis, development and education.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="_what_8217_s_new"></a>2. What’s New</h2></div></div></div><p>Wireshark 2.0 features a completely new user interface which should provide a
+smoother, faster user experience. The new interface should be familiar to
+current users of Wireshark but provide a faster workflow for many tasks.</p><p>The Windows installer provides the option of installing either the new
+interface (“Wirehsark”) or the old interface (“Wireshark Legacy”).
+Both are installed by default. Note that the legacy interface will be
+removed in Wireshark 2.2.</p><p>The OS X installer only provides the new interface. If you need the
+old interface you can install it via Homebrew or MacPorts.</p><p>Wireshark’s Debian- and RPM-based package definitions provide the new
+interface in the “wireshark-qt” package and the old interface in the
+“wireshark-gtk” package. It is hoped that downstream distributions will
+follow this convention.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="_new_and_updated_features"></a>2.1. New and Updated Features</h3></div></div></div><p>The following features are new (or have been significantly updated)
+since version 2.0.0rc3:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem">
+An RTP player crash has been fixed.
+</li><li class="listitem">
+Flow graph issues have been fixed. Bug <a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=11710" target="_top">Bug 11710</a>.
+</li><li class="listitem">
+A Follow Stream dialog crash has been fixed. Bug <a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=11711" target="_top">Bug 11711</a>.
+</li><li class="listitem">
+An extcap crash has been fixed.
+</li><li class="listitem">
+A file merge crash has been fixed. Bug <a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=11718" target="_top">Bug 11718</a>.
+</li><li class="listitem">
+A handle leak crash has been fixed. Bug <a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=11702" target="_top">Bug 11702</a>.
+</li><li class="listitem">
+Several other crashes and usability issues have been fixed.
+</li></ul></div><p>The following features are new (or have been significantly updated)
+since version 2.0.0rc2:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem">
+Column editing now works correctly. Bug <a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=11433" target="_top">Bug 11433</a>.
+</li><li class="listitem">
+Renaming profiles has been fixed. Bug <a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=11658" target="_top">Bug 11658</a>.
+</li><li class="listitem">
+“File”→Merge no longer crashes on Windows. Bug <a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=11684" target="_top">Bug 11684</a>.
+</li><li class="listitem">
+Icons in the main toolbar obey magnification settings on Windows. Bug
+<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=11675" target="_top">Bug 11675</a>.
+</li><li class="listitem">
+The Windows installer does a better job of detecting WinPcap. Bug
+<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=10867" target="_top">Bug 10867</a>.
+</li><li class="listitem">
+The main window no longer appears off-screen on Windows. Bug
+<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=11568" target="_top">Bug 11568</a>.
+</li></ul></div><p>The following features are new (or have been significantly updated)
 since version 2.0.0rc1:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem">
 For new installations on UN*X, the directory for user preferences is
 <code class="literal">$HOME/.config/wireshark</code> rather than <code class="literal">$HOME/.wireshark</code>.  If that directory
@@ -14,11 +53,11 @@ The SIP Statistics dialog has been added.
 </li><li class="listitem">
 You can now create filter expressions from the display filter toolbar.
 </li><li class="listitem">
-Bugs in the UAT prefererences dialog has been fixed.
+Bugs in the UAT preferences dialog has been fixed.
 </li></ul></div></li><li class="listitem">
 Several dissector and Qt UI crash bugs have been fixed.
 </li><li class="listitem">
-Problems with the Mac OS X application bundle have been fixed.
+Problems with the OS X application bundle have been fixed.
 </li></ul></div><p>The following features are new (or have been significantly updated)
 since version 1.99.9:</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p class="simpara">
 Qt port:
@@ -341,6 +380,7 @@ S7 Communication,
 Secure Socket Tunnel Protocol (SSTP),
 Shared Memory Communications - RDMA (SMCR),
 Stateless Transport Tunneling,
+Sysdig system call events,
 TCP based Robot Operating System protocol (TCPROS),
 Thrift,
 Time Division Multiplexing over Packet Network (TDMoP),
@@ -370,11 +410,11 @@ proto_tree_add_text has been removed.
 tvb_length() has been removed in favor of tvb_reported_length() and
 tvb_captured_length().
 </li><li class="listitem">
-The API for RPC-based dissectors has changed significantly: the procedure
-dissectors no longer take an offset, void-argument procedures now need to be
-declared with a function (use dissect_rpc_void()), and rpc_init_prog()
-now handles procedure registration too (it takes additional arguments to
-handle this; rpc_init_proc_table() was removed).
+The API for ONC RPC-based dissectors has changed significantly: the
+procedure dissectors no longer take an offset, void-argument procedures
+now need to be declared with a function (use dissect_rpc_void()), and
+rpc_init_prog() now handles procedure registration too (it takes
+additional arguments to handle this; rpc_init_proc_table() was removed).
 </li></ul></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="_getting_wireshark"></a>3. Getting Wireshark</h2></div></div></div><p>Wireshark source code and installation packages are available from
 <a class="ulink" href="https://www.wireshark.org/download.html" target="_top">https://www.wireshark.org/download.html</a>.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="_vendor_supplied_packages"></a>3.1. Vendor-supplied Packages</h3></div></div></div><p>Most Linux and Unix vendors supply their own Wireshark packages. You can
 usually install or upgrade Wireshark using the package management system
