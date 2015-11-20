@@ -20,7 +20,6 @@ import glob
 # Global variables
 #
 
-mp_re = re.compile('<p>(.*) - (.*)</p>')
 
 #
 # Functions
@@ -46,23 +45,22 @@ def main():
     manpage_list_f.write('{% set man_pages = [\n')
 
     for fname in manpage_files:
+        print('Found ' + fname)
         mpf = open(fname, 'r')
+        name = os.path.splitext(os.path.basename(fname))[0]
+        mp_re = re.compile('<p>' + name + ' - (.*)</p>')
         for line in mpf:
             line = line.strip()
-            if line == '<h1><a name="name">NAME</a></h1>':
-                line = mpf.next().strip()
+            m = mp_re.match(line)
+            if m:
+                description = m.group(1)
+                manpage_list_f.write("  {\n")
+                manpage_list_f.write("    'name': '" + name + "',\n")
+                manpage_list_f.write("    'file_name': '" + fname + "',\n")
+                manpage_list_f.write("    'description': '" + description + "'\n")
+                manpage_list_f.write("  },\n")
 
-                m = mp_re.match(line)
-                if m:
-                    name = m.group(1)
-                    description = m.group(2)
-                    manpage_list_f.write("  {\n")
-                    manpage_list_f.write("    'name': '" + name + "',\n")
-                    manpage_list_f.write("    'file_name': '" + fname + "',\n")
-                    manpage_list_f.write("    'description': '" + description + "'\n")
-                    manpage_list_f.write("  },\n")
-
-                    break
+                break
         mpf.close()
 
     manpage_list_f.write('] %}\n')
