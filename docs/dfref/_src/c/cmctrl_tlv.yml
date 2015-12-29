@@ -3,26 +3,26 @@ field_count: 11
 protocol_description: DOCSIS CM-CTRL TLV\'s
 protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: 4 Disable Forwarding,
-  field_name: cmctrl_tlv.disable_fwd, field_versions: 1.6.0 to 2.0.0}
+  field_name: cmctrl_tlv.disable_fwd, field_versions: 1.6.0 to 2.0.1}
 - {field_data_type: Sequence of bytes, field_descr: 5 Override Downstream Events,
-  field_name: cmctrl_tlv.ds_event, field_versions: 1.6.0 to 2.0.0}
+  field_name: cmctrl_tlv.ds_event, field_versions: 1.6.0 to 2.0.1}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .1 Downstream Channel
-    ID, field_name: cmctrl_tlv.ds_event.chid, field_versions: 1.6.0 to 2.0.0}
+    ID, field_name: cmctrl_tlv.ds_event.chid, field_versions: 1.6.0 to 2.0.1}
 - {field_data_type: Sequence of bytes, field_descr: .2 Downstream Status Event Enable
-    Bitmask, field_name: cmctrl_tlv.ds_event.mask, field_versions: 1.6.0 to 2.0.0}
+    Bitmask, field_name: cmctrl_tlv.ds_event.mask, field_versions: 1.6.0 to 2.0.1}
 - {field_data_type: Sequence of bytes, field_descr: 7 Override Non-Channel-Specific
-    Events, field_name: cmctrl_tlv.event, field_versions: 1.6.0 to 2.0.0}
+    Events, field_name: cmctrl_tlv.event, field_versions: 1.6.0 to 2.0.1}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: 1 Upstream Channel RF
-    Mute, field_name: cmctrl_tlv.mute, field_versions: 1.6.0 to 2.0.0}
+    Mute, field_name: cmctrl_tlv.mute, field_versions: 1.6.0 to 2.0.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: 2 RF Mute Timeout Interval,
-  field_name: cmctrl_tlv.mute_timeout, field_versions: 1.6.0 to 2.0.0}
+  field_name: cmctrl_tlv.mute_timeout, field_versions: 1.6.0 to 2.0.1}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: 3 CM Reinitialize, field_name: cmctrl_tlv.reinit,
-  field_versions: 1.6.0 to 2.0.0}
+  field_versions: 1.6.0 to 2.0.1}
 - {field_data_type: Sequence of bytes, field_descr: 6 Override Upstream Events, field_name: cmctrl_tlv.us_event,
   field_versions: 1.6.0 to 1.8.15}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: .1 Upstream Channel ID,
-  field_name: cmctrl_tlv.us_event.chid, field_versions: 1.6.0 to 2.0.0}
+  field_name: cmctrl_tlv.us_event.chid, field_versions: 1.6.0 to 2.0.1}
 - {field_data_type: Sequence of bytes, field_descr: .2 Upstream Status Event Enable
-    Bitmask, field_name: cmctrl_tlv.us_event.mask, field_versions: 1.6.0 to 2.0.0}
+    Bitmask, field_name: cmctrl_tlv.us_event.mask, field_versions: 1.6.0 to 2.0.1}
 protocol_name: cmctrl_tlv
-protocol_versions: 1.6.0 to 2.0.0
+protocol_versions: 1.6.0 to 2.0.1
