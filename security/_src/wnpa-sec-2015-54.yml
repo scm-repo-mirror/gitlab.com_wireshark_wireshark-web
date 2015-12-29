@@ -1,0 +1,36 @@
+file_date: December 29, 2015
+fixed_versions: 2.0.1
+affected_versions: 2.0.0
+
+name: MP2T file parser crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['11820']
+
+#cve_ids: ['2015-xxxx']
+
+body: |
+    <p>
+    The MP2T file parser could crash. Discovered by Mateusz Jurczyk .
+    <!-- Fixed in master: gbaa3eab -->
+    <!-- Fixed in master-2.0: g01815bf -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
