@@ -21,9 +21,9 @@ from email.utils import parsedate_tz, mktime_tz
 
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
-    'stable':      '1.12.7',
-    'oldstable':   '1.10.14',
-    'development': '1.99.9',
+    'stable':      '2.0.1',
+    'oldstable':   '1.12.9',
+    'development': '2.0.0rc3',
     'generator':   os.path.basename(__file__)
 }
 
@@ -76,7 +76,6 @@ def main():
     Version definitions and macros
     = Do not edit =
     Automatically generated using %(generator)s
-    $Id$
 #}
 
 {%% set stable = '%(stable)s' %%}
@@ -90,6 +89,12 @@ def main():
 {%% set stable_win32inst_date = %(stable_win32inst_ts).1f %%} ## %(stable_win32inst_rfc2822date)s
 {%% set oldstable_win32inst_date = %(oldstable_win32inst_ts).1f %%} ## %(oldstable_win32inst_rfc2822date)s
 {%% set development_win32inst_date = %(development_win32inst_ts).1f %%} ## %(development_win32inst_rfc2822date)s
+
+{#
+  The default prefix for each of the downloads below. fill_dl.js
+  will replace this with the nearest mirror.
+#}
+{%% set download_prefix='https://1.na.dl.wireshark.org' %%}
 
 {#
 
@@ -132,6 +137,7 @@ set development-relrfc822date whitespace=delete>
 #}
 
 
+{# Deprecated #}
 {%% macro download_box() %%}
   <div id="dl_box">
 
@@ -141,104 +147,106 @@ document.write("<p><span class=\\"loading\\">Loading…</span></p>");
 <ul>
 
   <li>Stable Release ({{ stable }})
-  <table>
+  <table class="table-ws-download">
     <tbody>
     <tr>
-      <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/win32/Wireshark-win32-{{ stable }}.exe">Windows Installer (32-bit)</a></td>
+      <td class="dl_arrow" id="win32"> </td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/win32/Wireshark-win32-{{ stable }}.exe">Windows Installer (32-bit)</a></td>
     </tr>
     <tr>
-      <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/win64/Wireshark-win64-{{ stable }}.exe">Windows Installer (64-bit)</a></td>
+      <td class="dl_arrow" id="win64"> </td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/win64/Wireshark-win64-{{ stable }}.exe">Windows Installer (64-bit)</a></td>
     </tr>
     <tr>
       <td class="dl_arrow"> </td>
 
-      <td><a class="dl_link" href="/download/win32/WiresharkPortable-{{ stable }}.paf.exe">Windows PortableApps</a></td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/win32/WiresharkPortable-{{ stable }}.paf.exe">Windows PortableApps</a></td>
+    </tr>
+
+    <tr>
+      <td class="dl_arrow" id="macintel64"> </td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/osx/Wireshark {{ stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow" id="macintel"> </td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/osx/Wireshark {{ stable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a></td>
     </tr>
 
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/osx/Wireshark {{ stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a> <span class="label label-info">OS X users should try the development release below first</span></td>
-    </tr>
-    <tr>
-      <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/osx/Wireshark {{ stable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a></td>
-    </tr>
-
-    <tr>
-      <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/src/wireshark-{{ stable }}.tar.bz2">Source Code</a></td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/src/wireshark-{{ stable }}.tar.bz2">Source Code</a></td>
     </tr>
 
   </tbody></table>
   </li>
 
+  {#
   <li>Old Stable Release ({{ oldstable }})
-  <table>
+  <table class="table-ws-download>
     <tbody>
     <tr>
-      <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/win32/wireshark-win32-{{ oldstable }}.exe">Windows Installer (32-bit)</a></td>
+      <td class="dl_arrow" id="win32"> </td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/win32/wireshark-win32-{{ oldstable }}.exe">Windows Installer (32-bit)</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow" id="win64"> </td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/win64/wireshark-win64-{{ oldstable }}.exe">Windows Installer (64-bit)</a></td>
     </tr>
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/win64/wireshark-win64-{{ oldstable }}.exe">Windows Installer (64-bit)</a></td>
-    </tr>
-    <tr>
-      <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/win32/wireshark-{{ oldstable }}.u3p">Windows U3</a></td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/win32/wireshark-{{ oldstable }}.u3p">Windows U3</a></td>
     </tr>
     <tr>
       <td class="dl_arrow"> </td>
 
-      <td><a class="dl_link" href="/download/win32/WiresharkPortable-{{ oldstable }}.paf.exe">Windows PortableApps</a></td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/win32/WiresharkPortable-{{ oldstable }}.paf.exe">Windows PortableApps</a></td>
+    </tr>
+
+    <tr>
+      <td class="dl_arrow" id="macintel64"> </td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/osx/Wireshark {{ oldstable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a> <span class="label label-info">OS X users might want to try the development release below</span></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow" id="macintel"> </td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/osx/Wireshark {{ oldstable }} Intel 32.dmg">OS X 10.5 and later Intel 32-bit .dmg</a></td>
     </tr>
 
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/osx/Wireshark {{ oldstable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a> <span class="label label-info">OS X users might want to try the development release below</span></td>
-    </tr>
-    <tr>
-      <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/osx/Wireshark {{ oldstable }} Intel 32.dmg">OS X 10.5 and later Intel 32-bit .dmg</a></td>
-    </tr>
-
-    <tr>
-      <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/src/wireshark-{{ oldstable }}.tar.bz2">Source Code</a></td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/src/wireshark-{{ oldstable }}.tar.bz2">Source Code</a></td>
     </tr>
   </tbody></table>
   </li>
+  #}
 
   <li>Development Release ({{ development }})
-    <table>
+    <table class="table-ws-download>
     <tbody>
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/win64/Wireshark-win64-{{ development }}.exe">Windows Installer (64-bit)</a></td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/win64/Wireshark-win64-{{ development }}.exe">Windows Installer (64-bit)</a></td>
     </tr>
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/win32/Wireshark-win32-{{ development }}.exe">Windows Installer</a></td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/win32/Wireshark-win32-{{ development }}.exe">Windows Installer</a></td>
     </tr>
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/win32/WiresharkPortable_{{ development }}.paf.exe">Windows PortableApps</a></td>
-    </tr>
-
-    <tr>
-      <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/osx/Wireshark {{ development }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></td>
-    </tr>
-    <tr>
-      <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/osx/Wireshark {{ development }} Intel 32.dmg">OS X 10.5 and later Intel 32-bit .dmg</a></td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/win32/WiresharkPortable_{{ development }}.paf.exe">Windows PortableApps</a></td>
     </tr>
 
     <tr>
       <td class="dl_arrow"> </td>
-      <td><a class="dl_link" href="/download/src/wireshark-{{ development }}.tar.bz2">Source Code</a></td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/osx/Wireshark {{ development }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></td>
+    </tr>
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/osx/Wireshark {{ development }} Intel 32.dmg">OS X 10.5 and later Intel 32-bit .dmg</a></td>
+    </tr>
+
+    <tr>
+      <td class="dl_arrow"> </td>
+      <td><a class="dl_link" href="{{ download_prefix }}/download/src/wireshark-{{ development }}.tar.bz2">Source Code</a></td>
     </tr>
   </tbody></table>
   </li>

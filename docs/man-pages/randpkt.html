@@ -2,95 +2,62 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>randpkt - The Wireshark Network Analyzer 1.12.2</title>
+<title>randpkt\ -\ The\ Wireshark\ Network\ Analyzer\ 2.0.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<link rev="made" href="mailto:_mdnsresponder@b1026.apple.com" />
+<link rev="made" href="mailto:_trustevaluationagent@osx228.apple.com" />
 </head>
 
 <body>
 
 
-<!-- INDEX BEGIN -->
-<div name="index">
-<p><a name="__index__"></a></p>
-<!--
 
-<ul>
+<h1 id="NAME">NAME</h1>
 
-	<li><a href="#name">NAME</a></li>
-	<li><a href="#synopsis">SYNOPSIS</a></li>
-	<li><a href="#description">DESCRIPTION</a></li>
-	<li><a href="#options">OPTIONS</a></li>
-	<li><a href="#examples">EXAMPLES</a></li>
-	<li><a href="#see_also">SEE ALSO</a></li>
-</ul>
-
--->
-
-
-</div>
-<!-- INDEX END -->
-
-<p>
-</p>
-<h1><a name="name">NAME</a></h1>
 <p>randpkt - Random Packet Generator</p>
-<p>
-</p>
-<hr />
-<h1><a name="synopsis">SYNOPSIS</a></h1>
-<p><strong>randpkt</strong>
-[&nbsp;<strong>-b</strong>&nbsp;&lt;maxbytes&gt;&nbsp;]
-[&nbsp;<strong>-c</strong>&nbsp;&lt;count&gt;&nbsp;]
-[&nbsp;<strong>-t</strong>&nbsp;&lt;type&gt;&nbsp;]
-&lt;filename&gt;</p>
-<p>
-</p>
-<hr />
-<h1><a name="description">DESCRIPTION</a></h1>
-<p><strong>randpkt</strong> is a small utility that creates a <strong>pcap</strong> trace file
-full of random packets.</p>
-<p>By creating many randomized packets of a certain type, you can
-test packet sniffers to see how well they handle malformed packets.
-The sniffer can never trust the data that it sees in the packet because
-you can always sniff a very bad packet that conforms to no standard.
-<strong>randpkt</strong> produces <em>very bad</em> packets.</p>
-<p>When creating packets of a certain type, <strong>randpkt</strong> uses a sample
-packet that is stored internally to <strong>randpkt</strong>. It uses this as the
-starting point for your random packets, and then adds extra random
-bytes to the end of this sample packet.</p>
-<p>For example, if you choose to create random ARP packets, <strong>randpkt</strong>
-will create a packet which contains a predetermined Ethernet II header,
-with the Type field set to ARP. After the Ethernet II header, it will
-put a random number of bytes with random values.</p>
-<p>
-</p>
-<hr />
-<h1><a name="options">OPTIONS</a></h1>
+
+<h1 id="SYNOPSIS">SYNOPSIS</h1>
+
+<p><b>randpkt</b> <span style="white-space: nowrap;">[ <b>-b</b> &lt;maxbytes&gt; ]</span> <span style="white-space: nowrap;">[ <b>-c</b> &lt;count&gt; ]</span> <span style="white-space: nowrap;">[ <b>-t</b> &lt;type&gt; ]</span> &lt;filename&gt;</p>
+
+<h1 id="DESCRIPTION">DESCRIPTION</h1>
+
+<p><b>randpkt</b> is a small utility that creates a <b>pcap</b> trace file full of random packets.</p>
+
+<p>By creating many randomized packets of a certain type, you can test packet sniffers to see how well they handle malformed packets. The sniffer can never trust the data that it sees in the packet because you can always sniff a very bad packet that conforms to no standard. <b>randpkt</b> produces <i>very bad</i> packets.</p>
+
+<p>When creating packets of a certain type, <b>randpkt</b> uses a sample packet that is stored internally to <b>randpkt</b>. It uses this as the starting point for your random packets, and then adds extra random bytes to the end of this sample packet.</p>
+
+<p>For example, if you choose to create random ARP packets, <b>randpkt</b> will create a packet which contains a predetermined Ethernet II header, with the Type field set to ARP. After the Ethernet II header, it will put a random number of bytes with random values.</p>
+
+<h1 id="OPTIONS">OPTIONS</h1>
+
 <dl>
-<dt><strong><a name="b_maxbytes" class="item">-b &lt;maxbytes&gt;</a></strong></dt>
 
+<dt id="b-maxbytes">-b &lt;maxbytes&gt;</dt>
 <dd>
+
 <p>Default 5000.</p>
-<p>Defines the maximum number of bytes added to the sample packet.
-If you choose a <strong>maxbytes</strong> value that is less than the size of the
-sample packet, then your packets would contain only the sample
-packet... not much variance there! <strong>randpkt</strong> exits on that condition.</p>
-</dd>
-<dt><strong><a name="c_count" class="item">-c &lt;count&gt;</a></strong></dt>
 
+<p>Defines the maximum number of bytes added to the sample packet. If you choose a <b>maxbytes</b> value that is less than the size of the sample packet, then your packets would contain only the sample packet... not much variance there! <b>randpkt</b> exits on that condition.</p>
+
+</dd>
+<dt id="c-count">-c &lt;count&gt;</dt>
 <dd>
+
 <p>Default 1000.</p>
-<p>Defines the number of packets to generate.</p>
-</dd>
-<dt><strong><a name="t_type" class="item">-t &lt;type&gt;</a></strong></dt>
 
+<p>Defines the number of packets to generate.</p>
+
+</dd>
+<dt id="t-type">-t &lt;type&gt;</dt>
 <dd>
+
 <p>Default Ethernet II frame.</p>
+
 <p>Defines the type of packet to generate:</p>
-<pre>
-        arp             Address Resolution Protocol
+
+<pre><code>        arp             Address Resolution Protocol
         bgp             Border Gateway Protocol
         bvlc            BACnet Virtual Link Control
         dns             Domain Name Service
@@ -111,28 +78,32 @@ packet... not much variance there! <strong>randpkt</strong> exits on that condit
         tr              Token-Ring
         udp             User Datagram Protocol
         usb             Universal Serial Bus
-        usb-linux       Universal Serial Bus with Linux specific header</pre>
+        usb-linux       Universal Serial Bus with Linux specific header</code></pre>
+
 </dd>
 </dl>
-<p>
-</p>
-<hr />
-<h1><a name="examples">EXAMPLES</a></h1>
+
+<h1 id="EXAMPLES">EXAMPLES</h1>
+
 <p>To see a description of the randpkt options use:</p>
-<pre>
-    randpkt</pre>
+
+<pre><code>    randpkt</code></pre>
+
 <p>To generate a capture file with 1000 DNS packets use:</p>
-<pre>
-    randpkt -b 500 -t dns rand_dns.pcap</pre>
+
+<pre><code>    randpkt -b 500 -t dns rand_dns.pcap</code></pre>
+
 <p>To generate a small capture file with just a single LLC frame use:</p>
-<pre>
-    randpkt -b 100 -c 1 -t llc single_llc.pcap</pre>
-<p>
-</p>
-<hr />
-<h1><a name="see_also">SEE ALSO</a></h1>
-<p><code>pcap(3)</code>, <code>editcap(1)</code></p>
+
+<pre><code>    randpkt -b 100 -c 1 -t llc single_llc.pcap</code></pre>
+
+<h1 id="SEE-ALSO">SEE ALSO</h1>
+
+<p>pcap(3), editcap(1)</p>
+
 
 </body>
 
 </html>
+
+

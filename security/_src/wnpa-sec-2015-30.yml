@@ -1,0 +1,40 @@
+file_date: October 14, 2015
+fixed_versions: 1.12.8
+affected_versions: 1.12.0 to 1.12.7
+
+name: Pcapng file parser crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['11455']
+
+cve_ids: ['2015-7830']
+
+body: |
+    <p>
+    The pcapng file parser could crash while copying an interface filter.
+    Discovered by Dario Lombardo and Anonymous working with HPE&apos;s Zero Day
+    Initiative.
+    <!-- Fixed in master: g7249791 -->
+    <!-- Fixed in master-1.12: g21ec666 -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
