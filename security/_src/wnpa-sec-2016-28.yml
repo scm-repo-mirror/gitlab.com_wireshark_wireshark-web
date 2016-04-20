@@ -1,0 +1,40 @@
+file_date: , 2016
+fixed_versions: 1.12.11
+affected_versions: 1.12.0 to 1.12.10
+
+name: NCP dissector crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['12293']
+
+#cve_ids: ['2016-xxxx']
+
+body: |
+    <p>
+    The NCP dissector could crash.
+    Discovered by Chris Benedict.
+    <!-- Fixed in master: N/A -->
+    <!-- Fixed in master-2.0: N/A -->
+    <!-- Fixed in master-1.12: 99efcb0 -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
