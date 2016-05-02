@@ -1,0 +1,39 @@
+file_date: June 7, 2016
+fixed_versions: 2.0.4, 1.12.12
+affected_versions: 2.0.0 to 2.0.3, 1.12.0 to 1.12.11
+
+name: IEEE 802.11 dissector crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['11585']
+
+#cve_ids: ['2016-xxxx']
+
+body: |
+    <p>
+    The IEEE 802.11 dissector could crash.
+    <!-- Fixed in master: 9b0b20b -->
+    <!-- Fixed in master-2.0: 3456d09 -->
+    <!-- Fixed in master-1.12: f2c0a28, 2297b62 -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
