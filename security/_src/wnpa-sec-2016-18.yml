@@ -9,18 +9,18 @@ name: ASN.1 BER dissector crash.
 
 bug_ids: ['11822']
 
-#cve_ids: ['2016-xxxx']
+cve_ids: ['2016-4421']
 
-body: | 
+body: |
     <p>
     The ASN.1 BER dissector could crash. Discovered by Mateusz Jurczyk.
     <!-- Fixed in master: 9ff932b -->
     <!-- Fixed in master-2.0: 307bbd2 -->
     <!-- Fixed in master-1.12: 8f7a26e -->
     </p>
-    
+
     <h2>Impact</h2>
-    
+
     <p>
     It may be possible to make Wireshark
     crash
@@ -31,9 +31,9 @@ body: |
     by convincing
     someone to read a malformed packet trace file.
     </p>
-    
+
     <h2>Resolution</h2>
-    
+
     <p>
     Upgrade to Wireshark {{ fixed_versions }} or later.
     </p>

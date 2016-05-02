@@ -9,17 +9,17 @@ name: NFS dissector crash
 
 #bug_ids: ['xxxx']
 
-#cve_ids: ['2016-xxxx']
+cve_ids: ['2016-4420']
 
-body: | 
+body: |
     <p>
     The NFS dissector could crash.
     <!-- Fixed in master: f897899 -->
     <!-- Fixed in master-2.0: 20304a4 -->
     </p>
-    
+
     <h2>Impact</h2>
-    
+
     <p>
     It may be possible to make Wireshark
     crash
@@ -30,9 +30,9 @@ body: |
     by convincing
     someone to read a malformed packet trace file.
     </p>
-    
+
     <h2>Resolution</h2>
-    
+
     <p>
     Upgrade to Wireshark {{ fixed_versions }} or later.
     </p>
