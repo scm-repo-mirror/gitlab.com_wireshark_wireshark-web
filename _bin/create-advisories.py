@@ -114,6 +114,9 @@ def main():
             hadv_f.write(Template(tmpl_data).safe_substitute(template_vars))
             hadv_f.close()
 
+            if '.x' in advisory['affected_versions'] or '.x' in advisory['fixed_versions']:
+                exit_err(yadv + ': Bad version information')
+
             # Advisory entry
             advisory_list_f.write('''\
       {
