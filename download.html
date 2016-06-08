@@ -67,8 +67,6 @@
     </div>
   </div>
 
-  {#
-
   <div class="panel panel-primary panel-ws-download">
     <div class="panel-heading">
 	<a href="#group_accordion_development" class="accordion-toggle" data-parent="#accordion_download" data-toggle="collapse">Development Release ({{ versions.development }})</a>
@@ -81,14 +79,11 @@
 	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.development }}.exe">Windows Installer (32-bit)</a></li>
 	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/win32/WiresharkPortable-{{ versions.development }}.paf.exe">Windows PortableApps&reg; (32-bit)</a></li>
 	  <li><span class="dl_arrow" id="macintel64"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a></li>
-	  <li><span class="dl_arrow" id="macintel"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a></li>
 	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.development }}.tar.bz2">Source Code</a></li>
 	</ul>
       </div>
     </div>
   </div>
-
-  #}
 
   <div class="panel panel-primary">
     <div class="panel-heading">
@@ -364,7 +359,6 @@ $(document).ready(function(){
   //var oldstable_ver = "{{ versions.oldstable }}";
   //var devleopment_ver = "{{ versions.development }}";
 
-  //fill_dl_box("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
   update_dl_elements(".list-ws-download", "{{ versions.download_prefix }}");
   fill_dl_mirrors("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
 });
