@@ -1,0 +1,40 @@
+file_date: , 2016
+fixed_versions: 2.0.5
+affected_versions: 2.0.0 to 2.0.4
+
+name: WBXML crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['12663']
+
+#cve_ids: ['2016-xxxx']
+
+body: | 
+    <p>
+    The WBXML dissector could crash.
+    Discovered by Antti Levomäki.
+    <!-- Fixed in master: 347f071 -->
+    <!-- Fixed in master-2.0: b116035 -->
+    <!-- Fixed in master-1.12: N/A -->
+    </p>
+    
+    <h2>Impact</h2>
+    
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+    
+    <h2>Resolution</h2>
+    
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
