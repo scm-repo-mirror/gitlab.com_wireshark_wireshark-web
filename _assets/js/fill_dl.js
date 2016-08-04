@@ -111,6 +111,7 @@ function fill_mirrors(stable_ver, oldstable_ver, development_ver) {
 // Chrome OS X 10.10: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/35.0.1916.114 Safari/537.36
 // Firefox OS X 10.9: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.9; rv:24.0) Gecko/20100101 Firefox/24.0
 // Firefox OS X 10.10: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.10; rv:29.0) Gecko/20100101 Firefox/29.0
+// Chrome Windows Server 2008 r2: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36
 var platform = 'Unknown';
 function find_platform() {
   ua = navigator.userAgent;
