@@ -1,0 +1,39 @@
+file_date: , 2016
+fixed_versions: 2.0.6
+affected_versions: 2.0.0 to 2.0.5
+
+name: Catapult DCT2000 dissector crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['12750']
+
+#cve_ids: ['2016-xxxx']
+
+body: |
+    <p>
+    The Catapult DCT2000 dissector could crash.
+    <!-- Fixed in master: 2e37b27 -->
+    <!-- Fixed in master-2.2: 70a6b83 -->
+    <!-- Fixed in master-2.0: 2024fd0 -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
