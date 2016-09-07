@@ -556,116 +556,118 @@ https://packetpushers.net/podcast/podcasts/show-277-riverbeds-role-wireshark-sec
 #}
 {% set download_selector='panel-ws-download' %}
 
-                            <div class="panel panel-primary {{ download_selector }}">
-                                        <div class="panel-heading">
-                                            <a href="#group_873" class="accordion-toggle" data-parent="#accordion_836" data-toggle="collapse">Stable Release ({{ versions.stable }}) • <span class="weak">{{ versions.stable_win32inst_date|date('%B %-d, %Y') }}</span></a>
-                                        </div>
-                                        <div id="group_873" class="panel-collapse collapse in">
-                                            <div class="panel-body">
-                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
-                                                    <p>
-							<span class="dl_arrow" id="win64"></span>
-                                                        <a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.stable }}.exe">Windows Installer (64-bit)</a>
-                                                        <br>
-							<span class="dl_arrow" id="win32"></span>
-                                                        <a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.stable }}.exe">Windows Installer (32-bit)</a>
-                                                        <br>
-							<span class="dl_arrow"></span>
-                                                        <a href="{{ versions.download_prefix }}/win32/WiresharkPortable_{{ versions.stable }}.paf.exe">Windows PortableApps&reg; (32-bit)</a>
-                                                        <br>
-							<span class="dl_arrow" id="macintel64"></span>
-                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
-                                                        <br>
-							<span class="dl_arrow" id="macintel"></span>
-                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
+    <div class="panel panel-primary {{ download_selector }}">
+                <div class="panel-heading">
+                    <a href="#group_873" class="accordion-toggle" data-parent="#accordion_836" data-toggle="collapse">Stable Release ({{ versions.stable }}) • <span class="weak">{{ versions.stable_win32inst_date|date('%B %-d, %Y') }}</span></a>
+                </div>
+                <div id="group_873" class="panel-collapse collapse in">
+                    <div class="panel-body">
+                        <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                            <p>
+    <span class="dl_arrow" id="win64"></span>
+                                <a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.stable }}.exe">Windows Installer (64-bit)</a>
+                                <br>
+    <span class="dl_arrow" id="win32"></span>
+                                <a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.stable }}.exe">Windows Installer (32-bit)</a>
+                                <br>
+    <span class="dl_arrow"></span>
+                                <a href="{{ versions.download_prefix }}/win32/WiresharkPortable_{{ versions.stable }}.paf.exe">Windows PortableApps&reg; (32-bit)</a>
+                                <br>
+    <span class="dl_arrow" id="macintel64"></span>
+                                <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
+                                <br>
+    <span class="dl_arrow" id="macintel"></span>
+                                <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
 
-							<br>
+    <br>
 
-							<span class="dl_arrow"></span>
-                                                        <a style="color: rgb(99, 229, 253)" href="{{ versions.download_prefix }}/src/wireshark-{{ versions.stable }}.tar.bz2">Source Code</a>
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+    <span class="dl_arrow"></span>
+                                <a style="color: rgb(99, 229, 253)" href="{{ versions.download_prefix }}/src/wireshark-{{ versions.stable }}.tar.bz2">Source Code</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-                                    <div class="panel panel-primary  panel-ws-download">
-                                        <div class="panel-heading">
-                                            <a href="#group_890" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Old Stable Release ({{ versions.oldstable }}) • <span class="weak">{{ versions.oldstable_win32inst_date|date('%B %-d, %Y') }}</span></a>
-                                        </div>
-                                        <div id="group_890" class="panel-collapse collapse ">
-                                            <div class="panel-body">
-                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
-                                                    <p>
-							<span class="dl_arrow" id="win64"></span>
-                                                        <a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.oldstable }}.exe">Windows Installer (64-bit)</a>
-                                                        <br>
-							<span class="dl_arrow" id="win32"></span>
-                                                        <a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.oldstable }}.exe">Windows Installer (32-bit)</a>
-                                                        <br>
-							<span class="dl_arrow"></span>
-                                                        <a href="{{ versions.download_prefix }}/win32/WiresharkPortable-{{ versions.oldstable }}.paf.exe">Windows PortableApps&reg; (32-bit)</a>
-                                                        <br>
-							<span class="dl_arrow" id="macintel64"></span>
-                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
-                                                        <br>
-							<span class="dl_arrow" id="macintel"></span>
-                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
-							<br>
-							<span class="dl_arrow"></span>
-                                                        <a style="color: rgb(99, 229, 253)" href="{{ versions.download_prefix }}/src/wireshark-{{ versions.oldstable }}.tar.bz2">Source Code</a>
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+            <div class="panel panel-primary  panel-ws-download">
+                <div class="panel-heading">
+                    <a href="#group_890" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Old Stable Release ({{ versions.oldstable }}) • <span class="weak">{{ versions.oldstable_win32inst_date|date('%B %-d, %Y') }}</span></a>
+                </div>
+                <div id="group_890" class="panel-collapse collapse ">
+                    <div class="panel-body">
+                        <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                            <p>
+    <span class="dl_arrow" id="win64"></span>
+                                <a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.oldstable }}.exe">Windows Installer (64-bit)</a>
+                                <br>
+    <span class="dl_arrow" id="win32"></span>
+                                <a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.oldstable }}.exe">Windows Installer (32-bit)</a>
+                                <br>
+    <span class="dl_arrow"></span>
+                                <a href="{{ versions.download_prefix }}/win32/WiresharkPortable-{{ versions.oldstable }}.paf.exe">Windows PortableApps&reg; (32-bit)</a>
+                                <br>
+    <span class="dl_arrow" id="macintel64"></span>
+                                <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
+                                <br>
+    <span class="dl_arrow" id="macintel"></span>
+                                <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 32.dmg">OS X 10.6 and later Intel 32-bit .dmg</a>
+    <br>
+    <span class="dl_arrow"></span>
+                                <a style="color: rgb(99, 229, 253)" href="{{ versions.download_prefix }}/src/wireshark-{{ versions.oldstable }}.tar.bz2">Source Code</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-                                    <div class="panel panel-primary panel-ws-download">
-                                        <div class="panel-heading">
-                                            <a href="#group_899" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Development Release ({{ versions.development }}) • <span class="weak">{{ versions.development_win32inst_date|date('%B %-d, %Y') }}</span></a>
-                                        </div>
-                                        <div id="group_899" class="panel-collapse collapse ">
-                                            <div class="panel-body">
-                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
-                                                    <p>
-							<span class="dl_arrow" id="win64"></span>
-                                                        <a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.development }}.exe">Windows Installer (64-bit)</a>
-                                                        <br>
-							<span class="dl_arrow" id="win32"></span>
-                                                        <a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.development }}.exe">Windows Installer (32-bit)</a>
-                                                        <br>
-							<span class="dl_arrow"></span>
-                                                        <a href="{{ versions.download_prefix }}/win32/WiresharkPortable_{{ versions.development }}.paf.exe">Windows PortableApps&reg; (32-bit)</a>
-                                                        <br>
-							<span class="dl_arrow" id="macintel64"></span>
-                                                        <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
-							<br>
-							<span class="dl_arrow"></span>
-                                                        <a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.development }}.tar.bz2">Source Code</a>
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+{#
+            <div class="panel panel-primary panel-ws-download">
+                <div class="panel-heading">
+                    <a href="#group_899" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Development Release ({{ versions.development }}) • <span class="weak">{{ versions.development_win32inst_date|date('%B %-d, %Y') }}</span></a>
+                </div>
+                <div id="group_899" class="panel-collapse collapse ">
+                    <div class="panel-body">
+                        <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                            <p>
+    <span class="dl_arrow" id="win64"></span>
+                                <a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.development }}.exe">Windows Installer (64-bit)</a>
+                                <br>
+    <span class="dl_arrow" id="win32"></span>
+                                <a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.development }}.exe">Windows Installer (32-bit)</a>
+                                <br>
+    <span class="dl_arrow"></span>
+                                <a href="{{ versions.download_prefix }}/win32/WiresharkPortable_{{ versions.development }}.paf.exe">Windows PortableApps&reg; (32-bit)</a>
+                                <br>
+    <span class="dl_arrow" id="macintel64"></span>
+                                <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 64.dmg">OS X 10.6 and later Intel 64-bit .dmg</a>
+    <br>
+    <span class="dl_arrow"></span>
+                                <a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.development }}.tar.bz2">Source Code</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+#}
 
-                                    <div class="panel panel-primary">
-                                        <div class="panel-heading">
-                                            <a href="#group_898" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Documentation</a>
-                                        </div>
-                                        <div id="group_898" class="panel-collapse collapse ">
-                                            <div class="panel-body">
-                                                <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
-                                                    <p>
-                                                        <a href="/docs/wsug_html_chunked/">Online (Multiple Pages)</a>
-                                                        <br>
-                                                        <a href="/docs/wsug_html/">Online (Single Page)</a>
-                                                        <br>
-                                                        <a href="/docs/">All Documentation</a><br>
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <a href="#group_898" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Documentation</a>
+                </div>
+                <div id="group_898" class="panel-collapse collapse ">
+                    <div class="panel-body">
+                        <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+                            <p>
+                                <a href="/docs/wsug_html_chunked/">Online (Multiple Pages)</a>
+                                <br>
+                                <a href="/docs/wsug_html/">Online (Single Page)</a>
+                                <br>
+                                <a href="/docs/">All Documentation</a><br>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
 {#
                                     <div class="panel panel-primary">
