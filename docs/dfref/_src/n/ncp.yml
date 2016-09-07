@@ -92,7 +92,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Acct Version, field_name: ncp.acct_version,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: ACK Sequence Number,
-  field_name: ncp.ack_seqno, field_versions: 1.0.0 to 2.0.5}
+  field_name: ncp.ack_seqno, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: Boolean, field_descr: Create, field_name: ncp.act_flag_create,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: Boolean, field_descr: Open, field_name: ncp.act_flag_open, field_versions: 1.0.0
@@ -981,17 +981,17 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Bumped Out Of Order
     Write Count, field_name: ncp.bumped_out_of_order, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Burst Command, field_name: ncp.burst_command,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Burst File Handle, field_name: ncp.burst_file_handle,
-  field_versions: 1.12.3 to 2.0.5}
+  field_versions: 1.12.3 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Burst Length, field_name: ncp.burst_len,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Burst Offset, field_name: ncp.burst_offset,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: Sequence of bytes, field_descr: Reserved, field_name: ncp.burst_reserved,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Burst Sequence Number,
-  field_name: ncp.burst_seqno, field_versions: 1.0.0 to 2.0.5}
+  field_name: ncp.burst_seqno, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: Character string, field_descr: Bus String, field_name: ncp.bus_string,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Bus Type, field_name: ncp.bus_type,
@@ -1177,7 +1177,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: Complete Signatures, field_name: ncp.complete_signatures,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Completion Code, field_name: ncp.completion_code,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: Label, field_descr: Expert Info, field_name: ncp.completion_code.expert,
   field_versions: 1.12.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Volume Compression,
@@ -1238,7 +1238,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: LAN Adapter, field_name: ncp.connected_lan,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Connection Number, field_name: ncp.connection,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: Boolean, field_descr: Connection Code Page, field_name: ncp.connection_code_page,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: Label, field_descr: Expert Info, field_name: ncp.connection_destroyed,
@@ -1254,7 +1254,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Connection Service Type,
   field_name: ncp.connection_service_type, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Connection Status, field_name: ncp.connection_status,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: Label, field_descr: Expert Info, field_name: ncp.connection_status.bad,
   field_versions: 1.12.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Connection Type, field_name: ncp.connection_type,
@@ -1268,7 +1268,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Control Being Torn Down
     Count, field_name: ncp.control_being_torn_down, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Control Code, field_name: ncp.control_code,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Control Flags, field_name: ncp.control_flags,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Control Invalid Message
@@ -1364,7 +1364,7 @@ protocol_fields:
 - {field_data_type: Character string, field_descr: Data, field_name: ncp.data64, field_versions: 2.0.0
     to 2.0.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Data Bytes, field_name: ncp.data_bytes,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Data Fork First FAT
     Entry, field_name: ncp.data_fork_first_fat, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Data Fork Len, field_name: ncp.data_fork_len,
@@ -1372,7 +1372,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Data Fork Size, field_name: ncp.data_fork_size,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Data Offset, field_name: ncp.data_offset,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Data Size, field_name: ncp.data_size,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Data Stream, field_name: ncp.data_stream,
@@ -1436,7 +1436,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Defined Name Spaces,
   field_name: ncp.defined_name_spaces, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Delay Time, field_name: ncp.delay_time,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Delete Existing File
     Flag, field_name: ncp.delete_existing_file_flag, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Deleted ID, field_name: ncp.delete_id,
@@ -1583,7 +1583,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: Write Only, field_name: ncp.dsired_acc_rights_write_o,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Destination Connection
-    ID, field_name: ncp.dst_connection, field_versions: 1.0.0 to 2.0.5}
+    ID, field_name: ncp.dst_connection, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Destination EA Flags,
   field_name: ncp.dst_ea_flags, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Destination Name Space
@@ -2250,15 +2250,15 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: IO Flag, field_name: ncp.io_flag,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: NCP over IP length,
-  field_name: ncp.ip.length, field_versions: 1.0.0 to 2.0.5}
+  field_name: ncp.ip.length, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: Sequence of bytes, field_descr: NCP over IP Packet Signature,
-  field_name: ncp.ip.packetsig, field_versions: 1.0.0 to 2.0.5}
+  field_name: ncp.ip.packetsig, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: NCP over IP Reply Buffer
-    Size, field_name: ncp.ip.replybufsize, field_versions: 1.0.0 to 2.0.5}
+    Size, field_name: ncp.ip.replybufsize, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: NCP over IP signature,
-  field_name: ncp.ip.signature, field_versions: 1.0.0 to 2.0.5}
+  field_name: ncp.ip.signature, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: NCP over IP Version,
-  field_name: ncp.ip.version, field_versions: 1.0.0 to 2.0.5}
+  field_name: ncp.ip.version, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: IPv4 address, field_descr: IP Address, field_name: ncp.ip_addr,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: IPv4 address, field_descr: Address Referral, field_name: ncp.ipref,
@@ -2501,7 +2501,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Limbo Data Streams Count,
   field_name: ncp.limbodatastreamscount64, field_versions: 2.0.0 to 2.0.5}
 - {field_data_type: Character string, field_descr: Large Internet Packet Echo, field_name: ncp.lip_echo,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Loaded Name Spaces, field_name: ncp.loaded_name_spaces,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Local Connection ID,
@@ -2711,11 +2711,11 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Minor Version, field_name: ncp.minor_version,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Missing Data Count,
-  field_name: ncp.missing_data_count, field_versions: 1.0.0 to 2.0.5}
+  field_name: ncp.missing_data_count, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Missing Data Offset,
-  field_name: ncp.missing_data_offset, field_versions: 1.0.0 to 2.0.5}
+  field_name: ncp.missing_data_offset, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Missing Fragment List
-    Count, field_name: ncp.missing_fraglist_count, field_versions: 1.0.0 to 2.0.5}
+    Count, field_name: ncp.missing_fraglist_count, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Mixed Mode Path Flag,
   field_name: ncp.mixed_mode_path_flag, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Modified Counter, field_name: ncp.modified_counter,
@@ -2766,7 +2766,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Moved The ACK Bit Down
     Count, field_name: ncp.moved_the_ack_bit_dn, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Broadcast Message Flag,
-  field_name: ncp.msg_flag, field_versions: 1.0.0 to 2.0.5}
+  field_name: ncp.msg_flag, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: Character string, field_descr: Attribute Name, field_name: ncp.mv_string,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: Character string, field_descr: Name, field_name: ncp.name, field_versions: 1.0.0
@@ -3232,7 +3232,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: New Position, field_name: ncp.new_position,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: Label, field_descr: Expert Info, field_name: ncp.new_server_session,
-  field_versions: 1.12.0 to 2.0.5}
+  field_versions: 1.12.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Next Count Block, field_name: ncp.next_cnt_block,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: Sequence of bytes, field_descr: Next Huge State Info, field_name: ncp.next_huge_state_info,
@@ -3525,9 +3525,9 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: File Write Through, field_name: ncp.open_rights_write_thru,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: File Handle, field_name: ncp.oplock_handle,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: Label, field_descr: Expert Info, field_name: ncp.oplock_handle.clear,
-  field_versions: 1.12.0 to 2.0.5}
+  field_versions: 1.12.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Option Number, field_name: ncp.option_number,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Original Number Of Cache
@@ -3569,7 +3569,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Receive Packet Too Big
     Count, field_name: ncp.packet_rx_too_big_count, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Packet Sequence Number,
-  field_name: ncp.packet_seqno, field_versions: 1.0.0 to 2.0.5}
+  field_name: ncp.packet_seqno, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Transmit Packet Misc
     Error Count, field_name: ncp.packet_tx_misc_error_count, field_versions: 1.0.0
     to 2.0.5}
@@ -4210,7 +4210,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Sent Positive Acknowledge
     Count, field_name: ncp.sent_pos_ack, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Sequence Number, field_name: ncp.seq,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Sequence, field_name: ncp.sequence_byte,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Sequence Number, field_name: ncp.sequence_number,
@@ -4294,7 +4294,7 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: Signature, field_name: ncp.signature, field_versions: 1.0.0
     to 2.0.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Slot, field_name: ncp.slot,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Storage Module Information
     Size, field_name: ncp.sm_info_size, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Storage Media ID\'s,
@@ -4372,7 +4372,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: SPX Window Choke Count,
   field_name: ncp.spx_window_choke, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Source Connection ID,
-  field_name: ncp.src_connection, field_versions: 1.0.0 to 2.0.5}
+  field_name: ncp.src_connection, field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Source Name Space, field_name: ncp.src_name_space,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: Boolean, field_descr: Set Parameter Value, field_name: ncp.srvr_param_boolean,
@@ -4449,7 +4449,7 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Still Transmitting Count,
   field_name: ncp.still_transmitting, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Stream Type, field_name: ncp.stream_type,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Sub Alloc Clusters,
   field_name: ncp.sub_alloc_clusters, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Sub Alloc Freeable Clusters,
@@ -4473,17 +4473,17 @@ protocol_fields:
 - {field_data_type: Character string, field_descr: Synch Name, field_name: ncp.synch_name,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: System Flags, field_name: ncp.system_flags,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: Boolean, field_descr: ABT, field_name: ncp.system_flags.abt, field_versions: 1.0.0
-    to 2.0.5}
+    to 2.2.0}
 - {field_data_type: Boolean, field_descr: BSY, field_name: ncp.system_flags.bsy, field_versions: 1.0.0
-    to 2.0.5}
+    to 2.2.0}
 - {field_data_type: Boolean, field_descr: EOB, field_name: ncp.system_flags.eob, field_versions: 1.0.0
-    to 2.0.5}
+    to 2.2.0}
 - {field_data_type: Boolean, field_descr: LST, field_name: ncp.system_flags.lst, field_versions: 1.0.0
-    to 2.0.5}
+    to 2.2.0}
 - {field_data_type: Boolean, field_descr: SYS, field_name: ncp.system_flags.sys, field_versions: 1.0.0
-    to 2.0.5}
+    to 2.2.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: System Interval Marker,
   field_name: ncp.system_interval_marker, field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: Sequence of bytes, field_descr: Target File Offset, field_name: ncp.t_foffset,
@@ -4515,7 +4515,7 @@ protocol_fields:
 - {field_data_type: Sequence of bytes, field_descr: Target Transmit Time, field_name: ncp.target_transmit_time,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Task Number, field_name: ncp.task,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Task Number, field_name: ncp.task_num_byte,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Task Number, field_name: ncp.task_number_word,
@@ -4722,9 +4722,9 @@ protocol_fields:
     Service, field_name: ncp.turbo_used_for_file_service, field_versions: 1.0.0 to
     2.0.5}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Type, field_name: ncp.type,
-  field_versions: 1.0.0 to 2.0.5}
+  field_versions: 1.0.0 to 2.2.0}
 - {field_data_type: Label, field_descr: Expert Info, field_name: ncp.type.unsupported,
-  field_versions: 1.12.0 to 2.0.5}
+  field_versions: 1.12.0 to 2.2.0}
 - {field_data_type: IPv4 address, field_descr: Address Referral, field_name: ncp.udpref,
   field_versions: 1.0.0 to 2.0.5}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: NDS Value, field_name: ncp.uint32value,
@@ -5008,4 +5008,4 @@ protocol_fields:
 - {field_data_type: Boolean, field_descr: Segment too long, field_name: nds.segment.toolongsegment,
   field_versions: 1.0.0 to 2.0.5}
 protocol_name: ncp
-protocol_versions: 1.0.0 to 2.0.5
+protocol_versions: 1.0.0 to 2.2.0

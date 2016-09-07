@@ -124,6 +124,8 @@ def data_type_descr(dtype):
         'FT_FLOAT':	'Floating point (single-precision)',
         'FT_FRAMENUM':	'Frame number',
         'FT_GUID':	'Globally Unique Identifier',
+        'FT_IEEE_11073_FLOAT':  'IEEE-11073 Floating point (32-bit)',
+        'FT_IEEE_11073_SFLOAT': 'IEEE-11073 Floating point (16-bit)',
         'FT_INT16':	'Signed integer, 2 bytes',
         'FT_INT24':	'Signed integer, 3 bytes',
         'FT_INT32':	'Signed integer, 4 bytes',
