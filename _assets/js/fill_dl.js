@@ -119,7 +119,7 @@ function find_platform() {
   if (ua.search(/Win64; x64;/i) >= 0 || ua.search(/WOW64/i) >= 0) {
     platform = 'win64';
   } else if (ua.search(/Intel Mac OS X 10.([6-9]|1[0-9])/i) >= 0) {
-    platform = 'macintel64';
+    platform = 'macintel64'; // We can switch to 'macintel' after 2.0.x is EOLed.
   } else if (navigator.platform) {
     platform = navigator.platform.toLowerCase();
   }
