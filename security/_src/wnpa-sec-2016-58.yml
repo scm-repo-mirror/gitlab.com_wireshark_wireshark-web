@@ -1,0 +1,39 @@
+file_date: November 16, 2016
+fixed_versions: 2.2.2
+affected_versions: 2.2.0 to 2.2.1
+
+name: Profinet I/O long loop
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['12851']
+
+#cve_ids: ['2016-xxxx']
+
+body: |
+    <p>
+    The Profinet I/O dissector could loop excessively.
+    <!-- Fixed in master: e8022a9 -->
+    <!-- Fixed in master-2.2: 4127e39 -->
+    <!-- Fixed in master-2.0: N/A -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    <!--
+    crash
+    -->
+    consume excessive CPU resources
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
