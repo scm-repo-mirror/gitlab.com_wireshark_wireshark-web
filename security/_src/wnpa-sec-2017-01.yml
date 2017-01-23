@@ -1,0 +1,40 @@
+file_date: January 23, 2017
+fixed_versions: 2.2.4, 2.0.10
+affected_versions: 2.2.0 to 2.2.3, 2.0.0 to 2.0.9
+
+name: ASTERIX infinite loop
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['13344']
+
+#cve_ids: ['2016-xxxx']
+
+body: |
+    <p>
+    The ASTERIX dissector could go into an infinite loop.
+    Discovered by Antti Levomäki and Christian Jalio, Forcepoint.
+    <!-- Fixed in master: 781f035 -->
+    <!-- Fixed in master-2.2: bb235f1 -->
+    <!-- Fixed in master-2.0: efdff1f -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    <!--
+    crash
+    -->
+    consume excessive CPU resources
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
