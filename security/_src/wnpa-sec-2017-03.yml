@@ -1,0 +1,40 @@
+file_date: , 2017
+fixed_versions: 2.2.5, 2.0.11
+affected_versions: 2.2.0 to 2.2.4, 2.0.0 to 2.0.10
+
+name: LDSS dissector crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['13346']
+
+#cve_ids: ['2017-xxxx']
+
+body: |
+    <p>
+    The LDSS dissector could crash.
+    Discovered by Antti Levomäki and Christian Jalio, Forcepoint.
+    <!-- Fixed in master: eeab554cf2 -->
+    <!-- Fixed in master-2.2: a1d434d9db -->
+    <!-- Fixed in master-2.0: 4f753c1270 -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>

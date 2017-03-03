@@ -1,0 +1,40 @@
+file_date: , 2017
+fixed_versions: 2.2.5, 2.0.11
+affected_versions: 2.2.0 to 2.2.4, 2.0.0 to 2.0.10
+
+name: K12 file parser crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['13431']
+
+#cve_ids: ['2017-xxxx']
+
+body: |
+    <p>
+    The K12xx file parser could crash.
+    Discovered by Otto Airamo and Antti Levomäki, Forcepoint.
+    <!-- Fixed in master: b019c5931c, 4bd3c4d44d -->
+    <!-- Fixed in master-2.2: 37bbc14b05, 7d1d41ae8b -->
+    <!-- Fixed in master-2.0: 7edc761a01, c83d7c0432 -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>

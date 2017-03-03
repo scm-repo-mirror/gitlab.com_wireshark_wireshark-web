@@ -1,0 +1,40 @@
+file_date: , 2017
+fixed_versions: 2.2.5, 2.0.11
+affected_versions: 2.2.0 to 2.2.4, 2.0.0 to 2.0.10
+
+name: STANAG 4607 file parser infinite loop
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['13416']
+
+#cve_ids: ['2017-xxxx']
+
+body: |
+    <p>
+    The STANAG 4607 dissector could go into an infinite loop and consume memory.
+    Discovered by Chris Maixner.
+    <!-- Fixed in master: c7042bedbb -->
+    <!-- Fixed in master-2.2: 83aa52d9ba -->
+    <!-- Fixed in master-2.0: 38b428a317 -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
