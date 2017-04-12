@@ -1,0 +1,39 @@
+file_date: April 12, 2017
+fixed_versions: 2.2.6, 2.0.12
+affected_versions: 2.2.0 to 2.2.5, 2.0.0 to 2.0.11
+
+name: SIGCOMP dissector infinite loop
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['13578']
+
+#cve_ids: ['2017-xxxx']
+
+body: |
+    <p>
+    The SIGCOMP dissector could go into an infinite loop.
+    <!-- Fixed in master: a445efd -->
+    <!-- Fixed in master-2.2: b8c0ef4 -->
+    <!-- Fixed in master-2.0: acd8e1a -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    <!--
+    crash
+    -->
+    consume excessive CPU resources
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>

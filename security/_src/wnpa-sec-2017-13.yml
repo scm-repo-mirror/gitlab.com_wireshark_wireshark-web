@@ -1,0 +1,40 @@
+file_date: April 12, 2017
+fixed_versions: 2.2.6, 2.0.12
+affected_versions: 2.2.0 to 2.2.5, 2.0.0 to 2.0.11
+
+name: WBXML dissector infinite loop
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['13477']
+
+cve_ids: ['2017-7702']
+
+body: |
+    <p>
+    The WBXML dissector could go into an infinite loop.
+    Discovered by Otto Airamo and Antti Levomäki, Forcepoint.
+    <!-- Fixed in master: 8e1befc -->
+    <!-- Fixed in master-2.2: bb67dbf -->
+    <!-- Fixed in master-2.0: 2f322f6 -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    <!--
+    crash
+    -->
+    consume excessive CPU resources
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
