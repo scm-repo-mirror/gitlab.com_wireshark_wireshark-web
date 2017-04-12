@@ -6,6 +6,7 @@
 {%- set fixed_versions = '2.2.5, 2.0.11' -%}
 {%- set name = 'RTMPT dissector infinite loop' -%}
 {%- set bug_ids = [ '13347' ] -%}
+{%- set cve_ids = [ '2017-6472' ] -%}
 
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
@@ -81,7 +82,7 @@ The RTMPT dissector could go into an infinite loop and consume memory.
 Discovered by Antti Levom&#228;ki and Christian Jalio, Forcepoint.
 <!-- Fixed in master: ee185445f4 -->
 <!-- Fixed in master-2.2: 2b3a0909be -->
-<!-- Fixed in master-2.0: n/a -->
+<!-- Fixed in master-2.0: 06059eb -->
 </p>
 
 <h2>Impact</h2>
