@@ -1,0 +1,40 @@
+file_date: June 1, 2017
+fixed_versions: 2.2.7, 2.0.13
+affected_versions: 2.2.0 to 2.2.6, 2.0.0 to 2.0.12
+
+name: DHCP dissector read overflow
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['13609', '13628']
+
+#cve_ids: ['2017-xxxx']
+
+body: |
+    <p>
+    The DHCP dissector could read past the end of a buffer.
+    Discovered by the OSS-Fuzz project.
+    <!-- Fixed in master: 508bec7 -->
+    <!-- Fixed in master-2.2: 5673298 -->
+    <!-- Fixed in master-2.0: a6e033c -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
