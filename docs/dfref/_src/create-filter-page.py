@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 #
 # Create individual display filter pages. Here be lesser dragons.
@@ -31,7 +31,7 @@ this_path = os.path.join('docs', 'dfref', '_src', os.path.basename(__file__))
 def main(field_file=None, tmpl_path=None):
     if field_file is None:
         sys.exit(1)
-        
+
     if tmpl_path is None:
         tmpl_path = os.path.join(os.path.dirname(__file__), 'filter-page-template.html')
     tmpl_f = codecs.open(tmpl_path, mode='r', encoding='utf-8')
@@ -54,7 +54,7 @@ def main(field_file=None, tmpl_path=None):
 </tr>
 ''' % pf
 
-    print(Template(tmpl_data).safe_substitute(proto_dict))
+    print((Template(tmpl_data).safe_substitute(proto_dict)))
 
 #
 # On with the show
