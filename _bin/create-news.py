@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # vim: set fileencoding=utf8 :
 '''\
@@ -58,8 +58,8 @@ news_trunc_width = 45
 #
 
 def exit_err(msg=None):
-    if msg: print >>sys.stderr, msg
-    print >>sys.stderr, __doc__
+    if msg: print(msg, file=sys.stderr)
+    print(__doc__, file=sys.stderr)
     sys.exit(1)
 
 
@@ -73,7 +73,7 @@ def main():
     yarticles.reverse()
 
     tmpl_f = codecs.open(os.path.join('_src', 'news-article-template.html'), mode='r', encoding='utf-8')
-    tmpl_data = tmpl_f.read().encode('ascii', 'xmlcharrefreplace')
+    tmpl_data = tmpl_f.read().encode('ascii', 'xmlcharrefreplace').decode('utf-8')
 
     # Write out our data
 
@@ -102,7 +102,7 @@ def main():
                 article['body_escaped'] = 'none'
 
             if article_num < 10:
-                print year, month, day, article['headline']
+                print(year, month, day, article['headline'])
                 article_num += 1
 
             # Article file

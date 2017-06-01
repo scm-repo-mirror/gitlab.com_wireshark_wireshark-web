@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 '''\
 get-blog-entries - Generates a Jinja2 macro listing recent blog entries.
 '''
@@ -16,21 +16,21 @@ sys.path.append('/home/gerald/bin')
 feed_url = 'https://blog.wireshark.org/feed/'
 
 cat_img_map = {
-    u'Announcement': 'announcement',
-    u'Humor': 'entertainment',
-    u'Info': 'info',
-    u'Infrastructure': 'infrastructure',
-    u'Analysis': 'investigate',
-    u'Protocols': 'protocols',
-    u'Tip': 'tip',
-    u'Tools': 'tools',
-    u'Video': 'video',
+    'Announcement': 'announcement',
+    'Humor': 'entertainment',
+    'Info': 'info',
+    'Infrastructure': 'infrastructure',
+    'Analysis': 'investigate',
+    'Protocols': 'protocols',
+    'Tip': 'tip',
+    'Tools': 'tools',
+    'Video': 'video',
 }
 
 cat_img_default = 'default'
 
 def main(minimize=True):
-    content = '''\
+    content = u'''\
 {#
     Blog entries
     = DO NOT EDIT =
@@ -44,7 +44,7 @@ def main(minimize=True):
     try:
         feed = feedparser.parse(feed_url)
         num_entries = min(3, len(feed['entries']))
-        entry_l = range(0, num_entries)
+        entry_l = list(range(0, num_entries))
 
 
         for i in entry_l:
@@ -54,7 +54,7 @@ def main(minimize=True):
 
             for tag in feed['entries'][i].tags:
                 term = tag['term']
-                if cat_img_map.has_key(term):
+                if term in cat_img_map:
                     cfld['WS_cat_img'] = cat_img_map[term]
                     break
 
@@ -73,7 +73,7 @@ def main(minimize=True):
 
         cfld = feed['feed']
         if 'link' in feed:
-            content += u'''\
+            content += '''\
               <p><a class="more" href="%(link)s" title="%(title)s&#8230;"><b>%(title)s Blog <span class="link-arrow"></span></b></a></p>
     '''         % cfld
 
@@ -84,7 +84,7 @@ def main(minimize=True):
     content += '''\
 {% endmacro %} ## list
 '''
-    sys.stdout.write(content.encode('utf-8'))
+    sys.stdout.write(content)
     return 0
 
 if __name__ == "__main__":

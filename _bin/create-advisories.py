@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # vim: set fileencoding=utf8 :
 
@@ -47,8 +47,8 @@ list_keys = [
 #
 
 def exit_err(msg=None):
-    if msg: print >>sys.stderr, msg
-    print >>sys.stderr, __doc__
+    if msg: print(msg, file=sys.stderr)
+    print(__doc__, file=sys.stderr)
     sys.exit(1)
 
 def prep_str(s):
@@ -68,7 +68,7 @@ def main():
     yadvisories.reverse()
 
     tmpl_f = codecs.open(os.path.join('_src', 'security-advisory-template.html'), mode='r', encoding='utf-8')
-    tmpl_data = tmpl_f.read().encode('ascii', 'xmlcharrefreplace')
+    tmpl_data = tmpl_f.read().encode('ascii', 'xmlcharrefreplace').decode('utf-8')
 
     # Write out our data
 
@@ -102,11 +102,11 @@ def main():
 
             # Advisory file
             for key in str_keys:
-                if advisory.has_key(key):
+                if key in advisory:
                     advisory[key] = prep_str(advisory[key])
                     template_vars['variable_definitions'] += '{%- set ' + key + " = " + advisory[key] + " -%}\n"
             for key in list_keys:
-                if advisory.has_key(key):
+                if key in advisory:
                     jlist = '[ ' + ', '.join(map(prep_str, advisory[key])) + ' ]'
                     template_vars['variable_definitions'] += '{%- set ' + key + " = " + jlist + " -%}\n"
             template_vars['body'] = advisory['body'].replace("'", r"\'")

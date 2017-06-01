@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 '''\
 gen-js-oui - Generates a list of OUIs formatted as a JavaScript array.
@@ -12,7 +12,7 @@ gen-js-oui - Generates a list of OUIs formatted as a JavaScript array.
 import os.path
 import re
 import sys
-import urllib
+import urllib.request, urllib.parse, urllib.error
 
 import jsmin
 
@@ -36,17 +36,18 @@ def main():
 
     try:
         print('Fetching manuf.')
-        mf = urllib.urlopen(manuf_url)
+        mf = urllib.request.urlopen(manuf_url)
         comma = ''
         for line in mf:
             entry = {'comma': comma}
             line = line.strip()
+            line = line.decode('utf-8')
             for m_re in re_l:
                 m = m_re.match(line)
                 if m:
                     entry['pfx']  = m.group(1)
                     entry['pfx'] = entry['pfx'].lower()
-                    entry['pfx'] = filter(lambda x: x not in ':-', entry['pfx'])
+                    entry['pfx'] = [x for x in entry['pfx'] if x not in ':-']
                     if m.lastindex == 3:
                         entry['mask'] = int(m.group(2))
                         entry['desc'] = m.group(3)
@@ -54,7 +55,7 @@ def main():
                         entry['mask'] = len(entry['pfx']) * 4
                         entry['desc'] = m.group(2)
             if len(entry) == 4:
-                entry['desc'] = filter(lambda x: x not in '"', entry['desc'])
+                entry['desc'] = [x for x in entry['desc'] if x not in '"']
                 content += '''%(comma)s
 {
     "pfx": "%(pfx)s",
@@ -70,11 +71,11 @@ def main():
         return 1
 
     if entry_count < min_entries:
-        print('Too few entries: %d' % entry_count)
+        print(('Too few entries: %d' % entry_count))
         return 1
     
     content += '\n);'
-    print('%d entries. Minifying.' % entry_count)
+    print(('%d entries. Minifying.' % entry_count))
     mincontent = jsmin.jsmin(content)
 
     try:
@@ -82,7 +83,7 @@ def main():
         fh.write(mincontent)
         fh.close()
     except:
-        print("Can't write " + manuf_js)
+        print(("Can't write " + manuf_js))
         return 1
 
     return 0

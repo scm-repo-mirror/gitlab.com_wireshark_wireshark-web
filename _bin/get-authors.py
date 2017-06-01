@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 #
 # get-authors.py
@@ -6,7 +6,6 @@
 # Given the path to the AUTHORS file in the Wireshark distribution,
 # generate a list of authors suitable for inclusion in about.html.
 #
-# $Id$
 
 #
 # Imports
@@ -15,7 +14,7 @@
 import os.path
 import sys
 import re
-import urllib
+import urllib.request, urllib.parse, urllib.error
 
 #
 # Global variables
@@ -24,8 +23,8 @@ import urllib
 # https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=HEAD
 # https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=refs/heads/master
 # https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=refs/heads/master-1.10
-git_url_pfx = 'https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=refs/heads/'
-version = 'master'
+git_url_pfx = u'https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=refs/heads/'
+version = u'master'
 authors_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
 
 #
@@ -35,9 +34,9 @@ authors_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
 def try_url(url):
     authors = []	# Too bad dictionaries don't preserve sequence order
     pat = '(.+)\s+<(.+\[AT].+)>'
-    authfile = urllib.urlopen(url)
+    authfile = urllib.request.urlopen(url)
     for line in authfile.readlines():
-       m = re.match(pat, line, flags=re.IGNORECASE)
+       m = re.match(pat, line.decode('utf-8'), flags=re.IGNORECASE)
        if m != None:
            authors.append(m.group(1))
            authors.append(m.group(2))
@@ -58,13 +57,13 @@ if len(authors) < 300:
     authors = try_url(git_url_pfx + 'master-' + sys.argv[1])
 
 if len(authors) < 300:
-    print >>sys.stderr, '''\
+    print('''\
 
 Usage: %s <version>
 
 Where <version> is 'trunk' or a valid wireshark version under
 %s
-    ''' % (sys.argv[0], git_url_pfx)
+    ''' % (sys.argv[0], git_url_pfx), file=sys.stderr)
     sys.exit(1)
 
 authors.reverse()

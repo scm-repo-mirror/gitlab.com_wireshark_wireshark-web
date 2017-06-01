@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 '''\
 get-version-info - Generate Jinja2 macros for version numbers, dates, and sizes.
@@ -8,7 +8,7 @@ get-version-info - Generate Jinja2 macros for version numbers, dates, and sizes.
 # Imports
 #
 
-import urllib2
+import urllib.request, urllib.error, urllib.parse
 import os.path
 import time
 import sys
@@ -35,36 +35,36 @@ version_info = {
 def main():
     version_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
     try:
-        req = urllib2.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['stable'] + '.exe')
+        req = urllib.request.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['stable'] + '.exe')
         req.get_method = lambda : 'HEAD'
-        resp = urllib2.urlopen(req)
+        resp = urllib.request.urlopen(req)
         headers = dict(resp.info())
-        version_info['stable_win32inst_bytes'] = int(headers['content-length'])
+        version_info['stable_win32inst_bytes'] = int(headers['Content-Length'])
         version_info['stable_win32inst_kilobytes'] = float(version_info['stable_win32inst_bytes']) / 1024
         version_info['stable_win32inst_megabytes'] = float(version_info['stable_win32inst_bytes']) / 1024 / 1024
-        version_info['stable_win32inst_rfc2822date'] = headers['last-modified']
-        stable_win32inst_time = parsedate_tz(headers['last-modified'])
-        print('Got date ' + str(stable_win32inst_time) + ' for ' + version_info['stable'])
+        version_info['stable_win32inst_rfc2822date'] = headers['Last-Modified']
+        stable_win32inst_time = parsedate_tz(headers['Last-Modified'])
+        print(('Got date ' + str(stable_win32inst_time) + ' for ' + version_info['stable']))
         version_info['stable_win32inst_ts'] = mktime_tz(stable_win32inst_time)
 
-        req = urllib2.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['oldstable'] + '.exe')
+        req = urllib.request.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['oldstable'] + '.exe')
         req.get_method = lambda : 'HEAD'
-        resp = urllib2.urlopen(req)
+        resp = urllib.request.urlopen(req)
         headers = dict(resp.info())
-        version_info['oldstable_win32inst_bytes'] = int(headers['content-length'])
-        version_info['oldstable_win32inst_rfc2822date'] = headers['last-modified']
-        oldstable_win32inst_time = parsedate_tz(headers['last-modified'])
-        print('Got date ' + str(oldstable_win32inst_time) + ' for ' + version_info['oldstable'])
+        version_info['oldstable_win32inst_bytes'] = int(headers['Content-Length'])
+        version_info['oldstable_win32inst_rfc2822date'] = headers['Last-Modified']
+        oldstable_win32inst_time = parsedate_tz(headers['Last-Modified'])
+        print(('Got date ' + str(oldstable_win32inst_time) + ' for ' + version_info['oldstable']))
         version_info['oldstable_win32inst_ts'] = mktime_tz(oldstable_win32inst_time)
 
-        req = urllib2.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['development'] + '.exe')
+        req = urllib.request.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['development'] + '.exe')
         req.get_method = lambda : 'HEAD'
-        resp = urllib2.urlopen(req)
+        resp = urllib.request.urlopen(req)
         headers = dict(resp.info())
-        version_info['development_win32inst_bytes'] = int(headers['content-length'])
-        version_info['development_win32inst_rfc2822date'] = headers['last-modified']
-        development_win32inst_time = parsedate_tz(headers['last-modified'])
-        print('Got date ' + str(development_win32inst_time) + ' for ' + version_info['development'])
+        version_info['development_win32inst_bytes'] = int(headers['Content-Length'])
+        version_info['development_win32inst_rfc2822date'] = headers['Last-Modified']
+        development_win32inst_time = parsedate_tz(headers['Last-Modified'])
+        print(('Got date ' + str(development_win32inst_time) + ' for ' + version_info['development']))
         version_info['development_win32inst_ts'] = mktime_tz(development_win32inst_time)
 
     except:
@@ -139,7 +139,7 @@ set development-relrfc822date whitespace=delete>
 ''' % version_info
 
     version_info_f = open(os.path.join(version_path, 'versions.html'), 'w')
-    version_info_f.write(content.encode('utf-8'))
+    version_info_f.write(content)
     return 0
 
 #
