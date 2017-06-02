@@ -111,12 +111,13 @@ def data_type_descr(dtype):
     '''
     Given a data type, return its name
     '''
-    # tshark -G ftypes
+    # tshark -G ftypes | sort | sed -e "s/^/        '/" -e "s/    /':     '/" -e "s/$/',/"
     data_types = {
         'FT_ABSOLUTE_TIME':	'Date and time',
         'FT_AX25':	'AX.25 address',
         'FT_BOOLEAN':	'Boolean',
         'FT_BYTES':	'Sequence of bytes',
+        'FT_CHAR':	'Character, 1 byte',
         'FT_DOUBLE':	'Floating point (double-precision)',
         'FT_ETHER':	'Ethernet or other MAC address',
         'FT_EUI64':	'EUI64 address',
@@ -124,8 +125,8 @@ def data_type_descr(dtype):
         'FT_FLOAT':	'Floating point (single-precision)',
         'FT_FRAMENUM':	'Frame number',
         'FT_GUID':	'Globally Unique Identifier',
-        'FT_IEEE_11073_FLOAT':  'IEEE-11073 Floating point (32-bit)',
-        'FT_IEEE_11073_SFLOAT': 'IEEE-11073 Floating point (16-bit)',
+        'FT_IEEE_11073_FLOAT':	'IEEE-11073 Floating point (32-bit)',
+        'FT_IEEE_11073_SFLOAT':	'IEEE-11073 Floating point (16-bit)',
         'FT_INT16':	'Signed integer, 2 bytes',
         'FT_INT24':	'Signed integer, 3 bytes',
         'FT_INT32':	'Signed integer, 4 bytes',
