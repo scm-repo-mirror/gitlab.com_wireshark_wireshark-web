@@ -29,6 +29,9 @@ re_l.append( re.compile('([0-9a-f][0-9a-f]-[0-9a-f-]+)\s+(.*)', re.I) )
 # xx-xx-xx/xx longdesc
 re_l.append( re.compile('([0-9a-f][0-9a-f]-[0-9a-f-]+)/(\d+)\s+(.*)', re.I) )
 
+pfx_trans = str.maketrans('', '', ':-')
+desc_trans = str.maketrans('', '', '"')
+
 def main():
     min_entries = 1000
     entry_count = 0
@@ -47,7 +50,7 @@ def main():
                 if m:
                     entry['pfx']  = m.group(1)
                     entry['pfx'] = entry['pfx'].lower()
-                    entry['pfx'] = [x for x in entry['pfx'] if x not in ':-']
+                    entry['pfx'] = entry['pfx'].translate(pfx_trans)
                     if m.lastindex == 3:
                         entry['mask'] = int(m.group(2))
                         entry['desc'] = m.group(3)
@@ -55,7 +58,7 @@ def main():
                         entry['mask'] = len(entry['pfx']) * 4
                         entry['desc'] = m.group(2)
             if len(entry) == 4:
-                entry['desc'] = [x for x in entry['desc'] if x not in '"']
+                entry['desc'] = entry['desc'].translate(desc_trans)
                 content += '''%(comma)s
 {
     "pfx": "%(pfx)s",
@@ -73,7 +76,7 @@ def main():
     if entry_count < min_entries:
         print(('Too few entries: %d' % entry_count))
         return 1
-    
+
     content += '\n);'
     print(('%d entries. Minifying.' % entry_count))
     mincontent = jsmin.jsmin(content)
