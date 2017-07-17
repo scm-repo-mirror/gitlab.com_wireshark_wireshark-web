@@ -1,0 +1,39 @@
+file_date: July 18, 2017
+fixed_versions: 2.0.14
+affected_versions: 2.0.0 to 2.0.13
+
+name: GPRS LLC dissector large loop.
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['13603']
+
+#cve_ids: ['2017-xxxx']
+
+body: |
+    <p>
+    The GPRS LLC dissector could go into a large loop.
+    <!-- Fixed in master: n/a -->
+    <!-- Fixed in master-2.2: n/a -->
+    <!-- Fixed in master-2.0: 57b83bb -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    <!--
+    crash
+    -->
+    consume excessive CPU resources
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>

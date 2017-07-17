@@ -1,13 +1,13 @@
 file_date: June 1, 2017
-fixed_versions: 2.2.7, 2.0.13
-affected_versions: 2.2.0 to 2.2.6, 2.0.0 to 2.0.12
+fixed_versions: 2.2.8, 2.0.14
+affected_versions: 2.2.0 to 2.2.7, 2.0.0 to 2.0.13
 
 name: openSAFETY dissector memory exhaustion
 
 #references: |
 #    <br/><a href="https://other.example.org/?id=X">Some other source</a>
 
-bug_ids: ['13649']
+bug_ids: ['13649', '13755']
 
 cve_ids: ['2017-9350']
 
@@ -15,9 +15,9 @@ body: |
     <p>
     The openSAFETY dissector could crash or exhaust system memory.
     Discovered by the OSS-Fuzz project.
-    <!-- Fixed in master: f643169 -->
-    <!-- Fixed in master-2.2: 3ce1ba9 -->
-    <!-- Fixed in master-2.0: dbc7cb0 -->
+    <!-- Fixed in master: f643169, 66c5058 -->
+    <!-- Fixed in master-2.2: 3ce1ba9, 54acd9b -->
+    <!-- Fixed in master-2.0: dbc7cb0, a83a324 -->
     </p>
 
     <h2>Impact</h2>
@@ -37,3 +37,6 @@ body: |
     <p>
     Upgrade to Wireshark {{ fixed_versions }} or later.
     </p>
+
+    <h2>Update: July 18, 2017</h2>
+    Updated for Wireshark 2.2.8 and 2.0.14. Added bug 13755.

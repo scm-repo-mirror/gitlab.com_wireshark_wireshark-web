@@ -1,13 +1,13 @@
 file_date: April 12, 2017
-fixed_versions: 2.2.6, 2.0.12
-affected_versions: 2.2.0 to 2.2.5, 2.0.0 to 2.0.11
+fixed_versions: 2.2.8, 2.0.14
+affected_versions: 2.2.0 to 2.2.7, 2.0.0 to 2.0.13
 
 name: WBXML dissector infinite loop
 
 #references: |
 #    <br/><a href="https://other.example.org/?id=X">Some other source</a>
 
-bug_ids: ['13477']
+bug_ids: ['13477', '13796']
 
 cve_ids: ['2017-7702']
 
@@ -38,3 +38,6 @@ body: |
     <p>
     Upgrade to Wireshark {{ fixed_versions }} or later.
     </p>
+
+    <h2>Update: July 18, 2017</h2>
+    Updated for Wireshark 2.2.8 and 2.0.14. Added bug 13796.
