@@ -1,12 +1,12 @@
 {% extends 'layout-home.html' %}
 
-{%- set affected_versions = '2.2.0 to 2.2.5, 2.0.0 to 2.0.11' -%}
+{%- set affected_versions = '2.2.0 to 2.2.7, 2.0.0 to 2.0.13' -%}
 {%- set document_id = 'wnpa-sec-2017-13' -%}
 {%- set file_date = 'April 12, 2017' -%}
-{%- set fixed_versions = '2.2.6, 2.0.12' -%}
+{%- set fixed_versions = '2.2.8, 2.0.14' -%}
 {%- set name = 'WBXML dissector infinite loop' -%}
-{%- set bug_ids = [ '13477' ] -%}
-{%- set cve_ids = [ '2017-7702' ] -%}
+{%- set bug_ids = [ '13477', '13796' ] -%}
+{%- set cve_ids = [ '2017-7702', '2017-11410' ] -%}
 
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
@@ -104,6 +104,8 @@ someone to read a malformed packet trace file.
 Upgrade to Wireshark {{ fixed_versions }} or later.
 </p>
 
+<h2>Update: July 18, 2017</h2>
+Updated for Wireshark 2.2.8 and 2.0.14. Added bug 13796.
 
   </div>{# ws-well #}
   </div>{# col col-md-8 #}
