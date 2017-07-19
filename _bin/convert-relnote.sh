@@ -8,7 +8,7 @@ WSDIR=`pwd`
 UPDATEDIR="$BASEDIR/../update/relnotes"
 RELNOTE=release-notes.html
 
-make $RELNOTE || make release_notes || exit 1
+make clean release_notes_html release_notes_txt news || exit 1
 
 if [ ! -s $RELNOTE ] ; then
     echo "Can't find $RELNOTE (or it's empty)"
