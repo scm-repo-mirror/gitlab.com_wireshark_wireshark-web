@@ -3,7 +3,7 @@ field_count: 79
 protocol_description: HyperText Transfer Protocol 2
 protocol_fields:
 - {field_data_type: Character string, field_descr: Field/Value, field_name: http2.altsvc.field_value,
-  field_versions: 2.2.0 to 2.2.8}
+  field_versions: 2.2.0 to 2.4.0}
 - {field_data_type: Character string, field_descr: Host, field_name: http2.altsvc.host,
   field_versions: 1.12.0 to 2.0.14}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Host-Len, field_name: http2.altsvc.host_len,
@@ -11,9 +11,9 @@ protocol_fields:
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Max-Age, field_name: http2.altsvc.max-age,
   field_versions: 1.12.0 to 2.0.14}
 - {field_data_type: Character string, field_descr: Origin, field_name: http2.altsvc.origin,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Origin Length, field_name: http2.altsvc.origin.len,
-  field_versions: 2.2.0 to 2.2.8}
+  field_versions: 2.2.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Port, field_name: http2.altsvc.port,
   field_versions: 1.12.0 to 2.0.14}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Proto-Len, field_name: http2.altsvc.proto_len,
@@ -21,145 +21,145 @@ protocol_fields:
 - {field_data_type: Character string, field_descr: Protocol-ID, field_name: http2.altsvc.protocol,
   field_versions: 1.12.0 to 2.0.14}
 - {field_data_type: Character string, field_descr: Continuation Header, field_name: http2.continuation.header,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Sequence of bytes, field_descr: Padding, field_name: http2.continuation.padding,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Sequence of bytes, field_descr: Data, field_name: http2.data.data,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Sequence of bytes, field_descr: Padding, field_name: http2.data.padding,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Boolean, field_descr: Exclusive, field_name: http2.exclusive,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Flags, field_name: http2.flags,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Boolean, field_descr: ACK, field_name: http2.flags.ack.ping, field_versions: 1.12.0
-    to 2.2.8}
+    to 2.4.0}
 - {field_data_type: Boolean, field_descr: ACK, field_name: http2.flags.ack.settings,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Boolean, field_descr: End Headers, field_name: http2.flags.eh,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Boolean, field_descr: End Segment, field_name: http2.flags.end_segment,
   field_versions: 1.12.0 to 1.12.13}
 - {field_data_type: Boolean, field_descr: End Stream, field_name: http2.flags.end_stream,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Boolean, field_descr: Padded, field_name: http2.flags.padded,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Boolean, field_descr: Priority, field_name: http2.flags.priority,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Unused, field_name: http2.flags.unused,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Unused, field_name: http2.flags.unused_continuation,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Unused, field_name: http2.flags.unused_data,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Unused, field_name: http2.flags.unused_headers,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Unused, field_name: http2.flags.unused_ping,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Unused, field_name: http2.flags.unused_push_promise,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Unused, field_name: http2.flags.unused_settings,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Sequence of bytes, field_descr: Additional Debug Data, field_name: http2.goaway.addata,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Error, field_name: http2.goaway.error,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Promised-Stream-ID,
-  field_name: http2.goaway.last_stream_id, field_versions: 1.12.0 to 2.2.8}
+  field_name: http2.goaway.last_stream_id, field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Reserved, field_name: http2.goway.r,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Label, field_descr: Header, field_name: http2.header, field_versions: 1.12.0
-    to 2.2.8}
+    to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Header Count, field_name: http2.header.count,
-  field_versions: 2.0.2 to 2.2.8}
+  field_versions: 2.0.2 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Index, field_name: http2.header.index,
-  field_versions: 2.0.0 to 2.2.8}
+  field_versions: 2.0.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Header Length, field_name: http2.header.length,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Character string, field_descr: Name, field_name: http2.header.name,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Name Length, field_name: http2.header.name.length,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Character string, field_descr: Representation, field_name: http2.header.repr,
-  field_versions: 2.0.0 to 2.2.8}
+  field_versions: 2.0.0 to 2.4.0}
 - {field_data_type: Character string, field_descr: Value, field_name: http2.header.value,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Value Length, field_name: http2.header.value.length,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Label, field_descr: Expert Info, field_name: http2.header_lines_exceeded,
-  field_versions: 2.0.2 to 2.2.8}
+  field_versions: 2.0.2 to 2.4.0}
 - {field_data_type: Label, field_descr: Expert Info, field_name: http2.header_size_exceeded,
-  field_versions: 2.0.2 to 2.2.8}
+  field_versions: 2.0.2 to 2.4.0}
 - {field_data_type: Label, field_descr: Header table size update, field_name: http2.header_table_size_update,
-  field_versions: 2.0.0 to 2.2.8}
+  field_versions: 2.0.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Header table size, field_name: http2.header_table_size_update.header_table_size,
-  field_versions: 2.0.0 to 2.2.8}
+  field_versions: 2.0.0 to 2.4.0}
 - {field_data_type: Sequence of bytes, field_descr: Header Block Fragment, field_name: http2.headers,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Sequence of bytes, field_descr: Padding, field_name: http2.headers.padding,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Weight, field_name: http2.headers.weight,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Weight real, field_name: http2.headers.weight_real,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Reserved, field_name: http2.len.rsv,
   field_versions: 1.12.0 to 1.12.13}
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: Length, field_name: http2.length,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Character string, field_descr: Magic, field_name: http2.magic,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Pad Length, field_name: http2.pad_length,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Pad Length, field_name: http2.padding,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Sequence of bytes, field_descr: Ping, field_name: http2.ping,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Sequence of bytes, field_descr: Pong, field_name: http2.pong,
-  field_versions: 1.12.0 to 2.2.8}
-- {field_data_type: Character string, field_descr: Header, field_name: http2.push_promise.header,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
+- {field_data_type: Sequence of bytes, field_descr: Header Block Fragment, field_name: http2.push_promise.header,
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Sequence of bytes, field_descr: Padding, field_name: http2.push_promise.padding,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Promised-Stream-ID,
-  field_name: http2.push_promise.promised_stream_id, field_versions: 1.12.0 to 2.2.8}
+  field_name: http2.push_promise.promised_stream_id, field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Reserved, field_name: http2.push_promise.r,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Reserved, field_name: http2.r,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Error, field_name: http2.rst_stream.error,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Label, field_descr: Settings, field_name: http2.settings, field_versions: 1.12.0
-    to 2.2.8}
+    to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Enable PUSH, field_name: http2.settings.enable_push,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Header table size, field_name: http2.settings.header_table_size,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Settings Identifier,
-  field_name: http2.settings.id, field_versions: 1.12.0 to 2.2.8}
+  field_name: http2.settings.id, field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Initial Windows Size,
-  field_name: http2.settings.initial_window_size, field_versions: 1.12.0 to 2.2.8}
+  field_name: http2.settings.initial_window_size, field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Max concurrent streams,
-  field_name: http2.settings.max_concurrent_streams, field_versions: 1.12.0 to 2.2.8}
+  field_name: http2.settings.max_concurrent_streams, field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Max frame size, field_name: http2.settings.max_frame_size,
-  field_versions: 2.0.0 to 2.2.8}
+  field_versions: 2.0.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Max header list size,
-  field_name: http2.settings.max_header_list_size, field_versions: 2.0.0 to 2.2.8}
+  field_name: http2.settings.max_header_list_size, field_versions: 2.0.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Unknown Settings, field_name: http2.settings.unknown,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Label, field_descr: Stream, field_name: http2.stream, field_versions: 2.2.0
-    to 2.2.8}
+    to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Stream Dependency, field_name: http2.stream_dependency,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Stream Identifier, field_name: http2.streamid,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Type, field_name: http2.type,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: Sequence of bytes, field_descr: Unknown, field_name: http2.unknown,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Reserved, field_name: http2.window_update.r,
-  field_versions: 1.12.0 to 2.2.8}
+  field_versions: 1.12.0 to 2.4.0}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Window Size Increment,
   field_name: http2.window_update.window_size_increment, field_versions: 1.12.0 to
-    2.2.8}
+    2.4.0}
 protocol_name: http2
-protocol_versions: 1.12.0 to 2.2.8
+protocol_versions: 1.12.0 to 2.4.0
