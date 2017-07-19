@@ -2,10 +2,10 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>extcap\ -\ The\ Wireshark\ Network\ Analyzer\ 2.0.0</title>
+<title>extcap\ -\ The\ Wireshark\ Network\ Analyzer\ 2.4.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<link rev="made" href="mailto:_trustevaluationagent@osx228.apple.com" />
+<link rev="made" href="mailto:brew@yosemitevm.local" />
 </head>
 
 <body>
@@ -14,9 +14,26 @@
 
 <h1 id="NAME">NAME</h1>
 
-<p>extcap - Extcap grammar elements</p>
+<p>extcap - The extcap interface</p>
 
 <h1 id="DESCRIPTION">DESCRIPTION</h1>
+
+<p>The extcap interface is a versatile plugin interface that allows external binaries to act as capture interfaces directly in wireshark. It is used in scenarios, where the source of the capture is not a traditional capture model (live capture from an interface, from a pipe, from a file, etc). The typical example is connecting esoteric hardware of some kind to the main wireshark app.</p>
+
+<p>Without extcap, a capture can always be achieved by directly writing to a capture file:</p>
+
+<pre><code>    the-esoteric-binary --the-strange-flag --interface=stream1 --file dumpfile.pcap &amp;
+    wireshark dumpfile.pcap</code></pre>
+
+<p>but the extcap interface allows for such a connection to be easily established and configured using the wireshark GUI.</p>
+
+<p>The extcap subsystem is made of multiple extcap binaries that are automatically called by the GUI in a row. In the following chapters we will refer to them as &quot;the extcaps&quot;.</p>
+
+<p>Extcaps may be any binary or script within the extcap directory. Please note, that scripts need to be executable without prefacing a script interpreter before the call. To go deeper into the extcap utility development, please refer to README.extcap.</p>
+
+<p>WINDOWS USER: Because of restrictions directly calling the script may not always work. In such a case, a batch file may be provided, which then in turn executes the script. Please refer to doc/extcap_example.py for more information.</p>
+
+<h1 id="GRAMMAR-ELEMENTS">GRAMMAR ELEMENTS</h1>
 
 <p>Grammar elements:</p>
 
@@ -71,7 +88,9 @@
     boolean (display checkbox)
     radio (display group of radio buttons with provided values, all values as strings)
     fileselect (display a dialog to select a file from the filesystem, value as string)
-    multicheck (display a textbox for selecting multiple options, values as strings)</code></pre>
+    multicheck (display a textbox for selecting multiple options, values as strings)
+    password (display a textbox with masked text)
+    timestamp (display a calendar)</code></pre>
 
 </dd>
 <dt id="value-options">value (options)</dt>
@@ -87,9 +106,9 @@
 
 <p>Example 1:</p>
 
-<pre><code>    arg {number=0}{call=channel}{display=Wi-Fi Channel}{type=integer}
-    arg {number=1}{call=chanflags}{display=Channel Flags}{type=radio}
-    arg {number=2}{call=interface}{display=Interface}{type=selector}
+<pre><code>    arg {number=0}{call=--channel}{display=Wi-Fi Channel}{type=integer}{required=true}
+    arg {number=1}{call=--chanflags}{display=Channel Flags}{type=radio}
+    arg {number=2}{call=--interface}{display=Interface}{type=selector}
     value {arg=0}{range=1,11}
     value {arg=1}{value=ht40p}{display=HT40+}
     value {arg=1}{value=ht40m}{display=HT40-}
@@ -98,14 +117,19 @@
 
 <p>Example 2:</p>
 
-<pre><code>    arg {number=0}{call=usbdevice}{USB Device}{type=selector}
+<pre><code>    arg {number=0}{call=--usbdevice}{USB Device}{type=selector}
     value {arg=0}{call=/dev/sysfs/usb/foo/123}{display=Ubertooth One sn 1234}
     value {arg=0}{call=/dev/sysfs/usb/foo/456}{display=Ubertooth One sn 8901}</code></pre>
 
 <p>Example 3:</p>
 
-<pre><code>    arg {number=0}{call=usbdevice}{USB Device}{type=selector}
+<pre><code>    arg {number=0}{call=--usbdevice}{USB Device}{type=selector}
+    arg {number=1}{call=--server}{display=IP address for log server}{type=string}{validation=(?:\d{1,3}\.){3}\d{1,3}}
     flag {failure=Permission denied opening Ubertooth device}</code></pre>
+
+<p>Example 4: arg {number=0}{call=--username}{display=Username}{type=string} arg {number=1}{call=--password}{display=Password}{type=password}</p>
+
+<p>Example 5: arg {number=0}{call=--start}{display=Start Time}{type=timestamp} arg {number=1}{call=--end}{display=End Time}{type=timestamp}</p>
 
 <h1 id="Security-awareness">Security awareness</h1>
 
@@ -127,7 +151,7 @@
 <dd>
 
 </dd>
-<dt id="Dont-let-wireshark-be-told-to-look-for-capture-binaries-somewhere-else">- Don&#39;t let wireshark be told to look for capture binaries somewhere else?</dt>
+<dt id="Reference-the-folders-tab-in-the-wireshark-about-information-to-see-from-which-directory-extcap-is-being-run">- Reference the folders tab in the wireshark-&gt;about information, to see from which directory extcap is being run</dt>
 <dd>
 
 </dd>
@@ -135,7 +159,7 @@
 
 <h1 id="SEE-ALSO">SEE ALSO</h1>
 
-<p>wireshark(1), tshark(1), dumpcap(1), androiddump(1)</p>
+<p>wireshark(1), tshark(1), dumpcap(1), androiddump(1), sshdump(1), randpktdump(1)</p>
 
 <h1 id="NOTES">NOTES</h1>
 

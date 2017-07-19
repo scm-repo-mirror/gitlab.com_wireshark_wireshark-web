@@ -2,10 +2,10 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>rawshark\ -\ The\ Wireshark\ Network\ Analyzer\ 2.0.0</title>
+<title>rawshark\ -\ The\ Wireshark\ Network\ Analyzer\ 2.4.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<link rev="made" href="mailto:_trustevaluationagent@osx228.apple.com" />
+<link rev="made" href="mailto:brew@yosemitevm.local" />
 </head>
 
 <body>
@@ -18,7 +18,7 @@
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<p><b>rawshark</b> <span style="white-space: nowrap;">[ <b>-d</b> &lt;encap:linktype&gt;|&lt;proto:protoname&gt; ]</span> <span style="white-space: nowrap;">[ <b>-F</b> &lt;field to display&gt; ]</span> <span style="white-space: nowrap;">[ <b>-h</b> ]</span> <span style="white-space: nowrap;">[ <b>-l</b> ]</span> <span style="white-space: nowrap;">[ <b>-n</b> ]</span> <span style="white-space: nowrap;">[ <b>-N</b> &lt;name resolving flags&gt; ]</span> <span style="white-space: nowrap;">[ <b>-o</b> &lt;preference setting&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-p</b> ]</span> <span style="white-space: nowrap;">[ <b>-r</b> &lt;pipe&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-R</b> &lt;read (display) filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-s</b> ]</span> <span style="white-space: nowrap;">[ <b>-S</b> &lt;field format&gt; ]</span> <span style="white-space: nowrap;">[ <b>-t</b> a|ad|adoy|d|dd|e|r|u|ud|udoy ]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span></p>
+<p><b>rawshark</b> <span style="white-space: nowrap;">[ <b>-d</b> &lt;encap:linktype&gt;|&lt;proto:protoname&gt; ]</span> <span style="white-space: nowrap;">[ <b>-F</b> &lt;field to display&gt; ]</span> <span style="white-space: nowrap;">[ <b>-h</b> ]</span> <span style="white-space: nowrap;">[ <b>-l</b> ]</span> <span style="white-space: nowrap;">[ <b>-m</b> &lt;bytes&gt; ]</span> <span style="white-space: nowrap;">[ <b>-n</b> ]</span> <span style="white-space: nowrap;">[ <b>-N</b> &lt;name resolving flags&gt; ]</span> <span style="white-space: nowrap;">[ <b>-o</b> &lt;preference setting&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-p</b> ]</span> <span style="white-space: nowrap;">[ <b>-r</b> &lt;pipe&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-R</b> &lt;read (display) filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-s</b> ]</span> <span style="white-space: nowrap;">[ <b>-S</b> &lt;field format&gt; ]</span> <span style="white-space: nowrap;">[ <b>-t</b> a|ad|adoy|d|dd|e|r|u|ud|udoy ]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span></p>
 
 <h1 id="DESCRIPTION">DESCRIPTION</h1>
 
@@ -105,6 +105,12 @@
 <p>This may be useful when piping the output of <b>TShark</b> to another program, as it means that the program to which the output is piped will see the dissected data for a packet as soon as <b>TShark</b> sees the packet and generates that output, rather than seeing it only when the standard output buffer containing that data fills up.</p>
 
 </dd>
+<dt id="m-memory-limit-bytes">-m &lt;memory limit bytes&gt;</dt>
+<dd>
+
+<p>Limit rawshark&#39;s memory usage to the specified number of bytes. POSIX (non-Windows) only.</p>
+
+</dd>
 <dt id="n">-n</dt>
 <dd>
 
@@ -126,8 +132,6 @@
 
 <p><b>t</b> to enable transport-layer port number resolution</p>
 
-<p><b>C</b> to enable concurrent (asynchronous) DNS lookups</p>
-
 <p><b>d</b> to enable resolution from captured DNS packets</p>
 
 </dd>
@@ -147,6 +151,8 @@
 <dd>
 
 <p>Read packet data from <i>input source</i>. It can be either the name of a FIFO (named pipe) or ``-&#39;&#39; to read data from the standard input, and must have the record format specified above.</p>
+
+<p>If you are sending data to rawshark from a parent process on Windows you should not close rawshark&#39;s standard input handle prematurely, otherwise the C runtime might trigger an exception.</p>
 
 </dd>
 <dt id="R-read-display-filter">-R &lt;read (display) filter&gt;</dt>
@@ -234,7 +240,7 @@
 
 <p>The global preferences file is looked for in the <i>wireshark</i> directory under the <i>share</i> subdirectory of the main installation directory (for example, <i>/usr/local/share/wireshark/preferences</i>) on UNIX-compatible systems, and in the main installation directory (for example, <i>C:\Program Files\Wireshark\preferences</i>) on Windows systems.</p>
 
-<p>The personal preferences file is looked for in <i>$HOME/.wireshark/preferences</i> on UNIX-compatible systems and <i>%APPDATA%\Wireshark\preferences</i> (or, if %APPDATA% isn&#39;t defined, <i>%USERPROFILE%\Application Data\Wireshark\preferences</i>) on Windows systems.</p>
+<p>The personal preferences file is looked for in <i>$XDG_CONFIG_HOME/wireshark/preferences</i> (or, if <i>$XDG_CONFIG_HOME/wireshark</i> does not exist while <i>$HOME/.wireshark</i> is present, <i>$HOME/.wireshark/preferences</i>) on UNIX-compatible systems and <i>%APPDATA%\Wireshark\preferences</i> (or, if %APPDATA% isn&#39;t defined, <i>%USERPROFILE%\Application Data\Wireshark\preferences</i>) on Windows systems.</p>
 
 </dd>
 <dt id="Disabled-Enabled-Protocols">Disabled (Enabled) Protocols</dt>
@@ -261,7 +267,7 @@
 <dt id="Name-Resolution-subnets">Name Resolution (subnets)</dt>
 <dd>
 
-<p>If the an IPv4 address cannot be translated via name resolution (no exact match is found) then a partial match is attempted via the <i>subnets</i> file.</p>
+<p>If an IPv4 address cannot be translated via name resolution (no exact match is found) then a partial match is attempted via the <i>subnets</i> file.</p>
 
 <p>Each line of this file consists of an IPv4 address, a subnet mask length separated only by a / and a name separated by whitespace. While the address must be a full IPv4 address, any values beyond the mask length are subsequently ignored.</p>
 

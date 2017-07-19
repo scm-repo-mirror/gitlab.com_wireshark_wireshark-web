@@ -2,10 +2,10 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>editcap\ -\ The\ Wireshark\ Network\ Analyzer\ 2.0.0</title>
+<title>editcap\ -\ The\ Wireshark\ Network\ Analyzer\ 2.4.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<link rev="made" href="mailto:_trustevaluationagent@osx228.apple.com" />
+<link rev="made" href="mailto:brew@yosemitevm.local" />
 </head>
 
 <body>
@@ -127,7 +127,7 @@
 <dt id="I-bytes-to-ignore">-I &lt;bytes to ignore&gt;</dt>
 <dd>
 
-<p>Ignore the specified bytes number at the beginning of the frame during MD5 hash calculation Useful to remove duplicated packets taken on several routers(differents mac addresses for example) e.g. -I 26 in case of Ether/IP/ will ignore ether(14) and IP header(20 - 4(src ip) - 4(dst ip)). The default value is 0.</p>
+<p>Ignore the specified number of bytes at the beginning of the frame during MD5 hash calculation, unless the frame is too short, then the full frame is used. Useful to remove duplicated packets taken on several routers (different mac addresses for example) e.g. -I 26 in case of Ether/IP will ignore ether(14) and IP header(20 - 4(src ip) - 4(dst ip)). The default value is 0.</p>
 
 </dd>
 <dt id="L">-L</dt>
@@ -139,7 +139,7 @@
 <dt id="o-change-offset">-o &lt;change offset&gt;</dt>
 <dd>
 
-<p>When used in conjuction with -E, skip some bytes from the beginning of the packet from being changed. In this way some headers don&#39;t get changed, and the fuzzer is more focused on a smaller part of the packet. Keeping a part of the packet fixed the same dissector is triggered, that make the fuzzing more precise.</p>
+<p>When used in conjunction with -E, skip some bytes from the beginning of the packet from being changed. In this way some headers don&#39;t get changed, and the fuzzer is more focused on a smaller part of the packet. Keeping a part of the packet fixed the same dissector is triggered, that make the fuzzing more precise.</p>
 
 </dd>
 <dt id="r">-r</dt>
