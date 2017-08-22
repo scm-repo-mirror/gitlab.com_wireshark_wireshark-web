@@ -23,6 +23,7 @@
 
   <h2>Web site mirrors</h2>
 
+  {# Should be more-or-less synced with the Spelunking section in download.html #}
   <ul class="item-list">
 
     <li>
@@ -45,6 +46,7 @@
 
   <h2>Download Mirrors</h2>
 
+  {# Should be synced with download.html and update-mirror-lists #}
   <ul class="item-list">
 
     <!--
@@ -73,13 +75,19 @@
       University
       of Kaiserslautern (Technische Universität Kaiserslauter), Germany
 
-    <!--
+      <!--
     <li>{{ link.self_link('http://mirror.sourceshare.org/wiresharkdl/') }}: Sourceshare, United States
     -->
 
     <li>
       {{ link.self_link('http://nervion.us.es/wsdownload/') }}:
       University of Seville, Spain
+
+    {# https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=13829 #}
+    <li>
+      {{ link.self_link('http://mirrors.vinahost.vn/wsdownload/') }} /
+      {{ link.self_link('rsync://mirrors.vinahost.vn/wsdownload/') }}:
+      VinaHost, Vietnam
 
     <li>
       {{ link.self_link('http://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/') }} /
