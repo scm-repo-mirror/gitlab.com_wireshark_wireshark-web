@@ -1,9 +1,9 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 '''\
 Usage:
 
-make-man-page-list.py
+create-man-page-list.py
 '''
 
 #
@@ -26,8 +26,8 @@ import glob
 #
 
 def exit_err(msg=None):
-    if msg: print >>sys.stderr, msg
-    print >>sys.stderr, __doc__
+    if msg: print(msg, file=sys.stderr)
+    print(__doc__, file=sys.stderr)
     sys.exit(1)
 
 def main():
@@ -45,7 +45,7 @@ def main():
     manpage_list_f.write('{% set man_pages = [\n')
 
     for fname in manpage_files:
-        print('Found ' + fname)
+        print(('Found ' + fname))
         mpf = open(fname, 'r')
         name = os.path.splitext(os.path.basename(fname))[0]
         mp_re = re.compile('<p>' + name + ' - (.*)</p>')

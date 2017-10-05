@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
 #
@@ -78,7 +78,7 @@ def sort_nicely( l ):
 
 # http://stackoverflow.com/questions/4628333/converting-a-list-of-integers-into-range-in-python
 def ranges(i):
-    for a, b in itertools.groupby(enumerate(i), lambda (x, y): y - x):
+    for a, b in itertools.groupby(enumerate(i), lambda x_y: x_y[1] - x_y[0]):
         b = list(b)
         yield b[0][1], b[-1][1]
 
@@ -95,7 +95,7 @@ def version_span(version_list):
     '''
 
     # Attach numbers to our versions so groupby can tell if they're consecutive
-    ver_seq = list( (version_enum[v]) for v in version_list if version_enum.has_key(v) )
+    ver_seq = list( (version_enum[v]) for v in version_list if v in version_enum )
 
     span_list = []
     for span in list(ranges(ver_seq)):
@@ -168,7 +168,7 @@ def data_type_descr(dtype):
         'FT_EBCDIC':    'EBCDIC character string',
 
     }
-    if data_types.has_key(dtype):
+    if dtype in data_types:
         return data_types[dtype]
     else:
         sys.stderr.write('Unknown field type ' + dtype + '\n')
@@ -195,7 +195,7 @@ class protocol:
             self.name = name
 
     def add_field(self, fkey, descr, name, dtype, version):
-        if not self.fields.has_key(fkey):
+        if fkey not in self.fields:
             self.fields[fkey] = field(descr, name, dtype, version)
         else:
             self.fields[fkey].add_field(descr, name, dtype, version)
@@ -274,7 +274,7 @@ def main():
             version = res.group(1)
 
             all_versions.append(version)
-            print 'Added version ' + version
+            print('Added version ' + version)
 
             tmpl_data['latest_version'] = version
             latest_ver_fields = 0
@@ -290,14 +290,14 @@ def main():
                     descr = parts[1]
                     name = parts[2]
                     pkey = parts[2].lower()
-                    if not protocols.has_key(pkey):
+                    if pkey not in protocols:
                         protocols[pkey] = protocol(descr, name, version)
                     else:
                         protocols[pkey].add_version(descr, name, version)
                     latest_ver_protos += 1
                 else:	# We're assuming 'F'
                     if len(parts) < 5:
-                        print 'Error in %s:%d: %s' % (filename, line_num, line)
+                        print('Error in %s:%d: %s' % (filename, line_num, line))
                         return 1
                     descr = parts[1]
                     name = parts[2]
@@ -308,14 +308,14 @@ def main():
                     latest_ver_fields += 1
 
     tmpl_data['num_protocols'] = len(protocols)
-    for pk in protocols.keys():
+    for pk in list(protocols.keys()):
         tmpl_data['num_fields'] += len(protocols[pk].fields)
 
     version_enum.update( (v, k) for k, v in enumerate(all_versions) )
 
     # Write out our data
     initial = ''
-    pkeys = protocols.keys()
+    pkeys = list(protocols.keys())
     pkeys.sort()
     tmpl_data['approx_fields'] = (latest_ver_fields / 1000) * 1000
     tmpl_data['approx_protos'] = (latest_ver_protos / 100) * 100
@@ -354,7 +354,7 @@ def main():
         proto_dict.update(protocols[pk].get_values())
 
 
-        fkeys = protocols[pk].fields.keys()
+        fkeys = list(protocols[pk].fields.keys())
         fkeys.sort()
         if len(fkeys) > 0:
             for fk in fkeys:
