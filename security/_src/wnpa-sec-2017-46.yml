@@ -1,0 +1,40 @@
+file_date: October 10, 2017
+fixed_versions: 2.4.2
+affected_versions: 2.4.0 to 2.4.1
+
+name: DOCSIS infinite loop
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['14080']
+
+#cve_ids: ['2017-xxxx']
+
+body: |
+    <p>
+    The DOCSIS dissector could go into an infinite loop.
+    <!-- Fixed in master: 625bab309d -->
+    <!-- Fixed in master-2.4: 0eb2fb7077 -->
+    <!-- Fixed in master-2.2: n/a -->
+    <!-- Fixed in master-2.0: n/a -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    <!--
+    crash
+    -->
+    consume excessive CPU resources
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
