@@ -363,7 +363,7 @@ def main():
                 #proto_f.write(proto_page_fields % protocols[pk].get_values(fk))
 
         proto_f = open(protocols[pk].path('yml'), mode='w', encoding='utf-8')
-        yaml.safe_dump(proto_dict, proto_f, indent=2, allow_unicode=True)
+        yaml.dump(proto_dict, proto_f, indent=2, allow_unicode=True, Dumper=yaml.CSafeDumper)
         proto_f.close()
 
     proto_list_f.write('    ]\n')
@@ -385,12 +385,9 @@ def main():
 #
 if __name__ == '__main__':
     cProfile = 0
-    profile = 0
     if cProfile:
         import cProfile
-        cProfile.run('main()')
-    elif profile:
-        import profile
-        profile.run('main()')
+        outname = os.path.splitext(os.path.basename(__file__))[0] + '.cprofile'
+        cProfile.run('main()', filename=outname)
     else:
         sys.exit(main())
