@@ -195,10 +195,10 @@ class protocol:
             self.name = name
 
     def add_field(self, fkey, descr, name, dtype, version):
-        if fkey not in self.fields:
-            self.fields[fkey] = field(descr, name, dtype, version)
-        else:
+        try:
             self.fields[fkey].add_field(descr, name, dtype, version)
+        except KeyError:
+            self.fields[fkey] = field(descr, name, dtype, version)
 
     def path(self, ext = 'html'):
         return os.path.join('_src', self.name[0].lower(), self.name.lower() + '.' + ext)
@@ -220,7 +220,7 @@ class protocol:
         else:
             vals['field_descr'] = self.fields[field].descr.replace("'", r"\'")
             vals['field_name'] = self.fields[field].name
-            vals['field_data_type'] = self.fields[field].dt_descr
+            vals['field_data_type'] = data_type_descr(self.fields[field].dtype)
             vals['field_versions'] = version_span(self.fields[field].versions)
         return vals
 
@@ -235,7 +235,7 @@ class field:
     def __init__(self, descr, name, dtype, version):
         self.descr = descr
         self.name = name
-        self.dt_descr = data_type_descr(dtype)
+        self.dtype = dtype
         self.versions = [version]
 
     def add_field(self, descr, name, dtype, version):
@@ -243,7 +243,7 @@ class field:
             self.versions.append(version)
             self.descr = descr
             self.name = name
-            self.dt_descr = data_type_descr(dtype)
+            self.dtype = dtype
 
 #
 # Main program
