@@ -11,7 +11,6 @@ import os
 import os.path
 import locale
 import sys
-import profile
 import itertools
 import yaml
 from subprocess import call
@@ -63,6 +62,64 @@ proto_page_fields = '''\
   }
 '''
 
+# tshark -G ftypes | sort | sed -e "s/^/        '/" -e "s/    /':     '/" -e "s/$/',/"
+data_types = {
+    'FT_ABSOLUTE_TIME':	'Date and time',
+    'FT_AX25':	'AX.25 address',
+    'FT_BOOLEAN':	'Boolean',
+    'FT_BYTES':	'Sequence of bytes',
+    'FT_CHAR':	'Character, 1 byte',
+    'FT_DOUBLE':	'Floating point (double-precision)',
+    'FT_ETHER':	'Ethernet or other MAC address',
+    'FT_EUI64':	'EUI64 address',
+    'FT_FCWWN':	'Fibre Channel WWN',
+    'FT_FLOAT':	'Floating point (single-precision)',
+    'FT_FRAMENUM':	'Frame number',
+    'FT_GUID':	'Globally Unique Identifier',
+    'FT_IEEE_11073_FLOAT':	'IEEE-11073 Floating point (32-bit)',
+    'FT_IEEE_11073_SFLOAT':	'IEEE-11073 Floating point (16-bit)',
+    'FT_INT16':	'Signed integer, 2 bytes',
+    'FT_INT24':	'Signed integer, 3 bytes',
+    'FT_INT32':	'Signed integer, 4 bytes',
+    'FT_INT40':	'Signed integer, 5 bytes',
+    'FT_INT48':	'Signed integer, 6 bytes',
+    'FT_INT56':	'Signed integer, 7 bytes',
+    'FT_INT64':	'Signed integer, 8 bytes',
+    'FT_INT8':	'Signed integer, 1 byte',
+    'FT_IPXNET':	'IPX network number',
+    'FT_IPv4':	'IPv4 address',
+    'FT_IPv6':	'IPv6 address',
+    'FT_NONE':	'Label',
+    'FT_OID':	'ASN.1 object identifier',
+    'FT_PCRE':	'Compiled Perl-Compatible Regular Expression (GRegex) object',
+    'FT_PROTOCOL':	'Protocol',
+    'FT_RELATIVE_TIME':	'Time offset',
+    'FT_REL_OID':	'ASN.1 relative object identifier',
+    'FT_STRING':	'Character string',
+    'FT_STRINGZ':	'Character string',
+    'FT_STRINGZPAD':	'Character string',
+    'FT_SYSTEM_ID':	'OSI System-ID',
+    'FT_UINT16':	'Unsigned integer, 2 bytes',
+    'FT_UINT24':	'Unsigned integer, 3 bytes',
+    'FT_UINT32':	'Unsigned integer, 4 bytes',
+    'FT_UINT40':	'Unsigned integer, 5 bytes',
+    'FT_UINT48':	'Unsigned integer, 6 bytes',
+    'FT_UINT56':	'Unsigned integer, 7 bytes',
+    'FT_UINT64':	'Unsigned integer, 8 bytes',
+    'FT_UINT8':	'Unsigned integer, 1 byte',
+    'FT_UINT_BYTES':	'Sequence of bytes',
+    'FT_UINT_STRING':	'Character string',
+    'FT_VINES':	'VINES address',
+
+    # 1.[02] only
+    'GUID': 'Globally Unique Identifier',
+    'OID':  'ASN.1 object identifier',
+
+    # 1.[246] only
+    'FT_EBCDIC':    'EBCDIC character string',
+
+}
+
 
 #
 # Functions
@@ -111,63 +168,6 @@ def data_type_descr(dtype):
     '''
     Given a data type, return its name
     '''
-    # tshark -G ftypes | sort | sed -e "s/^/        '/" -e "s/    /':     '/" -e "s/$/',/"
-    data_types = {
-        'FT_ABSOLUTE_TIME':	'Date and time',
-        'FT_AX25':	'AX.25 address',
-        'FT_BOOLEAN':	'Boolean',
-        'FT_BYTES':	'Sequence of bytes',
-        'FT_CHAR':	'Character, 1 byte',
-        'FT_DOUBLE':	'Floating point (double-precision)',
-        'FT_ETHER':	'Ethernet or other MAC address',
-        'FT_EUI64':	'EUI64 address',
-        'FT_FCWWN':	'Fibre Channel WWN',
-        'FT_FLOAT':	'Floating point (single-precision)',
-        'FT_FRAMENUM':	'Frame number',
-        'FT_GUID':	'Globally Unique Identifier',
-        'FT_IEEE_11073_FLOAT':	'IEEE-11073 Floating point (32-bit)',
-        'FT_IEEE_11073_SFLOAT':	'IEEE-11073 Floating point (16-bit)',
-        'FT_INT16':	'Signed integer, 2 bytes',
-        'FT_INT24':	'Signed integer, 3 bytes',
-        'FT_INT32':	'Signed integer, 4 bytes',
-        'FT_INT40':	'Signed integer, 5 bytes',
-        'FT_INT48':	'Signed integer, 6 bytes',
-        'FT_INT56':	'Signed integer, 7 bytes',
-        'FT_INT64':	'Signed integer, 8 bytes',
-        'FT_INT8':	'Signed integer, 1 byte',
-        'FT_IPXNET':	'IPX network number',
-        'FT_IPv4':	'IPv4 address',
-        'FT_IPv6':	'IPv6 address',
-        'FT_NONE':	'Label',
-        'FT_OID':	'ASN.1 object identifier',
-        'FT_PCRE':	'Compiled Perl-Compatible Regular Expression (GRegex) object',
-        'FT_PROTOCOL':	'Protocol',
-        'FT_RELATIVE_TIME':	'Time offset',
-        'FT_REL_OID':	'ASN.1 relative object identifier',
-        'FT_STRING':	'Character string',
-        'FT_STRINGZ':	'Character string',
-        'FT_STRINGZPAD':	'Character string',
-        'FT_SYSTEM_ID':	'OSI System-ID',
-        'FT_UINT16':	'Unsigned integer, 2 bytes',
-        'FT_UINT24':	'Unsigned integer, 3 bytes',
-        'FT_UINT32':	'Unsigned integer, 4 bytes',
-        'FT_UINT40':	'Unsigned integer, 5 bytes',
-        'FT_UINT48':	'Unsigned integer, 6 bytes',
-        'FT_UINT56':	'Unsigned integer, 7 bytes',
-        'FT_UINT64':	'Unsigned integer, 8 bytes',
-        'FT_UINT8':	'Unsigned integer, 1 byte',
-        'FT_UINT_BYTES':	'Sequence of bytes',
-        'FT_UINT_STRING':	'Character string',
-        'FT_VINES':	'VINES address',
-
-        # 1.[02] only
-        'GUID': 'Globally Unique Identifier',
-        'OID':  'ASN.1 object identifier',
-
-        # 1.[246] only
-        'FT_EBCDIC':    'EBCDIC character string',
-
-    }
     if dtype in data_types:
         return data_types[dtype]
     else:
@@ -384,8 +384,13 @@ def main():
 # On with the show
 #
 if __name__ == '__main__':
+    cProfile = 0
     profile = 0
-    if profile:
+    if cProfile:
+        import cProfile
+        cProfile.run('main()')
+    elif profile:
+        import profile
         profile.run('main()')
     else:
         sys.exit(main())
