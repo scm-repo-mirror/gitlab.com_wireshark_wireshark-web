@@ -1,0 +1,39 @@
+file_date: January 11, 2018
+fixed_versions: 2.2.12
+affected_versions: 2.2.0 to 2.2.11
+
+name: MRDISC dissector crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['14299']
+
+cve_ids: ['2017-17997']
+
+body: |
+    <p>
+    The MRDISC dissector could crash.
+    Discovered by Young.
+    <!-- Fixed in master: c486707b1e -->
+    <!-- Fixed in master-2.2: 80a695869c -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
