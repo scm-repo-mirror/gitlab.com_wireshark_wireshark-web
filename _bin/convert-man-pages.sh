@@ -5,9 +5,14 @@
 BASEDIR=`dirname $0`
 WSDIR=`pwd`
 UPDATEDIR="$BASEDIR/../docs/man-pages"
+BUILD_CMD=ninja
 
+if [ ! -f build.ninja ] ; then
+    BUILD_CMD=make
+fi
 
-make docs || exit 1
+$BUILD_CMD docs || exit 1
+cd doc || exit 1
 
 if [ ! -s wireshark.1 -o ! -s wireshark.html -o ! -s tshark.1 -o ! -s tshark.html ] ; then
     echo "Can't find {wireshark,tshark}.{1,html} (or one of them is empty)"
