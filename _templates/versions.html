@@ -8,10 +8,15 @@
 {% set oldstable = '2.2.13' %}
 {% set development = '2.5.1' %}
 
+{% set stable_win64inst_bytes = '57909112' %}
+{% set stable_win64inst_kilobytes = '56551.9' %}
+{% set stable_win64inst_megabytes = '55.2' %}
+
 {% set stable_win32inst_bytes = '52716272' %}
 {% set stable_win32inst_kilobytes = '51480.7' %}
 {% set stable_win32inst_megabytes = '50.3' %}
 
+{% set stable_win64inst_date = 1519418896.0 %} ## Fri, 23 Feb 2018 20:48:16 GMT
 {% set stable_win32inst_date = 1519418884.0 %} ## Fri, 23 Feb 2018 20:48:04 GMT
 {% set oldstable_win32inst_date = 1519418934.0 %} ## Fri, 23 Feb 2018 20:48:54 GMT
 {% set development_win32inst_date = 1521151988.0 %} ## Thu, 15 Mar 2018 22:13:08 GMT
@@ -21,44 +26,3 @@
   will replace this with the nearest mirror.
 #}
 {% set download_prefix='https://1.na.dl.wireshark.org' %}
-
-{#
-
-
-set oldstable-relday whitespace=delete>
-<include command="date -d <get-var oldstable_win32inst_date> +%-d">
-</define-tag>;;;wireshark:oldstable-relday
-
-set oldstable-relmonth whitespace=delete>
-<include command="date -d <get-var oldstable_win32inst_date> +%-m">
-</define-tag>;;;wireshark:oldstable-relmonth
-
-set oldstable-relyear whitespace=delete>
-<substring <get-var oldstable_win32inst_date> 0 4 >
-</define-tag>;;;wireshark:oldstable-relyear
-
-set oldstable-relfulldate whitespace=delete>
-<include command="date -d <get-var oldstable_win32inst_date> '+%B %-d, %Y'">
-</define-tag>;;;wireshark:oldstable-relfulldate
-
-set development-relday whitespace=delete>
-<include command="date -d <get-var development_win32inst_date> +%-d">
-</define-tag>;;;wireshark:development-relday
-
-set development-relmonth whitespace=delete>
-<include command="date -d <get-var development_win32inst_date> +%-m">
-</define-tag>;;;wireshark:development-relmonth
-
-set development-relyear whitespace=delete>
-<substring <get-var development_win32inst_date> 0 4 >
-</define-tag>;;;wireshark:development-relyear
-
-set development-relfulldate whitespace=delete>
-<include command="date -d <get-var development_win32inst_date> '+%B %-d, %Y'">
-</define-tag>;;;wireshark:development-relfulldate
-
-set development-relrfc822date whitespace=delete>
-<include command="date -d <get-var development_win32inst_date> '+%a, %d %b %Y %T %z'">
-</define-tag>;;;wireshark:development-relrfc822date
-#}
-
