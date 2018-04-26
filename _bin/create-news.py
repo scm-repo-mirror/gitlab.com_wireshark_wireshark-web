@@ -92,9 +92,11 @@ def main():
             yart_f = codecs.open(yart, mode='r', encoding='utf-8')
             yart_data = yart_f.read().encode('ascii', 'xmlcharrefreplace')
             yart_f.close()
+            yart_basename = os.path.basename(yart)
             article = yaml.load(yart_data)
+            article['yaml_source'] = yart_basename
             article['timestamp'] = time.mktime(datetime.datetime(year, month, day).timetuple())
-            article['filename'] = os.path.splitext(os.path.basename(yart))[0] + '.html'
+            article['filename'] = os.path.splitext(yart_basename)[0] + '.html'
             article['headline_escaped'] = article['headline'].replace("'", r"\'")
             if yidx < 10:
                 article['body_escaped'] = "'" + article['body'].replace("'", r"\'") + "'"
