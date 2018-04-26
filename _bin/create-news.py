@@ -94,7 +94,7 @@ def main():
             yart_f.close()
             yart_basename = os.path.basename(yart)
             article = yaml.load(yart_data)
-            article['yaml_source'] = yart_basename
+            article['yaml_source'] = os.path.join('_src', yart_basename)
             article['timestamp'] = time.mktime(datetime.datetime(year, month, day).timetuple())
             article['filename'] = os.path.splitext(yart_basename)[0] + '.html'
             article['headline_escaped'] = article['headline'].replace("'", r"\'")
