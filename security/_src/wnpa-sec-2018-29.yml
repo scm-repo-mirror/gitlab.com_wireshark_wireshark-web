@@ -1,0 +1,42 @@
+file_date: May 22, 2018
+fixed_versions: 2.6.1, 2.4.7, 2.2.15
+affected_versions: 2.6.0, 2.4.0 to 2.4.6, 2.2.0 to 2.2.14
+
+name: DNS dissector crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['14681']
+
+#cve_ids: ['2018-xxxx']
+
+body: |
+    <p>
+    The DNS dissector could crash.
+    <!--
+      Fixed in master: 843735e0ef
+      Fixed in master-2.6: d93f7b8707
+      Fixed in master-2.4: 95c884e78f
+      Fixed in master-2.2: 4425716ddb
+    -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
