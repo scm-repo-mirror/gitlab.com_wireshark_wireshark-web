@@ -9,6 +9,7 @@ WSDEVDIR=~/Development/wireshark
 $WSDEVDIR/help/faq.py -b > $ROOTDIR/_templates/faq_contents.html
 
 $BINDIR/get-version-info.py || exit 1
+$BINDIR/create-relnote-list.py || exit 1
 $BINDIR/get-authors.py || exit 1
 $BINDIR/gen-js-oui.py || exit 1
 $BINDIR/get-blog-entries.py > $ROOTDIR/_templates/blog-entries.html

@@ -21,8 +21,8 @@ from email.utils import parsedate_tz, mktime_tz
 
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
-    'stable':      '2.6.2',
-    'oldstable':   '2.4.8',
+    'stable':      '2.6.3',
+    'oldstable':   '2.4.9',
     'development': '2.5.1',
     'generator':   os.path.basename(__file__)
 }
@@ -59,9 +59,14 @@ def main():
         print(('Got date ' + str(stable_win32inst_time) + ' for ' + version_info['stable']))
         version_info['stable_win32inst_ts'] = mktime_tz(stable_win32inst_time)
 
-        req = urllib.request.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['oldstable'] + '.exe')
+        req_url = url_pfx + 'win32/Wireshark-win32-' + version_info['oldstable'] + '.exe'
+        req = urllib.request.Request(req_url)
         req.get_method = lambda : 'HEAD'
-        resp = urllib.request.urlopen(req)
+        try:
+            resp = urllib.request.urlopen(req)
+        except urllib.error.HTTPError:
+            print("Unable to open", req_url)
+            raise
         headers = dict(resp.info())
         version_info['oldstable_win32inst_bytes'] = int(headers['Content-Length'])
         version_info['oldstable_win32inst_rfc2822date'] = headers['Last-Modified']
