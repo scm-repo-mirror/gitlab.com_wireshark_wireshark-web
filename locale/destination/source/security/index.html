@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+
+
+  <script>if(!OPNET_ARXS){var OPNET_ARXS={startJS:Number(new Date()),clientId:'692BC78ED005E7BB',appId:156190,collector:'eue.collect-opnet.com',sv:'0301',DNT:true};(function(){var w=window,l=w.addEventListener,m=w.attachEvent,d=document,s='script',t='load',o=OPNET_ARXS,p=('onpagehide'in w),e=p?'pageshow':t,j=d.createElement(s),x=d.getElementsByTagName(s)[0],h=function(y){o.ldJS=new Date();o.per=y?y.persisted:null;},i=function(){o.ld=1;};o.cookie=d.cookie;d.cookie='_op_aixPageId=0; path=/; expires='+(new Date(0)).toGMTString();o.cookieAfterDelete=d.cookie;j.async=1;j.src='/assets/js/opnet_browsermetrix.c.js';x.parentNode.insertBefore(j,x);if(l){l(e,h,false);if(p){l(t,i,false);}}else if(m){m('on'+e,h);if(p){m('on'+t,i);}}})();}
+  </script>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Wireshark · Security Advisories</title>
+
+  <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="//ajax.googleapis.com" />
+  <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+  <link rel="dns-prefetch" href="//ssl.google-analytics.com" />
+  <link rel="dns-prefetch" href="//eue.collect-opnet.com" />
+
+  <link rel="shortcut icon" href="/assets/images/favicon.ico" type="image/x-icon">
+
+  <meta content="width=device-width, initial-scale=1.0" name=viewport>
+  <meta content=yes name=apple-mobile-web-app-capable>
+  <link rel=stylesheet href="/assets/theme-2015/css/switcher.min.css" media=screen>
+  <link href='//fonts.googleapis.com/css?family=Source+Sans+Pro:200,300,400,600,700,900,300italic,400italic,600italic' rel=stylesheet type='text/css'>
+  
+  <link href='//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css' rel=stylesheet type='text/css'>
+
+  <link rel=stylesheet href="/assets/theme-2015/css/bootstrap.min.css">
+  <link rel=stylesheet href="/assets/theme-2015/css/theme.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/color-defaults.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-white.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/custom.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-blue.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-gray.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-black.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-white-black.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-white-green.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-white-red.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/fonts.min.css" media=screen>
+  <style>body{background-color:#252b28}</style>
+
+  <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+
+
+</head>
+
+<body class="normal-header">
+
+        <div id="masthead" class="navbar navbar-static-top swatch-white navbar-sticky" role="banner">
+            <div class="container">
+                <div class="navbar-header" id="wsLogo">
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target=".main-navbar">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a href="/" class="navbar-brand">
+                        <img src="/assets/theme-2015/images/wireshark_logo.png"
+                             srcset="/assets/theme-2015/images/wireshark_logo@2x.png 2x"
+                             alt="">
+                    </a>
+                </div>
+                <nav class="collapse navbar-collapse main-navbar" role="navigation">
+                    <ul class="nav navbar-nav navbar-right">
+                        <li class="dropdown">
+                            <a style="text-transform: uppercase; font-weight: 700" href="/news/">News</a>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Get Acquainted <span style="font-size: 10px;">&#x25BC</span></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="/#aboutWS">About</a></li>
+                                
+                                <li><a href="/#download">Download</a></li>
+                                
+                                <li><a href="https://blog.wireshark.org/">Blog</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Get Help <span style="font-size: 10px;">&#x25BC</span></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="https://ask.wireshark.org/">Ask a Question</a>
+                                </li>
+                                <li><a href="/faq.html">FAQs</a>
+                                </li>
+                                <li><a href="/docs/">Documentation</a>
+                                </li>
+                                <li><a href="/lists/">Mailing Lists</a>
+                                </li>
+                                <li><a href="/tools/">Online Tools</a>
+                                </li>
+                                <li><a href="https://wiki.wireshark.org/">Wiki</a>
+                                </li>
+                                <li><a href="https://bugs.wireshark.org/">Bug Tracker</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Develop <span style="font-size: 10px;"> &#x25BC</span></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="/develop.html">Get Involved</a>
+                                </li>
+                                <li><a href="https://www.wireshark.org/docs/wsdg_html_chunked/">Developer's Guide</a>
+                                </li>
+                                <li><a href="https://code.wireshark.org/review/gitweb?p=wireshark.git;a=tree">Browse the Code</a>
+                                </li>
+                                <li><a href="https://www.wireshark.org/download/automated">Latest Builds</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+
+                            <a href="http://www.riverbed.com/">Our Sponsor</a>
+                        </li>
+                        
+                        <li class="dropdown">
+                            <a style="color: #288FEC; font-weight: 700" href="/about-sharkfest.html">SharkFest</a>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div id="content">
+
+  <div id="content">
+      
+
+<section id="security_background" class="section swatch-white">
+<div class="container">
+
+<div class="row">
+  <div class="col col-md-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">Security Advisories</div>
+
+  <p>
+  The following Wireshark releases fix serious security vulnerabilities. If you
+  are running a vulnerable version of Wireshark you should consider upgrading.
+  </p>
+
+
+
+
+<h1>2018</h1>
+
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-46.html">wnpa-sec-2018-46</a>.
+  Radiotap dissector crash.
+  Fixed in 2.6.3, 2.4.9, 2.2.17.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-45.html">wnpa-sec-2018-45</a>.
+  Bluetooth Attribute Protocol dissector crash.
+  Fixed in 2.6.3, 2.4.9, 2.2.17.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-44.html">wnpa-sec-2018-44</a>.
+  Bluetooth AVDTP dissector crash.
+  Fixed in 2.6.3, 2.4.9, 2.2.17.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-43.html">wnpa-sec-2018-43</a>.
+  IEEE 802.11 dissector crash.
+  Fixed in 2.6.2, 2.4.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-42.html">wnpa-sec-2018-42</a>.
+  CoAP dissector crash.
+  Fixed in 2.6.2, 2.4.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-41.html">wnpa-sec-2018-41</a>.
+  HTTP2 dissector crash.
+  Fixed in 2.6.2, 2.4.8, 2.2.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-40.html">wnpa-sec-2018-40</a>.
+  Bazaar dissector infinite loop.
+  Fixed in 2.6.2, 2.4.8, 2.2.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-39.html">wnpa-sec-2018-39</a>.
+  DICOM dissector large loop.
+  Fixed in 2.6.2, 2.4.8, 2.2.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-38.html">wnpa-sec-2018-38</a>.
+  MMSE dissector infinite loop.
+  Fixed in 2.6.2, 2.4.8, 2.2.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-37.html">wnpa-sec-2018-37</a>.
+  ASN.1 BER and related dissectors crash..
+  Fixed in 2.6.2, 2.4.8, 2.2.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-36.html">wnpa-sec-2018-36</a>.
+  Multiple dissectors could crash.
+  Fixed in 2.6.2, 2.4.8, 2.2.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-35.html">wnpa-sec-2018-35</a>.
+  ISMP dissector crash..
+  Fixed in 2.6.2, 2.4.8, 2.2.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-34.html">wnpa-sec-2018-34</a>.
+  BGP dissector large loop.
+  Fixed in 2.6.2, 2.4.8, 2.2.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-33.html">wnpa-sec-2018-33</a>.
+  Multiple dissectors could crash.
+  Fixed in 2.6.1, 2.4.7, 2.2.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-32.html">wnpa-sec-2018-32</a>.
+  IEEE 802.11 dissector crash.
+  Fixed in 2.6.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-31.html">wnpa-sec-2018-31</a>.
+  Q.931 dissector crash.
+  Fixed in 2.6.1, 2.4.7, 2.2.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-30.html">wnpa-sec-2018-30</a>.
+  GSM A DTAP dissector crash.
+  Fixed in 2.6.1, 2.4.7, 2.2.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-29.html">wnpa-sec-2018-29</a>.
+  DNS dissector crash.
+  Fixed in 2.6.1, 2.4.7, 2.2.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-28.html">wnpa-sec-2018-28</a>.
+  Multiple dissectors could consume excessive memory.
+  Fixed in 2.6.1, 2.4.7, 2.2.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-27.html">wnpa-sec-2018-27</a>.
+  RTCP dissector crash.
+  Fixed in 2.6.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-26.html">wnpa-sec-2018-26</a>.
+  IEEE 1905.1a dissector crash.
+  Fixed in 2.6.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-25.html">wnpa-sec-2018-25</a>.
+  LDSS dissector crash.
+  Fixed in 2.6.1, 2.4.7, 2.2.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-24.html">wnpa-sec-2018-24</a>.
+  Memory leaks in multiple dissectors.
+  Fixed in 2.4.6, 2.2.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-23.html">wnpa-sec-2018-23</a>.
+  Kerberos dissector crash.
+  Fixed in 2.4.6, 2.2.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-22.html">wnpa-sec-2018-22</a>.
+  CQL infinite loop.
+  Fixed in 2.4.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-21.html">wnpa-sec-2018-21</a>.
+  TCP dissector crash.
+  Fixed in 2.4.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-20.html">wnpa-sec-2018-20</a>.
+  LWAPP dissector crash.
+  Fixed in 2.4.6, 2.2.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-19.html">wnpa-sec-2018-19</a>.
+  VLAN dissector crash.
+  Fixed in 2.4.6, 2.2.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-18.html">wnpa-sec-2018-18</a>.
+  NBAP dissector crash.
+  Fixed in 2.4.6, 2.2.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-17.html">wnpa-sec-2018-17</a>.
+  IEEE 802.15.4 dissector crash.
+  Fixed in 2.4.6, 2.2.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-16.html">wnpa-sec-2018-16</a>.
+  ADB dissector crash.
+  Fixed in 2.4.6, 2.2.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-15.html">wnpa-sec-2018-15</a>.
+  MP4 dissector crash.
+  Fixed in 2.4.6, 2.2.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-14.html">wnpa-sec-2018-14</a>.
+  NBAP dissector crash.
+  Fixed in 2.4.5, 2.2.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-13.html">wnpa-sec-2018-13</a>.
+  SIGCOMP dissector crash.
+  Fixed in 2.4.5, 2.2.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-12.html">wnpa-sec-2018-12</a>.
+  IPMI dissector crash.
+  Fixed in 2.4.5, 2.2.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-11.html">wnpa-sec-2018-11</a>.
+  Pcapng file parser crash.
+  Fixed in 2.4.5, 2.2.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-10.html">wnpa-sec-2018-10</a>.
+  SIGCOMP dissector crash.
+  Fixed in 2.4.5, 2.2.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-09.html">wnpa-sec-2018-09</a>.
+  FCP dissector crash.
+  Fixed in 2.4.5, 2.2.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-08.html">wnpa-sec-2018-08</a>.
+  DOCSIS dissector crash.
+  Fixed in 2.4.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-07.html">wnpa-sec-2018-07</a>.
+  UMTS MAC dissector crash.
+  Fixed in 2.4.5, 2.2.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-06.html">wnpa-sec-2018-06</a>.
+  Large or infinite loops in multiple dissectors.
+  Fixed in 2.4.5, 2.2.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-05.html">wnpa-sec-2018-05</a>.
+  IEEE 802.11 dissector crash.
+  Fixed in 2.4.5, 2.2.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-04.html">wnpa-sec-2018-04</a>.
+  WCP dissector crash.
+  Fixed in 2.4.4, 2.2.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-03.html">wnpa-sec-2018-03</a>.
+  IxVeriWave file parser crash.
+  Fixed in 2.4.4, 2.2.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-02.html">wnpa-sec-2018-02</a>.
+  MRDISC dissector crash.
+  Fixed in 2.2.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2018-01.html">wnpa-sec-2018-01</a>.
+  Multiple dissectors could crash.
+  Fixed in 2.4.4, 2.2.12.
+</div>
+ 
+
+
+<h1>2017</h1>
+
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-49.html">wnpa-sec-2017-49</a>.
+  CIP Safety dissector crash.
+  Fixed in 2.4.3, 2.2.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-48.html">wnpa-sec-2017-48</a>.
+  NetBIOS dissector crash.
+  Fixed in 2.4.3, 2.2.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-47.html">wnpa-sec-2017-47</a>.
+  IWARP_MPA dissector crash.
+  Fixed in 2.4.3, 2.2.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-46.html">wnpa-sec-2017-46</a>.
+  DOCSIS infinite loop.
+  Fixed in 2.4.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-45.html">wnpa-sec-2017-45</a>.
+  RTSP dissector crash.
+  Fixed in 2.4.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-44.html">wnpa-sec-2017-44</a>.
+  DMP dissector crash.
+  Fixed in 2.4.2, 2.2.10, 2.0.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-43.html">wnpa-sec-2017-43</a>.
+  MBIM dissector crash.
+  Fixed in 2.4.2, 2.2.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-42.html">wnpa-sec-2017-42</a>.
+  BT ATT dissector crash.
+  Fixed in 2.4.2, 2.2.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-41.html">wnpa-sec-2017-41</a>.
+  IrCOMM dissector buffer overrun.
+  Fixed in 2.4.1, 2.2.9, 2.0.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-40.html">wnpa-sec-2017-40</a>.
+  Modbus dissector crash.
+  Fixed in 2.4.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-39.html">wnpa-sec-2017-39</a>.
+  Profinet I/O buffer overrun.
+  Fixed in 2.4.1, 2.2.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-38.html">wnpa-sec-2017-38</a>.
+  MSDP dissector infinite loop.
+  Fixed in 2.4.1, 2.2.9, 2.0.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-37.html">wnpa-sec-2017-37</a>.
+  GPRS LLC dissector large loop..
+  Fixed in 2.0.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-36.html">wnpa-sec-2017-36</a>.
+  DOCSIS infinite loop.
+  Fixed in 2.2.8, 2.0.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-35.html">wnpa-sec-2017-35</a>.
+  MQ dissector crash.
+  Fixed in 2.2.8, 2.0.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-34.html">wnpa-sec-2017-34</a>.
+  AMQP dissector crash.
+  Fixed in 2.2.8, 2.0.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-33.html">wnpa-sec-2017-33</a>.
+  IPv6 dissector crash.
+  Fixed in 2.2.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-32.html">wnpa-sec-2017-32</a>.
+  RGMP dissector crash.
+  Fixed in 2.2.7, 2.0.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-31.html">wnpa-sec-2017-31</a>.
+  ROS dissector crash.
+  Fixed in 2.2.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-30.html">wnpa-sec-2017-30</a>.
+  MSNIP dissector crash.
+  Fixed in 2.2.7, 2.0.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-29.html">wnpa-sec-2017-29</a>.
+  BT L2CAP dissector divide by zero.
+  Fixed in 2.2.7, 2.0.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-28.html">wnpa-sec-2017-28</a>.
+  openSAFETY dissector memory exhaustion.
+  Fixed in 2.2.8, 2.0.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-27.html">wnpa-sec-2017-27</a>.
+  DICOM dissector infinite loop.
+  Fixed in 2.2.7, 2.0.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-26.html">wnpa-sec-2017-26</a>.
+  DNS dissector infinite loop.
+  Fixed in 2.2.7, 2.0.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-25.html">wnpa-sec-2017-25</a>.
+  SoulSeek dissector infinite loop.
+  Fixed in 2.2.7, 2.0.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-24.html">wnpa-sec-2017-24</a>.
+  DHCP dissector read overflow.
+  Fixed in 2.2.7, 2.0.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-23.html">wnpa-sec-2017-23</a>.
+  DOF dissector read overflow.
+  Fixed in 2.2.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-22.html">wnpa-sec-2017-22</a>.
+  Bazaar dissector infinite loop.
+  Fixed in 2.2.7, 2.0.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-21.html">wnpa-sec-2017-21</a>.
+  WSP dissector infinite loop.
+  Fixed in 2.2.6, 2.0.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-20.html">wnpa-sec-2017-20</a>.
+  SIGCOMP dissector infinite loop.
+  Fixed in 2.2.6, 2.0.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-19.html">wnpa-sec-2017-19</a>.
+  SLSK dissector long loop.
+  Fixed in 2.2.6, 2.0.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-18.html">wnpa-sec-2017-18</a>.
+  PacketBB dissector crash.
+  Fixed in 2.2.6, 2.0.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-17.html">wnpa-sec-2017-17</a>.
+  DOF dissector infinite loop.
+  Fixed in 2.2.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-16.html">wnpa-sec-2017-16</a>.
+  BGP dissector infinite loop.
+  Fixed in 2.2.6, 2.0.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-15.html">wnpa-sec-2017-15</a>.
+  RPCoRDMA dissector infinite loop.
+  Fixed in 2.2.6, 2.0.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-14.html">wnpa-sec-2017-14</a>.
+  NetScaler file parser infinite loop.
+  Fixed in 2.2.6, 2.0.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-13.html">wnpa-sec-2017-13</a>.
+  WBXML dissector infinite loop.
+  Fixed in 2.2.8, 2.0.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-12.html">wnpa-sec-2017-12</a>.
+  IMAP dissector crash.
+  Fixed in 2.2.6, 2.0.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-11.html">wnpa-sec-2017-11</a>.
+  Netscaler file parser infinite loop.
+  Fixed in 2.2.5, 2.0.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-10.html">wnpa-sec-2017-10</a>.
+  IAX2 infinite loop.
+  Fixed in 2.2.5, 2.0.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-09.html">wnpa-sec-2017-09</a>.
+  K12 file parser crash.
+  Fixed in 2.2.5, 2.0.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-08.html">wnpa-sec-2017-08</a>.
+  NetScaler file parser crash.
+  Fixed in 2.2.5, 2.0.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-07.html">wnpa-sec-2017-07</a>.
+  NetScaler file parser infinite loop.
+  Fixed in 2.2.5, 2.0.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-06.html">wnpa-sec-2017-06</a>.
+  STANAG 4607 file parser infinite loop.
+  Fixed in 2.2.5, 2.0.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-05.html">wnpa-sec-2017-05</a>.
+  WSP infinite loop.
+  Fixed in 2.2.5, 2.0.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-04.html">wnpa-sec-2017-04</a>.
+  RTMPT dissector infinite loop.
+  Fixed in 2.2.5, 2.0.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-03.html">wnpa-sec-2017-03</a>.
+  LDSS dissector crash.
+  Fixed in 2.2.5, 2.0.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-02.html">wnpa-sec-2017-02</a>.
+  DHCPv6 large loop.
+  Fixed in 2.2.4, 2.0.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2017-01.html">wnpa-sec-2017-01</a>.
+  ASTERIX infinite loop.
+  Fixed in 2.2.4, 2.0.10.
+</div>
+ 
+
+
+<h1>2016</h1>
+
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-62.html">wnpa-sec-2016-62</a>.
+  DTN infinite loop.
+  Fixed in 2.2.2, 2.0.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-61.html">wnpa-sec-2016-61</a>.
+  DCERPC crash.
+  Fixed in 2.2.2, 2.0.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-60.html">wnpa-sec-2016-60</a>.
+  OpenFlow crash.
+  Fixed in 2.2.2, 2.0.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-59.html">wnpa-sec-2016-59</a>.
+  AllJoyn crash.
+  Fixed in 2.2.2, 2.0.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-58.html">wnpa-sec-2016-58</a>.
+  Profinet I/O long loop.
+  Fixed in 2.2.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-57.html">wnpa-sec-2016-57</a>.
+  NCP dissector crash.
+  Fixed in 2.2.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-56.html">wnpa-sec-2016-56</a>.
+  Bluetooth L2CAP dissector crash.
+  Fixed in 2.2.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-55.html">wnpa-sec-2016-55</a>.
+  IPMI Trace dissector crash.
+  Fixed in 2.0.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-54.html">wnpa-sec-2016-54</a>.
+  Catapult DCT2000 dissector crash.
+  Fixed in 2.0.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-53.html">wnpa-sec-2016-53</a>.
+  UMTS FP dissector crash.
+  Fixed in 2.0.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-52.html">wnpa-sec-2016-52</a>.
+  Catapult DCT2000 dissector crash.
+  Fixed in 2.0.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-51.html">wnpa-sec-2016-51</a>.
+  H.225 dissector crash.
+  Fixed in 2.0.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-50.html">wnpa-sec-2016-50</a>.
+  QNX6 QNET dissector crash.
+  Fixed in 2.0.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-49.html">wnpa-sec-2016-49</a>.
+  WBXML crash.
+  Fixed in 2.0.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-48.html">wnpa-sec-2016-48</a>.
+  MMSE, WAP, WBXML, and WSP infinite loop..
+  Fixed in 2.0.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-47.html">wnpa-sec-2016-47</a>.
+  OpenFlow long loop.
+  Fixed in 2.0.5, 1.12.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-46.html">wnpa-sec-2016-46</a>.
+  RLC dissector crash.
+  Fixed in 2.0.5, 1.12.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-45.html">wnpa-sec-2016-45</a>.
+  LDSS dissector crash.
+  Fixed in 2.0.5, 1.12.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-44.html">wnpa-sec-2016-44</a>.
+  RLC long loop.
+  Fixed in 2.0.5, 1.12.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-43.html">wnpa-sec-2016-43</a>.
+  MMSE infinite loop.
+  Fixed in 1.12.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-42.html">wnpa-sec-2016-42</a>.
+  WSP infinite loop.
+  Fixed in 2.0.5, 1.12.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-41.html">wnpa-sec-2016-41</a>.
+  PacketBB crash.
+  Fixed in 2.0.5, 1.12.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-40.html">wnpa-sec-2016-40</a>.
+  NDS dissector crash.
+  Fixed in 1.12.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-39.html">wnpa-sec-2016-39</a>.
+  CORBA IDL dissector crash on 64-bit Windows..
+  Fixed in 2.0.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-38.html">wnpa-sec-2016-38</a>.
+  WBXML infinite loop.
+  Fixed in 1.12.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-37.html">wnpa-sec-2016-37</a>.
+  Ethernet dissector crash.
+  Fixed in 2.0.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-36.html">wnpa-sec-2016-36</a>.
+  NetScreen file parser crash.
+  Fixed in 2.0.4, 1.12.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-35.html">wnpa-sec-2016-35</a>.
+  CoSine file parser crash.
+  Fixed in 2.0.4, 1.12.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-34.html">wnpa-sec-2016-34</a>.
+  Toshiba file parser crash.
+  Fixed in 2.0.4, 1.12.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-33.html">wnpa-sec-2016-33</a>.
+  USB dissector crash.
+  Fixed in 2.0.4, 1.12.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-32.html">wnpa-sec-2016-32</a>.
+  UMTS FP crash.
+  Fixed in 2.0.4, 1.12.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-31.html">wnpa-sec-2016-31</a>.
+  Name.
+  Fixed in 2.0.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-30.html">wnpa-sec-2016-30</a>.
+  IEEE 802.11 dissector crash.
+  Fixed in 2.0.4, 1.12.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-29.html">wnpa-sec-2016-29</a>.
+  SPOOLS infinite loop.
+  Fixed in 2.0.4, 1.12.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-28.html">wnpa-sec-2016-28</a>.
+  NCP dissector crash.
+  Fixed in 1.12.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-27.html">wnpa-sec-2016-27</a>.
+  MS-WSP dissector crash.
+  Fixed in 2.0.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-26.html">wnpa-sec-2016-26</a>.
+  GSM CBCH dissector crash.
+  Fixed in 2.0.3, 1.12.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-25.html">wnpa-sec-2016-25</a>.
+  Wireshark and TShark crash.
+  Fixed in 2.0.3, 1.12.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-24.html">wnpa-sec-2016-24</a>.
+  IAX2 infinite loop.
+  Fixed in 2.0.3, 1.12.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-23.html">wnpa-sec-2016-23</a>.
+  PKTC dissector crash.
+  Fixed in 2.0.3, 1.12.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-22.html">wnpa-sec-2016-22</a>.
+  PKTC dissector crash.
+  Fixed in 2.0.3, 1.12.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-21.html">wnpa-sec-2016-21</a>.
+  IEEE 802.11 dissector crash.
+  Fixed in 2.0.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-20.html">wnpa-sec-2016-20</a>.
+  TShark reassembly crash.
+  Fixed in 2.0.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-19.html">wnpa-sec-2016-19</a>.
+  NCP dissector crash.
+  Fixed in 2.0.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-18.html">wnpa-sec-2016-18</a>.
+  ASN.1 BER dissector crash..
+  Fixed in 2.0.2, 1.12.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-17.html">wnpa-sec-2016-17</a>.
+  NFS dissector crash.
+  Fixed in 2.0.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-16.html">wnpa-sec-2016-16</a>.
+  SPICE dissector large loop.
+  Fixed in 2.0.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-15.html">wnpa-sec-2016-15</a>.
+  ASN.1 BER dissector crash.
+  Fixed in 2.0.2, 1.12.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-14.html">wnpa-sec-2016-14</a>.
+  GSM A-bis OML dissector crash.
+  Fixed in 2.0.2, 1.12.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-13.html">wnpa-sec-2016-13</a>.
+  IEEE 802.11 dissector crash.
+  Fixed in 2.0.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-12.html">wnpa-sec-2016-12</a>.
+  Ixia IxVeriWave file parser crash.
+  Fixed in 2.0.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-11.html">wnpa-sec-2016-11</a>.
+  LLRP dissector crash.
+  Fixed in 2.0.2, 1.12.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-10.html">wnpa-sec-2016-10</a>.
+  RSL dissector crash.
+  Fixed in 2.0.2, 1.12.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-09.html">wnpa-sec-2016-09</a>.
+  iSeries file parser crash.
+  Fixed in 2.0.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-08.html">wnpa-sec-2016-08</a>.
+  LBMC dissector crash.
+  Fixed in 2.0.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-07.html">wnpa-sec-2016-07</a>.
+  3GPP TS 32.423 Trace file parser crash.
+  Fixed in 2.0.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-06.html">wnpa-sec-2016-06</a>.
+  HiQnet dissector crash.
+  Fixed in 2.0.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-05.html">wnpa-sec-2016-05</a>.
+  HTTP/2 dissector crash.
+  Fixed in 2.0.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-04.html">wnpa-sec-2016-04</a>.
+  X.509AF crash.
+  Fixed in 2.0.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-03.html">wnpa-sec-2016-03</a>.
+  DNP3 dissector infinite loop.
+  Fixed in 2.0.2, 1.12.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-02.html">wnpa-sec-2016-02</a>.
+  ASN.1 BER dissector crash.
+  Fixed in 2.0.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2016-01.html">wnpa-sec-2016-01</a>.
+  DLL hijacking vulnerability in Wireshark.
+  Fixed in 2.0.2, 1.12.10.
+</div>
+ 
+
+
+<h1>2015</h1>
+
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-60.html">wnpa-sec-2015-60</a>.
+  MS-WSP dissector crash.
+  Fixed in 2.0.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-59.html">wnpa-sec-2015-59</a>.
+  PPI dissector crash.
+  Fixed in 2.0.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-58.html">wnpa-sec-2015-58</a>.
+  TDS dissector crash.
+  Fixed in 2.0.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-57.html">wnpa-sec-2015-57</a>.
+  IPMI dissector crash.
+  Fixed in 2.0.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-56.html">wnpa-sec-2015-56</a>.
+  S7COMM dissector crash.
+  Fixed in 2.0.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-55.html">wnpa-sec-2015-55</a>.
+  MP2T file parser crash.
+  Fixed in 2.0.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-54.html">wnpa-sec-2015-54</a>.
+  MP2T file parser crash.
+  Fixed in 2.0.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-53.html">wnpa-sec-2015-53</a>.
+  BT ATT dissector crash.
+  Fixed in 2.0.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-52.html">wnpa-sec-2015-52</a>.
+  NWP dissector crash.
+  Fixed in 2.0.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-51.html">wnpa-sec-2015-51</a>.
+  Sniffer file parser crash.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-50.html">wnpa-sec-2015-50</a>.
+  ZigBee ZCL dissector crash.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-49.html">wnpa-sec-2015-49</a>.
+  RSL dissector crash.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-48.html">wnpa-sec-2015-48</a>.
+  NBAP dissector crash.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-47.html">wnpa-sec-2015-47</a>.
+  Ascend file parser crash.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-46.html">wnpa-sec-2015-46</a>.
+  ANSI A & GSM A dissector crashes.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-45.html">wnpa-sec-2015-45</a>.
+  RSVP dissector crash.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-44.html">wnpa-sec-2015-44</a>.
+  VeriWave file parser crashes.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-43.html">wnpa-sec-2015-43</a>.
+  DIAMETER dissector crash.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-42.html">wnpa-sec-2015-42</a>.
+  802.11 decryption crash.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-41.html">wnpa-sec-2015-41</a>.
+  SCTP dissector crash.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-40.html">wnpa-sec-2015-40</a>.
+  Zlib decompression crash.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-39.html">wnpa-sec-2015-39</a>.
+  BER dissector crash.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-38.html">wnpa-sec-2015-38</a>.
+  DNS dissector crash.
+  Fixed in 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-37.html">wnpa-sec-2015-37</a>.
+  NLM dissector crash.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-36.html">wnpa-sec-2015-36</a>.
+  SDP dissector crash.
+  Fixed in 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-35.html">wnpa-sec-2015-35</a>.
+  T.38 dissector crash.
+  Fixed in 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-34.html">wnpa-sec-2015-34</a>.
+  AllJoyn dissector infinite loop.
+  Fixed in 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-33.html">wnpa-sec-2015-33</a>.
+  DCOM dissector crash.
+  Fixed in 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-32.html">wnpa-sec-2015-32</a>.
+  UMTS FP dissector crashes.
+  Fixed in 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-31.html">wnpa-sec-2015-31</a>.
+  NBAP dissector crashes.
+  Fixed in 2.0.1, 1.12.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-30.html">wnpa-sec-2015-30</a>.
+  Pcapng file parser crash.
+  Fixed in 1.12.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-29.html">wnpa-sec-2015-29</a>.
+  WCCP dissector crash.
+  Fixed in 1.12.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-28.html">wnpa-sec-2015-28</a>.
+  Ptvcursor crash.
+  Fixed in 1.12.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-27.html">wnpa-sec-2015-27</a>.
+  OpenFlow dissector infinite loop.
+  Fixed in 1.12.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-26.html">wnpa-sec-2015-26</a>.
+  WaveAgent dissector crash.
+  Fixed in 1.12.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-25.html">wnpa-sec-2015-25</a>.
+  GSM RLC/MAC dissector infinite loop.
+  Fixed in 1.12.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-24.html">wnpa-sec-2015-24</a>.
+  ZigBee dissector crash.
+  Fixed in 1.12.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-23.html">wnpa-sec-2015-23</a>.
+  Dissector table crash.
+  Fixed in 1.12.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-22.html">wnpa-sec-2015-22</a>.
+  Memory manager crash.
+  Fixed in 1.12.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-21.html">wnpa-sec-2015-21</a>.
+  Protocol tree crash.
+  Fixed in 1.12.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-20.html">wnpa-sec-2015-20</a>.
+  GSM DTAP dissector crash.
+  Fixed in 1.12.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-19.html">wnpa-sec-2015-19</a>.
+  WCCP dissector crash.
+  Fixed in 1.12.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-18.html">wnpa-sec-2015-18</a>.
+  Android Logcat file parser crash.
+  Fixed in 1.12.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-17.html">wnpa-sec-2015-17</a>.
+  IEEE 802.11 infinite loop.
+  Fixed in 1.12.5, 1.10.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-16.html">wnpa-sec-2015-16</a>.
+  Reassembly memory leak.
+  Fixed in 1.12.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-15.html">wnpa-sec-2015-15</a>.
+  X11 memory leak.
+  Fixed in 1.12.5, 1.10.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-14.html">wnpa-sec-2015-14</a>.
+  WCP dissector crash.
+  Fixed in 1.12.5, 1.10.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-13.html">wnpa-sec-2015-13</a>.
+  WebSocket DoS.
+  Fixed in 1.12.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-12.html">wnpa-sec-2015-12</a>.
+  LBMR infinite loop.
+  Fixed in 1.12.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-11.html">wnpa-sec-2015-11</a>.
+  SCSI OSD dissector infinite loop.
+  Fixed in 1.12.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-10.html">wnpa-sec-2015-10</a>.
+  TNEF dissector infinite loop.
+  Fixed in 1.12.4, 1.10.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-09.html">wnpa-sec-2015-09</a>.
+  LLDP dissector crash.
+  Fixed in 1.12.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-08.html">wnpa-sec-2015-08</a>.
+  Pcapng file parser crash.
+  Fixed in 1.12.4, 1.10.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-07.html">wnpa-sec-2015-07</a>.
+  WCP dissector crash.
+  Fixed in 1.12.4, 1.10.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-06.html">wnpa-sec-2015-06</a>.
+  ATN-CPDLC dissector crash.
+  Fixed in 1.12.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-05.html">wnpa-sec-2015-05</a>.
+  TLS/SSL decryption crash.
+  Fixed in 1.12.3, 1.10.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-04.html">wnpa-sec-2015-04</a>.
+  SMTP dissector crash.
+  Fixed in 1.12.3, 1.10.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-03.html">wnpa-sec-2015-03</a>.
+  DEC DNA Routing Protocol dissector crash.
+  Fixed in 1.12.3, 1.10.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-02.html">wnpa-sec-2015-02</a>.
+  LPP dissector crash.
+  Fixed in 1.12.3, 1.10.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2015-01.html">wnpa-sec-2015-01</a>.
+  WCCP dissector crash.
+  Fixed in 1.12.3, 1.10.12.
+</div>
+ 
+
+
+<h1>2014</h1>
+
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-23.html">wnpa-sec-2014-23</a>.
+  TN5250 infinite loops.
+  Fixed in 1.12.2, 1.10.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-22.html">wnpa-sec-2014-22</a>.
+  NCP dissector crashes.
+  Fixed in 1.12.2, 1.10.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-21.html">wnpa-sec-2014-21</a>.
+  AMQP dissector crash.
+  Fixed in 1.12.2, 1.10.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-20.html">wnpa-sec-2014-20</a>.
+  SigComp UDVM buffer overflow.
+  Fixed in 1.12.2, 1.10.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-19.html">wnpa-sec-2014-19</a>.
+  Sniffer file parser crash.
+  Fixed in 1.12.1, 1.10.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-18.html">wnpa-sec-2014-18</a>.
+  SES dissector crash.
+  Fixed in 1.12.1, 1.10.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-17.html">wnpa-sec-2014-17</a>.
+  RTSP dissector crash.
+  Fixed in 1.12.1, 1.10.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-16.html">wnpa-sec-2014-16</a>.
+  HIP infinite loop.
+  Fixed in 1.12.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-15.html">wnpa-sec-2014-15</a>.
+  CUPS dissector crash.
+  Fixed in 1.12.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-14.html">wnpa-sec-2014-14</a>.
+  Netflow dissector crash.
+  Fixed in 1.12.1, 1.10.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-13.html">wnpa-sec-2014-13</a>.
+  MEGACO dissector infinite loop.
+  Fixed in 1.12.1, 1.10.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-12.html">wnpa-sec-2014-12</a>.
+  RTP dissector crash.
+  Fixed in 1.10.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-11.html">wnpa-sec-2014-11</a>.
+  ASN.1 BER dissector crash.
+  Fixed in 1.10.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-10.html">wnpa-sec-2014-10</a>.
+  RLC dissector crash.
+  Fixed in 1.10.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-09.html">wnpa-sec-2014-09</a>.
+  GTP and GSM Management dissector crash.
+  Fixed in 1.10.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-08.html">wnpa-sec-2014-08</a>.
+  Catapult DCT2000 and IrDA dissector crash.
+  Fixed in 1.10.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-07.html">wnpa-sec-2014-07</a>.
+  Frame metadissector crash.
+  Fixed in 1.10.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-06.html">wnpa-sec-2014-06</a>.
+  RTP dissector crash.
+  Fixed in 1.10.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-05.html">wnpa-sec-2014-05</a>.
+  Libpcap file parser crash.
+  Fixed in 1.10.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-04.html">wnpa-sec-2014-04</a>.
+  MPEG file parser buffer overflow.
+  Fixed in 1.10.6, 1.8.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-03.html">wnpa-sec-2014-03</a>.
+  RLC dissector crash.
+  Fixed in 1.10.6, 1.8.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-02.html">wnpa-sec-2014-02</a>.
+  M3UA dissector crash.
+  Fixed in 1.10.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2014-01.html">wnpa-sec-2014-01</a>.
+  NFS dissector crash.
+  Fixed in 1.10.6, 1.8.13.
+</div>
+ 
+
+
+<h1>2013</h1>
+
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-68.html">wnpa-sec-2013-68</a>.
+  NTLMSSP v2 dissector crash.
+  Fixed in 1.10.4, 1.8.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-67.html">wnpa-sec-2013-67</a>.
+  BSSGP dissector crash.
+  Fixed in 1.10.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-66.html">wnpa-sec-2013-66</a>.
+  SIP dissector infinite loop.
+  Fixed in 1.10.4, 1.8.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-65.html">wnpa-sec-2013-65</a>.
+  TCP dissector crash.
+  Fixed in 1.10.3, 1.8.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-64.html">wnpa-sec-2013-64</a>.
+  ActiveMQ OpenWire dissector large loop.
+  Fixed in 1.10.3, 1.8.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-63.html">wnpa-sec-2013-63</a>.
+  SIP dissector crash.
+  Fixed in 1.10.2, 1.8.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-62.html">wnpa-sec-2013-62</a>.
+  NBAP dissector crash.
+  Fixed in 1.10.3, 1.8.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-61.html">wnpa-sec-2013-61</a>.
+  IEEE 802.15.4 dissector crash.
+  Fixed in 1.10.3, 1.8.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-60.html">wnpa-sec-2013-60</a>.
+  Netmon file parser crash.
+  Fixed in 1.10.2, 1.8.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-59.html">wnpa-sec-2013-59</a>.
+  LDAP dissector crash.
+  Fixed in 1.10.2, 1.8.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-58.html">wnpa-sec-2013-58</a>.
+  MQ dissector crash.
+  Fixed in 1.10.2, 1.8.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-57.html">wnpa-sec-2013-57</a>.
+  RTPS dissector buffer overflow.
+  Fixed in 1.10.2, 1.8.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-56.html">wnpa-sec-2013-56</a>.
+  ASSA R3 dissector infinite loop.
+  Fixed in 1.10.2, 1.8.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-55.html">wnpa-sec-2013-55</a>.
+  NBAP dissector crash.
+  Fixed in 1.10.2, 1.8.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-54.html">wnpa-sec-2013-54</a>.
+  Bluetooth HCI ACL dissector crash.
+  Fixed in 1.10.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-53.html">wnpa-sec-2013-53</a>.
+  PROFINET Real-Time dissector crash.
+  Fixed in 1.10.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-52.html">wnpa-sec-2013-52</a>.
+  ASN.1 PER dissector crash.
+  Fixed in 1.10.1, 1.8.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-51.html">wnpa-sec-2013-51</a>.
+  Netmon file parser crash.
+  Fixed in 1.10.1, 1.8.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-50.html">wnpa-sec-2013-50</a>.
+  GSM A Common dissector crash.
+  Fixed in 1.10.1, 1.8.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-49.html">wnpa-sec-2013-49</a>.
+  GSM RR dissector large loop.
+  Fixed in 1.10.1, 1.8.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-48.html">wnpa-sec-2013-48</a>.
+  DVB-CI dissector crash.
+  Fixed in 1.10.1, 1.8.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-47.html">wnpa-sec-2013-47</a>.
+  DIS dissector large loop.
+  Fixed in 1.10.1, 1.8.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-46.html">wnpa-sec-2013-46</a>.
+  Bluetooth OBEX dissector infinite loop.
+  Fixed in 1.10.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-45.html">wnpa-sec-2013-45</a>.
+  Bluetooth SDP dissector large loop.
+  Fixed in 1.10.1, 1.8.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-44.html">wnpa-sec-2013-44</a>.
+  DCOM ISystemActivator dissector crash.
+  Fixed in 1.10.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-43.html">wnpa-sec-2013-43</a>.
+  Radiotap dissector crash.
+  Fixed in 1.10.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-42.html">wnpa-sec-2013-42</a>.
+  P1 dissector crash.
+  Fixed in 1.10.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-41.html">wnpa-sec-2013-41</a>.
+  DCP ETSI dissector crash.
+  Fixed in 1.10.1, 1.8.8, 1.6.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-40.html">wnpa-sec-2013-40</a>.
+  Ixia IxVeriWave file parser crash.
+  Fixed in 1.8.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-39.html">wnpa-sec-2013-39</a>.
+  HTTP dissector crash.
+  Fixed in 1.8.8, 1.6.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-38.html">wnpa-sec-2013-38</a>.
+  Assa Abloy R3 dissector DOS.
+  Fixed in 1.8.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-37.html">wnpa-sec-2013-37</a>.
+  GSM CBCH dissector crash.
+  Fixed in 1.8.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-36.html">wnpa-sec-2013-36</a>.
+  RDP dissector crash.
+  Fixed in 1.8.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-35.html">wnpa-sec-2013-35</a>.
+  NBAP dissector crash.
+  Fixed in 1.8.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-34.html">wnpa-sec-2013-34</a>.
+  PPP dissector crash.
+  Fixed in 1.8.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-33.html">wnpa-sec-2013-33</a>.
+  GMR-1 BCCH dissector crash.
+  Fixed in 1.8.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-32.html">wnpa-sec-2013-32</a>.
+  CAPWAP dissector crash.
+  Fixed in 1.8.8, 1.6.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-31.html">wnpa-sec-2013-31</a>.
+  ETCH dissector large loop.
+  Fixed in 1.8.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-30.html">wnpa-sec-2013-30</a>.
+  MySQL dissector infinite loop.
+  Fixed in 1.8.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-29.html">wnpa-sec-2013-29</a>.
+  Websocket dissector crash.
+  Fixed in 1.8.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-28.html">wnpa-sec-2013-28</a>.
+  MPEG DSM-CC dissector crash.
+  Fixed in 1.8.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-27.html">wnpa-sec-2013-27</a>.
+  DCP ETSI dissector crash.
+  Fixed in 1.8.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-26.html">wnpa-sec-2013-26</a>.
+  PPP CCP dissector crash.
+  Fixed in 1.8.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-25.html">wnpa-sec-2013-25</a>.
+  ASN.1 BER dissector crash.
+  Fixed in 1.8.7, 1.6.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-24.html">wnpa-sec-2013-24</a>.
+  GTPv2 dissector crash.
+  Fixed in 1.8.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-23.html">wnpa-sec-2013-23</a>.
+  RELOAD dissector infinite loop.
+  Fixed in 1.8.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-22.html">wnpa-sec-2013-22</a>.
+  DTLS dissector crash.
+  Fixed in 1.8.6, 1.6.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-21.html">wnpa-sec-2013-21</a>.
+  RELOAD dissector infinite loop.
+  Fixed in 1.8.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-20.html">wnpa-sec-2013-20</a>.
+  FCSP dissector infinite loop.
+  Fixed in 1.8.6, 1.6.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-19.html">wnpa-sec-2013-19</a>.
+  CIMD dissector crash.
+  Fixed in 1.8.6, 1.6.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-18.html">wnpa-sec-2013-18</a>.
+  ACN dissector divide by zero.
+  Fixed in 1.8.6, 1.6.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-17.html">wnpa-sec-2013-17</a>.
+  AMPQ dissector infinite loop.
+  Fixed in 1.8.6, 1.6.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-16.html">wnpa-sec-2013-16</a>.
+  Mount dissector crash.
+  Fixed in 1.8.6, 1.6.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-15.html">wnpa-sec-2013-15</a>.
+  RTPS and RTPS2 dissector crash.
+  Fixed in 1.8.6, 1.6.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-14.html">wnpa-sec-2013-14</a>.
+  MPLS Echo dissector infinite loop.
+  Fixed in 1.8.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-13.html">wnpa-sec-2013-13</a>.
+  MS-MMS dissector crash.
+  Fixed in 1.8.6, 1.6.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-12.html">wnpa-sec-2013-12</a>.
+  CSN.1 dissector crash.
+  Fixed in 1.8.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-11.html">wnpa-sec-2013-11</a>.
+  HART/IP dissector infinite loop.
+  Fixed in 1.8.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-10.html">wnpa-sec-2013-10</a>.
+  TCP dissector crash.
+  Fixed in 1.8.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-09.html">wnpa-sec-2013-09</a>.
+  NTLMSSP dissector overflow.
+  Fixed in 1.8.5, 1.6.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-08.html">wnpa-sec-2013-08</a>.
+  Wireshark dissection engine crash.
+  Fixed in 1.8.5, 1.6.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-07.html">wnpa-sec-2013-07</a>.
+  DCP-ETSI dissector crash.
+  Fixed in 1.8.5, 1.6.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-06.html">wnpa-sec-2013-06</a>.
+  ROHC dissector crash.
+  Fixed in 1.8.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-05.html">wnpa-sec-2013-05</a>.
+  DTLS dissector crash.
+  Fixed in 1.8.5, 1.6.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-04.html">wnpa-sec-2013-04</a>.
+  MS-MMC dissector crash.
+  Fixed in 1.8.5, 1.6.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-03.html">wnpa-sec-2013-03</a>.
+  DTN dissector crash.
+  Fixed in 1.8.5, 1.6.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-02.html">wnpa-sec-2013-02</a>.
+  CLNP dissector crash.
+  Fixed in 1.8.5, 1.6.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2013-01.html">wnpa-sec-2013-01</a>.
+  Infinite and large loops in several dissectors.
+  Fixed in 1.8.5, 1.6.13.
+</div>
+ 
+
+
+<h1>2012</h1>
+
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-40.html">wnpa-sec-2012-40</a>.
+  Wireshark ICMPv6 dissector infinite loop.
+  Fixed in 1.8.4, 1.6.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-39.html">wnpa-sec-2012-39</a>.
+  Wireshark 3GPP2 A11 dissector infinite loop.
+  Fixed in 1.8.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-38.html">wnpa-sec-2012-38</a>.
+  Wireshark RTCP dissector inifinte loop.
+  Fixed in 1.8.4, 1.6.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-37.html">wnpa-sec-2012-37</a>.
+  Wireshark WTP dissector infinite loop.
+  Fixed in 1.8.4, 1.6.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-36.html">wnpa-sec-2012-36</a>.
+  Wireshark iSCSI dissector infinite loop.
+  Fixed in 1.8.4, 1.6.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-35.html">wnpa-sec-2012-35</a>.
+  Wireshark ISAKMP dissector crash.
+  Fixed in 1.8.4, 1.6.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-34.html">wnpa-sec-2012-34</a>.
+  Wireshark EIGRP dissector infinite loop.
+  Fixed in 1.8.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-33.html">wnpa-sec-2012-33</a>.
+  Wireshark SCTP dissector infinite loop.
+  Fixed in 1.8.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-32.html">wnpa-sec-2012-32</a>.
+  Wireshark sFlow dissector infinite loop.
+  Fixed in 1.8.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-31.html">wnpa-sec-2012-31</a>.
+  Wireshark USB dissector infinite loop.
+  Fixed in 1.8.4, 1.6.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-30.html">wnpa-sec-2012-30</a>.
+  Wireshark pcap-ng host name disclosure.
+  Fixed in 1.8.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-29.html">wnpa-sec-2012-29</a>.
+  Wireshark LDP dissector buffer overflow.
+  Fixed in 1.8.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-28.html">wnpa-sec-2012-28</a>.
+  Wireshark DRDA dissector infinite loop.
+  Fixed in 1.8.3, 1.6.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-27.html">wnpa-sec-2012-27</a>.
+  Wireshark PPP dissector crash.
+  Fixed in 1.8.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-26.html">wnpa-sec-2012-26</a>.
+  Wireshark HSRP dissector infinite loop.
+  Fixed in 1.8.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-25.html">wnpa-sec-2012-25</a>.
+  Wireshark Ixia IxVeriWave file parser buffer overflow.
+  Fixed in 1.8.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-24.html">wnpa-sec-2012-24</a>.
+  Wireshark pcap-ng file parser zero division.
+  Fixed in 1.8.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-23.html">wnpa-sec-2012-23</a>.
+  Wireshark CTDB dissector large loop.
+  Fixed in 1.8.2, 1.6.10, 1.4.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-22.html">wnpa-sec-2012-22</a>.
+  Wireshark EtherCAT Mailbox dissector abort.
+  Fixed in 1.8.2, 1.6.10, 1.4.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-21.html">wnpa-sec-2012-21</a>.
+  Wireshark STUN dissector crash.
+  Fixed in 1.8.2, 1.6.10, 1.4.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-20.html">wnpa-sec-2012-20</a>.
+  Wireshark CIP dissector memory exhaustion.
+  Fixed in 1.8.2, 1.6.10, 1.4.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-19.html">wnpa-sec-2012-19</a>.
+  Wireshark GSM RLC MAC dissector buffer overflow.
+  Fixed in 1.8.2, 1.6.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-18.html">wnpa-sec-2012-18</a>.
+  Wireshark RTPS2 dissector buffer overflow.
+  Fixed in 1.8.2, 1.6.10, 1.4.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-17.html">wnpa-sec-2012-17</a>.
+  Wireshark AFP dissector large loop.
+  Fixed in 1.8.2, 1.6.10, 1.4.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-16.html">wnpa-sec-2012-16</a>.
+  Wireshark ERF dissector flaws.
+  Fixed in 1.8.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-15.html">wnpa-sec-2012-15</a>.
+  Wireshark XTP dissector large loop.
+  Fixed in 1.8.2, 1.6.10, 1.4.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-14.html">wnpa-sec-2012-14</a>.
+  Wireshark MongoDB large loop.
+  Fixed in 1.8.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-13.html">wnpa-sec-2012-13</a>.
+  Wireshark DCP ETSI zero division.
+  Fixed in 1.8.2, 1.6.10, 1.4.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-12.html">wnpa-sec-2012-12</a>.
+  Large loop in the NFS dissector.
+  Fixed in 1.8.1, 1.6.9, 1.4.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-11.html">wnpa-sec-2012-11</a>.
+  PPP dissector crash.
+  Fixed in 1.8.1, 1.6.9, 1.4.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-10.html">wnpa-sec-2012-10</a>.
+  Wireshark memory alignment flaw.
+  Fixed in 1.4.13, 1.6.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-09.html">wnpa-sec-2012-09</a>.
+  Wireshark DIAMETER memory allocation flaw.
+  Fixed in 1.4.13, 1.6.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-08.html">wnpa-sec-2012-08</a>.
+  Infinite and large loops in many dissectors.
+  Fixed in 1.4.13, 1.6.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-07.html">wnpa-sec-2012-07</a>.
+  Wireshark MP2T memory allocation flaw.
+  Fixed in 1.4.12, 1.6.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-06.html">wnpa-sec-2012-06</a>.
+  Wireshark pcap and pcap-ng file format crash.
+  Fixed in 1.4.12, 1.6.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-05.html">wnpa-sec-2012-05</a>.
+  Wireshark 802.11 infinite loop.
+  Fixed in 1.6.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-04.html">wnpa-sec-2012-04</a>.
+  Wireshark ANSI A dissector crash.
+  Fixed in 1.4.12, 1.6.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-03.html">wnpa-sec-2012-03</a>.
+  Wireshark RLC dissector buffer overflow.
+  Fixed in 1.4.11, 1.6.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-02.html">wnpa-sec-2012-02</a>.
+  Wireshark NULL pointer vulnerabilities.
+  Fixed in 1.4.11, 1.6.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2012-01.html">wnpa-sec-2012-01</a>.
+  Multiple Wireshark file parser vulnerabilities.
+  Fixed in 1.4.11, 1.6.5.
+</div>
+ 
+
+
+<h1>2011</h1>
+
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-19.html">wnpa-sec-2011-19</a>.
+  Wireshark ERF file parser vulnerability.
+  Fixed in 1.6.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-18.html">wnpa-sec-2011-18</a>.
+  Wireshark Infiniband dissector vulnerability.
+  Fixed in 1.6.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-17.html">wnpa-sec-2011-17</a>.
+  Wireshark CSN.1 dissector vulnerability.
+  Fixed in 1.6.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-16.html">wnpa-sec-2011-16</a>.
+  Wireshark CSN.1 dissector vulnerability.
+  Fixed in 1.6.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-15.html">wnpa-sec-2011-15</a>.
+  Wireshark Lua script execution vulnerability.
+  Fixed in 1.6.2, 1.4.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-14.html">wnpa-sec-2011-14</a>.
+  Wireshark buffer exception handling vulnerability.
+  Fixed in 1.6.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-13.html">wnpa-sec-2011-13</a>.
+  Wireshark IKE dissector vulnerability.
+  Fixed in 1.6.2, 1.4.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-12.html">wnpa-sec-2011-12</a>.
+  Wireshark OpenSafety dissector vulnerability.
+  Fixed in 1.6.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-11.html">wnpa-sec-2011-11</a>.
+  Lucent/Ascend file parser and ANSI MAP vulnerabilities in Wireshark.
+  Fixed in 1.6.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-10.html">wnpa-sec-2011-10</a>.
+  Lucent/Ascend file parser and ANSI MAP vulnerabilities in Wireshark.
+  Fixed in 1.4.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-09.html">wnpa-sec-2011-09</a>.
+  Lucent/Ascend file parser vulnerability in Wireshark.
+  Fixed in 1.2.18.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-08.html">wnpa-sec-2011-08</a>.
+  Multiple vulnerabilities in Wireshark.
+  Fixed in 1.4.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-07.html">wnpa-sec-2011-07</a>.
+  Multiple vulnerabilities in Wireshark.
+  Fixed in 1.2.17.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-06.html">wnpa-sec-2011-06</a>.
+  DECT, NFS, and X.509if vulnerabilities in Wireshark.
+  Fixed in 1.4.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-05.html">wnpa-sec-2011-05</a>.
+  X.509if vulnerability in Wireshark.
+  Fixed in 1.2.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-04.html">wnpa-sec-2011-04</a>.
+  MAC-LTE, ENTTEC, and ASN.1 BER vulnerabilities in Wireshark.
+  Fixed in 1.4.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-03.html">wnpa-sec-2011-03</a>.
+  Multiple vulnerabilities in Wireshark.
+  Fixed in 1.2.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-02.html">wnpa-sec-2011-02</a>.
+  MAC-LTE, ENTTEC, and ASN.1 BER vulnerabilities in Wireshark.
+  Fixed in 1.4.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2011-01.html">wnpa-sec-2011-01</a>.
+  MAC-LTE and ENTTEC vulnerabilities in Wireshark.
+  Fixed in 1.2.14.
+</div>
+ 
+
+
+<h1>2010</h1>
+
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-14.html">wnpa-sec-2010-14</a>.
+  LDSS and ZigBee ZCL vulnerabilities in Wireshark.
+  Fixed in 1.4.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-13.html">wnpa-sec-2010-13</a>.
+  LDSS vulnerability in Wireshark.
+  Fixed in 1.2.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-12.html">wnpa-sec-2010-12</a>.
+  ASN.1 BER vulnerability in Wireshark.
+  Fixed in 1.4.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-11.html">wnpa-sec-2010-11</a>.
+  Vulnerabilities in Wireshark.
+  Fixed in 1.2.12.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-10.html">wnpa-sec-2010-10</a>.
+  DLL hijacking vulnerability in Wireshark.
+  Fixed in 1.2.11.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-09.html">wnpa-sec-2010-09</a>.
+  DLL hijacking vulnerability in Wireshark.
+  Fixed in 1.0.16.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-08.html">wnpa-sec-2010-08</a>.
+  Multiple vulnerabilities in Wireshark.
+  Fixed in 1.2.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-07.html">wnpa-sec-2010-07</a>.
+  Vulnerabilities in Wireshark.
+  Fixed in 1.0.15.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-06.html">wnpa-sec-2010-06</a>.
+  Multiple vulnerabilities in Wireshark.
+  Fixed in 1.2.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-05.html">wnpa-sec-2010-05</a>.
+  Multiple vulnerabilities in Wireshark.
+  Fixed in 1.0.14.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-04.html">wnpa-sec-2010-04</a>.
+  DOCSIS vulnerabilities in Wireshark.
+  Fixed in 1.2.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-03.html">wnpa-sec-2010-03</a>.
+  DOCSIS vulnerabilities in Wireshark.
+  Fixed in 1.0.13.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-02.html">wnpa-sec-2010-02</a>.
+  LWRES vulnerability in Wireshark.
+  Fixed in 1.2.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2010-01.html">wnpa-sec-2010-01</a>.
+  Multiple vulnerabilities in Wireshark.
+  Fixed in 1.0.11.
+</div>
+ 
+
+
+<h1>2009</h1>
+
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2009-09.html">wnpa-sec-2009-09</a>.
+  Multiple vulnerabilities in Wireshark.
+  Fixed in 1.2.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2009-08.html">wnpa-sec-2009-08</a>.
+  Multiple vulnerabilities in Wireshark.
+  Fixed in 1.0.10.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2009-07.html">wnpa-sec-2009-07</a>.
+  Multiple vulnerabilities in Wireshark.
+  Fixed in 1.2.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2009-06.html">wnpa-sec-2009-06</a>.
+  Multiple vulnerabilities in Wireshark.
+  Fixed in 1.2.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2009-05.html">wnpa-sec-2009-05</a>.
+  Multiple vulnerabilities in Wireshark.
+  Fixed in 1.0.9.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2009-04.html">wnpa-sec-2009-04</a>.
+  Multiple vulnerabilities in Wireshark.
+  Fixed in 1.2.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2009-03.html">wnpa-sec-2009-03</a>.
+  PCNFSD vulnerability in Wireshark.
+  Fixed in 1.0.8.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2009-02.html">wnpa-sec-2009-02</a>.
+  Multiple problems in Wireshark.
+  Fixed in 1.0.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2009-01.html">wnpa-sec-2009-01</a>.
+  Multiple problems in Wireshark.
+  Fixed in 1.0.6.
+</div>
+ 
+
+
+<h1>2008</h1>
+
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2008-07.html">wnpa-sec-2008-07</a>.
+  Multiple problems in Wireshark.
+  Fixed in 1.0.5.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2008-06.html">wnpa-sec-2008-06</a>.
+  Multiple problems in Wireshark.
+  Fixed in 1.0.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2008-05.html">wnpa-sec-2008-05</a>.
+  Multiple problems in Wireshark.
+  Fixed in 1.0.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2008-04.html">wnpa-sec-2008-04</a>.
+  Multiple problems in Wireshark.
+  Fixed in 1.0.2.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2008-03.html">wnpa-sec-2008-03</a>.
+  Multiple problems in Wireshark.
+  Fixed in 1.0.1.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2008-02.html">wnpa-sec-2008-02</a>.
+  Multiple problems in Wireshark.
+  Fixed in 1.0.0.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2008-01.html">wnpa-sec-2008-01</a>.
+  Multiple problems in Wireshark (formerly Ethereal).
+  Fixed in 0.99.8.
+</div>
+ 
+
+
+<h1>2007</h1>
+
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2007-03.html">wnpa-sec-2007-03</a>.
+  Multiple problems in Wireshark (formerly Ethereal).
+  Fixed in 0.99.7.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2007-02.html">wnpa-sec-2007-02</a>.
+  Multiple problems in Wireshark (formerly Ethereal).
+  Fixed in 0.99.6.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2007-01.html">wnpa-sec-2007-01</a>.
+  Multiple problems in Wireshark (formerly Ethereal).
+  Fixed in 0.99.5.
+</div>
+ 
+
+
+<h1>2006</h1>
+
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2006-03.html">wnpa-sec-2006-03</a>.
+  Multiple problems in Wireshark (formerly Ethereal).
+  Fixed in 0.99.4.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2006-02.html">wnpa-sec-2006-02</a>.
+  Multiple problems in Wireshark (Ethereal).
+  Fixed in 0.99.3.
+</div>
+
+<div class="security-advisory-entry">
+  <a href="wnpa-sec-2006-01.html">wnpa-sec-2006-01</a>.
+  Multiple problems in Ethereal.
+  Fixed in 0.99.2.
+</div>
+ 
+ 
+
+  </div>
+
+  <div class="ws-well">
+    <div class="ws-well-heading">Reporting Security Problems</div>
+
+  <p>
+  If you've found a security problem with Wireshark we want to hear
+  about it. You can let us know about security-related issues via the
+  following channels:
+  </p>
+
+  <p>
+    <strong>Email</strong>. security[AT]wireshark.org. In cases where
+    confidentiality is a concern, you can use our
+    <a href="https://www.wireshark.org/download/gerald_at_wireshark_dot_org.gpg">GPG key (id 0xE6FEAEEA)</a>.
+  </p>
+
+  <p>
+    <strong>Web</strong>. Our
+    <a href="https://bugs.wireshark.org">bug tracking system</a>.
+    Bugs can be marked <em>private</em> if needed.
+  </p>
+
+  </ul>
+
+    </div>
+  </div>
+
+  <div class="col col-md-4">
+
+    
+<div class="ws-well" id="enhancement">
+  <div class="ws-well-heading ws-well-heading-enhancement">Go Beyond with Riverbed Technology</div>
+  <div class="ws-well-content">
+
+    <p style="line-height: 13px;"><small>
+    <a href="http://www.riverbed.com/products/steelcentral/network-performance-management/network-troubleshooting.html">Riverbed is Wireshark's primary
+    sponsor and provides our funding.
+    They also make great products that fully integrate with Wireshark.</a>
+    </small></p>
+
+
+
+    <div class="record">
+        <div class="row">
+        <div class="col-md-12">
+          <h3><i>I have a lot of traffic...</i></h3>
+
+          <h5>ANSWER: <span id="enhanceTXT2">SteelCentral&#8482; Packet Analyzer PE</span></h5>
+
+          <a class="pull-right" href="http://www.riverbed.com/go/SteelCentral_PacketAnalyzer.html"><img style="margin-left: 8px; border: 1px solid #ccc;" src="/assets/theme-2015/images/analyzer.png" width=100 height=55></a>
+          <ul class="enhLi" style="padding: 0;list-style-type: none;">
+              <li>• Visually rich, powerful LAN analyzer</li>
+              <li>• Quickly access very large pcap files</li>
+              <li>• Professional, customizable reports</li>
+              <li>• Advanced triggers and alerts</li>
+          </ul>
+
+
+          <a style="margin-bottom: 7px;" href="https://www.riverbed.com/products/steelcentral/steelcentral-packet-analyzer-personal-edition.html" id="sponsorButton" class="btn btn-default btn-sm element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s ">Learn More</a></p>
+          <a style="margin-bottom: 7px;" href="http://www.cacetech.com/products/catalog/product_info.php?products_id=57" id="sponsorButton" class="btn btn-default btn-sm element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s ">Buy Now</a></p>
+
+
+
+
+
+          </div>
+      </div>
+
+      <div class="row" style="margin-top: 15px;">
+      <div class="col-md-12">
+      <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+
+              <h3><i>No, really, I have a LOT of traffic…</i></h3>
+              <h5>ANSWER: <span id="enhanceTXT2">SteelCentral&#8482; AppResponse 11</span></h5>
+
+          <ul class="enhLi" style="padding: 0;list-style-type: none; margin-top: 4px;">
+              <li>• Full stack analysis – from packets to pages</li>
+              <li>• Rich performance metrics & pre-defined insights for fast problem identification/resolution</li>
+              <li>• Modular, flexible solution for deeply-analyzing network & application performance</li>
+          </ul>
+          <a href="https://www.riverbed.com/products/steelcentral/steelcentral-appresponse-11.html" id="sponsorButton" class="btn btn-default btn-sm element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s ">Learn More</a>
+          </div>
+
+          </div>
+
+
+        </div>
+</div>
+
+
+  </div>
+</div>
+
+
+  </div>
+
+</div>
+
+    </div>
+</section>
+
+
+  </div>
+
+<footer>
+  <span id="tm-notice">
+    Wireshark and the "fin" logo are registered trademarks of the Wireshark Foundation
+  </span>
+  <span class="pull-right">
+    <a onclick="scrollToTop();return false;" href="#"><i class="icon-arrow-up"></i></a>
+    <a href="#">Back to top</a>
+  </span>
+  <!-- powered by <a href="http://mynt.mirroredwhite.com/">mynt</a> and Bootstrap -->
+</footer>
+
+</div> 
+
+
+<!-- Google Analytics -->
+<script type="text/javascript">
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-605389-2']);
+_gaq.push(['_trackPageview']);
+
+$(window).load(function() {
+  var ga_src = 'https://ssl.google-analytics.com/ga.js';
+  $.ajax({ cache: true, dataType: "script", url: ga_src });
+});
+</script>
+<!-- / Google Analytics -->
+
+
+
+<script src="/assets/theme-2015/js/packages.min.js"></script>
+<script src="/assets/theme-2015/js/theme.min.js"></script>
+<script src="/assets/theme-2015/js/switcher.min.js"></script>
+
+</body>
+</html>

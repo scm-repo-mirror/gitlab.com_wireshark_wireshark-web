@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+
+
+  <script>if(!OPNET_ARXS){var OPNET_ARXS={startJS:Number(new Date()),clientId:'692BC78ED005E7BB',appId:156190,collector:'eue.collect-opnet.com',sv:'0301',DNT:true};(function(){var w=window,l=w.addEventListener,m=w.attachEvent,d=document,s='script',t='load',o=OPNET_ARXS,p=('onpagehide'in w),e=p?'pageshow':t,j=d.createElement(s),x=d.getElementsByTagName(s)[0],h=function(y){o.ldJS=new Date();o.per=y?y.persisted:null;},i=function(){o.ld=1;};o.cookie=d.cookie;d.cookie='_op_aixPageId=0; path=/; expires='+(new Date(0)).toGMTString();o.cookieAfterDelete=d.cookie;j.async=1;j.src='/assets/js/opnet_browsermetrix.c.js';x.parentNode.insertBefore(j,x);if(l){l(e,h,false);if(p){l(t,i,false);}}else if(m){m('on'+e,h);if(p){m('on'+t,i);}}})();}
+  </script>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Wireshark · Wireshark 0.99.7 Release Notes</title>
+
+
+  <link rel="dns-prefetch" href="//themes.googleusercontent.com" />
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="/assets/images/favicon.ico" type="image/x-icon">
+
+  <link href='//fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>
+  <link href='//fonts.googleapis.com/css?family=Open+Sans+Condensed:300,700' rel='stylesheet' type='text/css'>
+
+  
+  <link href="/assets/css/wireshark.min.css" rel="stylesheet" media="screen">
+
+  <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+  <script src="/assets/bootstrap/js/bootstrap.min.js"></script>
+  <!--[if lte IE 8]>
+  <link href="/assets/css/we-could-have-cured-poverty-but-instead-have-to-make-our-sites-ie-compatible.css" rel="stylesheet" media="screen">
+  <script src="/assets/js/html5shiv.js"></script>
+  <script src="/assets/js/respond.min.js"></script>
+  <![endif]-->
+
+
+</head>
+
+<body>
+
+<div class="navbar navbar-inverse navbar-static-top">
+  <div class="container">
+    <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-responsive-collapse">
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+      <span class="icon-bar"></span>
+    </button>
+
+    <a class="navbar-brand" href="/"></a>
+
+    <div class="nav-collapse collapse navbar-responsive-collapse">
+      <ul class="nav navbar-nav">
+
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Get Acquainted <b class="caret"></b></a>
+
+        <ul class="dropdown-menu">
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/download.html">Download</a></li>
+          <li><a href="https://blog.wireshark.org/">Blog</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Get Help <b class="caret"></b></a>
+        <ul class="dropdown-menu">
+           <li><a href="https://ask.wireshark.org/">Ask a Question</a></li>
+           <li><a href="/faq.html">FAQs</a></li>
+           <li><a href="/docs/">Documentation</a></li>
+           <li><a href="/lists/">Mailing Lists</a></li>
+           <li><a href="/tools/">Online Tools</a></li>
+           <li><a href="https://wiki.wireshark.org/">Wiki</a></li>
+           <li><a href="https://bugs.wireshark.org/">Bug Tracker</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Develop <b class="caret"></b></a>
+        <ul class="dropdown-menu">
+          <li><a href="/develop.html">Get Involved</a></li>
+          <li><a href="/docs/wsdg_html_chunked">Developer's Guide</a></li>
+          <li><a href="https://code.wireshark.org/review/gitweb?p=wireshark.git;a=tree">Browse the Code</a></li>
+          <li><a href="/download/automated">Latest Builds</a></li>
+        </ul>
+      </li>
+
+      </ul>
+
+      <ul class="nav navbar-nav pull-right">
+        <li><a href="http://sharkfest.wireshark.org/">Sharkfest ‘15</a></li>
+        <li><a href="http://www.riverbed.com/">Our Sponsor</a></li>
+        <li><a href="https://www.winpcap.org/">WinPcap</a></li>
+      </ul>
+
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="row" id="header">
+  <div class="col col-lg-8" id="slogan">
+
+
+
+  </div>
+
+  <div class="col col-lg-4">
+    <form class="navbar-search pull-right" action="https://www.google.com/cse" id="cse-search-box">
+      <input type="text" class="search-query" name="q">
+<!--            <input type="submit" class="button submit likeimage" name="sa" value="Search" /> -->
+      <input type="hidden" name="cx" value="partner-pub-8797272874272241:rr0bun-xdwz" />
+      <input type="hidden" name="ie" value="UTF-8" />
+    </form>
+
+  </div>
+  </div>
+
+  <div id="content">
+      
+
+<div class="row">
+  <div class="col col-lg-8">
+
+<div class="article" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="id720650"></a>Wireshark 0.99.7 Release Notes</h2></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#id720685">Bug Fixes</a></span></dt><dt><span class="section"><a href="#id721215">New and Updated Features</a></span></dt><dt><span class="section"><a href="#id721326">New Protocol Support</a></span></dt><dt><span class="section"><a href="#id721340">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#id721349">New and Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#id721380">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
+      Wireshark is the world's most popular network protocol analyzer.  It
+      is used for troubleshooting, analysis, development, and education.
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="WhatsNew"></a>What's New</h2></div></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id720685"></a>Bug Fixes</h3></div></div></div><p>
+
+      The following vulnerabilities have been fixed.  See the
+      <a href="http://www.wireshark.org/security/wnpa-sec-2007-02.html">security advisory</a> for details and a workaround.
+
+      </p><div class="itemizedlist"><ul type="disc"><li><p>
+            Wireshark could crash when reading an MP3 file.
+
+          </p><p>Versions affected: 0.99.6</p><p>
+
+          </p></li><li><p>
+	    Beyond Security discovered that Wireshark could loop
+	    excessively while reading a malformed DNP3 packet.
+
+          </p><p>Versions affected: 0.10.12 to 0.99.6</p><p>
+
+          </p></li><li><p>
+            Stefan Esser discovered a buffer overflow in the SSL dissector.
+
+          </p><p>Versions affected: 0.99.0 to 0.99.6</p><p>
+
+          </p></li><li><p>
+            The ANSI MAP dissector could be susceptible to a buffer overflow on some platforms.
+
+          </p><p>Versions affected: 0.99.5 to 0.99.6</p><p>
+
+          </p></li><li><p>
+            The Firebird/Interbase dissector could go into an infinite loop or crash.
+
+          </p><p>Versions affected: 0.99.6</p><p>
+
+          </p></li><li><p>
+            The NCP dissector could cause a crash.
+
+          </p><p>Versions affected: 0.99.6</p><p>
+
+          </p></li><li><p>
+            The HTTP dissector could crash on some systems while decoding
+            chunked messages.
+
+          </p><p>Versions affected: 0.10.14 to 0.99.6</p><p>
+
+          </p></li><li><p>
+            The MEGACO dissector could enter a large loop and consume
+            system resources.
+
+          </p><p>Versions affected: 0.9.14 to 0.99.6</p><p>
+
+          </p></li><li><p>
+            The DCP ETSI dissector could enter a large loop and consume
+            system resources.
+
+          </p><p>Versions affected: 0.99.6</p><p>
+
+          </p></li><li><p>
+            Fabiodds discovered a buffer overflow in the iSeries (OS/400) Communication trace file parser.
+
+          </p><p>Versions affected: 0.99.0 to 0.99.6</p><p>
+
+          </p></li><li><p>
+            The PPP dissector could overflow a buffer.
+
+          </p><p>Versions affected: 0.99.6</p><p>
+
+          </p></li><li><p>
+            The Bluetooth SDP dissector could go into an infinite loop.
+
+          </p><p>Versions affected: 0.99.2 to 0.99.6</p><p>
+
+          </p></li><li><p>
+            A malformed RPC Portmap packet could cause a crash.
+
+          </p><p>Versions affected: 0.8.16 to 0.99.6</p><p>
+
+          </p></li><li><p>
+            The IPv6 dissector could loop excessively.
+
+          </p><p>Versions affected: 0.99.6</p><p>
+
+          </p></li><li><p>
+            The USB dissector could loop excessively or crash.
+
+          </p><p>Versions affected: 0.99.6</p><p>
+
+          </p></li><li><p>
+            The SMB dissector could crash.
+
+          </p><p>Versions affected: 0.99.6</p><p>
+
+          </p></li><li><p>
+            The RPL dissector could go into an infinite loop.
+
+          </p><p>Versions affected: 0.9.8 to 0.99.6</p><p>
+
+          </p></li><li><p>
+            The WiMAX dissector could crash due to unaligned access on some
+            platforms.
+
+          </p><p>Versions affected: 0.99.6</p><p>
+
+          </p></li><li><p>
+            The CIP dissector could attempt to allocate a huge amount of memory and crash.
+
+          </p><p>Versions affected: 0.9.14 to 0.99.6</p><p>
+
+          </p></li></ul></div><p>
+
+    </p><p>
+
+    The following bugs have been fixed:
+
+      </p><div class="itemizedlist"><ul type="disc"><li><p>
+            Handling of non-ASCII file names and paths has been improved.
+        </p></li><li><p>
+            Wireshark could crash while editing a coloring rule or a UAT
+            table.
+        </p></li><li><p>
+            The display filter code could crash while bitwise ANDing an IPv4 address.
+        </p></li></ul></div><p>
+
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721215"></a>New and Updated Features</h3></div></div></div><p>
+      The following features are new (or have been significantly updated)
+      since the last release:
+
+      </p><div class="itemizedlist"><ul type="disc"><li><p>
+            Most of the capture code has been moved out of the GUI, which
+            means that Wireshark no longer needs to be run as root.
+          </p></li><li><p>
+            Many display filter names have been cleaned up.  If your favorite display filter just went missing, please consult the <a href="http://www.wireshark.org/docs/dfref/">display filter reference</a> to find out where it ended up.
+          </p></li><li><p>
+            You can now filter directly on SNMP OIDs.
+          </p></li><li><p>
+            IO graphs have more display options, and you can now export graphs.
+          </p></li><li><p>
+            You can now follow UDP streams in addition to TCP and SSL streams.
+          </p></li><li><p>
+            You can now disable coloring rules without deleting them.
+          </p></li><li><p>
+            Main window toolbar buttons are now available even when the window is small.
+          </p></li><li><p>
+            The version of WinPcap that ships with the Windows installers has been updated to 4.0.2.
+          </p></li><li><p>
+            The Windows installers now include a "services" file, which maps port numbers to names.
+          </p></li><li><p>
+            The Windows installer now enables npf.sys by default under Vista.
+            Wireshark will print a warning at startup if npf.sys isn't loaded
+            under Vista.
+          </p></li><li><p>
+            Optimizations have been applied in some places to make Wireshark start up and run faster.
+          </p></li></ul></div><p>
+
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721326"></a>New Protocol Support</h3></div></div></div><p>
+
+ANSI TCAP,
+application/xcap-error (MIME type),
+CFM,
+DPNSS,
+EtherCAT,
+ETSI e2/e4,
+H.282,
+H.460,
+H.501,
+IEEE 802.1ad and 802.1ah,
+IMF (RFC 2822),
+RSL,
+SABP,
+T.125,
+TNEF,
+TPNCP,
+UNISTIM,
+Wake on LAN,
+WiMAX ASN Control Plane,
+X.224,
+
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721340"></a>Updated Protocol Support</h3></div></div></div><p>
+
+3Com XNS,
+3G A11,
+ACN,
+ACP123,
+ACSE,
+AIM,
+ANSI IS-637-A,
+ANSI MAP,
+Armagetronad,
+BACapp,
+BACnet,
+BER,
+BFD,
+BGP,
+Bluetooth,
+CAMEL,
+CDT,
+CFM,
+CIP,
+Cisco ERSPAN,
+CLNP,
+CMIP,
+CMS,
+COPS,
+CTDB,
+DCCP,
+DCERPC ATSVC,
+DCERPC PNIO,
+DCERPC SAMR,
+DCERPC,
+DCOM CBA-ACCO,
+DCP ETSI,
+DEC DNA,
+DFS,
+DHCP/BOOTP,
+DHCPv6,
+DIAMETER,
+DISP,
+DMP,
+DNP,
+DNS,
+DOP,
+DTLS,
+DUA,
+eDonkey,
+ELSM,
+ESL,
+Ethernet,
+FC ELS,
+FC,
+FCOE,
+FTAM,
+FTP,
+GDSDB,
+GIOP,
+GPRS-LLC,
+GSM A,
+GSM MAP,
+GTP,
+HSRP,
+HTTP,
+IAX2,
+ICMPv6,
+IEEE 802.11,
+INAP,
+IP,
+IPMI,
+IPv6,
+ISAKMP,
+ISIS,
+iSNS,
+ISUP,
+IUUP,
+JXTA,
+K12,
+Kerberos,
+L2TP,
+LAPD,
+LDAP,
+LINX,
+LPD,
+LWAPP,
+MEGACO,
+MIKEY,
+MIME Multipart,
+MMS,
+MP2T,
+MPEG PES,
+MPEG,
+MTP2,
+MySQL,
+NBAP,
+NetFlow,
+nettl,
+NFS,
+NSIP,
+OSPF,
+P_MUL,
+PANA,
+PER,
+PKCS#12,
+PMIPv6,
+PN-PTCP,
+PN-RT,
+PPI,
+PPPoE,
+PRES,
+PROFINET,
+PTP,
+Q.932 ROS,
+Q.932,
+QSIG,
+Radiotap,
+RADIUS,
+RANAP,
+RNSAP,
+ROS,
+RTCP,
+RTP,
+RTSE,
+RTSP,
+SCCP,
+SCTP,
+SDP,
+SIGCOMP,
+SIP,
+Slow Protocols,
+SMB,
+SMPP,
+SMTP,
+SNDCP,
+SNMP,
+SRP,
+SSL,
+STANAG 4406,
+STUN2,
+TCAP,
+TCP,
+text/media,
+TIPC,
+ULP,
+UMA,
+UMTS FP,
+V5UA,
+VNC,
+WiMAX M2M,
+WiMAX,
+WLCCP,
+X.411,
+X.420,
+X.509 SAT,
+XML,
+
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721349"></a>New and Updated Capture File Support</h3></div></div></div><p>
+
+Catapult DCT 2000, Endace ERF, Juniper NetScreen snoop, Visual Networks, Windows Sniffer (NetXRay)
+
+    </p></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="GettingWireshark"></a>Getting Wireshark</h2></div></div></div><p>
+      Wireshark source code and installation packages are available from
+      the <a href="http://www.wireshark.org/download.html">download
+      page</a> on the main web site.
+    </p><div class="section" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id721380"></a>Vendor-supplied Packages</h3></div></div></div><p>
+	Most Linux and Unix vendors supply their own Wireshark packages.
+	You can usually install or upgrade Wireshark using the package management
+	system specific to that platform.  A list of third-party packages
+	can be found on the
+	<a href="http://www.wireshark.org/download.html#otherplat">download page</a> on the Wireshark web site.
+      </p></div></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="FileLocations"></a>File Locations</h2></div></div></div><p>
+      Wireshark and TShark look in several different locations for
+      preference files, plugins, SNMP MIBS, and RADIUS dictionaries.
+      These locations vary from platform to platform.  You can use
+      About-&gt;Folders to find the default locations on your system.
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="KnownProblems"></a>Known Problems</h2></div></div></div><p>
+      Saving to the currently-open file doesn't work under Windows.
+      (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2080">Bug
+      2080</a>)
+    </p><p>
+      The <span class="guibutton">Filter</span> button is nonfunctional in the
+      file dialogs under Windows.
+      (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=942">Bug
+      942</a>)
+    </p><p>
+      GTK+ 2.x <a href="http://bugzilla.gnome.org/show_bug.cgi?id=438652">renders
+      white text on 8-bit displays under Windows</a>. You can work around
+      this by installing the GTK+ 1.2 version of Wireshark or by increasing
+      your display depth to 15 bits or more.
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="GettingHelp"></a>Getting Help</h2></div></div></div><p>
+    Community support is available on the wireshark-users mailing list.
+    Subscription information and archives for all of Wireshark's mailing
+    lists can be found on <a href="http://www.wireshark.org/lists/">the
+    web site</a>.
+    </p><p>
+    Commercial support, training, and development services are available
+    from <a href="http://www.cacetech.com/">CACE Technologies</a>.
+    </p></div><div class="section" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="FAQ"></a>Frequently Asked Questions</h2></div></div></div><p>
+    A complete FAQ is available on the
+    <a href="http://www.wireshark.org/faq.html">Wireshark web site</a>.
+    </p></div></div>
+
+  </div>
+
+  <div class="col col-lg-4">
+
+    
+<div class="ws-well">
+  <div class="ws-well-heading ws-well-heading-enhancement">Enhance Wireshark</div>
+  <div class="ws-well-content">
+
+    <p><small>
+    <a href="http://www.riverbed.com/products-solutions/products/network-performance-management/">Riverbed</a> is Wireshark's primary
+    sponsor and provides our funding.
+    <a href="http://www.riverbed.com/products-solutions/products/network-performance-management/">They also make great products.</a>
+    </small></p>
+
+
+
+    <div class="record">
+      <h1><a href="http://www.riverbed.com/products-solutions/products/performance-management/wireshark-enhancement-products/Personal-Desktop-Network-Analyzer.html" title="Riverbed SteelCentral Packet Analyzer Personal Edition product page">Packet Analysis Made Easy</a></h1>
+
+      <ul class="item-list">
+        <a class="pull-right" href="http://www.riverbed.com/products-solutions/products/performance-management/wireshark-enhancement-products/Personal-Desktop-Network-Analyzer.html"><img style="margin-left: 8px; border: 1px solid #ccc;" src="/assets/images/CACE_PILOT_screens.gif" alt="SteelCentral Packet Analyzer Personal Edition graphs" width=80 height=72></a>
+        <li>Visually rich, powerful LAN analyzer</li>
+        <li>Quickly access very large pcap files</li>
+        <li>Professional, customizable reports</li>
+        <li>Advanced triggers and alerts</li>
+        <li>Fully integrated with Wireshark</li>
+      </ul>
+
+      <p><a class="btn btn-mini btn-enhancement" type="button" href="http://www.riverbed.com/contact/Try-Evaluate-Cascade-Pilot-Personal-Edition-10-day-trial-offer.html?CID=70140000000UWCh&LSD=Cascade_Pilot_PE_10_day_trial_wireshark_0208">Try Packet Analyzer PE FREE for 10 days <span class="link-arrow"></span></a></p>
+      <p><a class="btn btn-mini btn-enhancement" type="button" href="https://www.cacetech.com/products/catalog/product_info.php?products_id=57">Buy Now <span class="link-arrow"></span></a></p>
+
+    </div>
+
+
+
+  </div>
+</div>
+
+
+  </div>
+
+</div>
+
+
+  </div>
+
+<footer>
+  <span id="tm-notice">
+    Wireshark and the "fin" logo are registered trademarks of the Wireshark Foundation
+  </span>
+  <span class="pull-right">
+    <a onclick="scrollToTop();return false;" href="#"><i class="icon-arrow-up"></i></a>
+    <a href="#">Back to top</a>
+  </span>
+  <!-- powered by <a href="http://mynt.mirroredwhite.com/">mynt</a> and Bootstrap -->
+</footer>
+
+</div> 
+
+
+<!-- Google Analytics -->
+<script type="text/javascript">
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-605389-2']);
+_gaq.push(['_trackPageview']);
+
+$(window).load(function() {
+  var ga_src = 'https://ssl.google-analytics.com/ga.js';
+  $.ajax({ cache: true, dataType: "script", url: ga_src });
+});
+</script>
+<!-- / Google Analytics -->
+
+<script>
+  (function() {
+    var cx = 'partner-pub-8797272874272241:rr0bun-xdwz';
+    var gcse = document.createElement('script');
+    gcse.type = 'text/javascript';
+    gcse.async = true;
+    gcse.src = 'https://cse.google.com/cse.js?cx=' + cx;
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(gcse, s);
+  })();
+</script>
+<gcse:search></gcse:search>
+
+</body>
+</html>

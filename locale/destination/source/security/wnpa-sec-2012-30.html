@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+
+
+  <script>if(!OPNET_ARXS){var OPNET_ARXS={startJS:Number(new Date()),clientId:'692BC78ED005E7BB',appId:156190,collector:'eue.collect-opnet.com',sv:'0301',DNT:true};(function(){var w=window,l=w.addEventListener,m=w.attachEvent,d=document,s='script',t='load',o=OPNET_ARXS,p=('onpagehide'in w),e=p?'pageshow':t,j=d.createElement(s),x=d.getElementsByTagName(s)[0],h=function(y){o.ldJS=new Date();o.per=y?y.persisted:null;},i=function(){o.ld=1;};o.cookie=d.cookie;d.cookie='_op_aixPageId=0; path=/; expires='+(new Date(0)).toGMTString();o.cookieAfterDelete=d.cookie;j.async=1;j.src='/assets/js/opnet_browsermetrix.c.js';x.parentNode.insertBefore(j,x);if(l){l(e,h,false);if(p){l(t,i,false);}}else if(m){m('on'+e,h);if(p){m('on'+t,i);}}})();}
+  </script>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Wireshark · wnpa-sec-2012-30 &#183; Wireshark pcap-ng host name disclosure</title>
+
+  <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="//ajax.googleapis.com" />
+  <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+  <link rel="dns-prefetch" href="//ssl.google-analytics.com" />
+  <link rel="dns-prefetch" href="//eue.collect-opnet.com" />
+
+  <link rel="shortcut icon" href="/assets/images/favicon.ico" type="image/x-icon">
+
+  <meta content="width=device-width, initial-scale=1.0" name=viewport>
+  <meta content=yes name=apple-mobile-web-app-capable>
+  <link rel=stylesheet href="/assets/theme-2015/css/switcher.min.css" media=screen>
+  <link href='//fonts.googleapis.com/css?family=Source+Sans+Pro:200,300,400,600,700,900,300italic,400italic,600italic' rel=stylesheet type='text/css'>
+  
+  <link href='//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css' rel=stylesheet type='text/css'>
+
+  <link rel=stylesheet href="/assets/theme-2015/css/bootstrap.min.css">
+  <link rel=stylesheet href="/assets/theme-2015/css/theme.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/color-defaults.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-white.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/custom.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-blue.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-gray.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-black.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-white-black.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-white-green.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/swatch-white-red.min.css" media=screen>
+  <link rel=stylesheet href="/assets/theme-2015/css/fonts.min.css" media=screen>
+  <style>body{background-color:#252b28}</style>
+
+  <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+
+
+</head>
+
+<body class="normal-header">
+
+        <div id="masthead" class="navbar navbar-static-top swatch-white navbar-sticky" role="banner">
+            <div class="container">
+                <div class="navbar-header" id="wsLogo">
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target=".main-navbar">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a href="/" class="navbar-brand">
+                        <img src="/assets/theme-2015/images/wireshark_logo.png"
+                             srcset="/assets/theme-2015/images/wireshark_logo@2x.png 2x"
+                             alt="">
+                    </a>
+                </div>
+                <nav class="collapse navbar-collapse main-navbar" role="navigation">
+                    <ul class="nav navbar-nav navbar-right">
+                        <li class="dropdown">
+                            <a style="text-transform: uppercase; font-weight: 700" href="/news/">News</a>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Get Acquainted <span style="font-size: 10px;">&#x25BC</span></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="/#aboutWS">About</a></li>
+                                
+                                <li><a href="/#download">Download</a></li>
+                                
+                                <li><a href="https://blog.wireshark.org/">Blog</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Get Help <span style="font-size: 10px;">&#x25BC</span></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="https://ask.wireshark.org/">Ask a Question</a>
+                                </li>
+                                <li><a href="/faq.html">FAQs</a>
+                                </li>
+                                <li><a href="/docs/">Documentation</a>
+                                </li>
+                                <li><a href="/lists/">Mailing Lists</a>
+                                </li>
+                                <li><a href="/tools/">Online Tools</a>
+                                </li>
+                                <li><a href="https://wiki.wireshark.org/">Wiki</a>
+                                </li>
+                                <li><a href="https://bugs.wireshark.org/">Bug Tracker</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Develop <span style="font-size: 10px;"> &#x25BC</span></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="/develop.html">Get Involved</a>
+                                </li>
+                                <li><a href="https://www.wireshark.org/docs/wsdg_html_chunked/">Developer's Guide</a>
+                                </li>
+                                <li><a href="https://code.wireshark.org/review/gitweb?p=wireshark.git;a=tree">Browse the Code</a>
+                                </li>
+                                <li><a href="https://www.wireshark.org/download/automated">Latest Builds</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+
+                            <a href="http://www.riverbed.com/">Our Sponsor</a>
+                        </li>
+                        
+                        <li class="dropdown">
+                            <a style="color: #288FEC; font-weight: 700" href="/about-sharkfest.html">SharkFest</a>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div id="content">
+
+  <div id="content">
+      
+
+<section id="advisory_background" class="section swatch-white">
+<div class="container">
+
+<div class="row">
+  <div class="col col-md-8">
+    <div class="ws-well">
+      <div class="ws-well-heading">wnpa-sec-2012-30 &#183; Wireshark pcap-ng host name disclosure</div>
+
+<h1>Summary</h1>
+
+
+    <p>
+    <strong>Name:</strong> Wireshark pcap-ng host name disclosure
+    </p>
+
+    <p>
+    <strong>Docid:</strong> wnpa-sec-2012-30
+    </p>
+
+    <p>
+    <strong>Date:</strong> November 28, 2012
+    </p>
+
+    <p>
+    <strong>Affected versions:</strong>
+    
+      1.8.0 to 1.8.3
+    
+    </p>
+
+    <p>
+    <strong>Fixed versions:</strong> 1.8.4
+    </p>
+
+
+
+    
+
+    
+    <p>
+    <strong>References:</strong> <!--<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-X">CVE-2012-X</a>-->
+      
+      
+    </p>
+    
+
+<h1>Details</h1>
+
+<h2>Description</h2>
+
+<p>
+Wireshark could leak potentially sensitive host name resolution
+information when working with multiple pcap-ng files. Discovered by
+Laura Chappell.
+<!-- Fixed in trunk: r45511, r45674, r46238 -->
+<!-- Fixed in trunk-1.8: r46211, r46241 -->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+Pcap-ng files created with Wireshark could contain sensitive host name
+information.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.8.4 or later.
+</p>
+
+
+  </div>
+  </div>
+
+  <div class="col col-md-4">
+
+    
+<div class="ws-well" id="enhancement">
+  <div class="ws-well-heading ws-well-heading-enhancement">Go Beyond with Riverbed Technology</div>
+  <div class="ws-well-content">
+
+    <p style="line-height: 13px;"><small>
+    <a href="http://www.riverbed.com/products/steelcentral/network-performance-management/network-troubleshooting.html">Riverbed is Wireshark's primary
+    sponsor and provides our funding.
+    They also make great products that fully integrate with Wireshark.</a>
+    </small></p>
+
+
+
+    <div class="record">
+        <div class="row">
+        <div class="col-md-12">
+          <h3><i>I have a lot of traffic...</i></h3>
+
+          <h5>ANSWER: <span id="enhanceTXT2">SteelCentral&#8482; Packet Analyzer PE</span></h5>
+
+          <a class="pull-right" href="http://www.riverbed.com/go/SteelCentral_PacketAnalyzer.html"><img style="margin-left: 8px; border: 1px solid #ccc;" src="/assets/theme-2015/images/analyzer.png" width=100 height=55></a>
+          <ul class="enhLi" style="padding: 0;list-style-type: none;">
+              <li>• Visually rich, powerful LAN analyzer</li>
+              <li>• Quickly access very large pcap files</li>
+              <li>• Professional, customizable reports</li>
+              <li>• Advanced triggers and alerts</li>
+          </ul>
+
+
+          <a style="margin-bottom: 7px;" href="https://www.riverbed.com/products/steelcentral/steelcentral-packet-analyzer-personal-edition.html" id="sponsorButton" class="btn btn-default btn-sm element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s ">Learn More</a></p>
+          <a style="margin-bottom: 7px;" href="http://www.cacetech.com/products/catalog/product_info.php?products_id=57" id="sponsorButton" class="btn btn-default btn-sm element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s ">Buy Now</a></p>
+
+
+
+
+
+          </div>
+      </div>
+
+      <div class="row" style="margin-top: 15px;">
+      <div class="col-md-12">
+      <div class=" element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s">
+
+              <h3><i>No, really, I have a LOT of traffic…</i></h3>
+              <h5>ANSWER: <span id="enhanceTXT2">SteelCentral&#8482; AppResponse 11</span></h5>
+
+          <ul class="enhLi" style="padding: 0;list-style-type: none; margin-top: 4px;">
+              <li>• Full stack analysis – from packets to pages</li>
+              <li>• Rich performance metrics & pre-defined insights for fast problem identification/resolution</li>
+              <li>• Modular, flexible solution for deeply-analyzing network & application performance</li>
+          </ul>
+          <a href="https://www.riverbed.com/products/steelcentral/steelcentral-appresponse-11.html" id="sponsorButton" class="btn btn-default btn-sm element-no-top element-no-bottom" data-os-animation="none" data-os-animation-delay="0s ">Learn More</a>
+          </div>
+
+          </div>
+
+
+        </div>
+</div>
+
+
+  </div>
+</div>
+
+
+  </div>
+
+</div>
+
+    </div>
+</section>
+
+
+  </div>
+
+<footer>
+  <span id="tm-notice">
+    Wireshark and the "fin" logo are registered trademarks of the Wireshark Foundation
+  </span>
+  <span class="pull-right">
+    <a onclick="scrollToTop();return false;" href="#"><i class="icon-arrow-up"></i></a>
+    <a href="#">Back to top</a>
+  </span>
+  <!-- powered by <a href="http://mynt.mirroredwhite.com/">mynt</a> and Bootstrap -->
+</footer>
+
+</div> 
+
+
+<!-- Google Analytics -->
+<script type="text/javascript">
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-605389-2']);
+_gaq.push(['_trackPageview']);
+
+$(window).load(function() {
+  var ga_src = 'https://ssl.google-analytics.com/ga.js';
+  $.ajax({ cache: true, dataType: "script", url: ga_src });
+});
+</script>
+<!-- / Google Analytics -->
+
+
+
+<script src="/assets/theme-2015/js/packages.min.js"></script>
+<script src="/assets/theme-2015/js/theme.min.js"></script>
+<script src="/assets/theme-2015/js/switcher.min.js"></script>
+
+</body>
+</html>
