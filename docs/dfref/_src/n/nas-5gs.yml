@@ -3,300 +3,300 @@ field_count: 146
 protocol_description: Non-Access-Stratum 5GS (NAS)PDU
 protocol_fields:
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Element ID, field_name: nas_5gs.common.elem_id,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Label, field_descr: DNN encoding has more than 100 octets, field_name: nas_5gs.dnn_to_long,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Extended protocol discriminator,
-  field_name: nas_5gs.epd, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.epd, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Label, field_descr: 'Extraneous Data, dissector bug or later version
     spec(report to wireshark.org)', field_name: nas_5gs.extraneous_data, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Label, field_descr: IE not dissected yet, field_name: nas_5gs.ie_not_dis,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Sequence of bytes, field_descr: Message Elements, field_name: nas_5gs.message_elements,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Label, field_descr: 'Missing Mandatory element, rest of dissection
     is suspect', field_name: nas_5gs.missing_mandatory_element, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: 128-5G-EA1, field_name: nas_5gs.mm.128_5g_ea1,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: 128-5G-EA2, field_name: nas_5gs.mm.128_5g_ea2,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: 128-5G-EA3, field_name: nas_5gs.mm.128_5g_ea3,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: 128-EEA1, field_name: nas_5gs.mm.128eea1,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: 128-EEA2, field_name: nas_5gs.mm.128eea2,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: 128-EIA1, field_name: nas_5gs.mm.128eia1,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: 128-EIA2, field_name: nas_5gs.mm.128eia2,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: 128-EIA1, field_name: nas_5gs.mm.5g_128_ia1,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: 128-EIA2, field_name: nas_5gs.mm.5g_128_ia2,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: 128-EIA3, field_name: nas_5gs.mm.5g_128_ia4,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: 5G-EA0, field_name: nas_5gs.mm.5g_ea0, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: 5G-EA4, field_name: nas_5gs.mm.5g_ea4, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: 5G-EA5, field_name: nas_5gs.mm.5g_ea5, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: 5G-EA6, field_name: nas_5gs.mm.5g_ea6, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: 5G-EA7, field_name: nas_5gs.mm.5g_ea7, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: EIA5, field_name: nas_5gs.mm.5g_ia5, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: EIA6, field_name: nas_5gs.mm.5g_ia6, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: EIA7, field_name: nas_5gs.mm.5g_ia7, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: 5GMM cause, field_name: nas_5gs.mm.5gmm_cause,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: 5GS registration type,
-  field_name: nas_5gs.mm.5gs_reg_type, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.mm.5gs_reg_type, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Access type, field_name: nas_5gs.mm.acc_type,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Allowed accesses, field_name: nas_5gs.mm.all_acc_b1b0,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Acknowledgement, field_name: nas_5gs.mm.conf_upd_ind.ack,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Registration, field_name: nas_5gs.mm.conf_upd_ind.red,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Character string, field_descr: DNN, field_name: nas_5gs.mm.dnn,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: EEA0, field_name: nas_5gs.mm.eea0, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: 128-EEA3, field_name: nas_5gs.mm.eea3, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: EEA4, field_name: nas_5gs.mm.eea4, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: EEA5, field_name: nas_5gs.mm.eea5, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: EEA6, field_name: nas_5gs.mm.eea6, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: EEA7, field_name: nas_5gs.mm.eea7, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: EIA0, field_name: nas_5gs.mm.eia0, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: 128-EIA3, field_name: nas_5gs.mm.eia3, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: EIA4, field_name: nas_5gs.mm.eia4, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: EIA5, field_name: nas_5gs.mm.eia5, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: EIA6, field_name: nas_5gs.mm.eia6, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Boolean, field_descr: EIA7, field_name: nas_5gs.mm.eia7, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Element ID, field_name: nas_5gs.mm.elem_id,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Follow-On Request bit (FOR), field_name: nas_5gs.mm.for,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: HashAMF, field_name: nas_5gs.mm.hash_amf,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: EIA0, field_name: nas_5gs.mm.ia0, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Length, field_name: nas_5gs.mm.length,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: Mapped configured SD,
-  field_name: nas_5gs.mm.mapped_conf_ssd, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.mm.mapped_conf_ssd, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Mapped configured SST,
-  field_name: nas_5gs.mm.mapped_conf_sst, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.mm.mapped_conf_sst, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Message type, field_name: nas_5gs.mm.message_type,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 3 bytes', field_descr: Slice differentiator
-    (SD), field_name: nas_5gs.mm.mm_sd, field_versions: 2.6.0 to 2.6.3}
+    (SD), field_name: nas_5gs.mm.mm_sd, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: N1 mode reg, field_name: nas_5gs.mm.n1_mode_reg_b1,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: NAS key set identifier,
-  field_name: nas_5gs.mm.nas_key_set_id, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.mm.nas_key_set_id, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Type of ciphering algorithm,
-  field_name: nas_5gs.mm.nas_sec_algo_enc, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.mm.nas_sec_algo_enc, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Type of integrity protection
-    algorithm, field_name: nas_5gs.mm.nas_sec_algo_ip, field_versions: 2.6.0 to 2.6.3}
+    algorithm, field_name: nas_5gs.mm.nas_sec_algo_ip, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: NonceAMF, field_name: nas_5gs.mm.nonceamf,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Odd/even indication, field_name: nas_5gs.mm.odd_even,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Old PDU session identity,
-  field_name: nas_5gs.mm.old_pdu_ses_id, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.mm.old_pdu_ses_id, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: PDU session identity,
-  field_name: nas_5gs.mm.pdu_ses_id, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.mm.pdu_ses_id, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Sequence of bytes, field_descr: Payload container, field_name: nas_5gs.mm.pld_cont,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: 5GMM cause, field_name: nas_5gs.mm.pld_cont_type,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Registration Area Allocation Indication
-    (RAAI), field_name: nas_5gs.mm.raai_b0, field_versions: 2.6.0 to 2.6.3}
+    (RAAI), field_name: nas_5gs.mm.raai_b0, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Re-registration required, field_name: nas_5gs.mm.re_reg_req,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Request type, field_name: nas_5gs.mm.req_typ,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: S1 mode, field_name: nas_5gs.mm.s1_mode_b0,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: S1 mode reg, field_name: nas_5gs.mm.s1_mode_reg_b0,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Service type, field_name: nas_5gs.mm.serv_type,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Slice/service type (SST),
-  field_name: nas_5gs.mm.sst, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.mm.sst, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Supported accesses, field_name: nas_5gs.mm.sup_acc_b1b0,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Switch off, field_name: nas_5gs.mm.switch_off,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Type of security context flag (TSC), field_name: nas_5gs.mm.tsc,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Type of identity, field_name: nas_5gs.mm.type_id,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Label, field_descr: Unknown Message Type, field_name: nas_5gs.mm.unknown_msg_type,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Label, field_descr: MSG IEs not dissected yet, field_name: nas_5gs.msg_not_dis,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Label, field_descr: Not dissected yet, field_name: nas_5gs.not_diss,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Label, field_descr: num_pkt_flt != 0, field_name: nas_5gs.num_pkt_flt,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Spare, field_name: nas_5gs.pdu_ses_sts_psi_0_b0,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(10), field_name: nas_5gs.pdu_ses_sts_psi_10_b2,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(11), field_name: nas_5gs.pdu_ses_sts_psi_11_b3,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(12), field_name: nas_5gs.pdu_ses_sts_psi_12_b4,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(13), field_name: nas_5gs.pdu_ses_sts_psi_13_b5,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(14), field_name: nas_5gs.pdu_ses_sts_psi_14_b6,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(15), field_name: nas_5gs.pdu_ses_sts_psi_15_b7,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Spare, field_name: nas_5gs.pdu_ses_sts_psi_1_b1,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Spare, field_name: nas_5gs.pdu_ses_sts_psi_2_b2,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(3), field_name: nas_5gs.pdu_ses_sts_psi_3_b3,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(4), field_name: nas_5gs.pdu_ses_sts_psi_4_b4,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(5), field_name: nas_5gs.pdu_ses_sts_psi_5_b5,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(6), field_name: nas_5gs.pdu_ses_sts_psi_6_b6,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(7), field_name: nas_5gs.pdu_ses_sts_psi_7_b7,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(8), field_name: nas_5gs.pdu_ses_sts_psi_8_b0,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(9), field_name: nas_5gs.pdu_ses_sts_psi_9_b1,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: PDU session identity,
-  field_name: nas_5gs.pdu_session_id, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.pdu_session_id, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Procedure transaction
-    identity, field_name: nas_5gs.proc_trans_id, field_versions: 2.6.0 to 2.6.3}
+    identity, field_name: nas_5gs.proc_trans_id, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Security header type,
-  field_name: nas_5gs.security_header_type, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.security_header_type, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: 5GSM cause, field_name: nas_5gs.sm.5gsm_cause,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: DQR, field_name: nas_5gs.sm.dqr, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Element ID, field_name: nas_5gs.sm.elem_id,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Length, field_name: nas_5gs.sm.length,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Message type, field_name: nas_5gs.sm.message_type,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Number of packet filters,
-  field_name: nas_5gs.sm.nof_pkt_filters, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.sm.nof_pkt_filters, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: IPv4 address, field_descr: PDU address information, field_name: nas_5gs.sm.pdu_addr_inf_ipv4,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: IPv6 address, field_descr: PDU address information, field_name: nas_5gs.sm.pdu_addr_inf_ipv6,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: PDU session type, field_name: nas_5gs.sm.pdu_ses_type,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: PDU session type, field_name: nas_5gs.sm.pdu_session_type,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Length, field_name: nas_5gs.sm.pf_len,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Packet filter component
-    type, field_name: nas_5gs.sm.pf_type, field_versions: 2.6.0 to 2.6.3}
+    type, field_name: nas_5gs.sm.pf_type, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Packet filter direction,
-  field_name: nas_5gs.sm.pkt_flt_dir, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.sm.pkt_flt_dir, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Packet filter identifier,
-  field_name: nas_5gs.sm.pkt_flt_id, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.sm.pkt_flt_id, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: QoS rule identifier,
-  field_name: nas_5gs.sm.qos_rule_id, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.sm.qos_rule_id, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Rule operation code,
-  field_name: nas_5gs.sm.rop, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.sm.rop, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Reflective QoS(RqoS), field_name: nas_5gs.sm.rqos,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: SSC mode, field_name: nas_5gs.sm.sc_mode,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Session-AMBR for downlink,
-  field_name: nas_5gs.sm.session_ambr_dl, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.sm.session_ambr_dl, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Session-AMBR for uplink,
-  field_name: nas_5gs.sm.session_ambr_ul, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.sm.session_ambr_ul, field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Unit for Session-AMBR
     for downlink, field_name: nas_5gs.sm.unit_for_session_ambr_dl, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Unit for Session-AMBR
     for uplink, field_name: nas_5gs.sm.unit_for_session_ambr_ul, field_versions: 2.6.0
-    to 2.6.3}
+    to 2.6.4}
 - {field_data_type: Label, field_descr: Unknown Message Type, field_name: nas_5gs.sm.unknown_msg_type,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Spare, field_name: nas_5gs.spare_b1,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Spare, field_name: nas_5gs.spare_b2,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Spare, field_name: nas_5gs.spare_b3,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Spare, field_name: nas_5gs.spare_b4,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Spare, field_name: nas_5gs.spare_b5,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Spare, field_name: nas_5gs.spare_b6,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Spare, field_name: nas_5gs.spare_b7,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Spare Half Octet, field_name: nas_5gs.spare_half_octet,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Spare, field_name: nas_5gs.ul_data_sts_psi_0_b0,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(10), field_name: nas_5gs.ul_data_sts_psi_10_b2,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(11), field_name: nas_5gs.ul_data_sts_psi_11_b3,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(12), field_name: nas_5gs.ul_data_sts_psi_12_b4,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(13), field_name: nas_5gs.ul_data_sts_psi_13_b5,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(14), field_name: nas_5gs.ul_data_sts_psi_14_b6,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(15), field_name: nas_5gs.ul_data_sts_psi_15_b7,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Spare, field_name: nas_5gs.ul_data_sts_psi_1_b1,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: Spare, field_name: nas_5gs.ul_data_sts_psi_2_b2,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(3), field_name: nas_5gs.ul_data_sts_psi_3_b3,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(4), field_name: nas_5gs.ul_data_sts_psi_4_b4,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(5), field_name: nas_5gs.ul_data_sts_psi_5_b5,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(6), field_name: nas_5gs.ul_data_sts_psi_6_b6,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(7), field_name: nas_5gs.ul_data_sts_psi_7_b7,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(8), field_name: nas_5gs.ul_data_sts_psi_8_b0,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Boolean, field_descr: PSI(9), field_name: nas_5gs.ul_data_sts_psi_9_b1,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Label, field_descr: Unknown protocol discriminator, field_name: nas_5gs.unknown_pd,
-  field_versions: 2.6.0 to 2.6.3}
+  field_versions: 2.6.0 to 2.6.4}
 - {field_data_type: Label, field_descr: Value not according to (decoded)specification,
-  field_name: nas_5gs.unknown_value, field_versions: 2.6.0 to 2.6.3}
+  field_name: nas_5gs.unknown_value, field_versions: 2.6.0 to 2.6.4}
 protocol_name: nas-5gs
-protocol_versions: 2.6.0 to 2.6.3
+protocol_versions: 2.6.0 to 2.6.4
