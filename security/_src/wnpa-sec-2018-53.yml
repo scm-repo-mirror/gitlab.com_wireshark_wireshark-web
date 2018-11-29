@@ -1,0 +1,41 @@
+file_date: November 27, 2018
+fixed_versions: 2.6.5, 2.4.11
+affected_versions: 2.6.0 to 2.6.4, 2.4.0 to 2.4.10
+
+name: LBMPDM dissector crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['15132']
+
+cve_ids: ['2018-19623']
+
+body: |
+    <p>
+    The LBMPDM dissector could crash. Discovered by Kamil Frankowicz.
+    <!--
+      Fixed in master: 5797f60274
+      Fixed in master-2.6: 1ec5a933e1
+      Fixed in master-2.4: 9c8645ec7b
+    -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
