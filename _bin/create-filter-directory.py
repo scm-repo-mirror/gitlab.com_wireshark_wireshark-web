@@ -62,7 +62,7 @@ proto_page_fields = '''\
   }
 '''
 
-# tshark -G ftypes | sort | sed -e "s/^/        '/" -e "s/    /':     '/" -e "s/$/',/"
+# ./run/tshark -G ftypes | sort | sed -e "s/^/    '/" -e $'s/\t/\':\t\'/' -e "s/$/',/"
 data_types = {
     'FT_ABSOLUTE_TIME':	'Date and time',
     'FT_AX25':	'AX.25 address',
