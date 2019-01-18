@@ -161,7 +161,7 @@ var _gaq = _gaq || [];
 _gaq.push(['_setAccount', 'UA-605389-2']);
 _gaq.push(['_trackPageview']);
 
-$(window).load(function() {
+$(window).on('load', function () {
   var ga_src = 'https://ssl.google-analytics.com/ga.js';
   $.ajax({ cache: true, dataType: "script", url: ga_src });
 });
@@ -170,7 +170,7 @@ $(window).load(function() {
 
 {# Initialize search box
 <script>
-$(window).load(function(){
+$(window).on('load', function () {
   $.ajax({ cache: true, dataType: "script",
     url: 'https://www.google.com/cse/brand?form=cse-search-box&amp;lang=en'
   });
