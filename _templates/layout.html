@@ -160,7 +160,7 @@ var _gaq = _gaq || [];
 _gaq.push(['_setAccount', 'UA-605389-2']);
 _gaq.push(['_trackPageview']);
 
-$(window).load(function() {
+$(window).on('load', function () {
   var ga_src = 'https://ssl.google-analytics.com/ga.js';
   $.ajax({ cache: true, dataType: "script", url: ga_src });
 });
