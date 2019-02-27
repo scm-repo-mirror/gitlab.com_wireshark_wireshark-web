@@ -1,0 +1,42 @@
+file_date: February 27, 2019
+fixed_versions: 2.6.7, 2.4.13
+affected_versions: 2.6.0 to 2.6.6, 2.4.0 to 2.4.12
+
+name: RPCAP dissector crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['15536']
+
+#cve_ids: ['2019-xxxx']
+
+body: |
+    <p>
+    The RPCAP dissector could crash.
+    Discovered by the OSS-Fuzz project.
+    <!--
+      Fixed in master: 2f048c932d
+      Fixed in master-2.6: c32d343ff4
+      Fixed in master-2.4: c557bb0910
+    -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
