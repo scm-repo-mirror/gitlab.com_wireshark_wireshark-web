@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>randpktdump - The Wireshark Network Analyzer 2.6.7</title>
+<title>randpktdump - The Wireshark Network Analyzer 3.0.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -17,7 +17,7 @@
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<p><b>randpktdump</b> <span style="white-space: nowrap;">[ <b>--help</b> ]</span> <span style="white-space: nowrap;">[ <b>--version</b> ]</span> <span style="white-space: nowrap;">[ <b>--extcap-interfaces</b> ]</span> <span style="white-space: nowrap;">[ <b>--extcap-dlts</b> ]</span> <span style="white-space: nowrap;">[ <b>--extcap-interface</b>=&lt;interface&gt; ]</span> <span style="white-space: nowrap;">[ <b>--extcap-config</b> ]</span> <span style="white-space: nowrap;">[ <b>--capture</b> ]</span> <span style="white-space: nowrap;">[ <b>--fifo</b>=&lt;path to file or pipe&gt; ]</span> <span style="white-space: nowrap;">[ <b>--maxbytes</b>=&lt;bytes&gt; ]</span> <span style="white-space: nowrap;">[ <b>--random-type</b>=&lt;true|false&gt; ]</span> <span style="white-space: nowrap;">[ <b>--all-random</b>=&lt;true|false&gt; ]</span> <span style="white-space: nowrap;">[ <b>--type</b>=&lt;packet type&gt; ]</span></p>
+<p><b>randpktdump</b> <span style="white-space: nowrap;">[ <b>--help</b> ]</span> <span style="white-space: nowrap;">[ <b>--version</b> ]</span> <span style="white-space: nowrap;">[ <b>--extcap-interfaces</b> ]</span> <span style="white-space: nowrap;">[ <b>--extcap-dlts</b> ]</span> <span style="white-space: nowrap;">[ <b>--extcap-interface</b>=&lt;interface&gt; ]</span> <span style="white-space: nowrap;">[ <b>--extcap-config</b> ]</span> <span style="white-space: nowrap;">[ <b>--capture</b> ]</span> <span style="white-space: nowrap;">[ <b>--fifo</b>=&lt;path to file or pipe&gt; ]</span> <span style="white-space: nowrap;">[ <b>--maxbytes</b>=&lt;bytes&gt; ]</span> <span style="white-space: nowrap;">[ <b>--count</b>=&lt;num&gt; ]</span> <span style="white-space: nowrap;">[ <b>--delay</b>=&lt;ms&gt; ]</span> <span style="white-space: nowrap;">[ <b>--random-type</b>=&lt;true|false&gt; ]</span> <span style="white-space: nowrap;">[ <b>--all-random</b>=&lt;true|false&gt; ]</span> <span style="white-space: nowrap;">[ <b>--type</b>=&lt;packet type&gt; ]</span></p>
 
 <h1 id="DESCRIPTION">DESCRIPTION</h1>
 
@@ -81,6 +81,18 @@
 <p>Set the max number of bytes per packet.</p>
 
 </dd>
+<dt id="count-num">--count=&lt;num&gt;</dt>
+<dd>
+
+<p>Number of packets to generate (-1 for infinite).</p>
+
+</dd>
+<dt id="delay-ms">--delay=&lt;ms&gt;</dt>
+<dd>
+
+<p>Wait a number of milliseconds after writing each packet.</p>
+
+</dd>
 <dt id="random-type">--random-type</dt>
 <dd>
 
@@ -132,12 +144,13 @@
   Example output:
     arg {number=0}{call=--maxbytes}{display=Max bytes in a packet}{type=unsigned}{range=1,5000}{default=5000}{tooltip=The max number of bytes in a packet}
     arg {number=1}{call=--count}{display=Number of packets}{type=long}{default=1000}{tooltip=Number of packets to generate (-1 for infinite)}
-    arg {number=2}{call=--random-type}{display=Random type}{type=boolean}{default=false}{tooltip=The packets type is randomly choosen}
-    arg {number=3}{call=--all-random}{display=All random packets}{type=boolean}{default=false}{tooltip=Packet type for each packet is randomly choosen}
-    arg {number=4}{call=--type}{display=Type of packet}{type=selector}{tooltip=Type of packet to generate}
-    value {arg=4}{value=arp}{display=Address Resolution Protocol}
+    arg {number=2}{call=--delay}{display=Packet delay (ms)}{type=long}{default=0}{tooltip=Milliseconds to wait after writing each packet}
+    arg {number=3}{call=--random-type}{display=Random type}{type=boolflag}{default=false}{tooltip=The packets type is randomly chosen}
+    arg {number=4}{call=--all-random}{display=All random packets}{type=boolflag}{default=false}{tooltip=Packet type for each packet is randomly chosen}
+    arg {number=5}{call=--type}{display=Type of packet}{type=selector}{tooltip=Type of packet to generate}
+    value {arg=5}{value=arp}{display=Address Resolution Protocol}
     [...]
-    value {arg=4}{value=usb-linux}{display=Universal Serial Bus with Linux specific header}</code></pre>
+    value {arg=5}{value=usb-linux}{display=Universal Serial Bus with Linux specific header}</code></pre>
 
 <p>To capture:</p>
 

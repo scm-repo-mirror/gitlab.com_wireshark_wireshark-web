@@ -581,7 +581,7 @@
                                                 <a href="{{ versions.download_prefix }}/win32/WiresharkPortable_{{ versions.stable }}.paf.exe">Windows PortableApps&reg; (32-bit)</a>
                                                 <br>
                     <span class="dl_arrow" id="macintel64"></span>
-                                                <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 64.dmg">macOS 10.6 and later Intel 64-bit .dmg</a>
+                                                <a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 64.dmg">macOS 10.12 and later Intel 64-bit .dmg</a>
 
                     <br>
 
@@ -621,6 +621,7 @@
                                 </div>
                             </div>
 
+{#
                             <div class="panel panel-primary panel-ws-download">
                                 <div class="panel-heading">
                                     <a href="#group_899" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Development Release ({{ versions.development }}) • <span class="weak">{{ versions.development_win32inst_date|date('%B %-d, %Y') }}</span></a>
@@ -648,6 +649,7 @@
                                     </div>
                                 </div>
                             </div>
+#}
 
                             <div class="panel panel-primary">
                                 <div class="panel-heading">
@@ -721,7 +723,7 @@
 <script src="/mirrors.js?geo=1"></script>
 <script src="{{ get_asset('/js/fill_dl.js') }}"></script>
 <script>
-$(document).ready(function(){
+document.addEventListener('DOMContentLoaded', function() {
   update_dl_elements(".{{ download_selector }}", "{{ versions.download_prefix }}");
 });
 </script>

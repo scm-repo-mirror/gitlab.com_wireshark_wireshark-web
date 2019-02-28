@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>tshark - The Wireshark Network Analyzer 2.6.7</title>
+<title>tshark - The Wireshark Network Analyzer 3.0.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -17,9 +17,9 @@
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<p><b>tshark</b> <span style="white-space: nowrap;">[ <b>-2</b> ]</span> <span style="white-space: nowrap;">[ <b>-a</b> &lt;capture autostop condition&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-b</b> &lt;capture ring buffer option&gt;] ...</span> <span style="white-space: nowrap;">[ <b>-B</b> &lt;capture buffer size&gt; ] </span> <span style="white-space: nowrap;">[ <b>-c</b> &lt;capture packet count&gt; ]</span> <span style="white-space: nowrap;">[ <b>-C</b> &lt;configuration profile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-d</b> &lt;layer type&gt;==&lt;selector&gt;,&lt;decode-as protocol&gt; ]</span> <span style="white-space: nowrap;">[ <b>-D</b> ]</span> <span style="white-space: nowrap;">[ <b>-e</b> &lt;field&gt; ]</span> <span style="white-space: nowrap;">[ <b>-E</b> &lt;field print option&gt; ]</span> <span style="white-space: nowrap;">[ <b>-f</b> &lt;capture filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-F</b> &lt;file format&gt; ]</span> <span style="white-space: nowrap;">[ <b>-g</b> ]</span> <span style="white-space: nowrap;">[ <b>-h</b> ]</span> <span style="white-space: nowrap;">[ <b>-H</b> &lt;input hosts file&gt; ]</span> <span style="white-space: nowrap;">[ <b>-i</b> &lt;capture interface&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-j</b> &lt;protocol match filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-I</b> ]</span> <span style="white-space: nowrap;">[ <b>-K</b> &lt;keytab&gt; ]</span> <span style="white-space: nowrap;">[ <b>-l</b> ]</span> <span style="white-space: nowrap;">[ <b>-L</b> ]</span> <span style="white-space: nowrap;">[ <b>-n</b> ]</span> <span style="white-space: nowrap;">[ <b>-N</b> &lt;name resolving flags&gt; ]</span> <span style="white-space: nowrap;">[ <b>-o</b> &lt;preference setting&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-O</b> &lt;protocols&gt; ]</span> <span style="white-space: nowrap;">[ <b>-p</b> ]</span> <span style="white-space: nowrap;">[ <b>-P</b> ]</span> <span style="white-space: nowrap;">[ <b>-q</b> ]</span> <span style="white-space: nowrap;">[ <b>-Q</b> ]</span> <span style="white-space: nowrap;">[ <b>-r</b> &lt;infile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-R</b> &lt;Read filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-s</b> &lt;capture snaplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> &lt;separator&gt; ]</span> <span style="white-space: nowrap;">[ <b>-t</b> a|ad|adoy|d|dd|e|r|u|ud|udoy ]</span> <span style="white-space: nowrap;">[ <b>-T</b> ek|fields|json|pdml|ps|psml|tabs|text ]</span> <span style="white-space: nowrap;">[ <b>-u</b> &lt;seconds type&gt;]</span> <span style="white-space: nowrap;">[ <b>-U</b> &lt;tap_name&gt;]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> <span style="white-space: nowrap;">[ <b>-V</b> ]</span> <span style="white-space: nowrap;">[ <b>-w</b> &lt;outfile&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-W</b> &lt;file format option&gt;]</span> <span style="white-space: nowrap;">[ <b>-x</b> ]</span> <span style="white-space: nowrap;">[ <b>-X</b> &lt;eXtension option&gt;]</span> <span style="white-space: nowrap;">[ <b>-y</b> &lt;capture link type&gt; ]</span> <span style="white-space: nowrap;">[ <b>-Y</b> &lt;displaY filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-M</b> &lt;auto session reset&gt; ]</span> <span style="white-space: nowrap;">[ <b>-z</b> &lt;statistics&gt; ]</span> <span style="white-space: nowrap;">[ <b>--capture-comment</b> &lt;comment&gt; ]</span> <span style="white-space: nowrap;">[ <b>--list-time-stamp-types</b> ]</span> <span style="white-space: nowrap;">[ <b>--time-stamp-type</b> &lt;type&gt; ]</span> <span style="white-space: nowrap;">[ <b>--color</b> ]</span> <span style="white-space: nowrap;">[ <b>--no-duplicate-keys</b> ]</span> <span style="white-space: nowrap;">[ <b>--export-objects</b> &lt;protocol&gt;,&lt;destdir&gt; ]</span> <span style="white-space: nowrap;">[ <b>--enable-protocol</b> &lt;proto_name&gt; ]</span> <span style="white-space: nowrap;">[ <b>--disable-protocol</b> &lt;proto_name&gt; ]</span> <span style="white-space: nowrap;">[ <b>--enable-heuristic</b> &lt;short_name&gt; ]</span> <span style="white-space: nowrap;">[ <b>--disable-heuristic</b> &lt;short_name&gt; ]</span> <span style="white-space: nowrap;">[ &lt;filter&gt; ]</span></p>
+<p><b>tshark</b> <span style="white-space: nowrap;">[ <b>-2</b> ]</span> <span style="white-space: nowrap;">[ <b>-a</b> &lt;capture autostop condition&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-b</b> &lt;capture ring buffer option&gt;] ...</span> <span style="white-space: nowrap;">[ <b>-B</b> &lt;capture buffer size&gt; ] </span> <span style="white-space: nowrap;">[ <b>-c</b> &lt;capture packet count&gt; ]</span> <span style="white-space: nowrap;">[ <b>-C</b> &lt;configuration profile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-d</b> &lt;layer type&gt;==&lt;selector&gt;,&lt;decode-as protocol&gt; ]</span> <span style="white-space: nowrap;">[ <b>-D</b> ]</span> <span style="white-space: nowrap;">[ <b>-e</b> &lt;field&gt; ]</span> <span style="white-space: nowrap;">[ <b>-E</b> &lt;field print option&gt; ]</span> <span style="white-space: nowrap;">[ <b>-f</b> &lt;capture filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-F</b> &lt;file format&gt; ]</span> <span style="white-space: nowrap;">[ <b>-g</b> ]</span> <span style="white-space: nowrap;">[ <b>-h</b> ]</span> <span style="white-space: nowrap;">[ <b>-H</b> &lt;input hosts file&gt; ]</span> <span style="white-space: nowrap;">[ <b>-i</b> &lt;capture interface&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-j</b> &lt;protocol match filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-I</b> ]</span> <span style="white-space: nowrap;">[ <b>-K</b> &lt;keytab&gt; ]</span> <span style="white-space: nowrap;">[ <b>-l</b> ]</span> <span style="white-space: nowrap;">[ <b>-L</b> ]</span> <span style="white-space: nowrap;">[ <b>-n</b> ]</span> <span style="white-space: nowrap;">[ <b>-N</b> &lt;name resolving flags&gt; ]</span> <span style="white-space: nowrap;">[ <b>-o</b> &lt;preference setting&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-O</b> &lt;protocols&gt; ]</span> <span style="white-space: nowrap;">[ <b>-p</b> ]</span> <span style="white-space: nowrap;">[ <b>-P</b> ]</span> <span style="white-space: nowrap;">[ <b>-q</b> ]</span> <span style="white-space: nowrap;">[ <b>-Q</b> ]</span> <span style="white-space: nowrap;">[ <b>-r</b> &lt;infile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-R</b> &lt;Read filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-s</b> &lt;capture snaplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> &lt;separator&gt; ]</span> <span style="white-space: nowrap;">[ <b>-t</b> a|ad|adoy|d|dd|e|r|u|ud|udoy ]</span> <span style="white-space: nowrap;">[ <b>-T</b> ek|fields|json|jsonraw|pdml|ps|psml|tabs|text ]</span> <span style="white-space: nowrap;">[ <b>-u</b> &lt;seconds type&gt;]</span> <span style="white-space: nowrap;">[ <b>-U</b> &lt;tap_name&gt;]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> <span style="white-space: nowrap;">[ <b>-V</b> ]</span> <span style="white-space: nowrap;">[ <b>-w</b> &lt;outfile&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-W</b> &lt;file format option&gt;]</span> <span style="white-space: nowrap;">[ <b>-x</b> ]</span> <span style="white-space: nowrap;">[ <b>-X</b> &lt;eXtension option&gt;]</span> <span style="white-space: nowrap;">[ <b>-y</b> &lt;capture link type&gt; ]</span> <span style="white-space: nowrap;">[ <b>-Y</b> &lt;displaY filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-M</b> &lt;auto session reset&gt; ]</span> <span style="white-space: nowrap;">[ <b>-z</b> &lt;statistics&gt; ]</span> <span style="white-space: nowrap;">[ <b>--capture-comment</b> &lt;comment&gt; ]</span> <span style="white-space: nowrap;">[ <b>--list-time-stamp-types</b> ]</span> <span style="white-space: nowrap;">[ <b>--time-stamp-type</b> &lt;type&gt; ]</span> <span style="white-space: nowrap;">[ <b>--color</b> ]</span> <span style="white-space: nowrap;">[ <b>--no-duplicate-keys</b> ]</span> <span style="white-space: nowrap;">[ <b>--export-objects</b> &lt;protocol&gt;,&lt;destdir&gt; ]</span> <span style="white-space: nowrap;">[ <b>--enable-protocol</b> &lt;proto_name&gt; ]</span> <span style="white-space: nowrap;">[ <b>--disable-protocol</b> &lt;proto_name&gt; ]</span> <span style="white-space: nowrap;">[ <b>--enable-heuristic</b> &lt;short_name&gt; ]</span> <span style="white-space: nowrap;">[ <b>--disable-heuristic</b> &lt;short_name&gt; ]</span> <span style="white-space: nowrap;">[ &lt;filter&gt; ]</span></p>
 
-<p><b>tshark</b> <b>-G</b> [ &lt;report type&gt; ]</p>
+<p><b>tshark</b> <b>-G</b> [ &lt;report type&gt; ] [ --elastic-mapping-filter &lt;protocols&gt; ]</p>
 
 <h1 id="DESCRIPTION">DESCRIPTION</h1>
 
@@ -70,11 +70,13 @@
 
 <p>Specify a criterion that specifies when <b>TShark</b> is to stop writing to a capture file. The criterion is of the form <i>test</i><b>:</b><i>value</i>, where <i>test</i> is one of:</p>
 
-<p><b>duration</b>:<i>value</i> Stop writing to a capture file after <i>value</i> seconds have elapsed.</p>
+<p><b>duration</b>:<i>value</i> Stop writing to a capture file after <i>value</i> seconds have elapsed. Floating point values (e.g. 0.5) are allowed.</p>
+
+<p><b>files</b>:<i>value</i> Stop writing to capture files after <i>value</i> number of files were written.</p>
 
 <p><b>filesize</b>:<i>value</i> Stop writing to a capture file after it reaches a size of <i>value</i> kB. If this option is used together with the -b option, <b>TShark</b> will stop writing to the current capture file and switch to the next one if filesize is reached. When reading a capture file, <b>TShark</b> will stop reading the file after the number of bytes read exceeds this number (the complete packet will be read, so more bytes than this number may be read). Note that the filesize is limited to a maximum value of 2 GiB.</p>
 
-<p><b>files</b>:<i>value</i> Stop writing to capture files after <i>value</i> number of files were written.</p>
+<p><b>packets</b>:<i>value</i> switch to the next file after it contains <i>value</i> packets. Same as <b>-c</b>&lt;capture packet count&gt;.</p>
 
 </dd>
 <dt id="b-capture-ring-buffer-option">-b &lt;capture ring buffer option&gt;</dt>
@@ -88,15 +90,17 @@
 
 <p>The criterion is of the form <i>key</i><b>:</b><i>value</i>, where <i>key</i> is one of:</p>
 
-<p><b>duration</b>:<i>value</i> switch to the next file after <i>value</i> seconds have elapsed, even if the current file is not completely filled up.</p>
-
-<p><b>interval</b>:<i>value</i> switch to the next file when the time is an exact multiple of <i>value</i> seconds</p>
-
-<p><b>filesize</b>:<i>value</i> switch to the next file after it reaches a size of <i>value</i> kB. Note that the filesize is limited to a maximum value of 2 GiB.</p>
+<p><b>duration</b>:<i>value</i> switch to the next file after <i>value</i> seconds have elapsed, even if the current file is not completely filled up. Floating point values (e.g. 0.5) are allowed.</p>
 
 <p><b>files</b>:<i>value</i> begin again with the first file after <i>value</i> number of files were written (form a ring buffer). This value must be less than 100000. Caution should be used when using large numbers of files: some filesystems do not handle many files in a single directory well. The <b>files</b> criterion requires either <b>duration</b>, <b>interval</b> or <b>filesize</b> to be specified to control when to go to the next file. It should be noted that each <b>-b</b> parameter takes exactly one criterion; to specify two criterion, each must be preceded by the <b>-b</b> option.</p>
 
-<p>Example: <b>-b filesize:1000 -b files:5</b> results in a ring buffer of five files of size one megabyte each.</p>
+<p><b>filesize</b>:<i>value</i> switch to the next file after it reaches a size of <i>value</i> kB. Note that the filesize is limited to a maximum value of 2 GiB.</p>
+
+<p><b>interval</b>:<i>value</i> switch to the next file when the time is an exact multiple of <i>value</i> seconds</p>
+
+<p><b>packets</b>:<i>value</i> switch to the next file after it contains <i>value</i> packets.</p>
+
+<p>Example: <b>tshark -b filesize:1000 -b files:5</b> results in a ring buffer of five files of size one megabyte each.</p>
 
 </dd>
 <dt id="B-capture-buffer-size">-B &lt;capture buffer size&gt;</dt>
@@ -112,7 +116,7 @@
 <dt id="c-capture-packet-count">-c &lt;capture packet count&gt;</dt>
 <dd>
 
-<p>Set the maximum number of packets to read when capturing live data. If reading a capture file, set the maximum number of packets to read.</p>
+<p>Set the maximum number of packets to read when capturing live data. Same as <b>-a packets:</b>&lt;capture packet count&gt;. If reading a capture file, set the maximum number of packets to read.</p>
 
 </dd>
 <dt id="C-configuration-profile">-C &lt;configuration profile&gt;</dt>
@@ -126,17 +130,17 @@
 
 <p>Like Wireshark&#39;s <b>Decode As...</b> feature, this lets you specify how a layer type should be dissected. If the layer type in question (for example, <b>tcp.port</b> or <b>udp.port</b> for a TCP or UDP port number) has the specified selector value, packets should be dissected as the specified protocol.</p>
 
-<p>Example: <b>-d tcp.port==8888,http</b> will decode any traffic running over TCP port 8888 as HTTP.</p>
+<p>Example: <b>tshark -d tcp.port==8888,http</b> will decode any traffic running over TCP port 8888 as HTTP.</p>
 
-<p>Example: <b>-d tcp.port==8888:3,http</b> will decode any traffic running over TCP ports 8888, 8889 or 8890 as HTTP.</p>
+<p>Example: <b>tshark -d tcp.port==8888:3,http</b> will decode any traffic running over TCP ports 8888, 8889 or 8890 as HTTP.</p>
 
-<p>Example: <b>-d tcp.port==8888-8890,http</b> will decode any traffic running over TCP ports 8888, 8889 or 8890 as HTTP.</p>
+<p>Example: <b>tshark -d tcp.port==8888-8890,http</b> will decode any traffic running over TCP ports 8888, 8889 or 8890 as HTTP.</p>
 
 <p>Using an invalid selector or protocol will print out a list of valid selectors and protocol names, respectively.</p>
 
-<p>Example: <b>-d .</b> is a quick way to get a list of valid selectors.</p>
+<p>Example: <b>tshark -d .</b> is a quick way to get a list of valid selectors.</p>
 
-<p>Example: <b>-d ethertype==0x0800.</b> is a quick way to get a list of protocols that can be selected with an ethertype.</p>
+<p>Example: <b>tshark -d ethertype==0x0800.</b> is a quick way to get a list of protocols that can be selected with an ethertype.</p>
 
 </dd>
 <dt id="D">-D</dt>
@@ -146,7 +150,7 @@
 
 <p>This can be useful on systems that don&#39;t have a command to list them (UNIX systems lacking <b>ifconfig -a</b> or Linux systems lacking <b>ip link show</b>). The number can be useful on Windows systems, where the interface name might be a long name or a GUID.</p>
 
-<p>Note that &quot;can capture&quot; means that <b>TShark</b> was able to open that device to do a live capture. Depending on your system you may need to run tshark from an account with special privileges (for example, as root) to be able to capture network traffic. If <b>TShark -D</b> is not run from such an account, it will not list any interfaces.</p>
+<p>Note that &quot;can capture&quot; means that <b>TShark</b> was able to open that device to do a live capture. Depending on your system you may need to run tshark from an account with special privileges (for example, as root) to be able to capture network traffic. If <b>tshark -D</b> is not run from such an account, it will not list any interfaces.</p>
 
 </dd>
 <dt id="e-field">-e &lt;field&gt;</dt>
@@ -154,7 +158,7 @@
 
 <p>Add a field to the list of fields to display if <b>-T ek|fields|json|pdml</b> is selected. This option can be used multiple times on the command line. At least one field must be provided if the <b>-T fields</b> option is selected. Column names may be used prefixed with &quot;_ws.col.&quot;</p>
 
-<p>Example: <b>-e frame.number -e ip.addr -e udp -e _ws.col.Info</b></p>
+<p>Example: <b>tshark -e frame.number -e ip.addr -e udp -e _ws.col.Info</b></p>
 
 <p>Giving a protocol rather than a single field will print multiple items of data about the protocol as a single field. Fields are separated by tab characters by default. <b>-E</b> controls the format of the printed fields.</p>
 
@@ -186,7 +190,7 @@
 
 <p>This option can occur multiple times. If used before the first occurrence of the <b>-i</b> option, it sets the default capture filter expression. If used after an <b>-i</b> option, it sets the capture filter expression for the interface specified by the last <b>-i</b> option occurring before this option. If the capture filter expression is not set specifically, the default capture filter expression is used if provided.</p>
 
-<p>Pre-defined capture filter names, as shown in the GUI menu item Capture-&gt;Capture Filters, can be used by prefixing the argument with &quot;predef:&quot;. Example: <b>-f &quot;predef:MyPredefinedHostOnlyFilter&quot;</b></p>
+<p>Pre-defined capture filter names, as shown in the GUI menu item Capture-&gt;Capture Filters, can be used by prefixing the argument with &quot;predef:&quot;. Example: <b>tshark -f &quot;predef:MyPredefinedHostOnlyFilter&quot;</b></p>
 
 </dd>
 <dt id="F-file-format">-F &lt;file format&gt;</dt>
@@ -231,6 +235,8 @@
  * Field 4 = base for display (for integer types)
  * Field 5 = protocol name
  * Field 6 = &quot;decode as&quot; support</code></pre>
+
+<p><b>elastic-mapping</b> Dumps the ElasticSearch mapping file to stdout.</p>
 
 <p><b>fieldcount</b> Dumps the number of header fields to stdout.</p>
 
@@ -332,15 +338,13 @@
 
 <p>Set the name of the network interface or pipe to use for live packet capture.</p>
 
-<p>Network interface names should match one of the names listed in &quot;<b>tshark -D</b>&quot; (described above); a number, as reported by &quot;<b>tshark -D</b>&quot;, can also be used. If you&#39;re using UNIX, &quot;<b>netstat -i</b>&quot; or &quot;<b>ifconfig -a</b>&quot; might also work to list interface names, although not all versions of UNIX support the <b>-a</b> option to <b>ifconfig</b>.</p>
+<p>Network interface names should match one of the names listed in &quot;<b>tshark -D</b>&quot; (described above); a number, as reported by &quot;<b>tshark -D</b>&quot;, can also be used. If you&#39;re using UNIX, &quot;<b>netstat -i</b>&quot;, &quot;<b>ifconfig -a</b>&quot; or &quot;<b>ip link</b>&quot; might also work to list interface names, although not all versions of UNIX support the <b>-a</b> option to <b>ifconfig</b>.</p>
 
 <p>If no interface is specified, <b>TShark</b> searches the list of interfaces, choosing the first non-loopback interface if there are any non-loopback interfaces, and choosing the first loopback interface if there are no non-loopback interfaces. If there are no interfaces at all, <b>TShark</b> reports an error and doesn&#39;t start the capture.</p>
 
-<p>Pipe names should be either the name of a FIFO (named pipe) or ``-&#39;&#39; to read data from the standard input. Data read from pipes must be in standard pcap format.</p>
+<p>Pipe names should be either the name of a FIFO (named pipe) or &quot;-&quot; to read data from the standard input. On Windows systems, pipe names must be of the form &quot;\\pipe\.\<b>pipename</b>&quot;. Data read from pipes must be in standard pcapng or pcap format. Pcapng data must have the same endianness as the capturing host.</p>
 
 <p>This option can occur multiple times. When capturing from multiple interfaces, the capture file will be saved in pcapng format.</p>
-
-<p>Note: the Win32 version of <b>TShark</b> doesn&#39;t support capturing from pipes!</p>
 
 </dd>
 <dt id="I">-I</dt>
@@ -358,7 +362,7 @@
 
 <p>Protocol match filter used for ek|json|jsonraw|pdml output file types. Parent node containing multiple child nodes is only included, if the name is found in the filter.</p>
 
-<p>Example: <b>-j &quot;ip ip.flags text&quot;</b></p>
+<p>Example: <b>tshark -j &quot;ip ip.flags text&quot;</b></p>
 
 </dd>
 <dt id="J-protocol-match-filter">-J &lt;protocol match filter&gt;</dt>
@@ -366,7 +370,7 @@
 
 <p>Protocol top level filter used for ek|json|jsonraw|pdml output file types. Parent node containing multiple child nodes is included with all children.</p>
 
-<p>Example: <b>-J &quot;http tcp&quot;</b></p>
+<p>Example: <b>tshark -J &quot;http tcp&quot;</b></p>
 
 </dd>
 <dt id="K-keytab">-K &lt;keytab&gt;</dt>
@@ -374,7 +378,7 @@
 
 <p>Load kerberos crypto keys from the specified keytab file. This option can be used multiple times to load keys from several files.</p>
 
-<p>Example: <b>-K krb5.keytab</b></p>
+<p>Example: <b>tshark -K krb5.keytab</b></p>
 
 </dd>
 <dt id="l">-l</dt>
@@ -531,9 +535,13 @@
 <pre><code>  tshark -T ek -j &quot;http tcp ip&quot; -P -V -x -r file.pcap &gt; file.json
   curl -H &quot;Content-Type: application/x-ndjson&quot; -XPOST http://elasticsearch:9200/_bulk --data-binary &quot;@file.json&quot;</code></pre>
 
+<p>Elastic requires a mapping file to be loaded as template for packets-* index in order to convert wireshark types to elastic types. This file can be auto-generated with the command &quot;tshark -G elastic-mapping&quot;. Since the mapping file can be huge, protocols can be selected by using the option --elastic-mapping-filter:</p>
+
+<pre><code>  tshark -G elastic-mapping --elastic-mapping-filter ip,udp,dns</code></pre>
+
 <p><b>fields</b> The values of fields specified with the <b>-e</b> option, in a form specified by the <b>-E</b> option. For example,</p>
 
-<pre><code>  -T fields -E separator=, -E quote=d</code></pre>
+<pre><code>  tshark -T fields -E separator=, -E quote=d</code></pre>
 
 <p>would generate comma-separated values (CSV) output suitable for importing into your favorite spreadsheet program.</p>
 
@@ -605,7 +613,7 @@
 
 <p>Save extra information in the file if the format supports it. For example,</p>
 
-<pre><code>  -F pcapng -W n</code></pre>
+<pre><code>  tshark -F pcapng -W n</code></pre>
 
 <p>will save host name resolution records along with captured packets.</p>
 
@@ -655,7 +663,7 @@
 
 <p>Automatically reset internal session when reached to specified number of packets. for example,</p>
 
-<pre><code>    -M 100000</code></pre>
+<pre><code>    tshark -M 100000</code></pre>
 
 <p>will reset session every 100000 packets.</p>
 
@@ -687,12 +695,6 @@
 </dd>
 <dt id="z-camel-srt"><b>-z</b> camel,srt</dt>
 <dd>
-
-</dd>
-<dt id="z-compare-start-stop-ttl-0-1-order-0-1-variance-filter"><b>-z</b> compare,<i>start</i>,<i>stop</i>,<i>ttl[0|1]</i>,<i>order[0|1]</i>,<i>variance</i>[,<i>filter</i>]</dt>
-<dd>
-
-<p>If the optional <i>filter</i> is specified, only those packets that match the filter will be used in the calculations.</p>
 
 </dd>
 <dt id="z-conv-type-filter"><b>-z</b> conv,<i>type</i>[,<i>filter</i>]</dt>
@@ -863,7 +865,7 @@
 
 <pre><code>  tcp   TCP
   udp   UDP
-  ssl   SSL</code></pre>
+  tls   TLS or SSL</code></pre>
 
 <p><i>mode</i> specifies the output mode. It can be one of:</p>
 
@@ -874,7 +876,7 @@
 
 <p>Since the output in <b>ascii</b> or <b>ebcdic</b> mode may contain newlines, the length of each section of output plus a newline precedes each section of output.</p>
 
-<p><i>filter</i> specifies the stream to be displayed. UDP/TCP streams are selected with either the stream index or IP address plus port pairs. SSL streams are selected with the stream index. For example:</p>
+<p><i>filter</i> specifies the stream to be displayed. UDP/TCP streams are selected with either the stream index or IP address plus port pairs. TLS streams are selected with the stream index. For example:</p>
 
 <pre><code>  ip-addr0:port0,ip-addr1:port1
   stream-index</code></pre>
@@ -925,7 +927,7 @@
 
 <p>Collect requests/response SRT (Service Response Time) data for ITU-T H.225 RAS. Data collected is number of calls of each ITU-T H.225 RAS Message Type, Minimum SRT, Maximum SRT, Average SRT, Minimum in Packet, and Maximum in Packet. You will also get the number of Open Requests (Unresponded Requests), Discarded Responses (Responses without matching request) and Duplicate Messages.</p>
 
-<p>Example: <b>-z h225,srt</b></p>
+<p>Example: <b>tshark -z h225,srt</b></p>
 
 <p>This option can be used multiple times on the command line.</p>
 
@@ -1041,7 +1043,7 @@
 
 <p><b>SUM(<i>field</i>)<i>filter</i></b> - Unlike COUNT, the <i>values</i> of the specified field are summed per time interval. &#39;&#39;<i>field</i>&#39;&#39; can only be a named integer, float, double or relative time field.</p>
 
-<p>Example: <b>-z io,stat,0.010,&quot;SUM(frame.len)frame.len&quot;</b></p>
+<p>Example: <b>tshark -z io,stat,0.010,&quot;SUM(frame.len)frame.len&quot;</b></p>
 
 <p>Reports the total number of bytes that were transmitted bidirectionally in all the packets within a 10 millisecond interval.</p>
 
@@ -1131,7 +1133,7 @@
 
 <p>This option will activate a counter for LTE MAC messages. You will get information about the maximum number of UEs/TTI, common messages and various counters for each UE that appears in the log.</p>
 
-<p>Example: <b>-z mac-lte,stat</b>.</p>
+<p>Example: <b>tshark -z mac-lte,stat</b>.</p>
 
 <p>This option can be used multiple times on the command line.</p>
 
@@ -1181,7 +1183,7 @@
 
 <p>This option will activate a counter for LTE RLC messages. You will get information about common messages and various counters for each UE that appears in the log.</p>
 
-<p>Example: <b>-z rlc-lte,stat</b>.</p>
+<p>Example: <b>tshark -z rlc-lte,stat</b>.</p>
 
 <p>This option can be used multiple times on the command line.</p>
 
@@ -1199,7 +1201,7 @@
 
 <p>Collect call/reply SRT (Service Response Time) data for <i>program</i>/<i>version</i>. Data collected is the number of calls for each procedure, MinSRT, MaxSRT, AvgSRT, and the total time taken for each procedure.</p>
 
-<p>Example: <b>-z rpc,srt,100003,3</b> will collect data for NFS v3.</p>
+<p>Example: <b>tshark -z rpc,srt,100003,3</b> will collect data for NFS v3.</p>
 
 <p>This option can be used multiple times on the command line.</p>
 
@@ -1303,6 +1305,14 @@
 <dd>
 
 <p>If a key appears multiple times in an object, only write it a single time with as value a json array containing all the separate values. (Only works with -T json)</p>
+
+</dd>
+<dt id="elastic-mapping-filter-protocol-protocol">--elastic-mapping-filter &lt;protocol&gt;,&lt;protocol&gt;,...</dt>
+<dd>
+
+<p>When generating the ElasticSearch mapping file, only put the specified protocols in it, to avoid a huge mapping file that can choke some software (such as Kibana). The option takes a list of wanted protocol abbreviations, separated by comma.</p>
+
+<p>Example: ip,udp,dns puts only those three protocols in the mapping file.</p>
 
 </dd>
 <dt id="export-objects-protocol-destdir">--export-objects &lt;protocol&gt;,&lt;destdir&gt;</dt>
