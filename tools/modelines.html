@@ -200,7 +200,7 @@ function setModes(indentWidth, tabWidth, doExpand, commentType) {
   getModes();
 }
 
-$(document).ready(function(){
+document.addEventListener('DOMContentLoaded', function() {
   getModes();
   $("#codingstyles tr").mouseover(function() {
     $(this).addClass("hilite");
