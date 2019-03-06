@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>wireshark-filter - The Wireshark Network Analyzer 2.6.6</title>
+<title>wireshark-filter - The Wireshark Network Analyzer 3.0.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -77,12 +77,21 @@
 <p>The filter language has the following functions:</p>
 
 <pre><code>    upper(string-field) - converts a string field to uppercase
-    lower(string-field) - converts a string field to lowercase</code></pre>
+    lower(string-field) - converts a string field to lowercase
+    len(field)          - returns the byte length of a string or bytes field
+    count(field)        - returns the number of field occurrences in a frame
+    string(field)       - converts a non-string field to string</code></pre>
 
 <p>upper() and lower() are useful for performing case-insensitive string comparisons. For example:</p>
 
 <pre><code>    upper(ncp.nds_stream_name) contains &quot;MACRO&quot;
     lower(mount.dump.hostname) == &quot;angel&quot;</code></pre>
+
+<p>string() converts a field value to a string, suitable for use with operators like &quot;matches&quot; or &quot;contains&quot;. Integer fields are converted to their decimal representation. It can be used with IP/Ethernet addresses (as well as others), but not with string or byte fields. For example:</p>
+
+<pre><code>    string(frame.number) matches &quot;[13579]$&quot;</code></pre>
+
+<p>gives you all the odd packets.</p>
 
 <h2 id="Protocol-field-types">Protocol field types</h2>
 

@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>editcap - The Wireshark Network Analyzer 2.6.6</title>
+<title>editcap - The Wireshark Network Analyzer 3.0.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -17,9 +17,9 @@
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<p><b>editcap</b> <span style="white-space: nowrap;">[ <b>-a</b> &lt;frame:comment&gt; ]</span> <span style="white-space: nowrap;">[ <b>-A</b> &lt;start time&gt; ]</span> <span style="white-space: nowrap;">[ <b>-B</b> &lt;stop time&gt; ]</span> <span style="white-space: nowrap;">[ <b>-c</b> &lt;packets per file&gt; ]</span> <span style="white-space: nowrap;">[ <b>-C</b> [offset:]&lt;choplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-E</b> &lt;error probability&gt; ]</span> <span style="white-space: nowrap;">[ <b>-F</b> &lt;file format&gt; ]</span> <span style="white-space: nowrap;">[ <b>-h</b> ]</span> <span style="white-space: nowrap;">[ <b>-i</b> &lt;seconds per file&gt; ]</span> <span style="white-space: nowrap;">[ <b>-o</b> &lt;change offset&gt; ]</span> <span style="white-space: nowrap;">[ <b>-L</b> ]</span> <span style="white-space: nowrap;">[ <b>-r</b> ]</span> <span style="white-space: nowrap;">[ <b>-s</b> &lt;snaplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> &lt;strict time adjustment&gt; ]</span> <span style="white-space: nowrap;">[ <b>-t</b> &lt;time adjustment&gt; ]</span> <span style="white-space: nowrap;">[ <b>-T</b> &lt;encapsulation type&gt; ]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> <i>infile</i> <i>outfile</i> <span style="white-space: nowrap;">[ <i>packet#</i>[-<i>packet#</i>] ... ]</span></p>
+<p><b>editcap</b> <span style="white-space: nowrap;">[ <b>-a</b> &lt;frame:comment&gt; ]</span> <span style="white-space: nowrap;">[ <b>-A</b> &lt;start time&gt; ]</span> <span style="white-space: nowrap;">[ <b>-B</b> &lt;stop time&gt; ]</span> <span style="white-space: nowrap;">[ <b>-c</b> &lt;packets per file&gt; ]</span> <span style="white-space: nowrap;">[ <b>-C</b> [offset:]&lt;choplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-E</b> &lt;error probability&gt; ]</span> <span style="white-space: nowrap;">[ <b>-F</b> &lt;file format&gt; ]</span> <span style="white-space: nowrap;">[ <b>-h</b> ]</span> <span style="white-space: nowrap;">[ <b>-i</b> &lt;seconds per file&gt; ]</span> <span style="white-space: nowrap;">[ <b>-o</b> &lt;change offset&gt; ]</span> <span style="white-space: nowrap;">[ <b>-L</b> ]</span> <span style="white-space: nowrap;">[ <b>-r</b> ]</span> <span style="white-space: nowrap;">[ <b>-s</b> &lt;snaplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> &lt;strict time adjustment&gt; ]</span> <span style="white-space: nowrap;">[ <b>-t</b> &lt;time adjustment&gt; ]</span> <span style="white-space: nowrap;">[ <b>-T</b> &lt;encapsulation type&gt; ]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> <span style="white-space: nowrap;">[ <b>--inject-secrets</b> &lt;secrets type&gt;,&lt;file&gt; ]</span> <span style="white-space: nowrap;">[ <b>--discard-all-secrets</b> ]</span> <i>infile</i> <i>outfile</i> <span style="white-space: nowrap;">[ <i>packet#</i>[-<i>packet#</i>] ... ]</span></p>
 
-<p><b>editcap</b> <span style="white-space: nowrap;"> <b>-d</b> </span> | <span style="white-space: nowrap;"> <b>-D</b> &lt;dup window&gt; </span> | <span style="white-space: nowrap;"> <b>-w</b> &lt;dup time window&gt; </span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> <span style="white-space: nowrap;">[ <b>-I</b> &lt;bytes to ignore&gt; ]</span> <i>infile</i> <i>outfile</i></p>
+<p><b>editcap</b> <span style="white-space: nowrap;"> <b>-d</b> </span> | <span style="white-space: nowrap;"> <b>-D</b> &lt;dup window&gt; </span> | <span style="white-space: nowrap;"> <b>-w</b> &lt;dup time window&gt; </span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> <span style="white-space: nowrap;">[ <b>-I</b> &lt;bytes to ignore&gt; ]</span> <span style="white-space: nowrap;">[ <b>--skip-radiotap-header</b> ]</span> <i>infile</i> <i>outfile</i></p>
 
 <p><b>editcap</b> <span style="white-space: nowrap;">[ <b>-V</b> ]</span></p>
 
@@ -155,6 +155,18 @@
 <p>This may be useful if the program that is to read the output file cannot handle packets larger than a certain size (for example, the versions of snoop in Solaris 2.5.1 and Solaris 2.6 appear to reject Ethernet packets larger than the standard Ethernet MTU, making them incapable of handling gigabit Ethernet captures if jumbo packets were used).</p>
 
 </dd>
+<dt id="seed-seed">--seed &lt;seed&gt;</dt>
+<dd>
+
+<p>When used in conjunction with -E, set the seed for the pseudo-random number generator. This is useful for recreating a particular sequence of errors.</p>
+
+</dd>
+<dt id="skip-radiotap-header">--skip-radiotap-header</dt>
+<dd>
+
+<p>Skip the readiotap header of each frame when checking for packet duplicates. This is useful when processing a caputure created by combining outputs of multiple capture devices on the same channel in the vicinity of each other.</p>
+
+</dd>
 <dt id="S-strict-time-adjustment">-S &lt;strict time adjustment&gt;</dt>
 <dd>
 
@@ -215,6 +227,24 @@
 <p>NOTE: The <b>-w</b> option assumes that the packets are in chronological order. If the packets are NOT in chronological order then the <b>-w</b> duplication removal option may not identify some duplicates.</p>
 
 </dd>
+<dt id="inject-secrets-secrets-type-file">--inject-secrets &lt;secrets type&gt;,&lt;file&gt;</dt>
+<dd>
+
+<p>Inserts the contents of &lt;file&gt; into a Decryption Secrets Block (DSB) within the pcapng output file. This enables decryption without requiring additional configuration in protocol preferences.</p>
+
+<p>The file format is described by &lt;secrets type&gt; which can be one of:</p>
+
+<p><i>tls</i> TLS Key Log as described at <a href="https://developer.mozilla.org/NSS_Key_Log_Format">https://developer.mozilla.org/NSS_Key_Log_Format</a></p>
+
+<p>This option may be specified multiple times. The available options for &lt;secrets type&gt; can be listed with <b>--inject-secrets help</b>.</p>
+
+</dd>
+<dt id="discard-all-secrets">--discard-all-secrets</dt>
+<dd>
+
+<p>Discard all decryption secrets from the input file when writing the output file. Does not discard secrets added by <b>--inject-secrets</b> in the same command line.</p>
+
+</dd>
 </dl>
 
 <h1 id="EXAMPLES">EXAMPLES</h1>
@@ -254,6 +284,10 @@
 <p>To remove duplicate packets seen within the prior four frames use:</p>
 
 <pre><code>    editcap -d capture.pcapng dedup.pcapng</code></pre>
+
+<p>To remove duplicate packets seen within the prior four frames while skipping radiotap headers use:</p>
+
+<pre><code>    editcap -d --skip-radiotap-header capture.pcapng dedup.pcapng</code></pre>
 
 <p>To remove duplicate packets seen within the prior 100 frames use:</p>
 

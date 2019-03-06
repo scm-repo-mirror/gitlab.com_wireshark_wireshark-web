@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>text2pcap - The Wireshark Network Analyzer 2.6.6</title>
+<title>text2pcap - The Wireshark Network Analyzer 3.0.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -17,7 +17,7 @@
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<p><b>text2pcap</b> <span style="white-space: nowrap;">[ <b>-a</b> ]</span> <span style="white-space: nowrap;">[ <b>-d</b> ]</span> <span style="white-space: nowrap;">[ <b>-D</b> ]</span> <span style="white-space: nowrap;">[ <b>-e</b> &lt;l3pid&gt; ]</span> <span style="white-space: nowrap;">[ <b>-h</b> ]</span> <span style="white-space: nowrap;">[ <b>-i</b> &lt;proto&gt; ]</span> <span style="white-space: nowrap;">[ <b>-l</b> &lt;typenum&gt; ]</span> <span style="white-space: nowrap;">[ <b>-n</b> ]</span> <span style="white-space: nowrap;">[ <b>-m</b> &lt;max-packet&gt; ]</span> <span style="white-space: nowrap;">[ <b>-o</b> hex|oct|dec ]</span> <span style="white-space: nowrap;">[ <b>-q</b> ]</span> <span style="white-space: nowrap;">[ <b>-s</b> &lt;srcport&gt;,&lt;destport&gt;,&lt;tag&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> &lt;srcport&gt;,&lt;destport&gt;,&lt;ppi&gt; ]</span> <span style="white-space: nowrap;">[ <b>-t</b> &lt;timefmt&gt; ]</span> <span style="white-space: nowrap;">[ <b>-T</b> &lt;srcport&gt;,&lt;destport&gt; ]</span> <span style="white-space: nowrap;">[ <b>-u</b> &lt;srcport&gt;,&lt;destport&gt; ]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> &lt;<i>infile</i>&gt;|- &lt;<i>outfile</i>&gt;|-</p>
+<p><b>text2pcap</b> <span style="white-space: nowrap;">[ <b>-a</b> ]</span> <span style="white-space: nowrap;">[ <b>-d</b> ]</span> <span style="white-space: nowrap;">[ <b>-D</b> ]</span> <span style="white-space: nowrap;">[ <b>-e</b> &lt;l3pid&gt; ]</span> <span style="white-space: nowrap;">[ <b>-h</b> ]</span> <span style="white-space: nowrap;">[ <b>-i</b> &lt;proto&gt; ]</span> <span style="white-space: nowrap;">[ <b>-l</b> &lt;typenum&gt; ]</span> <span style="white-space: nowrap;">[ <b>-n</b> ]</span> <span style="white-space: nowrap;">[ <b>-N</b> &lt;intf-name&gt; ]</span> <span style="white-space: nowrap;">[ <b>-m</b> &lt;max-packet&gt; ]</span> <span style="white-space: nowrap;">[ <b>-o</b> hex|oct|dec ]</span> <span style="white-space: nowrap;">[ <b>-q</b> ]</span> <span style="white-space: nowrap;">[ <b>-s</b> &lt;srcport&gt;,&lt;destport&gt;,&lt;tag&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> &lt;srcport&gt;,&lt;destport&gt;,&lt;ppi&gt; ]</span> <span style="white-space: nowrap;">[ <b>-t</b> &lt;timefmt&gt; ]</span> <span style="white-space: nowrap;">[ <b>-T</b> &lt;srcport&gt;,&lt;destport&gt; ]</span> <span style="white-space: nowrap;">[ <b>-u</b> &lt;srcport&gt;,&lt;destport&gt; ]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> <span style="white-space: nowrap;">[ <b>-4</b> &lt;srcip&gt;,&lt;destip&gt; ]</span> <span style="white-space: nowrap;">[ <b>-6</b> &lt;srcip&gt;,&lt;destip&gt; ]</span> &lt;<i>infile</i>&gt;|- &lt;<i>outfile</i>&gt;|-</p>
 
 <h1 id="DESCRIPTION">DESCRIPTION</h1>
 
@@ -62,7 +62,7 @@
 <dt id="D">-D</dt>
 <dd>
 
-<p>The text before the packet starts either with an I or O indicating that the packet is inbound or outbound. This is only stored if the output format is pcapng.</p>
+<p>The text before the packet starts either with an I or O indicating that the packet is inbound or outbound. This is used when generating dummy headers. The indication is only stored if the output format is pcapng.</p>
 
 </dd>
 <dt id="e-l3pid">-e &lt;l3pid&gt;</dt>
@@ -105,6 +105,12 @@
 <dd>
 
 <p>Write the file in pcapng format rather than pcap format.</p>
+
+</dd>
+<dt id="N-intf-name">-N &lt;intf-name&gt;</dt>
+<dd>
+
+<p>Specify a name for the interface included when writing a pcapng format file. By default no name is defined.</p>
 
 </dd>
 <dt id="o-hex-oct-dec">-o hex|oct|dec</dt>
@@ -168,7 +174,7 @@
 <dt id="srcip-destip1">-6 &lt;srcip&gt;,&lt;destip&gt;</dt>
 <dd>
 
-<p>Prepend dummy IP header with specified IPv6 dest and source address. This option should be accompanied by one of the following options: -i, -s, -S, -T, -u Use this option to apply &quot;custom&quot; IP addresses. Example: <i>-6 fe80:0:0:0:202:b3ff:fe1e:8329, 2001:0db8:85a3:0000:0000:8a2e:0370:7334</i> to use fe80:0:0:0:202:b3ff:fe1e:8329 and 2001:0db8:85a3:0000:0000:8a2e:0370:7334 for all IP packets.</p>
+<p>Prepend dummy IP header with specified IPv6 dest and source address. This option should be accompanied by one of the following options: -i, -s, -S, -T, -u Use this option to apply &quot;custom&quot; IP addresses. Example: <i>-6 fe80::202:b3ff:fe1e:8329,2001:0db8:85a3::8a2e:0370:7334</i> to use fe80::202:b3ff:fe1e:8329 and 2001:0db8:85a3::8a2e:0370:7334 for all IP packets.</p>
 
 </dd>
 </dl>
