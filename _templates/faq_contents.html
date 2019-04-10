@@ -6,7 +6,7 @@
 <li><a href="#_general_questions">General Questions</a>
 <ul class="sectlevel2">
 <li><a href="#_what_is_wireshark">What is Wireshark?</a></li>
-<li><a href="#_what_s_up_with_the_name_change_is_wireshark_a_fork">What’s up with the name change? Is Wireshark a fork?</a></li>
+<li><a href="#_whats_up_with_the_name_change_is_wireshark_a_fork">What’s up with the name change? Is Wireshark a fork?</a></li>
 <li><a href="#_where_can_i_get_help">Where can I get help?</a></li>
 <li><a href="#_what_kind_of_shark_is_wireshark">What kind of shark is Wireshark?</a></li>
 <li><a href="#_how_is_wireshark_pronounced_spelled_and_capitalized">How is Wireshark pronounced, spelled and capitalized?</a></li>
@@ -33,8 +33,8 @@
 </li>
 <li><a href="#_starting_wireshark">Starting Wireshark</a>
 <ul class="sectlevel2">
-<li><a href="#_when_i_try_to_run_wireshark_why_does_it_complain_about_code_sprint_realloc_objid_code_being_undefined">When I try to run Wireshark, why does it complain about <code>sprint_realloc_objid</code> being undefined?</a></li>
-<li><a href="#_i_ve_installed_wireshark_from_fink_on_macos_why_is_it_very_slow_to_start_up">I’ve installed Wireshark from Fink on macOS; why is it very slow to start up?</a></li>
+<li><a href="#_when_i_try_to_run_wireshark_why_does_it_complain_about_sprint_realloc_objid_being_undefined">When I try to run Wireshark, why does it complain about <code>sprint_realloc_objid</code> being undefined?</a></li>
+<li><a href="#_ive_installed_wireshark_from_fink_on_macos_why_is_it_very_slow_to_start_up">I’ve installed Wireshark from Fink on macOS; why is it very slow to start up?</a></li>
 </ul>
 </li>
 <li><a href="#_crashes_and_other_fatal_errors">Crashes and other fatal errors</a>
@@ -46,34 +46,34 @@
 <li><a href="#_capturing_packets">Capturing packets</a>
 <ul class="sectlevel2">
 <li><a href="#promiscsniff">When I use Wireshark to capture packets, why do I see only packets to and from my machine, or not see all the traffic I’m expecting to see from or to the machine I’m trying to monitor?</a></li>
-<li><a href="#_when_i_capture_with_wireshark_why_can_t_i_see_any_tcp_packets_other_than_packets_to_and_from_my_machine_even_though_another_analyzer_on_the_network_sees_those_packets">When I capture with Wireshark, why can’t I see any TCP packets other than packets to and from my machine, even though another analyzer on the network sees those packets?</a></li>
+<li><a href="#_when_i_capture_with_wireshark_why_cant_i_see_any_tcp_packets_other_than_packets_to_and_from_my_machine_even_though_another_analyzer_on_the_network_sees_those_packets">When I capture with Wireshark, why can’t I see any TCP packets other than packets to and from my machine, even though another analyzer on the network sees those packets?</a></li>
 <li><a href="#_why_am_i_only_seeing_arp_packets_when_i_try_to_capture_traffic">Why am I only seeing ARP packets when I try to capture traffic?</a></li>
 <li><a href="#_why_am_i_not_seeing_any_traffic_when_i_try_to_capture_traffic">Why am I not seeing any traffic when I try to capture traffic?</a></li>
-<li><a href="#_can_wireshark_capture_on_my_t1_e1_line_ss7_links_etc">Can Wireshark capture on (my T1/E1 line, SS7 links, etc.)?</a></li>
+<li><a href="#_can_wireshark_capture_on_my_t1e1_line_ss7_links_etc">Can Wireshark capture on (my T1/E1 line, SS7 links, etc.)?</a></li>
 <li><a href="#_how_do_i_put_an_interface_into_promiscuous_mode">How do I put an interface into promiscuous mode?</a></li>
-<li><a href="#_i_can_set_a_display_filter_just_fine_why_don_t_capture_filters_work">I can set a display filter just fine; why don’t capture filters work?</a></li>
+<li><a href="#_i_can_set_a_display_filter_just_fine_why_dont_capture_filters_work">I can set a display filter just fine; why don’t capture filters work?</a></li>
 <li><a href="#_how_can_i_capture_packets_with_crc_errors">How can I capture packets with CRC errors?</a></li>
 <li><a href="#_how_can_i_capture_entire_frames_including_the_fcs">How can I capture entire frames, including the FCS?</a></li>
-<li><a href="#_i_m_capturing_packets_on_a_machine_on_a_vlan_why_don_t_the_packets_i_m_capturing_have_vlan_tags">I’m capturing packets on a machine on a VLAN; why don’t the packets I’m capturing have VLAN tags?</a></li>
+<li><a href="#_im_capturing_packets_on_a_machine_on_a_vlan_why_dont_the_packets_im_capturing_have_vlan_tags">I’m capturing packets on a machine on a VLAN; why don’t the packets I’m capturing have VLAN tags?</a></li>
 <li><a href="#_why_does_wireshark_hang_after_i_stop_a_capture">Why does Wireshark hang after I stop a capture?</a></li>
 </ul>
 </li>
 <li><a href="#_capturing_packets_on_windows">Capturing packets on Windows</a>
 <ul class="sectlevel2">
 <li><a href="#capprobwin">I’m running Wireshark on Windows; why does some network interface on my machine not show up in the list of interfaces in the "Interface:" field in the dialog box popped up by "Capture→Start", and/or why does Wireshark give me an error if I try to capture on that interface?</a></li>
-<li><a href="#_i_m_running_wireshark_on_windows_why_do_no_network_interfaces_show_up_in_the_list_of_interfaces_in_the_interface_field_in_the_dialog_box_popped_up_by_capture_start">I’m running Wireshark on Windows; why do no network interfaces show up in the list of interfaces in the "Interface:" field in the dialog box popped up by "Capture→Start"?</a></li>
-<li><a href="#_i_m_running_wireshark_on_windows_why_am_i_not_seeing_any_traffic_being_sent_by_the_machine_running_wireshark">I’m running Wireshark on Windows; why am I not seeing any traffic being sent by the machine running Wireshark?</a></li>
+<li><a href="#_im_running_wireshark_on_windows_why_do_no_network_interfaces_show_up_in_the_list_of_interfaces_in_the_interface_field_in_the_dialog_box_popped_up_by_capturestart">I’m running Wireshark on Windows; why do no network interfaces show up in the list of interfaces in the "Interface:" field in the dialog box popped up by "Capture→Start"?</a></li>
+<li><a href="#_im_running_wireshark_on_windows_why_am_i_not_seeing_any_traffic_being_sent_by_the_machine_running_wireshark">I’m running Wireshark on Windows; why am I not seeing any traffic being sent by the machine running Wireshark?</a></li>
 <li><a href="#_when_i_capture_on_windows_in_promiscuous_mode_i_can_see_packets_other_than_those_sent_to_or_from_my_machine_however_those_packets_show_up_with_a_short_frame_indication_unlike_packets_to_or_from_my_machine_what_should_i_do_to_arrange_that_i_see_those_packets_in_their_entirety">When I capture on Windows in promiscuous mode, I can see packets other than those sent to or from my machine; however, those packets show up with a "Short Frame" indication, unlike packets to or from my machine. What should I do to arrange that I see those packets in their entirety?</a></li>
-<li><a href="#_i_m_trying_to_capture_802_11_traffic_on_windows_why_am_i_not_seeing_any_packets">I’m trying to capture 802.11 traffic on Windows; why am I not seeing any packets?</a></li>
-<li><a href="#_i_m_trying_to_capture_802_11_traffic_on_windows_why_am_i_seeing_packets_received_by_the_machine_on_which_i_m_capturing_traffic_but_not_packets_sent_by_that_machine">I’m trying to capture 802.11 traffic on Windows; why am I seeing packets received by the machine on which I’m capturing traffic, but not packets sent by that machine?</a></li>
-<li><a href="#_i_m_trying_to_capture_ethernet_vlan_traffic_on_windows_and_i_m_capturing_on_a_raw_ethernet_device_rather_than_a_vlan_interface_so_that_i_can_see_the_vlan_headers_why_am_i_seeing_packets_received_by_the_machine_on_which_i_m_capturing_traffic_but_not_packets_sent_by_that_machine">I’m trying to capture Ethernet VLAN traffic on Windows, and I’m capturing on a "raw" Ethernet device rather than a "VLAN interface", so that I can see the VLAN headers; why am I seeing packets received by the machine on which I’m capturing traffic, but not packets sent by that machine?</a></li>
+<li><a href="#_im_trying_to_capture_802_11_traffic_on_windows_why_am_i_not_seeing_any_packets">I’m trying to capture 802.11 traffic on Windows; why am I not seeing any packets?</a></li>
+<li><a href="#_im_trying_to_capture_802_11_traffic_on_windows_why_am_i_seeing_packets_received_by_the_machine_on_which_im_capturing_traffic_but_not_packets_sent_by_that_machine">I’m trying to capture 802.11 traffic on Windows; why am I seeing packets received by the machine on which I’m capturing traffic, but not packets sent by that machine?</a></li>
+<li><a href="#_im_trying_to_capture_ethernet_vlan_traffic_on_windows_and_im_capturing_on_a_raw_ethernet_device_rather_than_a_vlan_interface_so_that_i_can_see_the_vlan_headers_why_am_i_seeing_packets_received_by_the_machine_on_which_im_capturing_traffic_but_not_packets_sent_by_that_machine">I’m trying to capture Ethernet VLAN traffic on Windows, and I’m capturing on a "raw" Ethernet device rather than a "VLAN interface", so that I can see the VLAN headers; why am I seeing packets received by the machine on which I’m capturing traffic, but not packets sent by that machine?</a></li>
 </ul>
 </li>
-<li><a href="#_capturing_packets_on_un_xes">Capturing packets on UN*Xes</a>
+<li><a href="#_capturing_packets_on_unxes">Capturing packets on UN*Xes</a>
 <ul class="sectlevel2">
 <li><a href="#capprobunix">I’m running Wireshark on a UNIX-flavored OS; why does some network interface on my machine not show up in the list of interfaces in the "Interface:" field in the dialog box popped up by "Capture→Start", and/or why does Wireshark give me an error if I try to capture on that interface?</a></li>
-<li><a href="#_i_m_running_wireshark_on_a_unix_flavored_os_why_do_no_network_interfaces_show_up_in_the_list_of_interfaces_in_the_interface_field_in_the_dialog_box_popped_up_by_capture_start">I’m running Wireshark on a UNIX-flavored OS; why do no network interfaces show up in the list of interfaces in the "Interface:" field in the dialog box popped up by "Capture→Start"?</a></li>
-<li><a href="#_i_m_capturing_packets_on_linux_why_do_the_time_stamps_have_only_100ms_resolution_rather_than_1us_resolution">I’m capturing packets on Linux; why do the time stamps have only 100ms resolution, rather than 1us resolution?</a></li>
+<li><a href="#_im_running_wireshark_on_a_unix_flavored_os_why_do_no_network_interfaces_show_up_in_the_list_of_interfaces_in_the_interface_field_in_the_dialog_box_popped_up_by_capturestart">I’m running Wireshark on a UNIX-flavored OS; why do no network interfaces show up in the list of interfaces in the "Interface:" field in the dialog box popped up by "Capture→Start"?</a></li>
+<li><a href="#_im_capturing_packets_on_linux_why_do_the_time_stamps_have_only_100ms_resolution_rather_than_1us_resolution">I’m capturing packets on Linux; why do the time stamps have only 100ms resolution, rather than 1us resolution?</a></li>
 </ul>
 </li>
 <li><a href="#_capturing_packets_on_wireless_lans">Capturing packets on wireless LANs</a>
@@ -85,9 +85,9 @@
 <li><a href="#_viewing_traffic">Viewing traffic</a>
 <ul class="sectlevel2">
 <li><a href="#_why_am_i_seeing_lots_of_packets_with_incorrect_tcp_checksums">Why am I seeing lots of packets with incorrect TCP checksums?</a></li>
-<li><a href="#_i_ve_just_installed_wireshark_and_the_traffic_on_my_local_lan_is_boring_where_can_i_find_more_interesting_captures">I’ve just installed Wireshark, and the traffic on my local LAN is boring. Where can I find more interesting captures?</a></li>
-<li><a href="#_why_doesn_t_wireshark_correctly_identify_rtp_packets_it_shows_them_only_as_udp">Why doesn’t Wireshark correctly identify RTP packets? It shows them only as UDP.</a></li>
-<li><a href="#_why_doesn_t_wireshark_show_yahoo_messenger_packets_in_captures_that_contain_yahoo_messenger_traffic">Why doesn’t Wireshark show Yahoo Messenger packets in captures that contain Yahoo Messenger traffic?</a></li>
+<li><a href="#_ive_just_installed_wireshark_and_the_traffic_on_my_local_lan_is_boring_where_can_i_find_more_interesting_captures">I’ve just installed Wireshark, and the traffic on my local LAN is boring. Where can I find more interesting captures?</a></li>
+<li><a href="#_why_doesnt_wireshark_correctly_identify_rtp_packets_it_shows_them_only_as_udp">Why doesn’t Wireshark correctly identify RTP packets? It shows them only as UDP.</a></li>
+<li><a href="#_why_doesnt_wireshark_show_yahoo_messenger_packets_in_captures_that_contain_yahoo_messenger_traffic">Why doesn’t Wireshark show Yahoo Messenger packets in captures that contain Yahoo Messenger traffic?</a></li>
 </ul>
 </li>
 <li><a href="#_filtering_traffic">Filtering traffic</a>
@@ -133,7 +133,7 @@ unsupported and has known security vulnerabilities.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_what_s_up_with_the_name_change_is_wireshark_a_fork">What’s up with the name change? Is Wireshark a fork?</h3>
+<h3 id="_whats_up_with_the_name_change_is_wireshark_a_fork">What’s up with the name change? Is Wireshark a fork?</h3>
 <div class="paragraph">
 <p>In May of 2006, Gerald Combs (the original author of Ethereal) went
 to work for CACE Technologies (best known for WinPcap). Unfortunately,
@@ -489,7 +489,7 @@ strange location. If this is the case, you may have to tweak aclocal.m4.</p>
 <h2 id="_starting_wireshark">Starting Wireshark</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_when_i_try_to_run_wireshark_why_does_it_complain_about_code_sprint_realloc_objid_code_being_undefined">When I try to run Wireshark, why does it complain about <code>sprint_realloc_objid</code> being undefined?</h3>
+<h3 id="_when_i_try_to_run_wireshark_why_does_it_complain_about_sprint_realloc_objid_being_undefined">When I try to run Wireshark, why does it complain about <code>sprint_realloc_objid</code> being undefined?</h3>
 <div class="paragraph">
 <p>Wireshark can only be linked with version 4.2.2 or later of UCD SNMP.
 Your version of Wireshark was dynamically linked with such a version of
@@ -500,7 +500,7 @@ with version 4.2.2 or a later version.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_i_ve_installed_wireshark_from_fink_on_macos_why_is_it_very_slow_to_start_up">I’ve installed Wireshark from Fink on macOS; why is it very slow to start up?</h3>
+<h3 id="_ive_installed_wireshark_from_fink_on_macos_why_is_it_very_slow_to_start_up">I’ve installed Wireshark from Fink on macOS; why is it very slow to start up?</h3>
 <div class="paragraph">
 <p>When an application is installed on macOS, prior to 10.4, it is
 usually "prebound" to speed up launching the application. (That’s what
@@ -690,7 +690,7 @@ promiscuous mode.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_when_i_capture_with_wireshark_why_can_t_i_see_any_tcp_packets_other_than_packets_to_and_from_my_machine_even_though_another_analyzer_on_the_network_sees_those_packets">When I capture with Wireshark, why can’t I see any TCP packets other than packets to and from my machine, even though another analyzer on the network sees those packets?</h3>
+<h3 id="_when_i_capture_with_wireshark_why_cant_i_see_any_tcp_packets_other_than_packets_to_and_from_my_machine_even_though_another_analyzer_on_the_network_sees_those_packets">When I capture with Wireshark, why can’t I see any TCP packets other than packets to and from my machine, even though another analyzer on the network sees those packets?</h3>
 <div class="paragraph">
 <p>You’re probably not seeing <em>any</em> packets other than unicast packets
 to or from your machine, and broadcast and multicast packets; a switch
@@ -749,7 +749,7 @@ question</a> and, on a UNIX-flavored OS, see the response to
 </div>
 </div>
 <div class="sect2">
-<h3 id="_can_wireshark_capture_on_my_t1_e1_line_ss7_links_etc">Can Wireshark capture on (my T1/E1 line, SS7 links, etc.)?</h3>
+<h3 id="_can_wireshark_capture_on_my_t1e1_line_ss7_links_etc">Can Wireshark capture on (my T1/E1 line, SS7 links, etc.)?</h3>
 <div class="paragraph">
 <p>Wireshark can only capture on devices supported by libpcap/Npcap. On
 most OSes, only devices that can act as network interfaces of the type
@@ -810,7 +810,7 @@ earlier one</a>; see the response to that question.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_i_can_set_a_display_filter_just_fine_why_don_t_capture_filters_work">I can set a display filter just fine; why don’t capture filters work?</h3>
+<h3 id="_i_can_set_a_display_filter_just_fine_why_dont_capture_filters_work">I can set a display filter just fine; why don’t capture filters work?</h3>
 <div class="paragraph">
 <p>Capture filters currently use a different syntax than display
 filters. Here’s the corresponding section from the
@@ -910,7 +910,7 @@ CRC-32 value or not.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_i_m_capturing_packets_on_a_machine_on_a_vlan_why_don_t_the_packets_i_m_capturing_have_vlan_tags">I’m capturing packets on a machine on a VLAN; why don’t the packets I’m capturing have VLAN tags?</h3>
+<h3 id="_im_capturing_packets_on_a_machine_on_a_vlan_why_dont_the_packets_im_capturing_have_vlan_tags">I’m capturing packets on a machine on a VLAN; why don’t the packets I’m capturing have VLAN tags?</h3>
 <div class="paragraph">
 <p>You might be capturing on what might be called a "VLAN interface" -
 the way a particular OS makes VLANs plug into the networking stack
@@ -1103,7 +1103,7 @@ problem with one or more of:</p>
 <p>the device driver for the interface you’re using;</p>
 </li>
 <li>
-<p>the WinPcap library and/or the WinPcap device driver;</p>
+<p>the Npcap library and/or the Npcap device driver;</p>
 </li>
 </ul>
 </div>
@@ -1164,7 +1164,7 @@ Reports, Questions, Suggestions, etc" section.</p>
 <div class="paragraph">
 <p>You may also want to ask the
 <a href="mailto:wireshark-users@wireshark.org">wireshark-users@wireshark.org</a> and
-the <a href="mailto:winpcap-users@winpcap.org">winpcap-users@winpcap.org</a> mailing
+the <a href="mailto:dev@nmap.org">dev@nmap.org</a> mailing
 lists to see if anybody happens to know about the problem and know a
 workaround or fix for the problem. (Note that you will have to subscribe
 to that list in order to be allowed to mail to it; see
@@ -1175,14 +1175,14 @@ not just with Wireshark.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_i_m_running_wireshark_on_windows_why_do_no_network_interfaces_show_up_in_the_list_of_interfaces_in_the_interface_field_in_the_dialog_box_popped_up_by_capture_start">I’m running Wireshark on Windows; why do no network interfaces show up in the list of interfaces in the "Interface:" field in the dialog box popped up by "Capture→Start"?</h3>
+<h3 id="_im_running_wireshark_on_windows_why_do_no_network_interfaces_show_up_in_the_list_of_interfaces_in_the_interface_field_in_the_dialog_box_popped_up_by_capturestart">I’m running Wireshark on Windows; why do no network interfaces show up in the list of interfaces in the "Interface:" field in the dialog box popped up by "Capture→Start"?</h3>
 <div class="paragraph">
 <p>This is really <a href="#capprobwin">the same question as a previous one</a>;
 see the response to that question.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_i_m_running_wireshark_on_windows_why_am_i_not_seeing_any_traffic_being_sent_by_the_machine_running_wireshark">I’m running Wireshark on Windows; why am I not seeing any traffic being sent by the machine running Wireshark?</h3>
+<h3 id="_im_running_wireshark_on_windows_why_am_i_not_seeing_any_traffic_being_sent_by_the_machine_running_wireshark">I’m running Wireshark on Windows; why am I not seeing any traffic being sent by the machine running Wireshark?</h3>
 <div class="paragraph">
 <p>If you are running some form of VPN client software, it might be
 causing this problem; people have seen this problem when they have Check
@@ -1209,7 +1209,7 @@ on that interface.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_i_m_trying_to_capture_802_11_traffic_on_windows_why_am_i_not_seeing_any_packets">I’m trying to capture 802.11 traffic on Windows; why am I not seeing any packets?</h3>
+<h3 id="_im_trying_to_capture_802_11_traffic_on_windows_why_am_i_not_seeing_any_packets">I’m trying to capture 802.11 traffic on Windows; why am I not seeing any packets?</h3>
 <div class="paragraph">
 <p>At least some 802.11 card drivers on Windows appear not to see any
 packets if they’re running in promiscuous mode. Try turning promiscuous
@@ -1226,14 +1226,14 @@ various adapters and drivers with WinPcap.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_i_m_trying_to_capture_802_11_traffic_on_windows_why_am_i_seeing_packets_received_by_the_machine_on_which_i_m_capturing_traffic_but_not_packets_sent_by_that_machine">I’m trying to capture 802.11 traffic on Windows; why am I seeing packets received by the machine on which I’m capturing traffic, but not packets sent by that machine?</h3>
+<h3 id="_im_trying_to_capture_802_11_traffic_on_windows_why_am_i_seeing_packets_received_by_the_machine_on_which_im_capturing_traffic_but_not_packets_sent_by_that_machine">I’m trying to capture 802.11 traffic on Windows; why am I seeing packets received by the machine on which I’m capturing traffic, but not packets sent by that machine?</h3>
 <div class="paragraph">
 <p>This appears to be another problem with promiscuous mode; try turning
 it off.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_i_m_trying_to_capture_ethernet_vlan_traffic_on_windows_and_i_m_capturing_on_a_raw_ethernet_device_rather_than_a_vlan_interface_so_that_i_can_see_the_vlan_headers_why_am_i_seeing_packets_received_by_the_machine_on_which_i_m_capturing_traffic_but_not_packets_sent_by_that_machine">I’m trying to capture Ethernet VLAN traffic on Windows, and I’m capturing on a "raw" Ethernet device rather than a "VLAN interface", so that I can see the VLAN headers; why am I seeing packets received by the machine on which I’m capturing traffic, but not packets sent by that machine?</h3>
+<h3 id="_im_trying_to_capture_ethernet_vlan_traffic_on_windows_and_im_capturing_on_a_raw_ethernet_device_rather_than_a_vlan_interface_so_that_i_can_see_the_vlan_headers_why_am_i_seeing_packets_received_by_the_machine_on_which_im_capturing_traffic_but_not_packets_sent_by_that_machine">I’m trying to capture Ethernet VLAN traffic on Windows, and I’m capturing on a "raw" Ethernet device rather than a "VLAN interface", so that I can see the VLAN headers; why am I seeing packets received by the machine on which I’m capturing traffic, but not packets sent by that machine?</h3>
 <div class="paragraph">
 <p>The way the Windows networking code works probably means that packets
 are sent on a "VLAN interface" rather than the "raw" device, so packets
@@ -1246,7 +1246,7 @@ seeing VLAN headers and seeing outgoing packets.</p>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_capturing_packets_on_un_xes">Capturing packets on UN*Xes</h2>
+<h2 id="_capturing_packets_on_unxes">Capturing packets on UN*Xes</h2>
 <div class="sectionbody">
 <div class="sect2">
 <h3 id="capprobunix">I’m running Wireshark on a UNIX-flavored OS; why does some network interface on my machine not show up in the list of interfaces in the "Interface:" field in the dialog box popped up by "Capture→Start", and/or why does Wireshark give me an error if I try to capture on that interface?</h3>
@@ -1366,14 +1366,14 @@ problem occurs with <code>tcpdump</code> not just with Wireshark.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_i_m_running_wireshark_on_a_unix_flavored_os_why_do_no_network_interfaces_show_up_in_the_list_of_interfaces_in_the_interface_field_in_the_dialog_box_popped_up_by_capture_start">I’m running Wireshark on a UNIX-flavored OS; why do no network interfaces show up in the list of interfaces in the "Interface:" field in the dialog box popped up by "Capture→Start"?</h3>
+<h3 id="_im_running_wireshark_on_a_unix_flavored_os_why_do_no_network_interfaces_show_up_in_the_list_of_interfaces_in_the_interface_field_in_the_dialog_box_popped_up_by_capturestart">I’m running Wireshark on a UNIX-flavored OS; why do no network interfaces show up in the list of interfaces in the "Interface:" field in the dialog box popped up by "Capture→Start"?</h3>
 <div class="paragraph">
 <p>This is really <a href="#capprobunix">the same question as the previous
 one</a>; see the response to that question.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_i_m_capturing_packets_on_linux_why_do_the_time_stamps_have_only_100ms_resolution_rather_than_1us_resolution">I’m capturing packets on Linux; why do the time stamps have only 100ms resolution, rather than 1us resolution?</h3>
+<h3 id="_im_capturing_packets_on_linux_why_do_the_time_stamps_have_only_100ms_resolution_rather_than_1us_resolution">I’m capturing packets on Linux; why do the time stamps have only 100ms resolution, rather than 1us resolution?</h3>
 <div class="paragraph">
 <p>Wireshark gets time stamps from libpcap/Npcap, and libpcap/Npcap get
 them from the OS kernel, so Wireshark - and any other program using
@@ -1505,14 +1505,14 @@ preferences file by adding a <code>tcp.check_checksum:false</code> line.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_i_ve_just_installed_wireshark_and_the_traffic_on_my_local_lan_is_boring_where_can_i_find_more_interesting_captures">I’ve just installed Wireshark, and the traffic on my local LAN is boring. Where can I find more interesting captures?</h3>
+<h3 id="_ive_just_installed_wireshark_and_the_traffic_on_my_local_lan_is_boring_where_can_i_find_more_interesting_captures">I’ve just installed Wireshark, and the traffic on my local LAN is boring. Where can I find more interesting captures?</h3>
 <div class="paragraph">
 <p>We have a collection of strange and exotic sample capture files at
 <a href="https://wiki.wireshark.org/SampleCaptures">https://wiki.wireshark.org/SampleCaptures</a></p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_why_doesn_t_wireshark_correctly_identify_rtp_packets_it_shows_them_only_as_udp">Why doesn’t Wireshark correctly identify RTP packets? It shows them only as UDP.</h3>
+<h3 id="_why_doesnt_wireshark_correctly_identify_rtp_packets_it_shows_them_only_as_udp">Why doesn’t Wireshark correctly identify RTP packets? It shows them only as UDP.</h3>
 <div class="paragraph">
 <p>Wireshark can identify a UDP datagram as containing a packet of a
 particular protocol running atop UDP only if</p>
@@ -1559,7 +1559,7 @@ particular protocol.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_why_doesn_t_wireshark_show_yahoo_messenger_packets_in_captures_that_contain_yahoo_messenger_traffic">Why doesn’t Wireshark show Yahoo Messenger packets in captures that contain Yahoo Messenger traffic?</h3>
+<h3 id="_why_doesnt_wireshark_show_yahoo_messenger_packets_in_captures_that_contain_yahoo_messenger_traffic">Why doesn’t Wireshark show Yahoo Messenger packets in captures that contain Yahoo Messenger traffic?</h3>
 <div class="paragraph">
 <p>Wireshark only recognizes as Yahoo Messenger traffic packets to or
 from TCP port 3050 that begin with "YPNS", "YHOO", or "YMSG". TCP
@@ -1621,6 +1621,6 @@ software designed to be an IDS, such as <a href="https://www.snort.org/">Snort</
 </div>
 </div><div id="footer">
 <div id="footer-text">
-Last updated 2019-02-15 16:17:53 UTC
+Last updated 2019-04-01 16:38:46 UTC
 </div>
 </div>
