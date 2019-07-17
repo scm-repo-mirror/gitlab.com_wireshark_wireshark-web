@@ -369,6 +369,7 @@ $(function() {
 
 });
 document.addEventListener('DOMContentLoaded', function() {
+  init_fill_dl();
   update_dl_elements(".{{ download_selector }}", "{{ versions.download_prefix }}");
   fill_dl_mirrors("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
 });
