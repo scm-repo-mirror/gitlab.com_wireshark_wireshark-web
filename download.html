@@ -369,7 +369,7 @@ $(function() {
 
 });
 document.addEventListener('DOMContentLoaded', function() {
-  update_dl_elements(".list-ws-download", "{{ versions.download_prefix }}");
+  update_dl_elements(".{{ download_selector }}", "{{ versions.download_prefix }}");
   fill_dl_mirrors("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
 });
 </script>
