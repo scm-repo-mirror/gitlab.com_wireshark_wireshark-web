@@ -150,6 +150,6 @@ function fill_dl_mirrors() {
 };
 
 // ...and away we go!
-$(document).ready(function(){
+document.addEventListener('DOMContentLoaded', function () {
   find_platform();
 });
