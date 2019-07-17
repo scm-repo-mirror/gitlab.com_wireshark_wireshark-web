@@ -127,7 +127,7 @@ function init_fill_dl() {
     platform = navigator.platform.toLowerCase();
   }
   fill_dl_nitialized = true;
-};
+}
 
 function update_dl_elements(selector, url_pfx) {
   init_fill_dl();
@@ -155,4 +155,4 @@ function fill_dl_mirrors() {
   });
   mirr_html += '</ul>\n';
   $("#dl_mirrors").html(mirr_html);
-};
+}
