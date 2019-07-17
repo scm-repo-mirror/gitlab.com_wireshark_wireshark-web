@@ -125,8 +125,9 @@ function find_platform() {
   }
 };
 
-function update_dl_elements(selector, url_pfx) {
+function update_dl_elements(class, url_pfx) {
   var re = new RegExp(url_pfx, 'gm');
+  var selector = "." + class;
   $(selector).each(function() {
     var pre_html = $(this).html();
     var post_html = pre_html.replace(re, wr_loc['url']);
