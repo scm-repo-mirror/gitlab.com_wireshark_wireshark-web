@@ -2,6 +2,7 @@
 // Requires scripts jQuery + Bootstrap
 // Requires variables stable_ver, oldstable_ver, development_ver
 
+var fill_dl_nitialized = false;
 //var dl_arrow = '<img src="/image/dlarrow.png">';
 //var dl_arrow = '<i class="glyphicon glyphicon-download"></i>';
 var dl_arrow = '<i class="fa fa-download"></i>';
@@ -95,7 +96,7 @@ function fill_mirrors(stable_ver, oldstable_ver, development_ver) {
     }
 }
 
-// Figure out the client platform
+// Figure out the client platform. MUST be called before other functions.
 // http://msdn.microsoft.com/en-us/library/ms537503.aspx
 // http://www.useragentstring.com
 // http://www.tech-archive.net/Archive/Scripting/microsoft.public.scripting.jscript/2004-11/0404.html
@@ -113,7 +114,9 @@ function fill_mirrors(stable_ver, oldstable_ver, development_ver) {
 // Firefox OS X 10.10: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.10; rv:29.0) Gecko/20100101 Firefox/29.0
 // Chrome Windows Server 2008 r2: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36
 var platform = 'Unknown';
-function find_platform() {
+function init_fill_dl() {
+  if (fill_dl_nitialized) return;
+
   ua = navigator.userAgent;
 
   if (ua.search(/Win64[; ]+x64/i) >= 0 || ua.search(/WOW64/i) >= 0) {
@@ -123,9 +126,12 @@ function find_platform() {
   } else if (navigator.platform) {
     platform = navigator.platform.toLowerCase();
   }
-};
+  fill_dl_nitialized = true;
+}
 
 function update_dl_elements(selector, url_pfx) {
+  init_fill_dl();
+
   var re = new RegExp(url_pfx, 'gm');
   $(selector).each(function() {
     var pre_html = $(this).html();
@@ -140,6 +146,8 @@ function update_dl_elements(selector, url_pfx) {
 }
 
 function fill_dl_mirrors() {
+  init_fill_dl();
+
   var mirr_html = '<ul class="item-list">\n';
   locations.sort(name_sort);
   $.each(locations, function(loc) {
@@ -147,9 +155,4 @@ function fill_dl_mirrors() {
   });
   mirr_html += '</ul>\n';
   $("#dl_mirrors").html(mirr_html);
-};
-
-// ...and away we go!
-$(document).ready(function(){
-  find_platform();
-});
+}
