@@ -105,7 +105,7 @@
   <p>
   You are welcome to mirror this site using
   {{ link.href('http://rsync.samba.org/', 'rsync') }}.  We recommend against
-  using HTTP &#8212; it's horribly inefficient for this sort of
+  using HTTP — it's horribly inefficient for this sort of
   thing.
   </p>
 
@@ -115,13 +115,24 @@
 
   <ul class="item-list">
 
-    <li><code>rsync://rsync.wireshark.org/wsweb</code> <i>(Wireshark web site sans downloads)</i>
     <li><code>rsync://rsync.wireshark.org/wsdl</code>  <i>(Wireshark download area)</i>
+    <li><code>rsync://rsync.wireshark.org/wsweb</code> <i>(Wireshark web site sans downloads)</i>
 
   </ul>
 
   <p>
-  To mirror the entire web site you could do something like this:
+    To mirror the download area you could do something like this:
+  </p>
+
+  <pre class="term">
+    mkdir wsdownload
+    rsync -rtlvz rsync://rsync.wireshark.org/wsdl wsdownload
+  </pre>
+
+  <p>
+    You can also mirror the entire web site, although this will likely
+    be deprecated or removed at some point. To do so you could do
+    something like this:
   </p>
 
   <pre class="term">
@@ -132,19 +143,9 @@
   </pre>
 
   <p>
-  (the "--exclude=" bit ensures that the "--delete" flag doesn't
-  clobber the download area each time).
+    The "--exclude=" bit ensures that the "--delete" flag doesn't
+    clobber the download area each time.
   </p>
-
-  <p>
-  If you only want to mirror the download area you could do something
-  like this:
-  </p>
-
-  <pre class="term">
-  mkdir wsdownload
-  rsync -rtlvz rsync://rsync.wireshark.org/wsdl wsdownload
-  </pre>
 
   <p>
   We recommend updating the mirror between one and four times
