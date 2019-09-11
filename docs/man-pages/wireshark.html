@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>wireshark - The Wireshark Network Analyzer 3.0.3</title>
+<title>wireshark - The Wireshark Network Analyzer 3.0.4</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -2412,10 +2412,10 @@
 
 <dl>
 
-<dt id="WIRESHARK_APPDATA">WIRESHARK_APPDATA</dt>
+<dt id="WIRESHARK_CONFIG_DIR">WIRESHARK_CONFIG_DIR</dt>
 <dd>
 
-<p>On Windows, Wireshark normally stores all application data in %APPDATA% or %USERPROFILE%. You can override the default location by exporting this environment variable to specify an alternate location.</p>
+<p>This environment variable overrides the location of personal configuration files. It defaults to <i>$XDG_CONFIG_HOME/wireshark</i> (or <i>$HOME/.wireshark</i> if the former is missing while the latter exists). On Windows, <i>%APPDATA%\Wireshark</i> is used instead. Available since Wireshark 3.0.</p>
 
 </dd>
 <dt id="WIRESHARK_DEBUG_WMEM_OVERRIDE">WIRESHARK_DEBUG_WMEM_OVERRIDE</dt>
@@ -3516,6 +3516,7 @@
     Dan Robertson               &lt;danlrobertson89[AT]gmail.com&gt;
     Dana Sy                     &lt;dana.hayden.sy[AT]gmail.com&gt;
     Daniel Hirschberger &lt;daniel.hirschberger+wireshark[AT]rub.de&gt;
+    Daniel Kamil Kozar  &lt;dkk089[AT]gmail.com&gt;
     Daniel Mack         &lt;daniel[AT]zonque.org&gt;
     Daniel McLean               &lt;maczor[AT]gmail.com&gt;
     Daniel Mouscher             &lt;dmouscher[AT]gmail.com&gt;
@@ -3904,6 +3905,7 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Radhashyam Behera   &lt;radhashyambehera[AT]gmail.com&gt;
     Rado Radoulov               &lt;rad0x6f[AT]gmail.com&gt;
     Ralf Nasilowski             &lt;Ralf.Nasilowski[AT]ise.de&gt;
+    Ralph Boehme                &lt;slow[AT]samba.org&gt;
     Ray Gomez           &lt;rayvincent.gomez[AT]gmail.com&gt;
     Remi Gacogne                &lt;remi.gacogne[AT]powerdns.com&gt;
     Remous-Aris Koutsiamanis &lt;aris[AT]ariskou.com&gt;
