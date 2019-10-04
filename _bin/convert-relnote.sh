@@ -41,9 +41,13 @@ JINJAFILE="wireshark-$VERSION.html"
 
 echo "Copying $RELNOTE to $UPDATEDIR/$JINJAFILE"
 
-cp $RELNOTE $UPDATEDIR/$JINJAFILE || exit 1
+#cp $RELNOTE $UPDATEDIR/$JINJAFILE || exit 1
 
-# svn info $UPDATEDIR/$JINJAFILE > /dev/null 2>&1 || svn add $UPDATEDIR/$JINJAFILE
+gsed \
+    '/<\/head>/i <base target="_blank">'
+    < $RELNOTE \
+    > $UPDATEDIR/$JINJAFILE || exit 1
+
 ( cd $UPDATEDIR && git add $JINJAFILE )
 
 echo "Converting $RELNOTE to $JINJAFILE"
