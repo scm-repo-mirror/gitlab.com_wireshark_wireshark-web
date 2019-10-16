@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.19.2 -->
-<!-- CreationDate: Fri Jun 15 15:28:40 2012 -->
+<!-- CreationDate: Wed Oct 16 09:31:45 2019 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -24,7 +24,6 @@
 <a href="#DESCRIPTION">DESCRIPTION</a><br>
 <a href="#EXAMPLES">EXAMPLES</a><br>
 <a href="#SEE ALSO">SEE ALSO</a><br>
-<a href="#AUTHORS">AUTHORS</a><br>
 <a href="#BUGS">BUGS</a><br>
 
 <hr>
@@ -46,8 +45,8 @@
 is used to compile a string into a filter program. The
 resulting filter program can then be applied to some stream
 of packets to determine which packets will be supplied to
-<b>pcap_loop()</b>, <b>pcap_dispatch()</b>,
-<b>pcap_next()</b>, or <b>pcap_next_ex()</b>.</p>
+<b>pcap_loop(3PCAP)</b>, <b>pcap_dispatch(3PCAP)</b>,
+<b>pcap_next(3PCAP)</b>, or <b>pcap_next_ex(3PCAP)</b>.</p>
 
 <p style="margin-left:11%; margin-top: 1em">The <i>filter
 expression</i> consists of one or more <i>primitives</i>.
@@ -67,13 +66,13 @@ different kinds of qualifier:</p>
 <td width="78%">
 
 
-<p style="margin-top: 1em" valign="top">qualifiers say what
-kind of thing the id name or number refers to. Possible
-types are <b>host</b>, <b>net , port</b> and
-<b>portrange</b>. E.g., &lsquo;host foo&rsquo;, &lsquo;net
-128.3&rsquo;, &lsquo;port 20&rsquo;, &lsquo;portrange
-6000-6008&rsquo;. If there is no type qualifier, <b>host</b>
-is assumed.</p></td>
+<p style="margin-top: 1em" valign="top"><i>type</i>
+qualifiers say what kind of thing the id name or number
+refers to. Possible types are <b>host</b>, <b>net , port</b>
+and <b>portrange</b>. E.g., &lsquo;host foo&rsquo;,
+&lsquo;net 128.3&rsquo;, &lsquo;port 20&rsquo;,
+&lsquo;portrange 6000-6008&rsquo;. If there is no type
+qualifier, <b>host</b> is assumed.</p></td>
 <tr valign="top" align="left">
 <td width="11%"></td>
 <td width="7%">
@@ -84,22 +83,17 @@ is assumed.</p></td>
 <td width="78%">
 
 
-<p style="margin-top: 1em" valign="top">qualifiers specify
-a particular transfer direction to and/or from <i>id</i>.
-Possible directions are <b>src</b>, <b>dst</b>, <b>src or
-dst</b>, <b>src and dst</b>, <b>ra</b>, <b>ta</b>,
-<b>addr1</b>, <b>addr2</b>, <b>addr3</b>, and <b>addr4</b>.
-E.g., &lsquo;src foo&rsquo;, &lsquo;dst net 128.3&rsquo;,
-&lsquo;src or dst port ftp-data&rsquo;. If there is no dir
-qualifier, <b>src or dst</b> is assumed. The <b>ra</b>,
-<b>ta</b>, <b>addr1</b>, <b>addr2</b>, <b>addr3</b>, and
-<b>addr4</b> qualifiers are only valid for IEEE 802.11
-Wireless LAN link layers. For some link layers, such as SLIP
-and the &lsquo;&lsquo;cooked&rsquo;&rsquo; Linux capture
-mode used for the &lsquo;&lsquo;any&rsquo;&rsquo; device and
-for some other device types, the <b>inbound</b> and
-<b>outbound</b> qualifiers can be used to specify a desired
-direction.</p> </td>
+<p style="margin-top: 1em" valign="top"><i>dir</i>
+qualifiers specify a particular transfer direction to and/or
+from <i>id</i>. Possible directions are <b>src</b>,
+<b>dst</b>, <b>src or dst</b>, <b>src and dst</b>,
+<b>ra</b>, <b>ta</b>, <b>addr1</b>, <b>addr2</b>,
+<b>addr3</b>, and <b>addr4</b>. E.g., &lsquo;src foo&rsquo;,
+&lsquo;dst net 128.3&rsquo;, &lsquo;src or dst port
+ftp-data&rsquo;. If there is no dir qualifier, <b>src or
+dst</b> is assumed. The <b>ra</b>, <b>ta</b>, <b>addr1</b>,
+<b>addr2</b>, <b>addr3</b>, and <b>addr4</b> qualifiers are
+only valid for IEEE 802.11 Wireless LAN link layers.</p></td>
 <tr valign="top" align="left">
 <td width="11%"></td>
 <td width="7%">
@@ -110,10 +104,10 @@ direction.</p> </td>
 <td width="78%">
 
 
-<p style="margin-top: 1em" valign="top">qualifiers restrict
-the match to a particular protocol. Possible protos are:
-<b>ether</b>, <b>fddi</b>, <b>tr</b>, <b>wlan</b>,
-<b>ip</b>, <b>ip6</b>, <b>arp</b>, <b>rarp</b>,
+<p style="margin-top: 1em" valign="top"><i>proto</i>
+qualifiers restrict the match to a particular protocol.
+Possible protos are: <b>ether</b>, <b>fddi</b>, <b>tr</b>,
+<b>wlan</b>, <b>ip</b>, <b>ip6</b>, <b>arp</b>, <b>rarp</b>,
 <b>decnet</b>, <b>tcp</b> and <b>udp</b>. E.g., &lsquo;ether
 src foo&rsquo;, &lsquo;arp net 128.3&rsquo;, &lsquo;tcp port
 21&rsquo;, &lsquo;udp portrange 7000-7009&rsquo;,
@@ -201,8 +195,13 @@ match.</p>
 
 <p style="margin-left:22%;">True if the Ethernet
 destination address is <i>ehost</i>. <i>Ehost</i> may be
-either a name from /etc/ethers or a number (see
-<i>ethers</i>(3N) for numeric format).</p>
+either a name from /etc/ethers or a numerical MAC address of
+the form &quot;xx:xx:xx:xx:xx:xx&quot;,
+&quot;xx.xx.xx.xx.xx.xx&quot;,
+&quot;xx-xx-xx-xx-xx-xx&quot;, &quot;xxxx.xxxx.xxxx&quot;,
+&quot;xxxxxxxxxxxx&quot;, or various mixes of
+&rsquo;:&rsquo;, &rsquo;.&rsquo;, and &rsquo;-&rsquo;, where
+each &quot;x&quot; is a hex digit (0-9, a-f, or A-F).</p>
 
 <p style="margin-left:11%;"><b>ether src</b>
 <i>ehost</i></p>
@@ -363,9 +362,8 @@ packet (see <i>ip</i>(4P)) of protocol type <i>protocol</i>.
 <b>pim</b>, <b>ah</b>, <b>esp</b>, <b>vrrp</b>, <b>udp</b>,
 or <b>tcp</b>. Note that the identifiers <b>tcp</b>,
 <b>udp</b>, and <b>icmp</b> are also keywords and must be
-escaped via backslash (\), which is \\ in the C-shell. Note
-that this primitive does not chase the protocol header
-chain.</p>
+escaped via backslash (\). Note that this primitive does not
+chase the protocol header chain.</p>
 
 <p style="margin-left:11%;"><b>ip6 proto</b>
 <i>protocol</i></p>
@@ -373,6 +371,23 @@ chain.</p>
 <p style="margin-left:22%;">True if the packet is an IPv6
 packet of protocol type <i>protocol</i>. Note that this
 primitive does not chase the protocol header chain.</p>
+
+<p style="margin-left:11%;"><b>proto</b>
+<i>protocol</i></p>
+
+<p style="margin-left:22%;">True if the packet is an IPv4
+or IPv6 packet of protocol type <i>protocol</i>. Note that
+this primitive does not chase the protocol header chain.</p>
+
+<p style="margin-left:11%;"><b>tcp</b>, <b>udp</b>,
+<b>icmp</b></p>
+
+<p style="margin-left:22%;">Abbreviations for:</p>
+
+<p style="margin-left:29%;"><b>proto</b> <i>p</i></p>
+
+<p style="margin-left:22%;"><b>where</b> <i>p</i> is one of
+the above protocols.</p>
 
 <p style="margin-left:11%;"><b>ip6 protochain</b>
 <i>protocol</i></p>
@@ -390,13 +405,22 @@ may contain, for example, authentication header, routing
 header, or hop-by-hop option header, between IPv6 header and
 TCP header. The BPF code emitted by this primitive is
 complex and cannot be optimized by the BPF optimizer code,
-so this can be somewhat slow.</p>
+and is not supported by filter engines in the kernel, so
+this can be somewhat slow, and may cause more packets to be
+dropped.</p>
 
 <p style="margin-left:11%;"><b>ip protochain</b>
 <i>protocol</i></p>
 
 <p style="margin-left:22%;">Equivalent to <b>ip6
 protochain</b> <i>protocol</i>, but this is for IPv4.</p>
+
+<p style="margin-left:11%;"><b>protochain</b>
+<i>protocol</i></p>
+
+<p style="margin-left:22%;">True if the packet is an IPv4
+or IPv6 packet of protocol type <i>protocol</i>. Note that
+this primitive chases the protocol header chain.</p>
 
 <p style="margin-left:11%;"><b>ether broadcast</b></p>
 
@@ -449,13 +473,13 @@ identifiers are also keywords and must be escaped via
 backslash (\).</p>
 
 <p style="margin-left:22%; margin-top: 1em">[In the case of
-FDDI (e.g., &lsquo;<b>fddi protocol arp</b>&rsquo;), Token
-Ring (e.g., &lsquo;<b>tr protocol arp</b>&rsquo;), and IEEE
-802.11 wireless LANS (e.g., &lsquo;<b>wlan protocol
-arp</b>&rsquo;), for most of those protocols, the protocol
-identification comes from the 802.2 Logical Link Control
-(LLC) header, which is usually layered on top of the FDDI,
-Token Ring, or 802.11 header.</p>
+FDDI (e.g., &lsquo;<b>fddi proto arp</b>&rsquo;), Token Ring
+(e.g., &lsquo;<b>tr proto arp</b>&rsquo;), and IEEE 802.11
+wireless LANS (e.g., &lsquo;<b>wlan proto arp</b>&rsquo;),
+for most of those protocols, the protocol identification
+comes from the 802.2 Logical Link Control (LLC) header,
+which is usually layered on top of the FDDI, Token Ring, or
+802.11 header.</p>
 
 <p style="margin-left:22%; margin-top: 1em">When filtering
 for most protocol identifiers on FDDI, Token Ring, or
@@ -559,6 +583,30 @@ LLC header, the 802.3-with-no-LLC-header encapsulation of
 IPX, and the IPX etype in a SNAP frame.</p></td>
 </table>
 
+<p style="margin-left:11%;"><b>ip</b>, <b>ip6</b>,
+<b>arp</b>, <b>rarp</b>, <b>atalk</b>, <b>aarp</b>,
+<b>decnet</b>, <b>iso</b>, <b>stp</b>, <b>ipx</b>,
+<b>netbeui</b></p>
+
+<p style="margin-left:22%;">Abbreviations for:</p>
+
+<p style="margin-left:29%;"><b>ether proto</b> <i>p</i></p>
+
+<p style="margin-left:22%;">where <i>p</i> is one of the
+above protocols.</p>
+
+<p style="margin-left:11%;"><b>lat</b>, <b>moprc</b>,
+<b>mopdl</b></p>
+
+<p style="margin-left:22%;">Abbreviations for:</p>
+
+<p style="margin-left:29%;"><b>ether proto</b> <i>p</i></p>
+
+<p style="margin-left:22%;">where <i>p</i> is one of the
+above protocols. Note that not all applications using
+<b>pcap</b>(3PCAP) currently know how to parse these
+protocols.</p>
+
 <p style="margin-left:11%;"><b>decnet src</b>
 <i>host</i></p>
 
@@ -579,6 +627,224 @@ address is <i>host</i>.</p>
 
 <p style="margin-left:22%;">True if either the DECNET
 source or destination address is <i>host</i>.</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="11%"></td>
+<td width="4%">
+
+
+<p style="margin-top: 1em" valign="top"><b>llc</b></p></td>
+<td width="7%"></td>
+<td width="78%">
+
+
+<p style="margin-top: 1em" valign="top">True if the packet
+has an 802.2 LLC header. This includes:</p></td>
+</table>
+
+<p style="margin-left:22%; margin-top: 1em">Ethernet
+packets with a length field rather than a type field that
+aren&rsquo;t raw NetWare-over-802.3 packets;</p>
+
+<p style="margin-left:22%; margin-top: 1em">IEEE 802.11
+data packets;</p>
+
+<p style="margin-left:22%; margin-top: 1em">Token Ring
+packets (no check is done for LLC frames);</p>
+
+<p style="margin-left:22%; margin-top: 1em">FDDI packets
+(no check is done for LLC frames);</p>
+
+
+<p style="margin-left:22%; margin-top: 1em">LLC-encapsulated
+ATM packets, for SunATM on Solaris.</p>
+
+<p style="margin-left:11%;"><b>llc</b> type</p>
+
+<p style="margin-left:22%;">True if the packet has an 802.2
+LLC header and has the specified <i>type</i>. <i>type</i>
+can be one of:</p>
+
+<table width="100%" border=0 rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>i</b></p></td>
+<td width="3%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">Information (I)
+PDUs</p> </td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>s</b></p></td>
+<td width="3%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">Supervisory (S)
+PDUs</p> </td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>u</b></p></td>
+<td width="3%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">Unnumbered (U)
+PDUs</p> </td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>rr</b></p></td>
+<td width="3%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">Receiver Ready (RR)
+S PDUs</p></td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>rnr</b></p></td>
+<td width="3%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">Receiver Not Ready
+(RNR) S PDUs</p></td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>rej</b></p></td>
+<td width="3%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">Reject (REJ) S
+PDUs</p> </td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>ui</b></p></td>
+<td width="3%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">Unnumbered
+Information (UI) U PDUs</p></td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>ua</b></p></td>
+<td width="3%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">Unnumbered
+Acknowledgment (UA) U PDUs</p></td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>disc</b></p></td>
+<td width="3%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">Disconnect (DISC) U
+PDUs</p> </td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>sabme</b></p></td>
+<td width="3%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">Set Asynchronous
+Balanced Mode Extended (SABME) U PDUs</p></td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>test</b></p></td>
+<td width="3%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">Test (TEST) U
+PDUs</p> </td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>xid</b></p></td>
+<td width="3%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">Exchange
+Identification (XID) U PDUs</p></td>
+<tr valign="top" align="left">
+<td width="22%"></td>
+<td width="7%">
+
+
+<p style="margin-top: 1em" valign="top"><b>frmr</b></p></td>
+<td width="3%"></td>
+<td width="68%">
+
+
+<p style="margin-top: 1em" valign="top">Frame Reject (FRMR)
+U PDUs</p></td>
+</table>
+
+<p style="margin-left:11%;"><b>inbound</b></p>
+
+<p style="margin-left:22%;">Packet was received by the host
+performing the capture rather than being sent by that host.
+This is only supported for certain link-layer types, such as
+SLIP and the &lsquo;&lsquo;cooked&rsquo;&rsquo; Linux
+capture mode used for the &lsquo;&lsquo;any&rsquo;&rsquo;
+device and for some other device types.</p>
+
+<p style="margin-left:11%;"><b>outbound</b></p>
+
+<p style="margin-left:22%;">Packet was sent by the host
+performing the capture rather than being received by that
+host. This is only supported for certain link-layer types,
+such as SLIP and the &lsquo;&lsquo;cooked&rsquo;&rsquo;
+Linux capture mode used for the
+&lsquo;&lsquo;any&rsquo;&rsquo; device and for some other
+device types.</p>
 
 <p style="margin-left:11%;"><b>ifname</b>
 <i>interface</i></p>
@@ -623,7 +889,7 @@ or FreeBSD&rsquo;s <b>pf</b>(4)).</p>
 
 <p style="margin-left:11%;"><b>ruleset</b> <i>name</i></p>
 
-<p style="margin-left:22%;">Synonomous with the <b>rset</b>
+<p style="margin-left:22%;">Synonymous with the <b>rset</b>
 modifier.</p>
 
 <p style="margin-left:11%;"><b>srnr</b> <i>num</i></p>
@@ -636,7 +902,7 @@ or FreeBSD&rsquo;s <b>pf</b>(4)).</p>
 <p style="margin-left:11%;"><b>subrulenum</b>
 <i>num</i></p>
 
-<p style="margin-left:22%;">Synonomous with the <b>srnr</b>
+<p style="margin-left:22%;">Synonymous with the <b>srnr</b>
 modifier.</p>
 
 <p style="margin-left:11%;"><b>action</b> <i>act</i></p>
@@ -644,7 +910,7 @@ modifier.</p>
 <p style="margin-left:22%;">True if PF took the specified
 action when the packet was logged. Known actions are:
 <b>pass</b> and <b>block</b> and, with later versions of
-<b>pf</b>(4)), <b>nat</b>, <b>rdr</b>, <b>binat</b> and
+<b>pf</b>(4), <b>nat</b>, <b>rdr</b>, <b>binat</b> and
 <b>scrub</b> (applies only to packets logged by
 OpenBSD&rsquo;s or FreeBSD&rsquo;s <b>pf</b>(4)).</p>
 
@@ -690,30 +956,6 @@ control frames.</p>
 address, if present, is <i>ehost</i>. The fourth address
 field is only used for WDS (Wireless Distribution System)
 frames.</p>
-
-<p style="margin-left:11%;"><b>ip</b>, <b>ip6</b>,
-<b>arp</b>, <b>rarp</b>, <b>atalk</b>, <b>aarp</b>,
-<b>decnet</b>, <b>iso</b>, <b>stp</b>, <b>ipx</b>,
-<b>netbeui</b></p>
-
-<p style="margin-left:22%;">Abbreviations for:</p>
-
-<p style="margin-left:29%;"><b>ether proto</b> <i>p</i></p>
-
-<p style="margin-left:22%;">where <i>p</i> is one of the
-above protocols.</p>
-
-<p style="margin-left:11%;"><b>lat</b>, <b>moprc</b>,
-<b>mopdl</b></p>
-
-<p style="margin-left:22%;">Abbreviations for:</p>
-
-<p style="margin-left:29%;"><b>ether proto</b> <i>p</i></p>
-
-<p style="margin-left:22%;">where <i>p</i> is one of the
-above protocols. Note that not all applications using
-<b>pcap</b>(3) currently know how to parse these
-protocols.</p>
 
 <p style="margin-left:11%;"><b>type</b>
 <i>wlan_type</i></p>
@@ -844,42 +1086,49 @@ label.</p>
 <p style="margin-top: 1em" valign="top">True if the packet
 is a PPP-over-Ethernet Discovery packet (Ethernet type
 0x8863).</p> </td>
-<tr valign="top" align="left">
-<td width="11%"></td>
-<td width="9%">
-
-
-<p style="margin-top: 1em" valign="top"><b>pppoes</b></p></td>
-<td width="2%"></td>
-<td width="78%">
-
-
-<p style="margin-top: 1em" valign="top">True if the packet
-is a PPP-over-Ethernet Session packet (Ethernet type
-0x8864). Note that the first <b>pppoes</b> keyword
-encountered in <i>expression</i> changes the decoding
-offsets for the remainder of <i>expression</i> on the
-assumption that the packet is a PPPoE session packet.</p></td>
 </table>
+
+<p style="margin-left:11%;"><b>pppoes</b>
+<i>[session_id]</i></p>
+
+<p style="margin-left:22%;">True if the packet is a
+PPP-over-Ethernet Session packet (Ethernet type 0x8864). If
+<i>[session_id]</i> is specified, only true if the packet
+has the specified <i>session_id</i>. Note that the first
+<b>pppoes</b> keyword encountered in <i>expression</i>
+changes the decoding offsets for the remainder of
+<i>expression</i> on the assumption that the packet is a
+PPPoE session packet.</p>
 
 <p style="margin-left:22%; margin-top: 1em">For
 example:</p>
 
-<p style="margin-left:29%;"><b>pppoes &amp;&amp; ip</b></p>
+<p style="margin-left:29%;"><b>pppoes 0x27 &amp;&amp;
+ip</b></p>
 
 <p style="margin-left:22%;">filters IPv4 protocols
-encapsulated in PPPoE.</p>
+encapsulated in PPPoE session id 0x27.</p>
 
-<p style="margin-left:11%;"><b>tcp</b>, <b>udp</b>,
-<b>icmp</b></p>
+<p style="margin-left:11%;"><b>geneve</b> <i>[vni]</i></p>
 
-<p style="margin-left:22%;">Abbreviations for:</p>
+<p style="margin-left:22%;">True if the packet is a Geneve
+packet (UDP port 6081). If <i>[vni]</i> is specified, only
+true if the packet has the specified <i>vni</i>. Note that
+when the <b>geneve</b> keyword is encountered in
+<i>expression</i>, it changes the decoding offsets for the
+remainder of <i>expression</i> on the assumption that the
+packet is a Geneve packet.</p>
 
-<p style="margin-left:29%;"><b>ip proto</b> <i>p</i> <b>or
-ip6 proto</b> <i>p</i></p>
+<p style="margin-left:22%; margin-top: 1em">For
+example:</p>
 
-<p style="margin-left:22%;">where <i>p</i> is one of the
-above protocols.</p>
+<p style="margin-left:29%;"><b>geneve 0xb &amp;&amp;
+ip</b></p>
+
+<p style="margin-left:22%;">filters IPv4 protocols
+encapsulated in Geneve with VNI 0xb. This will match both IP
+directly encapsulated in Geneve as well as IP contained
+inside an Ethernet frame.</p>
 
 <p style="margin-left:11%;"><b>iso proto</b>
 <i>protocol</i></p>
@@ -954,19 +1203,6 @@ of <i>expression</i> on the assumption that the packet is
 either a LANE emulated Ethernet packet or a LANE LE Control
 packet. If <b>lane</b> isn&rsquo;t specified, the tests are
 done under the assumption that the packet is an
-LLC-encapsulated packet.</p></td>
-<tr valign="top" align="left">
-<td width="11%"></td>
-<td width="9%">
-
-
-<p style="margin-top: 1em" valign="top"><b>llc</b></p></td>
-<td width="2%"></td>
-<td width="78%">
-
-
-<p style="margin-top: 1em" valign="top">True if the packet
-is an ATM packet, for SunATM on Solaris, and is an
 LLC-encapsulated packet.</p></td>
 <tr valign="top" align="left">
 <td width="11%"></td>
@@ -1096,11 +1332,20 @@ Release, or Release Done message.</p>
 where <i>relop</i> is one of &gt;, &lt;, &gt;=, &lt;=, =,
 !=, and <i>expr</i> is an arithmetic expression composed of
 integer constants (expressed in standard C syntax), the
-normal binary operators [+, -, *, /, &amp;, |, &lt;&lt;,
-&gt;&gt;], a length operator, and special packet data
-accessors. Note that all comparisons are unsigned, so that,
-for example, 0x80000000 and 0xffffffff are &gt; 0. To access
-data inside the packet, use the following syntax:</p>
+normal binary operators [+, -, *, /, %, &amp;, |, ^,
+&lt;&lt;, &gt;&gt;], a length operator, and special packet
+data accessors. Note that all comparisons are unsigned, so
+that, for example, 0x80000000 and 0xffffffff are &gt; 0.</p>
+
+<p style="margin-left:22%; margin-top: 1em">The % and ^
+operators are currently only supported for filtering in the
+kernel on Linux with 3.7 and later kernels; on all other
+systems, if those operators are used, filtering will be done
+in user mode, which will increase the overhead of capturing
+packets and may cause more packets to be dropped.</p>
+
+<p style="margin-left:22%; margin-top: 1em">To access data
+inside the packet, use the following syntax:</p>
 
 <p style="margin-left:29%;"><i>proto</i> <b>[</b>
 <i>expr</i> <b>:</b> <i>size</i> <b>]</b></p>
@@ -1137,30 +1382,48 @@ intervening fragment.</p>
 and field values may be expressed as names rather than as
 numeric values. The following protocol header field offsets
 are available: <b>icmptype</b> (ICMP type field),
-<b>icmpcode</b> (ICMP code field), and <b>tcpflags</b> (TCP
-flags field).</p>
+<b>icmp6type (ICMP v6 type field) icmpcode (ICMP code
+field), icmp6code (ICMP v6 code field), and tcpflags (TCP
+flags field).</b></p>
 
-<p style="margin-left:22%; margin-top: 1em">The following
-ICMP type field values are available: <b>icmp-echoreply</b>,
-<b>icmp-unreach</b>, <b>icmp-sourcequench</b>,
-<b>icmp-redirect</b>, <b>icmp-echo</b>,
-<b>icmp-routeradvert</b>, <b>icmp-routersolicit</b>,
-<b>icmp-timxceed</b>, <b>icmp-paramprob</b>,
-<b>icmp-tstamp</b>, <b>icmp-tstampreply</b>,
-<b>icmp-ireq</b>, <b>icmp-ireqreply</b>,
-<b>icmp-maskreq</b>, <b>icmp-maskreply</b>.</p>
+<p style="margin-left:22%; margin-top: 1em"><b>The
+following ICMP type field values are available:
+icmp-echoreply, icmp-unreach, icmp-sourcequench,
+icmp-redirect, icmp-echo, icmp-routeradvert,
+icmp-routersolicit, icmp-timxceed, icmp-paramprob,
+icmp-tstamp, icmp-tstampreply, icmp-ireq, icmp-ireqreply,
+icmp-maskreq, icmp-maskreply.</b></p>
 
-<p style="margin-left:22%; margin-top: 1em">The following
-TCP flags field values are available: <b>tcp-fin</b>,
-<b>tcp-syn</b>, <b>tcp-rst</b>, <b>tcp-push</b>,
-<b>tcp-ack</b>, <b>tcp-urg</b>.</p>
+<p style="margin-left:22%; margin-top: 1em"><b>The
+following ICMPv6 type fields are available:
+icmp6-destinationrunreach, icmp6-packettoobig,
+icmp6-timeexceeded, icmp6-parameterproblem, icmp6-echo,
+icmp6-echoreply, icmp6-multicastlistenerquery,
+icmp6-multicastlistenerreportv1,
+icmp6-multicastlistenerdone, icmp6-routersolicit,
+icmp6-routeradvert, icmp6-neighborsolicit,
+icmp6-neighboradvert, icmp6-redirect, icmp6-routerrenum,
+icmp6-nodeinformationquery, icmp6-nodeinformationresponse,
+icmp6-ineighbordiscoverysolicit,
+icmp6-ineighbordiscoveryadvert,
+icmp6-multicastlistenerreportv2,
+icmp6-homeagentdiscoveryrequest,
+icmp6-homeagentdiscoveryreply, icmp6-mobileprefixsolicit,
+icmp6-mobileprefixadvert, icmp6-certpathsolicit,
+icmp6-certpathadvert, icmp6-multicastrouteradvert,
+icmp6-multicastroutersolicit,
+icmp6-multicastrouterterm.</b></p>
+
+<p style="margin-left:22%; margin-top: 1em"><b>The
+following TCP flags field values are available: tcp-fin,
+tcp-syn, tcp-rst, tcp-push, tcp-ack, tcp-urg, tcp-ece,
+tcp-cwr.</b></p>
 
 <p style="margin-left:11%; margin-top: 1em">Primitives may
 be combined using:</p>
 
 <p style="margin-left:22%; margin-top: 1em">A parenthesized
-group of primitives and operators (parentheses are special
-to the Shell and must be escaped).</p>
+group of primitives and operators.</p>
 
 <p style="margin-left:22%; margin-top: 1em">Negation
 (&lsquo;<b>!</b>&rsquo; or &lsquo;<b>not</b>&rsquo;).</p>
@@ -1274,7 +1537,9 @@ ICMP packets that are not echo requests/replies (i.e., not
 ping packets):</p>
 
 <p style="margin-left:22%;"><b>icmp[icmptype] != icmp-echo
-and icmp[icmptype] != icmp-echoreply</b></p>
+and icmp[icmptype] != icmp-echoreply <br>
+icmp6[icmp6type] != icmp6-echo and icmp6[icmp6type] !=
+icmp6-echoreply</b></p>
 
 <a name="SEE ALSO"></a>
 <h2>SEE ALSO</h2>
@@ -1283,43 +1548,18 @@ and icmp[icmptype] != icmp-echoreply</b></p>
 
 <p style="margin-left:11%; margin-top: 1em">pcap(3PCAP)</p>
 
-<a name="AUTHORS"></a>
-<h2>AUTHORS</h2>
-
-
-<p style="margin-left:11%; margin-top: 1em">The original
-authors are:</p>
-
-<p style="margin-left:11%; margin-top: 1em">Van Jacobson,
-Craig Leres and Steven McCanne, all of the Lawrence Berkeley
-National Laboratory, University of California, Berkeley,
-CA.</p>
-
-<p style="margin-left:11%; margin-top: 1em">It is currently
-being maintained by tcpdump.org.</p>
-
-<p style="margin-left:11%; margin-top: 1em">The current
-version of libpcap is available via http:</p>
-
-
-<p style="margin-left:22%; margin-top: 1em"><i>http://www.tcpdump.org/</i></p>
-
-<p style="margin-left:11%; margin-top: 1em">The original
-distribution is available via anonymous ftp:</p>
-
-
-<p style="margin-left:22%; margin-top: 1em"><i>ftp://ftp.ee.lbl.gov/tcpdump.tar.Z</i></p>
-
 <a name="BUGS"></a>
 <h2>BUGS</h2>
 
 
-<p style="margin-left:11%; margin-top: 1em">Please send
-problems, bugs, questions, desirable enhancements, etc.
-to:</p>
+<p style="margin-left:11%; margin-top: 1em">To report a
+security issue please send an e-mail to
+security@tcpdump.org.</p>
 
-
-<p style="margin-left:22%; margin-top: 1em">tcpdump-workers@lists.tcpdump.org</p>
+<p style="margin-left:11%; margin-top: 1em">To report bugs
+and other problems, contribute patches, request a feature,
+provide generic feedback etc please see the file
+<i>CONTRIBUTING</i> in the libpcap source tree root.</p>
 
 <p style="margin-left:11%; margin-top: 1em">Filter
 expressions on fields other than those in Token Ring headers
@@ -1334,7 +1574,8 @@ DS and From DS set.</p>
 <p style="margin-left:11%; margin-top: 1em"><b>ip6
 proto</b> should chase header chain, but at this moment it
 does not. <b>ip6 protochain</b> is supplied for this
-behavior.</p>
+behavior. For example, to match ipv6 fragments: <b>ip6
+protochain 44</b></p>
 
 <p style="margin-left:11%; margin-top: 1em">Arithmetic
 expression against transport layer headers, like
