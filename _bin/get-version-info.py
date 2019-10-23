@@ -21,8 +21,8 @@ from email.utils import parsedate_tz, mktime_tz
 
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
-    'stable':      '3.0.5',
-    'oldstable':   '2.6.11',
+    'stable':      '3.0.6',
+    'oldstable':   '2.6.12',
     'development': '3.1.0',
     'generator':   os.path.basename(__file__)
 }
