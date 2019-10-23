@@ -44,7 +44,7 @@ echo "Copying $RELNOTE to $UPDATEDIR/$JINJAFILE"
 #cp $RELNOTE $UPDATEDIR/$JINJAFILE || exit 1
 
 gsed \
-    '/<\/head>/i <base target="_blank">'
+    '/<\/head>/i <base target="_blank">' \
     < $RELNOTE \
     > $UPDATEDIR/$JINJAFILE || exit 1
 
