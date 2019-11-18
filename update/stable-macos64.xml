@@ -1,0 +1,20 @@
+{%- import 'versions.html' as versions -%}
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+<channel>
+  <title>Wireshark Stable Release</title>
+  <link>https://www.wireshark.org/download.html</link>
+  <description>The latest stable release of Wireshark.</description>
+  <item>
+    <title>Version {{ versions.stable }}</title>
+    <sparkle:minimumSystemVersion>10.12</sparkle:minimumSystemVersion>
+    <pubDate>{{ versions.stable_macos64inst_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
+    <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ versions.stable }}.html</sparkle:releaseNotesLink>
+    <enclosure
+        url="https://1.na.dl.wireshark.org/osx/Wireshark%20{{ versions.stable }}%20Intel%2064.dmg"
+        sparkle:version="{{ versions.stable }}" sparkle:shortVersionString="{{ versions.stable }}"
+        length="{{ versions.stable_macos64inst_bytes }}"
+        type="application/octet-stream"/>
+  </item>
+</channel>
+</rss>
