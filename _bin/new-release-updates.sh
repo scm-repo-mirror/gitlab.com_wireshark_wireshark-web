@@ -36,3 +36,5 @@ git add $ROOTDIR/news/_src/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.yml 2> /dev
 # svn propset svn:keywords Id $ROOTDIR/news/_src/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.yml > /dev/null 2>&1
 git add $ROOTDIR/_templates/news_list.html
 
+cp "$WSDEVDIR/docbook/ws.css" "$ROOTDIR/_assets/css/ws.css"
+git add "$ROOTDIR/_assets/css/ws.css"
