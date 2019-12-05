@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 '''\
 get-version-info - Generate Jinja2 macros for version numbers, dates, and sizes.
 '''
@@ -8,11 +7,11 @@ get-version-info - Generate Jinja2 macros for version numbers, dates, and sizes.
 # Imports
 #
 
-import urllib.request, urllib.error, urllib.parse
 import os.path
-import time
 import sys
+import time
 import traceback
+import urllib.request, urllib.error, urllib.parse
 from email.utils import parsedate_tz, mktime_tz
 
 #
