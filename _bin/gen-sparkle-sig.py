@@ -19,7 +19,7 @@ import urllib.request
 # Globals
 #
 
-dl_pfx = 'https://www.wireshark.org/download/'
+dl_pfx = 'https://www.wireshark.org/download'
 version_info = importlib.import_module("get-version-info").version_info
 
 #
@@ -37,10 +37,10 @@ def main():
     macos64_url = '{}/osx/{}'.format(dl_pfx, macos64_dmg)
     with urllib.request.urlopen(macos64_url) as response:
         with tempfile.NamedTemporaryFile(prefix=macos64_dmg+'.', delete=False) as macos64_tmp:
-            print('downloading {} to {}'.format(macos64_url, macos64_tmp.name))
+            print('Downloading {}\n  to {}'.format(macos64_url, macos64_tmp.name))
             shutil.copyfileobj(response, macos64_tmp)
 
-            print('generating signature for {}'.format(macos64_dmg))
+            print('Generating signature for {}'.format(macos64_dmg))
             macos64_tmp.flush()
             su_cmd = subprocess.run(['sign_update', macos64_tmp.name],
                 capture_output=True,
