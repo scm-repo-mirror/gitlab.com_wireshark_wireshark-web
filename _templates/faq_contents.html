@@ -18,7 +18,7 @@
 <li><a href="#_are_there_any_plans_to_support_your_favorite_protocol">Are there any plans to support {your favorite protocol}?</a></li>
 <li><a href="#_can_wireshark_read_capture_files_from_your_favorite_network_analyzer">Can Wireshark read capture files from {your favorite network analyzer}?</a></li>
 <li><a href="#_what_devices_can_wireshark_use_to_capture_packets">What devices can Wireshark use to capture packets?</a></li>
-<li><a href="#_does_wireshark_work_on_windows_vista_or_windows_server_2008">Does Wireshark work on Windows Vista or Windows Server 2008?</a></li>
+<li><a href="#_does_wireshark_work_on_older_versions_of_windows_such_as_windows_7">Does Wireshark work on older versions of Windows such as Windows 7?</a></li>
 </ul>
 </li>
 <li><a href="#_installing_wireshark">Installing Wireshark</a>
@@ -440,14 +440,18 @@ those network types.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_does_wireshark_work_on_windows_vista_or_windows_server_2008">Does Wireshark work on Windows Vista or Windows Server 2008?</h3>
+<h3 id="_does_wireshark_work_on_older_versions_of_windows_such_as_windows_7">Does Wireshark work on older versions of Windows such as Windows 7?</h3>
 <div class="paragraph">
-<p>Yes, but if you want to capture packets as a normal user, you must
-make sure npf.sys is loaded. Wireshark’s installer enables this by
-default. This is not a concern if you run Wireshark as Administrator,
-but this is discouraged. See the
-<a href="https://wiki.wireshark.org/CaptureSetup/CapturePrivileges#windows">CapturePrivileges</a>
-page on the wiki for more details.</p>
+<p>Each major release branch of Wireshark supports the versions of Windows that are within their product lifecycle at the time of the “.0” release for that branch.
+For example, Wireshark 3.2.0 was released in December 2019, shortly before Windows 7 reached the end of its extended support in January 2020. As a result, each of the Wireshark 3.2.<em>x</em> releases supports Windows 7, even after January 2020.
+See the
+<a href="https://www.wireshark.org/docs/wsug_html_chunked/ChIntroPlatforms.html">Microsoft Windows section of the User’s Guide</a>
+and the
+<a href="https://wiki.wireshark.org/Development/LifeCycle">End Of Life Planning section of the Release Life Cycle wiki page</a>
+for more details.</p>
+</div>
+<div class="paragraph">
+<p>Npcap might not work well on Windows 8 and earlier, so you might want to install WinPcap instead.</p>
 </div>
 </div>
 </div>
@@ -1621,6 +1625,6 @@ software designed to be an IDS, such as <a href="https://www.snort.org/">Snort</
 </div>
 </div><div id="footer">
 <div id="footer-text">
-Last updated 2019-09-13 17:21:04 UTC
+Last updated 2019-12-09 16:07:20 UTC
 </div>
 </div>
