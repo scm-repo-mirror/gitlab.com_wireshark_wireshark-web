@@ -96,8 +96,6 @@ cat >> $JINJAFILE <<FIN
 {% endblock content %}
 FIN
 
-#svn info $JINJAFILE > /dev/null 2>&1 || svn add $JINJAFILE
-
 grep 'target="_top"' *.html > /dev/null && echo "Remove _top from these files:"
 grep -l 'target="_top"' *.html
 
