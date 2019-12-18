@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>dumpcap - The Wireshark Network Analyzer 3.0.7</title>
+<title>dumpcap - The Wireshark Network Analyzer 3.2.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -17,7 +17,7 @@
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<p><b>dumpcap</b> <span style="white-space: nowrap;">[ <b>-a</b> &lt;capture autostop condition&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-b</b> &lt;capture ring buffer option&gt;] ...</span> <span style="white-space: nowrap;">[ <b>-B</b> &lt;capture buffer size&gt; ] </span> <span style="white-space: nowrap;">[ <b>-c</b> &lt;capture packet count&gt; ]</span> <span style="white-space: nowrap;">[ <b>-C</b> &lt;byte limit&gt; ]</span> <span style="white-space: nowrap;">[ <b>-d</b> ]</span> <span style="white-space: nowrap;">[ <b>-D</b> ]</span> <span style="white-space: nowrap;">[ <b>-f</b> &lt;capture filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-g</b> ]</span> <span style="white-space: nowrap;">[ <b>-h</b> ]</span> <span style="white-space: nowrap;">[ <b>-i</b> &lt;capture interface&gt;|rpcap://&lt;host&gt;:&lt;port&gt;/&lt;capture interface&gt;|TCP@&lt;host&gt;:&lt;port&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-I</b> ]</span> <span style="white-space: nowrap;">[ <b>-L</b> ]</span> <span style="white-space: nowrap;">[ <b>-M</b> ]</span> <span style="white-space: nowrap;">[ <b>-n</b> ]</span> <span style="white-space: nowrap;">[ <b>-N</b> &lt;packet limit&gt; ]</span> <span style="white-space: nowrap;">[ <b>-p</b> ]</span> <span style="white-space: nowrap;">[ <b>-P</b> ]</span> <span style="white-space: nowrap;">[ <b>-q</b> ]</span> <span style="white-space: nowrap;">[ <b>-s</b> &lt;capture snaplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> ]</span> <span style="white-space: nowrap;">[ <b>-t</b> ]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> <span style="white-space: nowrap;">[ <b>-w</b> &lt;outfile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-y</b> &lt;capture link type&gt; ]</span> <span style="white-space: nowrap;">[ <b>--capture-comment</b> &lt;comment&gt; ]</span> <span style="white-space: nowrap;">[ <b>--list-time-stamp-types</b> ]</span> <span style="white-space: nowrap;">[ <b>--time-stamp-type</b> &lt;type&gt; ]</span></p>
+<p><b>dumpcap</b> <span style="white-space: nowrap;">[ <b>-a</b>|<b>--autostop</b> &lt;capture autostop condition&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-b</b>|<b>--ring-buffer</b> &lt;capture ring buffer option&gt;] ...</span> <span style="white-space: nowrap;">[ <b>-B</b>|<b>--buffer-size</b> &lt;capture buffer size&gt; ] </span> <span style="white-space: nowrap;">[ <b>-c</b> &lt;capture packet count&gt; ]</span> <span style="white-space: nowrap;">[ <b>-C</b> &lt;byte limit&gt; ]</span> <span style="white-space: nowrap;">[ <b>-d</b> ]</span> <span style="white-space: nowrap;">[ <b>-D</b>|<b>--list-interfaces</b> ]</span> <span style="white-space: nowrap;">[ <b>-f</b> &lt;capture filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-g</b> ]</span> <span style="white-space: nowrap;">[ <b>-h</b>|<b>--help</b> ]</span> <span style="white-space: nowrap;">[ <b>-i</b>|<b>--interface</b> &lt;capture interface&gt;|rpcap://&lt;host&gt;:&lt;port&gt;/&lt;capture interface&gt;|TCP@&lt;host&gt;:&lt;port&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-I</b>|<b>--monitor-mode</b> ]</span> <span style="white-space: nowrap;">[ <b>-L</b>|<b>--list-data-link-types</b> ]</span> <span style="white-space: nowrap;">[ <b>-M</b> ]</span> <span style="white-space: nowrap;">[ <b>-n</b> ]</span> <span style="white-space: nowrap;">[ <b>-N</b> &lt;packet limit&gt; ]</span> <span style="white-space: nowrap;">[ <b>-p</b>|<b>--no-promiscuous-mode</b> ]</span> <span style="white-space: nowrap;">[ <b>-P</b> ]</span> <span style="white-space: nowrap;">[ <b>-q</b> ]</span> <span style="white-space: nowrap;">[ <b>-s</b>|<b>--snapshot-length</b> &lt;capture snaplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> ]</span> <span style="white-space: nowrap;">[ <b>-t</b> ]</span> <span style="white-space: nowrap;">[ <b>-v</b>|<b>--version</b> ]</span> <span style="white-space: nowrap;">[ <b>-w</b> &lt;outfile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-y</b>|<b>--linktype</b> &lt;capture link type&gt; ]</span> <span style="white-space: nowrap;">[ <b>--capture-comment</b> &lt;comment&gt; ]</span> <span style="white-space: nowrap;">[ <b>--list-time-stamp-types</b> ]</span> <span style="white-space: nowrap;">[ <b>--time-stamp-type</b> &lt;type&gt; ]</span></p>
 
 <h1 id="DESCRIPTION">DESCRIPTION</h1>
 
@@ -33,7 +33,7 @@
 
 <dl>
 
-<dt id="a-capture-autostop-condition">-a &lt;capture autostop condition&gt;</dt>
+<dt id="a---autostop-capture-autostop-condition">-a|--autostop &lt;capture autostop condition&gt;</dt>
 <dd>
 
 <p>Specify a criterion that specifies when <b>Dumpcap</b> is to stop writing to a capture file. The criterion is of the form <i>test</i><b>:</b><i>value</i>, where <i>test</i> is one of:</p>
@@ -47,7 +47,7 @@
 <p><b>packets</b>:<i>value</i> Stop writing to a capture file after <i>value</i> packets have been written. Same as <b>-c</b> &lt;capture packet count&gt;.</p>
 
 </dd>
-<dt id="b-capture-ring-buffer-option">-b &lt;capture ring buffer option&gt;</dt>
+<dt id="b---ring-buffer-capture-ring-buffer-option">-b|--ring-buffer &lt;capture ring buffer option&gt;</dt>
 <dd>
 
 <p>Cause <b>Dumpcap</b> to run in &quot;multiple files&quot; mode. In &quot;multiple files&quot; mode, <b>Dumpcap</b> will write to several capture files. When the first capture file fills up, <b>Dumpcap</b> will switch writing to the next file and so on.</p>
@@ -64,14 +64,14 @@
 
 <p><b>filesize</b>:<i>value</i> switch to the next file after it reaches a size of <i>value</i> kB. Note that the filesize is limited to a maximum value of 2 GiB.</p>
 
-<p><b>interval</b>:<i>value</i> switch to the next file when the time is an exact multiple of <i>value</i> seconds</p>
+<p><b>interval</b>:<i>value</i> switch to the next file when the time is an exact multiple of <i>value</i> seconds. For example, use 3600 to switch to a new file every hour on the hour.</p>
 
 <p><b>packets</b>:<i>value</i> switch to the next file after it contains <i>value</i> packets.</p>
 
 <p>Example: <b>-b filesize:1000 -b files:5</b> results in a ring buffer of five files of size one megabyte each.</p>
 
 </dd>
-<dt id="B-capture-buffer-size">-B &lt;capture buffer size&gt;</dt>
+<dt id="B---buffer-size-capture-buffer-size">-B|--buffer-size &lt;capture buffer size&gt;</dt>
 <dd>
 
 <p>Set capture buffer size (in MiB, default is 2 MiB). This is used by the capture driver to buffer packet data until that data can be written to disk. If you encounter packet drops while capturing, try to increase this size. Note that, while <b>Dumpcap</b> attempts to set the buffer size to 2 MiB by default, and can be told to set it to a larger value, the system or interface on which you&#39;re capturing might silently limit the capture buffer size to a lower value or raise it to a higher value.</p>
@@ -99,7 +99,7 @@
 <p>Dump the code generated for the capture filter in a human-readable form, and exit.</p>
 
 </dd>
-<dt id="D">-D</dt>
+<dt id="D---list-interfaces">-D|--list-interfaces</dt>
 <dd>
 
 <p>Print a list of the interfaces on which <b>Dumpcap</b> can capture, and exit. For each network interface, a number and an interface name, possibly followed by a text description of the interface, is printed. The interface name or the number can be supplied to the <b>-i</b> option to specify an interface on which to capture.</p>
@@ -127,13 +127,13 @@
 <p>This option causes the output file(s) to be created with group-read permission (meaning that the output file(s) can be read by other members of the calling user&#39;s group).</p>
 
 </dd>
-<dt id="h">-h</dt>
+<dt id="h---help">-h|--help</dt>
 <dd>
 
 <p>Print the version and options and exits.</p>
 
 </dd>
-<dt id="i-capture-interface-rpcap:-host:port-capture-interface-TCP-host:port">-i &lt;capture interface&gt;|rpcap://&lt;host&gt;:&lt;port&gt;/&lt;capture interface&gt;|TCP@&lt;host&gt;:&lt;port&gt;|-</dt>
+<dt id="i---interface-capture-interface-rpcap:-host:port-capture-interface-TCP-host:port">-i|--interface &lt;capture interface&gt;|rpcap://&lt;host&gt;:&lt;port&gt;/&lt;capture interface&gt;|TCP@&lt;host&gt;:&lt;port&gt;|-</dt>
 <dd>
 
 <p>Set the name of the network interface or pipe to use for live packet capture.</p>
@@ -147,7 +147,7 @@
 <p>This option can occur multiple times. When capturing from multiple interfaces, the capture file will be saved in pcapng format.</p>
 
 </dd>
-<dt id="I">-I</dt>
+<dt id="I---monitor-mode">-I|--monitor-mode</dt>
 <dd>
 
 <p>Put the interface in &quot;monitor mode&quot;; this is supported only on IEEE 802.11 Wi-Fi interfaces, and supported only on some operating systems.</p>
@@ -157,7 +157,7 @@
 <p>This option can occur multiple times. If used before the first occurrence of the <b>-i</b> option, it enables the monitor mode for all interfaces. If used after an <b>-i</b> option, it enables the monitor mode for the interface specified by the last <b>-i</b> option occurring before this option.</p>
 
 </dd>
-<dt id="L">-L</dt>
+<dt id="L---list-data-link-types">-L|--list-data-link-types</dt>
 <dd>
 
 <p>List the data link types supported by the interface and exit. The reported link types can be used for the <b>-y</b> option.</p>
@@ -181,7 +181,7 @@
 <p>Limit the number of packets used for storing captured packets in memory while processing it. If used in combination with the <b>-C</b> option, both limits will apply. Setting this limit will enable the usage of the separate thread per interface.</p>
 
 </dd>
-<dt id="p">-p</dt>
+<dt id="p---no-promiscuous-mode">-p|--no-promiscuous-mode</dt>
 <dd>
 
 <p><i>Don&#39;t</i> put the interface into promiscuous mode. Note that the interface might be in promiscuous mode for some other reason; hence, <b>-p</b> cannot be used to ensure that the only traffic that is captured is traffic sent to or from the machine on which <b>Dumpcap</b> is running, broadcast traffic, and multicast traffic to addresses received by that machine.</p>
@@ -201,7 +201,7 @@
 <p>When capturing packets, don&#39;t display the continuous count of packets captured that is normally shown when saving a capture to a file; instead, just display, at the end of the capture, a count of packets captured. On systems that support the SIGINFO signal, such as various BSDs, you can cause the current count to be displayed by typing your &quot;status&quot; character (typically control-T, although it might be set to &quot;disabled&quot; by default on at least some BSDs, so you&#39;d have to explicitly set it to use it).</p>
 
 </dd>
-<dt id="s-capture-snaplen">-s &lt;capture snaplen&gt;</dt>
+<dt id="s---snapshot-length-capture-snaplen">-s|--snapshot-length &lt;capture snaplen&gt;</dt>
 <dd>
 
 <p>Set the default snapshot length to use when capturing live data. No more than <i>snaplen</i> bytes of each network packet will be read into memory, or saved to disk. A value of 0 specifies a snapshot length of 262144, so that the full packet is captured; this is the default.</p>
@@ -221,7 +221,7 @@
 <p>Use a separate thread per interface.</p>
 
 </dd>
-<dt id="v">-v</dt>
+<dt id="v---version">-v|--version</dt>
 <dd>
 
 <p>Print the version and exit.</p>
@@ -233,7 +233,7 @@
 <p>Write raw packet data to <i>outfile</i>. Use &quot;-&quot; for stdout.</p>
 
 </dd>
-<dt id="y-capture-link-type">-y &lt;capture link type&gt;</dt>
+<dt id="y---linktype-capture-link-type">-y|--linktype &lt;capture link type&gt;</dt>
 <dd>
 
 <p>Set the data link type to use while capturing packets. The values reported by <b>-L</b> are the values that can be used.</p>

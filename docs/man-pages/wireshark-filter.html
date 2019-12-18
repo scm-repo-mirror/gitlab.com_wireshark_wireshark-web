@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>wireshark-filter - The Wireshark Network Analyzer 3.0.7</title>
+<title>wireshark-filter - The Wireshark Network Analyzer 3.2.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -13,13 +13,13 @@
 
 <h1 id="NAME">NAME</h1>
 
-<p>wireshark-filter - Wireshark filter syntax and reference</p>
+<p>wireshark-filter - Wireshark display filter syntax and reference</p>
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<p><b>wireshark</b> [other options] <span style="white-space: nowrap;">[ <b>-R</b> &quot;filter expression&quot; ]</span></p>
+<p><b>wireshark</b> [other options] <span style="white-space: nowrap;">[ <b>-Y</b> &quot;display filter expression&quot; | b&lt;--display-filter</span> &quot;display filter expression&quot; ]&gt;</p>
 
-<p><b>tshark</b> [other options] <span style="white-space: nowrap;">[ <b>-R</b> &quot;filter expression&quot; ]</span></p>
+<p><b>tshark</b> [other options] <span style="white-space: nowrap;">[ <b>-Y</b> &quot;display filter expression&quot; ]</span></p>
 
 <h1 id="DESCRIPTION">DESCRIPTION</h1>
 
@@ -70,7 +70,7 @@
 
 <pre><code>    wsp.user_agent matches &quot;(?-i)cldc&quot;</code></pre>
 
-<p>This is an example of PCRE&#39;s <b>(?</b>option<b>)</b> construct. <b>(?-i)</b> performs a case-sensitive pattern match but other options can be specified as well. More information can be found in the pcrepattern(3) man page at <a href="http://perldoc.perl.org/perlre.html">http://perldoc.perl.org/perlre.html</a>).</p>
+<p>This is an example of PCRE&#39;s <b>(?</b>option<b>)</b> construct. <b>(?-i)</b> performs a case-sensitive pattern match but other options can be specified as well. More information can be found in the pcrepattern(3) man page at <a href="https://perldoc.perl.org/perlre.html">https://perldoc.perl.org/perlre.html</a>).</p>
 
 <h2 id="Functions">Functions</h2>
 
@@ -347,9 +347,11 @@
 
 <p>The <b>wireshark-filters</b> manpage is part of the <b>Wireshark</b> distribution. The latest version of <b>Wireshark</b> can be found at <a href="https://www.wireshark.org">https://www.wireshark.org</a>.</p>
 
-<p>Regular expressions in the &quot;matches&quot; operator are provided by GRegex in GLib. See <a href="http://developer.gnome.org/glib/2.32/glib-regex-syntax.html">http://developer.gnome.org/glib/2.32/glib-regex-syntax.html</a> or <a href="http://www.pcre.org/">http://www.pcre.org/</a> for more information.</p>
+<p>Regular expressions in the &quot;matches&quot; operator are provided by GRegex in GLib. See <a href="https://developer.gnome.org/glib/2.32/glib-regex-syntax.html">https://developer.gnome.org/glib/2.32/glib-regex-syntax.html</a> or <a href="https://www.pcre.org/">https://www.pcre.org/</a> for more information.</p>
 
 <p>This manpage does not describe the capture filter syntax, which is different. See the manual page of pcap-filter(7) or, if that doesn&#39;t exist, tcpdump(8), or, if that doesn&#39;t exist, <a href="https://wiki.wireshark.org/CaptureFilters">https://wiki.wireshark.org/CaptureFilters</a> for a description of capture filters.</p>
+
+<p>Display Filters are also described in the User&#39;s Guide: <a href="https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html">https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html</a></p>
 
 <h1 id="SEE-ALSO">SEE ALSO</h1>
 

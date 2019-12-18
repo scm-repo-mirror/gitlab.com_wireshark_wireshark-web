@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>tshark - The Wireshark Network Analyzer 3.0.7</title>
+<title>tshark - The Wireshark Network Analyzer 3.2.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -17,7 +17,7 @@
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<p><b>tshark</b> <span style="white-space: nowrap;">[ <b>-2</b> ]</span> <span style="white-space: nowrap;">[ <b>-a</b> &lt;capture autostop condition&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-b</b> &lt;capture ring buffer option&gt;] ...</span> <span style="white-space: nowrap;">[ <b>-B</b> &lt;capture buffer size&gt; ] </span> <span style="white-space: nowrap;">[ <b>-c</b> &lt;capture packet count&gt; ]</span> <span style="white-space: nowrap;">[ <b>-C</b> &lt;configuration profile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-d</b> &lt;layer type&gt;==&lt;selector&gt;,&lt;decode-as protocol&gt; ]</span> <span style="white-space: nowrap;">[ <b>-D</b> ]</span> <span style="white-space: nowrap;">[ <b>-e</b> &lt;field&gt; ]</span> <span style="white-space: nowrap;">[ <b>-E</b> &lt;field print option&gt; ]</span> <span style="white-space: nowrap;">[ <b>-f</b> &lt;capture filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-F</b> &lt;file format&gt; ]</span> <span style="white-space: nowrap;">[ <b>-g</b> ]</span> <span style="white-space: nowrap;">[ <b>-h</b> ]</span> <span style="white-space: nowrap;">[ <b>-H</b> &lt;input hosts file&gt; ]</span> <span style="white-space: nowrap;">[ <b>-i</b> &lt;capture interface&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-I</b> ]</span> <span style="white-space: nowrap;">[ <b>-j</b> &lt;protocol match filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-J</b> &lt;protocol match filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-K</b> &lt;keytab&gt; ]</span> <span style="white-space: nowrap;">[ <b>-l</b> ]</span> <span style="white-space: nowrap;">[ <b>-L</b> ]</span> <span style="white-space: nowrap;">[ <b>-n</b> ]</span> <span style="white-space: nowrap;">[ <b>-N</b> &lt;name resolving flags&gt; ]</span> <span style="white-space: nowrap;">[ <b>-o</b> &lt;preference setting&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-O</b> &lt;protocols&gt; ]</span> <span style="white-space: nowrap;">[ <b>-p</b> ]</span> <span style="white-space: nowrap;">[ <b>-P</b> ]</span> <span style="white-space: nowrap;">[ <b>-q</b> ]</span> <span style="white-space: nowrap;">[ <b>-Q</b> ]</span> <span style="white-space: nowrap;">[ <b>-r</b> &lt;infile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-R</b> &lt;Read filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-s</b> &lt;capture snaplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> &lt;separator&gt; ]</span> <span style="white-space: nowrap;">[ <b>-t</b> a|ad|adoy|d|dd|e|r|u|ud|udoy ]</span> <span style="white-space: nowrap;">[ <b>-T</b> ek|fields|json|jsonraw|pdml|ps|psml|tabs|text ]</span> <span style="white-space: nowrap;">[ <b>-u</b> &lt;seconds type&gt;]</span> <span style="white-space: nowrap;">[ <b>-U</b> &lt;tap_name&gt;]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> <span style="white-space: nowrap;">[ <b>-V</b> ]</span> <span style="white-space: nowrap;">[ <b>-w</b> &lt;outfile&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-W</b> &lt;file format option&gt;]</span> <span style="white-space: nowrap;">[ <b>-x</b> ]</span> <span style="white-space: nowrap;">[ <b>-X</b> &lt;eXtension option&gt;]</span> <span style="white-space: nowrap;">[ <b>-y</b> &lt;capture link type&gt; ]</span> <span style="white-space: nowrap;">[ <b>-Y</b> &lt;displaY filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-M</b> &lt;auto session reset&gt; ]</span> <span style="white-space: nowrap;">[ <b>-z</b> &lt;statistics&gt; ]</span> <span style="white-space: nowrap;">[ <b>--capture-comment</b> &lt;comment&gt; ]</span> <span style="white-space: nowrap;">[ <b>--list-time-stamp-types</b> ]</span> <span style="white-space: nowrap;">[ <b>--time-stamp-type</b> &lt;type&gt; ]</span> <span style="white-space: nowrap;">[ <b>--color</b> ]</span> <span style="white-space: nowrap;">[ <b>--no-duplicate-keys</b> ]</span> <span style="white-space: nowrap;">[ <b>--export-objects</b> &lt;protocol&gt;,&lt;destdir&gt; ]</span> <span style="white-space: nowrap;">[ <b>--enable-protocol</b> &lt;proto_name&gt; ]</span> <span style="white-space: nowrap;">[ <b>--disable-protocol</b> &lt;proto_name&gt; ]</span> <span style="white-space: nowrap;">[ <b>--enable-heuristic</b> &lt;short_name&gt; ]</span> <span style="white-space: nowrap;">[ <b>--disable-heuristic</b> &lt;short_name&gt; ]</span> <span style="white-space: nowrap;">[ &lt;filter&gt; ]</span></p>
+<p><b>tshark</b> <span style="white-space: nowrap;">[ <b>-i</b> &lt;capture interface&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-f</b> &lt;capture filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-2</b> ]</span> <span style="white-space: nowrap;">[ <b>-r</b> &lt;infile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-w</b> &lt;outfile&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>options</b> ]</span> <span style="white-space: nowrap;">[ &lt;filter&gt; ]</span></p>
 
 <p><b>tshark</b> <b>-G</b> [ &lt;report type&gt; ] [ --elastic-mapping-filter &lt;protocols&gt; ]</p>
 
@@ -65,7 +65,7 @@
 <p>Perform a two-pass analysis. This causes tshark to buffer output until the entire first pass is done, but allows it to fill in fields that require future knowledge, such as &#39;response in frame #&#39; fields. Also permits reassembly frame dependencies to be calculated correctly.</p>
 
 </dd>
-<dt id="a-capture-autostop-condition">-a &lt;capture autostop condition&gt;</dt>
+<dt id="a---autostop-capture-autostop-condition">-a|--autostop &lt;capture autostop condition&gt;</dt>
 <dd>
 
 <p>Specify a criterion that specifies when <b>TShark</b> is to stop writing to a capture file. The criterion is of the form <i>test</i><b>:</b><i>value</i>, where <i>test</i> is one of:</p>
@@ -79,7 +79,7 @@
 <p><b>packets</b>:<i>value</i> switch to the next file after it contains <i>value</i> packets. Same as <b>-c</b>&lt;capture packet count&gt;.</p>
 
 </dd>
-<dt id="b-capture-ring-buffer-option">-b &lt;capture ring buffer option&gt;</dt>
+<dt id="b---ring-buffer-capture-ring-buffer-option">-b|--ring-buffer &lt;capture ring buffer option&gt;</dt>
 <dd>
 
 <p>Cause <b>TShark</b> to run in &quot;multiple files&quot; mode. In &quot;multiple files&quot; mode, <b>TShark</b> will write to several capture files. When the first capture file fills up, <b>TShark</b> will switch writing to the next file and so on.</p>
@@ -96,14 +96,14 @@
 
 <p><b>filesize</b>:<i>value</i> switch to the next file after it reaches a size of <i>value</i> kB. Note that the filesize is limited to a maximum value of 2 GiB.</p>
 
-<p><b>interval</b>:<i>value</i> switch to the next file when the time is an exact multiple of <i>value</i> seconds</p>
+<p><b>interval</b>:<i>value</i> switch to the next file when the time is an exact multiple of <i>value</i> seconds. For example, use 3600 to switch to a new file every hour on the hour.</p>
 
 <p><b>packets</b>:<i>value</i> switch to the next file after it contains <i>value</i> packets.</p>
 
 <p>Example: <b>tshark -b filesize:1000 -b files:5</b> results in a ring buffer of five files of size one megabyte each.</p>
 
 </dd>
-<dt id="B-capture-buffer-size">-B &lt;capture buffer size&gt;</dt>
+<dt id="B---buffer-size-capture-buffer-size">-B|--buffer-size &lt;capture buffer size&gt;</dt>
 <dd>
 
 <p>Set capture buffer size (in MiB, default is 2 MiB). This is used by the capture driver to buffer packet data until that data can be written to disk. If you encounter packet drops while capturing, try to increase this size. Note that, while <b>Tshark</b> attempts to set the buffer size to 2 MiB by default, and can be told to set it to a larger value, the system or interface on which you&#39;re capturing might silently limit the capture buffer size to a lower value or raise it to a higher value.</p>
@@ -143,7 +143,7 @@
 <p>Example: <b>tshark -d ethertype==0x0800.</b> is a quick way to get a list of protocols that can be selected with an ethertype.</p>
 
 </dd>
-<dt id="D">-D</dt>
+<dt id="D---list-interfaces">-D|--list-interfaces</dt>
 <dd>
 
 <p>Print a list of the interfaces on which <b>TShark</b> can capture, and exit. For each network interface, a number and an interface name, possibly followed by a text description of the interface, is printed. The interface name or the number can be supplied to the <b>-i</b> option to specify an interface on which to capture.</p>
@@ -279,9 +279,9 @@
 
 <p><b>plugins</b> Dumps the plugins currently installed. There is one record per line. The fields are tab-delimited.</p>
 
-<pre><code> * Field 1 = plugin library (e.g. &quot;gryphon.so&quot;)
+<pre><code> * Field 1 = plugin library/Lua script/extcap executable (e.g. &quot;gryphon.so&quot;)
  * Field 2 = plugin version (e.g. 0.0.4)
- * Field 3 = plugin type (e.g. &quot;dissector&quot; or &quot;tap&quot;)
+ * Field 3 = plugin type (&quot;dissector&quot;, &quot;tap&quot;, &quot;file type&quot;, etc.)
  * Field 4 = full path to plugin file</code></pre>
 
 <p><b>protocols</b> Dumps the protocols in the registration database to stdout. An independent program can take this output and format it into nice tables or HTML or whatever. There is one record per line. The fields are tab-delimited.</p>
@@ -315,11 +315,7 @@
  * Field 4 = False String</code></pre>
 
 </dd>
-<dt id="h">-h</dt>
-<dd>
-
-</dd>
-<dt id="help">--help</dt>
+<dt id="h---help">-h|--help</dt>
 <dd>
 
 <p>Print the version and options and exit.</p>
@@ -330,10 +326,10 @@
 
 <p>Read a list of entries from a &quot;hosts&quot; file, which will then be written to a capture file. Implies <b>-W n</b>. Can be called multiple times.</p>
 
-<p>The &quot;hosts&quot; file format is documented at <a href="http://en.wikipedia.org/wiki/Hosts_(file)">http://en.wikipedia.org/wiki/Hosts_(file)</a>.</p>
+<p>The &quot;hosts&quot; file format is documented at <a href="https://en.wikipedia.org/wiki/Hosts_(file)">https://en.wikipedia.org/wiki/Hosts_(file)</a>.</p>
 
 </dd>
-<dt id="i-capture-interface">-i &lt;capture interface&gt; | -</dt>
+<dt id="i---interface-capture-interface">-i|--interface &lt;capture interface&gt; | -</dt>
 <dd>
 
 <p>Set the name of the network interface or pipe to use for live packet capture.</p>
@@ -347,7 +343,7 @@
 <p>This option can occur multiple times. When capturing from multiple interfaces, the capture file will be saved in pcapng format.</p>
 
 </dd>
-<dt id="I">-I</dt>
+<dt id="I---monitor-mode">-I|--monitor-mode</dt>
 <dd>
 
 <p>Put the interface in &quot;monitor mode&quot;; this is supported only on IEEE 802.11 Wi-Fi interfaces, and supported only on some operating systems.</p>
@@ -360,17 +356,17 @@
 <dt id="j-protocol-match-filter">-j &lt;protocol match filter&gt;</dt>
 <dd>
 
-<p>Protocol match filter used for ek|json|jsonraw|pdml output file types. Parent node containing multiple child nodes is only included, if the name is found in the filter.</p>
+<p>Protocol match filter used for ek|json|jsonraw|pdml output file types. Only the protocol&#39;s parent node is included. Child nodes are only included if explicitly specified in the filter.</p>
 
-<p>Example: <b>tshark -j &quot;ip ip.flags text&quot;</b></p>
+<p>Example: <b>tshark -j &quot;ip ip.flags http&quot;</b></p>
 
 </dd>
 <dt id="J-protocol-match-filter">-J &lt;protocol match filter&gt;</dt>
 <dd>
 
-<p>Protocol top level filter used for ek|json|jsonraw|pdml output file types. Parent node containing multiple child nodes is included with all children.</p>
+<p>Protocol top level filter used for ek|json|jsonraw|pdml output file types. The protocol&#39;s parent node and all child nodes are included. Lower-level protocols must be explicitly specified in the filter.</p>
 
-<p>Example: <b>tshark -J &quot;http tcp&quot;</b></p>
+<p>Example: <b>tshark -J &quot;tcp http&quot;</b></p>
 
 </dd>
 <dt id="K-keytab">-K &lt;keytab&gt;</dt>
@@ -389,7 +385,7 @@
 <p>This may be useful when piping the output of <b>TShark</b> to another program, as it means that the program to which the output is piped will see the dissected data for a packet as soon as <b>TShark</b> sees the packet and generates that output, rather than seeing it only when the standard output buffer containing that data fills up.</p>
 
 </dd>
-<dt id="L">-L</dt>
+<dt id="L---list-data-link-types">-L|--list-data-link-types</dt>
 <dd>
 
 <p>List the data link types supported by the interface and exit. The reported link types can be used for the <b>-y</b> option.</p>
@@ -433,7 +429,7 @@
 <p>Similar to the <b>-V</b> option, but causes <b>TShark</b> to only show a detailed view of the comma-separated list of <i>protocols</i> specified, and show only the top-level detail line for all other protocols, rather than a detailed view of all protocols. Use the output of &quot;<b>tshark -G protocols</b>&quot; to find the abbreviations of the protocols you can specify.</p>
 
 </dd>
-<dt id="p">-p</dt>
+<dt id="p---no-promiscuous-mode">-p|--no-promiscuous-mode</dt>
 <dd>
 
 <p><i>Don&#39;t</i> put the interface into promiscuous mode. Note that the interface might be in promiscuous mode for some other reason; hence, <b>-p</b> cannot be used to ensure that the only traffic that is captured is traffic sent to or from the machine on which <b>TShark</b> is running, broadcast traffic, and multicast traffic to addresses received by that machine.</p>
@@ -441,11 +437,7 @@
 <p>This option can occur multiple times. If used before the first occurrence of the <b>-i</b> option, no interface will be put into the promiscuous mode. If used after an <b>-i</b> option, the interface specified by the last <b>-i</b> option occurring before this option will not be put into the promiscuous mode.</p>
 
 </dd>
-<dt id="P">-P</dt>
-<dd>
-
-</dd>
-<dt id="print">--print</dt>
+<dt id="P---print">-P|--print</dt>
 <dd>
 
 <p>Decode and display the packet summary or details, even if writing raw packet data using the <b>-w</b> option, and even if packet output is otherwise suppressed with <b>-Q</b>.</p>
@@ -469,13 +461,13 @@
 <p>When reading a capture file, or when capturing and not saving to a file, don&#39;t print packet information; this is useful if you&#39;re using a <b>-z</b> option to calculate statistics and don&#39;t want the packet information printed, just the statistics.</p>
 
 </dd>
-<dt id="r-infile">-r &lt;infile&gt;</dt>
+<dt id="r---read-file-infile">-r|--read-file &lt;infile&gt;</dt>
 <dd>
 
 <p>Read packet data from <i>infile</i>, can be any supported capture file format (including gzipped files). It is possible to use named pipes or stdin (-) here but only with certain (not compressed) capture file formats (in particular: those that can be read without seeking backwards).</p>
 
 </dd>
-<dt id="R-Read-filter">-R &lt;Read filter&gt;</dt>
+<dt id="R---read-filter-Read-filter">-R|--read-filter &lt;Read filter&gt;</dt>
 <dd>
 
 <p>Cause the specified filter (which uses the syntax of read/display filters, rather than that of capture filters) to be applied during the first pass of analysis. Packets not matching the filter are not considered for future passes. Only makes sense with multiple passes, see -2. For regular filtering on single-pass dissect see -Y instead.</p>
@@ -483,7 +475,7 @@
 <p>Note that forward-looking fields such as &#39;response in frame #&#39; cannot be used with this filter, since they will not have been calculate when this filter is applied.</p>
 
 </dd>
-<dt id="s-capture-snaplen">-s &lt;capture snaplen&gt;</dt>
+<dt id="s---snapshot-length-capture-snaplen">-s|--snapshot-length &lt;capture snaplen&gt;</dt>
 <dd>
 
 <p>Set the default snapshot length to use when capturing live data. No more than <i>snaplen</i> bytes of each network packet will be read into memory, or saved to disk. A value of 0 specifies a snapshot length of 262144, so that the full packet is captured; this is the default.</p>
@@ -530,7 +522,7 @@
 
 <p>Set the format of the output when viewing decoded packet data. The options are one of:</p>
 
-<p><b>ek</b> Newline delimited JSON format for bulk import into Elasticsearch. It can be used with <b>-j</b> or <b>-J</b> including the JSON filter or with <b>-x</b> to include raw hex-encoded packet data. If <b>-P</b> is specified it will print the packet summary only, with both <b>-P</b> and <b>-V</b> it will print the packet summary and packet details. If neither <b>-P</b> or <b>-V</b> are used it will print the packet details only. Example of usage to import data into Elasticsearch:</p>
+<p><b>ek</b> Newline delimited JSON format for bulk import into Elasticsearch. It can be used with <b>-j</b> or <b>-J</b> to specify which protocols to include or with <b>-x</b> to include raw hex-encoded packet data. If <b>-P</b> is specified it will print the packet summary only, with both <b>-P</b> and <b>-V</b> it will print the packet summary and packet details. If neither <b>-P</b> or <b>-V</b> are used it will print the packet details only. Example of usage to import data into Elasticsearch:</p>
 
 <pre><code>  tshark -T ek -j &quot;http tcp ip&quot; -P -V -x -r file.pcap &gt; file.json
   curl -H &quot;Content-Type: application/x-ndjson&quot; -XPOST http://elasticsearch:9200/_bulk --data-binary &quot;@file.json&quot;</code></pre>
@@ -545,12 +537,12 @@
 
 <p>would generate comma-separated values (CSV) output suitable for importing into your favorite spreadsheet program.</p>
 
-<p><b>json</b> JSON file format. It can be used with <b>-j</b> or <b>-J</b> including the JSON filter or with <b>-x</b> option to include raw hex-encoded packet data. Example of usage:</p>
+<p><b>json</b> JSON file format. It can be used with <b>-j</b> or <b>-J</b> to specify which protocols to include or with <b>-x</b> option to include raw hex-encoded packet data. Example of usage:</p>
 
 <pre><code>  tshark -T json -r file.pcap
   tshark -T json -j &quot;http tcp ip&quot; -x -r file.pcap</code></pre>
 
-<p><b>jsonraw</b> JSON file format including only raw hex-encoded packet data. It can be used with <b>-j</b> including or <b>-J</b> the JSON filter option. Example of usage:</p>
+<p><b>jsonraw</b> JSON file format including only raw hex-encoded packet data. It can be used with <b>-j</b> or <b>-J</b> to specify which protocols to include. Example of usage:</p>
 
 <pre><code>  tshark -T jsonraw -r file.pcap
   tshark -T jsonraw -j &quot;http tcp ip&quot; -x -r file.pcap</code></pre>
@@ -584,11 +576,7 @@
 <p>Enter an empty tap name &quot;&quot; to get a list of available names.</p>
 
 </dd>
-<dt id="v">-v</dt>
-<dd>
-
-</dd>
-<dt id="version">--version</dt>
+<dt id="v---version">-v|--version</dt>
 <dd>
 
 <p>Print the version and exit.</p>
@@ -642,7 +630,7 @@
 <p><b>read_format</b>:<i>file_format</i> tells <b>TShark</b> to use the given file format to read in the file (the file given in the <b>-r</b> command option). Providing no <i>file_format</i> argument, or an invalid one, will produce a file of available file formats to use.</p>
 
 </dd>
-<dt id="y-capture-link-type">-y &lt;capture link type&gt;</dt>
+<dt id="y---linktype-capture-link-type">-y|--linktype &lt;capture link type&gt;</dt>
 <dd>
 
 <p>Set the data link type to use while capturing packets. The values reported by <b>-L</b> are the values that can be used.</p>
@@ -650,7 +638,7 @@
 <p>This option can occur multiple times. If used before the first occurrence of the <b>-i</b> option, it sets the default capture link type. If used after an <b>-i</b> option, it sets the capture link type for the interface specified by the last <b>-i</b> option occurring before this option. If the capture link type is not set specifically, the default capture link type is used if provided.</p>
 
 </dd>
-<dt id="Y-displaY-filter">-Y &lt;displaY filter&gt;</dt>
+<dt id="Y---display-filter-displaY-filter">-Y|--display-filter &lt;displaY filter&gt;</dt>
 <dd>
 
 <p>Cause the specified filter (which uses the syntax of read/display filters, rather than that of capture filters) to be applied before printing a decoded form of packets or writing packets to a file. Packets matching the filter are printed or written to file; packets that the matching packets depend upon (e.g., fragments), are not printed but are written to file; packets not matching the filter nor depended upon are discarded rather than being printed or written.</p>
@@ -865,7 +853,9 @@
 
 <pre><code>  tcp   TCP
   udp   UDP
-  tls   TLS or SSL</code></pre>
+  tls   TLS or SSL
+  http2 HTTP/2 streams
+  quic  QUIC streams</code></pre>
 
 <p><i>mode</i> specifies the output mode. It can be one of:</p>
 
@@ -876,10 +866,11 @@
 
 <p>Since the output in <b>ascii</b> or <b>ebcdic</b> mode may contain newlines, the length of each section of output plus a newline precedes each section of output.</p>
 
-<p><i>filter</i> specifies the stream to be displayed. UDP/TCP streams are selected with either the stream index or IP address plus port pairs. TLS streams are selected with the stream index. For example:</p>
+<p><i>filter</i> specifies the stream to be displayed. UDP/TCP streams are selected with either the stream index or IP address plus port pairs. TLS streams are selected with the stream index. HTTP/2 streams are selected by combination of UDP/TCP and HTTP/2 streams indices. For example:</p>
 
 <pre><code>  ip-addr0:port0,ip-addr1:port1
-  stream-index</code></pre>
+  stream-index
+  stream-index,substream-index</code></pre>
 
 <p><i>range</i> optionally specifies which &quot;chunks&quot; of the stream should be displayed.</p>
 
@@ -909,6 +900,24 @@
   4
   ....</code></pre>
 
+<p>Example: <b>-z &quot;follow,http2,hex,0,1&quot;</b> will display the contents of a HTTP/2 stream on the first TCP session (index 0) with HTTP/2 Stream ID 1.</p>
+
+<pre><code>  ===================================================================
+  Follow: http2,hex
+  Filter: tcp.stream eq 0 and http2.streamid eq 1
+  Node 0: 172.16.5.1:49178
+  Node 1: 172.16.5.10:8443
+  00000000  00 00 2c 01 05 00 00 00  01 82 04 8b 63 c1 ac 2a  ..,..... ....c..*
+  00000010  27 1d 9d 57 ae a9 bf 87  41 8c 0b a2 5c 2e 2e da  &#39;..W.... A...\...
+  00000020  e1 05 c7 9a 69 9f 7a 88  25 b6 50 c3 ab b6 25 c3  ....i.z. %.P...%.
+  00000030  53 03 2a 2f 2a                                    S.*/*
+      00000000  00 00 22 01 04 00 00 00  01 88 5f 87 35 23 98 ac  ..&quot;..... .._.5#..
+      00000010  57 54 df 61 96 c3 61 be  94 03 8a 61 2c 6a 08 2f  WT.a..a. ...a,j./
+      00000020  34 a0 5b b8 21 5c 0b ea  62 d1 bf                 4.[.!\.. b..
+      0000002B  00 40 00 00 00 00 00 00  01 89 50 4e 47 0d 0a 1a  .@...... ..PNG...</code></pre>
+
+<p>QUIC streams can be selected through <b>-z &quot;follow,quic,hex,3,0&quot;</b>, the first number indicates the UDP stream index whereas the second number selects the QUIC Stream ID.</p>
+
 </dd>
 <dt id="z-h225-counter-filter"><b>-z</b> h225,counter[<i>,filter</i>]</dt>
 <dd>
@@ -936,10 +945,10 @@
 <p>Example: <b>-z &quot;h225,srt,ip.addr==1.2.3.4&quot;</b> will only collect stats for ITU-T H.225 RAS packets exchanged by the host at IP address 1.2.3.4 .</p>
 
 </dd>
-<dt id="z-hosts-ipv4-ipv6"><b>-z</b> hosts[,ipv4][,ipv6]</dt>
+<dt id="z-hosts-ip-ipv4-ipv6"><b>-z</b> hosts[,ip][,ipv4][,ipv6]</dt>
 <dd>
 
-<p>Dump any collected IPv4 and/or IPv6 addresses in &quot;hosts&quot; format. Both IPv4 and IPv6 addresses are dumped by default.</p>
+<p>Dump any collected IPv4 and/or IPv6 addresses in &quot;hosts&quot; format. Both IPv4 and IPv6 addresses are dumped by default. &quot;ip&quot; argument will dump only ipv4 addresses.</p>
 
 <p>Addresses are collected from a number of sources, including standard &quot;hosts&quot; files and captured traffic.</p>
 
@@ -1158,6 +1167,12 @@
 <p>This option can be used multiple times on the command line.</p>
 
 <p>If the optional <i>filter</i> is provided, the stats will only be calculated on those calls that match that filter. Example: <b>-z &quot;mgcp,rtd,ip.addr==1.2.3.4&quot;</b> will only collect stats for MGCP packets exchanged by the host at IP address 1.2.3.4 .</p>
+
+</dd>
+<dt id="z-credentials"><b>-z</b> credentials</dt>
+<dd>
+
+<p>Collect credentials (username/passwords) from packets. The report includes the packet number, the protocol that had that credential, the username and the password. For protocols just using one sigle field as authentication, this is provided as a password and a placeholder in place of the user.</p>
 
 </dd>
 <dt id="z-proto-colinfo-filter-field"><b>-z</b> proto,colinfo,<i>filter</i>,<i>field</i></dt>
