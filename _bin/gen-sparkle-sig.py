@@ -7,6 +7,7 @@ gen-sparkle-sig.py - Generate Sparkle signatures for the latest release.
 # Imports
 #
 
+import hashlib
 import importlib
 import os.path
 import shutil
@@ -28,25 +29,37 @@ version_info = importlib.import_module("get-version-info").version_info
 
 def main():
     version_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
+    macos64_dmg = 'Wireshark {} Intel 64.dmg'.format(version_info['stable'])
     sig_info = {
-        'stable_macos64': '',
-        'generator': os.path.basename(__file__)
+        'dmg' : macos64_dmg,
+        'generator': os.path.basename(__file__),
+        'stable_macos64_eddsa': '',
+        'stable_macos64_sha256': '',
     }
 
-    macos64_dmg = 'Wireshark {} Intel 64.dmg'.format(version_info['stable'])
     macos64_url = '{}/osx/{}'.format(dl_pfx, macos64_dmg)
+    dmg_sha256 = hashlib.sha256()
     with urllib.request.urlopen(macos64_url) as response:
         with tempfile.NamedTemporaryFile(prefix=macos64_dmg+'.', delete=False) as macos64_tmp:
             print('Downloading {}\n  to {}'.format(macos64_url, macos64_tmp.name))
-            shutil.copyfileobj(response, macos64_tmp)
+            while True:
+                dmg_data = response.read(2**20)
+                if not dmg_data: break
+                dmg_sha256.update(dmg_data)
+                macos64_tmp.write(dmg_data)
 
-            print('Generating signature for {}'.format(macos64_dmg))
             macos64_tmp.flush()
             su_cmd = subprocess.run(['sign_update', macos64_tmp.name],
                 capture_output=True,
                 encoding='UTF-8'
                 )
-            sig_info['stable_macos64'] = su_cmd.stdout.strip()
+            sig_info['stable_macos64_eddsa'] = su_cmd.stdout.strip()
+            sig_info['stable_macos64_sha256'] = dmg_sha256.hexdigest()
+            print('''
+%(dmg)s:
+  Signature : %(stable_macos64_eddsa)s
+  SHA256    : %(stable_macos64_sha256)s
+''' % sig_info)
 
     content = u'''\
 {#
@@ -55,7 +68,8 @@ def main():
     Automatically generated using %(generator)s
 #}
 
-{%% set stable_macos64 = '%(stable_macos64)s' %%}
+{%% set stable_macos64_eddsa = '%(stable_macos64_eddsa)s' %%}
+{%% set stable_macos64_sha256 = '%(stable_macos64_sha256)s' %%}
 ''' % sig_info
 
     with open(os.path.join(version_path, 'signatures.html'), 'w') as sig_info_f:
