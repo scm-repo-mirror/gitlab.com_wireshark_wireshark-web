@@ -1,9 +1,6 @@
 {% extends 'layout-home.html' %}
 {% import 'manpage_list.html' as manpage_list %}
 
-{# $Id$
-#}
-
 {% block title %}Command Line Manual Pages{% endblock %}
 
 {% block content %}
@@ -33,17 +30,14 @@ systems and HTML files via the "Start" menu on Windows systems.
 {% endfor %} {# version #}
 </p>
 
-<p>
-The following man page is part of the libpcap distribution and hosted here as a
-convenience for our users.
-</p>
-
+{# XXX We also host this locally. #}
+<p>Capture filtering is handled by libpcap, and its documentation is part of the libpcap distribution.</p>
 
 <p>
-<div class="manpage-entry">
-  <code><a href="pcap-filter.html">pcap-filter</a></code> -
-  Capture filter syntax
-</div>
+  <div class="manpage-entry">
+    <code><a href="https://www.tcpdump.org/manpages/pcap-filter.7.html">pcap-filter</a></code> -
+    Capture filter syntax
+  </div>
 </p>
 
   </div>{# ws-well #}

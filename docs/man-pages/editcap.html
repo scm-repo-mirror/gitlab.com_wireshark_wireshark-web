@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>editcap - The Wireshark Network Analyzer 3.0.5</title>
+<title>editcap - The Wireshark Network Analyzer 3.2.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -120,7 +120,7 @@
 <dt id="i-seconds-per-file">-i &lt;seconds per file&gt;</dt>
 <dd>
 
-<p>Splits the packet output to different files based on uniform time intervals using a maximum interval of &lt;seconds per file&gt; each. Each output file will be created with a suffix -nnnnn, starting with 00000. If packets for the specified time interval are written to the output file, the next output file is opened. The default is to use a single output file.</p>
+<p>Splits the packet output to different files based on uniform time intervals using a maximum interval of &lt;seconds per file&gt; each. Floating point values (e.g. 0.5) are allowed. Each output file will be created with a suffix -nnnnn, starting with 00000. If packets for the specified time interval are written to the output file, the next output file is opened. The default is to use a single output file.</p>
 
 </dd>
 <dt id="I-bytes-to-ignore">-I &lt;bytes to ignore&gt;</dt>
@@ -234,7 +234,7 @@
 
 <p>The file format is described by &lt;secrets type&gt; which can be one of:</p>
 
-<p><i>tls</i> TLS Key Log as described at <a href="https://developer.mozilla.org/NSS_Key_Log_Format">https://developer.mozilla.org/NSS_Key_Log_Format</a></p>
+<p><i>tls</i> TLS Key Log as described at <a href="https://developer.mozilla.org/NSS_Key_Log_Format">https://developer.mozilla.org/NSS_Key_Log_Format</a> <i>wg</i> WireGuard Key Log, see <a href="https://wiki.wireshark.org/WireGuard#Key_Log_Format">https://wiki.wireshark.org/WireGuard#Key_Log_Format</a></p>
 
 <p>This option may be specified multiple times. The available options for &lt;secrets type&gt; can be listed with <b>--inject-secrets help</b>.</p>
 

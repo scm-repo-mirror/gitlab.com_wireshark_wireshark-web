@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>text2pcap - The Wireshark Network Analyzer 3.0.5</title>
+<title>text2pcap - The Wireshark Network Analyzer 3.2.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -82,13 +82,13 @@
 <dt id="i-proto">-i &lt;proto&gt;</dt>
 <dd>
 
-<p>Include dummy IP headers before each packet. Specify the IP protocol for the packet in decimal. Use this option if your dump is the payload of an IP packet (i.e. has complete L4 information) but does not have an IP header with each packet. Note that an appropriate Ethernet header is automatically included with each packet as well. Example: <i>-i 46</i> to specify an RSVP packet (IP protocol 46). See <a href="http://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml">http://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml</a> for the complete list of assigned internet protocol numbers.</p>
+<p>Include dummy IP headers before each packet. Specify the IP protocol for the packet in decimal. Use this option if your dump is the payload of an IP packet (i.e. has complete L4 information) but does not have an IP header with each packet. Note that an appropriate Ethernet header is automatically included with each packet as well. Example: <i>-i 46</i> to specify an RSVP packet (IP protocol 46). See <a href="https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml">https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml</a> for the complete list of assigned internet protocol numbers.</p>
 
 </dd>
 <dt id="l">-l</dt>
 <dd>
 
-<p>Specify the link-layer header type of this packet. Default is Ethernet (1). See <a href="http://www.tcpdump.org/linktypes.html">http://www.tcpdump.org/linktypes.html</a> for the complete list of possible encapsulations. Note that this option should be used if your dump is a complete hex dump of an encapsulated packet and you wish to specify the exact type of encapsulation. Example: <i>-l 7</i> for ARCNet packets encapsulated BSD-style.</p>
+<p>Specify the link-layer header type of this packet. Default is Ethernet (1). See <a href="https://www.tcpdump.org/linktypes.html">https://www.tcpdump.org/linktypes.html</a> for the complete list of possible encapsulations. Note that this option should be used if your dump is a complete hex dump of an encapsulated packet and you wish to specify the exact type of encapsulation. Example: <i>-l 7</i> for ARCNet packets encapsulated BSD-style.</p>
 
 </dd>
 <dt id="m-max-packet">-m &lt;max-packet&gt;</dt>

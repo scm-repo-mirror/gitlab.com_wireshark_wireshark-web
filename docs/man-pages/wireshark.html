@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>wireshark - The Wireshark Network Analyzer 3.0.5</title>
+<title>wireshark - The Wireshark Network Analyzer 3.2.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -17,11 +17,11 @@
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<p><b>wireshark</b> <span style="white-space: nowrap;">[ <b>-a</b> &lt;capture autostop condition&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-b</b> &lt;capture ring buffer option&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-B</b> &lt;capture buffer size&gt; ] </span> <span style="white-space: nowrap;">[ <b>-c</b> &lt;capture packet count&gt; ]</span> <span style="white-space: nowrap;">[ <b>-C</b> &lt;configuration profile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-d</b> &lt;layer type&gt;==&lt;selector&gt;,&lt;decode-as protocol&gt; ]</span> <span style="white-space: nowrap;">[ <b>-D</b> ]</span> <span style="white-space: nowrap;">[ <b>--display=</b>&lt;X display to use&gt; ] </span> <span style="white-space: nowrap;">[ <b>-f</b> &lt;capture filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>--fullscreen</b> ]</span> <span style="white-space: nowrap;">[ <b>-g</b> &lt;packet number&gt; ]</span> <span style="white-space: nowrap;">[ <b>-h</b> ]</span> <span style="white-space: nowrap;">[ <b>-H</b> ]</span> <span style="white-space: nowrap;">[ <b>-i</b> &lt;capture interface&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-I</b> ]</span> <span style="white-space: nowrap;">[ <b>-j</b> ]</span> <span style="white-space: nowrap;">[ <b>-J</b> &lt;jump filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-k</b> ]</span> <span style="white-space: nowrap;">[ <b>-K</b> &lt;keytab&gt; ]</span> <span style="white-space: nowrap;">[ <b>-l</b> ]</span> <span style="white-space: nowrap;">[ <b>-L</b> ]</span> <span style="white-space: nowrap;">[ <b>-m</b> &lt;font&gt; ]</span> <span style="white-space: nowrap;">[ <b>-n</b> ]</span> <span style="white-space: nowrap;">[ <b>-N</b> &lt;name resolving flags&gt; ] </span> <span style="white-space: nowrap;">[ <b>-o</b> &lt;preference/recent setting&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-p</b> ]</span> <span style="white-space: nowrap;">[ <b>-P</b> &lt;path setting&gt;]</span> <span style="white-space: nowrap;">[ <b>-r</b> &lt;infile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-R</b> &lt;read (display) filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-s</b> &lt;capture snaplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> ]</span> <span style="white-space: nowrap;">[ <b>-t</b> a|ad|adoy|d|dd|e|r|u|ud|udoy ]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> <span style="white-space: nowrap;">[ <b>-w</b> &lt;outfile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-X</b> &lt;eXtension option&gt; ]</span> <span style="white-space: nowrap;">[ <b>-y</b> &lt;capture link type&gt; ]</span> <span style="white-space: nowrap;">[ <b>-Y</b> &lt;displaY filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-z</b> &lt;statistics&gt; ]</span> <span style="white-space: nowrap;">[ <b>--enable-protocol</b> &lt;proto_name&gt; ]</span> <span style="white-space: nowrap;">[ <b>--disable-protocol</b> &lt;proto_name&gt; ]</span> <span style="white-space: nowrap;">[ <b>--enable-heuristic</b> &lt;short_name&gt; ]</span> <span style="white-space: nowrap;">[ <b>--disable-heuristic</b> &lt;short_name&gt; ]</span> <span style="white-space: nowrap;">[ <b>--list-time-stamp-types</b> ]</span> <span style="white-space: nowrap;">[ <b>--time-stamp-type</b> &lt;type&gt; ]</span> <span style="white-space: nowrap;">[ &lt;infile&gt; ]</span></p>
+<p><b>wireshark</b> <span style="white-space: nowrap;">[ <b>-i</b> &lt;capture interface&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-f</b> &lt;capture filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-Y</b> &lt;displaY filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-w</b> &lt;outfile&gt; ]</span> <span style="white-space: nowrap;">[ <b>options</b> ]</span> <span style="white-space: nowrap;">[ &lt;infile&gt; ]</span></p>
 
 <h1 id="DESCRIPTION">DESCRIPTION</h1>
 
-<p><b>Wireshark</b> is a GUI network protocol analyzer. It lets you interactively browse packet data from a live network or from a previously saved capture file. <b>Wireshark</b>&#39;s native capture file format is <b>pcap</b> format, which is also the format used by <b>tcpdump</b> and various other tools.</p>
+<p><b>Wireshark</b> is a GUI network protocol analyzer. It lets you interactively browse packet data from a live network or from a previously saved capture file. <b>Wireshark</b>&#39;s native capture file format is <b>pcapng</b> format, or <b>pcap</b> which is also the format used by <b>tcpdump</b> and various other tools.</p>
 
 <p><b>Wireshark</b> can read / import the following file formats:</p>
 
@@ -167,7 +167,7 @@
 
 <dl>
 
-<dt id="a-capture-autostop-condition">-a &lt;capture autostop condition&gt;</dt>
+<dt id="a---autostop-capture-autostop-condition">-a|--autostop &lt;capture autostop condition&gt;</dt>
 <dd>
 
 <p>Specify a criterion that specifies when <b>Wireshark</b> is to stop writing to a capture file. The criterion is of the form <i>test</i><b>:</b><i>value</i>, where <i>test</i> is one of:</p>
@@ -178,10 +178,10 @@
 
 <p><b>filesize</b>:<i>value</i> Stop writing to a capture file after it reaches a size of <i>value</i> kB. If this option is used together with the -b option, Wireshark will stop writing to the current capture file and switch to the next one if filesize is reached. Note that the filesize is limited to a maximum value of 2 GiB.</p>
 
-<p><b>packets</b>:<i>value</i> switch to the next file after it contains <i>value</i> packets. Same as <b>-c</b>&lt;capture packet count&gt;.</p>
+<p><b>packets</b>:<i>value</i> Stop writing to a capture file after it contains <i>value</i> packets. Same as <b>-c</b>&lt;capture packet count&gt;.</p>
 
 </dd>
-<dt id="b-capture-ring-buffer-option">-b &lt;capture ring buffer option&gt;</dt>
+<dt id="b---ring-buffer-capture-ring-buffer-option">-b|--ring-buffer &lt;capture ring buffer option&gt;</dt>
 <dd>
 
 <p>Cause <b>Wireshark</b> to run in &quot;multiple files&quot; mode. In &quot;multiple files&quot; mode, <b>Wireshark</b> will write to several capture files. When the first capture file fills up, <b>Wireshark</b> will switch writing to the next file and so on.</p>
@@ -194,18 +194,18 @@
 
 <p><b>duration</b>:<i>value</i> switch to the next file after <i>value</i> seconds have elapsed, even if the current file is not completely filled up. Floating point values (e.g. 0.5) are allowed.</p>
 
-<p><b>files</b>:<i>value</i> begin again with the first file after <i>value</i> number of files were written (form a ring buffer). This value must be less than 100000. Caution should be used when using large numbers of files: some filesystems do not handle many files in a single directory well. The <b>files</b> criterion requires either <b>duration</b>, <b>interval</b> or <b>filesize</b> to be specified to control when to go to the next file. It should be noted that each <b>-b</b> parameter takes exactly one criterion; to specify two criterion, each must be preceded by the <b>-b</b> option.</p>
+<p><b>files</b>:<i>value</i> begin again with the first file after <i>value</i> number of files were written (form a ring buffer). This value must be less than 100000. Caution should be used when using large numbers of files: some filesystems do not handle many files in a single directory well. The <b>files</b> criterion requires one of the other critereon to be specified to control when to go to the next file. It should be noted that each <b>-b</b> parameter takes exactly one criterion; to specify two criterion, each must be preceded by the <b>-b</b> option.</p>
 
 <p><b>filesize</b>:<i>value</i> switch to the next file after it reaches a size of <i>value</i> kB. Note that the filesize is limited to a maximum value of 2 GiB.</p>
 
-<p><b>interval</b>:<i>value</i> switch to the next file when the time is an exact multiple of <i>value</i> seconds</p>
+<p><b>interval</b>:<i>value</i> switch to the next file when the time is an exact multiple of <i>value</i> seconds.</p>
 
 <p><b>packets</b>:<i>value</i> switch to the next file after it contains <i>value</i> packets.</p>
 
 <p>Example: <b>-b filesize:1000 -b files:5</b> results in a ring buffer of five files of size one megabyte each.</p>
 
 </dd>
-<dt id="B-capture-buffer-size">-B &lt;capture buffer size&gt;</dt>
+<dt id="B---buffer-size-capture-buffer-size">-B|--buffer-size &lt;capture buffer size&gt;</dt>
 <dd>
 
 <p>Set capture buffer size (in MiB, default is 2 MiB). This is used by the capture driver to buffer packet data until that data can be written to disk. If you encounter packet drops while capturing, try to increase this size. Note that, while <b>Wireshark</b> attempts to set the buffer size to 2 MiB by default, and can be told to set it to a larger value, the system or interface on which you&#39;re capturing might silently limit the capture buffer size to a lower value or raise it to a higher value.</p>
@@ -227,6 +227,12 @@
 <p>Start with the given configuration profile.</p>
 
 </dd>
+<dt id="capture-comment-comment">--capture-comment &lt;comment&gt;</dt>
+<dd>
+
+<p>Set the capture file comment, if supported by the capture format.</p>
+
+</dd>
 <dt id="d-layer-type-selector-decode-as-protocol">-d &lt;layer type&gt;==&lt;selector&gt;,&lt;decode-as protocol&gt;</dt>
 <dd>
 
@@ -237,7 +243,7 @@
 <p>See the tshark(1) manual page for more examples.</p>
 
 </dd>
-<dt id="D">-D</dt>
+<dt id="D---list-interfaces">-D|--list-interfaces</dt>
 <dd>
 
 <p>Print a list of the interfaces on which <b>Wireshark</b> can capture, and exit. For each network interface, a number and an interface name, possibly followed by a text description of the interface, is printed. The interface name or the number can be supplied to the <b>-i</b> flag to specify an interface on which to capture.</p>
@@ -247,10 +253,34 @@
 <p>Note that &quot;can capture&quot; means that <b>Wireshark</b> was able to open that device to do a live capture; if, on your system, a program doing a network capture must be run from an account with special privileges (for example, as root), then, if <b>Wireshark</b> is run with the <b>-D</b> flag and is not run from such an account, it will not list any interfaces.</p>
 
 </dd>
-<dt id="display-X-display-to-use">--display=&lt;X display to use&gt;</dt>
+<dt id="display-X-display-to-use">--display &lt;X display to use&gt;</dt>
 <dd>
 
 <p>Specifies the X display to use. A hostname and screen (otherhost:0.0) or just a screen (:0.0) can be specified. This option is not available under Windows.</p>
+
+</dd>
+<dt id="disable-protocol-proto_name">--disable-protocol &lt;proto_name&gt;</dt>
+<dd>
+
+<p>Disable dissection of proto_name.</p>
+
+</dd>
+<dt id="disable-heuristic-short_name">--disable-heuristic &lt;short_name&gt;</dt>
+<dd>
+
+<p>Disable dissection of heuristic protocol.</p>
+
+</dd>
+<dt id="enable-protocol-proto_name">--enable-protocol &lt;proto_name&gt;</dt>
+<dd>
+
+<p>Enable dissection of proto_name.</p>
+
+</dd>
+<dt id="enable-heuristic-short_name">--enable-heuristic &lt;short_name&gt;</dt>
+<dd>
+
+<p>Enable dissection of heuristic protocol.</p>
 
 </dd>
 <dt id="f-capture-filter">-f &lt;capture filter&gt;</dt>
@@ -275,10 +305,10 @@
 <p>After reading in a capture file using the <b>-r</b> flag, go to the given <i>packet number</i>.</p>
 
 </dd>
-<dt id="h">-h</dt>
+<dt id="h---help">-h|--help</dt>
 <dd>
 
-<p>Print the version and options and exit.</p>
+<p>Print the version number and options and exit.</p>
 
 </dd>
 <dt id="H">-H</dt>
@@ -287,7 +317,7 @@
 <p>Hide the capture info dialog during live packet capture.</p>
 
 </dd>
-<dt id="i-capture-interface">-i &lt;capture interface&gt;|-</dt>
+<dt id="i---interface-capture-interface">-i|--interface &lt;capture interface&gt;|-</dt>
 <dd>
 
 <p>Set the name of the network interface or pipe to use for live packet capture.</p>
@@ -301,7 +331,7 @@
 <p>This option can occur multiple times. When capturing from multiple interfaces, the capture file will be saved in pcapng format.</p>
 
 </dd>
-<dt id="I">-I</dt>
+<dt id="I---monitor-mode">-I|--monitor-mode</dt>
 <dd>
 
 <p>Put the interface in &quot;monitor mode&quot;; this is supported only on IEEE 802.11 Wi-Fi interfaces, and supported only on some operating systems.</p>
@@ -343,10 +373,22 @@
 <p>Turn on automatic scrolling if the packet display is being updated automatically as packets arrive during a capture (as specified by the <b>-S</b> flag).</p>
 
 </dd>
-<dt id="L">-L</dt>
+<dt id="L---list-data-link-types">-L|--list-data-link-types</dt>
 <dd>
 
 <p>List the data link types supported by the interface and exit.</p>
+
+</dd>
+<dt id="list-time-stamp-types">--list-time-stamp-types</dt>
+<dd>
+
+<p>List time stamp types supported for the interface. If no time stamp type can be set, no time stamp types are listed.</p>
+
+</dd>
+<dt id="m-font">-m &lt;font&gt;</dt>
+<dd>
+
+<p>Set the font name used for most text.</p>
 
 </dd>
 <dt id="n">-n</dt>
@@ -385,7 +427,7 @@
 <pre><code>    -o &quot;uat:user_dlts:\&quot;User 0 (DLT=147)\&quot;,\&quot;cops\&quot;,\&quot;0\&quot;,\&quot;\&quot;,\&quot;0\&quot;,\&quot;\&quot;&quot;</code></pre>
 
 </dd>
-<dt id="p">-p</dt>
+<dt id="p---no-promiscuous-mode">-p|--no-promiscuous-mode</dt>
 <dd>
 
 <p><i>Don&#39;t</i> put the interface into promiscuous mode. Note that the interface might be in promiscuous mode for some other reason; hence, <b>-p</b> cannot be used to ensure that the only traffic that is captured is traffic sent to or from the machine on which <b>Wireshark</b> is running, broadcast traffic, and multicast traffic to addresses received by that machine.</p>
@@ -405,19 +447,19 @@
 <p><b>persdata</b>:<i>path</i> path of personal data files, it&#39;s the folder initially opened. After the very first initialization, the recent file will keep the folder last used.</p>
 
 </dd>
-<dt id="r-infile">-r &lt;infile&gt;</dt>
+<dt id="r---read-file-infile">-r|--read-file &lt;infile&gt;</dt>
 <dd>
 
 <p>Read packet data from <i>infile</i>, can be any supported capture file format (including gzipped files). It&#39;s not possible to use named pipes or stdin here! To capture from a pipe or from stdin use <b>-i -</b></p>
 
 </dd>
-<dt id="R-read-display-filter">-R &lt;read (display) filter&gt;</dt>
+<dt id="R---read-filter-read-display-filter">-R|--read-filter &lt;read (display) filter&gt;</dt>
 <dd>
 
 <p>When reading a capture file specified with the <b>-r</b> flag, causes the specified filter (which uses the syntax of display filters, rather than that of capture filters) to be applied to all packets read from the capture file; packets not matching the filter are discarded.</p>
 
 </dd>
-<dt id="s-capture-snaplen">-s &lt;capture snaplen&gt;</dt>
+<dt id="s---snapshot-length-capture-snaplen">-s|--snapshot-length &lt;capture snaplen&gt;</dt>
 <dd>
 
 <p>Set the default snapshot length to use when capturing live data. No more than <i>snaplen</i> bytes of each network packet will be read into memory, or saved to disk. A value of 0 specifies a snapshot length of 262144, so that the full packet is captured; this is the default.</p>
@@ -459,16 +501,28 @@
 <p>The default format is relative.</p>
 
 </dd>
-<dt id="v">-v</dt>
+<dt id="time-stamp-type-type">--time-stamp-type &lt;type&gt;</dt>
 <dd>
 
-<p>Print the version and exit.</p>
+<p>Change the interface&#39;s timestamp method. See --list-time-stamp-types.</p>
+
+</dd>
+<dt id="u-s-hms">-u &lt;s|hms&gt;</dt>
+<dd>
+
+<p>Output format of seconds (def: s: seconds)</p>
+
+</dd>
+<dt id="v---version">-v|--version</dt>
+<dd>
+
+<p>Print the full version information and exit.</p>
 
 </dd>
 <dt id="w-outfile">-w &lt;outfile&gt;</dt>
 <dd>
 
-<p>Set the default capture file name.</p>
+<p>Set the default capture file name, or &#39;-&#39; for standard output.</p>
 
 </dd>
 <dt id="X-eXtension-options">-X &lt;eXtension options&gt;</dt>
@@ -485,7 +539,7 @@
 <p><b>stdin_descr</b>:<i>description</i> tells <b>Wireshark</b> to use the given description when capturing from standard input (<b>-i -</b>).</p>
 
 </dd>
-<dt id="y-capture-link-type">-y &lt;capture link type&gt;</dt>
+<dt id="y---linktype-capture-link-type">-y|--linktype &lt;capture link type&gt;</dt>
 <dd>
 
 <p>If a capture is started from the command line with <b>-k</b>, set the data link type to use while capturing packets. The values reported by <b>-L</b> are the values that can be used.</p>
@@ -493,7 +547,7 @@
 <p>This option can occur multiple times. If used before the first occurrence of the <b>-i</b> option, it sets the default capture link type. If used after an <b>-i</b> option, it sets the capture link type for the interface specified by the last <b>-i</b> option occurring before this option. If the capture link type is not set specifically, the default capture link type is used if provided.</p>
 
 </dd>
-<dt id="Y-displaY-filter">-Y &lt;displaY filter&gt;</dt>
+<dt id="Y---display-filter-displaY-filter">-Y|--display-filter &lt;displaY filter&gt;</dt>
 <dd>
 
 <p>Start with the given display filter.</p>
@@ -769,42 +823,6 @@
 
 </dd>
 </dl>
-
-</dd>
-<dt id="enable-protocol-proto_name">--enable-protocol &lt;proto_name&gt;</dt>
-<dd>
-
-<p>Enable dissection of proto_name.</p>
-
-</dd>
-<dt id="disable-protocol-proto_name">--disable-protocol &lt;proto_name&gt;</dt>
-<dd>
-
-<p>Disable dissection of proto_name.</p>
-
-</dd>
-<dt id="enable-heuristic-short_name">--enable-heuristic &lt;short_name&gt;</dt>
-<dd>
-
-<p>Enable dissection of heuristic protocol.</p>
-
-</dd>
-<dt id="disable-heuristic-short_name">--disable-heuristic &lt;short_name&gt;</dt>
-<dd>
-
-<p>Disable dissection of heuristic protocol.</p>
-
-</dd>
-<dt id="list-time-stamp-types">--list-time-stamp-types</dt>
-<dd>
-
-<p>List time stamp types supported for the interface. If no time stamp type can be set, no time stamp types are listed.</p>
-
-</dd>
-<dt id="time-stamp-type-type">--time-stamp-type &lt;type&gt;</dt>
-<dd>
-
-<p>Change the interface&#39;s timestamp method.</p>
 
 </dd>
 </dl>
@@ -1347,7 +1365,7 @@
 <p>Grouped counts of packet lengths (0-19 bytes, 20-39 bytes, ...)</p>
 
 </dd>
-<dt id="Statistics:IO-Graphs">Statistics:IO Graphs</dt>
+<dt id="Statistics:I-O-Graphs">Statistics:I/O Graphs</dt>
 <dd>
 
 <p>Open a window where up to 5 graphs in different colors can be displayed to indicate number of packets or number of bytes per second for all packets matching the specified filter. By default only one graph will be displayed showing number of packets per second.</p>
@@ -3132,7 +3150,11 @@
     Sumit Kumar Jha             &lt;sjha3[AT]ncsu.edu&gt;
     Kim Kempf           &lt;kim.kempf[AT]apcon.com&gt;
     S. Shapira          &lt;sswsdev[AT]gmail.com&gt;
-    Lazar Sumar         &lt;bugzilla[AT]lazar.co.nz&gt;</code></pre>
+    Lazar Sumar         &lt;bugzilla[AT]lazar.co.nz&gt;
+    Kingson Chan        &lt;k.chan[AT]samsung.com&gt;
+    Ege Elgun           &lt;e.elgun[AT]samsung.com&gt;
+    Connor Newton   &lt;c.newton[AT]samsung.com&gt;
+    Huang Qiangxiong        &lt;qiangxiong.huang[AT]qq.com&gt;</code></pre>
 
 <p>and by:</p>
 
@@ -3389,7 +3411,8 @@
 
 <h2 id="From-git-log">From git log</h2>
 
-<pre><code>    Adam Goldman                &lt;adam.goldman[AT]intel.com&gt;
+<pre><code>    Achuthan Paramanathan       &lt;acp[AT]kamstrup.com&gt;
+    Adam Goldman                &lt;adam.goldman[AT]intel.com&gt;
     Adam Mitz           &lt;mitza[AT]ociweb.com&gt;
     Adam Morrison               &lt;adammo[AT]extrahop.com&gt;
     Adam Pridgen                &lt;adam.pridgen[AT]thecoverofnight.com&gt;
@@ -3404,7 +3427,9 @@
     Ajay Panicker               &lt;apanicke[AT]google.com&gt;
     Alan Birtles                &lt;alan.birtles[AT]eu.sony.com&gt;
     Alan Partis         &lt;alpartis[AT]thundernet.com&gt;
+    Aleksej Matis               &lt;amat[AT]magure.de&gt;
     Alex Badea          &lt;abadea[AT]ixiacom.com&gt;
+    Alex Sirr           &lt;alexsirruw[AT]gmail.com&gt;
     Alex Tessmer                &lt;dev[AT]tessmer.me&gt;
     AlexL                       &lt;loginov.alex.valer[AT]gmail.com&gt;
     Alexander Couzens   &lt;lynxis[AT]fe80.eu&gt;
@@ -3416,13 +3441,17 @@
     Alexandr Savca              &lt;alexandr.savca89[AT]gmail.com&gt;
     Alexis Green                &lt;alexis.green[AT]nokia.com&gt;
     Alfred Koebler              &lt;alfred.koebler[AT]gmx.de&gt;
+    Ali Sabil           &lt;ali.sabil[AT]koperadev.com&gt;
     Alistair Leslie-Hughes      &lt;leslie_alistair[AT]hotmail.com&gt;
     Allan Møller Madsen &lt;almomadk[AT]gmail.com&gt;
     Ambarish Malpani    &lt;ambarish[AT]defend7.com&gt;
     Amine Kherbouche    &lt;amine.kherbouche[AT]6wind.com&gt;
+    Amit Khatri         &lt;amit7861234[AT]gmail.com&gt;
     Amitoj Setia                &lt;asetia[AT]juniper.net&gt;
+    Anaël Fiaux         &lt;anael[AT]fiaux.org&gt;
     Andre Puschmann             &lt;andre[AT]softwareradiosystems.com&gt;
     Andreas Gruenbacher &lt;andreas.gruenbacher[AT]gmail.com&gt;
+    Andreas Karlsson    &lt;se.nakarlsson[AT]gmail.com&gt;
     Andreas Leibold             &lt;andreas.leibold[AT]harman.com&gt;
     Andreas Schultz             &lt;andreas.schultz[AT]travelping.com&gt;
     Andreas Stieger             &lt;andreas.stieger[AT]gmx.de&gt;
@@ -3430,6 +3459,7 @@
     Andrei Cipu         &lt;acipu[AT]ixiacom.com&gt;
     Andrew Chernyh              &lt;andrew.chernyh[AT]gmail.com&gt;
     Andrew Hoag         &lt;Andrew.Hoag[AT]aireon.com&gt;
+    Andrey Kulikov              &lt;amdei[AT]cryptopro.ru&gt;
     Andrey Tverd                &lt;andr.tverd[AT]gmail.com&gt;
     Andrii Vladyka              &lt;a.vladyka[AT]ukr.net&gt;
     Andy Ling           &lt;Andy.Ling[AT]quantel.com&gt;
@@ -3437,6 +3467,7 @@
     Anil Kumar          &lt;anilkumar911[AT]gmail.com&gt;
     Anndy Ke            &lt;anndymaktub[AT]yahoo.com.tw&gt;
     Anthony Coddington  &lt;anthony.coddington[AT]endace.com&gt;
+    Anthony Crawford    &lt;anthony.r.crawford[AT]charter.com&gt;
     Anton Butenko               &lt;ant.butenko[AT]gmail.com&gt;
     Anton Glukhov               &lt;anton.a.glukhov[AT]gmail.com&gt;
     Anton Kharchenko    &lt;astotal[AT]gmail.com&gt;
@@ -3445,13 +3476,16 @@
     Apeksha Singhal             &lt;apeksha.singhal[AT]gmail.com&gt;
     Arjen Zonneveld             &lt;arjen[AT]bz2.nl&gt;
     Arnd Hannemann              &lt;arnd[AT]arndnet.de&gt;
+    Artem Mygaiev               &lt;joculator[AT]gmail.com&gt;
     Artur Nowosielski   &lt;artnowo[AT]gmail.com&gt;
+    Arvind Dalvi                &lt;ardalvi[AT]outlook.in&gt;
     Asaf Kave           &lt;kaveasaf[AT]gmail.com&gt;
     Ashish Shukla               &lt;shukla.a[AT]gmail.com&gt;
     Atli Guðmundsson    &lt;atli[AT]tern.is&gt;
     Aurelien Aptel              &lt;aaptel[AT]suse.com&gt;
     Aymeric Moizard             &lt;amoizard[AT]gmail.com&gt;
     Babak Farrokhi              &lt;babak[AT]farrokhi.net&gt;
+    Balint Reczey               &lt;rbalint[AT]ubuntu.com&gt;
     Bartolo Otrit               &lt;bartolootrit[AT]gmail.com&gt;
     Baruch Siach                &lt;baruch[AT]tkos.co.il&gt;
     Basil                       &lt;addremover[AT]gmail.com&gt;
@@ -3459,6 +3493,8 @@
     Başak Kalfa         &lt;basakkalfa[AT]gmail.com&gt;
     Ben Burwell         &lt;bburwell[AT]lutron.com&gt;
     Ben Fox-Moore               &lt;ben.foxmoore[AT]accelleran.com&gt;
+    Ben Huddleston              &lt;ben.huddleston[AT]couchbase.com&gt;
+    Benjamin Aschenbrenner      &lt;benjamin.aschenbrenner[AT]gmail.com&gt;
     Benjamin Coddington &lt;bcodding[AT]redhat.com&gt;
     Benjamin Hesmans    &lt;benjamin.hesmans[AT]uclouvain.be&gt;
     Benjamin Parzella   &lt;bparzella[AT]gmail.com&gt;
@@ -3468,6 +3504,7 @@
     Binh Trinh          &lt;beango[AT]gmail.com&gt;
     Birol Capa          &lt;birol.capa[AT]siemens.com&gt;
     Björn Ruytenberg    &lt;bjorn[AT]bjornweb.nl&gt;
+    Bob Hinden          &lt;bob.hinden[AT]gmail.com&gt;
     Boris Bochkarev             &lt;Boris-Bochkaryov[AT]yandex.ru&gt;
     Bradford Boyle              &lt;bradford.d.boyle[AT]gmail.com&gt;
     Brandon Enochs              &lt;enochs.brandon[AT]gmail.com&gt;
@@ -3509,10 +3546,12 @@
     Claudius Zingerli   &lt;czingerl[AT]gmail.com&gt;
     Cody Doucette               &lt;doucette[AT]bu.edu&gt;
     Colin Foster                &lt;colin.foster[AT]in-advantage.com&gt;
+    Colin Sames         &lt;sames.colin[AT]gmail.com&gt;
     Craig Jackson               &lt;cejackson51[AT]gmail.com&gt;
     Cédric Delmas               &lt;cedricde[AT]outlook.fr&gt;
     D. W. Poon          &lt;dwpoon[AT]mail.ubc.ca&gt;
     Daan De Meyer               &lt;daan.j.demeyer[AT]gmail.com&gt;
+    Damir Franusic              &lt;damir.franusic[AT]gmail.com&gt;
     Dan Robertson               &lt;danlrobertson89[AT]gmail.com&gt;
     Dana Sy                     &lt;dana.hayden.sy[AT]gmail.com&gt;
     Daniel Hirschberger &lt;daniel.hirschberger+wireshark[AT]rub.de&gt;
@@ -3548,7 +3587,9 @@
     Davide Caratti              &lt;davide.caratti[AT]gmail.com&gt;
     Deep Datta          &lt;ddatta[AT]ixiacom.com&gt;
     Denis Janssen               &lt;janssend[AT]gmail.com&gt;
+    Dennis Lanov                &lt;dennis.lanov[AT]gmail.com&gt;
     Derick Rethans              &lt;github[AT]derickrethans.nl&gt;
+    Devan Lai           &lt;devanl[AT]davisinstruments.com&gt;
     Devin Heitmueller   &lt;dheitmueller[AT]kernellabs.com&gt;
     Dhananjay Patki             &lt;dhpatki[AT]cisco.com&gt;
     Dhiru Kholia                &lt;kholia[AT]kth.se&gt;
@@ -3561,14 +3602,19 @@
     Disha Daniel                &lt;ddaniel[AT]empirix.com&gt;
     Dmitry Bravikov             &lt;dmitry[AT]bravikov.pro&gt;
     Dmitry Lazurkin             &lt;dilaz03[AT]gmail.com&gt;
+    Dmitry Linikov              &lt;linikov[AT]arrival.com&gt;
+    Dmitry Radivonchik  &lt;mitya[AT]oktetlabs.ru&gt;
     Dom Gifford         &lt;Dominic.Gifford[AT]atmel.com&gt;
     Dominic Chen                &lt;d.c.ddcc[AT]gmail.com&gt;
     Doug Brown          &lt;doug[AT]downtowndougbrown.com&gt;
-    Dr. Lars Voelker    &lt;lars.voelker[AT]bmw.de&gt;
+    Dr. Lars Voelker    &lt;lars-github[AT]larsvoelker.de&gt;
+    Dr. Lars Völker             &lt;lars.voelker[AT]bmw.de&gt;
+    Dwayne Rich         &lt;dwayne_rich[AT]selinc.com&gt;
     Dylan Ulis          &lt;daulis0[AT]gmail.com&gt;
     Dániel Bakai                &lt;bakaidl[AT]gmail.com&gt;
     Ebben Aries         &lt;exa[AT]fb.com&gt;
     Ed Beroset          &lt;beroset[AT]ieee.org&gt;
+    Ederson de Souza    &lt;ederson.desouza[AT]intel.com&gt;
     Edward Dao          &lt;edmailbox[AT]gmail.com&gt;
     Edward Smith                &lt;edward.smith[AT]nowlegent.com&gt;
     Edwin Groothuis             &lt;edwin[AT]mavetju.org&gt;
@@ -3582,8 +3628,10 @@
     Eric Wild           &lt;ewild[AT]sysmocom.de&gt;
     Erik de Jong                &lt;erikdejong[AT]gmail.com&gt;
     Erika Szelleova             &lt;szelleerika[AT]gmail.com&gt;
+    Ethan Everett               &lt;ethan.everett[AT]meraki.net&gt;
     Ethan Young         &lt;imfargo[AT]gmail.com&gt;
     Etienne Dechamps    &lt;etienne[AT]edechamps.fr&gt;
+    Etienne MARAIS              &lt;etienne[AT]marais.green&gt;
     Etienne Millon              &lt;etienne[AT]cryptosense.com&gt;
     Eugene Adell                &lt;eugene.adell[AT]gmail.com&gt;
     Eugene Exarevsky    &lt;eugene.exarevsky[AT]dsr-company.com&gt;
@@ -3600,12 +3648,14 @@
     Florian Bezold              &lt;florian.bezold[AT]esrlabs.com&gt;
     Florian Lohoff              &lt;f[AT]zz.de&gt;
     Francisco Javier Sánchez-Roselly &lt;franciscojavier.sanchezroselly[AT]ujaen.es&gt;
+    Francois Nguyen             &lt;francois[AT]daily-prophet.org&gt;
     Francois Schneider  &lt;francois.schneider[AT]airbus.com&gt;
     Francois-Xavier Le Bail     &lt;fx.lebail[AT]yahoo.com&gt;
     Frank Carpenter             &lt;frank.carpenter[AT]spectralink.com&gt;
     Franklin Mathieu    &lt;franklinmathieu[AT]gmail.com&gt;
     Gabor Vaszkun               &lt;vaszkun[AT]gmail.com&gt;
     Gabriel Ganne               &lt;gabriel.ganne[AT]enea.com&gt;
+    Gandharav Katyal    &lt;gandharav4ever[AT]gmail.com&gt;
     Ganesh Nawsupe              &lt;ganesh991[AT]gmail.com&gt;
     Garming Sam         &lt;garming[AT]catalyst.net.nz&gt;
     Gene Cumm           &lt;gene.cumm[AT]gmail.com&gt;
@@ -3619,8 +3669,10 @@
     Gloria Pozuelo              &lt;gloria.pozuelo[AT]bics.com&gt;
     Gordon Ross         &lt;gordon.w.ross[AT]gmail.com&gt;
     Graham Shanks               &lt;graham.shanks[AT]blueyonder.co.uk&gt;
+    Greg Morris         &lt;greg.morris[AT]microfocus.com&gt;
     Gregor Beck         &lt;gbeck[AT]sernet.de&gt;
     Gregor Jasny                &lt;gjasny[AT]googlemail.com&gt;
+    Gregor Jasny                &lt;gregor.jasny[AT]logmein.com&gt;
     Gregor Miernik              &lt;gregor.miernik[AT]hytec.de&gt;
     Guillaume Autran    &lt;gautran[AT]clearpathrobotics.com&gt;
     Guy Davies          &lt;aguydavies[AT]gmail.com&gt;
@@ -3636,9 +3688,10 @@
     Hiroshi Ioka                &lt;hirochachacha[AT]gmail.com&gt;
     Hitoshi Irino               &lt;irino[AT]sfc.wide.ad.jp&gt;
     Holger Hans Peter Freyther &lt;holger[AT]moiji-mobile.com&gt;
-    Huang Qiangxiong    &lt;qiangxiong.huang[AT]qq.com&gt;
     IWASE Yusuke                &lt;iwase.yusuke0[AT]gmail.com&gt;
+    Iain R. Learmonth   &lt;irl[AT]fsfe.org&gt;
     Ian Chard           &lt;ian[AT]chard.org&gt;
+    Ido Schimmel                &lt;idosch[AT]mellanox.com&gt;
     Ignacio Martínez    &lt;ignacio.martinez.rivera[AT]gmail.com&gt;
     Ike Gilbert         &lt;ike[AT]imgilbert.com&gt;
     Ilya Gavrilov               &lt;ilya.dev[AT]gmail.com&gt;
@@ -3647,6 +3700,7 @@
     Ismael Mendez Matamoros     &lt;ismael[AT]rti.com&gt;
     Ivan Ermakov                &lt;iermakov[AT]yahoo.com&gt;
     Ivan Nardi          &lt;nardi.ivan[AT]gmail.com&gt;
+    Ivan Quach          &lt;ivan.quach[AT]aireon.com&gt;
     Ivan Secerin                &lt;ivan.severin.m[AT]gmail.com&gt;
     J. Bruce Fields             &lt;bfields[AT]redhat.com&gt;
     JC Wren                     &lt;jcwren[AT]jcwren.com&gt;
@@ -3663,30 +3717,37 @@
     Jan-Hendrik Bolte   &lt;jabolte[AT]uos.de&gt;
     Jano Svitok         &lt;jsv[AT]whitestein.com&gt;
     Jared Rittle                &lt;jrittle[AT]cisco.com&gt;
+    Jason Cohen         &lt;j.cohen[AT]f5.com&gt;
     Jason Cohen         &lt;kryojenik2[AT]gmail.com&gt;
     Jason Heimann               &lt;jheimann[AT]pertino.com&gt;
     Jason Uher          &lt;jason.uher[AT]jhuapl.edu&gt;
     Jason Zhekov                &lt;jasssonpet[AT]gmail.com&gt;
     Javier Cardona              &lt;jcardona[AT]fb.com&gt;
     Jean Thomas         &lt;jeanthomas[AT]sierrawireless.com&gt;
+    Jean-Philippe Lebel &lt;jpl[AT]ds.tools&gt;
     Jeff Dyer           &lt;jmasterfunk[AT]gmail.com&gt;
     Jeff Layton         &lt;jlayton[AT]redhat.com&gt;
+    Jeff Oconnell               &lt;jeffo[AT]rulez.com&gt;
     Jeff Widman         &lt;jeff[AT]jeffwidman.com&gt;
     Jeffrey Forhan              &lt;jforhan[AT]cisco.com&gt;
+    Jeffrey Goff                &lt;jgoff[AT]arubanetworks.com&gt;
     Jeffrey Smith               &lt;whydoubt[AT]gmail.com&gt;
     Jens Kilian         &lt;jens.kilian[AT]advantest.com&gt;
     Jeremy Browne               &lt;jer[AT]ifni.ca&gt;
     Jeremy Hitt         &lt;jeremy.hitt[AT]isilon.com&gt;
+    Jeremy Kerr         &lt;jk[AT]ozlabs.org&gt;
     Jeremy Martin               &lt;boardermartin[AT]gmail.com&gt;
     Jeroen Roovers              &lt;jer[AT]gentoo.org&gt;
     Jeroen Sack         &lt;jeroen[AT]jeroensack.nl&gt;
     Jesse Gross         &lt;jesse[AT]kernel.org&gt;
+    Jiajun Wang         &lt;me[AT]jiajunw.com&gt;
     Jim Borden          &lt;jim.borden[AT]couchbase.com&gt;
     Jim Schaettle               &lt;jimschaettle[AT]gmail.com&gt;
     Jim Walker          &lt;jim[AT]couchbase.com&gt;
     Jim Young           &lt;jyoung[AT]gsu.edu&gt;
     Jo Rueschel         &lt;wireshark[AT]rueschel.de&gt;
     Joakim Karlsson             &lt;oakimk[AT]gmail.com&gt;
+    Joel Colledge               &lt;joel.colledge[AT]linbit.com&gt;
     Joeri de Ruiter             &lt;joeri[AT]cypherpunk.nl&gt;
     Johan Wahl          &lt;johan.wahl[AT]ericsson.com&gt;
     Johannes Altmanninger       &lt;aclopte[AT]gmail.com&gt;
@@ -3695,9 +3756,11 @@
     John Bankier                &lt;opensource.jbankier[AT]gmail.com&gt;
     John Keeping                &lt;john[AT]metanate.com&gt;
     John Miner          &lt;optommp[AT]gmail.com&gt;
+    John Serock         &lt;serock-wireshark-dev[AT]outlook.com&gt;
     John Tapparo                &lt;j.tapparo[AT]f5.com&gt;
     John Viklund                &lt;john.viklund[AT]effnet.com&gt;
     Jon DeVree          &lt;nuxi[AT]vault24.org&gt;
+    Jon Dennis          &lt;j.dennis[AT]cablelabs.com&gt;
     Jonas Falkevik              &lt;jonas.falkevik[AT]gmail.com&gt;
     Jonas Jonsson               &lt;jonas[AT]ludd.ltu.se&gt;
     Jonathan Brucker    &lt;jonathan.brucke[AT]gmail.com&gt;
@@ -3729,16 +3792,21 @@
     Karl Knoebl         &lt;karl.knoebl[AT]technikum-wien.at&gt;
     Kary Rogers         &lt;kary.rogers[AT]gmail.com&gt;
     Kasper Deng         &lt;kasper.deng[AT]ericsson.com&gt;
+    Keith Scott         &lt;keithlscott[AT]gmail.com&gt;
+    Ken Aaker           &lt;kenaaker[AT]gmail.com&gt;
     Kenneth Soerensen   &lt;knnthsrnsn[AT]gmail.com&gt;
     Kenny Root          &lt;kenny[AT]the-b.org&gt;
     Kevin A. Noll               &lt;kevinanoll[AT]gmail.com&gt;
     Kevin Bracey                &lt;kevin.bracey[AT]arm.com&gt;
     Kevin Cernekee              &lt;cernekee[AT]chromium.org&gt;
     Kevin Grigorenko    &lt;kevin.grigorenko[AT]us.ibm.com&gt;
+    Kevin Herron                &lt;kevinherron[AT]gmail.com&gt;
     Kevin Hogan         &lt;kwabena[AT]google.com&gt;
     Khalifa NDIAYE              &lt;khalifa.ndiaye[AT]orange.com&gt;
     Kim Bäckström               &lt;kim.backstrom[AT]gmail.com&gt;
     Kirill Chernyshov   &lt;nideff.ru[AT]gmail.com&gt;
+    Krunal Soni         &lt;krunaldsoni[AT]gmail.com&gt;
+    Krzysztof Opasiak   &lt;k.opasiak[AT]samsung.com&gt;
     Lajos Olah          &lt;lajos.olah.jr[AT]gmail.com&gt;
     Lars Christensen    &lt;larsch[AT]belunktum.dk&gt;
     Lars Sundström              &lt;lars.x.sundstrom[AT]ericsson.com&gt;
@@ -3756,6 +3824,7 @@
     Luis Rosa           &lt;lmrosa[AT]dei.uc.pt&gt;
     Lukas Emersberger   &lt;lukas.emersberger[AT]gmail.com&gt;
     Luke Chou           &lt;luke.chou[AT]gmail.com&gt;
+    Luke Lynch          &lt;llynch2017[AT]my.fit.edu&gt;
     Luke Mewburn                &lt;luke[AT]mewburn.net&gt;
     Lutz Kresge         &lt;LutzKr[AT]protonmail.ch&gt;
     Léo Gaspard         &lt;leo[AT]gaspard.io&gt;
@@ -3766,11 +3835,13 @@
     Maksim Salau                &lt;maksim.salau[AT]gmail.com&gt;
     Malcolm Walters             &lt;malcolm.walters[AT]acano.com&gt;
     Mališa Vučinić              &lt;malishav[AT]gmail.com&gt;
+    Manfred                     &lt;mx2927[AT]gmail.com&gt;
     Marc Bevand         &lt;mbevand[AT]google.com&gt;
     Marc Fournier               &lt;marc.fournier[AT]camptocamp.com&gt;
     Marcel Essig                &lt;marcel.essig[AT]gmx.de&gt;
     Marcelo Ricardo Leitner     &lt;marcelo.leitner[AT]gmail.com&gt;
     Marcin Rokicki              &lt;marcin.rokicki[AT]gmail.com&gt;
+    Marcus Sundberg             &lt;marcus.sundberg[AT]aptilo.com&gt;
     Marian Ďurkovič             &lt;md[AT]bts.sk&gt;
     Marie Janssen               &lt;jamuraa[AT]google.com&gt;
     Marius Paliga               &lt;marius.paliga[AT]gmail.com&gt;
@@ -3782,7 +3853,9 @@
     Marko Hrastovec             &lt;marko.hrastovec[AT]gmail.com&gt;
     Markus Becker               &lt;markus.becker[AT]tridonic.com&gt;
     Marouen Ghodhbane   &lt;marouen.ghodhbane[AT]nxp.com&gt;
+    Martin                      &lt;martin.lutz[AT]gmail.com&gt;
     Martin Boye Petersen        &lt;martinboyepetersen[AT]gmail.com&gt;
+    Martin Fesser               &lt;martin.fesser[AT]allegro-packets.com&gt;
     Martin Heusse               &lt;martin.heusse[AT]imag.fr&gt;
     Martin Sehnoutka    &lt;msehnout[AT]redhat.com&gt;
     Martin Tibenský             &lt;martin.tibensky[AT]alcatel-lucent.com&gt;
@@ -3791,10 +3864,14 @@
     Matej Košík         &lt;5764c029b688c1c0d24a2e97cd764f[AT]gmail.com&gt;
     Matej Tkac          &lt;matej.tkac.mt[AT]gmail.com&gt;
     Mathias Kurth               &lt;mathias.kurth[AT]commsolid.com&gt;
+    Matt Carabine               &lt;matt.carabine[AT]hotmail.co.uk&gt;
     Matt Lawrence               &lt;bugzilla.wireshark[AT]erisa.co.uk&gt;
+    Matt Porter         &lt;mporter[AT]konsulko.com&gt;
+    Matthias Lang               &lt;matthias[AT]corelatus.com&gt;
     Matthieu Coudron    &lt;matthieu.coudron[AT]lip6.fr&gt;
     Max Dmitrichenko    &lt;dmitrmax[AT]gmail.com&gt;
     Maxim Sharabayko    &lt;maxim.sharabayko[AT]gmail.com&gt;
+    Maximilian Kohler   &lt;maximilian.kohler[AT]viavisolutions.com&gt;
     Mehmet Oguz Sakaoglu        &lt;mehmet.oguz.mnz[AT]gmail.com&gt;
     Merlin Chlosta              &lt;merlin.chlosta+gnuradio[AT]ruhr-uni-bochum.de&gt;
 Micha Reiser            &lt;michafamreiser.ch&gt;
@@ -3812,6 +3889,7 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Michal Kubecek              &lt;mkubecek[AT]suse.cz&gt;
     Michal Pazdera              &lt;michal.pazdera[AT]gmail.com&gt;
     Michal Prívozník    &lt;mprivozn[AT]redhat.com&gt;
+    Michal Ruprich              &lt;michalruprich[AT]gmail.com&gt;
     Michal Slavka               &lt;slavka.michal[AT]gmail.com&gt;
     Michalis Kapsalakis &lt;kapsalis1989[AT]gmail.com&gt;
     Michał Skalski              &lt;mskalski13[AT]gmail.com&gt;
@@ -3824,12 +3902,16 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Mike Lugo           &lt;mlugo.apx[AT]gmail.com&gt;
     Mike Morrin         &lt;morrinmike[AT]gmail.com&gt;
     Milan Stute         &lt;mstute[AT]seemoo.tu-darmstadt.de&gt;
+    Milos Jovanovic             &lt;jeyem815[AT]gmail.com&gt;
     Miltos Patsiouras   &lt;mipatsio[AT]gmail.com&gt;
     Mirko Parthey               &lt;mirko.parthey[AT]web.de&gt;
     Moraney Jalil               &lt;moraney.jalil[AT]outlook.com&gt;
+    Morten Tryfoss              &lt;morten[AT]tryfoss.no&gt;
     Moshe Kaplan                &lt;me[AT]moshekaplan.com&gt;
     Nathan Cole         &lt;nath[AT]thecoleresidence.co.uk&gt;
+    Nathaniel Clark             &lt;Nathaniel.Clark[AT]misrule.us&gt;
     Nathaniel Clark             &lt;nathaniel.l.clark[AT]intel.com&gt;
+    Neels Hofmeyr               &lt;neels[AT]hofmeyr.de&gt;
     Neil Ostroff                &lt;neil[AT]mangosoup.com&gt;
     Niall Dugera                &lt;niall.dugera[AT]anam.com&gt;
     Nick Bedbury                &lt;npbedbur[AT]syr.edu&gt;
@@ -3842,6 +3924,7 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Nicolas Darchis             &lt;ndarchis[AT]cisco.com&gt;
     Nicolas S. Dade             &lt;nic.dade[AT]gmail.com&gt;
     Nikhil Acharya Prakash      &lt;nikhilap[AT]arista.com&gt;
+    Nikita Ryaskin              &lt;nikita.ryaskin[AT]dsr-corporation.com&gt;
     Nikolai Ipatyev             &lt;wallprime[AT]yandex.com&gt;
     Nikolay Kovtun              &lt;nikolay.kovtun[AT]dsr-corporation.com&gt;
     Nils Björklund              &lt;nils.bjorklund[AT]effnet.com&gt;
@@ -3852,6 +3935,7 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Olaf Bergmann               &lt;bergmann[AT]tzi.org&gt;
     Olaf Flaschel               &lt;olaf.flaschel[AT]vestifi.de&gt;
     Olga Kornievskaia   &lt;kolga[AT]netapp.com&gt;
+    Oliver                      &lt;cellotape[AT]gmail.com&gt;
     Oliver Downard              &lt;oliver.downard[AT]couchbase.com&gt;
     Oliver Smith                &lt;osmith[AT]sysmocom.de&gt;
     Olivier Verriest    &lt;verri[AT]x25.pm&gt;
@@ -3862,6 +3946,8 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Owen Williams               &lt;williams.owen[AT]gmail.com&gt;
     PHO                 &lt;pho[AT]cielonegro.org&gt;
     Pantar Ana          &lt;ana.pantar[AT]gmail.com&gt;
+    Paolo Abeni         &lt;pabeni[AT]redhat.com&gt;
+    Paolo Abeni         &lt;paolo.abeni[AT]gmail.com&gt;
     Parav Pandit                &lt;paravpandit[AT]yahoo.com&gt;
     Pascal Artho                &lt;pascalartho[AT]gmail.com&gt;
     Pascal Quantin              &lt;pascal[AT]wireshark.org&gt;
@@ -3878,6 +3964,7 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Paul Thomas         &lt;pthomas8589[AT]gmail.com&gt;
     Paul Williamson             &lt;paul[AT]mustbeart.com&gt;
     Paul Zander         &lt;p.j.zander[AT]lighting.com&gt;
+    PaulThompson                &lt;lankygitster[AT]gmail.com&gt;
     Paulo Roberto Brandão       &lt;betobrandao[AT]gmail.com&gt;
     Pavel Karneliuk             &lt;pavel_karneliuk[AT]epam.com&gt;
     Pavel Moravec               &lt;mgr.pavel[AT]gmail.com&gt;
@@ -3885,6 +3972,7 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Pavel Strnad                &lt;strnadp[AT]tiscali.cz&gt;
     Pavlos Antoniou             &lt;pant[AT]intracom-telecom.com&gt;
     Pedro Jose Marron   &lt;pjmarron[AT]locoslab.com&gt;
+    Pedro Malagon               &lt;malagon[AT]die.upm.es&gt;
     Peng Li                     &lt;seudut[AT]gmail.com&gt;
     Peng Tao            &lt;tao.peng[AT]primarydata.com&gt;
     Peter Hamilton              &lt;qmear55[AT]protonmail.com&gt;
@@ -3898,16 +3986,21 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Philipp Hancke              &lt;fippo[AT]andyet.net&gt;
     Pino Toscano                &lt;pino[AT]debian.org&gt;
     Piotr Pawłowski             &lt;ppiotru[AT]gmail.com&gt;
+    Piotr Smolinski             &lt;piotr.smolinski[AT]confluent.io&gt;
     Piotr Tulpan                &lt;piotr.tulpan[AT]netscan.pl&gt;
+    Piotr Winiarczyk    &lt;wino45[AT]gmail.com&gt;
     Poornima G          &lt;pgurusid[AT]redhat.com&gt;
     Prashanth Pai               &lt;ppai[AT]redhat.com&gt;
     Prerit Jain         &lt;prerit.jain[AT]samsung.com&gt;
     Priyanka Mondal             &lt;priyanka02010[AT]gmail.com&gt;
     Radhashyam Behera   &lt;radhashyambehera[AT]gmail.com&gt;
     Rado Radoulov               &lt;rad0x6f[AT]gmail.com&gt;
+    Rafał Kuźnia                &lt;rafal.kuznia[AT]protonmail.com&gt;
+    Rainer Keller               &lt;Rainer.Keller[AT]qt.io&gt;
     Ralf Nasilowski             &lt;Ralf.Nasilowski[AT]ise.de&gt;
     Ralph Boehme                &lt;slow[AT]samba.org&gt;
     Ray Gomez           &lt;rayvincent.gomez[AT]gmail.com&gt;
+    Rediet                      &lt;getachew.redieteab[AT]orange.com&gt;
     Remi Gacogne                &lt;remi.gacogne[AT]powerdns.com&gt;
     Remous-Aris Koutsiamanis &lt;aris[AT]ariskou.com&gt;
     Ricardo Cristian Ramirez &lt;r.cristian.ramirez[AT]gmail.com&gt;
@@ -3929,6 +4022,7 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Roman Volkov                &lt;volkoff_roman[AT]ukr.net&gt;
     Ronen Boazi         &lt;ronen.boazi[AT]intel.com&gt;
     Ross Jacobs         &lt;rossbjacobs[AT]gmail.com&gt;
+    Roy Chateau         &lt;chateau.royw[AT]gmail.com&gt;
     Rudra Rugge         &lt;rrugge[AT]juniper.net&gt;
     Rui ZHANG           &lt;rzhang[AT]grandstream.cn&gt;
     Russel Howe         &lt;russel[AT]appliedinvention.com&gt;
@@ -3942,6 +4036,7 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Sandeep Dahiya              &lt;sdahiya[AT]gmail.com&gt;
     Sander Steffann             &lt;sander[AT]steffann.nl&gt;
     Sanket Godbole              &lt;sanket.godbole[AT]spirent.com&gt;
+    Sawssen Hadded              &lt;saw.hadded[AT]gmail.com&gt;
     Sayuri Mizushima    &lt;yamaguchi55[AT]protonmail.ch&gt;
     Scott Deandrea              &lt;sdeandrea[AT]apple.com&gt;
     Sebastian Kloeppel  &lt;sk[AT]nakedape.net&gt;
@@ -3958,13 +4053,16 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Shoichi Sakane              &lt;wireshark-shoichi[AT]tanu.org&gt;
     Shu Shen            &lt;shu.shen[AT]gmail.com&gt;
     Shuai Xiao          &lt;iamhihi[AT]gmail.com&gt;
+    Shudong Zhou                &lt;shudongzhou[AT]gmail.com&gt;
     Silvio Gissi                &lt;silvio.gissi[AT]gmail.com&gt;
     Simon Barber                &lt;simon.barber[AT]meraki.net&gt;
     Simon Graham                &lt;simgrxp[AT]gmail.com&gt;
     Simon Long          &lt;hobei[AT]whitedoor.plus.com&gt;
     Simon Vans-Colina   &lt;simon[AT]monzo.com&gt;
     Simon Zhong         &lt;szhong.jnpr[AT]gmail.com&gt;
+    Slava Bacherikov    &lt;slava[AT]bacher09.org&gt;
     Slava Shwartsman    &lt;slavash[AT]mellanox.com&gt;
+    Solganik Alexander  &lt;solganik[AT]gmail.com&gt;
     Sontol Bonggol              &lt;sonbonggol[AT]gmail.com&gt;
     Soumya Koduri               &lt;skoduri[AT]redhat.com&gt;
     Steev Klimaszewski  &lt;threeway[AT]gmail.com&gt;
@@ -3972,6 +4070,7 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Stefan Doehla               &lt;stefan.doehla[AT]iis.fraunhofer.de&gt;
     Stefan Hajnoczi             &lt;stefanha[AT]redhat.com&gt;
     Stefan Pöschel              &lt;github[AT]basicmaster.de&gt;
+    Stefan Tatschner    &lt;stefan[AT]rumpelsepp.org&gt;
     Stefan Völkel               &lt;sv[AT]its-v.de&gt;
     Stella Randall              &lt;stella.randall[AT]emeerson.com&gt;
     Stephan Kappertz    &lt;octopus.sk[AT]googlemail.com&gt;
@@ -3983,9 +4082,11 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Sven Schnelle               &lt;svens[AT]stackframe.org&gt;
     Swapnil Roy         &lt;swapnil.advent[AT]gmail.com&gt;
     Sylvain Munaut              &lt;tnt[AT]246tNt.com&gt;
+    Sébastien Deronne   &lt;sebastien.deronne[AT]gmail.com&gt;
     T. Scholz           &lt;scholzt234[AT]googlemail.com&gt;
     Tadeusz Struk               &lt;tadeusz.struk[AT]intel.com&gt;
     Taisuke Sasaki              &lt;taisasak[AT]cisco.com&gt;
+    Tamir Duberstein    &lt;tamird[AT]google.com&gt;
     Tatsuhiro Tsujikawa &lt;tatsuhiro.t[AT]gmail.com&gt;
     Tengfei Chang               &lt;tengfei.chang[AT]inria.fr&gt;
     Thibault Gerondal   &lt;github[AT]tycale.be&gt;
@@ -4002,13 +4103,18 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Timo Warns          &lt;timow+github[AT]DiningPhilosopher.DE&gt;
     Timothy Geiser              &lt;slimshady007[AT]inbox.lv&gt;
     Tobias Brunner              &lt;tobias[AT]strongswan.org&gt;
+    Tobias Mueller              &lt;muelli[AT]cryptobitch.de&gt;
     Tobias Rasmusson    &lt;tobias.rasmusson[AT]gmail.com&gt;
     Tobias Stoeckmann   &lt;tobias[AT]stoeckmann.org&gt;
     Tom                 &lt;tom916[AT]qq.com&gt;
+    Tom Haynes          &lt;loghyr[AT]hammerspace.com&gt;
     Tom Haynes          &lt;loghyr[AT]primarydata.com&gt;
     Tomas Konecny               &lt;tomas.konecny[AT]eldis.cz&gt;
     Tomas Kukosa                &lt;tomas.kukosa[AT]ixperta.com&gt;
+    Tomas Liscak                &lt;tomas.liscak[AT]nokia.com&gt;
+    Topi Miettinen              &lt;toiwoton[AT]gmail.com&gt;
     Trond Myklebust             &lt;trond.myklebust[AT]primarydata.com&gt;
+    Trond Norbye                &lt;trond[AT]couchbase.com&gt;
     Ulf                 &lt;ulf33286[AT]gmail.com&gt;
     Uli Schlachter              &lt;psychon[AT]znc.in&gt;
     Umberto Corponi             &lt;umberto.corponi[AT]athonet.com&gt;
@@ -4034,6 +4140,8 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     Vladlen Popov               &lt;vladlen.popov[AT]yahoo.com&gt;
     Volker Lendecke             &lt;vl[AT]samba.org&gt;
     Volodymyr Khomenko  &lt;Khomenko.Volodymyr[AT]gmail.com&gt;
+    Volodymyr Khomenko  &lt;volodymyr[AT]vastdata.com&gt;
+    Volodymyr Veskera   &lt;volodymyrv[AT]interfacemasters.com&gt;
     Warren Moxam                &lt;warrenmptgrey[AT]gmail.com&gt;
     Wasim Abu Moch              &lt;wasim[AT]mellanox.com&gt;
     Weston Andros Adamson       &lt;dros[AT]primarydata.com&gt;
@@ -4043,28 +4151,32 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     William Tu          &lt;u9012063[AT]gmail.com&gt;
     Xavier Brouckaert   &lt;xabrouck[AT]cisco.com&gt;
     Xiaochuan Sun               &lt;linuxvxworks[AT]gmail.com&gt;
+    XuNiu                       &lt;993273596[AT]qq.com&gt;
     YFdyh000            &lt;yfdyh000[AT]gmail.com&gt;
     Yan Burman          &lt;yanb[AT]mellanox.com&gt;
     Yang Luo            &lt;hsluoyz[AT]qq.com&gt;
     Yann Diorcet                &lt;yann[AT]diorcet.fr&gt;
+    Yann Garcia         &lt;yann.garcia[AT]fscom.frSkype&gt;
     Yann Lejeune                &lt;ylejeune[AT]netyl.org&gt;
     Yannik Enss         &lt;Yannik.Enss[AT]rohde-schwarz.com&gt;
     Yasuyuki Tanaka             &lt;yasuyuki.tanaka[AT]inria.fr&gt;
     Yuri Chislov                &lt;yuri.chislov[AT]gmail.com&gt;
     Yurii Lysyi         &lt;yurii.lysyi[AT]ericsson.com&gt;
     Yury Gargay         &lt;yury.gargay[AT]gmail.com&gt;
+    Zachary Holcomb             &lt;zholcomb2017[AT]my.fit.edu&gt;
     Zdeněk Žamberský    &lt;zzdevel[AT]seznam.cz&gt;
     Zhao Lin            &lt;zlbinghamton[AT]gmail.com&gt;
+    akuchekar           &lt;akuchekar[AT]empirix.com&gt;
     anonsvn                     &lt;anonsvn[AT]localhost&gt;
     cff339                      &lt;cff339[AT]gmail.com&gt;
     cheloftus           &lt;cheloftus[AT]gmail.com&gt;
-    dennis.lanov                &lt;dennis.lanov[AT]gmail.com&gt;
+    jfp_martin          &lt;john[AT]purplemeanie.co.uk&gt;
     kardam                      &lt;netkardam[AT]gmail.com&gt;
     kkoizumi            &lt;kkoizumi46[AT]gmail.com&gt;
     mkg20001            &lt;mkg20001[AT]gmail.com&gt;
-    nakarlsson          &lt;se.nakarlsson[AT]gmail.com&gt;
     pegah hajiani               &lt;pegah_haj[AT]yahoo.com&gt;
     shqking                     &lt;shqking[AT]gmail.com&gt;
+    subhav8                     &lt;subhadevi88[AT]gmail.com&gt;
     zhongweisitu                &lt;zsitu[AT]extremenetworks.com&gt;
     Émilio Gonzalez             &lt;egg997[AT]gmail.com&gt;
     Éric Piel           &lt;piel[AT]delmic.com&gt;
@@ -4077,9 +4189,9 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
 
 <p>Mattia Cazzola &lt;mattiac[AT]alinet.it&gt; provided a patch to the hex dump display routine.</p>
 
-<p>We use the exception module from Kazlib, a C library written by Kaz Kylheku &lt;kaz[AT]ashi.footprints.net&gt;. Thanks go to him for his well-written library. The Kazlib home page can be found at http://users.footprints.net/~kaz/kazlib.html</p>
+<p>We use the exception module from Kazlib, a C library written by Kaz Kylheku &lt;kaz[AT]kylheku.com&gt;. Thanks go to him for his well-written library. The Kazlib home page can be found at http://www.kylheku.com/~kaz/kazlib.html</p>
 
-<p>We use Lua BitOp, written by Mike Pall, for bitwise operations on numbers in Lua. The Lua BitOp home page can be found at http://bitop.luajit.org/</p>
+<p>We use Lua BitOp, written by Mike Pall, for bitwise operations on numbers in Lua. The Lua BitOp home page can be found at https://bitop.luajit.org</p>
 
 <p>snax &lt;snax[AT]shmoo.com&gt; gave permission to use his(?) weak key detection code from Airsnort.</p>
 

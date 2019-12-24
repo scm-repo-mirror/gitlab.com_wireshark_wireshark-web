@@ -18,7 +18,7 @@
 <li><a href="#_are_there_any_plans_to_support_your_favorite_protocol">Are there any plans to support {your favorite protocol}?</a></li>
 <li><a href="#_can_wireshark_read_capture_files_from_your_favorite_network_analyzer">Can Wireshark read capture files from {your favorite network analyzer}?</a></li>
 <li><a href="#_what_devices_can_wireshark_use_to_capture_packets">What devices can Wireshark use to capture packets?</a></li>
-<li><a href="#_does_wireshark_work_on_windows_vista_or_windows_server_2008">Does Wireshark work on Windows Vista or Windows Server 2008?</a></li>
+<li><a href="#_does_wireshark_work_on_older_versions_of_windows_such_as_windows_7">Does Wireshark work on older versions of Windows such as Windows 7?</a></li>
 </ul>
 </li>
 <li><a href="#_installing_wireshark">Installing Wireshark</a>
@@ -28,18 +28,12 @@
 </li>
 <li><a href="#_building_wireshark">Building Wireshark</a>
 <ul class="sectlevel2">
-<li><a href="#_i_have_libpcap_installed_why_did_the_configure_script_not_find_pcap_h_or_bpf_h">I have libpcap installed; why did the configure script not find pcap.h or bpf.h?</a></li>
-</ul>
-</li>
-<li><a href="#_starting_wireshark">Starting Wireshark</a>
-<ul class="sectlevel2">
-<li><a href="#_when_i_try_to_run_wireshark_why_does_it_complain_about_sprint_realloc_objid_being_undefined">When I try to run Wireshark, why does it complain about <code>sprint_realloc_objid</code> being undefined?</a></li>
-<li><a href="#_ive_installed_wireshark_from_fink_on_macos_why_is_it_very_slow_to_start_up">I’ve installed Wireshark from Fink on macOS; why is it very slow to start up?</a></li>
+<li><a href="#_why_does_building_wireshark_fail_due_to_missing_headers_h_files">Why does building Wireshark fail due to missing headers (.h files)?</a></li>
 </ul>
 </li>
 <li><a href="#_crashes_and_other_fatal_errors">Crashes and other fatal errors</a>
 <ul class="sectlevel2">
-<li><a href="#_i_have_an_xxx_network_card_on_my_machine_if_i_try_to_capture_on_it_why_does_my_machine_crash_or_reset_itself">I have an XXX network card on my machine; if I try to capture on it, why does my machine crash or reset itself?</a></li>
+<li><a href="#_i_have_an_xxx_network_card_on_my_machine_if_i_try_to_capture_on_it_why_does_my_machine_crash_or_reset_itself">I have an <em>XXX</em> network card on my machine; if I try to capture on it, why does my machine crash or reset itself?</a></li>
 <li><a href="#_why_does_my_machine_crash_or_reset_itself_when_i_select_start_from_the_capture_menu_or_select_preferences_from_the_edit_menu">Why does my machine crash or reset itself when I select "Start" from the "Capture" menu or select "Preferences" from the "Edit" menu?</a></li>
 </ul>
 </li>
@@ -440,14 +434,18 @@ those network types.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_does_wireshark_work_on_windows_vista_or_windows_server_2008">Does Wireshark work on Windows Vista or Windows Server 2008?</h3>
+<h3 id="_does_wireshark_work_on_older_versions_of_windows_such_as_windows_7">Does Wireshark work on older versions of Windows such as Windows 7?</h3>
 <div class="paragraph">
-<p>Yes, but if you want to capture packets as a normal user, you must
-make sure npf.sys is loaded. Wireshark’s installer enables this by
-default. This is not a concern if you run Wireshark as Administrator,
-but this is discouraged. See the
-<a href="https://wiki.wireshark.org/CaptureSetup/CapturePrivileges#windows">CapturePrivileges</a>
-page on the wiki for more details.</p>
+<p>Each major release branch of Wireshark supports the versions of Windows that are within their product lifecycle at the time of the “.0” release for that branch.
+For example, Wireshark 3.2.0 was released in December 2019, shortly before Windows 7 reached the end of its extended support in January 2020. As a result, each of the Wireshark 3.2.<em>x</em> releases supports Windows 7, even after January 2020.
+See the
+<a href="https://www.wireshark.org/docs/wsug_html_chunked/ChIntroPlatforms.html">Microsoft Windows section of the User’s Guide</a>
+and the
+<a href="https://wiki.wireshark.org/Development/LifeCycle">End Of Life Planning section of the Release Life Cycle wiki page</a>
+for more details.</p>
+</div>
+<div class="paragraph">
+<p>Npcap might not work well on Windows 8 and earlier, so you might want to install WinPcap instead.</p>
 </div>
 </div>
 </div>
@@ -470,57 +468,13 @@ named “wireshark-qt”. Find it and install it.</p>
 <h2 id="_building_wireshark">Building Wireshark</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_i_have_libpcap_installed_why_did_the_configure_script_not_find_pcap_h_or_bpf_h">I have libpcap installed; why did the configure script not find pcap.h or bpf.h?</h3>
+<h3 id="_why_does_building_wireshark_fail_due_to_missing_headers_h_files">Why does building Wireshark fail due to missing headers (.h files)?</h3>
 <div class="paragraph">
-<p>Are you sure pcap.h and bpf.h are installed? The official
-distribution of libpcap only installs the libpcap.a library file when
-"make install" is run. To install pcap.h and bpf.h, you must run "make
-install-incl". If you’re running Debian or Redhat, make sure you have
-the "libpcap-dev" or "libpcap-devel" packages installed.</p>
+<p>If this is happening on Linux, it’s likely due to missing development library packages.
+For example, Debian and Ubuntu ship the GLib library in the libglib2.0-0 package, but ship its header files and other development assets in the libglib2.0-dev package.</p>
 </div>
 <div class="paragraph">
-<p>It’s also possible that pcap.h and bpf.h have been installed in a
-strange location. If this is the case, you may have to tweak aclocal.m4.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_starting_wireshark">Starting Wireshark</h2>
-<div class="sectionbody">
-<div class="sect2">
-<h3 id="_when_i_try_to_run_wireshark_why_does_it_complain_about_sprint_realloc_objid_being_undefined">When I try to run Wireshark, why does it complain about <code>sprint_realloc_objid</code> being undefined?</h3>
-<div class="paragraph">
-<p>Wireshark can only be linked with version 4.2.2 or later of UCD SNMP.
-Your version of Wireshark was dynamically linked with such a version of
-UCD SNMP; however, you have an older version of UCD SNMP installed,
-which means that when Wireshark is run, it tries to link to the older
-version, and fails. You will have to replace that version of UCD SNMP
-with version 4.2.2 or a later version.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_ive_installed_wireshark_from_fink_on_macos_why_is_it_very_slow_to_start_up">I’ve installed Wireshark from Fink on macOS; why is it very slow to start up?</h3>
-<div class="paragraph">
-<p>When an application is installed on macOS, prior to 10.4, it is
-usually "prebound" to speed up launching the application. (That’s what
-the "Optimizing" phase of installation is.)</p>
-</div>
-<div class="paragraph">
-<p>Fink normally performs prebinding automatically when you install a
-package. However, in some rare cases, for whatever reason the prebinding
-caches get corrupt, and then not only does prebinding fail, but startup
-actually becomes much slower, because the system tries in vain to
-perform prebinding "on the fly" as you launch the application. This
-fails, causing sometimes huge delays.</p>
-</div>
-<div class="paragraph">
-<p>To fix the prebinding caches, run the command</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre>$ sudo /sw/var/lib/fink/prebound/update-package-prebinding.pl -f</pre>
-</div>
+<p>We maintain setup scripts (<em>*-setup.sh</em>) for many major distributions in the <em>tools</em> directory of the Wireshark sources that can install the required development packages for you.</p>
 </div>
 </div>
 </div>
@@ -529,7 +483,7 @@ fails, causing sometimes huge delays.</p>
 <h2 id="_crashes_and_other_fatal_errors">Crashes and other fatal errors</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_i_have_an_xxx_network_card_on_my_machine_if_i_try_to_capture_on_it_why_does_my_machine_crash_or_reset_itself">I have an XXX network card on my machine; if I try to capture on it, why does my machine crash or reset itself?</h3>
+<h3 id="_i_have_an_xxx_network_card_on_my_machine_if_i_try_to_capture_on_it_why_does_my_machine_crash_or_reset_itself">I have an <em>XXX</em> network card on my machine; if I try to capture on it, why does my machine crash or reset itself?</h3>
 <div class="paragraph">
 <p>This is almost certainly a problem with one or more of:</p>
 </div>
@@ -1621,6 +1575,6 @@ software designed to be an IDS, such as <a href="https://www.snort.org/">Snort</
 </div>
 </div><div id="footer">
 <div id="footer-text">
-Last updated 2019-09-13 17:21:04 UTC
+Last updated 2019-12-17 16:09:37 UTC
 </div>
 </div>
