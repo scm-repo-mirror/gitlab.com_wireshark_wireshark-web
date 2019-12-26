@@ -70,7 +70,7 @@ def main():
         print(('Got date ' + str(stable_macos64inst_time) + ' for ' + version_info['stable']))
         version_info['stable_macos64inst_ts'] = mktime_tz(stable_macos64inst_time)
 
-        req_url = url_pfx + 'win32/Wireshark-win32-' + version_info['oldstable'] + '.exe'
+        req_url = url_pfx + 'win64/Wireshark-win64-' + version_info['oldstable'] + '.exe'
         req = urllib.request.Request(req_url)
         req.get_method = lambda : 'HEAD'
         try:
@@ -79,21 +79,28 @@ def main():
             print("Unable to open", req_url)
             raise
         headers = dict(resp.info())
-        version_info['oldstable_win32inst_bytes'] = int(headers['Content-Length'])
-        version_info['oldstable_win32inst_rfc2822date'] = headers['Last-Modified']
-        oldstable_win32inst_time = parsedate_tz(headers['Last-Modified'])
-        print(('Got date ' + str(oldstable_win32inst_time) + ' for ' + version_info['oldstable']))
-        version_info['oldstable_win32inst_ts'] = mktime_tz(oldstable_win32inst_time)
+        version_info['oldstable_win64inst_bytes'] = int(headers['Content-Length'])
+        version_info['oldstable_win64inst_rfc2822date'] = headers['Last-Modified']
+        oldstable_win64inst_time = parsedate_tz(headers['Last-Modified'])
+        print(('Got date ' + str(oldstable_win64inst_time) + ' for ' + version_info['oldstable']))
+        version_info['oldstable_win64inst_ts'] = mktime_tz(oldstable_win64inst_time)
 
-        req = urllib.request.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['development'] + '.exe')
-        req.get_method = lambda : 'HEAD'
-        resp = urllib.request.urlopen(req)
-        headers = dict(resp.info())
-        version_info['development_win32inst_bytes'] = int(headers['Content-Length'])
-        version_info['development_win32inst_rfc2822date'] = headers['Last-Modified']
-        development_win32inst_time = parsedate_tz(headers['Last-Modified'])
-        print(('Got date ' + str(development_win32inst_time) + ' for ' + version_info['development']))
-        version_info['development_win32inst_ts'] = mktime_tz(development_win32inst_time)
+        try:
+            req = urllib.request.Request(url_pfx + 'win64/Wireshark-win64-' + version_info['development'] + '.exe')
+            req.get_method = lambda : 'HEAD'
+            resp = urllib.request.urlopen(req)
+            headers = dict(resp.info())
+            version_info['development_win64inst_bytes'] = int(headers['Content-Length'])
+            version_info['development_win64inst_rfc2822date'] = headers['Last-Modified']
+            development_win64inst_time = parsedate_tz(headers['Last-Modified'])
+            print(('Got date ' + str(development_win64inst_time) + ' for ' + version_info['development']))
+            version_info['development_win64inst_ts'] = mktime_tz(development_win64inst_time)
+        except urllib.error.HTTPError:
+            print(('= No date for ' + version_info['development'] + ' ='))
+            version_info['development_win64inst_bytes'] = 0
+            version_info['development_win64inst_rfc2822date'] = 'unknown'
+            version_info['development_win64inst_ts'] = 0
+
 
         req = urllib.request.Request(url_pfx + 'osx/Wireshark%20' + version_info['stable'] + '%20Intel%2064.dmg')
         req.get_method = lambda : 'HEAD'
@@ -138,8 +145,9 @@ def main():
 {%% set stable_win32inst_date = %(stable_win32inst_ts).1f %%} ## %(stable_win32inst_rfc2822date)s
 {%% set stable_macos64inst_date = %(stable_macos64inst_ts).1f %%} ## %(stable_macos64inst_rfc2822date)s
 
-{%% set oldstable_win32inst_date = %(oldstable_win32inst_ts).1f %%} ## %(oldstable_win32inst_rfc2822date)s
-{%% set development_win32inst_date = %(development_win32inst_ts).1f %%} ## %(development_win32inst_rfc2822date)s
+{%% set oldstable_win64inst_date = %(oldstable_win64inst_ts).1f %%} ## %(oldstable_win64inst_rfc2822date)s
+{%% set development_win64inst_date = %(development_win64inst_ts).1f %%} ## %(development_win64inst_rfc2822date)s
+{%% set development_win64inst_bytes = '%(development_win64inst_bytes)d' %%}
 
 {#
   The default prefix for each of the downloads below. fill_dl.js

@@ -581,9 +581,11 @@
                             The current stable release of Wireshark is {{ versions.stable }}.
                         </strong></p>
 
+                    {% if int(versions.development_win64inst_bytes) > 0 %}
                     <p style="text-shadow: 1px 1px 1px #000; font-size: 18px; text-align: center;"><strong>
                             You can also download a development release ({{ versions.development }}) and documentation.
                         </strong></p>
+                    {% endif %}
 
                     <div class="col-md-6 col-sm-12">
                         <div id="accordion_836" class="panel-group  element-short-top element-short-bottom os-animation" data-os-animation="fadeInLeft" data-os-animation-delay="0s">
@@ -625,7 +627,7 @@
 
                             <div class="panel panel-primary  panel-ws-download">
                                 <div class="panel-heading">
-                                    <a href="#group_890" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Old Stable Release ({{ versions.oldstable }}) • <span class="weak">{{ versions.oldstable_win32inst_date|date('%B %-d, %Y') }}</span></a>
+                                    <a href="#group_890" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Old Stable Release ({{ versions.oldstable }}) • <span class="weak">{{ versions.oldstable_win64inst_date|date('%B %-d, %Y') }}</span></a>
                                 </div>
                                 <div id="group_890" class="panel-collapse collapse ">
                                     <div class="panel-body">
@@ -651,10 +653,10 @@
                                 </div>
                             </div>
 
-                            {#
+                            {% if int(versions.development_win64inst_bytes) > 0 %}
                             <div class="panel panel-primary panel-ws-download">
                                 <div class="panel-heading">
-                                    <a href="#group_899" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Development Release ({{ versions.development }}) • <span class="weak">{{ versions.development_win32inst_date|date('%B %-d, %Y') }}</span></a>
+                                    <a href="#group_899" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Development Release ({{ versions.development }}) • <span class="weak">{{ versions.development_win64inst_date|date('%B %-d, %Y') }}</span></a>
                                 </div>
                                 <div id="group_899" class="panel-collapse collapse ">
                                     <div class="panel-body">
@@ -679,10 +681,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
-#}
+                            {% endif %}{# versions.development_win64inst_bytes #}
 
                             <div class="panel panel-primary">
                                 <div class="panel-heading">
@@ -704,7 +703,8 @@
                             </div>
 
                             <p style="text-shadow: 1px 1px 1px #000; font-size: 18px; text-align: center;"><strong>
-                                    More downloads and documentation can be found on the <a href="/download.html">downloads page</a>.
+                                    More downloads and documentation can be found on<br>
+                                    the <a href="/download.html">downloads page</a>.
                                 </strong></p>
 
                         </div>
