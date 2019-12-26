@@ -33,75 +33,13 @@ var wr_loc = weighted_random_location();
 function name_sort(a, b) {
     return ( a.name.toLowerCase() > b.name.toLowerCase() );
 }
-function fill_mirrors(stable_ver, oldstable_ver, development_ver) {
-    var mirrorContent = '';
-
-    if (locations.length < 1) {
-        return;
-    }
-
-    var exe_url = wr_loc['url'] + '/win32/Wireshark-win32-' + stable_ver + '.exe';
-    var exe64_url = wr_loc['url'] + '/win64/Wireshark-win64-' + stable_ver + '.exe';
-    var paf_url = wr_loc['url'] + '/win32/WiresharkPortable-' + stable_ver + '.paf.exe';
-    var loc_name = dl_arrow + ' ' + wr_loc['name'];
-
-    // Download link on front page
-    var el = document.getElementById('fill_dl_fp');
-    if (el) {
-        el.href = exe_url;
-    }
-
-    // Icon on front page
-    var el = document.getElementById('fill_icon_fp');
-    if (el) {
-        el.href = exe_url;
-    }
-
-    // Left menu link on all pages
-    var el = document.getElementById('fill_dl_lm');
-    if (el) {
-        el.href = exe_url;
-    }
-
-    // Windows exe on download page
-    var el = document.getElementById('fill_dl_winexe');
-    if (el) {
-        el.href = exe_url;
-        el.innerHTML = loc_name;
-    }
-
-    // Windows64 exe on download page
-    var el = document.getElementById('fill_dl_win64exe');
-    if (el) {
-        el.href = exe64_url;
-        el.innerHTML = loc_name;
-    }
-
-    // Windows paf on download page
-    var el = document.getElementById('fill_dl_winpaf');
-    if (el) {
-        el.href = paf_url;
-        el.innerHTML = loc_name;
-    }
-
-    // Windows download list on download page
-    var el = document.getElementById('fill_dl_full');
-    if (el) {
-        for (i = 0; i < locations.length; i++) {
-            mirrorContent += '<li><a href="' + locations[i]['url'] + '">' +
-                locations[i]['name'] + '</a></li>\n';
-
-        }
-        el.innerHTML = mirrorContent;
-    }
-}
 
 // Figure out the client platform. MUST be called before other functions.
-// http://msdn.microsoft.com/en-us/library/ms537503.aspx
+// https://docs.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/ms537503(v=vs.85)
 // http://www.useragentstring.com
-// http://www.tech-archive.net/Archive/Scripting/microsoft.public.scripting.jscript/2004-11/0404.html
-// http://owenbrady.net/browsercaps/default.aspx
-// http://blogs.msdn.com/askie/archive/2007/05/11/understanding-the-ie-user-agent-string.aspx
+// https://blogs.msdn.microsoft.com/askie/2007/05/11/understanding-the-ie-user-agent-string/
+// https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-platform
+// https://developer.mozilla.org/en-US/docs/Web/API/NavigatorID/platform
 // Chrome Windows 7 64 UA:  Mozilla/5.0 (Windows; U; Windows NT 6.0; en-US) AppleWebKit/532.0 (KHTML, like Gecko) Chrome/3.0.195.33 Safari/532.0
 // Chrome Windows XP 32 UA: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/532.0 (KHTML, like Gecko) Chrome/3.0.195.33 Safari/532.0
 // FF Windows 7 64 UA:  Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US; rv:1.9.1.4) Gecko/20091016 Firefox/3.5.4
@@ -121,10 +59,10 @@ function init_fill_dl() {
 
   if (ua.search(/Win64[; ]+x64/i) >= 0 || ua.search(/WOW64/i) >= 0) {
     platform = 'win64';
-  } else if (ua.search(/Intel Mac OS X 10.([6-9]|1[0-9])/i) >= 0) {
-    platform = 'macintel64'; // We can switch to 'macintel' after 2.0.x is EOLed.
   } else if (navigator.platform) {
-    platform = navigator.platform.toLowerCase();
+    // Win32 (even on 64-bit Windows), MacIntel
+    // or "<machine> <sysname>" such as "Linux x86_64" or "Linux aarch64" (includes Android!)
+    platform = navigator.platform.toLowerCase().split(' ')[0];
   }
   fill_dl_nitialized = true;
 }
@@ -138,10 +76,8 @@ function update_dl_elements(selector, url_pfx) {
     var post_html = pre_html.replace(re, wr_loc['url']);
     $(this).html(post_html);
 
-    var platform_selector = ".dl_arrow#" + platform;
-    if ($(platform_selector).length) {
-      $(platform_selector).html(dl_arrow);
-    }
+    var platform_selector = ".dl_arrow.platform-" + platform;
+    $(platform_selector).html(dl_arrow);
   });
 }
 
