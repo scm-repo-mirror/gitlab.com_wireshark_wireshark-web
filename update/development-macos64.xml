@@ -4,7 +4,7 @@
     <channel>
         <title>Wireshark Development Release</title>
         <item>
-            {% if int(versions.development_win64inst_bytes) > 0 %}
+            {% if versions.development_win64inst_bytes|int > 0 %}
             <title>Version {{ versions.development }}</title>
             <pubDate>{{ versions.development_win32inst_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
             <sparkle:minimumSystemVersion>10.12</sparkle:minimumSystemVersion>

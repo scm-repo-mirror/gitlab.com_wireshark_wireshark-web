@@ -581,7 +581,7 @@
                             The current stable release of Wireshark is {{ versions.stable }}.
                         </strong></p>
 
-                    {% if int(versions.development_win64inst_bytes) > 0 %}
+                    {% if versions.development_win64inst_bytes|int > 0 %}
                     <p style="text-shadow: 1px 1px 1px #000; font-size: 18px; text-align: center;"><strong>
                             You can also download a development release ({{ versions.development }}) and documentation.
                         </strong></p>
@@ -653,7 +653,7 @@
                                 </div>
                             </div>
 
-                            {% if int(versions.development_win64inst_bytes) > 0 %}
+                            {% if versions.development_win64inst_bytes|int > 0 %}
                             <div class="panel panel-primary panel-ws-download">
                                 <div class="panel-heading">
                                     <a href="#group_899" class="accordion-toggle collapsed" data-parent="#accordion_836" data-toggle="collapse">Development Release ({{ versions.development }}) • <span class="weak">{{ versions.development_win64inst_date|date('%B %-d, %Y') }}</span></a>

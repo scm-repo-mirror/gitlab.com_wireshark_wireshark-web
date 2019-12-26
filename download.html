@@ -17,7 +17,7 @@
   The current stable release of Wireshark is {{ versions.stable }}.
   It supersedes all previous releases.
 
-  {% if int(versions.development_win64inst_bytes) > 0 %}
+  {% if versions.development_win64inst_bytes|int > 0 %}
   You can also download the latest development release ({{ versions.development }})
   and documentation.
   {% endif %}
@@ -67,7 +67,7 @@
 
 {% set download_selector='panel-ws-download' %}
 
-{% if int(versions.development_win64inst_bytes) > 0 %}
+{% if versions.development_win64inst_bytes|int > 0 %}
 <div class="panel panel-primary {{ download_selector }}">
     <div class="panel-heading">
 	<a href="#group_accordion_development" class="accordion-toggle" data-parent="#accordion_download" data-toggle="collapse">Development Release ({{ versions.development }})</a>
