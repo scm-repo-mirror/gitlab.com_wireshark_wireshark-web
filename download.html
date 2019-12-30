@@ -17,8 +17,10 @@
   The current stable release of Wireshark is {{ versions.stable }}.
   It supersedes all previous releases.
 
+  {% if versions.development_win64inst_bytes|int > 0 %}
   You can also download the latest development release ({{ versions.development }})
   and documentation.
+  {% endif %}
   </p>
 
     </div>
@@ -35,10 +37,10 @@
       <div class="panel-body">
 
 	<ul class="list-unstyled list-ws-download">
-	  <li><span class="dl_arrow" id="win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.stable }}.exe">Windows Installer (64-bit)</a></li>
-	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.stable }}.exe">Windows Installer (32-bit)</a></li>
+	  <li><span class="dl_arrow platform-win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.stable }}.exe">Windows Installer (64-bit)</a></li>
+	  <li><span class="dl_arrow platform-win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.stable }}.exe">Windows Installer (32-bit)</a></li>
 	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/win32/WiresharkPortable_{{ versions.stable }}.paf.exe">Windows PortableApps&reg; (32-bit)</a></li>
-	  <li><span class="dl_arrow" id="macintel64"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.stable }} Intel 64.dmg">macOS 10.12 and later Intel 64-bit .dmg</a></li>
+	  <li><span class="dl_arrow platform-macintel"></span><a href="{{ versions.download_prefix }}/osx/Wireshark%20{{ versions.stable }}%20Intel%2064.dmg">macOS 10.12 and later Intel 64-bit .dmg</a></li>
 	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.stable }}.tar.xz">Source Code</a></li>
 	</ul>
       </div>
@@ -53,10 +55,10 @@
       <div class="panel-body">
 
 	<ul class="list-unstyled list-ws-download">
-	  <li><span class="dl_arrow" id="win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.oldstable }}.exe">Windows Installer (64-bit)</a></li>
-	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.oldstable }}.exe">Windows Installer (32-bit)</a></li>
+	  <li><span class="dl_arrow platform-win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.oldstable }}.exe">Windows Installer (64-bit)</a></li>
+	  <li><span class="dl_arrow platform-win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.oldstable }}.exe">Windows Installer (32-bit)</a></li>
 	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/win32/WiresharkPortable_{{ versions.oldstable }}.paf.exe">Windows PortableApps&reg; (32-bit)</a></li>
-	  <li><span class="dl_arrow" id="macintel64"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.oldstable }} Intel 64.dmg">macOS 10.8 and later Intel 64-bit .dmg</a></li>
+	  <li><span class="dl_arrow platform-macintel"></span><a href="{{ versions.download_prefix }}/osx/Wireshark%20{{ versions.oldstable }}%20Intel%2064.dmg">macOS 10.8 and later Intel 64-bit .dmg</a></li>
 	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.oldstable }}.tar.xz">Source Code</a></li>
 	</ul>
       </div>
@@ -65,7 +67,7 @@
 
 {% set download_selector='panel-ws-download' %}
 
-{#
+{% if versions.development_win64inst_bytes|int > 0 %}
 <div class="panel panel-primary {{ download_selector }}">
     <div class="panel-heading">
 	<a href="#group_accordion_development" class="accordion-toggle" data-parent="#accordion_download" data-toggle="collapse">Development Release ({{ versions.development }})</a>
@@ -74,16 +76,16 @@
       <div class="panel-body">
 
 	<ul class="list-unstyled list-ws-download">
-	  <li><span class="dl_arrow" id="win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.development }}.exe">Windows Installer (64-bit)</a></li>
-	  <li><span class="dl_arrow" id="win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.development }}.exe">Windows Installer (32-bit)</a></li>
+	  <li><span class="dl_arrow platform-win64"></span><a href="{{ versions.download_prefix }}/win64/Wireshark-win64-{{ versions.development }}.exe">Windows Installer (64-bit)</a></li>
+	  <li><span class="dl_arrow platform-win32"></span><a href="{{ versions.download_prefix }}/win32/Wireshark-win32-{{ versions.development }}.exe">Windows Installer (32-bit)</a></li>
 	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/win32/WiresharkPortable_{{ versions.development }}.paf.exe">Windows PortableApps&reg; (32-bit)</a></li>
-	  <li><span class="dl_arrow" id="macintel64"></span><a href="{{ versions.download_prefix }}/osx/Wireshark {{ versions.development }} Intel 64.dmg">macOS 10.12 and later Intel 64-bit .dmg</a></li>
+	  <li><span class="dl_arrow platform-macintel"></span><a href="{{ versions.download_prefix }}/osx/Wireshark%20{{ versions.development }}%20Intel%2064.dmg">macOS 10.12 and later Intel 64-bit .dmg</a></li>
 	  <li><span class="dl_arrow"></span><a href="{{ versions.download_prefix }}/src/wireshark-{{ versions.development }}.tar.xz">Source Code</a></li>
 	</ul>
       </div>
     </div>
   </div>
-#}
+  {% endif %}{# versions.development_win64inst_bytes #}
 
   <div class="panel panel-primary">
     <div class="panel-heading">
@@ -143,7 +145,7 @@
   build section</a> of our download area.
   </p>
 
-  <a name="spelunking"></a>
+  <a id="spelunking"></a>
   <h3>Go Spelunking</h3>
 
   <p>

@@ -7,6 +7,7 @@
     <description>The latest development build of Wireshark.</description>
     <language>en</language>
     <item>
+      {% if versions.development_win64inst_bytes|int > 0 %}
       <title>Version {{ versions.development }}</title>
       <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ versions.development }}.html</sparkle:releaseNotesLink>
       <pubDate>{{ versions.development_win32inst_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
@@ -14,6 +15,7 @@
                  sparkle:version="{{ versions.development }}"
                  type="application/octet-stream">
       </enclosure>
+      {% endif %}
     </item>
   </channel>
 </rss>
