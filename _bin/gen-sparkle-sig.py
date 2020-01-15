@@ -29,7 +29,7 @@ version_info = importlib.import_module("get-version-info").version_info
 
 def main():
     version_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
-    macos64_dmg = 'Wireshark {} Intel 64.dmg'.format(version_info['stable'])
+    macos64_dmg = 'Wireshark%20{}%20Intel%2064.dmg'.format(version_info['stable'])
     sig_info = {
         'dmg' : macos64_dmg,
         'generator': os.path.basename(__file__),
