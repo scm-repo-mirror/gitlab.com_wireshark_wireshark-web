@@ -27,10 +27,9 @@ if [ ! -s $RELNOTE ] ; then
 fi
 
 VERSION=$(\
-    xmllint --html --format --xpath '/html/head/title' $RELNOTE | \
-    head -1 | \
-    sed -e 's:^.*<title>Wireshark ::' | \
-    sed -e 's: Release Notes</title>.*$::' \
+    xmllint --html --format --xpath '/html/head/title/text()' $RELNOTE | \
+    head -n 1 | \
+    sed -E -e 's:^.*Wireshark ([0-9.]+) Release Notes.*$:\1:' \
     )
 if [ -z "$VERSION" ] ; then
     echo "Can't find version"
@@ -72,11 +71,10 @@ cat > "$JINJAFILE" <<FIN
 FIN
 
 # Asciidoctor: /html/body[@class="article"]
-# AsciiDoc: /html/body/div[@class="article"]
 xmllint \
     --html \
     --format \
-    --xpath '/html/body[@class="article"]|/html/body/div[@class="article"]' \
+    --xpath '/html/body[@class="article"]/*' \
     "$WSDIR/$RELNOTE" \
     | sed -e 's/ *target="_top"//g' \
     >> "$JINJAFILE"
