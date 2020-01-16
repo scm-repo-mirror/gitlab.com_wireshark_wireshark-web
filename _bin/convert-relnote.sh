@@ -48,7 +48,7 @@ echo "Copying $RELNOTE to $UPDATEDIR/$JINJAFILE"
 # https://github.com/sparkle-project/Sparkle/issues/430
 # https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=16091
 # https://github.com/vslavik/winsparkle/issues/177
-sed -e 's:content="IE=.*">:content="IE=9">:' \
+sed -e 's:content="IE=.*">:content="IE=EmulateIE9">:' \
     < $RELNOTE \
     | gsed '/<\/head>/i <!--[if IE]><base target="_blank"><![endif]-->' \
     > "$UPDATEDIR/$JINJAFILE" || exit 1
