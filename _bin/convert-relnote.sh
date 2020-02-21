@@ -5,14 +5,14 @@
 
 set -e
 
-BASEDIR=$( dirname $0 )
+BASEDIR=$( dirname "$0" )
 WSDIR=$( pwd )
 UPDATEDIR="$BASEDIR/../update/relnotes"
 RELNOTE=docbook/release-notes.html
 BUILD_CMD=ninja
 
 if [ ! -f build.ninja ] ; then
-    BUILD_CMD=make
+    BUILD_CMD="make"
     #RELNOTE=release-notes.html
 fi
 
@@ -27,10 +27,9 @@ if [ ! -s $RELNOTE ] ; then
 fi
 
 VERSION=$(\
-    xmllint --html --format --xpath '/html/head/title' $RELNOTE | \
-    head -1 | \
-    sed -e 's:^.*<title>Wireshark ::' | \
-    sed -e 's: Release Notes</title>.*$::' \
+    xmllint --html --format --xpath '/html/head/title/text()' $RELNOTE | \
+    head -n 1 | \
+    sed -E -e 's:^.*Wireshark ([0-9.]+) Release Notes.*$:\1:' \
     )
 if [ -z "$VERSION" ] ; then
     echo "Can't find version"
@@ -43,16 +42,21 @@ echo "Copying $RELNOTE to $UPDATEDIR/$JINJAFILE"
 
 #cp $RELNOTE $UPDATEDIR/$JINJAFILE || exit 1
 
-gsed \
-    '/<\/head>/i <base target="_blank">' \
+# Nice things are always just out of reach.
+# https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=16337
+# https://github.com/sparkle-project/Sparkle/issues/430
+# https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=16091
+# https://github.com/vslavik/winsparkle/issues/177
+sed -e 's:content="IE=.*">:content="IE=EmulateIE9">:' \
     < $RELNOTE \
-    > $UPDATEDIR/$JINJAFILE || exit 1
+    | gsed '/<\/head>/i <!--[if IE]><base target="_blank"><![endif]-->' \
+    > "$UPDATEDIR/$JINJAFILE" || exit 1
 
-( cd $UPDATEDIR && git add $JINJAFILE )
+( cd "$UPDATEDIR" && git add "$JINJAFILE" )
 
 echo "Converting $RELNOTE to $JINJAFILE"
 
-cd $BASEDIR/../docs/relnotes
+cd "$BASEDIR/../docs/relnotes"
 
 cat > "$JINJAFILE" <<FIN
 {% extends 'layout.html' %}
@@ -67,21 +71,20 @@ cat > "$JINJAFILE" <<FIN
 FIN
 
 # Asciidoctor: /html/body[@class="article"]
-# AsciiDoc: /html/body/div[@class="article"]
 xmllint \
     --html \
     --format \
-    --xpath '/html/body[@class="article"]|/html/body/div[@class="article"]' \
-    $WSDIR/$RELNOTE \
+    --xpath '/html/body[@class="article"]/*' \
+    "$WSDIR/$RELNOTE" \
     | sed -e 's/ *target="_top"//g' \
-    >> $JINJAFILE
+    >> "$JINJAFILE"
 
 #cat $WSDIR/$RELNOTE | \
 #    sed -e 's/^<html.*<body[^>]*>//' | \
 #    sed -e 's:</body></html>::' \
 #    >> $JINJAFILE
 
-cat >> $JINJAFILE <<FIN
+cat >> "$JINJAFILE" <<FIN
 
   </div>{# col col-lg-8 #}
 
@@ -96,7 +99,7 @@ cat >> $JINJAFILE <<FIN
 {% endblock content %}
 FIN
 
-grep 'target="_top"' *.html > /dev/null && echo "Remove _top from these files:"
-grep -l 'target="_top"' *.html
+grep 'target="_top"' -- *.html > /dev/null && echo "Remove _top from these files:"
+grep -l 'target="_top"' -- *.html
 
-$BASEDIR/create-relnote-list.py
+"$BASEDIR/create-relnote-list.py"

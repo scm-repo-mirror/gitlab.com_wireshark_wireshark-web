@@ -3,143 +3,155 @@ field_count: 68
 protocol_description: BGP Monitoring Protocol
 protocol_fields:
 - {field_data_type: Character string, field_descr: Information, field_name: bmp.init.info,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Length, field_name: bmp.init.length,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Type, field_name: bmp.init.type,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: Label, field_descr: Information Types, field_name: bmp.init.types,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Length, field_name: bmp.length,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: ASN, field_name: bmp.peer.asn,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: Sequence of bytes, field_descr: Peer Distinguisher, field_name: bmp.peer.distinguisher,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: Label, field_descr: Data, field_name: bmp.peer.down.data, field_versions: 2.0.0
-    to 3.2.0}
+    to 3.2.1}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Reason, field_name: bmp.peer.down.reason,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Flags, field_name: bmp.peer.flags,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: Boolean, field_descr: Adj-RIB-Out, field_name: bmp.peer.flags.adj_rib_out,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: Boolean, field_descr: AS PATH, field_name: bmp.peer.flags.as_path,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: Boolean, field_descr: IPv6, field_name: bmp.peer.flags.ipv6, field_versions: 2.0.0
-    to 3.2.0}
+    to 3.2.1}
 - {field_data_type: Boolean, field_descr: Loc-RIB, field_name: bmp.peer.flags.loc_rib,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: Boolean, field_descr: Reserved, field_name: bmp.peer.flags.loc_rib.res,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: Boolean, field_descr: Post-policy, field_name: bmp.peer.flags.post_policy,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: Boolean, field_descr: Reserved, field_name: bmp.peer.flags.reserved,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: Label, field_descr: Per Peer Header, field_name: bmp.peer.header,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: IPv4 address, field_descr: BGP ID, field_name: bmp.peer.id, field_versions: 2.0.0
-    to 3.2.0}
+    to 3.2.1}
 - {field_data_type: IPv4 address, field_descr: Address, field_name: bmp.peer.ip.addr,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: IPv6 address, field_descr: Address, field_name: bmp.peer.ipv6.addr,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Timestamp (msec), field_name: bmp.peer.timestamp.msec,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Timestamp (sec), field_name: bmp.peer.timestamp.sec,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Type, field_name: bmp.peer.type,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: IPv4 address, field_descr: Local Address, field_name: bmp.peer.up.ip.addr,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: IPv6 address, field_descr: Local Address, field_name: bmp.peer.up.ipv6.addr,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Local Port, field_name: bmp.peer.up.port.local,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Remote Port, field_name: bmp.peer.up.port.remote,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Stats Count, field_name: bmp.stats.count,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: Sequence of bytes, field_descr: Data, field_name: bmp.stats.data,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Data, field_name: bmp.stats.data.4byte,
-  field_versions: 2.0.0 to 3.0.7}
+  field_versions: 2.0.0 to 3.0.8}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Data, field_name: bmp.stats.data.8byte,
-  field_versions: 2.0.0 to 3.0.7}
+  field_versions: 2.0.0 to 3.0.8}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Number of updates invalidated
     due to a loop found in AS_CONFED_SEQUENCE or AS_CONFED_SET, field_name: bmp.stats.data.as_confed_loop,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Number of updates invalidated
-    due to AS_PATH loop, field_name: bmp.stats.data.as_loop, field_versions: 3.2.0}
+    due to AS_PATH loop, field_name: bmp.stats.data.as_loop, field_versions: 3.2.0
+    to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Number of updates invalidated
-    due to CLUSTER_LIST loop, field_name: bmp.stats.data.cluster_loop, field_versions: 3.2.0}
+    due to CLUSTER_LIST loop, field_name: bmp.stats.data.cluster_loop, field_versions: 3.2.0
+    to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Number of duplicate
-    update messages received, field_name: bmp.stats.data.duplicate_update, field_versions: 3.2.0}
+    update messages received, field_name: bmp.stats.data.duplicate_update, field_versions: 3.2.0
+    to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Number of updates invalidated
-    due to ORIGINATOR_ID, field_name: bmp.stats.data.inv_originator, field_versions: 3.2.0}
+    due to ORIGINATOR_ID, field_name: bmp.stats.data.inv_originator, field_versions: 3.2.0
+    to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Number of (known) duplicate
-    prefix advertisements, field_name: bmp.stats.data.prefix_dup, field_versions: 3.2.0}
+    prefix advertisements, field_name: bmp.stats.data.prefix_dup, field_versions: 3.2.0
+    to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Number of prefixes rejected
-    by inbound policy, field_name: bmp.stats.data.prefix_rej, field_versions: 3.2.0}
+    by inbound policy, field_name: bmp.stats.data.prefix_rej, field_versions: 3.2.0
+    to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Number of prefixes subjected
-    to treat-as-withdraw, field_name: bmp.stats.data.prefixes_treat, field_versions: 3.2.0}
+    to treat-as-withdraw, field_name: bmp.stats.data.prefixes_treat, field_versions: 3.2.0
+    to 3.2.1}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Number of routes in
-    Adj-RIBs-In, field_name: bmp.stats.data.routes_adj_rib_in, field_versions: 3.2.0}
+    Adj-RIBs-In, field_name: bmp.stats.data.routes_adj_rib_in, field_versions: 3.2.0
+    to 3.2.1}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Number of routes in
-    Loc-RIB, field_name: bmp.stats.data.routes_loc_rib, field_versions: 3.2.0}
+    Loc-RIB, field_name: bmp.stats.data.routes_loc_rib, field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Number of routes in
-    per-AFI/SAFI Adj-RIB-In, field_name: bmp.stats.data.routes_per_adj_rib_in, field_versions: 3.2.0}
+    per-AFI/SAFI Adj-RIB-In, field_name: bmp.stats.data.routes_per_adj_rib_in, field_versions: 3.2.0
+    to 3.2.1}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: AFI, field_name: bmp.stats.data.routes_per_adj_rib_in.afi,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: SAFI, field_name: bmp.stats.data.routes_per_adj_rib_in.safi,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Number of routes in
-    per-AFI/SAFI Adj-RIB-In, field_name: bmp.stats.data.routes_per_loc_rib, field_versions: 3.2.0}
+    per-AFI/SAFI Adj-RIB-In, field_name: bmp.stats.data.routes_per_loc_rib, field_versions: 3.2.0
+    to 3.2.1}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: AFI, field_name: bmp.stats.data.routes_per_loc_rib.afi,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: SAFI, field_name: bmp.stats.data.routes_per_loc_rib.safi,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Number of routes in
     per-AFI/SAFI post-policy Adj-RIB-Out, field_name: bmp.stats.data.routes_post_per_adj_rib_out,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: AFI, field_name: bmp.stats.data.routes_post_per_adj_rib_out.afi,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: SAFI, field_name: bmp.stats.data.routes_post_per_adj_rib_out.safi,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Number of routes in
-    pre-policy Adj-RIBs-Out, field_name: bmp.stats.data.routes_pre_adj_rib_out, field_versions: 3.2.0}
+    pre-policy Adj-RIBs-Out, field_name: bmp.stats.data.routes_pre_adj_rib_out, field_versions: 3.2.0
+    to 3.2.1}
 - {field_data_type: 'Unsigned integer, 8 bytes', field_descr: Number of routes in
     per-AFI/SAFI pre-policy Adj-RIB-Out, field_name: bmp.stats.data.routes_pre_per_adj_rib_out,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: AFI, field_name: bmp.stats.data.routes_pre_per_adj_rib_out.afi,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: SAFI, field_name: bmp.stats.data.routes_pre_per_adj_rib_out.safi,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: Label, field_descr: Unknown stats type payload, field_name: bmp.stats.data.unknown,
-  field_versions: 3.2.0}
+  field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Number of updates subjected
-    to treat-as-withdraw, field_name: bmp.stats.data.update_treat, field_versions: 3.2.0}
+    to treat-as-withdraw, field_name: bmp.stats.data.update_treat, field_versions: 3.2.0
+    to 3.2.1}
 - {field_data_type: 'Unsigned integer, 4 bytes', field_descr: Number of (known) duplicate
-    withdraws, field_name: bmp.stats.data.withdraw_dup, field_versions: 3.2.0}
+    withdraws, field_name: bmp.stats.data.withdraw_dup, field_versions: 3.2.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Length, field_name: bmp.stats.length,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Type, field_name: bmp.stats.type,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: Character string, field_descr: Information, field_name: bmp.term.info,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Length, field_name: bmp.term.length,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Reason, field_name: bmp.term.reason,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 2 bytes', field_descr: Type, field_name: bmp.term.type,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: Label, field_descr: Termination Types, field_name: bmp.term.types,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Type, field_name: bmp.type,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: Sequence of bytes, field_descr: Unused, field_name: bmp.unused,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 - {field_data_type: 'Unsigned integer, 1 byte', field_descr: Version, field_name: bmp.version,
-  field_versions: 2.0.0 to 3.2.0}
+  field_versions: 2.0.0 to 3.2.1}
 protocol_name: bmp
-protocol_versions: 2.0.0 to 3.2.0
+protocol_versions: 2.0.0 to 3.2.1
