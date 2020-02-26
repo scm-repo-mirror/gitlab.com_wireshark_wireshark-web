@@ -1,0 +1,42 @@
+file_date: February 26, 2020
+fixed_versions: 3.2.2
+affected_versions: 3.2.0 to 3.2.1
+
+name: WireGuard dissector crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+bug_ids: ['16394']
+
+#cve_ids: ['2020-xxxx']
+
+body: |
+    <p>
+    The WireGuard dissector could crash.
+    <!--
+      Fixed in master: b2ee7a2876
+      Fixed in master-3.2: 73c5fff899
+      Fixed in master-3.0: n/a
+      Fixed in master-2.6: n/a
+    -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    crash
+    <!--
+    consume excessive CPU resources
+    -->
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
