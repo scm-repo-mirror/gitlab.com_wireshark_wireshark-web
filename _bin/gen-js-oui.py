@@ -39,7 +39,9 @@ def main():
 
     try:
         print('Fetching manuf.')
-        mf = urllib.request.urlopen(manuf_url)
+        req_headers = { 'User-Agent': 'Wireshark make-manuf' }
+        req = urllib.request.Request(manuf_url, headers=req_headers)
+        mf = urllib.request.urlopen(req)
         comma = ''
         for line in mf:
             entry = {'comma': comma}
@@ -69,8 +71,8 @@ def main():
 #            else:
 #                print '%s\n// %s' % (comma, line)
                 comma = ','
-    except IOError:
-        print("Oops")
+    except IOError as err:
+        print('Oops: {}'.format(err.getcode()))
         return 1
 
     if entry_count < min_entries:
