@@ -7,123 +7,6 @@
 
 {% block content %}
 
-<script type="text/javascript" src="{{ get_asset('js/manuf.js') }}"></script>
-<script type="text/javascript">
-<!--
-    var hexChars = "0123456789abcdef";
-    var ouiChars = hexChars + ":-.";
-    var matchCount = 0;
-    var maxCount = 100;
-
-    function getMacVal(rawVal) {
-        var rawLower = rawVal.toLowerCase();
-        var macVal = "";
-
-        for (var i = 0; i < rawLower.length; i++) {
-            oc = rawLower.charAt(i);
-            // Valid OUI?
-            if (ouiChars.indexOf(oc) < 0) {
-                return "";
-            }
-
-            if (hexChars.indexOf(oc) >= 0) {
-                macVal += oc;
-            }
-        }
-        return macVal;
-    }
-
-    function matchMac(macVal, pfx, mask) {
-        var maskLen = mask / 4;
-        var cmpLen = macVal.length;
-
-        if (macVal.length < 1) {
-            return 0;
-        }
-        if (macVal.length > maskLen) {
-            cmpLen = maskLen;
-        }
-        if (macVal.length < maskLen) {
-            maskLen = macVal.length;
-        }
-
-        for (var i = 0 ; i < cmpLen; i++) {
-            if (macVal.charAt(i) != pfx.charAt(i)) {
-                return 0;
-            }
-        }
-        return 1;
-    }
-
-    function addSeparators(rawMac) {
-        var ret = "";
-        for (var i = 0; i < rawMac.length; i++) {
-            ret += rawMac.charAt(i);
-            if (i % 2 == 1 && i < rawMac.length -1) {
-                ret += ":";
-            }
-        }
-        return ret.toUpperCase();
-    }
-
-    function lookup() {
-        var ffentry = document.getElementById("ffentry");
-        var matches = document.getElementById("matches");
-        var matchedContent = "";
-        var line = "";
-        var macFields = new Array();
-        var descFields = new Array();
-        var count = 0;
-        var maxCount = 100;
-        // field.style.backgroundColor = statusColor["valid"];
-
-        matchLines = ffentry.value.split("\n");
-        for (var i = 0; i < matchLines.length; i++) {
-            // Strip whitespace
-            line = matchLines[i];
-            line = line.replace(/^\s*/, '');
-            line = line.replace(/\s*$/, '');
-            if (line.length < 1) {
-                continue;
-            }
-            macTest = getMacVal(line);
-            if (macTest.length > 0) {
-                macFields.push(macTest);
-            } else {
-                descFields.push(new RegExp(line, "i"));
-            }
-        }
-        oui_entries:
-        for (var n = 0; n < oui.length; n++) {
-            entry = oui[n];
-            if (count >= maxCount) {
-                break;
-            }
-            for (i = 0; i < macFields.length; i++) {
-                mac = macFields[i];
-                if (matchMac(mac, entry["pfx"], entry["mask"])) {
-                    matchedContent += addSeparators(entry["pfx"]) + ' ' + entry["desc"] + '<br>';
-                    count++;
-                    continue oui_entries;
-                }
-            }
-            for (i = 0; i < descFields.length; i++) {
-                desc = descFields[i];
-                if (entry["desc"].match(desc)) {
-                    matchedContent += addSeparators(entry["pfx"]) + ' ' + entry["desc"] + '<br>';
-                    count++;
-                    continue oui_entries;
-                }
-            }
-        }
-        if (count < 1) {
-            matchedContent = "<i>No matches</i>";
-        }
-        matches.innerHTML = matchedContent;
-    }
-
-//-->
-</script>
 <section id="FAQbackground" class="section swatch-white">
 <div class="container">
 <div class="row">
@@ -133,7 +16,7 @@
 
   <p>
   The Wireshark OUI lookup tool provides an easy way to look up
-  <a href="http://standards.ieee.org/faqs/OUI.html">OUIs</a> and
+  <a href="https://standards.ieee.org/faqs/regauth.html">OUIs</a> and
   other MAC address prefixes.  It uses the
   <a href="https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=manuf">Wireshark
   manufacturer database</a>, which is a list of OUIs and MAC addresses
@@ -155,18 +38,113 @@
   missouri
   </p>
 
-<form method="POST">
 <h4>OUI search</h4>
 <textarea rows="10" cols="65" id="ffentry">
 </textarea>
 <br><br>
-<input type="button" value="Find" onclick="lookup()">
-</form>
+<button disabled id="oui-lookup-button">(loading database)</button>
 
 <h4>Results</h4>
-      <div id="matches">
-      <i>No matches</i>
-      </div>
+<div id="matches" style="white-space: pre-line"><i>No matches</i></div>
+
+<script>
+(function () {
+    'use strict';
+    var manuf_file = {{ get_asset('js/manuf.json') | tojson}};
+    var manuf_entries;
+
+    var parse_mac_address = function (val) {
+        var m;
+        val = val.toLowerCase();
+        // xx:yy:zz or xx-yy-zz, or xx.yy.zz -> xxyyzz
+        if ((m = /^[0-9a-f]{2}(?:[:.-][0-9a-f]{2}){2}$/.exec(val))) {
+            return m[0].replace(/[:.-]/g, '');
+        }
+        // aa-bb-cc-dd-ee-ff -> aabbccddeeff
+        if ((m = /^[0-9a-f]{2}(?:[:.-][0-9a-f]{2}){5}$/.exec(val))) {
+            return m[0].replace(/[:.-]/g, '');
+        }
+        // xxyy.zz -> xxyyzz
+        if ((m = /^[0-9a-f]{4}\.[0-9a-f]{2}$/.exec(val))) {
+            return m[0].replace('.', '');
+        }
+        return null;
+    };
+
+    var formatEntry = function (prefix, name) {
+        var prefixLength = prefix.length;
+        var str = prefix.replace(/(..)/g, '$1:').replace(/:$/, '').toUpperCase();
+        if (prefixLength == 9) {
+            // 36 bits, xx-xx-xx-xx-x0-00
+            str += '0:00/28';
+        } else if (prefixLength == 7) {
+            // 28 bits, xx-xx-xx-x0-00-00
+            str += '0:00:00/36';
+        }
+        str += ' ' + name;
+        return str;
+    };
+
+    var do_oui_lookup = function () {
+        var queries = document.getElementById('ffentry').value.split('\n');
+        var prefixes = [], names = [], name_regex;
+        queries.forEach(function (query) {
+            query = query.replace(/^\s+|\s+$/g, '');
+            var prefix = parse_mac_address(query);
+            if (prefix) {
+                prefixes.push(prefix);
+            } else if (query) {
+                names.push(query);
+            }
+        });
+        if (names.length) {
+            name_regex = new RegExp(names.map(function (name) {
+                return '(?:' + name + ')';
+            }).join('|'), 'i');
+        }
+
+        // Find entries with either a common prefix match or a name match.
+        var results = manuf_entries.filter(function (entry) {
+            return prefixes.some(function (prefix) {
+                    return prefix.substring(0, entry.prefix.length) === entry.prefix.substring(0, prefix.length);
+                }) ||
+                (name_regex && name_regex.test(entry.name));
+        }).map(function (entry) {
+            return formatEntry(entry.prefix, entry.name);
+        });
+        document.getElementById('matches').textContent = results.join('\n') || '(no matches)';
+    };
+
+    var load_manufdata = function (obj) {
+        // Expect a map from prefix to a name. The prefix is a string with
+        // lower-case hexadecimal characters representing an address prefix.
+        // Its length is either 6, 7 or 9 (for 24, 28 or 36 bits).
+        var mapping = obj.data;
+        var prefixes = Object.keys(mapping);
+        prefixes.sort();
+        manuf_entries = prefixes.map(function (prefix) {
+            return {prefix: prefix, name: mapping[prefix]};
+        });
+
+        var button = document.getElementById('oui-lookup-button');
+        button.onclick = do_oui_lookup;
+        button.textContent = 'Find';
+        button.disabled = false;
+        console.log('Loaded ' + Object.keys(obj.data).length + ' entries');
+        console.log('Created at', obj.created_at);
+    };
+
+    var x = new XMLHttpRequest();
+    x.onload = function () {
+        if (x.status != 200) {
+            return;
+        }
+        load_manufdata(JSON.parse(x.responseText));
+    };
+    x.open('GET', manuf_file, true);
+    x.send(null);
+}());
+</script>
 
   </div>{# ws-well #}
   </div>{# col-lg-8 #}
