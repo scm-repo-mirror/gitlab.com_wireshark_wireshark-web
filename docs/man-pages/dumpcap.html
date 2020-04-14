@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>dumpcap - The Wireshark Network Analyzer 3.2.2</title>
+<title>dumpcap - The Wireshark Network Analyzer 3.2.3</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -17,7 +17,7 @@
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<p><b>dumpcap</b> <span style="white-space: nowrap;">[ <b>-a</b>|<b>--autostop</b> &lt;capture autostop condition&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-b</b>|<b>--ring-buffer</b> &lt;capture ring buffer option&gt;] ...</span> <span style="white-space: nowrap;">[ <b>-B</b>|<b>--buffer-size</b> &lt;capture buffer size&gt; ] </span> <span style="white-space: nowrap;">[ <b>-c</b> &lt;capture packet count&gt; ]</span> <span style="white-space: nowrap;">[ <b>-C</b> &lt;byte limit&gt; ]</span> <span style="white-space: nowrap;">[ <b>-d</b> ]</span> <span style="white-space: nowrap;">[ <b>-D</b>|<b>--list-interfaces</b> ]</span> <span style="white-space: nowrap;">[ <b>-f</b> &lt;capture filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-g</b> ]</span> <span style="white-space: nowrap;">[ <b>-h</b>|<b>--help</b> ]</span> <span style="white-space: nowrap;">[ <b>-i</b>|<b>--interface</b> &lt;capture interface&gt;|rpcap://&lt;host&gt;:&lt;port&gt;/&lt;capture interface&gt;|TCP@&lt;host&gt;:&lt;port&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-I</b>|<b>--monitor-mode</b> ]</span> <span style="white-space: nowrap;">[ <b>-L</b>|<b>--list-data-link-types</b> ]</span> <span style="white-space: nowrap;">[ <b>-M</b> ]</span> <span style="white-space: nowrap;">[ <b>-n</b> ]</span> <span style="white-space: nowrap;">[ <b>-N</b> &lt;packet limit&gt; ]</span> <span style="white-space: nowrap;">[ <b>-p</b>|<b>--no-promiscuous-mode</b> ]</span> <span style="white-space: nowrap;">[ <b>-P</b> ]</span> <span style="white-space: nowrap;">[ <b>-q</b> ]</span> <span style="white-space: nowrap;">[ <b>-s</b>|<b>--snapshot-length</b> &lt;capture snaplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> ]</span> <span style="white-space: nowrap;">[ <b>-t</b> ]</span> <span style="white-space: nowrap;">[ <b>-v</b>|<b>--version</b> ]</span> <span style="white-space: nowrap;">[ <b>-w</b> &lt;outfile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-y</b>|<b>--linktype</b> &lt;capture link type&gt; ]</span> <span style="white-space: nowrap;">[ <b>--capture-comment</b> &lt;comment&gt; ]</span> <span style="white-space: nowrap;">[ <b>--list-time-stamp-types</b> ]</span> <span style="white-space: nowrap;">[ <b>--time-stamp-type</b> &lt;type&gt; ]</span></p>
+<p><b>dumpcap</b> <span style="white-space: nowrap;">[ <b>-a</b>|<b>--autostop</b> &lt;capture autostop condition&gt; ] ...</span> <span style="white-space: nowrap;">[ <b>-b</b>|<b>--ring-buffer</b> &lt;capture ring buffer option&gt;] ...</span> <span style="white-space: nowrap;">[ <b>-B</b>|<b>--buffer-size</b> &lt;capture buffer size&gt; ] </span> <span style="white-space: nowrap;">[ <b>-c</b> &lt;capture packet count&gt; ]</span> <span style="white-space: nowrap;">[ <b>-C</b> &lt;byte limit&gt; ]</span> <span style="white-space: nowrap;">[ <b>-d</b> ]</span> <span style="white-space: nowrap;">[ <b>-D</b>|<b>--list-interfaces</b> ]</span> <span style="white-space: nowrap;">[ <b>-f</b> &lt;capture filter&gt; ]</span> <span style="white-space: nowrap;">[ <b>-g</b> ]</span> <span style="white-space: nowrap;">[ <b>-h</b>|<b>--help</b> ]</span> <span style="white-space: nowrap;">[ <b>-i</b>|<b>--interface</b> &lt;capture interface&gt;|rpcap://&lt;host&gt;:&lt;port&gt;/&lt;capture interface&gt;|TCP@&lt;host&gt;:&lt;port&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-i</b>|<b>--interface</b> &lt;capture interface&gt;|rpcap://&lt;host&gt;:&lt;port&gt;/&lt;capture interface&gt;|TCP@&lt;host&gt;:&lt;port&gt;|- ]</span> <span style="white-space: nowrap;">[ <b>-I</b>|<b>--monitor-mode</b> ]</span> <span style="white-space: nowrap;">[ <b>-k</b> &lt;freq&gt;,[&lt;type&gt;],[&lt;center_freq1&gt;],[&lt;center_freq2</span>&gt;] <span style="white-space: nowrap;">[ <b>-L</b>|<b>--list-data-link-types</b> ]</span> <span style="white-space: nowrap;">[ <b>-M</b> ]</span> <span style="white-space: nowrap;">[ <b>-n</b> ]</span> <span style="white-space: nowrap;">[ <b>-N</b> &lt;packet limit&gt; ]</span> <span style="white-space: nowrap;">[ <b>-p</b>|<b>--no-promiscuous-mode</b> ]</span> <span style="white-space: nowrap;">[ <b>-P</b> ]</span> <span style="white-space: nowrap;">[ <b>-q</b> ]</span> <span style="white-space: nowrap;">[ <b>-s</b>|<b>--snapshot-length</b> &lt;capture snaplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> ]</span> <span style="white-space: nowrap;">[ <b>-t</b> ]</span> <span style="white-space: nowrap;">[ <b>-v</b>|<b>--version</b> ]</span> <span style="white-space: nowrap;">[ <b>-w</b> &lt;outfile&gt; ]</span> <span style="white-space: nowrap;">[ <b>-y</b>|<b>--linktype</b> &lt;capture link type&gt; ]</span> <span style="white-space: nowrap;">[ <b>--capture-comment</b> &lt;comment&gt; ]</span> <span style="white-space: nowrap;">[ <b>--list-time-stamp-types</b> ]</span> <span style="white-space: nowrap;">[ <b>--time-stamp-type</b> &lt;type&gt; ]</span></p>
 
 <h1 id="DESCRIPTION">DESCRIPTION</h1>
 
@@ -155,6 +155,60 @@
 <p>Note that in monitor mode the adapter might disassociate from the network with which it&#39;s associated, so that you will not be able to use any wireless networks with that adapter. This could prevent accessing files on a network server, or resolving host names or network addresses, if you are capturing in monitor mode and are not connected to another network with another adapter.</p>
 
 <p>This option can occur multiple times. If used before the first occurrence of the <b>-i</b> option, it enables the monitor mode for all interfaces. If used after an <b>-i</b> option, it enables the monitor mode for the interface specified by the last <b>-i</b> option occurring before this option.</p>
+
+</dd>
+<dt id="k-freq-type-center_freq1-center_freq2">-k &lt;freq&gt;,[&lt;type&gt;],[&lt;center_freq1&gt;],[&lt;center_freq2&gt;&gt;</dt>
+<dd>
+
+<p>Set the channel on the interface; this is supported only on IEEE 802.11 Wi-Fi interfaces, and supported only on some operating systems.</p>
+
+<p><i>freq</i> is the frequency of the channel. <i>type</i> is the type of the channel, for 802.11n and 802.11ac. The values for <i>type</i> are</p>
+
+<dl>
+
+<dt id="NOHT">NOHT</dt>
+<dd>
+
+<p>Used for non-802.11n/non-802.1ac channels</p>
+
+</dd>
+<dt id="HT20">HT20</dt>
+<dd>
+
+<p>20 MHz channel</p>
+
+</dd>
+<dt id="HT40">HT40-</dt>
+<dd>
+
+<p>40 MHz primary channel and a lower secondary channel</p>
+
+</dd>
+<dt id="HT401">HT40+</dt>
+<dd>
+
+<p>40 MHz primary channel and a higher secondary channel</p>
+
+</dd>
+<dt id="HT80">HT80</dt>
+<dd>
+
+<p>80 MHz channel, with <i>centerfreq1</i> as its center frequency</p>
+
+</dd>
+<dt id="VHT80-80">VHT80+80</dt>
+<dd>
+
+<p>two 80 MHz channels combined, with <i>centerfreq1</i> and <i>centerfreq2</i> as the center frequencies of the two channels</p>
+
+</dd>
+<dt id="VHT160">VHT160</dt>
+<dd>
+
+<p>160 MHz channel, with <i>centerfreq1</i> as its center frequency</p>
+
+</dd>
+</dl>
 
 </dd>
 <dt id="L---list-data-link-types">-L|--list-data-link-types</dt>
