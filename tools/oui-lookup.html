@@ -76,10 +76,10 @@
         var str = prefix.replace(/(..)/g, '$1:').replace(/:$/, '').toUpperCase();
         if (prefixLength == 9) {
             // 36 bits, xx-xx-xx-xx-x0-00
-            str += '0:00/28';
+            str += '0:00/36';
         } else if (prefixLength == 7) {
             // 28 bits, xx-xx-xx-x0-00-00
-            str += '0:00:00/36';
+            str += '0:00:00/28';
         }
         str += ' ' + name;
         return str;
