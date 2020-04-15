@@ -45,7 +45,7 @@
 <button disabled id="oui-lookup-button">(loading database)</button>
 
 <h4>Results</h4>
-<div id="matches" style="white-space: pre-line"><i>No matches</i></div>
+<p id="matches" style="white-space: pre-line"><i>No matches</i></p>
 
 <script>
 (function () {
@@ -73,7 +73,7 @@
 
     var formatEntry = function (prefix, name) {
         var prefixLength = prefix.length;
-        var str = prefix.replace(/(..)/g, '$1:').replace(/:$/, '').toUpperCase();
+        var str = prefix.replace(/../g, '$&:').replace(/:$/, '').toUpperCase();
         if (prefixLength == 9) {
             // 36 bits, xx-xx-xx-xx-x0-00
             str += '0:00/36';
@@ -99,6 +99,8 @@
         });
         if (names.length) {
             name_regex = new RegExp(names.map(function (name) {
+                // Escape https://tc39.es/ecma262/#prod-SyntaxCharacter
+                name = name.replace(/[\^$\\.*+?()\[\]{}|]/g, '\\$&');
                 return '(?:' + name + ')';
             }).join('|'), 'i');
         }
