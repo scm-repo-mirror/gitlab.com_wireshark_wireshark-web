@@ -35,6 +35,8 @@
   0000.0c<br>
   08:00:20<br>
   01-00-0C-CC-CC-CC<br>
+  00d9.d110.21f9<br>
+  01-23-45-67-89-AB-CD-EF<br>
   missouri
   </p>
 
@@ -56,17 +58,14 @@
     var parse_mac_address = function (val) {
         var m;
         val = val.toLowerCase();
+        // Accept any sequence of two hexadecimal blocks with an optional
+        // separator, with a minimum length of 3 and a maximum of 8.
+        // Returns a concatenation of these blocks without separators.
+        // Examples:
         // xx:yy:zz or xx-yy-zz, or xx.yy.zz -> xxyyzz
-        if ((m = /^[0-9a-f]{2}(?:[:.-][0-9a-f]{2}){2}$/.exec(val))) {
+        // aabb.ccdd.eeff -> aabbccddeeff
+        if ((m = /^[0-9a-f]{2}(?:[:.-]?[0-9a-f]{2}){2,7}$/.exec(val))) {
             return m[0].replace(/[:.-]/g, '');
-        }
-        // aa-bb-cc-dd-ee-ff -> aabbccddeeff
-        if ((m = /^[0-9a-f]{2}(?:[:.-][0-9a-f]{2}){5}$/.exec(val))) {
-            return m[0].replace(/[:.-]/g, '');
-        }
-        // xxyy.zz -> xxyyzz
-        if ((m = /^[0-9a-f]{4}\.[0-9a-f]{2}$/.exec(val))) {
-            return m[0].replace('.', '');
         }
         return null;
     };
@@ -94,6 +93,9 @@
             if (prefix) {
                 prefixes.push(prefix);
             } else if (query) {
+                // None of the potentially valid patterns caught by
+                // parse_mac_address currently match any manufacturer name, so
+                // as optimization we can skip trying to match those names here.
                 names.push(query);
             }
         });
