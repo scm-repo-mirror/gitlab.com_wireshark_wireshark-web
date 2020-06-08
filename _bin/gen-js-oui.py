@@ -34,8 +34,8 @@ re_line = re.compile(r'''
     (?:/(?P<mask>28|36))?
     \t
     # Skip the short name if the long name is present.
-    (?:\S+ \t)?
-    (?P<name>.+)
+    (?:\S+ \t+)?
+    (?P<name>[^\t#].*)
     $
 ''', re.I | re.X)
 
