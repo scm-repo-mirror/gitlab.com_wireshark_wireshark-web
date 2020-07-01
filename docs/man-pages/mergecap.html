@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>mergecap - The Wireshark Network Analyzer 3.2.4</title>
+<title>mergecap - The Wireshark Network Analyzer 3.2.5</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -64,13 +64,23 @@
 
 <p>Every input file has one or more IDBs, which describe the interface(s) the capture was performed on originally. This includes encapsulation type, interface name, etc. When mergecap merges multiple input files, it has to merge these IDBs somehow for the new merged output file. This flag controls how that is accomplished. The currently available modes are:</p>
 
-<pre><code> * &#39;B&lt;none&gt;&#39;: no merging of IDBs is performed, and instead all IDBs are
-              copied to the merged output file.
- * &#39;B&lt;all&gt;&#39;:  IDBs are merged only if all input files have the same number
-              of IDBs, and each IDB matches their respective entry in the
-              other files. This is the default mode.
- * &#39;B&lt;any&gt;&#39;:  Any and all duplicate IDBs are merged into one IDB, regardless
-              of what file they are in.</code></pre>
+<ul>
+
+<p><b>none</b>: No merging of IDBs is performed, and instead all IDBs are copied to the merged output file.</p>
+
+</ul>
+
+<ul>
+
+<p><b>all</b>: IDBs are merged only if all input files have the same number of IDBs, and each IDB matches their respective entry in the other files. This is the default mode.</p>
+
+</ul>
+
+<ul>
+
+<p><b>any</b>: Any and all duplicate IDBs are merged into one IDB, regardless of what file they are in.</p>
+
+</ul>
 
 <p>Note that an IDB is only considered a matching duplicate if it has the same encapsulation type, name, speed, time precision, comments, description, etc.</p>
 
