@@ -93,7 +93,7 @@ def main():
             yart_data = yart_f.read().encode('ascii', 'xmlcharrefreplace')
             yart_f.close()
             yart_basename = os.path.basename(yart)
-            article = yaml.load(yart_data)
+            article = yaml.safe_load(yart_data)
             article['yaml_source'] = os.path.join('_src', yart_basename)
             article['timestamp'] = time.mktime(datetime.datetime(year, month, day).timetuple())
             article['filename'] = os.path.splitext(yart_basename)[0] + '.html'

@@ -96,7 +96,7 @@ def main():
             yadv_f = codecs.open(yadv, mode='r', encoding='utf-8')
             yadv_data = yadv_f.read().encode('ascii', 'xmlcharrefreplace')
             yadv_f.close()
-            advisory = yaml.load(yadv_data)
+            advisory = yaml.safe_load(yadv_data)
             advisory['document_id'] = document_id
             advisory['filename'] = os.path.splitext(os.path.basename(yadv))[0] + '.html'
 

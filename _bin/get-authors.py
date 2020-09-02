@@ -20,10 +20,7 @@ import urllib.request, urllib.parse, urllib.error
 # Global variables
 #
 
-# https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=HEAD
-# https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=refs/heads/master
-# https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=refs/heads/master-1.10
-git_url_pfx = u'https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=AUTHORS;hb=refs/heads/'
+git_url_pfx = u'https://gitlab.com/wireshark/wireshark/-/raw/master/AUTHORS'
 version = u'master'
 authors_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
 

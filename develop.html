@@ -20,29 +20,27 @@
   <p>
   You can browse through the source code repository as well as view previous
   revisions and changes at
-  {{ link.self_link('https://code.wireshark.org/review/gitweb?p=wireshark.git;a=tree') }}.
+  {{ link.self_link('https://gitlab.com/wireshark/wireshark/tree/master') }}.
   </p>
 
   <h2>Using Git</h2>
 
   <p>
   Wireshark's code repository and review system can be found at
-  {{ link.self_link('https://code.wireshark.org/review') }}.
+  {{ link.self_link('https://gitlab.com/wireshark/wireshark') }}.
   </p>
 
   <p>
   To clone the repository run
   </p>
 
-  <pre class="term">
-  git clone https://code.wireshark.org/review/wireshark
-  </pre>
+  <pre class="term">git clone https://gitlab.com/wireshark/wireshark.git</pre>
 
   <p>
-  To contribute changes back to Wireshark you must create an account
-  on the <a href="https://code.wireshark.org/review/">code review
-  site</a> and <a href="https://code.wireshark.org/review/Documentation/user-upload.html">upload
-  a change</a>.
+  To contribute changes back to Wireshark you must
+  <a href="https://gitlab.com/users/sign_up">create a GitLab account</a>
+  and
+  <a href="https://www.wireshark.org/docs/wsdg_html_chunked/ChSrcContribute.html">upload a merge request</a>.
   </p>
 
   <h2>Work From A Source Package</h2>
@@ -80,20 +78,14 @@
 
   <p>
   If you have changes you want included in Wireshark, please
-  {{ link.href('https://code.wireshark.org/review/Documentation/user-upload.html#push_create', 'create a change') }}
-  on the {{ link.href('https://code.wireshark.org/review', 'code review site') }}.
+  <a href="https://www.wireshark.org/docs/wsdg_html_chunked/ChSrcContribute.html">create a merge request</a>
+  on
+  <a href="https://gitlab.com/wireshark/wireshark">GitLab</a>.
   </p>
 
   <p>
-  The easiest way to create a change is to push to a magical <code>refs/for</code> branch, e.g.
-  </p>
-
-  <pre class="term">
-  git push origin HEAD:refs/for/master/my-awesome-new-feature
-  </pre>
-
-  <p>
-  The {{ link.href('/docs/wsdg_html_chunked/ChSrcContribute.html#ChSrcSend', 'Developer\'s Guide has complete documentation') }}
+  The
+  <a href="https://www.wireshark.org/docs/wsdg_html_chunked/ChSrcContribute.html#ChSrcUpload">Developer’s Guide has complete documentation</a>
   on preparing and uploading patches.
   </p>
 

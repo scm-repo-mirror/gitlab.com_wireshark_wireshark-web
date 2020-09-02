@@ -15,7 +15,7 @@ import re
 import sys
 import urllib.request, urllib.parse, urllib.error
 
-manuf_url = 'https://code.wireshark.org/review/gitweb?p=wireshark.git;a=blob_plain;f=manuf'
+manuf_url = 'https://gitlab.com/wireshark/wireshark/-/raw/master/manuf'
 manuf_json = os.path.join(os.path.dirname(__file__), '..', '_assets', 'js', 'manuf.json')
 
 # The manuf contains comments, empty lines or tab-separated fields:
