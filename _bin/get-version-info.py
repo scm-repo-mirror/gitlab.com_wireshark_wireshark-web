@@ -101,6 +101,21 @@ def main():
             version_info['development_win64inst_rfc2822date'] = 'unknown'
             version_info['development_win64inst_ts'] = 0
 
+        try:
+            req = urllib.request.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['development'] + '.exe')
+            req.get_method = lambda : 'HEAD'
+            resp = urllib.request.urlopen(req)
+            headers = dict(resp.info())
+            version_info['development_win32inst_bytes'] = int(headers['Content-Length'])
+            version_info['development_win32inst_rfc2822date'] = headers['Last-Modified']
+            development_win32inst_time = parsedate_tz(headers['Last-Modified'])
+            print(('Got date ' + str(development_win32inst_time) + ' for ' + version_info['development']))
+            version_info['development_win32inst_ts'] = mktime_tz(development_win32inst_time)
+        except urllib.error.HTTPError:
+            print(('= No date for ' + version_info['development'] + ' ='))
+            version_info['development_win32inst_bytes'] = 0
+            version_info['development_win32inst_rfc2822date'] = 'unknown'
+            version_info['development_win32inst_ts'] = 0
 
         req = urllib.request.Request(url_pfx + 'osx/Wireshark%20' + version_info['stable'] + '%20Intel%2064.dmg')
         req.get_method = lambda : 'HEAD'
@@ -146,8 +161,11 @@ def main():
 {%% set stable_macos64inst_date = %(stable_macos64inst_ts).1f %%} ## %(stable_macos64inst_rfc2822date)s
 
 {%% set oldstable_win64inst_date = %(oldstable_win64inst_ts).1f %%} ## %(oldstable_win64inst_rfc2822date)s
+
 {%% set development_win64inst_date = %(development_win64inst_ts).1f %%} ## %(development_win64inst_rfc2822date)s
 {%% set development_win64inst_bytes = '%(development_win64inst_bytes)d' %%}
+{%% set development_win32inst_date = %(development_win32inst_ts).1f %%} ## %(development_win32inst_rfc2822date)s
+{%% set development_win32inst_bytes = '%(development_win32inst_bytes)d' %%}
 
 {#
   The default prefix for each of the downloads below. fill_dl.js
