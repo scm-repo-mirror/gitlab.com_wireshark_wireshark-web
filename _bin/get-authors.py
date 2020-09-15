@@ -20,7 +20,7 @@ import urllib.request, urllib.parse, urllib.error
 # Global variables
 #
 
-git_url_pfx = u'https://gitlab.com/wireshark/wireshark/-/raw/master/AUTHORS'
+git_url_tmpl = u'https://gitlab.com/wireshark/wireshark/-/raw/{}/AUTHORS'
 version = u'master'
 authors_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
 
@@ -31,7 +31,9 @@ authors_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
 def try_url(url):
     authors = []	# Too bad dictionaries don't preserve sequence order
     pat = '(.+)\s+<(.+\[AT].+)>'
-    authfile = urllib.request.urlopen(url)
+    req_headers = { 'User-Agent': 'Wireshark get-authors' }
+    req = urllib.request.Request(url, headers=req_headers)
+    authfile = urllib.request.urlopen(req)
     for line in authfile.readlines():
        m = re.match(pat, line.decode('utf-8'), flags=re.IGNORECASE)
        if m != None:
@@ -48,10 +50,10 @@ if len(sys.argv) < 1:
     version = sys.argv[1]
 
 if version.startswith('master'):
-    authors = try_url(git_url_pfx + version)
+    authors = try_url(git_url_tmpl.format(version))
 
 if len(authors) < 300:
-    authors = try_url(git_url_pfx + 'master-' + sys.argv[1])
+    authors = try_url(git_url_tmpl.format('master-' + sys.argv[1]))
 
 if len(authors) < 300:
     print('''\
@@ -60,7 +62,7 @@ Usage: %s <version>
 
 Where <version> is 'trunk' or a valid wireshark version under
 %s
-    ''' % (sys.argv[0], git_url_pfx), file=sys.stderr)
+    ''' % (sys.argv[0], git_url_tmpl), file=sys.stderr)
     sys.exit(1)
 
 authors.reverse()
