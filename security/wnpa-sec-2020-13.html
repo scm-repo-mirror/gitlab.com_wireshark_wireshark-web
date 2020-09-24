@@ -6,6 +6,7 @@
 {%- set fixed_versions = '3.2.7, 3.0.14' -%}
 {%- set name = 'BLIP dissector crash' -%}
 {%- set bug_ids = [ '16866' ] -%}
+{%- set cve_ids = [ '2020-25866' ] -%}
 
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
@@ -61,7 +62,7 @@
     <strong>References:</strong> {{ references }}
       {% if bug_ids %}
 	{% for bug_id in bug_ids %}
-      <br/><a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id={{ bug_id }}">Wireshark bug {{ bug_id }}</a>
+      <br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/{{ bug_id }}">Wireshark bug {{ bug_id }}</a>
 	{% endfor %}
       {% endif %}
       {% if cve_ids %}
