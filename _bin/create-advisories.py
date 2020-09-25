@@ -38,7 +38,7 @@ str_keys = [
     ]
 
 list_keys = [
-    'bug_ids',
+    'issue_ids',
     'cve_ids',
 ]
 
