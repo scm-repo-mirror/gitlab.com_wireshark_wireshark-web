@@ -5,7 +5,7 @@
 {%- set file_date = 'May 12, 2015' -%}
 {%- set fixed_versions = '1.12.5' -%}
 {%- set name = 'WebSocket DoS' -%}
-{%- set bug_ids = [ '10989' ] -%}
+{%- set issue_ids = [ '10989' ] -%}
 {%- set cve_ids = [ '2015-3810' ] -%}
 
 
@@ -57,18 +57,18 @@
     </p>
     {% endif %}
 
-    {% if references or bug_ids or cve_ids %}
+    {% if references or issue_ids or cve_ids %}
     <p>
     <strong>References:</strong> {{ references }}
-      {% if bug_ids %}
-	{% for bug_id in bug_ids %}
-      <br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/{{ bug_id }}">Wireshark bug {{ bug_id }}</a>
-	{% endfor %}
+      {% if issue_ids %}
+        {% for issue_id in issue_ids %}
+      <br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/{{ issue_id }}">Wireshark bug {{ issue_id }}</a>
+        {% endfor %}
       {% endif %}
       {% if cve_ids %}
-	{% for cve_id in cve_ids %}
+        {% for cve_id in cve_ids %}
       <br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-{{ cve_id }}">CVE-{{ cve_id }}</a>
-	{% endfor %}
+       {% endfor %}
       {% endif %}
     </p>
     {% endif %}
