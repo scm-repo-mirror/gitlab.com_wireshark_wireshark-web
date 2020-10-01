@@ -22,7 +22,7 @@ url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'stable':      '3.2.7',
     'oldstable':   '3.0.14',
-    'development': '3.3.0',
+    'development': '3.3.1',
     'generator':   os.path.basename(__file__)
 }
 
