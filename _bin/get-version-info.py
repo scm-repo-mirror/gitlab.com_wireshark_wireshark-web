@@ -20,9 +20,9 @@ from email.utils import parsedate_tz, mktime_tz
 
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
-    'stable':      '3.2.7',
-    'oldstable':   '3.0.14',
-    'development': '3.4.0rc1',
+    'stable':      '3.4.0',
+    'oldstable':   '3.2.8',
+    'development': None,
     'generator':   os.path.basename(__file__)
 }
 
@@ -95,8 +95,8 @@ def main():
             development_win64inst_time = parsedate_tz(headers['Last-Modified'])
             print(('Got date ' + str(development_win64inst_time) + ' for ' + version_info['development']))
             version_info['development_win64inst_ts'] = mktime_tz(development_win64inst_time)
-        except urllib.error.HTTPError:
-            print(('= No date for ' + version_info['development'] + ' ='))
+        except (TypeError, urllib.error.HTTPError):
+            print(('= No date for ' + repr(version_info['development']) + ' ='))
             version_info['development_win64inst_bytes'] = 0
             version_info['development_win64inst_rfc2822date'] = 'unknown'
             version_info['development_win64inst_ts'] = 0
@@ -111,8 +111,8 @@ def main():
             development_win32inst_time = parsedate_tz(headers['Last-Modified'])
             print(('Got date ' + str(development_win32inst_time) + ' for ' + version_info['development']))
             version_info['development_win32inst_ts'] = mktime_tz(development_win32inst_time)
-        except urllib.error.HTTPError:
-            print(('= No date for ' + version_info['development'] + ' ='))
+        except (TypeError, urllib.error.HTTPError):
+            print(('= No date for ' + repr(version_info['development']) + ' ='))
             version_info['development_win32inst_bytes'] = 0
             version_info['development_win32inst_rfc2822date'] = 'unknown'
             version_info['development_win32inst_ts'] = 0

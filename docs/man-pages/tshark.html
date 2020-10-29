@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>tshark - The Wireshark Network Analyzer 3.2.7</title>
+<title>tshark - The Wireshark Network Analyzer 3.4.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -527,7 +527,7 @@
 <pre><code>  tshark -T ek -j &quot;http tcp ip&quot; -P -V -x -r file.pcap &gt; file.json
   curl -H &quot;Content-Type: application/x-ndjson&quot; -XPOST http://elasticsearch:9200/_bulk --data-binary &quot;@file.json&quot;</code></pre>
 
-<p>Elastic requires a mapping file to be loaded as template for packets-* index in order to convert wireshark types to elastic types. This file can be auto-generated with the command &quot;tshark -G elastic-mapping&quot;. Since the mapping file can be huge, protocols can be selected by using the option --elastic-mapping-filter:</p>
+<p>Elastic requires a mapping file to be loaded as template for packets-* index in order to convert Wireshark types to elastic types. This file can be auto-generated with the command &quot;tshark -G elastic-mapping&quot;. Since the mapping file can be huge, protocols can be selected by using the option --elastic-mapping-filter:</p>
 
 <pre><code>  tshark -G elastic-mapping --elastic-mapping-filter ip,udp,dns</code></pre>
 
@@ -1172,7 +1172,7 @@
 <dt id="z-credentials"><b>-z</b> credentials</dt>
 <dd>
 
-<p>Collect credentials (username/passwords) from packets. The report includes the packet number, the protocol that had that credential, the username and the password. For protocols just using one sigle field as authentication, this is provided as a password and a placeholder in place of the user.</p>
+<p>Collect credentials (username/passwords) from packets. The report includes the packet number, the protocol that had that credential, the username and the password. For protocols just using one single field as authentication, this is provided as a password and a placeholder in place of the user.</p>
 
 </dd>
 <dt id="z-proto-colinfo-filter-field"><b>-z</b> proto,colinfo,<i>filter</i>,<i>field</i></dt>
@@ -1502,7 +1502,7 @@
 
 <p>If <b>TShark</b> detects that it is writing to a TTY on UNIX or Linux and the locale does not support UTF-8, output will be re-encoded to match the current locale.</p>
 
-<p>If <b>TShark</b> detects that it is writing to a TTY on Windows, output will be encoded as UTF-16LE.</p>
+<p>If <b>TShark</b> detects that it is writing to the console on Windows, dissection output will be encoded as UTF-16LE. Other output will be UTF-8. If extended characters don&#39;t display properly in your terminal you might try setting your console code page to UTF-8 (<b>chcp 65001</b>) and using a modern terminal application if possible.</p>
 
 <h1 id="ENVIRONMENT-VARIABLES">ENVIRONMENT VARIABLES</h1>
 

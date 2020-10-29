@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>sshdump - The Wireshark Network Analyzer 3.2.7</title>
+<title>sshdump - The Wireshark Network Analyzer 3.4.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -33,11 +33,23 @@
 
 <p>The feature is functionally equivalent to run commands like</p>
 
-<p>$ ssh remoteuser@remotehost -p 22222 &#39;tcpdump -U -i IFACE -w -&#39; &gt; FILE &amp; $ wireshark FILE</p>
+<pre><code>    $ ssh remoteuser@remotehost -p 22222 &#39;tcpdump -U -i IFACE -w -&#39; &gt; FILE &amp;
+    $ wireshark FILE
 
-<p>$ ssh remoteuser@remotehost &#39;/sbin/dumpcap -i IFACE -P -w - -f &quot;not port 22&quot;&#39; &gt; FILE &amp; $ wireshark FILE</p>
+    $ ssh remoteuser@remotehost &#39;/sbin/dumpcap -i IFACE -P -w - -f &quot;not port 22&quot;&#39; &gt; FILE &amp;
+    $ wireshark FILE
 
-<p>$ ssh somehost dumpcap -P -w - -f udp | tshark -i -</p>
+    $ ssh somehost dumpcap -P -w - -f udp | tshark -i -</code></pre>
+
+<p>Typically sshdump is not invoked directly. Instead it can be configured through the Wireshark graphical user interface or its command line. The following will start Wireshark and start capturing from host <b>remotehost</b>:</p>
+
+<pre><code>    $ wireshark &#39;-oextcap.sshdump.remotehost:&quot;remotehost&quot;&#39; -i sshdump -k</code></pre>
+
+<p>To explicitly control the remote capture command:</p>
+
+<pre><code>    $ wireshark &#39;-oextcap.sshdump.remotehost:&quot;remotehost&quot;&#39; \
+                &#39;-oextcap.sshdump.remotecapturecommand:&quot;tcpdump -i eth0 -Uw- not port 22&quot;&#39; \
+                -i sshdump -k</code></pre>
 
 <p>Supported interfaces:</p>
 
@@ -142,13 +154,15 @@
 
 <p>A custom remote capture command that produces the remote stream that is shown in Wireshark. The command must be able to produce a PCAP stream written to STDOUT. See below for more examples.</p>
 
-<p>When specified, this command will be used as is, no interface, port or filter options will be added.</p>
+<p>If using tcpdump, use the <b>-w-</b> option to ensure that packets are written to standard output (stdout). Include the <b>-U</b> option to write packets as soon as they are received.</p>
+
+<p>When specified, this command will be used as is, options such as the capture filter (<b>--extcap-capture-filter</b>) will not be appended.</p>
 
 </dd>
 <dt id="extcap-capture-filter-capture-filter">--extcap-capture-filter=&lt;capture filter&gt;</dt>
 <dd>
 
-<p>The capture filter</p>
+<p>The capture filter. It corresponds to the value provided via the <b>tshark -f</b> option, and the Capture Filter field next to the interfaces list in the Wireshark interface.</p>
 
 </dd>
 </dl>
@@ -230,6 +244,8 @@
     --remote-capture-command=&#39;sudo tcpdump -i eth0 -U -w -&#39;</code></pre>
 
 <p>NOTE: To stop capturing CTRL+C/kill/terminate application.</p>
+
+<p>The sshdump binary can be renamed to support multiple instances. For instance if we want sshdump to show up twice in wireshark (for instance to handle multiple profiles), we can copy sshdump to sshdump-host1 and sshdump-host2. Each binary will show up an interface name same as the executable name. Those executables not being &quot;sshdump&quot; will show up as &quot;custom version&quot; in the interface description.</p>
 
 <h1 id="SEE-ALSO">SEE ALSO</h1>
 

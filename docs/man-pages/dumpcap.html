@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>dumpcap - The Wireshark Network Analyzer 3.2.7</title>
+<title>dumpcap - The Wireshark Network Analyzer 3.4.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -67,6 +67,8 @@
 <p><b>interval</b>:<i>value</i> switch to the next file when the time is an exact multiple of <i>value</i> seconds. For example, use 3600 to switch to a new file every hour on the hour.</p>
 
 <p><b>packets</b>:<i>value</i> switch to the next file after it contains <i>value</i> packets.</p>
+
+<p><b>printname</b>:<i>filename</i> print the name of the most recently written file to <i>filename</i> after the file is closed. <i>filename</i> can be <code>stdout</code> or <code>-</code> for standard output, or <code>stderr</code> for standard error.</p>
 
 <p>Example: <b>-b filesize:1000 -b files:5</b> results in a ring buffer of five files of size one megabyte each.</p>
 

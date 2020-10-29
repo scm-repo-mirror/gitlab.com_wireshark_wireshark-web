@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>extcap - The Wireshark Network Analyzer 3.2.7</title>
+<title>extcap - The Wireshark Network Analyzer 3.4.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -17,14 +17,14 @@
 
 <h1 id="DESCRIPTION">DESCRIPTION</h1>
 
-<p>The extcap interface is a versatile plugin interface that allows external binaries to act as capture interfaces directly in wireshark. It is used in scenarios, where the source of the capture is not a traditional capture model (live capture from an interface, from a pipe, from a file, etc). The typical example is connecting esoteric hardware of some kind to the main wireshark app.</p>
+<p>The extcap interface is a versatile plugin interface that allows external binaries to act as capture interfaces directly in Wireshark. It is used in scenarios, where the source of the capture is not a traditional capture model (live capture from an interface, from a pipe, from a file, etc). The typical example is connecting esoteric hardware of some kind to the main Wireshark application.</p>
 
 <p>Without extcap, a capture can always be achieved by directly writing to a capture file:</p>
 
 <pre><code>    the-esoteric-binary --the-strange-flag --interface=stream1 --file dumpfile.pcap &amp;
     wireshark dumpfile.pcap</code></pre>
 
-<p>but the extcap interface allows for such a connection to be easily established and configured using the wireshark GUI.</p>
+<p>but the extcap interface allows for such a connection to be easily established and configured using the Wireshark GUI.</p>
 
 <p>The extcap subsystem is made of multiple extcap binaries that are automatically called by the GUI in a row. In the following chapters we will refer to them as &quot;the extcaps&quot;.</p>
 

@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>editcap - The Wireshark Network Analyzer 3.2.7</title>
+<title>editcap - The Wireshark Network Analyzer 3.4.0</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -17,7 +17,7 @@
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<p><b>editcap</b> <span style="white-space: nowrap;">[ <b>-a</b> &lt;frame:comment&gt; ]</span> <span style="white-space: nowrap;">[ <b>-A</b> &lt;start time&gt; ]</span> <span style="white-space: nowrap;">[ <b>-B</b> &lt;stop time&gt; ]</span> <span style="white-space: nowrap;">[ <b>-c</b> &lt;packets per file&gt; ]</span> <span style="white-space: nowrap;">[ <b>-C</b> [offset:]&lt;choplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-E</b> &lt;error probability&gt; ]</span> <span style="white-space: nowrap;">[ <b>-F</b> &lt;file format&gt; ]</span> <span style="white-space: nowrap;">[ <b>-h</b> ]</span> <span style="white-space: nowrap;">[ <b>-i</b> &lt;seconds per file&gt; ]</span> <span style="white-space: nowrap;">[ <b>-o</b> &lt;change offset&gt; ]</span> <span style="white-space: nowrap;">[ <b>-L</b> ]</span> <span style="white-space: nowrap;">[ <b>-r</b> ]</span> <span style="white-space: nowrap;">[ <b>-s</b> &lt;snaplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> &lt;strict time adjustment&gt; ]</span> <span style="white-space: nowrap;">[ <b>-t</b> &lt;time adjustment&gt; ]</span> <span style="white-space: nowrap;">[ <b>-T</b> &lt;encapsulation type&gt; ]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> <span style="white-space: nowrap;">[ <b>--inject-secrets</b> &lt;secrets type&gt;,&lt;file&gt; ]</span> <span style="white-space: nowrap;">[ <b>--discard-all-secrets</b> ]</span> <i>infile</i> <i>outfile</i> <span style="white-space: nowrap;">[ <i>packet#</i>[-<i>packet#</i>] ... ]</span></p>
+<p><b>editcap</b> <span style="white-space: nowrap;">[ <b>-a</b> &lt;frame:comment&gt; ]</span> <span style="white-space: nowrap;">[ <b>-A</b> &lt;start time&gt; ]</span> <span style="white-space: nowrap;">[ <b>-B</b> &lt;stop time&gt; ]</span> <span style="white-space: nowrap;">[ <b>-c</b> &lt;packets per file&gt; ]</span> <span style="white-space: nowrap;">[ <b>-C</b> [offset:]&lt;choplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-E</b> &lt;error probability&gt; ]</span> <span style="white-space: nowrap;">[ <b>-F</b> &lt;file format&gt; ]</span> <span style="white-space: nowrap;">[ <b>-h</b> ]</span> <span style="white-space: nowrap;">[ <b>-i</b> &lt;seconds per file&gt; ]</span> <span style="white-space: nowrap;">[ <b>-o</b> &lt;change offset&gt; ]</span> <span style="white-space: nowrap;">[ <b>-L</b> ]</span> <span style="white-space: nowrap;">[ <b>-r</b> ]</span> <span style="white-space: nowrap;">[ <b>-s</b> &lt;snaplen&gt; ]</span> <span style="white-space: nowrap;">[ <b>-S</b> &lt;strict time adjustment&gt; ]</span> <span style="white-space: nowrap;">[ <b>-t</b> &lt;time adjustment&gt; ]</span> <span style="white-space: nowrap;">[ <b>-T</b> &lt;encapsulation type&gt; ]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> <span style="white-space: nowrap;">[ <b>--inject-secrets</b> &lt;secrets type&gt;,&lt;file&gt; ]</span> <span style="white-space: nowrap;">[ <b>--discard-all-secrets</b> ]</span> <span style="white-space: nowrap;">[ <b>--capture-comment</b> &lt;comment&gt; ]</span> <span style="white-space: nowrap;">[ <b>--discard-capture-comment</b> ]</span> <i>infile</i> <i>outfile</i> <span style="white-space: nowrap;">[ <i>packet#</i>[-<i>packet#</i>] ... ]</span></p>
 
 <p><b>editcap</b> <span style="white-space: nowrap;"> <b>-d</b> </span> | <span style="white-space: nowrap;"> <b>-D</b> &lt;dup window&gt; </span> | <span style="white-space: nowrap;"> <b>-w</b> &lt;dup time window&gt; </span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> <span style="white-space: nowrap;">[ <b>-I</b> &lt;bytes to ignore&gt; ]</span> <span style="white-space: nowrap;">[ <b>--skip-radiotap-header</b> ]</span> <i>infile</i> <i>outfile</i></p>
 
@@ -46,19 +46,19 @@
 <dt id="a-framenum:comment">-a &lt;framenum:comment&gt;</dt>
 <dd>
 
-<p>For the specificed frame number, assign the given comment string. Can be repeated for multiple frames. Quotes should be used with comment strings that include spaces.</p>
+<p>For the specifiqed frame number, assign the given comment string. Can be repeated for multiple frames. Quotes should be used with comment strings that include spaces.</p>
 
 </dd>
 <dt id="A-start-time">-A &lt;start time&gt;</dt>
 <dd>
 
-<p>Saves only the packets whose timestamp is on or after start time. The time is given in the following format YYYY-MM-DD HH:MM:SS</p>
+<p>Saves only the packets whose timestamp is on or after start time. The time is given in the following format YYYY-MM-DD HH:MM:SS[.nnnnnnnnn] (the decimal and fractional seconds are optional).</p>
 
 </dd>
 <dt id="B-stop-time">-B &lt;stop time&gt;</dt>
 <dd>
 
-<p>Saves only the packets whose timestamp is before stop time. The time is given in the following format YYYY-MM-DD HH:MM:SS</p>
+<p>Saves only the packets whose timestamp is before stop time. The time is given in the following format YYYY-MM-DD HH:MM:SS[.nnnnnnnnn] (the decimal and fractional seconds are optional).</p>
 
 </dd>
 <dt id="c-packets-per-file">-c &lt;packets per file&gt;</dt>
@@ -164,7 +164,7 @@
 <dt id="skip-radiotap-header">--skip-radiotap-header</dt>
 <dd>
 
-<p>Skip the readiotap header of each frame when checking for packet duplicates. This is useful when processing a caputure created by combining outputs of multiple capture devices on the same channel in the vicinity of each other.</p>
+<p>Skip the radiotap header of each frame when checking for packet duplicates. This is useful when processing a capture created by combining outputs of multiple capture devices on the same channel in the vicinity of each other.</p>
 
 </dd>
 <dt id="S-strict-time-adjustment">-S &lt;strict time adjustment&gt;</dt>
@@ -243,6 +243,20 @@
 <dd>
 
 <p>Discard all decryption secrets from the input file when writing the output file. Does not discard secrets added by <b>--inject-secrets</b> in the same command line.</p>
+
+</dd>
+<dt id="capture-comment-comment">--capture-comment &lt;comment&gt;</dt>
+<dd>
+
+<p>Adds the given comment to the Section Header Block (SHB) of the pcapng output file. New comments will be added <i>after</i> any comments present in the input file unless <b>--discard-capture-comment</b> is also specified.</p>
+
+<p>This option may be specified multiple times. Note that Wireshark currently only recognizes the first comment of a capture file.</p>
+
+</dd>
+<dt id="discard-capture-comment">--discard-capture-comment</dt>
+<dd>
+
+<p>Discard all capture file comments from the input file when writing the output file. Does not discard comments added by <b>--capture-comment</b> in the same command line.</p>
 
 </dd>
 </dl>
@@ -344,7 +358,7 @@
 
 <h1 id="SEE-ALSO">SEE ALSO</h1>
 
-<p>pcap(3), wireshark(1), tshark(1), mergecap(1), dumpcap(1), capinfos(1), text2pcap(1), od(1), pcap-filter(7) or tcpdump(8)</p>
+<p>pcap(3), wireshark(1), tshark(1), mergecap(1), dumpcap(1), capinfos(1), text2pcap(1), reordercap(1), od(1), pcap-filter(7) or tcpdump(8)</p>
 
 <h1 id="NOTES">NOTES</h1>
 
