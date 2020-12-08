@@ -1,0 +1,41 @@
+file_date: December 9, 2020
+fixed_versions: 3.4.1, 3.2.9
+affected_versions: 3.4.0, 3.2.0 to 3.2.8
+
+name: RTPS dissector memory leak
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+issue_ids: ['16994']
+
+#cve_ids: ['2020-xxxx']
+
+body: |
+    <p>
+    The RTPS dissector could leak memory.
+    <!--
+      Fixed in master: 33e63d19e5
+      Fixed in release-3.4: 6ece1c896d
+      Fixed in master-3.2: 53682b53da
+    -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    It may be possible to make Wireshark
+    <!--
+    crash
+    -->
+    consume excessive CPU resources
+    by injecting a malformed packet onto the wire or
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
