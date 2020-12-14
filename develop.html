@@ -61,19 +61,23 @@
   <h1>Watch it Happen</h1>
 
   <p>
-  We use {{ link.href('http://buildbot.net/', 'Buildbot') }} for automated
-  builds and testing. We currently have several bots up and running:
+  We use
+  {{ link.href('https://docs.gitlab.com/ee/ci/', 'GitLab CI/CD'}}
+  and
+  {{ link.href('http://buildbot.net/', 'Buildbot') }}
+  for automated builds and testing.
+  We have the following builds up and running:
   </p>
 
   <ul class="item-list">
 
-    <li>3.5 (development) branch
+    <li>3.5 (development) branch:
       {{ link.href('https://gitlab.com/wireshark/wireshark/-/pipelines?ref=master', 'GitLab CI') }},
       {{ link.href('https://buildbot.wireshark.org/wireshark-master/waterfall', 'Buildbot') }}
-    <li>3.4 (stable) branch
+    <li>3.4 (stable) branch:
       {{ link.href('https://gitlab.com/wireshark/wireshark/-/pipelines?ref=release-3.4', 'GitLab CI') }},
       {{ link.href('https://buildbot.wireshark.org/wireshark-3.4/waterfall', 'Buildbot') }}
-    <li>3.2 (old stable) branch
+    <li>3.2 (old stable) branch:
       {{ link.href('https://gitlab.com/wireshark/wireshark/-/pipelines?ref=master-3.2', 'GitLab CI') }},
       {{ link.href('https://buildbot.wireshark.org/wireshark-3.2/waterfall', 'Buildbot') }}
 
