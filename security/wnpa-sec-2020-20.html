@@ -1,9 +1,9 @@
 {% extends 'layout-home.html' %}
 
-{%- set affected_versions = '3.4.0 to 3.4.1' -%}
+{%- set affected_versions = 'None' -%}
 {%- set document_id = 'wnpa-sec-2020-20' -%}
 {%- set file_date = 'December 18, 2020' -%}
-{%- set fixed_versions = '3.4.2' -%}
+{%- set fixed_versions = 'None' -%}
 {%- set name = 'QUIC dissector crash' -%}
 {%- set issue_ids = [ '17073' ] -%}
 {%- set cve_ids = [ '2020-26422' ] -%}
@@ -77,6 +77,10 @@
 
 <h2>Description</h2>
 
+<p>
+The original version of this advisory reported that this issue affected Wireshark 3.4.0 to 3.4.1, and that it was fixed in 3.4.2.
+As discussed in <a href="https://gitlab.com/wireshark/wireshark/-/issues/17073">issue 17073</a>, the vulnerability was not present in any official Wireshark release.
+</p>
 <p>
 The QUIC dissector could crash.
 <!--
