@@ -31,7 +31,7 @@ def exit_err(msg=None):
     sys.exit(1)
 
 def main():
-    manpage_path = os.path.join(os.path.dirname(__file__), '..', 'docs', 'man-pages')
+    manpage_path = os.path.join(os.path.dirname(__file__), '..', 'site', 'docs', 'man-pages')
     this_path = os.path.join('_bin', os.path.basename(__file__))
     os.chdir(manpage_path)
 

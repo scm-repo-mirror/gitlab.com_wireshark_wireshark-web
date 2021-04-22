@@ -59,7 +59,7 @@ def prep_str(s):
     return "'%s'" % (s)
 
 def main():
-    security_path = os.path.join(os.path.dirname(__file__), '..', 'security')
+    security_path = os.path.join(os.path.dirname(__file__), '..', 'site', 'security')
     this_path = os.path.join('_bin', os.path.basename(__file__))
     os.chdir(security_path)
 

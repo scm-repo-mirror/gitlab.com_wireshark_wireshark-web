@@ -64,7 +64,7 @@ def exit_err(msg=None):
 
 
 def main():
-    news_path = os.path.join(os.path.dirname(__file__), '..', 'news')
+    news_path = os.path.join(os.path.dirname(__file__), '..', 'site', 'news')
     this_path = os.path.join('_bin', os.path.basename(__file__))
     os.chdir(news_path)
 

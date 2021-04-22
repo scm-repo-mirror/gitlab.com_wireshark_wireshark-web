@@ -32,7 +32,7 @@ version_info = {
 
 # XXX Mynt uses GMT-based date functions. We might want to add a local-fudged time value.
 def main():
-    version_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
+    version_path = os.path.join(os.path.dirname(__file__), '..', 'site', '_templates')
     try:
         req = urllib.request.Request(url_pfx + 'win64/Wireshark-win64-' + version_info['stable'] + '.exe')
         req.get_method = lambda : 'HEAD'

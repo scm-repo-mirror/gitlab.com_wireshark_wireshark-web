@@ -251,7 +251,7 @@ class field:
 #
 
 def main():
-    dfref_path = os.path.join(os.path.dirname(__file__), '..', 'docs', 'dfref')
+    dfref_path = os.path.join(os.path.dirname(__file__), '..', 'site', 'docs', 'dfref')
     this_path = os.path.join('_bin', os.path.basename(__file__))
     os.chdir(dfref_path)
 

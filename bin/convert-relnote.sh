@@ -7,19 +7,14 @@ set -e
 
 BASEDIR=$( dirname "$0" )
 WSDIR=$( pwd )
-UPDATEDIR="$BASEDIR/../update/relnotes"
+UPDATEDIR="$BASEDIR/../site/update/relnotes"
 RELNOTE=docbook/release-notes.html
 BUILD_CMD=ninja
 
-if [ ! -f build.ninja ] ; then
-    BUILD_CMD="make"
-    #RELNOTE=release-notes.html
-fi
-
 rm -f {.,docbook}/docbook/release-notes.{html,txt}
-$BUILD_CMD release_notes_html || exit 1
-$BUILD_CMD release_notes_txt || exit 1
-$BUILD_CMD news || exit 1
+$BUILD_CMD release_notes_html
+$BUILD_CMD release_notes_txt
+$BUILD_CMD news
 
 if [ ! -s $RELNOTE ] ; then
     echo "Can't find $RELNOTE (or it's empty)"

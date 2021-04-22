@@ -44,7 +44,7 @@ def sort_nicely( l ):
 #
 
 def main():
-    relnote_path = os.path.join(os.path.dirname(__file__), '..', 'docs', 'relnotes')
+    relnote_path = os.path.join(os.path.dirname(__file__), '..', 'site', 'docs', 'relnotes')
     this_path = os.path.join('_bin', os.path.basename(__file__))
     os.chdir(relnote_path)
 
