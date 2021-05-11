@@ -22,7 +22,7 @@ import urllib.request, urllib.parse, urllib.error
 
 git_url_tmpl = u'https://gitlab.com/wireshark/wireshark/-/raw/{}/AUTHORS'
 version = u'master'
-authors_path = os.path.join(os.path.dirname(__file__), '..', '_templates')
+authors_path = os.path.join(os.path.dirname(__file__), '..', 'site', '_templates')
 
 #
 # Functions

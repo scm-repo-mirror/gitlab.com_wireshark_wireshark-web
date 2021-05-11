@@ -4,22 +4,22 @@ variables:
 stages:
   - build
 
-deploy_to_staging:
+Deploy to staging:
   stage: build
   image: curlimages/curl
   script:
-    - curl --silent --show-error --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-staging
+    - curl --silent --show-error --fail-with-body --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-staging
 
-deploy_display_filter_reference_to_staging:
+Deploy display filter reference to staging:
   stage: build
   image: curlimages/curl
   when: manual
   script:
-    - curl --silent --show-error --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-staging-dfref
+    - curl --silent --show-error --fail-with-body --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-staging-dfref
 
-deploy_to_production:
+Deploy to production:
   stage: build
   image: curlimages/curl
   when: manual
   script:
-    - curl --silent --show-error --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-production
+    - curl --silent --show-error --fail-with-body --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-production

@@ -16,7 +16,7 @@ import sys
 import urllib.request, urllib.parse, urllib.error
 
 manuf_url = 'https://gitlab.com/wireshark/wireshark/-/raw/master/manuf'
-manuf_json = os.path.join(os.path.dirname(__file__), '..', '_assets', 'js', 'manuf.json')
+manuf_json = os.path.join(os.path.dirname(__file__), '..', 'site', '_assets', 'js', 'manuf.json')
 
 # The manuf contains comments, empty lines or tab-separated fields:
 # 1. Address prefix, exactly one of:
