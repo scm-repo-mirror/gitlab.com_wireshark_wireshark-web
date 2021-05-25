@@ -13,7 +13,14 @@ Deploy to staging:
 Deploy display filter reference to staging:
   stage: build
   image: curlimages/curl
-  when: manual
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      changes:
+      - "site/docs/dfref/**"
+      - "site/_templates/dfref_page.html"
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: manual
   script:
     - curl --silent --show-error --fail-with-body --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-staging-dfref
 
