@@ -1,52 +1,21 @@
 {% extends 'layout-home.html' %}
 {% import 'link.html' as link %}
 
-{# $Id$
-#include "pageparts.wml"
-#}
-
-{% block title %}Mirror This Site{% endblock %}
+{% block title %}Download Mirrors{% endblock %}
 
 {% block content %}
-<section id="FAQbackground" class="section swatch-white">
+<section id="mirrors" class="section swatch-white">
 <div class="container">
 <div class="row">
-  <div class="col-md-8">
+  <div class="col-md">
     <div class="ws-well">
 
 
-<h1>Mirrors</h1>
+<h1>Download Mirrors</h1>
 
   <p>
-  We are grateful to the following for providing mirrors:
+  The following organizations provide download mirrors for Wireshark:
   </p>
-
-  <h2>Web site mirrors</h2>
-
-  {# Should be more-or-less synced with the Spelunking section in download.html #}
-  <ul class="item-list">
-
-      {# Down as of 2017-10-17
-        <li>
-      {{ link.self_link('http://wireshark.askapache.com') }}:
-      askApache, United States
-      #}
-
-    <li>
-      {{ link.self_link('http://wireshark.cbn.net.id') }}:
-      CBN, Indonesia
-
-    <li>
-      {{ link.self_link('http://wireshark.kn.vutbr.cz/') }}:
-      KolejNet - Brno University of technology, Czech Republic
-
-    <li>
-      {{ link.self_link('http://wireshark.cs.pu.edu.tw') }}:
-      Providence University, Taiwan
-
-  </ul>
-
-  <h2>Download Mirrors</h2>
 
   {# Should be synced with download.html and update-mirror-lists #}
   <ul class="item-list">
@@ -73,20 +42,6 @@
       University
       of Kaiserslautern (Technische Universität Kaiserslauter), Germany
 
-{#
-    <li>
-      {{ link.self_link('http://nervion.us.es/wsdownload/') }}:
-      University of Seville, Spain
-#}
-
-    {# https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=13829 #}
-{#
-    <li>
-      {{ link.self_link('http://mirrors.vinahost.vn/wsdownload/') }} /
-      {{ link.self_link('rsync://mirrors.vinahost.vn/wsdownload/') }}:
-      VinaHost, Vietnam
-#}
-
     <li>
       {{ link.self_link('http://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/') }} /
       {{ link.self_link('ftp://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/') }} /
@@ -104,21 +59,17 @@
 
   <p>
   You are welcome to mirror our download directory using
-  {{ link.href('https://rsync.samba.org/', 'rsync') }}.  We recommend against
-  using HTTP — it's horribly inefficient for this sort of
-  thing.
+  {{ link.href('https://rsync.samba.org/', 'rsync') }}.
+  We recommend against using HTTP — it's horribly inefficient for this sort of thing.
   </p>
 
   <p>
-  The site contents can be mirrored using the following URLs:
+  The download area can be mirrored using the following URL:
   </p>
 
-  <ul class="item-list">
-
-    <li><code>rsync://rsync.wireshark.org/wsdl</code>  <i>(Wireshark download area)</i>
-    <li><code>rsync://rsync.wireshark.org/wsweb</code> <i>(Wireshark web site sans downloads, not recommended)</i>
-
-  </ul>
+  <p>
+    <code>rsync://rsync.wireshark.org/wsdl</code>
+  </p>
 
   <p>
     To mirror the download area you could do something like this:
@@ -130,36 +81,11 @@
   </pre>
 
   <p>
-    You can also mirror the entire web site, although this will likely
-    be deprecated and removed at some point. To do so you could do
-    something like this:
-  </p>
-
-  <pre class="term">
-  mkdir -p wsweb/download
-  rsync -rtlvz --delete --exclude=download \
-    rsync://rsync.wireshark.org/wsweb wsweb
-  rsync -rtlvz --delete rsync://rsync.wireshark.org/wsdl wsweb/download
-  </pre>
-
-  <p>
-    The "--exclude=" bit ensures that the "--delete" flag doesn't
-    clobber the download area each time.
-  </p>
-
-  <p>
-  We recommend updating the mirror between one and four times
-  a day.
+  We recommend updating the mirror between one and four times a day.
   </p>
 
   </div>{# ws-well #}
-  </div>{# col-lg-8 #}
-
-  <div class="col-md-4">
-
-    {% include 'enhancements.new.html' %}
-
-  </div>
+  </div>{# col-md #}
 
 </div>
 </div>

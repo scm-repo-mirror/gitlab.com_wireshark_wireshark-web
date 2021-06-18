@@ -51,7 +51,7 @@ sed -e 's:content="IE=.*">:content="IE=EmulateIE9">:' \
 
 echo "Converting $RELNOTE to $JINJAFILE"
 
-cd "$BASEDIR/../docs/relnotes"
+cd "$BASEDIR/../site/docs/relnotes"
 
 cat > "$JINJAFILE" <<FIN
 {% extends 'layout.html' %}

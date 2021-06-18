@@ -17,7 +17,7 @@
 <div class="container">
 
 <div class="row">
-  <div class="col col-md-8">
+  <div class="col col-md">
     <div class="ws-well">
       <div class="ws-well-heading">{{ document_id }} &#183; {{ name }}</div>
 
@@ -62,7 +62,7 @@
     <strong>References:</strong> {{ references }}
       {% if issue_ids %}
         {% for issue_id in issue_ids %}
-      <br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/{{ issue_id }}">Wireshark bug {{ issue_id }}</a>
+      <br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/{{ issue_id }}">Wireshark issue {{ issue_id }}</a>
         {% endfor %}
       {% endif %}
       {% if cve_ids %}
@@ -155,14 +155,7 @@ doing the following:
 
 
   </div>{# ws-well #}
-  </div>{# col col-md-8 #}
-
-  <div class="col col-md-4">
-
-    {% include 'enhancements.new.html' %}
-
-  </div>
-
+  </div>{# col col-md #}
 </div>
 
     </div>{# container #}
