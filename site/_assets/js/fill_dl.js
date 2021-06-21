@@ -57,7 +57,12 @@ function init_fill_dl() {
 
   ua = navigator.userAgent;
 
-  if (ua.search(/Win64[; ]+x64/i) >= 0 || ua.search(/WOW64/i) >= 0) {
+  if (
+    ua.search(/Win64/i) >= 0 ||
+    ua.search(/x64/i) >= 0 ||
+    ua.search(/x86.64/i) >= 0 ||
+    ua.search(/amd64/i) >= 0 ||
+    ua.search(/WOW64/i) >= 0) {
     platform = 'win64';
   } else if (navigator.platform) {
     // Win32 (even on 64-bit Windows), MacIntel
