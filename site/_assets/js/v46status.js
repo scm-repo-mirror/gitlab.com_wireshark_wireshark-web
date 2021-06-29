@@ -62,30 +62,30 @@ $.fn.fill_table = function() {
 // We have: start bg.
 
 function set_bg_range(el) {
-	var rgb = $(el).css("backgroundColor");
+	var rgb = getComputedStyle(el)["backgroundColor"];
 	//var parts = rgb.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
 	var parts = parse_color(rgb);
 	// http://stackoverflow.com/questions/596216/formula-to-determine-brightness-of-rgb-color
 	// http://en.wikipedia.org/wiki/Luma_(video)
 	var luminance = parts[1] * 0.299 + parts[2] * 0.587 + parts[3] * 0.112;
 
-	$(el).data('start_r', parts[1]);
-	$(el).data('start_g', parts[2]);
-	$(el).data('start_b', parts[3]);
+	el.setAttribute('v46_start_r', parts[1]);
+	el.setAttribute('v46_start_g', parts[2]);
+	el.setAttribute('v46_start_b', parts[3]);
 	if (luminance > 127) { // Light background
-		$(el).data('end_t_r', 0x8a);
-		$(el).data('end_t_g', 0xe2);
-		$(el).data('end_t_b', 0x34);
-		$(el).data('end_f_r', 0xef);
-		$(el).data('end_f_g', 0x39);
-		$(el).data('end_f_b', 0x39);
+		el.setAttribute('v46_end_t_r', 0x8a);
+		el.setAttribute('v46_end_t_g', 0xe2);
+		el.setAttribute('v46_end_t_b', 0x34);
+		el.setAttribute('v46_end_f_r', 0xef);
+		el.setAttribute('v46_end_f_g', 0x39);
+		el.setAttribute('v46_end_f_b', 0x39);
 	} else {	// Dark background
-		$(el).data('end_t_r', 0x4e);
-		$(el).data('end_t_g', 0x9a);
-		$(el).data('end_t_b', 0x06);
-		$(el).data('end_f_r', 0xa4);
-		$(el).data('end_f_g', 0x00);
-		$(el).data('end_f_b', 0x00);
+		el.setAttribute('v46_end_t_r', 0x4e);
+		el.setAttribute('v46_end_t_g', 0x9a);
+		el.setAttribute('v46_end_t_b', 0x06);
+		el.setAttribute('v46_end_f_r', 0xa4);
+		el.setAttribute('v46_end_f_g', 0x00);
+		el.setAttribute('v46_end_f_b', 0x00);
 	}
 }
 
@@ -93,35 +93,31 @@ function set_bg(el, ver, distance) {
 	var ok = (ver == 4) ? v4_ok : v6_ok;
 	var error = (ver == 4) ? v4_err : v6_err;
 	if (ok) {
-		$(el).css("background-color",
-			  "rgb(" +
-				$(el).data('end_t_r') + "," +
-				$(el).data('end_t_g') + "," +
-				$(el).data('end_t_b') + ")"
-				);
-		$(el).html("IPv" + ver + " ✔");
+		el.style.backgroundColor = "rgb(" +
+				el.getAttribute('v46_end_t_r') + "," +
+				el.getAttribute('v46_end_t_g') + "," +
+				el.getAttribute('v46_end_t_b') + ")";
+		el.innerHTML = "IPv" + ver + " ✔";
 	} else {
 		if (distance > 1 || error) {
 			distance = 1;
 		}
-		cur_r = (1 - distance) * $(el).data('start_r') + distance * $(el).data('end_f_r');
-		cur_g = (1 - distance) * $(el).data('start_g') + distance * $(el).data('end_f_g');
-		cur_b = (1 - distance) * $(el).data('start_b') + distance * $(el).data('end_f_b');
-		$(el).css("background-color",
-			  "rgb(" +
+		cur_r = (1 - distance) * el.getAttribute('v46_start_r') + distance * el.getAttribute('v46_end_f_r');
+		cur_g = (1 - distance) * el.getAttribute('v46_start_g') + distance * el.getAttribute('v46_end_f_g');
+		cur_b = (1 - distance) * el.getAttribute('v46_start_b') + distance * el.getAttribute('v46_end_f_b');
+		el.style.backgroundColor = "rgb(" +
 				parseInt(cur_r) + "," +
 				parseInt(cur_g) + "," +
-				parseInt(cur_b) + ")"
-				);
+				parseInt(cur_b) + ")";
 		if (distance == 1) {
-			$(el).html("IPv" + ver + " ✘");
+			el.innerHTML = "IPv" + ver + " ✘";
 		}
 	}
 }
 
 function show_status() {
 	var distance = cur_ms / timeout_ms;
-	
+
 	$("#content .v4status").each(function(idx, el) {
 		set_bg(el, 4, distance)
 	});
@@ -143,7 +139,7 @@ function show_status() {
 	// Fallback in case things go wrong.
 	if (cur_ms >= timeout_ms * 2) {
 		clearInterval(interval_id);
-	}		
+	}
 }
 
 
@@ -155,7 +151,7 @@ function v46_init() {
 //	var v6_url = 'https://ipv6.' + site_suf + img_path + 'google_favicon_128.png?id=' + id;
 	var v4_url = 'https://ipv4.' + site_suf + img_path + image + '?id=' + id;
 	var v6_url = 'https://ipv6.' + site_suf + img_path + image + '?id=' + id;
-	
+
 	//console.log("v46: loading images", v4_url, v6_url);
 	$("#v46img").html(
 		'<img id="v4img" src="' + v4_url + '" width="1" height="1">' +
@@ -185,6 +181,8 @@ function v46_init() {
 
 
 // ...and away we go!
-$(document).ready(function(){
+if (document.readyState != 'loading'){
 	v46_init();
-});
+} else {
+	document.addEventListener('DOMContentLoaded', v46_init);
+}
