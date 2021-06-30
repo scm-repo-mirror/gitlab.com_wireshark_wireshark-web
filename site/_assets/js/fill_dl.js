@@ -77,11 +77,11 @@ function update_dl_elements(selector, url_pfx) {
 
   var re = new RegExp(url_pfx, 'gm');
   var els = document.querySelectorAll(selector);
-  Array.prototype.forEach.call(elements, function(el) {
+  Array.prototype.forEach.call(els, function(el) {
     el.innerHTML = el.innerHTML.replace(re, wr_loc['url']);
 
     var platform_selector = ".dl_arrow.platform-" + platform;
-    platform_selector.innerHTML = dl_arrow;
+    document.querySelector(platform_selector).innerHTML = dl_arrow;
   });
 }
 
