@@ -143,7 +143,7 @@ function show_status() {
 }
 
 
-function v46_init() {
+function init_v46() {
 	var id = Math.floor(Math.random()*Math.pow(2,31));
 //	var v4_url = 'http://ipv4.' + site_suf + img_path + 'ipv4.gif?id=' + id;
 //	var v6_url = 'http://ipv6.' + site_suf + img_path + 'ipv6.gif?id=' + id;
@@ -182,7 +182,7 @@ function v46_init() {
 
 // ...and away we go!
 if (document.readyState != 'loading'){
-	v46_init();
+	init_v46();
 } else {
-	document.addEventListener('DOMContentLoaded', v46_init);
+	document.addEventListener('DOMContentLoaded', init_v46);
 }

@@ -76,13 +76,12 @@ function update_dl_elements(selector, url_pfx) {
   init_fill_dl();
 
   var re = new RegExp(url_pfx, 'gm');
-  $(selector).each(function() {
-    var pre_html = $(this).html();
-    var post_html = pre_html.replace(re, wr_loc['url']);
-    $(this).html(post_html);
+  var els = document.querySelectorAll(selector);
+  Array.prototype.forEach.call(elements, function(el) {
+    el.innerHTML = el.innerHTML.replace(re, wr_loc['url']);
 
     var platform_selector = ".dl_arrow.platform-" + platform;
-    $(platform_selector).html(dl_arrow);
+    platform_selector.innerHTML = dl_arrow;
   });
 }
 
@@ -91,9 +90,9 @@ function fill_dl_mirrors() {
 
   var mirr_html = '<ul class="item-list">\n';
   locations.sort(name_sort);
-  $.each(locations, function(loc) {
+  Array.prototype.forEach.call(locations, function(loc) {
     mirr_html += '<li><a href="' + locations[loc].url + '">' + locations[loc].name + '</a></li>';
   });
   mirr_html += '</ul>\n';
-  $("#dl_mirrors").html(mirr_html);
+  document.querySelectorAll("#dl_mirrors").innerHTML = mirr_html;
 }

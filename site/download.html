@@ -413,9 +413,14 @@ $(function() {
   });
 
 });
-document.addEventListener('DOMContentLoaded', function() {
+function init_dl() {
   update_dl_elements(".{{ download_selector }}", "{{ versions.download_prefix }}");
   fill_dl_mirrors("{{ versions.stable }}", "{{ versions.oldstable }}", "{{ versions.development }}");
-});
+}
+if (document.readyState != 'loading'){
+    init_dl();
+} else {
+    document.addEventListener('DOMContentLoaded', init_dl);
+}
 </script>
 {% endblock content %}
