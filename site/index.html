@@ -667,9 +667,14 @@
 <script src="/mirrors.js?geo=1"></script>
 <script src="{{ get_asset('/js/fill_dl.js') }}"></script>
 <script>
-document.addEventListener('DOMContentLoaded', function() {
+function init_dl() {
   update_dl_elements(".{{ download_selector }}", "{{ versions.download_prefix }}");
-});
+}
+if (document.readyState != 'loading'){
+    init_dl();
+} else {
+    document.addEventListener('DOMContentLoaded', init_dl);
+}
 </script>
 
 {% endblock content %}
