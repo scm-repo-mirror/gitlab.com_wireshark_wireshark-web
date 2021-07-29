@@ -7,9 +7,9 @@ BINDIR=$( dirname "$0" )
 SITEDIR="$BINDIR/../site"
 WSDEVDIR=~/Development/wireshark
 
-if [ -d "$WSDEVDIR/cmbuild" ] ;then
+if [ -d "$WSDEVDIR/build" ] ;then
     pushd .
-    cd "$WSDEVDIR/cmbuild"
+    cd "$WSDEVDIR/build"
     ninja faq_html
     popd
     xmllint \
