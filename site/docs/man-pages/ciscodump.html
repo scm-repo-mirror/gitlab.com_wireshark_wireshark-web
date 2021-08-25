@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>ciscodump - The Wireshark Network Analyzer 3.4.7</title>
+<title>ciscodump - The Wireshark Network Analyzer 3.4.8</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -124,9 +124,9 @@
 
 <p>Examples:</p>
 
-<pre><code>    permit ip host MYHOST any, permit ip any host MYHOST (capture the traffic for MYHOST)
+<pre><code>permit ip host MYHOST any, permit ip any host MYHOST (capture the traffic for MYHOST)
 
-    deny ip host MYHOST any, deny ip any host MYHOST, permit ip any any (capture all the traffic except MYHOST)</code></pre>
+deny ip host MYHOST any, deny ip any host MYHOST, permit ip any any (capture all the traffic except MYHOST)</code></pre>
 
 </dd>
 <dt id="sshkey-SSH-private-key-path">--sshkey=&lt;SSH private key path&gt;</dt>
@@ -153,60 +153,60 @@
 
 <p>To see program arguments:</p>
 
-<pre><code>    ciscodump --help</code></pre>
+<pre><code>ciscodump --help</code></pre>
 
 <p>To see program version:</p>
 
-<pre><code>    ciscodump --version</code></pre>
+<pre><code>ciscodump --version</code></pre>
 
 <p>To see interfaces:</p>
 
-<pre><code>    ciscodump --extcap-interfaces</code></pre>
+<pre><code>ciscodump --extcap-interfaces</code></pre>
 
 <p>Only one interface (cisco) is supported.</p>
 
-<pre><code>  Output:
-    interface {value=cisco}{display=SSH remote capture}</code></pre>
+<pre><code>Output:
+  interface {value=cisco}{display=SSH remote capture}</code></pre>
 
 <p>To see interface DLTs:</p>
 
-<pre><code>    ciscodump --extcap-interface=cisco --extcap-dlts
+<pre><code>  ciscodump --extcap-interface=cisco --extcap-dlts
 
-  Output:
-    dlt {number=147}{name=cisco}{display=Remote capture dependent DLT}</code></pre>
+Output:
+  dlt {number=147}{name=cisco}{display=Remote capture dependent DLT}</code></pre>
 
 <p>To see interface configuration options:</p>
 
-<pre><code>    ciscodump --extcap-interface=cisco --extcap-config
+<pre><code>  ciscodump --extcap-interface=cisco --extcap-config
 
-  Output:
-    ciscodump --extcap-interface=cisco --extcap-config
-    arg {number=0}{call=--remote-host}{display=Remote SSH server address}
-        {type=string}{tooltip=The remote SSH host. It can be both an IP address or a hostname}
-        {required=true}
-    arg {number=1}{call=--remote-port}{display=Remote SSH server port}{type=unsigned}
-        {default=22}{tooltip=The remote SSH host port (1-65535)}{range=1,65535}
-    arg {number=2}{call=--remote-username}{display=Remote SSH server username}{type=string}
-        {default=&lt;current user&gt;}{tooltip=The remote SSH username. If not provided, the current
-        user will be used}
-    arg {number=3}{call=--remote-password}{display=Remote SSH server password}{type=string}
-        {tooltip=The SSH password, used when other methods (SSH agent or key files) are unavailable.}
-    arg {number=4}{call=--sshkey}{display=Path to SSH private key}{type=fileselect}
-        {tooltip=The path on the local filesystem of the private ssh key}
-    arg {number=5}{call--sshkey-passphrase}{display=SSH key passphrase}
-        {type=string}{tooltip=Passphrase to unlock the SSH private key}
-    arg {number=6}{call=--remote-interface}{display=Remote interface}{type=string}
-        {required=true}{tooltip=The remote network interface used for capture}
-    arg {number=7}{call=--remote-filter}{display=Remote capture filter}{type=string}
-        {default=(null)}{tooltip=The remote capture filter}
-    arg {number=8}{call=--remote-count}{display=Packets to capture}{type=unsigned}{required=true}
-        {tooltip=The number of remote packets to capture.}</code></pre>
+Output:
+  ciscodump --extcap-interface=cisco --extcap-config
+  arg {number=0}{call=--remote-host}{display=Remote SSH server address}
+      {type=string}{tooltip=The remote SSH host. It can be both an IP address or a hostname}
+      {required=true}
+  arg {number=1}{call=--remote-port}{display=Remote SSH server port}{type=unsigned}
+      {default=22}{tooltip=The remote SSH host port (1-65535)}{range=1,65535}
+  arg {number=2}{call=--remote-username}{display=Remote SSH server username}{type=string}
+      {default=&lt;current user&gt;}{tooltip=The remote SSH username. If not provided, the current
+      user will be used}
+  arg {number=3}{call=--remote-password}{display=Remote SSH server password}{type=string}
+      {tooltip=The SSH password, used when other methods (SSH agent or key files) are unavailable.}
+  arg {number=4}{call=--sshkey}{display=Path to SSH private key}{type=fileselect}
+      {tooltip=The path on the local filesystem of the private ssh key}
+  arg {number=5}{call--sshkey-passphrase}{display=SSH key passphrase}
+      {type=string}{tooltip=Passphrase to unlock the SSH private key}
+  arg {number=6}{call=--remote-interface}{display=Remote interface}{type=string}
+      {required=true}{tooltip=The remote network interface used for capture}
+  arg {number=7}{call=--remote-filter}{display=Remote capture filter}{type=string}
+      {default=(null)}{tooltip=The remote capture filter}
+  arg {number=8}{call=--remote-count}{display=Packets to capture}{type=unsigned}{required=true}
+      {tooltip=The number of remote packets to capture.}</code></pre>
 
 <p>To capture:</p>
 
-<pre><code>    ciscodump --extcap-interface cisco --fifo=/tmp/cisco.pcap --capture --remote-host 192.168.1.10
-        --remote-username user --remote-interface gigabit0/0
-        --remote-filter &quot;permit ip host 192.168.1.1 any, permit ip any host 192.168.1.1&quot;</code></pre>
+<pre><code>ciscodump --extcap-interface cisco --fifo=/tmp/cisco.pcap --capture --remote-host 192.168.1.10
+    --remote-username user --remote-interface gigabit0/0
+    --remote-filter &quot;permit ip host 192.168.1.1 any, permit ip any host 192.168.1.1&quot;</code></pre>
 
 <p>NOTE: Packet count is mandatory, hence the capture will start after this number.</p>
 
@@ -228,9 +228,9 @@
 
 <h1 id="AUTHORS">AUTHORS</h1>
 
-<pre><code>  Original Author
-  -------- ------
-  Dario Lombardo             &lt;lomato[AT]gmail.com&gt;</code></pre>
+<pre><code>Original Author
+-------- ------
+Dario Lombardo             &lt;lomato[AT]gmail.com&gt;</code></pre>
 
 
 </body>

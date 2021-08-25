@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>rawshark - The Wireshark Network Analyzer 3.4.7</title>
+<title>rawshark - The Wireshark Network Analyzer 3.4.8</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -29,22 +29,22 @@
 
 <p><b>Rawshark</b> expects input records with the following format by default. This matches the format of the packet header and packet data in a pcap-formatted file on disk.</p>
 
-<pre><code>    struct rawshark_rec_s {
-        uint32_t ts_sec;      /* Time stamp (seconds) */
-        uint32_t ts_usec;     /* Time stamp (microseconds) */
-        uint32_t caplen;      /* Length of the packet buffer */
-        uint32_t len;         /* &quot;On the wire&quot; length of the packet */
-        uint8_t data[caplen]; /* Packet data */
-    };</code></pre>
+<pre><code>struct rawshark_rec_s {
+    uint32_t ts_sec;      /* Time stamp (seconds) */
+    uint32_t ts_usec;     /* Time stamp (microseconds) */
+    uint32_t caplen;      /* Length of the packet buffer */
+    uint32_t len;         /* &quot;On the wire&quot; length of the packet */
+    uint8_t data[caplen]; /* Packet data */
+};</code></pre>
 
 <p>If <b>-p</b> is supplied <b>rawshark</b> expects the following format. This matches the <i>struct pcap_pkthdr</i> structure and packet data used in libpcap, Npcap, or WinPcap. This structure&#39;s format is platform-dependent; the size of the <i>tv_sec</i> field in the <i>struct timeval</i> structure could be 32 bits or 64 bits. For <b>rawshark</b> to work, the layout of the structure in the input must match the layout of the structure in <b>rawshark</b>. Note that this format will probably be the same as the previous format if <b>rawshark</b> is a 32-bit program, but will not necessarily be the same if <b>rawshark</b> is a 64-bit program.</p>
 
-<pre><code>    struct rawshark_rec_s {
-        struct timeval ts;    /* Time stamp */
-        uint32_t caplen;      /* Length of the packet buffer */
-        uint32_t len;         /* &quot;On the wire&quot; length of the packet */
-        uint8_t data[caplen]; /* Packet data */
-    };</code></pre>
+<pre><code>struct rawshark_rec_s {
+    struct timeval ts;    /* Time stamp */
+    uint32_t caplen;      /* Length of the packet buffer */
+    uint32_t len;         /* &quot;On the wire&quot; length of the packet */
+    uint8_t data[caplen]; /* Packet data */
+};</code></pre>
 
 <p>In either case, the endianness (byte ordering) of each integer must match the system on which <b>rawshark</b> is running.</p>
 
@@ -52,19 +52,19 @@
 
 <p>If one or more fields are specified via the <b>-F</b> flag, <b>Rawshark</b> prints the number, field type, and display format for each field on the first line as &quot;packet number&quot; 0. For each record, the packet number, matching fields, and a &quot;1&quot; or &quot;0&quot; are printed to indicate if the field matched any supplied display filter. A &quot;-&quot; is used to signal the end of a field description and at the end of each packet line. For example, the flags <b>-F ip.src -F dns.qry.type</b> might generate the following output:</p>
 
-<pre><code>    0 FT_IPv4 BASE_NONE - 1 FT_UINT16 BASE_HEX -
-    1 1=&quot;1&quot; 0=&quot;192.168.77.10&quot; 1 -
-    2 1=&quot;1&quot; 0=&quot;192.168.77.250&quot; 1 -
-    3 0=&quot;192.168.77.10&quot; 1 -
-    4 0=&quot;74.125.19.104&quot; 1 -</code></pre>
+<pre><code>0 FT_IPv4 BASE_NONE - 1 FT_UINT16 BASE_HEX -
+1 1=&quot;1&quot; 0=&quot;192.168.77.10&quot; 1 -
+2 1=&quot;1&quot; 0=&quot;192.168.77.250&quot; 1 -
+3 0=&quot;192.168.77.10&quot; 1 -
+4 0=&quot;74.125.19.104&quot; 1 -</code></pre>
 
 <p>Note that packets 1 and 2 are DNS queries, and 3 and 4 are not. Adding <b>-R &quot;not dns&quot;</b> still prints each line, but there&#39;s an indication that packets 1 and 2 didn&#39;t pass the filter:</p>
 
-<pre><code>    0 FT_IPv4 BASE_NONE - 1 FT_UINT16 BASE_HEX -
-    1 1=&quot;1&quot; 0=&quot;192.168.77.10&quot; 0 -
-    2 1=&quot;1&quot; 0=&quot;192.168.77.250&quot; 0 -
-    3 0=&quot;192.168.77.10&quot; 1 -
-    4 0=&quot;74.125.19.104&quot; 1 -</code></pre>
+<pre><code>0 FT_IPv4 BASE_NONE - 1 FT_UINT16 BASE_HEX -
+1 1=&quot;1&quot; 0=&quot;192.168.77.10&quot; 0 -
+2 1=&quot;1&quot; 0=&quot;192.168.77.250&quot; 0 -
+3 0=&quot;192.168.77.10&quot; 1 -
+4 0=&quot;74.125.19.104&quot; 1 -</code></pre>
 
 <p>Also note that the output may be in any order, and that multiple matching fields might be displayed.</p>
 
@@ -235,9 +235,9 @@
 
 <p>The preferences settings are in the form <i>prefname</i><b>:</b><i>value</i>, one per line, where <i>prefname</i> is the name of the preference and <i>value</i> is the value to which it should be set; white space is allowed between <b>:</b> and <i>value</i>. A preference setting can be continued on subsequent lines by indenting the continuation lines with white space. A <b>#</b> character starts a comment that runs to the end of the line:</p>
 
-<pre><code>  # Capture in promiscuous mode?
-  # TRUE or FALSE (case-insensitive).
-  capture.prom_mode: TRUE</code></pre>
+<pre><code># Capture in promiscuous mode?
+# TRUE or FALSE (case-insensitive).
+capture.prom_mode: TRUE</code></pre>
 
 <p>The global preferences file is looked for in the <i>wireshark</i> directory under the <i>share</i> subdirectory of the main installation directory (for example, <i>/usr/local/share/wireshark/preferences</i>) on UNIX-compatible systems, and in the main installation directory (for example, <i>C:\Program Files\Wireshark\preferences</i>) on Windows systems.</p>
 
@@ -249,8 +249,8 @@
 
 <p>The <i>disabled_protos</i> files contain system-wide and personal lists of protocols that have been disabled, so that their dissectors are never called. The files contain protocol names, one per line, where the protocol name is the same name that would be used in a display filter for the protocol:</p>
 
-<pre><code>  http
-  tcp     # a comment</code></pre>
+<pre><code>http
+tcp     # a comment</code></pre>
 
 <p>The global <i>disabled_protos</i> file uses the same directory as the global preferences file.</p>
 
@@ -286,9 +286,9 @@
 
 <p>Each line contains one hardware address and name, separated by whitespace. The digits of the hardware address are separated by colons (:), dashes (-) or periods (.). The same separator character must be used consistently in an address. The following three lines are valid lines of an <i>ethers</i> file:</p>
 
-<pre><code>  ff:ff:ff:ff:ff:ff          Broadcast
-  c0-00-ff-ff-ff-ff          TR_broadcast
-  00.00.00.00.00.00          Zero_broadcast</code></pre>
+<pre><code>ff:ff:ff:ff:ff:ff          Broadcast
+c0-00-ff-ff-ff-ff          TR_broadcast
+00.00.00.00.00.00          Zero_broadcast</code></pre>
 
 <p>The global <i>ethers</i> file is looked for in the <i>/etc</i> directory on UNIX-compatible systems, and in the main installation directory (for example, <i>C:\Program Files\Wireshark</i>) on Windows systems.</p>
 
@@ -302,11 +302,11 @@
 
 <p>The <i>manuf</i> file is used to match the 3-byte vendor portion of a 6-byte hardware address with the manufacturer&#39;s name; it can also contain well-known MAC addresses and address ranges specified with a netmask. The format of the file is the same as the <i>ethers</i> files, except that entries of the form:</p>
 
-<pre><code>  00:00:0C      Cisco</code></pre>
+<pre><code>00:00:0C      Cisco</code></pre>
 
 <p>can be provided, with the 3-byte OUI and the name for a vendor, and entries such as:</p>
 
-<pre><code>  00-00-0C-07-AC/40     All-HSRP-routers</code></pre>
+<pre><code>00-00-0C-07-AC/40     All-HSRP-routers</code></pre>
 
 <p>can be specified, with a MAC address and a mask indicating how many bits of the address must match. The above entry, for example, has 40 significant bits, or 5 bytes, and would match addresses from 00-00-0C-07-AC-00 through 00-00-0C-07-AC-FF. The mask need not be a multiple of 8.</p>
 
@@ -332,10 +332,10 @@
 
 <p>The format is the same as the <i>ethers</i> file, except that each address is four bytes instead of six. Additionally, the address can be represented as a single hexadecimal number, as is more common in the IPX world, rather than four hex octets. For example, these four lines are valid lines of an <i>ipxnets</i> file:</p>
 
-<pre><code>  C0.A8.2C.00              HR
-  c0-a8-1c-00              CEO
-  00:00:BE:EF              IT_Server1
-  110f                     FileServer3</code></pre>
+<pre><code>C0.A8.2C.00              HR
+c0-a8-1c-00              CEO
+00:00:BE:EF              IT_Server1
+110f                     FileServer3</code></pre>
 
 <p>The global <i>ipxnets</i> file is looked for in the <i>/etc</i> directory on UNIX-compatible systems, and in the main installation directory (for example, <i>C:\Program Files\Wireshark</i>) on Windows systems.</p>
 

@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>capinfos - The Wireshark Network Analyzer 3.4.7</title>
+<title>capinfos - The Wireshark Network Analyzer 3.4.8</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -267,43 +267,43 @@
 
 <p>To see a description of the capinfos options use:</p>
 
-<pre><code>    capinfos -h</code></pre>
+<pre><code>capinfos -h</code></pre>
 
 <p>To generate a long form report for the capture file mycapture.pcap use:</p>
 
-<pre><code>    capinfos mycapture.pcap</code></pre>
+<pre><code>capinfos mycapture.pcap</code></pre>
 
 <p>To generate a TAB delimited table form report for the capture file mycapture.pcap use:</p>
 
-<pre><code>    capinfos -T mycapture.pcap</code></pre>
+<pre><code>capinfos -T mycapture.pcap</code></pre>
 
 <p>To generate a CSV style table form report for the capture file mycapture.pcap use:</p>
 
-<pre><code>    capinfos -T -m -Q mycapture.pcap</code></pre>
+<pre><code>capinfos -T -m -Q mycapture.pcap</code></pre>
 
 <p>or</p>
 
-<pre><code>    capinfos -TmQ mycapture.pcap</code></pre>
+<pre><code>capinfos -TmQ mycapture.pcap</code></pre>
 
 <p>To generate a TAB delimited table style report with just the filenames, capture type, capture encapsulation type and packet count for all the pcap files in the current directory use:</p>
 
-<pre><code>    capinfos -T -t -E -c *.pcap</code></pre>
+<pre><code>capinfos -T -t -E -c *.pcap</code></pre>
 
 <p>or</p>
 
-<pre><code>    capinfos -TtEs *.pcap</code></pre>
+<pre><code>capinfos -TtEs *.pcap</code></pre>
 
 <p>Note: The ability to use of filename globbing characters are a feature of *nix style command shells.</p>
 
 <p>To generate a CSV delimited table style report of all infos for all pcap files in the current directory and write it to a text file called mycaptures.csv use:</p>
 
-<pre><code>    capinfos -TmQ *.pcap &gt;mycaptures.csv</code></pre>
+<pre><code>capinfos -TmQ *.pcap &gt;mycaptures.csv</code></pre>
 
 <p>The resulting mycaptures.csv file can be easily imported into spreadsheet applications.</p>
 
 <h1 id="SEE-ALSO">SEE ALSO</h1>
 
-<p>pcap(3), wireshark(1), mergecap(1), editcap(1), tshark(1), dumpcap(1), pcap-filter(7) or tcpdump(8)</p>
+<p>pcap(3), wireshark(1), mergecap(1), editcap(1), tshark(1), dumpcap(1), captype(1), pcap-filter(7) or tcpdump(8)</p>
 
 <h1 id="NOTES">NOTES</h1>
 
@@ -313,15 +313,15 @@
 
 <h1 id="AUTHORS">AUTHORS</h1>
 
-<pre><code>  Original Author
-  -------- ------
-  Ian Schorr           &lt;ian[AT]ianschorr.com&gt;
+<pre><code>Original Author
+-------- ------
+Ian Schorr           &lt;ian[AT]ianschorr.com&gt;
 
 
-  Contributors
-  ------------
-  Gerald Combs         &lt;gerald[AT]wireshark.org&gt;
-  Jim Young            &lt;jyoung[AT]gsu.edu&gt;</code></pre>
+Contributors
+------------
+Gerald Combs         &lt;gerald[AT]wireshark.org&gt;
+Jim Young            &lt;jyoung[AT]gsu.edu&gt;</code></pre>
 
 
 </body>

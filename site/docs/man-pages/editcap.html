@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>editcap - The Wireshark Network Analyzer 3.4.7</title>
+<title>editcap - The Wireshark Network Analyzer 3.4.8</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -64,7 +64,11 @@
 <dt id="c-packets-per-file">-c &lt;packets per file&gt;</dt>
 <dd>
 
-<p>Splits the packet output to different files based on uniform packet counts with a maximum of &lt;packets per file&gt; each. Each output file will be created with a suffix -nnnnn, starting with 00000. If the specified number of packets is written to the output file, the next output file is opened. The default is to use a single output file.</p>
+<p>Splits the packet output to different files based on uniform packet counts with a maximum of &lt;packets per file&gt; each.</p>
+
+<p>Each output file will be created with an infix _nnnnn[_YYYYmmddHHMMSS] inserted before the file extension (which may be null) of <i>outfile</i>. The infix consists of the ordinal number of the output file, starting with 00000, followed by the timestamp of its first packet. The timestamp is omitted if the input file does not contain timestamp information.</p>
+
+<p>After the specified number of packets is written to the output file, the next output file is opened. The default is to use a single output file. This option conflicts with <b>-i</b>.</p>
 
 </dd>
 <dt id="C-offset:-choplen">-C [offset:]&lt;choplen&gt;</dt>
@@ -120,7 +124,11 @@
 <dt id="i-seconds-per-file">-i &lt;seconds per file&gt;</dt>
 <dd>
 
-<p>Splits the packet output to different files based on uniform time intervals using a maximum interval of &lt;seconds per file&gt; each. Floating point values (e.g. 0.5) are allowed. Each output file will be created with a suffix -nnnnn, starting with 00000. If packets for the specified time interval are written to the output file, the next output file is opened. The default is to use a single output file.</p>
+<p>Splits the packet output to different files based on uniform time intervals using a maximum interval of &lt;seconds per file&gt; each. Floating point values (e.g. 0.5) are allowed.</p>
+
+<p>Each output file will be created with an infix _nnnnn[_YYYYmmddHHMMSS] inserted before the file extension (which may be null) of <i>outfile</i>. The infix consists of the ordinal number of the output file, starting with 00000, followed by the timestamp of its first packet. The timestamp is omitted if the input file does not contain timestamp information.</p>
+
+<p>After packets for the specified time interval are written to the output file, the next output file is opened. The default is to use a single output file. This option conflicts with <b>-c</b>.</p>
 
 </dd>
 <dt id="I-bytes-to-ignore">-I &lt;bytes to ignore&gt;</dt>
@@ -265,96 +273,96 @@
 
 <p>To see more detailed description of the options use:</p>
 
-<pre><code>    editcap -h</code></pre>
+<pre><code>editcap -h</code></pre>
 
 <p>To shrink the capture file by truncating the packets at 64 bytes and writing it as Sun snoop file use:</p>
 
-<pre><code>    editcap -s 64 -F snoop capture.pcapng shortcapture.snoop</code></pre>
+<pre><code>editcap -s 64 -F snoop capture.pcapng shortcapture.snoop</code></pre>
 
 <p>To delete packet 1000 from the capture file use:</p>
 
-<pre><code>    editcap capture.pcapng sans1000.pcapng 1000</code></pre>
+<pre><code>editcap capture.pcapng sans1000.pcapng 1000</code></pre>
 
 <p>To limit a capture file to packets from number 200 to 750 (inclusive) use:</p>
 
-<pre><code>    editcap -r capture.pcapng small.pcapng 200-750</code></pre>
+<pre><code>editcap -r capture.pcapng small.pcapng 200-750</code></pre>
 
 <p>To get all packets from number 1-500 (inclusive) use:</p>
 
-<pre><code>    editcap -r capture.pcapng first500.pcapng 1-500</code></pre>
+<pre><code>editcap -r capture.pcapng first500.pcapng 1-500</code></pre>
 
 <p>or</p>
 
-<pre><code>    editcap capture.pcapng first500.pcapng 501-9999999</code></pre>
+<pre><code>editcap capture.pcapng first500.pcapng 501-9999999</code></pre>
 
 <p>To exclude packets 1, 5, 10 to 20 and 30 to 40 from the new file use:</p>
 
-<pre><code>    editcap capture.pcapng exclude.pcapng 1 5 10-20 30-40</code></pre>
+<pre><code>editcap capture.pcapng exclude.pcapng 1 5 10-20 30-40</code></pre>
 
 <p>To select just packets 1, 5, 10 to 20 and 30 to 40 for the new file use:</p>
 
-<pre><code>    editcap -r capture.pcapng select.pcapng 1 5 10-20 30-40</code></pre>
+<pre><code>editcap -r capture.pcapng select.pcapng 1 5 10-20 30-40</code></pre>
 
 <p>To remove duplicate packets seen within the prior four frames use:</p>
 
-<pre><code>    editcap -d capture.pcapng dedup.pcapng</code></pre>
+<pre><code>editcap -d capture.pcapng dedup.pcapng</code></pre>
 
 <p>To remove duplicate packets seen within the prior four frames while skipping radiotap headers use:</p>
 
-<pre><code>    editcap -d --skip-radiotap-header capture.pcapng dedup.pcapng</code></pre>
+<pre><code>editcap -d --skip-radiotap-header capture.pcapng dedup.pcapng</code></pre>
 
 <p>To remove duplicate packets seen within the prior 100 frames use:</p>
 
-<pre><code>    editcap -D 101 capture.pcapng dedup.pcapng</code></pre>
+<pre><code>editcap -D 101 capture.pcapng dedup.pcapng</code></pre>
 
 <p>To remove duplicate packets seen <i>equal to or less than</i> 1/10th of a second:</p>
 
-<pre><code>    editcap -w 0.1 capture.pcapng dedup.pcapng</code></pre>
+<pre><code>editcap -w 0.1 capture.pcapng dedup.pcapng</code></pre>
 
 <p>To display the MD5 hash for all of the packets (and NOT generate any real output file):</p>
 
-<pre><code>    editcap -v -D 0 capture.pcapng /dev/null</code></pre>
+<pre><code>editcap -v -D 0 capture.pcapng /dev/null</code></pre>
 
 <p>or on Windows systems</p>
 
-<pre><code>    editcap -v -D 0 capture.pcapng NUL</code></pre>
+<pre><code>editcap -v -D 0 capture.pcapng NUL</code></pre>
 
 <p>To advance the timestamps of each packet forward by 3.0827 seconds:</p>
 
-<pre><code>    editcap -t 3.0827 capture.pcapng adjusted.pcapng</code></pre>
+<pre><code>editcap -t 3.0827 capture.pcapng adjusted.pcapng</code></pre>
 
 <p>To ensure all timestamps are in strict chronological order:</p>
 
-<pre><code>    editcap -S 0 capture.pcapng adjusted.pcapng</code></pre>
+<pre><code>editcap -S 0 capture.pcapng adjusted.pcapng</code></pre>
 
 <p>To introduce 5% random errors in a capture file use:</p>
 
-<pre><code>    editcap -E 0.05 capture.pcapng capture_error.pcapng</code></pre>
+<pre><code>editcap -E 0.05 capture.pcapng capture_error.pcapng</code></pre>
 
 <p>To remove vlan tags from all packets within an Ethernet-encapsulated capture file, use:</p>
 
-<pre><code>    editcap -L -C 12:4 capture_vlan.pcapng capture_no_vlan.pcapng</code></pre>
+<pre><code>editcap -L -C 12:4 capture_vlan.pcapng capture_no_vlan.pcapng</code></pre>
 
 <p>To chop both the 10 byte and 20 byte regions from the following 75 byte packet in a single pass, use any of the 8 possible methods provided below:</p>
 
-<pre><code>    &lt;--------------------------- 75 ----------------------------&gt;
+<pre><code>&lt;--------------------------- 75 ----------------------------&gt;
 
-    +---+-------+-----------+---------------+-------------------+
-    | 5 |   10  |     15    |       20      |         25        |
-    +---+-------+-----------+---------------+-------------------+
++---+-------+-----------+---------------+-------------------+
+| 5 |   10  |     15    |       20      |         25        |
++---+-------+-----------+---------------+-------------------+
 
-    1) editcap -C 5:10 -C -25:-20 capture.pcapng chopped.pcapng
-    2) editcap -C 5:10 -C 50:-20 capture.pcapng chopped.pcapng
-    3) editcap -C -70:10 -C -25:-20 capture.pcapng chopped.pcapng
-    4) editcap -C -70:10 -C 50:-20 capture.pcapng chopped.pcapng
-    5) editcap -C 30:20 -C -60:-10 capture.pcapng chopped.pcapng
-    6) editcap -C 30:20 -C 15:-10 capture.pcapng chopped.pcapng
-    7) editcap -C -45:20 -C -60:-10 capture.pcapng chopped.pcapng
-    8) editcap -C -45:20 -C 15:-10 capture.pcapng chopped.pcapng</code></pre>
+1) editcap -C 5:10 -C -25:-20 capture.pcapng chopped.pcapng
+2) editcap -C 5:10 -C 50:-20 capture.pcapng chopped.pcapng
+3) editcap -C -70:10 -C -25:-20 capture.pcapng chopped.pcapng
+4) editcap -C -70:10 -C 50:-20 capture.pcapng chopped.pcapng
+5) editcap -C 30:20 -C -60:-10 capture.pcapng chopped.pcapng
+6) editcap -C 30:20 -C 15:-10 capture.pcapng chopped.pcapng
+7) editcap -C -45:20 -C -60:-10 capture.pcapng chopped.pcapng
+8) editcap -C -45:20 -C 15:-10 capture.pcapng chopped.pcapng</code></pre>
 
 <p>To add comment strings to the first 2 input frames, use:</p>
 
-<pre><code>    editcap -a &quot;1:1st frame&quot; -a 2:Second capture.pcapng capture-comments.pcapng</code></pre>
+<pre><code>editcap -a &quot;1:1st frame&quot; -a 2:Second capture.pcapng capture-comments.pcapng</code></pre>
 
 <h1 id="SEE-ALSO">SEE ALSO</h1>
 
@@ -368,15 +376,15 @@
 
 <h1 id="AUTHORS">AUTHORS</h1>
 
-<pre><code>  Original Author
-  -------- ------
-  Richard Sharpe           &lt;sharpe[AT]ns.aus.com&gt;
+<pre><code>Original Author
+-------- ------
+Richard Sharpe           &lt;sharpe[AT]ns.aus.com&gt;
 
 
-  Contributors
-  ------------
-  Guy Harris               &lt;guy[AT]alum.mit.edu&gt;
-  Ulf Lamping              &lt;ulf.lamping[AT]web.de&gt;</code></pre>
+Contributors
+------------
+Guy Harris               &lt;guy[AT]alum.mit.edu&gt;
+Ulf Lamping              &lt;ulf.lamping[AT]web.de&gt;</code></pre>
 
 
 </body>

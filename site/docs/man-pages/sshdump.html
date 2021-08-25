@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>sshdump - The Wireshark Network Analyzer 3.4.7</title>
+<title>sshdump - The Wireshark Network Analyzer 3.4.8</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -33,23 +33,23 @@
 
 <p>The feature is functionally equivalent to run commands like</p>
 
-<pre><code>    $ ssh remoteuser@remotehost -p 22222 &#39;tcpdump -U -i IFACE -w -&#39; &gt; FILE &amp;
-    $ wireshark FILE
+<pre><code>$ ssh remoteuser@remotehost -p 22222 &#39;tcpdump -U -i IFACE -w -&#39; &gt; FILE &amp;
+$ wireshark FILE
 
-    $ ssh remoteuser@remotehost &#39;/sbin/dumpcap -i IFACE -P -w - -f &quot;not port 22&quot;&#39; &gt; FILE &amp;
-    $ wireshark FILE
+$ ssh remoteuser@remotehost &#39;/sbin/dumpcap -i IFACE -P -w - -f &quot;not port 22&quot;&#39; &gt; FILE &amp;
+$ wireshark FILE
 
-    $ ssh somehost dumpcap -P -w - -f udp | tshark -i -</code></pre>
+$ ssh somehost dumpcap -P -w - -f udp | tshark -i -</code></pre>
 
 <p>Typically sshdump is not invoked directly. Instead it can be configured through the Wireshark graphical user interface or its command line. The following will start Wireshark and start capturing from host <b>remotehost</b>:</p>
 
-<pre><code>    $ wireshark &#39;-oextcap.sshdump.remotehost:&quot;remotehost&quot;&#39; -i sshdump -k</code></pre>
+<pre><code>$ wireshark &#39;-oextcap.sshdump.remotehost:&quot;remotehost&quot;&#39; -i sshdump -k</code></pre>
 
 <p>To explicitly control the remote capture command:</p>
 
-<pre><code>    $ wireshark &#39;-oextcap.sshdump.remotehost:&quot;remotehost&quot;&#39; \
-                &#39;-oextcap.sshdump.remotecapturecommand:&quot;tcpdump -i eth0 -Uw- not port 22&quot;&#39; \
-                -i sshdump -k</code></pre>
+<pre><code>$ wireshark &#39;-oextcap.sshdump.remotehost:&quot;remotehost&quot;&#39; \
+            &#39;-oextcap.sshdump.remotecapturecommand:&quot;tcpdump -i eth0 -Uw- not port 22&quot;&#39; \
+            -i sshdump -k</code></pre>
 
 <p>Supported interfaces:</p>
 
@@ -171,77 +171,77 @@
 
 <p>To see program arguments:</p>
 
-<pre><code>    sshdump --help</code></pre>
+<pre><code>sshdump --help</code></pre>
 
 <p>To see program version:</p>
 
-<pre><code>    sshdump --version</code></pre>
+<pre><code>sshdump --version</code></pre>
 
 <p>To see interfaces:</p>
 
-<pre><code>    sshdump --extcap-interfaces</code></pre>
+<pre><code>sshdump --extcap-interfaces</code></pre>
 
 <p>Only one interface (sshdump) is supported.</p>
 
-<pre><code>  Output:
-    interface {value=sshdump}{display=SSH remote capture}</code></pre>
+<pre><code>Output:
+  interface {value=sshdump}{display=SSH remote capture}</code></pre>
 
 <p>To see interface DLTs:</p>
 
-<pre><code>    sshdump --extcap-interface=sshdump --extcap-dlts
+<pre><code>  sshdump --extcap-interface=sshdump --extcap-dlts
 
-  Output:
-    dlt {number=147}{name=sshdump}{display=Remote capture dependent DLT}</code></pre>
+Output:
+  dlt {number=147}{name=sshdump}{display=Remote capture dependent DLT}</code></pre>
 
 <p>To see interface configuration options:</p>
 
-<pre><code>    sshdump --extcap-interface=sshdump --extcap-config
+<pre><code>  sshdump --extcap-interface=sshdump --extcap-config
 
-  Output:
+Output:
 
-    arg {number=0}{call=--remote-host}{display=Remote SSH server address}{type=string}
-        {tooltip=The remote SSH host. It can be both an IP address or a hostname}{required=true}{group=Server}
-    arg {number=1}{call=--remote-port}{display=Remote SSH server port}{type=unsigned}
-        {tooltip=The remote SSH host port (1-65535)}{range=1,65535}{group=Server}
-    arg {number=2}{call=--remote-username}{display=Remote SSH server username}{type=string}
-        {tooltip=The remote SSH username. If not provided, the current user will be used}{group=Authentication}
-    arg {number=3}{call=--remote-password}{display=Remote SSH server password}{type=password}
-        {tooltip=The SSH password, used when other methods (SSH agent or key files) are unavailable.}{group=Authentication}
-    arg {number=4}{call=--sshkey}{display=Path to SSH private key}{type=fileselect}
-        {tooltip=The path on the local filesystem of the private ssh key}{group=Authentication}
-    arg {number=5}{call=--sshkey-passphrase}{display=SSH key passphrase}{type=password}
-        {tooltip=Passphrase to unlock the SSH private key}{group=Authentication}
-    arg {number=6}{call=--proxycommand}{display=ProxyCommand}{type=string}
-        {tooltip=The command to use as proxy for the SSH connection}{group=Authentication}
-    arg {number=7}{call=--remote-interface}{display=Remote interface}{type=string}
-        {tooltip=The remote network interface used for capture}{group=Capture}
-    arg {number=8}{call=--remote-capture-command}{display=Remote capture command}{type=string}
-        {tooltip=The remote command used to capture}{group=Capture}
-    arg {number=9}{call=--remote-sudo}{display=Use sudo on the remote machine}{type=boolean}
-        {tooltip=Prepend the capture command with sudo on the remote machine}{group=Capture}
-    arg {number=10}{call=--remote-noprom}{display=No promiscuous mode}{type=boolflag}
-        {tooltip=Don&#39;t use promiscuous mode on the remote machine}{group=Capture}
-    arg {number=11}{call=--remote-filter}{display=Remote capture filter}{type=string}
-        {tooltip=The remote capture filter}{default=not ((host myhost) and port 22)}{group=Capture}
-    arg {number=12}{call=--remote-count}{display=Packets to capture}{type=unsigned}{default=0}
-        {tooltip=The number of remote packets to capture. (Default: inf)}{group=Capture}
-    arg {number=13}{call=--debug}{display=Run in debug mode}{type=boolflag}{default=false}
-        {tooltip=Print debug messages}{required=false}{group=Debug}
-    arg {number=14}{call=--debug-file}{display=Use a file for debug}{type=string}
-        {tooltip=Set a file where the debug messages are written}{required=false}{group=Debug}</code></pre>
+  arg {number=0}{call=--remote-host}{display=Remote SSH server address}{type=string}
+      {tooltip=The remote SSH host. It can be both an IP address or a hostname}{required=true}{group=Server}
+  arg {number=1}{call=--remote-port}{display=Remote SSH server port}{type=unsigned}
+      {tooltip=The remote SSH host port (1-65535)}{range=1,65535}{group=Server}
+  arg {number=2}{call=--remote-username}{display=Remote SSH server username}{type=string}
+      {tooltip=The remote SSH username. If not provided, the current user will be used}{group=Authentication}
+  arg {number=3}{call=--remote-password}{display=Remote SSH server password}{type=password}
+      {tooltip=The SSH password, used when other methods (SSH agent or key files) are unavailable.}{group=Authentication}
+  arg {number=4}{call=--sshkey}{display=Path to SSH private key}{type=fileselect}
+      {tooltip=The path on the local filesystem of the private ssh key}{group=Authentication}
+  arg {number=5}{call=--sshkey-passphrase}{display=SSH key passphrase}{type=password}
+      {tooltip=Passphrase to unlock the SSH private key}{group=Authentication}
+  arg {number=6}{call=--proxycommand}{display=ProxyCommand}{type=string}
+      {tooltip=The command to use as proxy for the SSH connection}{group=Authentication}
+  arg {number=7}{call=--remote-interface}{display=Remote interface}{type=string}
+      {tooltip=The remote network interface used for capture}{group=Capture}
+  arg {number=8}{call=--remote-capture-command}{display=Remote capture command}{type=string}
+      {tooltip=The remote command used to capture}{group=Capture}
+  arg {number=9}{call=--remote-sudo}{display=Use sudo on the remote machine}{type=boolean}
+      {tooltip=Prepend the capture command with sudo on the remote machine}{group=Capture}
+  arg {number=10}{call=--remote-noprom}{display=No promiscuous mode}{type=boolflag}
+      {tooltip=Don&#39;t use promiscuous mode on the remote machine}{group=Capture}
+  arg {number=11}{call=--remote-filter}{display=Remote capture filter}{type=string}
+      {tooltip=The remote capture filter}{default=not ((host myhost) and port 22)}{group=Capture}
+  arg {number=12}{call=--remote-count}{display=Packets to capture}{type=unsigned}{default=0}
+      {tooltip=The number of remote packets to capture. (Default: inf)}{group=Capture}
+  arg {number=13}{call=--debug}{display=Run in debug mode}{type=boolflag}{default=false}
+      {tooltip=Print debug messages}{required=false}{group=Debug}
+  arg {number=14}{call=--debug-file}{display=Use a file for debug}{type=string}
+      {tooltip=Set a file where the debug messages are written}{required=false}{group=Debug}</code></pre>
 
 <p>To capture:</p>
 
-<pre><code>    sshdump --extcap-interface=sshdump --fifo=/tmp/ssh.pcap --capture --remote-host 192.168.1.10
-    --remote-username user --remote-filter &quot;not port 22&quot;</code></pre>
+<pre><code>sshdump --extcap-interface=sshdump --fifo=/tmp/ssh.pcap --capture --remote-host 192.168.1.10
+--remote-username user --remote-filter &quot;not port 22&quot;</code></pre>
 
 <p>To use different capture binaries:</p>
 
-<pre><code>    sshdump --extcap-interface=sshdump --fifo=/tmp/ssh.pcap --capture --remote-host 192.168.1.10
-    --remote-capture-command=&#39;dumpcap -i eth0 -P -w -&#39;
+<pre><code>sshdump --extcap-interface=sshdump --fifo=/tmp/ssh.pcap --capture --remote-host 192.168.1.10
+--remote-capture-command=&#39;dumpcap -i eth0 -P -w -&#39;
 
-    sshdump --extcap-interface=sshdump --fifo=/tmp/ssh.pcap --capture --remote-host 192.168.1.10
-    --remote-capture-command=&#39;sudo tcpdump -i eth0 -U -w -&#39;</code></pre>
+sshdump --extcap-interface=sshdump --fifo=/tmp/ssh.pcap --capture --remote-host 192.168.1.10
+--remote-capture-command=&#39;sudo tcpdump -i eth0 -U -w -&#39;</code></pre>
 
 <p>NOTE: To stop capturing CTRL+C/kill/terminate application.</p>
 
@@ -259,9 +259,9 @@
 
 <h1 id="AUTHORS">AUTHORS</h1>
 
-<pre><code>  Original Author
-  -------- ------
-  Dario Lombardo             &lt;lomato[AT]gmail.com&gt;</code></pre>
+<pre><code>Original Author
+-------- ------
+Dario Lombardo             &lt;lomato[AT]gmail.com&gt;</code></pre>
 
 
 </body>
