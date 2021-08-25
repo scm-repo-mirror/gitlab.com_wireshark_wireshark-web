@@ -5,94 +5,94 @@ protocol_fields:
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Event Flag
   field_name: ossp.esmc.event_flag
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Padding
   field_name: ossp.esmc.padding
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: SSM Code
   field_name: ossp.esmc.ql
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Invalid SSM message, unknown QL code
   field_name: ossp.esmc.ql.invalid
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Reserved
   field_name: ossp.esmc.reserved
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Reserved bits must be set to all zero
   field_name: ossp.esmc.reserved_bits_must_be_set_to_all_zero
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Signed integer, 4 bytes
   field_descr: Timestamp (ns)
   field_name: ossp.esmc.timestamp
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Timestamp Valid Flag
   field_name: ossp.esmc.timestamp_valid_flag
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: ESMC TLV
   field_name: ossp.esmc.tlv
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: TLV Length
   field_name: ossp.esmc.tlv_length
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: QL TLV Length must be X
   field_name: ossp.esmc.tlv_length.bad
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Unused
   field_name: ossp.esmc.tlv_ql_unused
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Unused bits of TLV must be all zeroes
   field_name: ossp.esmc.tlv_ql_unused.not_zero
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Reserved
   field_name: ossp.esmc.tlv_ts_reserved
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: TLV Type
   field_name: ossp.esmc.tlv_type
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Let\'s decode as if this is QL TLV
   field_name: ossp.esmc.tlv_type.decoded_as_ql_type
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Let\'s decode as if this is Timestamp TLV
   field_name: ossp.esmc.tlv_type.decoded_as_timestamp
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: TLV Type must be == Timestamp because Timestamp Valid Flag is set
   field_name: ossp.esmc.tlv_type.not_timestamp
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: TLV Type must be QL because QL TLV must be first in the ESMC PDU
   field_name: ossp.esmc.tlv_type.ql_type_not_first
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Version
   field_name: ossp.esmc.version
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Version must claim compliance with Version 1 of this protocol
   field_name: ossp.esmc.version.compliance
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: ITU-T OSSP Subtype
   field_name: ossp.itu.subtype
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 3 bytes
   field_descr: OUI
   field_name: ossp.oui
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 protocol_name: ossp
-protocol_versions: 2.0.0 to 3.4.7
+protocol_versions: 2.0.0 to 3.4.8
