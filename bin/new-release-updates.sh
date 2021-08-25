@@ -16,7 +16,7 @@ if [ -d "$WSDEVDIR/build" ] ;then
         --html \
         --format \
         --xpath '//body/*' \
-        "$WSDEVDIR/cmbuild/docbook/faq.html" \
+        "$WSDEVDIR/build/docbook/faq.html" \
         > "$SITEDIR/_templates/faq_contents.html"
 fi
 
