@@ -33,8 +33,8 @@ def main():
     sig_info = {
         'dmg' : macos64_dmg,
         'generator': os.path.basename(__file__),
-        'stable_macos64_eddsa': '',
-        'stable_macos64_sha256': '',
+        'stable_macosintel64_eddsa': '',
+        'stable_macosintel64_sha256': '',
     }
 
     macos64_url = '{}/osx/{}'.format(dl_pfx, macos64_dmg)
@@ -53,12 +53,12 @@ def main():
                 capture_output=True,
                 encoding='UTF-8'
                 )
-            sig_info['stable_macos64_eddsa'] = su_cmd.stdout.strip()
-            sig_info['stable_macos64_sha256'] = dmg_sha256.hexdigest()
+            sig_info['stable_macosintel64_eddsa'] = su_cmd.stdout.strip()
+            sig_info['stable_macosintel64_sha256'] = dmg_sha256.hexdigest()
             print('''
 %(dmg)s:
-  Signature : %(stable_macos64_eddsa)s
-  SHA256    : %(stable_macos64_sha256)s
+  Signature : %(stable_macosintel64_eddsa)s
+  SHA256    : %(stable_macosintel64_sha256)s
 ''' % sig_info)
 
     content = u'''\
@@ -68,8 +68,8 @@ def main():
     Automatically generated using %(generator)s
 #}
 
-{%% set stable_macos64_eddsa = '%(stable_macos64_eddsa)s' %%}
-{%% set stable_macos64_sha256 = '%(stable_macos64_sha256)s' %%}
+{%% set stable_macosintel64_eddsa = '%(stable_macosintel64_eddsa)s' %%}
+{%% set stable_macosintel64_sha256 = '%(stable_macosintel64_sha256)s' %%}
 ''' % sig_info
 
     with open(os.path.join(version_path, 'signatures.html'), 'w') as sig_info_f:
