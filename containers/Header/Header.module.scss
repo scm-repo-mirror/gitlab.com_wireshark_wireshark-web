@@ -1,0 +1,123 @@
+@use "styles/colors";
+@use "styles/breakpoints" as b;
+
+.header {
+    padding: 2rem;
+    text-align: right;
+    width: 100%;
+    font-family: "Lato";
+
+    .donateButton {
+        border: 0px;
+        border-radius: 10%;
+        padding: 10px 12px;
+        background: colors.$color-primary;
+        color: white;
+        font-size: 1.3rem;
+        margin-left: 1rem;
+
+        @media screen and (max-width: b.$tablet) {
+            display: none;
+        }
+    }
+
+    .headerWrapper > a {
+        flex: 2 1 0%;
+    }
+    
+    .headerWrapper {
+        display: flex;
+        align-items: stretch;
+        margin: 0 auto;
+        box-sizing: content-box;
+
+        .headerHamburger {
+            display: none;
+            cursor: pointer;
+            height: 30px;
+            width: 30px;
+            margin-top: 8px;
+    
+            @media screen and (max-width: b.$tablet) {
+                display: inline-block;
+            }
+        }
+
+        a {
+            color: black;
+            display: inline-flex;
+        }
+        a:hover {
+            color: colors.$color-primary;
+        }
+
+        ul {
+            list-style-type: none;
+            display: flex;
+            margin: 0;
+
+            @media screen and (max-width: b.$tablet) {
+                display: none;
+            }
+        }
+
+        li {
+            display: flex;
+            padding: 1rem;
+            font-size: 1.12rem;
+
+            img {
+                max-width: 10px;
+                margin-left: 3px;
+                margin-top: 3px;
+            }
+        }
+    }
+
+    .responsiveHeader {
+        @media screen and (min-width: b.$tablet) {
+            display: none;
+        }
+
+        ul {
+            position: absolute;
+            right: 0;
+            padding: 4rem;
+            padding-top: 6rem;
+            padding-left: 3rem;
+            height: 100vh;
+            top: 0;
+            background: #0051fe;
+            margin: 0;
+            z-index: 1;
+        }
+
+        li {
+            display: flex;
+            padding: 1rem;
+            font-size: 1.12rem;
+
+            img {
+                max-width: 10px;
+                margin-left: 3px;
+                margin-top: 9px;
+                max-height: 6px;
+            }
+        }
+
+        a {
+            color: white;
+            display: inline-flex;
+        }
+
+        span { 
+            color: white;
+            z-index: 100;
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    }
+}
