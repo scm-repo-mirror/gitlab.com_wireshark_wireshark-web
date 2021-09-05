@@ -6,6 +6,7 @@
     text-align: right;
     width: 100%;
     font-family: "Lato";
+    border-bottom: 1px solid rgb(236, 239, 241);
 
     .donateButton {
         border: 0px;
@@ -43,16 +44,7 @@
             }
         }
 
-        a {
-            color: black;
-            display: inline-flex;
-        }
-        a:hover {
-            color: colors.$color-primary;
-        }
-
         ul {
-            list-style-type: none;
             display: flex;
             margin: 0;
 
@@ -62,10 +54,6 @@
         }
 
         li {
-            display: flex;
-            padding: 1rem;
-            font-size: 1.12rem;
-
             img {
                 max-width: 10px;
                 margin-left: 3px;
@@ -110,6 +98,10 @@
             display: inline-flex;
         }
 
+        a:hover {
+            color: white;
+        }
+
         span { 
             color: white;
             z-index: 100;
@@ -120,4 +112,28 @@
             cursor: pointer;
         }
     }
+
+}
+
+.hoveredMenu {
+    min-height: 150px;
+    position: absolute;
+    background: white;
+    z-index: 2;
+    width: 100%;
+}
+
+.mainNav {
+    a {
+        color: black;
+        text-align: left;
+    }
+    a:hover {
+        color: colors.$color-primary;
+    }
+    li {
+        display: flex;
+        padding: 1rem;
+        font-size: 1.12rem;
+    }   
 }
