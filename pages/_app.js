@@ -1,13 +1,20 @@
+import { createContext } from 'react';
 import "/styles/global.scss"
-import * as Header from "../containers/Header" 
+import Header from "../containers/Header"
+import Footer from "../containers/Footer" 
+
+export const DonationsEnabledContext = createContext();
 
 const MyApp = ({ Component, pageProps }) => {
     return (
         <div className="site-container">
-            <Header.default />
-            <div className="page-content">
-                <Component {...pageProps} />
-            </div>
+            <DonationsEnabledContext.Provider value={true}>
+                <Header />
+                <div className="page-content">
+                    <Component {...pageProps} />
+                </div>
+                <Footer />
+            </DonationsEnabledContext.Provider>
         </div>
     )
 }

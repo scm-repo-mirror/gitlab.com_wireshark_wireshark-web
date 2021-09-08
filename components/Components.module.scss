@@ -12,6 +12,10 @@
         position: relative;
         overflow: hidden;
 
+        @media screen and (max-width: b.$smaller) {
+            padding-bottom: 67%;
+        }
+
         img {
             max-width: 100%;
             border-radius: 3px;
@@ -21,8 +25,12 @@
     .cardContent {
         padding: 1rem;
 
-        h3 {
+        h2 {
             margin: 0;
+
+            @media screen and (max-width: b.$mobile) {
+                font-size: 1rem;
+            }
         }
     }
 }

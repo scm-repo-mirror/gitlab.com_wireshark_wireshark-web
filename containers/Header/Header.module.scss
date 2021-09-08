@@ -22,6 +22,11 @@
         }
     }
 
+    .donateButton:hover {
+        background-color: rgb(10, 70, 228);
+        transition: background-color 0.25s ease 0s;
+    }
+
     .headerWrapper > a {
         flex: 2 1 0%;
     }
@@ -67,29 +72,35 @@
             display: none;
         }
 
+        position: fixed;
+        right: 0;
+        top: 0;
+        width: 50%;
+        z-index: 1;
+
+        @media screen and (max-width: b.$smaller) {
+            width: 100%;
+        }
+
         ul {
-            position: absolute;
-            right: 0;
-            padding: 4rem;
             padding-top: 6rem;
             padding-left: 3rem;
             height: 100vh;
             top: 0;
             background: #0051fe;
             margin: 0;
-            z-index: 1;
         }
 
         li {
             display: flex;
             padding: 1rem;
-            font-size: 1.12rem;
+            font-size: 1.5rem;
 
             img {
-                max-width: 10px;
-                margin-left: 3px;
-                margin-top: 9px;
-                max-height: 6px;
+                max-width: 13px;
+                margin-left: 5px;
+                margin-top: 13px;
+                max-height: 8px;
             }
         }
 

@@ -14,9 +14,9 @@ const EducationalContent = () => {
     }, [])
 
     const renderCards = () => {
-        return cardData?.map(cardInfo => {
+        return cardData?.map((cardInfo, index) => {
             return (
-                <Card title={cardInfo.title} subtitle={cardInfo.subtitle} imgUrl={cardInfo.imgUrl} link={cardInfo.link} videoUrl={cardInfo.videoUrl} />
+                <Card key={index} title={cardInfo.title} subtitle={cardInfo.subtitle} imgUrl={cardInfo.imgUrl} link={cardInfo.link} videoUrl={cardInfo.videoUrl} />
             )
         })
     }

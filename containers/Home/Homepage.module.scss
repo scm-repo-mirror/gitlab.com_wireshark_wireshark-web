@@ -1,7 +1,7 @@
 @use "styles/colors";
 @use "styles/breakpoints" as b;
 
-#mainLanding, #educationalContent {
+#mainLanding, #educationalContent, #donationSection {
     padding: 4rem;
 }
 
@@ -119,5 +119,16 @@
         @media screen and (max-width: b.$smaller) {
             grid-template-columns: repeat(1, 1fr);
         }
+    }
+}
+
+#donationSection {
+
+    .donationWrapper {
+        background: #ededf0;
+        padding: 3rem;
+
+        h1 {font-size: 3rem; margin: 0;}
+        p {font-size: 1.3rem;}
     }
 }

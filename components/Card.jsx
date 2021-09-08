@@ -4,8 +4,8 @@ const Card = ({ title, subtitle, imgUrl, link, videoUrl }) => {
 
     const renderVideoEmbed = () => {
         return (
-            <div>
-                <iframe src={videoUrl} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" width="100%" height="339px" frameborder="0"></iframe>
+            <div className={styles.videoWrapper}>
+                <iframe src={videoUrl} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="" width="100%" height="339px" frameBorder="0"></iframe>
             </div>
         )
     }
@@ -17,7 +17,7 @@ const Card = ({ title, subtitle, imgUrl, link, videoUrl }) => {
                     {imgUrl ? <img src={imgUrl} /> : renderVideoEmbed() }
                 </div>
                 <div className={styles.cardContent}>
-                    <h3>{title}</h3>
+                    <h2>{title}</h2>
                     <p>{subtitle}</p>
                 </div>
             </a>

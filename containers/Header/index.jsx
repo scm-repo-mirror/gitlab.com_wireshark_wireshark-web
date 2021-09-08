@@ -1,12 +1,17 @@
+import { useContext } from "react"
+import { DonationsEnabledContext } from "../../pages/_app"
 import styles from "./Header.module.scss"
 import Link from 'next/link'
 import Image from 'next/image'
 import { useState } from "react"
 import links from "./links"
 
-const Header = () => {
 
+const Header = () => {
+    const showDonations = useContext(DonationsEnabledContext)
+    
     const [responsiveMenuOpen, setResponsiveMenuOpen] = useState(false);
+    const [responsiveSubMenuOpen, setResponsiveSubMenuOpen] = useState(false);
     const [hoverMenuOpen, setHoverMenuOpen] = useState(false);
     const [hoveredElementText, setHoveredElementText] = useState({});
 
@@ -59,7 +64,7 @@ const Header = () => {
                         <li><Link href="#"><a onClick={onHoverAndClickMain} onMouseEnter={onHoverAndClickMain}>{links.getHelp.name}<img src="icons/angle-arrow-down.svg" alt="Angle arrow down" /></a></Link></li>
                         <li><Link href="#"><a onClick={onHoverAndClickMain} onMouseEnter={onHoverAndClickMain}>{links.develop.name}<img src="icons/angle-arrow-down.svg" alt="Angle arrow down" /></a></Link></li>
                     </ul>
-                    <button type="button" className={styles.donateButton}>Donate</button>
+                    {showDonations ? <button type="button" className={styles.donateButton}>Donate</button> : null}
                     <img onClick={handleHamburgerClick} className={styles.headerHamburger} alt="Hamburger icon for responsive menu" src="/icons/hamburger.svg" />
                 </div>
                 {responsiveMenuOpen ? 

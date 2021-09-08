@@ -1,13 +1,20 @@
-import * as MainLanding from "./MainLanding" 
-import * as EducationalContent from "./EducationalContent";
-import * as AboutSection from "./AboutSection";
+import { useContext } from "react"
+import { DonationsEnabledContext } from "../../pages/_app"
+import MainLanding from "./MainLanding" 
+import EducationalContent from "./EducationalContent"
+import AboutSection from "./AboutSection"
+import DonationSection from "./DonationSection"
 
 const Homepage = () => {
+
+    const showDonations = useContext(DonationsEnabledContext)
+
     return (
         <>
-            <MainLanding.default />
-            <EducationalContent.default />
-            <AboutSection.default />
+            <MainLanding />
+            <EducationalContent />
+            {showDonations ? <DonationSection /> : null}
+            <AboutSection />
         </>
     )
 }
