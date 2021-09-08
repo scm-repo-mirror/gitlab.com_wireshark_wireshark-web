@@ -1,16 +1,5 @@
 {% extends 'layout-home.html' %}
 
-{# $Id$
-
-#include "pageparts.wml"
-<wireshark:page-header page-title="%(cap_name)s Archives" rss-title="%(cap_name)s" rss-url="https://www.wireshark.org/lists/%(list_name).rss">
-<wireshark:top-navbar>
-
-<wireshark:left-column>
-
-<wireshark:right-column-start>
-#}
-
 {% block title %}%(cap_name)s Archives{% endblock %}
 {% set rss_title='%(cap_name)s' %}
 {% set rss_url='/lists/%(list_name).rss' %}
