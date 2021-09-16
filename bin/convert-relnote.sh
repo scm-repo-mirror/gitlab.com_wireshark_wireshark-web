@@ -61,7 +61,7 @@ cat > "$JINJAFILE" <<FIN
 {% block content %}
 
 <div class="row">
-  <div class="col col-lg-8">
+  <div class="col col-md">
 
 FIN
 
@@ -81,13 +81,7 @@ xmllint \
 
 cat >> "$JINJAFILE" <<FIN
 
-  </div>{# col col-lg-8 #}
-
-  <div class="col col-lg-4">
-
-    {% include 'enhancements.html' %}
-
-  </div>
+  </div>{# col col-md #}
 
 </div>
 
