@@ -29,47 +29,53 @@ version_info = importlib.import_module("get-version-info").version_info
 
 def main():
     version_path = os.path.join(os.path.dirname(__file__), '..', 'site', '_templates')
-    macos64_dmg = 'Wireshark%20{}%20Intel%2064.dmg'.format(version_info['stable'])
+    sig_info = {}
     sig_info = {
-        'dmg' : macos64_dmg,
         'generator': os.path.basename(__file__),
-        'stable_macos64_eddsa': '',
-        'stable_macos64_sha256': '',
+        'stable_eddsa': '',
+        'stable_sha256': '',
     }
-
-    macos64_url = '{}/osx/{}'.format(dl_pfx, macos64_dmg)
-    dmg_sha256 = hashlib.sha256()
-    with urllib.request.urlopen(macos64_url) as response:
-        with tempfile.NamedTemporaryFile(prefix=macos64_dmg+'.', delete=False) as macos64_tmp:
-            print('Downloading {}\n  to {}'.format(macos64_url, macos64_tmp.name))
-            while True:
-                dmg_data = response.read(2**20)
-                if not dmg_data: break
-                dmg_sha256.update(dmg_data)
-                macos64_tmp.write(dmg_data)
-
-            macos64_tmp.flush()
-            su_cmd = subprocess.run(['sign_update', macos64_tmp.name],
-                capture_output=True,
-                encoding='UTF-8'
-                )
-            sig_info['stable_macos64_eddsa'] = su_cmd.stdout.strip()
-            sig_info['stable_macos64_sha256'] = dmg_sha256.hexdigest()
-            print('''
-%(dmg)s:
-  Signature : %(stable_macos64_eddsa)s
-  SHA256    : %(stable_macos64_sha256)s
-''' % sig_info)
-
     content = u'''\
 {#
     Sparkle definitions and macros
     = Do not edit =
     Automatically generated using %(generator)s
 #}
+''' % (sig_info)
 
-{%% set stable_macos64_eddsa = '%(stable_macos64_eddsa)s' %%}
-{%% set stable_macos64_sha256 = '%(stable_macos64_sha256)s' %%}
+    for arch in ['Intel']:
+        arch_lower = arch.lower()
+        sig_info['dmg'] = 'Wireshark%20{}%20{}%2064.dmg'.format(version_info['stable'], arch)
+
+        dmg_url = '{}/osx/{}'.format(dl_pfx, sig_info['dmg'])
+        dmg_sha256 = hashlib.sha256()
+        with urllib.request.urlopen(dmg_url) as response:
+            with tempfile.NamedTemporaryFile(prefix=sig_info['dmg']+'.', delete=False) as dmg_tmp:
+                print('Downloading {}\n  to {}'.format(dmg_url, dmg_tmp.name))
+                while True:
+                    dmg_data = response.read(2**20)
+                    if not dmg_data: break
+                    dmg_sha256.update(dmg_data)
+                    dmg_tmp.write(dmg_data)
+
+                dmg_tmp.flush()
+                su_cmd = subprocess.run(['sign_update', dmg_tmp.name],
+                    capture_output=True,
+                    encoding='UTF-8'
+                    )
+                sig_info['arch_lower'] = arch_lower
+                sig_info['stable_eddsa'] = su_cmd.stdout.strip()
+                sig_info['stable_sha256'] = dmg_sha256.hexdigest()
+
+        print('''
+%(dmg)s:
+  Signature : %(stable_eddsa)s
+  SHA256    : %(stable_sha256)s
+''' % sig_info)
+
+        content +='''
+{%% set stable_macos%(arch_lower)s64_eddsa = '%(stable_eddsa)s' %%}
+{%% set stable_macos%(arch_lower)s64_sha256 = '%(stable_sha256)s' %%}
 ''' % sig_info
 
     with open(os.path.join(version_path, 'signatures.html'), 'w') as sig_info_f:

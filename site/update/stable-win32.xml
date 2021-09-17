@@ -9,11 +9,11 @@
   <item>
     <title>Version {{ versions.stable }}</title>
     <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ versions.stable }}.html</sparkle:releaseNotesLink>
-    <pubDate>{{ versions.stable_win32inst_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
+    <pubDate>{{ versions.stable_winintel32_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
     <enclosure
       url="https://1.na.dl.wireshark.org/win32/Wireshark-win32-{{ versions.stable }}.exe"
       sparkle:version="{{ versions.stable }}" sparkle:shortVersionString="{{ versions.stable }}"
-      length="{{ versions.stable_win32inst_bytes }}"
+      length="{{ versions.stable_winintel32_bytes }}"
       type="application/octet-stream">
     </enclosure>
   </item>

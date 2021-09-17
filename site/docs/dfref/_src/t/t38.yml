@@ -37,7 +37,7 @@ protocol_fields:
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: data-field
   field_name: t38.data_field
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Data-Field item
   field_name: t38.Data_Field_item
@@ -45,19 +45,19 @@ protocol_fields:
 - field_data_type: Label
   field_descr: Data-Field item
   field_name: t38.Data_Field_item_element
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: error-recovery
   field_name: t38.error_recovery
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: fec-data
   field_name: t38.fec_data
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: fec-data item
   field_name: t38.fec_data_item
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: fec-info
   field_name: t38.fec_info
@@ -65,51 +65,51 @@ protocol_fields:
 - field_data_type: Label
   field_descr: fec-info
   field_name: t38.fec_info_element
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Signed integer, 4 bytes
   field_descr: fec-npackets
   field_name: t38.fec_npackets
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: field-data
   field_name: t38.field_data
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: field-type
   field_name: t38.field_type
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Frame number
   field_descr: Message fragment
   field_name: t38.fragment
-  field_versions: 1.2.0 to 3.4.7
+  field_versions: 1.2.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Message fragment count
   field_name: t38.fragment.count
-  field_versions: 1.6.0 to 3.4.7
+  field_versions: 1.6.0 to 3.4.8
 - field_data_type: Frame number
   field_descr: Message defragmentation error
   field_name: t38.fragment.error
-  field_versions: 1.2.0 to 3.4.7
+  field_versions: 1.2.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Message has multiple tail fragments
   field_name: t38.fragment.multiple_tails
-  field_versions: 1.2.0 to 3.4.7
+  field_versions: 1.2.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Message fragment overlap
   field_name: t38.fragment.overlap
-  field_versions: 1.2.0 to 3.4.7
+  field_versions: 1.2.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Message fragment overlapping with conflicting data
   field_name: t38.fragment.overlap.conflicts
-  field_versions: 1.2.0 to 3.4.7
+  field_versions: 1.2.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Message fragment too long
   field_name: t38.fragment.too_long_fragment
-  field_versions: 1.2.0 to 3.4.7
+  field_versions: 1.2.0 to 3.4.8
 - field_data_type: Label
   field_descr: Message fragments
   field_name: t38.fragments
-  field_versions: 1.2.0 to 3.4.7
+  field_versions: 1.2.0 to 3.4.8
 - field_data_type: Label
   field_descr: IFPPacket
   field_name: t38.IFPPacket
@@ -117,11 +117,11 @@ protocol_fields:
 - field_data_type: Label
   field_descr: IFPPacket
   field_name: t38.IFPPacket_element
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Label
   field_descr: Malformed packet
   field_name: t38.malformed
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: primary-ifp-packet
   field_name: t38.primary_ifp_packet
@@ -129,19 +129,19 @@ protocol_fields:
 - field_data_type: Label
   field_descr: primary-ifp-packet
   field_name: t38.primary_ifp_packet_element
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Frame number
   field_descr: Reassembled in
   field_name: t38.reassembled.in
-  field_versions: 1.2.0 to 3.4.7
+  field_versions: 1.2.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Reassembled T38 length
   field_name: t38.reassembled.length
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: secondary-ifp-packets
   field_name: t38.secondary_ifp_packets
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: secondary-ifp-packets item
   field_name: t38.secondary_ifp_packets_item
@@ -149,35 +149,35 @@ protocol_fields:
 - field_data_type: Label
   field_descr: secondary-ifp-packets item
   field_name: t38.secondary_ifp_packets_item_element
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: seq-number
   field_name: t38.seq_number
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Stream setup
   field_name: t38.setup
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Frame number
   field_descr: Stream frame
   field_name: t38.setup-frame
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Stream Method
   field_name: t38.setup-method
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: t30-data
   field_name: t38.t30_data
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: t30-indicator
   field_name: t38.t30_indicator
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: type-of-msg
   field_name: t38.type_of_msg
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: UDPTLPacket
   field_name: t38.UDPTLPacket
@@ -185,6 +185,6 @@ protocol_fields:
 - field_data_type: Label
   field_descr: UDPTLPacket
   field_name: t38.UDPTLPacket_element
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 protocol_name: t38
-protocol_versions: 1.0.0 to 3.4.7
+protocol_versions: 1.0.0 to 3.4.8

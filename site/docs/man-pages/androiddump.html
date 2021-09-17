@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>androiddump - The Wireshark Network Analyzer 3.4.7</title>
+<title>androiddump - The Wireshark Network Analyzer 3.4.8</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -195,65 +195,65 @@
 
 <p>To see program arguments:</p>
 
-<pre><code>    androiddump --help</code></pre>
+<pre><code>androiddump --help</code></pre>
 
 <p>To see program version:</p>
 
-<pre><code>    androiddump --version</code></pre>
+<pre><code>androiddump --version</code></pre>
 
 <p>To see interfaces:</p>
 
-<pre><code>    androiddump --extcap-interfaces
+<pre><code>  androiddump --extcap-interfaces
 
-  Example output:
-    interface {display=Android Logcat Main unknown MSM7627A}{value=android-logcat-main-MSM7627A}
-    interface {display=Android Logcat System unknown MSM7627A}{value=android-logcat-system-MSM7627A}
-    interface {display=Android Logcat Radio unknown MSM7627A}{value=android-logcat-radio-MSM7627A}
-    interface {display=Android Logcat Events unknown MSM7627A}{value=android-logcat-events-MSM7627A}
-    interface {display=Android Bluetooth Hcidump unknown MSM7627A}{value=android-bluetooth-hcidump-MSM7627A}
+Example output:
+  interface {display=Android Logcat Main unknown MSM7627A}{value=android-logcat-main-MSM7627A}
+  interface {display=Android Logcat System unknown MSM7627A}{value=android-logcat-system-MSM7627A}
+  interface {display=Android Logcat Radio unknown MSM7627A}{value=android-logcat-radio-MSM7627A}
+  interface {display=Android Logcat Events unknown MSM7627A}{value=android-logcat-events-MSM7627A}
+  interface {display=Android Bluetooth Hcidump unknown MSM7627A}{value=android-bluetooth-hcidump-MSM7627A}
 
-    Human-readable display name of interfaces contains interface type, one of:
-        android-logcat-main (Android Logcat Main)
-        android-logcat-system (Android Logcat System)
-        android-logcat-radio (Android Logcat Radio)
-        android-logcat-events (Android Logcat Events)
-        android-logcat-text-main (Android Logcat Main)
-        android-logcat-text-system (Android Logcat System)
-        android-logcat-text-radio (Android Logcat Radio)
-        android-logcat-text-events (Android Logcat Events)
-        android-logcat-text-crash (Android Logcat Crash)
-        android-bluetooth-hcidump (Android Bluetooth Hcidump)
-        android-bluetooth-external-parser (Android Bluetooth External Parser)
-        android-bluetooth-btsnoop-net (Android Bluetooth Btsnoop Net)
-        android-wifi-tcpdump (Android WiFi)
-    Then Android Device&#39;s name if available, otherwise &quot;unknown&quot;.
-    Last part of it is DeviceID - the identificator of the device provided by Android SDK (see &quot;adb devices&quot;).
+  Human-readable display name of interfaces contains interface type, one of:
+      android-logcat-main (Android Logcat Main)
+      android-logcat-system (Android Logcat System)
+      android-logcat-radio (Android Logcat Radio)
+      android-logcat-events (Android Logcat Events)
+      android-logcat-text-main (Android Logcat Main)
+      android-logcat-text-system (Android Logcat System)
+      android-logcat-text-radio (Android Logcat Radio)
+      android-logcat-text-events (Android Logcat Events)
+      android-logcat-text-crash (Android Logcat Crash)
+      android-bluetooth-hcidump (Android Bluetooth Hcidump)
+      android-bluetooth-external-parser (Android Bluetooth External Parser)
+      android-bluetooth-btsnoop-net (Android Bluetooth Btsnoop Net)
+      android-wifi-tcpdump (Android WiFi)
+  Then Android Device&#39;s name if available, otherwise &quot;unknown&quot;.
+  Last part of it is DeviceID - the identificator of the device provided by Android SDK (see &quot;adb devices&quot;).
 
-    For example:
-    &quot;Android Logcat Main unknown MSM7627A&quot;
+  For example:
+  &quot;Android Logcat Main unknown MSM7627A&quot;
 
-    &quot;Android Logcat Main&quot; - user-friendly type of interface
-    &quot;unknown&quot; - name of Android Device
-    &quot;MSM7627A&quot; - device ID</code></pre>
+  &quot;Android Logcat Main&quot; - user-friendly type of interface
+  &quot;unknown&quot; - name of Android Device
+  &quot;MSM7627A&quot; - device ID</code></pre>
 
 <p>To see interface DLTs:</p>
 
-<pre><code>    androiddump --extcap-interface=android-bluetooth-hcidump-MSM7627A --extcap-dlts
+<pre><code>  androiddump --extcap-interface=android-bluetooth-hcidump-MSM7627A --extcap-dlts
 
-  Example output:
-    dlt {number=99}{name=BluetoothH4}{display=Bluetooth HCI UART transport layer plus pseudo-header}</code></pre>
+Example output:
+  dlt {number=99}{name=BluetoothH4}{display=Bluetooth HCI UART transport layer plus pseudo-header}</code></pre>
 
 <p>To see interface configuration options:</p>
 
-<pre><code>    androiddump --extcap-interface=android-bluetooth-hcidump-MSM7627A --extcap-config
+<pre><code>  androiddump --extcap-interface=android-bluetooth-hcidump-MSM7627A --extcap-config
 
-  Example output:
-    arg {number=0}{call=--adb-server-ip}{display=ADB Server IP Address}{type=string}{default=127.0.0.1}
-    arg {number=1}{call=--adb-server-tcp-port}{display=ADB Server TCP Port}{type=integer}{range=0,65535}{default=5037}</code></pre>
+Example output:
+  arg {number=0}{call=--adb-server-ip}{display=ADB Server IP Address}{type=string}{default=127.0.0.1}
+  arg {number=1}{call=--adb-server-tcp-port}{display=ADB Server TCP Port}{type=integer}{range=0,65535}{default=5037}</code></pre>
 
 <p>To capture:</p>
 
-<pre><code>    androiddump --extcap-interface=android-bluetooth-hcidump-MSM7627A --fifo=/tmp/bluetooth.pcapng --capture</code></pre>
+<pre><code>androiddump --extcap-interface=android-bluetooth-hcidump-MSM7627A --fifo=/tmp/bluetooth.pcapng --capture</code></pre>
 
 <p>NOTE: To stop capturing CTRL+C/kill/terminate application.</p>
 
@@ -269,14 +269,14 @@
 
 <h1 id="AUTHORS">AUTHORS</h1>
 
-<pre><code>  Original Author
-  -------- ------
-  Michal Labedzki             &lt;michal.labedzki[AT]tieto.com&gt;
+<pre><code>Original Author
+-------- ------
+Michal Labedzki             &lt;michal.labedzki[AT]tieto.com&gt;
 
 
-  Contributors
-  ------------
-  Roland Knall              &lt;rknall[AT]gmail.com&gt;</code></pre>
+Contributors
+------------
+Roland Knall              &lt;rknall[AT]gmail.com&gt;</code></pre>
 
 
 </body>

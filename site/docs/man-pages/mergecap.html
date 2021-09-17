@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>mergecap - The Wireshark Network Analyzer 3.4.7</title>
+<title>mergecap - The Wireshark Network Analyzer 3.4.8</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -117,7 +117,7 @@
 
 <p>First, use:</p>
 
-<pre><code>    capinfos -aeS a.pcap b.pcap</code></pre>
+<pre><code>capinfos -aeS a.pcap b.pcap</code></pre>
 
 <p>to determine the start and end times of the two capture files, as seconds since January 1, 1970, 00:00:00 UTC.</p>
 
@@ -125,13 +125,13 @@
 
 <p>Thus, the next step would be to use:</p>
 
-<pre><code>    editcap -t 136272376 b.pcap b-shifted.pcap</code></pre>
+<pre><code>editcap -t 136272376 b.pcap b-shifted.pcap</code></pre>
 
 <p>to generate a version of b.pcap with its time stamps shifted 136272376 ahead.</p>
 
 <p>Then the final step would be to use :</p>
 
-<pre><code>    mergecap -w compare.pcap a.pcap b-shifted.pcap</code></pre>
+<pre><code>mergecap -w compare.pcap a.pcap b-shifted.pcap</code></pre>
 
 <p>to merge a.pcap and the shifted b.pcap into compare.pcap.</p>
 
@@ -149,14 +149,14 @@
 
 <h1 id="AUTHORS">AUTHORS</h1>
 
-<pre><code>  Original Author
-  -------- ------
-  Scott Renfro             &lt;scott[AT]renfro.org&gt;
+<pre><code>Original Author
+-------- ------
+Scott Renfro             &lt;scott[AT]renfro.org&gt;
 
 
-  Contributors
-  ------------
-  Bill Guyton              &lt;guyton[AT]bguyton.com&gt;</code></pre>
+Contributors
+------------
+Bill Guyton              &lt;guyton[AT]bguyton.com&gt;</code></pre>
 
 
 </body>

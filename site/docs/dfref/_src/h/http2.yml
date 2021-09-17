@@ -5,7 +5,7 @@ protocol_fields:
 - field_data_type: Character string
   field_descr: Field/Value
   field_name: http2.altsvc.field_value
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Host
   field_name: http2.altsvc.host
@@ -21,11 +21,11 @@ protocol_fields:
 - field_data_type: Character string
   field_descr: Origin
   field_name: http2.altsvc.origin
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Origin Length
   field_name: http2.altsvc.origin.len
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Port
   field_name: http2.altsvc.port
@@ -41,91 +41,91 @@ protocol_fields:
 - field_data_type: Frame number
   field_descr: Body fragment
   field_name: http2.body.fragment
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Body fragment count
   field_name: http2.body.fragment.count
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Frame number
   field_descr: Body defragment error
   field_name: http2.body.fragment.error
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Body has multiple tail fragments
   field_name: http2.body.fragment.multiple_tails
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Body fragment overlap
   field_name: http2.body.fragment.overlap
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Body fragment overlapping with conflicting data
   field_name: http2.body.fragment.overlap.conflicts
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Body fragment too long
   field_name: http2.body.fragment.too_long_fragment
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Label
   field_descr: Body fragments
   field_name: http2.body.fragments
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Reassembled body data
   field_name: http2.body.reassembled.data
-  field_versions: 3.2.0 to 3.4.7
+  field_versions: 3.2.0 to 3.4.8
 - field_data_type: Frame number
   field_descr: Reassembled body in frame
   field_name: http2.body.reassembled.in
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Reassembled body length
   field_name: http2.body.reassembled.length
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Label
   field_descr: Body decompression failed
   field_name: http2.body_decompression_failed
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Continuation Header
   field_name: http2.continuation.header
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Padding
   field_name: http2.continuation.padding
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Data
   field_name: http2.data.data
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Padding
   field_name: http2.data.padding
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: DATA segment
   field_name: http2.data.segment
-  field_versions: 3.2.0 to 3.4.7
+  field_versions: 3.2.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Exclusive
   field_name: http2.exclusive
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Flags
   field_name: http2.flags
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: ACK
   field_name: http2.flags.ack.ping
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: ACK
   field_name: http2.flags.ack.settings
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: End Headers
   field_name: http2.flags.eh
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: End Segment
   field_name: http2.flags.end_segment
@@ -133,331 +133,331 @@ protocol_fields:
 - field_data_type: Boolean
   field_descr: End Stream
   field_name: http2.flags.end_stream
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Padded
   field_name: http2.flags.padded
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Priority
   field_name: http2.flags.priority
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Unused
   field_name: http2.flags.unused
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Unused
   field_name: http2.flags.unused_continuation
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Unused
   field_name: http2.flags.unused_data
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Unused
   field_name: http2.flags.unused_headers
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Unused
   field_name: http2.flags.unused_ping
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Unused
   field_name: http2.flags.unused_push_promise
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Unused
   field_name: http2.flags.unused_settings
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Additional Debug Data
   field_name: http2.goaway.addata
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Error
   field_name: http2.goaway.error
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Promised-Stream-ID
   field_name: http2.goaway.last_stream_id
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Reserved
   field_name: http2.goway.r
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Label
   field_descr: Header
   field_name: http2.header
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Header Count
   field_name: http2.header.count
-  field_versions: 2.0.2 to 3.4.7
+  field_versions: 2.0.2 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Index
   field_name: http2.header.index
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Header Length
   field_name: http2.header.length
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Name
   field_name: http2.header.name
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Name Length
   field_name: http2.header.name.length
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Representation
   field_name: http2.header.repr
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Unescaped
   field_name: http2.header.unescaped
-  field_versions: 3.0.0 to 3.4.7
+  field_versions: 3.0.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Value
   field_name: http2.header.value
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Value Length
   field_name: http2.header.value.length
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Label
   field_descr: Decompression stopped after 200 header lines.
   field_name: http2.header_lines_exceeded
-  field_versions: 2.0.2 to 3.4.7
+  field_versions: 2.0.2 to 3.4.8
 - field_data_type: Label
   field_descr: Decompression stopped.
   field_name: http2.header_size_exceeded
-  field_versions: 2.0.2 to 3.4.7
+  field_versions: 2.0.2 to 3.4.8
 - field_data_type: Label
   field_descr: Header table size update
   field_name: http2.header_table_size_update
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Header table size
   field_name: http2.header_table_size_update.header_table_size
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Header Block Fragment
   field_name: http2.headers
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Character string
   field_descr: accept
   field_name: http2.headers.accept
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: accept-charset
   field_name: http2.headers.accept_charset
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: accept-encoding
   field_name: http2.headers.accept_encoding
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: accept-language
   field_name: http2.headers.accept_language
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: accept-ranges
   field_name: http2.headers.accept_ranges
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: access-control-allow-origin
   field_name: http2.headers.access_control_allow_origin
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 8 bytes
   field_descr: age
   field_name: http2.headers.age
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: allow
   field_name: http2.headers.allow
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: :authority
   field_name: http2.headers.authority
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: authorization
   field_name: http2.headers.authorization
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: cache-control
   field_name: http2.headers.cache_control
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: content-disposition
   field_name: http2.headers.content_disposition
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: content-encoding
   field_name: http2.headers.content_encoding
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: content-language
   field_name: http2.headers.content_language
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 8 bytes
   field_descr: content-length
   field_name: http2.headers.content_length
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: content-location
   field_name: http2.headers.content_location
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: content-range
   field_name: http2.headers.content_range
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: content-type
   field_name: http2.headers.content_type
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: cookie
   field_name: http2.headers.cookie
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: date
   field_name: http2.headers.date
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: etag
   field_name: http2.headers.etag
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: expect
   field_name: http2.headers.expect
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: expires
   field_name: http2.headers.expires
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: from
   field_name: http2.headers.from
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: if-match
   field_name: http2.headers.if_match
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: if-modified-since
   field_name: http2.headers.if_modified_since
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: if-none-match
   field_name: http2.headers.if_none_match
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: if-range
   field_name: http2.headers.if_range
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: if-unmodified-since
   field_name: http2.headers.if_unmodified_since
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: last-modified
   field_name: http2.headers.last_modified
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: link
   field_name: http2.headers.link
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: location
   field_name: http2.headers.location
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 8 bytes
   field_descr: max-forwards
   field_name: http2.headers.max_forwards
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: :method
   field_name: http2.headers.method
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Padding
   field_name: http2.headers.padding
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Character string
   field_descr: :path
   field_name: http2.headers.path
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: proxy-authenticate
   field_name: http2.headers.proxy_authenticate
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: proxy-authorization
   field_name: http2.headers.proxy_authorization
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: range
   field_name: http2.headers.range
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: referer
   field_name: http2.headers.referer
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: refresh
   field_name: http2.headers.refresh
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: retry-after
   field_name: http2.headers.retry_after
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: :scheme
   field_name: http2.headers.scheme
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: server
   field_name: http2.headers.server
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: set-cookie
   field_name: http2.headers.set_cookie
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: :status
   field_name: http2.headers.status
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: strict-transport-security
   field_name: http2.headers.strict_transport_security
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: user-agent
   field_name: http2.headers.user_agent
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: vary
   field_name: http2.headers.vary
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: via
   field_name: http2.headers.via
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Weight
   field_name: http2.headers.weight
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Weight real
   field_name: http2.headers.weight_real
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Character string
   field_descr: www-authenticate
   field_name: http2.headers.www_authenticate
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Reserved
   field_name: http2.len.rsv
@@ -465,118 +465,118 @@ protocol_fields:
 - field_data_type: Unsigned integer, 3 bytes
   field_descr: Length
   field_name: http2.length
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Magic
   field_name: http2.magic
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Pad Length
   field_name: http2.pad_length
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Pad Length
   field_name: http2.padding
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Ping
   field_name: http2.ping
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Pong
   field_name: http2.pong
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Header Block Fragment
   field_name: http2.push_promise.header
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Padding
   field_name: http2.push_promise.padding
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Promised-Stream-ID
   field_name: http2.push_promise.promised_stream_id
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Reserved
   field_name: http2.push_promise.r
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Reserved
   field_name: http2.r
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Label
   field_descr: Reassembly failed
   field_name: http2.reassembly_error
-  field_versions: 3.2.0 to 3.4.7
+  field_versions: 3.2.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Error
   field_name: http2.rst_stream.error
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Label
   field_descr: Settings
   field_name: http2.settings
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Enable PUSH
   field_name: http2.settings.enable_push
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Header table size
   field_name: http2.settings.header_table_size
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Settings Identifier
   field_name: http2.settings.id
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Initial Windows Size
   field_name: http2.settings.initial_window_size
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Max concurrent streams
   field_name: http2.settings.max_concurrent_streams
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Max frame size
   field_name: http2.settings.max_frame_size
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Max header list size
   field_name: http2.settings.max_header_list_size
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Unknown Settings
   field_name: http2.settings.unknown
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Label
   field_descr: Stream
   field_name: http2.stream
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Stream Dependency
   field_name: http2.stream_dependency
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Stream Identifier
   field_name: http2.streamid
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Type
   field_name: http2.type
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Unknown
   field_name: http2.unknown
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Reserved
   field_name: http2.window_update.r
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Window Size Increment
   field_name: http2.window_update.window_size_increment
-  field_versions: 1.12.0 to 3.4.7
+  field_versions: 1.12.0 to 3.4.8
 protocol_name: http2
-protocol_versions: 1.12.0 to 3.4.7
+protocol_versions: 1.12.0 to 3.4.8

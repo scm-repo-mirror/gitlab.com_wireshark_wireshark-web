@@ -5,15 +5,15 @@ protocol_fields:
 - field_data_type: IPv4 address
   field_descr: 6to4 Gateway IPv4
   field_name: ipv6.6to4_gw_ipv4
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: 6to4 SLA ID
   field_name: ipv6.6to4_sla_id
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: IPv6 address
   field_descr: Source or Destination Address
   field_name: ipv6.addr
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Expert Info
   field_name: ipv6.bogus_ipv6_length
@@ -21,7 +21,7 @@ protocol_fields:
 - field_data_type: Label
   field_descr: Bogus IP version
   field_name: ipv6.bogus_ipv6_version
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Expert Info
   field_name: ipv6.bogus_payload_length
@@ -33,15 +33,15 @@ protocol_fields:
 - field_data_type: IPv6 address
   field_descr: Destination Address
   field_name: ipv6.dst
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: IPv4 address
   field_descr: Destination 6to4 Gateway IPv4
   field_name: ipv6.dst_6to4_gw_ipv4
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Destination 6to4 SLA ID
   field_name: ipv6.dst_6to4_sla_id
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Label
   field_descr: Expert Info
   field_name: ipv6.dst_addr.not_multicast
@@ -49,15 +49,15 @@ protocol_fields:
 - field_data_type: IPv4 address
   field_descr: Destination Embedded IPv4
   field_name: ipv6.dst_embed_ipv4
-  field_versions: 2.4.0 to 3.4.7
+  field_versions: 2.4.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Destination Host
   field_name: ipv6.dst_host
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: IPv4 address
   field_descr: Destination ISATAP IPv4
   field_name: ipv6.dst_isatap_ipv4
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Label
   field_descr: Destination Option
   field_name: ipv6.dst_opt
@@ -65,19 +65,19 @@ protocol_fields:
 - field_data_type: Ethernet or other MAC address
   field_descr: Destination SA MAC
   field_name: ipv6.dst_sa_mac
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: IPv4 address
   field_descr: Destination Teredo Client IPv4
   field_name: ipv6.dst_tc_ipv4
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Destination Teredo Port
   field_name: ipv6.dst_tc_port
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: IPv4 address
   field_descr: Destination Teredo Server IPv4
   field_name: ipv6.dst_ts_ipv4
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Label
   field_descr: Destination Options
   field_name: ipv6.dstopts
@@ -93,11 +93,11 @@ protocol_fields:
 - field_data_type: IPv4 address
   field_descr: Embedded IPv4
   field_name: ipv6.embed_ipv4
-  field_versions: 2.4.0 to 3.4.7
+  field_versions: 2.4.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Flow Label
   field_name: ipv6.flow
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Fragment Header
   field_name: ipv6.fraghdr
@@ -129,15 +129,15 @@ protocol_fields:
 - field_data_type: Frame number
   field_descr: IPv6 Fragment
   field_name: ipv6.fragment
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Fragment count
   field_name: ipv6.fragment.count
-  field_versions: 1.6.0 to 3.4.7
+  field_versions: 1.6.0 to 3.4.8
 - field_data_type: Frame number
   field_descr: Defragmentation error
   field_name: ipv6.fragment.error
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Identification
   field_name: ipv6.fragment.id
@@ -149,7 +149,7 @@ protocol_fields:
 - field_data_type: Boolean
   field_descr: Multiple tail fragments found
   field_name: ipv6.fragment.multipletails
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Next header
   field_name: ipv6.fragment.nxt
@@ -161,11 +161,11 @@ protocol_fields:
 - field_data_type: Boolean
   field_descr: Fragment overlap
   field_name: ipv6.fragment.overlap
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Conflicting data in fragment overlap
   field_name: ipv6.fragment.overlap.conflict
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Reserved bits
   field_name: ipv6.fragment.reserved_bits
@@ -177,11 +177,11 @@ protocol_fields:
 - field_data_type: Boolean
   field_descr: Fragment too long
   field_name: ipv6.fragment.toolongfragment
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: IPv6 Fragments
   field_name: ipv6.fragments
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Identification
   field_name: ipv6.framgent.id
@@ -189,35 +189,35 @@ protocol_fields:
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Source or Destination GeoIP AS Number
   field_name: ipv6.geoip.asnum
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Source or Destination GeoIP City
   field_name: ipv6.geoip.city
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Source or Destination GeoIP Country
   field_name: ipv6.geoip.country
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Source or Destination GeoIP ISO Two Letter Country Code
   field_name: ipv6.geoip.country_iso
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Destination GeoIP AS Number
   field_name: ipv6.geoip.dst_asnum
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Destination GeoIP City
   field_name: ipv6.geoip.dst_city
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Destination GeoIP Country
   field_name: ipv6.geoip.dst_country
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Destination GeoIP ISO Two Letter Country Code
   field_name: ipv6.geoip.dst_country_iso
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Destination GeoIP ISP
   field_name: ipv6.geoip.dst_isp
@@ -225,19 +225,19 @@ protocol_fields:
 - field_data_type: Floating point (double-precision)
   field_descr: Destination GeoIP Latitude
   field_name: ipv6.geoip.dst_lat
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Floating point (double-precision)
   field_descr: Destination GeoIP Longitude
   field_name: ipv6.geoip.dst_lon
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Destination GeoIP AS Organization
   field_name: ipv6.geoip.dst_org
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Destination GeoIP
   field_name: ipv6.geoip.dst_summary
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Source or Destination GeoIP ISP
   field_name: ipv6.geoip.isp
@@ -245,31 +245,31 @@ protocol_fields:
 - field_data_type: Floating point (double-precision)
   field_descr: Source or Destination GeoIP Latitude
   field_name: ipv6.geoip.lat
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Floating point (double-precision)
   field_descr: Source or Destination GeoIP Longitude
   field_name: ipv6.geoip.lon
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Source or Destination GeoIP AS Organization
   field_name: ipv6.geoip.org
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Source GeoIP AS Number
   field_name: ipv6.geoip.src_asnum
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Source GeoIP City
   field_name: ipv6.geoip.src_city
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Source GeoIP Country
   field_name: ipv6.geoip.src_country
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Source GeoIP ISO Two Letter Country Code
   field_name: ipv6.geoip.src_country_iso
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Source GeoIP ISP
   field_name: ipv6.geoip.src_isp
@@ -277,23 +277,23 @@ protocol_fields:
 - field_data_type: Floating point (double-precision)
   field_descr: Source GeoIP Latitude
   field_name: ipv6.geoip.src_lat
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Floating point (double-precision)
   field_descr: Source GeoIP Longitude
   field_name: ipv6.geoip.src_lon
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Source GeoIP AS Organization
   field_name: ipv6.geoip.src_org
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Source GeoIP
   field_name: ipv6.geoip.src_summary
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Hop Limit
   field_name: ipv6.hlim
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Hop-by-Hop Option
   field_name: ipv6.hop_opt
@@ -317,15 +317,15 @@ protocol_fields:
 - field_data_type: Character string
   field_descr: Source or Destination Host
   field_name: ipv6.host
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Invalid IPv6 header
   field_name: ipv6.invalid_header
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: IPv4 address
   field_descr: ISATAP IPv4
   field_name: ipv6.isatap_ipv4
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: IPv6 address
   field_descr: Home Address
   field_name: ipv6.mipv6_home_address
@@ -345,83 +345,83 @@ protocol_fields:
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Next Header
   field_name: ipv6.nxt
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: IPv6 Option
   field_name: ipv6.opt
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Checksum
   field_name: ipv6.opt.calipso.checksum
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Compartment Length
   field_name: ipv6.opt.calipso.cmpt.length
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Compartment Bitmap
   field_name: ipv6.opt.calipso.cmpt_bitmap
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: CALIPSO Domain of Interpretation
   field_name: ipv6.opt.calipso.doi
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Sensitivity Level
   field_name: ipv6.opt.calipso.sens_level
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Label
   field_descr: Option type is deprecated
   field_name: ipv6.opt.deprecated
-  field_versions: 2.4.0 to 3.4.7
+  field_versions: 2.4.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Duplicate (DUP)
   field_name: ipv6.opt.dff.flag.dup
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Return (RET)
   field_name: ipv6.opt.dff.flag.ret
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Reserved
   field_name: ipv6.opt.dff.flag.rsv
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Version (VER)
   field_name: ipv6.opt.dff.flag.ver
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Flags
   field_name: ipv6.opt.dff.flags
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Sequence Number
   field_name: ipv6.opt.dff.sequence_number
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Experimental Option
   field_name: ipv6.opt.experimental
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Label
   field_descr: Wrong options extension header for type
   field_name: ipv6.opt.header_mismatch
-  field_versions: 2.4.0 to 3.4.7
+  field_versions: 2.4.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: ILNP Nonce
   field_name: ipv6.opt.ilnp_nonce
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Label
   field_descr: Invalid IPv6 option length
   field_name: ipv6.opt.invalid_len
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Payload Length
   field_name: ipv6.opt.jumbo
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Label
   field_descr: Jumbo Payload option cannot be used with a fragment header
   field_name: ipv6.opt.jumbo.fragment
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Expert Info
   field_name: ipv6.opt.jumbo.invalid_len
@@ -430,7 +430,7 @@ protocol_fields:
   field_descr: IPv6 payload length equals 0 and Hop-By-Hop present and Jumbo Payload
     option missing
   field_name: ipv6.opt.jumbo.missing
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Expert Info
   field_name: ipv6.opt.jumbo.not_hopbyhop
@@ -439,135 +439,135 @@ protocol_fields:
   field_descr: When IPv6 payload length does not equal 0 a Jumbo Payload option must
     not be present
   field_name: ipv6.opt.jumbo.prohibited
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Jumbo Payload option present and jumbo length < 65536
   field_name: ipv6.opt.jumbo.truncated
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Length
   field_name: ipv6.opt.length
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: LineIDLen
   field_name: ipv6.opt.lio.length
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Line ID
   field_name: ipv6.opt.lio.line_id
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: IPv6 address
   field_descr: MIPv6 Home Address
   field_name: ipv6.opt.mipv6.home_address
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Flag
   field_name: ipv6.opt.mpl.flag
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Largest Sequence
   field_name: ipv6.opt.mpl.flag.m
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Reserved
   field_name: ipv6.opt.mpl.flag.rsv
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Seed ID Length
   field_name: ipv6.opt.mpl.flag.s
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Version
   field_name: ipv6.opt.mpl.flag.v
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Seed ID is the IPv6 Source Address
   field_name: ipv6.opt.mpl.ipv6_src_seed_id
-  field_versions: 3.2.0 to 3.4.7
+  field_versions: 3.2.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Seed ID
   field_name: ipv6.opt.mpl.seed_id
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Sequence
   field_name: ipv6.opt.mpl.sequence
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: Pad1
   field_name: ipv6.opt.pad1
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: PadN
   field_name: ipv6.opt.padn
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Delta Time Last Received
   field_name: ipv6.opt.pdm.delta_last_recv
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Delta Time Last Sent
   field_name: ipv6.opt.pdm.delta_last_sent
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: PSN Last Received
   field_name: ipv6.opt.pdm.psn_last_recv
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: PSN This Packet
   field_name: ipv6.opt.pdm.psn_this_pkt
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Scale DTLR
   field_name: ipv6.opt.pdm.scale_dtlr
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Scale DTLS
   field_name: ipv6.opt.pdm.scale_dtls
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Minimum Reported PMTU
   field_name: ipv6.opt.pmtu.min
-  field_versions: 3.2.0 to 3.4.7
+  field_versions: 3.2.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Return Flag
   field_name: ipv6.opt.pmtu.r_flag
-  field_versions: 3.2.0 to 3.4.7
+  field_versions: 3.2.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Return Minimum PMTU
   field_name: ipv6.opt.pmtu.rtn
-  field_versions: 3.2.0 to 3.4.7
+  field_versions: 3.2.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Function
   field_name: ipv6.opt.qs_func
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: QS Nonce
   field_name: ipv6.opt.qs_nonce
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Rate
   field_name: ipv6.opt.qs_rate
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Reserved
   field_name: ipv6.opt.qs_reserved
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: QS TTL
   field_name: ipv6.opt.qs_ttl
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: TTL Diff
   field_name: ipv6.opt.qs_ttl_diff
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Not Used
   field_name: ipv6.opt.qs_unused
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Router Alert
   field_name: ipv6.opt.router_alert
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Label
   field_descr: Expert Info
   field_name: ipv6.opt.router_alert.invalid_len
@@ -575,59 +575,59 @@ protocol_fields:
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Flag
   field_name: ipv6.opt.rpl.flag
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Forwarding Error
   field_name: ipv6.opt.rpl.flag.f
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Down
   field_name: ipv6.opt.rpl.flag.o
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: Rank Error
   field_name: ipv6.opt.rpl.flag.r
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Reserved
   field_name: ipv6.opt.rpl.flag.rsv
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: RPLInstanceID
   field_name: ipv6.opt.rpl.instance_id
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Sender Rank
   field_name: ipv6.opt.rpl.sender_rank
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: H-bit
   field_name: ipv6.opt.smf_dpd.hash_bit
-  field_versions: 2.4.0 to 3.4.7
+  field_versions: 2.4.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Hash Assist Value
   field_name: ipv6.opt.smf_dpd.hav
-  field_versions: 2.4.0 to 3.4.7
+  field_versions: 2.4.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Identifier
   field_name: ipv6.opt.smf_dpd.ident
-  field_versions: 2.4.0 to 3.4.7
+  field_versions: 2.4.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: TaggerID
   field_name: ipv6.opt.smf_dpd.tagger_id
-  field_versions: 2.4.0 to 3.4.7
+  field_versions: 2.4.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: TaggerID Length
   field_name: ipv6.opt.smf_dpd.tid_len
-  field_versions: 2.4.0 to 3.4.7
+  field_versions: 2.4.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: TaggerID Type
   field_name: ipv6.opt.smf_dpd.tid_type
-  field_versions: 2.4.0 to 3.4.7
+  field_versions: 2.4.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Tunnel Encapsulation Limit
   field_name: ipv6.opt.tel
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Label
   field_descr: Expert Info
   field_name: ipv6.opt.tel.invalid_len
@@ -635,31 +635,31 @@ protocol_fields:
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Type
   field_name: ipv6.opt.type
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Action
   field_name: ipv6.opt.type.action
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: May Change
   field_name: ipv6.opt.type.change
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Low-Order Bits
   field_name: ipv6.opt.type.rest
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Unknown Option Payload
   field_name: ipv6.opt.unknown
-  field_versions: 1.8.0 to 3.4.7
+  field_versions: 1.8.0 to 3.4.8
 - field_data_type: Label
   field_descr: Unknown Data (not interpreted)
   field_name: ipv6.opt.unknown_data.expert
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Unknown Data
   field_name: ipv6.opt_unknown_data
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Padding
   field_name: ipv6.padding
@@ -667,28 +667,28 @@ protocol_fields:
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Payload Length
   field_name: ipv6.plen
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: Label
   field_descr: IPv6 payload length does not match expected framing length
   field_name: ipv6.plen_exceeds_framing
-  field_versions: 2.2.0 to 3.4.7
+  field_versions: 2.2.0 to 3.4.8
 - field_data_type: Label
   field_descr: IPv6 payload length equals 0 (maybe because of "TCP segmentation offload"
     (TSO))
   field_name: ipv6.plen_zero
-  field_versions: 2.6.0 to 3.4.7
+  field_versions: 2.6.0 to 3.4.8
 - field_data_type: Sequence of bytes
   field_descr: Reassembled IPv6 data
   field_name: ipv6.reassembled.data
-  field_versions: 1.10.0 to 3.4.7
+  field_versions: 1.10.0 to 3.4.8
 - field_data_type: Frame number
   field_descr: Reassembled IPv6 in frame
   field_name: ipv6.reassembled.in
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Reassembled IPv6 length
   field_name: ipv6.reassembled.length
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Frame number
   field_descr: Reassembled IPv6 in frame
   field_name: ipv6.reassembled_in
@@ -836,7 +836,7 @@ protocol_fields:
 - field_data_type: Ethernet or other MAC address
   field_descr: SA MAC
   field_name: ipv6.sa_mac
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Label
   field_descr: SHIM6
   field_name: ipv6.shim6
@@ -1008,27 +1008,27 @@ protocol_fields:
 - field_data_type: IPv6 address
   field_descr: Source Address
   field_name: ipv6.src
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: IPv4 address
   field_descr: Source 6to4 Gateway IPv4
   field_name: ipv6.src_6to4_gw_ipv4
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Source 6to4 SLA ID
   field_name: ipv6.src_6to4_sla_id
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: IPv4 address
   field_descr: Source Embedded IPv4
   field_name: ipv6.src_embed_ipv4
-  field_versions: 2.4.0 to 3.4.7
+  field_versions: 2.4.0 to 3.4.8
 - field_data_type: Character string
   field_descr: Source Host
   field_name: ipv6.src_host
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 - field_data_type: IPv4 address
   field_descr: Source ISATAP IPv4
   field_name: ipv6.src_isatap_ipv4
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Label
   field_descr: Expert Info
   field_name: ipv6.src_route_list.dst_addr
@@ -1048,39 +1048,39 @@ protocol_fields:
 - field_data_type: Ethernet or other MAC address
   field_descr: Source SA MAC
   field_name: ipv6.src_sa_mac
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: IPv4 address
   field_descr: Source Teredo Client IPv4
   field_name: ipv6.src_tc_ipv4
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Source Teredo Port
   field_name: ipv6.src_tc_port
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: IPv4 address
   field_descr: Source Teredo Server IPv4
   field_name: ipv6.src_ts_ipv4
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: IPv4 address
   field_descr: Teredo Client IPv4
   field_name: ipv6.tc_ipv4
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Teredo Port
   field_name: ipv6.tc_port
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Traffic Class
   field_name: ipv6.tclass
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Differentiated Services Codepoint
   field_name: ipv6.tclass.dscp
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Explicit Congestion Notification
   field_name: ipv6.tclass.ecn
-  field_versions: 2.0.0 to 3.4.7
+  field_versions: 2.0.0 to 3.4.8
 - field_data_type: Boolean
   field_descr: ECN-CE
   field_name: ipv6.traffic_class.ce
@@ -1096,7 +1096,7 @@ protocol_fields:
 - field_data_type: IPv4 address
   field_descr: Teredo Server IPv4
   field_name: ipv6.ts_ipv4
-  field_versions: 1.4.0 to 3.4.7
+  field_versions: 1.4.0 to 3.4.8
 - field_data_type: Label
   field_descr: Unknown Extension Header
   field_name: ipv6.unknown_hdr
@@ -1112,6 +1112,6 @@ protocol_fields:
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Version
   field_name: ipv6.version
-  field_versions: 1.0.0 to 3.4.7
+  field_versions: 1.0.0 to 3.4.8
 protocol_name: ipv6
-protocol_versions: 1.0.0 to 3.4.7
+protocol_versions: 1.0.0 to 3.4.8

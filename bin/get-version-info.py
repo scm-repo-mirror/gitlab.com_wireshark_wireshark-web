@@ -20,9 +20,9 @@ from email.utils import parsedate_tz, mktime_tz
 
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
-    'stable':      '3.4.7',
-    'oldstable':   '3.2.15',
-    'development': None,
+    'stable':      '3.4.8',
+    'oldstable':   '3.2.16',
+    'development': '3.5.0',
     'generator':   os.path.basename(__file__)
 }
 
@@ -38,37 +38,37 @@ def main():
         req.get_method = lambda : 'HEAD'
         resp = urllib.request.urlopen(req)
         headers = dict(resp.info())
-        version_info['stable_win64inst_bytes'] = int(headers['Content-Length'])
-        version_info['stable_win64inst_kilobytes'] = float(version_info['stable_win64inst_bytes']) / 1024
-        version_info['stable_win64inst_megabytes'] = float(version_info['stable_win64inst_bytes']) / 1024 / 1024
-        version_info['stable_win64inst_rfc2822date'] = headers['Last-Modified']
-        stable_win64inst_time = parsedate_tz(headers['Last-Modified'])
-        print(('Got date ' + str(stable_win64inst_time) + ' for ' + version_info['stable']))
-        version_info['stable_win64inst_ts'] = mktime_tz(stable_win64inst_time)
+        version_info['stable_winintel64_bytes'] = int(headers['Content-Length'])
+        version_info['stable_winintel64_kilobytes'] = float(version_info['stable_winintel64_bytes']) / 1024
+        version_info['stable_winintel64_megabytes'] = float(version_info['stable_winintel64_bytes']) / 1024 / 1024
+        version_info['stable_winintel64_rfc2822date'] = headers['Last-Modified']
+        stable_winintel64_time = parsedate_tz(headers['Last-Modified'])
+        print(('Got date ' + str(stable_winintel64_time) + ' for ' + version_info['stable']))
+        version_info['stable_winintel64_ts'] = mktime_tz(stable_winintel64_time)
 
         req = urllib.request.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['stable'] + '.exe')
         req.get_method = lambda : 'HEAD'
         resp = urllib.request.urlopen(req)
         headers = dict(resp.info())
-        version_info['stable_win32inst_bytes'] = int(headers['Content-Length'])
-        version_info['stable_win32inst_kilobytes'] = float(version_info['stable_win32inst_bytes']) / 1024
-        version_info['stable_win32inst_megabytes'] = float(version_info['stable_win32inst_bytes']) / 1024 / 1024
-        version_info['stable_win32inst_rfc2822date'] = headers['Last-Modified']
-        stable_win32inst_time = parsedate_tz(headers['Last-Modified'])
-        print(('Got date ' + str(stable_win32inst_time) + ' for ' + version_info['stable']))
-        version_info['stable_win32inst_ts'] = mktime_tz(stable_win32inst_time)
+        version_info['stable_winintel32_bytes'] = int(headers['Content-Length'])
+        version_info['stable_winintel32_kilobytes'] = float(version_info['stable_winintel32_bytes']) / 1024
+        version_info['stable_winintel32_megabytes'] = float(version_info['stable_winintel32_bytes']) / 1024 / 1024
+        version_info['stable_winintel32_rfc2822date'] = headers['Last-Modified']
+        stable_winintel32_time = parsedate_tz(headers['Last-Modified'])
+        print(('Got date ' + str(stable_winintel32_time) + ' for ' + version_info['stable']))
+        version_info['stable_winintel32_ts'] = mktime_tz(stable_winintel32_time)
 
         req = urllib.request.Request(url_pfx + 'osx/Wireshark%20' + version_info['stable'] + '%20Intel%2064.dmg')
         req.get_method = lambda : 'HEAD'
         resp = urllib.request.urlopen(req)
         headers = dict(resp.info())
-        version_info['stable_macos64inst_bytes'] = int(headers['Content-Length'])
-        version_info['stable_macos64inst_kilobytes'] = float(version_info['stable_macos64inst_bytes']) / 1024
-        version_info['stable_macos64inst_megabytes'] = float(version_info['stable_macos64inst_bytes']) / 1024 / 1024
-        version_info['stable_macos64inst_rfc2822date'] = headers['Last-Modified']
-        stable_macos64inst_time = parsedate_tz(headers['Last-Modified'])
-        print(('Got date ' + str(stable_macos64inst_time) + ' for ' + version_info['stable']))
-        version_info['stable_macos64inst_ts'] = mktime_tz(stable_macos64inst_time)
+        version_info['stable_macos64intel_bytes'] = int(headers['Content-Length'])
+        version_info['stable_macos64intel_kilobytes'] = float(version_info['stable_macos64intel_bytes']) / 1024
+        version_info['stable_macos64intel_megabytes'] = float(version_info['stable_macos64intel_bytes']) / 1024 / 1024
+        version_info['stable_macos64intel_rfc2822date'] = headers['Last-Modified']
+        stable_macos64intel_time = parsedate_tz(headers['Last-Modified'])
+        print(('Got date ' + str(stable_macos64intel_time) + ' for ' + version_info['stable']))
+        version_info['stable_macos64intel_ts'] = mktime_tz(stable_macos64intel_time)
 
         req_url = url_pfx + 'win64/Wireshark-win64-' + version_info['oldstable'] + '.exe'
         req = urllib.request.Request(req_url)
@@ -79,55 +79,55 @@ def main():
             print("Unable to open", req_url)
             raise
         headers = dict(resp.info())
-        version_info['oldstable_win64inst_bytes'] = int(headers['Content-Length'])
-        version_info['oldstable_win64inst_rfc2822date'] = headers['Last-Modified']
-        oldstable_win64inst_time = parsedate_tz(headers['Last-Modified'])
-        print(('Got date ' + str(oldstable_win64inst_time) + ' for ' + version_info['oldstable']))
-        version_info['oldstable_win64inst_ts'] = mktime_tz(oldstable_win64inst_time)
+        version_info['oldstable_winintel64_bytes'] = int(headers['Content-Length'])
+        version_info['oldstable_winintel64_rfc2822date'] = headers['Last-Modified']
+        oldstable_winintel64_time = parsedate_tz(headers['Last-Modified'])
+        print(('Got date ' + str(oldstable_winintel64_time) + ' for ' + version_info['oldstable']))
+        version_info['oldstable_winintel64_ts'] = mktime_tz(oldstable_winintel64_time)
 
         try:
             req = urllib.request.Request(url_pfx + 'win64/Wireshark-win64-' + version_info['development'] + '.exe')
             req.get_method = lambda : 'HEAD'
             resp = urllib.request.urlopen(req)
             headers = dict(resp.info())
-            version_info['development_win64inst_bytes'] = int(headers['Content-Length'])
-            version_info['development_win64inst_rfc2822date'] = headers['Last-Modified']
-            development_win64inst_time = parsedate_tz(headers['Last-Modified'])
-            print(('Got date ' + str(development_win64inst_time) + ' for ' + version_info['development']))
-            version_info['development_win64inst_ts'] = mktime_tz(development_win64inst_time)
+            version_info['development_winintel64_bytes'] = int(headers['Content-Length'])
+            version_info['development_winintel64_rfc2822date'] = headers['Last-Modified']
+            development_winintel64_time = parsedate_tz(headers['Last-Modified'])
+            print(('Got date ' + str(development_winintel64_time) + ' for ' + version_info['development']))
+            version_info['development_winintel64_ts'] = mktime_tz(development_winintel64_time)
         except (TypeError, urllib.error.HTTPError):
             print(('= No date for ' + repr(version_info['development']) + ' ='))
-            version_info['development_win64inst_bytes'] = 0
-            version_info['development_win64inst_rfc2822date'] = 'unknown'
-            version_info['development_win64inst_ts'] = 0
+            version_info['development_winintel64_bytes'] = 0
+            version_info['development_winintel64_rfc2822date'] = 'unknown'
+            version_info['development_winintel64_ts'] = 0
 
         try:
             req = urllib.request.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['development'] + '.exe')
             req.get_method = lambda : 'HEAD'
             resp = urllib.request.urlopen(req)
             headers = dict(resp.info())
-            version_info['development_win32inst_bytes'] = int(headers['Content-Length'])
-            version_info['development_win32inst_rfc2822date'] = headers['Last-Modified']
-            development_win32inst_time = parsedate_tz(headers['Last-Modified'])
-            print(('Got date ' + str(development_win32inst_time) + ' for ' + version_info['development']))
-            version_info['development_win32inst_ts'] = mktime_tz(development_win32inst_time)
+            version_info['development_winintel32_bytes'] = int(headers['Content-Length'])
+            version_info['development_winintel32_rfc2822date'] = headers['Last-Modified']
+            development_winintel32_time = parsedate_tz(headers['Last-Modified'])
+            print(('Got date ' + str(development_winintel32_time) + ' for ' + version_info['development']))
+            version_info['development_winintel32_ts'] = mktime_tz(development_winintel32_time)
         except (TypeError, urllib.error.HTTPError):
             print(('= No date for ' + repr(version_info['development']) + ' ='))
-            version_info['development_win32inst_bytes'] = 0
-            version_info['development_win32inst_rfc2822date'] = 'unknown'
-            version_info['development_win32inst_ts'] = 0
+            version_info['development_winintel32_bytes'] = 0
+            version_info['development_winintel32_rfc2822date'] = 'unknown'
+            version_info['development_winintel32_ts'] = 0
 
         req = urllib.request.Request(url_pfx + 'osx/Wireshark%20' + version_info['stable'] + '%20Intel%2064.dmg')
         req.get_method = lambda : 'HEAD'
         resp = urllib.request.urlopen(req)
         headers = dict(resp.info())
-        version_info['stable_macos64inst_bytes'] = int(headers['Content-Length'])
-        version_info['stable_macos64inst_kilobytes'] = float(version_info['stable_macos64inst_bytes']) / 1024
-        version_info['stable_macos64inst_megabytes'] = float(version_info['stable_macos64inst_bytes']) / 1024 / 1024
-        version_info['stable_macos64inst_rfc2822date'] = headers['Last-Modified']
-        stable_macos64inst_time = parsedate_tz(headers['Last-Modified'])
-        print(('Got date ' + str(stable_macos64inst_time) + ' for ' + version_info['stable']))
-        version_info['stable_macos64inst_ts'] = mktime_tz(stable_macos64inst_time)
+        version_info['stable_macos64intel_bytes'] = int(headers['Content-Length'])
+        version_info['stable_macos64intel_kilobytes'] = float(version_info['stable_macos64intel_bytes']) / 1024
+        version_info['stable_macos64intel_megabytes'] = float(version_info['stable_macos64intel_bytes']) / 1024 / 1024
+        version_info['stable_macos64intel_rfc2822date'] = headers['Last-Modified']
+        stable_macos64intel_time = parsedate_tz(headers['Last-Modified'])
+        print(('Got date ' + str(stable_macos64intel_time) + ' for ' + version_info['stable']))
+        version_info['stable_macos64intel_ts'] = mktime_tz(stable_macos64intel_time)
 
     except:
         traceback.print_exc()
@@ -144,28 +144,28 @@ def main():
 {%% set oldstable = '%(oldstable)s' %%}
 {%% set development = '%(development)s' %%}
 
-{%% set stable_win64inst_bytes = '%(stable_win64inst_bytes)d' %%}
-{%% set stable_win64inst_kilobytes = '%(stable_win64inst_kilobytes).1f' %%}
-{%% set stable_win64inst_megabytes = '%(stable_win64inst_megabytes).1f' %%}
+{%% set stable_winintel64_bytes = '%(stable_winintel64_bytes)d' %%}
+{%% set stable_winintel64_kilobytes = '%(stable_winintel64_kilobytes).1f' %%}
+{%% set stable_winintel64_megabytes = '%(stable_winintel64_megabytes).1f' %%}
 
-{%% set stable_win32inst_bytes = '%(stable_win32inst_bytes)d' %%}
-{%% set stable_win32inst_kilobytes = '%(stable_win32inst_kilobytes).1f' %%}
-{%% set stable_win32inst_megabytes = '%(stable_win32inst_megabytes).1f' %%}
+{%% set stable_winintel32_bytes = '%(stable_winintel32_bytes)d' %%}
+{%% set stable_winintel32_kilobytes = '%(stable_winintel32_kilobytes).1f' %%}
+{%% set stable_winintel32_megabytes = '%(stable_winintel32_megabytes).1f' %%}
 
-{%% set stable_macos64inst_bytes = '%(stable_macos64inst_bytes)d' %%}
-{%% set stable_macos64inst_kilobytes = '%(stable_macos64inst_kilobytes).1f' %%}
-{%% set stable_macos64inst_megabytes = '%(stable_macos64inst_megabytes).1f' %%}
+{%% set stable_macos64intel_bytes = '%(stable_macos64intel_bytes)d' %%}
+{%% set stable_macos64intel_kilobytes = '%(stable_macos64intel_kilobytes).1f' %%}
+{%% set stable_macos64intel_megabytes = '%(stable_macos64intel_megabytes).1f' %%}
 
-{%% set stable_win64inst_date = %(stable_win64inst_ts).1f %%} ## %(stable_win64inst_rfc2822date)s
-{%% set stable_win32inst_date = %(stable_win32inst_ts).1f %%} ## %(stable_win32inst_rfc2822date)s
-{%% set stable_macos64inst_date = %(stable_macos64inst_ts).1f %%} ## %(stable_macos64inst_rfc2822date)s
+{%% set stable_winintel64_date = %(stable_winintel64_ts).1f %%} ## %(stable_winintel64_rfc2822date)s
+{%% set stable_winintel32_date = %(stable_winintel32_ts).1f %%} ## %(stable_winintel32_rfc2822date)s
+{%% set stable_macosintel64_date = %(stable_macos64intel_ts).1f %%} ## %(stable_macos64intel_rfc2822date)s
 
-{%% set oldstable_win64inst_date = %(oldstable_win64inst_ts).1f %%} ## %(oldstable_win64inst_rfc2822date)s
+{%% set oldstable_winintel64_date = %(oldstable_winintel64_ts).1f %%} ## %(oldstable_winintel64_rfc2822date)s
 
-{%% set development_win64inst_date = %(development_win64inst_ts).1f %%} ## %(development_win64inst_rfc2822date)s
-{%% set development_win64inst_bytes = '%(development_win64inst_bytes)d' %%}
-{%% set development_win32inst_date = %(development_win32inst_ts).1f %%} ## %(development_win32inst_rfc2822date)s
-{%% set development_win32inst_bytes = '%(development_win32inst_bytes)d' %%}
+{%% set development_winintel64_date = %(development_winintel64_ts).1f %%} ## %(development_winintel64_rfc2822date)s
+{%% set development_winintel64_bytes = '%(development_winintel64_bytes)d' %%}
+{%% set development_winintel32_date = %(development_winintel32_ts).1f %%} ## %(development_winintel32_rfc2822date)s
+{%% set development_winintel32_bytes = '%(development_winintel32_bytes)d' %%}
 
 {#
   The default prefix for each of the downloads below. fill_dl.js

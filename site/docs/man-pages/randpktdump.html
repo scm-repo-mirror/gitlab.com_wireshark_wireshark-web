@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>randpktdump - The Wireshark Network Analyzer 3.4.7</title>
+<title>randpktdump - The Wireshark Network Analyzer 3.4.8</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -117,44 +117,44 @@
 
 <p>To see program arguments:</p>
 
-<pre><code>    randpktdump --help</code></pre>
+<pre><code>randpktdump --help</code></pre>
 
 <p>To see program version:</p>
 
-<pre><code>    randpktdump --version</code></pre>
+<pre><code>randpktdump --version</code></pre>
 
 <p>To see interfaces:</p>
 
-<pre><code>    randpktdump --extcap-interfaces
+<pre><code>  randpktdump --extcap-interfaces
 
-  Example output:
-    interface {value=randpkt}{display=Random packet generator}</code></pre>
+Example output:
+  interface {value=randpkt}{display=Random packet generator}</code></pre>
 
 <p>To see interface DLTs:</p>
 
-<pre><code>    randpktdump --extcap-interface=randpkt --extcap-dlts
+<pre><code>  randpktdump --extcap-interface=randpkt --extcap-dlts
 
-  Example output:
-    dlt {number=1}{name=randpkt}{display=Ethernet}</code></pre>
+Example output:
+  dlt {number=1}{name=randpkt}{display=Ethernet}</code></pre>
 
 <p>To see interface configuration options:</p>
 
-<pre><code>    randpktdump --extcap-interface=randpkt --extcap-config
+<pre><code>  randpktdump --extcap-interface=randpkt --extcap-config
 
-  Example output:
-    arg {number=0}{call=--maxbytes}{display=Max bytes in a packet}{type=unsigned}{range=1,5000}{default=5000}{tooltip=The max number of bytes in a packet}
-    arg {number=1}{call=--count}{display=Number of packets}{type=long}{default=1000}{tooltip=Number of packets to generate (-1 for infinite)}
-    arg {number=2}{call=--delay}{display=Packet delay (ms)}{type=long}{default=0}{tooltip=Milliseconds to wait after writing each packet}
-    arg {number=3}{call=--random-type}{display=Random type}{type=boolflag}{default=false}{tooltip=The packets type is randomly chosen}
-    arg {number=4}{call=--all-random}{display=All random packets}{type=boolflag}{default=false}{tooltip=Packet type for each packet is randomly chosen}
-    arg {number=5}{call=--type}{display=Type of packet}{type=selector}{tooltip=Type of packet to generate}
-    value {arg=5}{value=arp}{display=Address Resolution Protocol}
-    [...]
-    value {arg=5}{value=usb-linux}{display=Universal Serial Bus with Linux specific header}</code></pre>
+Example output:
+  arg {number=0}{call=--maxbytes}{display=Max bytes in a packet}{type=unsigned}{range=1,5000}{default=5000}{tooltip=The max number of bytes in a packet}
+  arg {number=1}{call=--count}{display=Number of packets}{type=long}{default=1000}{tooltip=Number of packets to generate (-1 for infinite)}
+  arg {number=2}{call=--delay}{display=Packet delay (ms)}{type=long}{default=0}{tooltip=Milliseconds to wait after writing each packet}
+  arg {number=3}{call=--random-type}{display=Random type}{type=boolflag}{default=false}{tooltip=The packets type is randomly chosen}
+  arg {number=4}{call=--all-random}{display=All random packets}{type=boolflag}{default=false}{tooltip=Packet type for each packet is randomly chosen}
+  arg {number=5}{call=--type}{display=Type of packet}{type=selector}{tooltip=Type of packet to generate}
+  value {arg=5}{value=arp}{display=Address Resolution Protocol}
+  [...]
+  value {arg=5}{value=usb-linux}{display=Universal Serial Bus with Linux specific header}</code></pre>
 
 <p>To capture:</p>
 
-<pre><code>    randpktdump --extcap-interface=randpkt --fifo=/tmp/randpkt.pcapng --capture</code></pre>
+<pre><code>randpktdump --extcap-interface=randpkt --fifo=/tmp/randpkt.pcapng --capture</code></pre>
 
 <p>NOTE: To stop capturing CTRL+C/kill/terminate application.</p>
 
@@ -170,9 +170,9 @@
 
 <h1 id="AUTHORS">AUTHORS</h1>
 
-<pre><code>  Original Author
-  ---------------
-  Dario Lombardo             &lt;lomato[AT]gmail.com&gt;</code></pre>
+<pre><code>Original Author
+---------------
+Dario Lombardo             &lt;lomato[AT]gmail.com&gt;</code></pre>
 
 
 </body>

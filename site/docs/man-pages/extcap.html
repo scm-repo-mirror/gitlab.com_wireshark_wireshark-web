@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>extcap - The Wireshark Network Analyzer 3.4.7</title>
+<title>extcap - The Wireshark Network Analyzer 3.4.8</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -21,8 +21,8 @@
 
 <p>Without extcap, a capture can always be achieved by directly writing to a capture file:</p>
 
-<pre><code>    the-esoteric-binary --the-strange-flag --interface=stream1 --file dumpfile.pcap &amp;
-    wireshark dumpfile.pcap</code></pre>
+<pre><code>the-esoteric-binary --the-strange-flag --interface=stream1 --file dumpfile.pcap &amp;
+wireshark dumpfile.pcap</code></pre>
 
 <p>but the extcap interface allows for such a connection to be easily established and configured using the Wireshark GUI.</p>
 
@@ -81,24 +81,24 @@
 
 <p>Argument type for UI filtering for raw, or UI type for selector:</p>
 
-<pre><code>    integer
-    unsigned
-    long (may include scientific / special notation)
-    float
-    selector (display selector table, all values as strings)
-    boolean (display checkbox)
-    radio (display group of radio buttons with provided values, all values as strings)
-    fileselect (display a dialog to select a file from the filesystem, value as string)
-    multicheck (display a textbox for selecting multiple options, values as strings)
-    password (display a textbox with masked text)
-    timestamp (display a calendar)</code></pre>
+<pre><code>integer
+unsigned
+long (may include scientific / special notation)
+float
+selector (display selector table, all values as strings)
+boolean (display checkbox)
+radio (display group of radio buttons with provided values, all values as strings)
+fileselect (display a dialog to select a file from the filesystem, value as string)
+multicheck (display a textbox for selecting multiple options, values as strings)
+password (display a textbox with masked text)
+timestamp (display a calendar)</code></pre>
 
 </dd>
 <dt id="value-options">value (options)</dt>
 <dd>
 
-<pre><code>    Values for argument selection
-    arg     Argument # this value applies to</code></pre>
+<pre><code>Values for argument selection
+arg     Argument # this value applies to</code></pre>
 
 </dd>
 </dl>
@@ -107,26 +107,26 @@
 
 <p>Example 1:</p>
 
-<pre><code>    arg {number=0}{call=--channel}{display=Wi-Fi Channel}{type=integer}{required=true}
-    arg {number=1}{call=--chanflags}{display=Channel Flags}{type=radio}
-    arg {number=2}{call=--interface}{display=Interface}{type=selector}
-    value {arg=0}{range=1,11}
-    value {arg=1}{value=ht40p}{display=HT40+}
-    value {arg=1}{value=ht40m}{display=HT40-}
-    value {arg=1}{value=ht20}{display=HT20}
-    value {arg=2}{value=wlan0}{display=wlan0}</code></pre>
+<pre><code>arg {number=0}{call=--channel}{display=Wi-Fi Channel}{type=integer}{required=true}
+arg {number=1}{call=--chanflags}{display=Channel Flags}{type=radio}
+arg {number=2}{call=--interface}{display=Interface}{type=selector}
+value {arg=0}{range=1,11}
+value {arg=1}{value=ht40p}{display=HT40+}
+value {arg=1}{value=ht40m}{display=HT40-}
+value {arg=1}{value=ht20}{display=HT20}
+value {arg=2}{value=wlan0}{display=wlan0}</code></pre>
 
 <p>Example 2:</p>
 
-<pre><code>    arg {number=0}{call=--usbdevice}{USB Device}{type=selector}
-    value {arg=0}{call=/dev/sysfs/usb/foo/123}{display=Ubertooth One sn 1234}
-    value {arg=0}{call=/dev/sysfs/usb/foo/456}{display=Ubertooth One sn 8901}</code></pre>
+<pre><code>arg {number=0}{call=--usbdevice}{USB Device}{type=selector}
+value {arg=0}{call=/dev/sysfs/usb/foo/123}{display=Ubertooth One sn 1234}
+value {arg=0}{call=/dev/sysfs/usb/foo/456}{display=Ubertooth One sn 8901}</code></pre>
 
 <p>Example 3:</p>
 
-<pre><code>    arg {number=0}{call=--usbdevice}{USB Device}{type=selector}
-    arg {number=1}{call=--server}{display=IP address for log server}{type=string}{validation=(?:\d{1,3}\.){3}\d{1,3}}
-    flag {failure=Permission denied opening Ubertooth device}</code></pre>
+<pre><code>arg {number=0}{call=--usbdevice}{USB Device}{type=selector}
+arg {number=1}{call=--server}{display=IP address for log server}{type=string}{validation=(?:\d{1,3}\.){3}\d{1,3}}
+flag {failure=Permission denied opening Ubertooth device}</code></pre>
 
 <p>Example 4: arg {number=0}{call=--username}{display=Username}{type=string} arg {number=1}{call=--password}{display=Password}{type=password}</p>
 
