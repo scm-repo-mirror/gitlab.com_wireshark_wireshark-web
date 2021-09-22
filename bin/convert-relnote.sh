@@ -7,7 +7,7 @@ set -e
 
 BASEDIR=$( dirname "$0" )
 WSDIR=$( pwd )
-UPDATEDIR="$BASEDIR/../site/update/relnotes"
+UPDATEDIR="$BASEDIR/../site/update/relnotes/_src"
 RELNOTE=docbook/release-notes.html
 BUILD_CMD=ninja
 
@@ -31,11 +31,11 @@ if [ -z "$VERSION" ] ; then
     exit 1
 fi
 
-JINJAFILE="wireshark-$VERSION.html"
+RAW_FILE="wireshark-$VERSION.html"
 
-echo "Copying $RELNOTE to $UPDATEDIR/$JINJAFILE"
+echo "Copying $RELNOTE to $UPDATEDIR/$RAW_FILE"
 
-#cp $RELNOTE $UPDATEDIR/$JINJAFILE || exit 1
+#cp $RELNOTE $UPDATEDIR/$RAW_FILE || exit 1
 
 # Nice things are always just out of reach.
 # https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=16337
@@ -45,25 +45,11 @@ echo "Copying $RELNOTE to $UPDATEDIR/$JINJAFILE"
 sed -e 's:content="IE=.*">:content="IE=EmulateIE9">:' \
     < $RELNOTE \
     | gsed '/<\/head>/i <!--[if IE]><base target="_blank"><![endif]-->' \
-    > "$UPDATEDIR/$JINJAFILE" || exit 1
+    > "$UPDATEDIR/$RAW_FILE" || exit 1
 
-( cd "$UPDATEDIR" && git add "$JINJAFILE" )
+( cd "$UPDATEDIR" && git add "$RAW_FILE" )
 
-echo "Converting $RELNOTE to $JINJAFILE"
-
-cd "$BASEDIR/../site/docs/relnotes"
-
-cat > "$JINJAFILE" <<FIN
-{% extends 'layout.html' %}
-
-{% block title %}Wireshark $VERSION Release Notes{% endblock %}
-
-{% block content %}
-
-<div class="row">
-  <div class="col col-md">
-
-FIN
+echo "Converting $RELNOTE to $RAW_FILE"
 
 # Asciidoctor: /html/body[@class="article"]
 xmllint \
@@ -72,23 +58,11 @@ xmllint \
     --xpath '/html/body[@class="article"]/*' \
     "$WSDIR/$RELNOTE" \
     | sed -e 's/ *target="_top"//g' \
-    >> "$JINJAFILE"
-
-#cat $WSDIR/$RELNOTE | \
-#    sed -e 's/^<html.*<body[^>]*>//' | \
-#    sed -e 's:</body></html>::' \
-#    >> $JINJAFILE
-
-cat >> "$JINJAFILE" <<FIN
-
-  </div>{# col col-md #}
-
-</div>
-
-{% endblock content %}
-FIN
+    > "$RAW_FILE"
 
 grep 'target="_top"' -- *.html > /dev/null && echo "Remove _top from these files:"
 grep -l 'target="_top"' -- *.html
 
 "$BASEDIR/create-relnote-list.py"
+
+git add "../$RAW_FILE"
