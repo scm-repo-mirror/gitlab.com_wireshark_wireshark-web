@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>rawshark - The Wireshark Network Analyzer 3.4.8</title>
+<title>rawshark - The Wireshark Network Analyzer 3.4.9</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -75,7 +75,7 @@
 <dt id="d-encapsulation">-d &lt;encapsulation&gt;</dt>
 <dd>
 
-<p>Specify how the packet data should be dissected. The encapsulation is of the form <i>type</i><b>:</b><i>value</i>, where <i>type</i> is one of:</p>
+<p>Specify how the packet data should be dissected. The encapsulation is of the form <i>type:value</i>, where <i>type</i> is one of:</p>
 
 <p><b>encap</b>:<i>name</i> Packet data should be dissected using the libpcap/Npcap/WinPcap data link type (DLT) <i>name</i>, e.g. <b>encap:EN10MB</b> for Ethernet. Names are converted using pcap_datalink_name_to_val(). A complete list of DLTs can be found at <a href="https://www.tcpdump.org/linktypes.html">https://www.tcpdump.org/linktypes.html</a>.</p>
 
@@ -139,7 +139,7 @@
 <dt id="o-preference:value">-o &lt;preference&gt;:&lt;value&gt;</dt>
 <dd>
 
-<p>Set a preference value, overriding the default value and any value read from a preference file. The argument to the option is a string of the form <i>prefname</i><b>:</b><i>value</i>, where <i>prefname</i> is the name of the preference (which is the same name that would appear in the preference file), and <i>value</i> is the value to which it should be set.</p>
+<p>Set a preference value, overriding the default value and any value read from a preference file. The argument to the option is a string of the form <i>prefname:value</i>, where <i>prefname</i> is the name of the preference (which is the same name that would appear in the preference file), and <i>value</i> is the value to which it should be set.</p>
 
 </dd>
 <dt id="p">-p</dt>
@@ -233,7 +233,7 @@
 
 <p>The <i>preferences</i> files contain global (system-wide) and personal preference settings. If the system-wide preference file exists, it is read first, overriding the default settings. If the personal preferences file exists, it is read next, overriding any previous values. Note: If the command line option <b>-o</b> is used (possibly more than once), it will in turn override values from the preferences files.</p>
 
-<p>The preferences settings are in the form <i>prefname</i><b>:</b><i>value</i>, one per line, where <i>prefname</i> is the name of the preference and <i>value</i> is the value to which it should be set; white space is allowed between <b>:</b> and <i>value</i>. A preference setting can be continued on subsequent lines by indenting the continuation lines with white space. A <b>#</b> character starts a comment that runs to the end of the line:</p>
+<p>The preferences settings are in the form <i>prefname:value</i>, one per line, where <i>prefname</i> is the name of the preference and <i>value</i> is the value to which it should be set; white space is allowed between <b>:</b> and <i>value</i>. A preference setting can be continued on subsequent lines by indenting the continuation lines with white space. A <b>#</b> character starts a comment that runs to the end of the line:</p>
 
 <pre><code># Capture in promiscuous mode?
 # TRUE or FALSE (case-insensitive).

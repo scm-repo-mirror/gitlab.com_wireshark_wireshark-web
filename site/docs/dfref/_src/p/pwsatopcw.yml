@@ -9,51 +9,51 @@ protocol_fields:
 - field_data_type: Label
   field_descr: Control Word
   field_name: pwsatop.cw
-  field_versions: 1.4.0 to 3.4.8
+  field_versions: 1.4.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Bits 0 to 3
   field_name: pwsatop.cw.bits03
-  field_versions: 1.2.0 to 3.4.8
+  field_versions: 1.2.0 to 3.4.9
 - field_data_type: Label
   field_descr: Bits 0..3 of Control Word must be 0
   field_name: pwsatop.cw.bits03.not_zero
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Fragmentation
   field_name: pwsatop.cw.frag
-  field_versions: 1.2.0 to 3.4.8
+  field_versions: 1.2.0 to 3.4.9
 - field_data_type: Label
   field_descr: Fragmentation of payload is not allowed for SAToP
   field_name: pwsatop.cw.frag.not_allowed
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: 'L bit: TDM payload state'
   field_name: pwsatop.cw.lbit
-  field_versions: 1.2.0 to 3.4.8
+  field_versions: 1.2.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Length
   field_name: pwsatop.cw.length
-  field_versions: 1.2.0 to 3.4.8
+  field_versions: 1.2.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: 'R bit: Local CE-bound IWF'
   field_name: pwsatop.cw.rbit
-  field_versions: 1.2.0 to 3.4.8
+  field_versions: 1.2.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Reserved
   field_name: pwsatop.cw.rsv
-  field_versions: 1.2.0 to 3.4.8
+  field_versions: 1.2.0 to 3.4.9
 - field_data_type: Label
   field_descr: RSV bits of Control Word must be 0
   field_name: pwsatop.cw.rsv.not_zero
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Sequence number
   field_name: pwsatop.cw.seqno
-  field_versions: 1.2.0 to 3.4.8
+  field_versions: 1.2.0 to 3.4.9
 - field_data_type: Label
   field_descr: PW packet size (%d) is too small to carry sensible information
   field_name: pwsatop.packet_size_too_small
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Sequence of bytes
   field_descr: Padding
   field_name: pwsatop.padding
@@ -61,18 +61,18 @@ protocol_fields:
 - field_data_type: Sequence of bytes
   field_descr: TDM payload
   field_name: pwsatop.payload
-  field_versions: 1.2.0 to 3.4.8
+  field_versions: 1.2.0 to 3.4.9
 - field_data_type: Signed integer, 4 bytes
   field_descr: TDM payload length
   field_name: pwsatop.payload.len
-  field_versions: 1.4.0 to 3.4.8
+  field_versions: 1.4.0 to 3.4.9
 - field_data_type: Label
   field_descr: 'Bad Length: too small'
   field_name: pwsatop.payload.size_invalid
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: 'SAToP payload: omitted to conserve bandwidth'
   field_name: pwsatop.payload.undecoded
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 protocol_name: pwsatopcw
-protocol_versions: 1.2.0 to 3.4.8
+protocol_versions: 1.2.0 to 3.4.9

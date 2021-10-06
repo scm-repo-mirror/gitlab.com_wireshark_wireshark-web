@@ -7,7 +7,7 @@ set -e
 
 BASEDIR=$( dirname "$0" )
 WSDIR=$( pwd )
-UPDATEDIR="$BASEDIR/../site/update/relnotes/_src"
+UPDATEDIR="$BASEDIR/../site/update/relnotes"
 RELNOTE=docbook/release-notes.html
 BUILD_CMD=ninja
 
@@ -31,11 +31,11 @@ if [ -z "$VERSION" ] ; then
     exit 1
 fi
 
-RAW_FILE="wireshark-$VERSION.html"
+VER_FILE="wireshark-$VERSION.html"
 
-echo "Copying $RELNOTE to $UPDATEDIR/$RAW_FILE"
+echo "Copying $RELNOTE to $UPDATEDIR/$VER_FILE"
 
-#cp $RELNOTE $UPDATEDIR/$RAW_FILE || exit 1
+#cp $RELNOTE $UPDATEDIR/$VER_FILE || exit 1
 
 # Nice things are always just out of reach.
 # https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=16337
@@ -45,11 +45,13 @@ echo "Copying $RELNOTE to $UPDATEDIR/$RAW_FILE"
 sed -e 's:content="IE=.*">:content="IE=EmulateIE9">:' \
     < $RELNOTE \
     | gsed '/<\/head>/i <!--[if IE]><base target="_blank"><![endif]-->' \
-    > "$UPDATEDIR/$RAW_FILE" || exit 1
+    > "$UPDATEDIR/$VER_FILE" || exit 1
 
-( cd "$UPDATEDIR" && git add "$RAW_FILE" )
+( cd "$UPDATEDIR" && git add "$VER_FILE" )
 
-echo "Converting $RELNOTE to $RAW_FILE"
+echo "Converting $RELNOTE to $VER_FILE"
+
+cd "$BASEDIR/../site/docs/relnotes/_src"
 
 # Asciidoctor: /html/body[@class="article"]
 xmllint \
@@ -58,11 +60,11 @@ xmllint \
     --xpath '/html/body[@class="article"]/*' \
     "$WSDIR/$RELNOTE" \
     | sed -e 's/ *target="_top"//g' \
-    > "$RAW_FILE"
+    > "$VER_FILE"
 
 grep 'target="_top"' -- *.html > /dev/null && echo "Remove _top from these files:"
 grep -l 'target="_top"' -- *.html
 
 "$BASEDIR/create-relnote-list.py"
 
-git add "../$RAW_FILE"
+git add "../$VER_FILE"

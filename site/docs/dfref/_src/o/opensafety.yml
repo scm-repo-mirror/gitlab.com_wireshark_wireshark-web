@@ -5,44 +5,44 @@ protocol_fields:
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: CRC
   field_name: opensafety.crc.data
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Label
   field_descr: Frame 2 CRC is encoded with byte 6 of SCM UDID due to payload length
     of 0 in frame 2 or SLIM SSDO
   field_name: opensafety.crc.error.crc2_scm_udid_encoded
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Label
   field_descr: Frame 1 CRC invalid, Possible error in package
   field_name: opensafety.crc.error.frame1_invalid
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: Frame 1 is valid, frame 2 id is invalid
   field_name: opensafety.crc.error.frame1_valid_frame2_invalid
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: Frame 2 CRC invalid, Possible error in package or crc calculation
   field_name: opensafety.crc.error.frame2_invalid
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: Frame 2 CRC invalid, SCM UDID was not auto-detected
   field_name: opensafety.crc.error.frame2_unknown_scmudid
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: CRC Type
   field_name: opensafety.crc.type
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Is Valid
   field_name: opensafety.crc.valid
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Label
   field_descr: Frame 1 SPDO CRC is Slim SSDO CRC16 0x5935
   field_name: opensafety.crc.warning.wrong_crc_for_spdo
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Is Valid
   field_name: opensafety.crc2.valid
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Sequence of bytes
   field_descr: Data
   field_name: opensafety.data
@@ -50,92 +50,92 @@ protocol_fields:
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Length
   field_name: opensafety.length
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Byte Offset
   field_name: opensafety.msg.byte_offset
-  field_versions: 2.2.0 to 3.4.8
+  field_versions: 2.2.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Direction
   field_name: opensafety.msg.direction
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Label
   field_descr: ID for frame 2 is not the same as for frame 1
   field_name: opensafety.msg.error.id.mismatch
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: SPDO address is invalid
   field_name: opensafety.msg.error.spdo_address_invalid
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: Unknown openSAFETY message type
   field_name: opensafety.msg.error.unknown_type
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Message
   field_name: opensafety.msg.id
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Safety Domain
   field_name: opensafety.msg.network
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Safety Node
   field_name: opensafety.msg.node
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: SN send to
   field_name: opensafety.msg.receiver
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: SN send from
   field_name: opensafety.msg.sender
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Type
   field_name: opensafety.msg.type
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Label
   field_descr: SDN is assumed with 1 to allow 40bit dissection
   field_name: opensafety.msg.warning.default_domain_40bit
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Label
   field_descr: Calculation for payload length yielded non-positive result
   field_name: opensafety.msg.warning.reassembly_length_not_positive
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: Reassembled message size differs from size in header
   field_name: opensafety.msg.warning.reassembly_size_fail
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: Unknown payload format detected
   field_name: opensafety.msg.warning.unknown_format
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Character string
   field_descr: SCM UDID Configured
   field_name: opensafety.scm_udid
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Character string
   field_descr: SCM UDID Auto Detect
   field_name: opensafety.scm_udid.auto
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: Auto detected payload as SCM UDID
   field_name: opensafety.scm_udid.note.autodetected
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: openSAFETY protocol settings are invalid! SCM UDID first octet will
     be assumed to be 00
   field_name: opensafety.scm_udid.note.invalid_preference
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: SCM UDID Valid
   field_name: opensafety.scm_udid.valid
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: SCM UDID unknown, assuming 00 as first UDID octet
   field_name: opensafety.scm_udid.warning.assuming_first_octet
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Character string
   field_descr: SCM UDID Auto Detect
   field_name: opensafety.scm_udid_auto
@@ -147,43 +147,43 @@ protocol_fields:
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Additional SADDR
   field_name: opensafety.snmt.additional.saddr
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Additional TxSPDO
   field_name: opensafety.snmt.additional.txspdo
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Error Code
   field_name: opensafety.snmt.error_code
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Error Group
   field_name: opensafety.snmt.error_group
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 5 bytes
   field_descr: Initial CT
   field_name: opensafety.snmt.initct
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: SNMT Master
   field_name: opensafety.snmt.master
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Parameter Request Type
   field_name: opensafety.snmt.parameter_type
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: SCM
   field_name: opensafety.snmt.scm
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Extended Service ID
   field_name: opensafety.snmt.service_id
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: SNMT Slave
   field_name: opensafety.snmt.slave
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Sequence of bytes
   field_descr: Parameter Timestamp
   field_name: opensafety.snmt.timestamp
@@ -191,55 +191,55 @@ protocol_fields:
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Tool ID
   field_name: opensafety.snmt.tool_id
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Ethernet or other MAC address
   field_descr: UDID for SN
   field_name: opensafety.snmt.udid
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Label
   field_descr: Mapping entry
   field_name: opensafety.sod.mapping
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Mapping size
   field_name: opensafety.sod.mapping.bits
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Parameter Checksum
   field_name: opensafety.sod.parameter.checksum
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Parameter Timestamp
   field_name: opensafety.sod.parameter.timestamp
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Connection Valid Bit
   field_name: opensafety.spdo.connection_valid
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Consecutive Time
   field_name: opensafety.spdo.ct
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Unsigned integer, 5 bytes
   field_descr: Consecutive Time 40bit
   field_name: opensafety.spdo.ct40bit
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Send to
   field_name: opensafety.spdo.direction
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: SPDO Feature Flags
   field_name: opensafety.spdo.featureflags
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: 40Bit Counter
   field_name: opensafety.spdo.features.40bitactive
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: 40Bit Request
   field_name: opensafety.spdo.features.40bitrequest
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Sequence of bytes
   field_descr: SPDO Payload
   field_name: opensafety.spdo.payload
@@ -255,15 +255,15 @@ protocol_fields:
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Time Request Counter
   field_name: opensafety.spdo.time.request_counter
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Time Request from
   field_name: opensafety.spdo.time.request_from
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Time Request by
   field_name: opensafety.spdo.time.request_to
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: Internal Time SN
   field_name: opensafety.spdo.time.sn
@@ -271,75 +271,75 @@ protocol_fields:
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Abort Code
   field_name: opensafety.ssdo.abortcode
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: SSDO Client
   field_name: opensafety.ssdo.client
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Character string
   field_descr: Ext. Parameter
   field_name: opensafety.ssdo.extpar
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Parameter Set CRC
   field_name: opensafety.ssdo.extpar.crc
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Sequence of bytes
   field_descr: Ext. Parameter Data
   field_name: opensafety.ssdo.extpar.data
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Parameter Set Length
   field_name: opensafety.ssdo.extpar.length
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Parameter Set for SADDR
   field_name: opensafety.ssdo.extpar.saddr
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Additional Parameter Set
   field_name: opensafety.ssdo.extpar.setnr
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Timestamp
   field_name: opensafety.ssdo.extpar.timestamp
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Parameter Set Version
   field_name: opensafety.ssdo.extpar.version
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Frame number
   field_descr: Message fragment
   field_name: opensafety.ssdo.fragment
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Message fragment count
   field_name: opensafety.ssdo.fragment.count
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Frame number
   field_descr: Message defragmentation error
   field_name: opensafety.ssdo.fragment.error
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Message has multiple tail fragments
   field_name: opensafety.ssdo.fragment.multiple_tails
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Message fragment overlap
   field_name: opensafety.ssdo.fragment.overlap
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Message fragment overlapping with conflicting data
   field_name: opensafety.ssdo.fragment.overlap.conflicts
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Message fragment too long
   field_name: opensafety.ssdo.fragment.too_long_fragment
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Label
   field_descr: Message fragments
   field_name: opensafety.ssdo.fragments
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Inhibit Time
   field_name: opensafety.ssdo.inhibittime
@@ -347,47 +347,47 @@ protocol_fields:
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: SSDO Server
   field_name: opensafety.ssdo.master
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Sequence of bytes
   field_descr: SOD Payload
   field_name: opensafety.ssdo.payload
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: SOD Payload Size
   field_name: opensafety.ssdo.payloadsize
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Wrong/missing segment
   field_name: opensafety.ssdo.preload.error
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Preload Queue Size
   field_name: opensafety.ssdo.preload.queuesize
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Sequence of bytes
   field_descr: Reassembled Data
   field_name: opensafety.ssdo.reassembled.data
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Frame number
   field_descr: Reassembled in
   field_name: opensafety.ssdo.reassembled.in
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Reassembled length
   field_name: opensafety.ssdo.reassembled.length
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: SOD Access Command
   field_name: opensafety.ssdo.sacmd
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Abort Transfer
   field_name: opensafety.ssdo.sacmd.abort_transfer
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Access Direction
   field_name: opensafety.ssdo.sacmd.access
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Block Transfer
   field_name: opensafety.ssdo.sacmd.block_transfer
@@ -395,15 +395,15 @@ protocol_fields:
 - field_data_type: Boolean
   field_descr: End Segment
   field_name: opensafety.ssdo.sacmd.end_segment
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Initiate Transfer
   field_name: opensafety.ssdo.sacmd.initiate
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Preload Transfer
   field_name: opensafety.ssdo.sacmd.preload
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Reserved
   field_name: opensafety.ssdo.sacmd.reserved
@@ -411,15 +411,15 @@ protocol_fields:
 - field_data_type: Boolean
   field_descr: Segmentation
   field_name: opensafety.ssdo.sacmd.segmentation
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Toggle Bit
   field_name: opensafety.ssdo.sacmd.toggle
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: SOD Access Request Number
   field_name: opensafety.ssdo.sano
-  field_versions: 1.6.0 to 3.4.8
+  field_versions: 1.6.0 to 3.4.9
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: SOD Segment Size
   field_name: opensafety.ssdo.segmentsize
@@ -435,18 +435,18 @@ protocol_fields:
 - field_data_type: Sequence of bytes
   field_descr: SOD Data
   field_name: opensafety.ssdo.sodentry.data
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: SOD Index
   field_name: opensafety.ssdo.sodentry.index
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: SOD Entry Size
   field_name: opensafety.ssdo.sodentry.size
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: SOD Sub Index
   field_name: opensafety.ssdo.sodentry.subindex
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 protocol_name: opensafety
-protocol_versions: 1.6.0 to 3.4.8
+protocol_versions: 1.6.0 to 3.4.9

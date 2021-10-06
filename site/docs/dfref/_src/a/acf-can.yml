@@ -5,79 +5,79 @@ protocol_fields:
 - field_data_type: Unsigned integer, 1 byte
   field_descr: CAN Bus Identifier
   field_name: acf-can.bus_id
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Label
   field_descr: Message is cropped, no space for header
   field_name: acf-can.expert.header_cropped
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Label
   field_descr: Incorrect msg id, shall be 0..1FF when EFF flag is not set
   field_name: acf-can.expert.incorrect_can_id
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Label
   field_descr: Incorrect payload length, shall be [0..8] when FDF flag is not set
   field_name: acf-can.expert.incorrect_datalen
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Label
   field_descr: Incorrect FD payload length, shall be [0..8, 12, 16, 20, 32, 48, 64]
     when FDF flag is set
   field_name: acf-can.expert.incorrect_fd_datalen
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Flags
   field_name: acf-can.flags
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: CAN Flexible Data-rate Format
   field_name: acf-can.flags.fdf
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Message Timestamp Valid
   field_name: acf-can.flags.mtv
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Padding Length
   field_name: acf-can.flags.pad
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Unsigned integer, 8 bytes
   field_descr: Message Timestamp
   field_name: acf-can.message_timestamp
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Reserved Bits
   field_name: acf-can.rsv1
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Remote Transmission Request Flag
   field_name: can.flags.rtr
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Extended Flag
   field_name: can.flags.xtd
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: CAN Message Identifier
   field_name: can.id
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Frame-Length
   field_name: can.len
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Sequence of bytes
   field_descr: Padding
   field_name: can.padding
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Reserved
   field_name: can.reserved
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Bit Rate Setting
   field_name: canfd.flags.brs
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Error Message Flag
   field_name: canfd.flags.esi
-  field_versions: 3.2.0 to 3.4.8
+  field_versions: 3.2.0 to 3.4.9
 protocol_name: acf-can
-protocol_versions: 3.2.0 to 3.4.8
+protocol_versions: 3.2.0 to 3.4.9

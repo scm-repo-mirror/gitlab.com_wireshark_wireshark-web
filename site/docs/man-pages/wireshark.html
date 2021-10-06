@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>wireshark - The Wireshark Network Analyzer 3.4.8</title>
+<title>wireshark - The Wireshark Network Analyzer 3.4.9</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -170,7 +170,7 @@
 <dt id="a---autostop-capture-autostop-condition">-a|--autostop &lt;capture autostop condition&gt;</dt>
 <dd>
 
-<p>Specify a criterion that specifies when <b>Wireshark</b> is to stop writing to a capture file. The criterion is of the form <i>test</i><b>:</b><i>value</i>, where <i>test</i> is one of:</p>
+<p>Specify a criterion that specifies when <b>Wireshark</b> is to stop writing to a capture file. The criterion is of the form <i>test:value</i>, where <i>test</i> is one of:</p>
 
 <p><b>duration</b>:<i>value</i> Stop writing to a capture file after <i>value</i> seconds have elapsed. Floating point values (e.g. 0.5) are allowed.</p>
 
@@ -190,7 +190,7 @@
 
 <p>With the <i>files</i> option it&#39;s also possible to form a &quot;ring buffer&quot;. This will fill up new files until the number of files specified, at which point <b>Wireshark</b> will discard the data in the first file and start writing to that file and so on. If the <i>files</i> option is not set, new files filled up until one of the capture stop conditions match (or until the disk is full).</p>
 
-<p>The criterion is of the form <i>key</i><b>:</b><i>value</i>, where <i>key</i> is one of:</p>
+<p>The criterion is of the form <i>key:value</i>, where <i>key</i> is one of:</p>
 
 <p><b>duration</b>:<i>value</i> switch to the next file after <i>value</i> seconds have elapsed, even if the current file is not completely filled up. Floating point values (e.g. 0.5) are allowed.</p>
 
@@ -414,7 +414,7 @@
 <dt id="o-preference-recent-setting">-o &lt;preference/recent setting&gt;</dt>
 <dd>
 
-<p>Set a preference or recent value, overriding the default value and any value read from a preference/recent file. The argument to the flag is a string of the form <i>prefname</i><b>:</b><i>value</i>, where <i>prefname</i> is the name of the preference/recent value (which is the same name that would appear in the preference/recent file), and <i>value</i> is the value to which it should be set. Since <b>Ethereal</b> 0.10.12, the recent settings replaces the formerly used -B, -P and -T flags to manipulate the GUI dimensions.</p>
+<p>Set a preference or recent value, overriding the default value and any value read from a preference/recent file. The argument to the flag is a string of the form <i>prefname:value</i>, where <i>prefname</i> is the name of the preference/recent value (which is the same name that would appear in the preference/recent file), and <i>value</i> is the value to which it should be set. Since <b>Ethereal</b> 0.10.12, the recent settings replaces the formerly used -B, -P and -T flags to manipulate the GUI dimensions.</p>
 
 <p>If <i>prefname</i> is &quot;uat&quot;, you can override settings in various user access tables using the form uat<b>:</b><i>uat filename</i>:<i>uat record</i>. <i>uat filename</i> must be the name of a UAT file, e.g. <i>user_dlts</i>. <i>uat_record</i> must be in the form of a valid record for that file, including quotes. For instance, to specify a user DLT from the command line, you would use</p>
 
@@ -434,7 +434,7 @@
 
 <p>Special path settings usually detected automatically. This is used for special cases, e.g. starting Wireshark from a known location on an USB stick.</p>
 
-<p>The criterion is of the form <i>key</i><b>:</b><i>path</i>, where <i>key</i> is one of:</p>
+<p>The criterion is of the form <i>key:path</i>, where <i>key</i> is one of:</p>
 
 <p><b>persconf</b>:<i>path</i> path of personal configuration files, like the preferences files.</p>
 
@@ -522,7 +522,7 @@
 <dt id="X-eXtension-options">-X &lt;eXtension options&gt;</dt>
 <dd>
 
-<p>Specify an option to be passed to an <b>Wireshark</b> module. The eXtension option is in the form <i>extension_key</i><b>:</b><i>value</i>, where <i>extension_key</i> can be:</p>
+<p>Specify an option to be passed to an <b>Wireshark</b> module. The eXtension option is in the form <i>extension_key:value</i>, where <i>extension_key</i> can be:</p>
 
 <p><b>lua_script</b>:<i>lua_script_filename</i> tells <b>Wireshark</b> to load the given script in addition to the default Lua scripts.</p>
 
@@ -1119,15 +1119,17 @@
 
 <p>When Wireshark starts, the color filters are loaded from:</p>
 
-<ol>
+<dl>
 
-<li><p>The user&#39;s personal color filters file or, if that does not exist,</p>
+<dt id="The-users-personal-color-filters-file-or-if-that-does-not-exist">1. The user&#39;s personal color filters file or, if that does not exist,</dt>
+<dd>
 
-</li>
-<li><p>The global color filters file.</p>
+</dd>
+<dt id="The-global-color-filters-file">2. The global color filters file.</dt>
+<dd>
 
-</li>
-</ol>
+</dd>
+</dl>
 
 <p>If neither of these exist then the packets will not be colored.</p>
 
@@ -2235,7 +2237,7 @@ Calc:AVG frame.pkt_len</code></pre>
 
 <p>The <i>preferences</i> files contain global (system-wide) and personal preference settings. If the system-wide preference file exists, it is read first, overriding the default settings. If the personal preferences file exists, it is read next, overriding any previous values. Note: If the command line flag <b>-o</b> is used (possibly more than once), it will in turn override values from the preferences files.</p>
 
-<p>The preferences settings are in the form <i>prefname</i><b>:</b><i>value</i>, one per line, where <i>prefname</i> is the name of the preference and <i>value</i> is the value to which it should be set; white space is allowed between <b>:</b> and <i>value</i>. A preference setting can be continued on subsequent lines by indenting the continuation lines with white space. A <b>#</b> character starts a comment that runs to the end of the line:</p>
+<p>The preferences settings are in the form <i>prefname:value</i>, one per line, where <i>prefname</i> is the name of the preference and <i>value</i> is the value to which it should be set; white space is allowed between <b>:</b> and <i>value</i>. A preference setting can be continued on subsequent lines by indenting the continuation lines with white space. A <b>#</b> character starts a comment that runs to the end of the line:</p>
 
 <pre><code># Vertical scrollbars should be on right side?
 # TRUE or FALSE (case-insensitive).
@@ -2294,7 +2296,7 @@ tcp     # a comment</code></pre>
 
 <p># Comments must be prepended by the # sign! 192.168.0.0/24 ws_test_network</p>
 
-<p>A partially matched name will be printed as &quot;subnet-name.remaining-address&quot;. For example, &quot;192.168.0.1&quot; under the subnet above would be printed as &quot;ws_test_network.1&quot;; if the mask length above had been 16 rather than 24, the printed address would be ``ws_test_network.0.1&quot;.</p>
+<p>A partially matched name will be printed as &quot;subnet-name.remaining-address&quot;. For example, &quot;192.168.0.1&quot; under the subnet above would be printed as &quot;ws_test_network.1&quot;; if the mask length above had been 16 rather than 24, the printed address would be &quot;ws_test_network.0.1&quot;.</p>
 
 </dd>
 <dt id="Name-Resolution-ethers">Name Resolution (ethers)</dt>
@@ -3902,6 +3904,7 @@ Jeffrey Wildman             &lt;jeffrey.wildman[AT]ll.mit.edu&gt;</code></pre>
     Marie Janssen               &lt;jamuraa[AT]google.com&gt;
     Marios Makassikis   &lt;mmakassikis[AT]gmail.com&gt;
     Marius Paliga               &lt;marius.paliga[AT]gmail.com&gt;
+    Marius Preuten              &lt;marius.preuten[AT]lancom.de&gt;
     Mariusz Zaborski    &lt;oshogbo[AT]vexillium.org&gt;
     Mark Ciechanowski   &lt;markciechanowski[AT]gmail.com&gt;
     Mark Cunningham             &lt;launchpad[AT]markcunningham.ie&gt;
@@ -4294,6 +4297,7 @@ Micha Reiser            &lt;michafamreiser.ch&gt;
     jfp_martin          &lt;john[AT]purplemeanie.co.uk&gt;
     kardam                      &lt;netkardam[AT]gmail.com&gt;
     kkoizumi            &lt;kkoizumi46[AT]gmail.com&gt;
+    kor                 &lt;drkor[AT]bk.ru&gt;
     liningjie           &lt;1350445139[AT]qq.com&gt;
     mkg20001            &lt;mkg20001[AT]gmail.com&gt;
     naf                 &lt;naf[AT]sdf.org&gt;

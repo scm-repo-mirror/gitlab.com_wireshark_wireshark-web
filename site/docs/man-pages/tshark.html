@@ -2,7 +2,7 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<title>tshark - The Wireshark Network Analyzer 3.4.8</title>
+<title>tshark - The Wireshark Network Analyzer 3.4.9</title>
 <link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 </head>
@@ -68,7 +68,7 @@
 <dt id="a---autostop-capture-autostop-condition">-a|--autostop &lt;capture autostop condition&gt;</dt>
 <dd>
 
-<p>Specify a criterion that specifies when <b>TShark</b> is to stop writing to a capture file. The criterion is of the form <i>test</i><b>:</b><i>value</i>, where <i>test</i> is one of:</p>
+<p>Specify a criterion that specifies when <b>TShark</b> is to stop writing to a capture file. The criterion is of the form <i>test:value</i>, where <i>test</i> is one of:</p>
 
 <p><b>duration</b>:<i>value</i> Stop writing to a capture file after <i>value</i> seconds have elapsed. Floating point values (e.g. 0.5) are allowed.</p>
 
@@ -88,7 +88,7 @@
 
 <p>With the <i>files</i> option it&#39;s also possible to form a &quot;ring buffer&quot;. This will fill up new files until the number of files specified, at which point <b>TShark</b> will discard the data in the first file and start writing to that file and so on. If the <i>files</i> option is not set, new files filled up until one of the capture stop conditions match (or until the disk is full).</p>
 
-<p>The criterion is of the form <i>key</i><b>:</b><i>value</i>, where <i>key</i> is one of:</p>
+<p>The criterion is of the form <i>key:value</i>, where <i>key</i> is one of:</p>
 
 <p><b>duration</b>:<i>value</i> switch to the next file after <i>value</i> seconds have elapsed, even if the current file is not completely filled up. Floating point values (e.g. 0.5) are allowed.</p>
 
@@ -420,7 +420,7 @@
 <dt id="o-preference:value">-o &lt;preference&gt;:&lt;value&gt;</dt>
 <dd>
 
-<p>Set a preference value, overriding the default value and any value read from a preference file. The argument to the option is a string of the form <i>prefname</i><b>:</b><i>value</i>, where <i>prefname</i> is the name of the preference (which is the same name that would appear in the preference file), and <i>value</i> is the value to which it should be set.</p>
+<p>Set a preference value, overriding the default value and any value read from a preference file. The argument to the option is a string of the form <i>prefname:value</i>, where <i>prefname</i> is the name of the preference (which is the same name that would appear in the preference file), and <i>value</i> is the value to which it should be set.</p>
 
 </dd>
 <dt id="O-protocols">-O &lt;protocols&gt;</dt>
@@ -621,7 +621,7 @@ tshark -T jsonraw -j &quot;http tcp ip&quot; -x -r file.pcap</code></pre>
 <dt id="X-eXtension-options">-X &lt;eXtension options&gt;</dt>
 <dd>
 
-<p>Specify an option to be passed to a <b>TShark</b> module. The eXtension option is in the form <i>extension_key</i><b>:</b><i>value</i>, where <i>extension_key</i> can be:</p>
+<p>Specify an option to be passed to a <b>TShark</b> module. The eXtension option is in the form <i>extension_key:value</i>, where <i>extension_key</i> can be:</p>
 
 <p><b>lua_script</b>:<i>lua_script_filename</i> tells <b>TShark</b> to load the given script in addition to the default Lua scripts.</p>
 
@@ -1146,7 +1146,7 @@ Time            |     Frames     |      Bytes     |     FRAMES     |     BYTES  
 
 <p>This option can be used multiple times on the command line.</p>
 
-<p>If the optional <i>filter</i> is provided, the stats will only be calculated for those frames that match that filter. Example: <b>-z &quot;mac-lte,stat,mac-lte.rnti</b>3000&quot;&gt; will only collect stats for UEs with an assigned RNTI whose value is more than 3000.</p>
+<p>If the optional <i>filter</i> is provided, the stats will only be calculated for those frames that match that filter. Example: <b>-z &quot;mac-lte,stat,mac-lte.rnti&gt;3000&quot;</b> will only collect stats for UEs with an assigned RNTI whose value is more than 3000.</p>
 
 </dd>
 <dt id="z-megaco-rtd-filter"><b>-z</b> megaco,rtd[<i>,filter</i>]</dt>
@@ -1202,7 +1202,7 @@ Time            |     Frames     |      Bytes     |     FRAMES     |     BYTES  
 
 <p>This option can be used multiple times on the command line.</p>
 
-<p>If the optional <i>filter</i> is provided, the stats will only be calculated for those frames that match that filter. Example: <b>-z &quot;rlc-lte,stat,rlc-lte.ueid</b>3000&quot;&gt; will only collect stats for UEs with a UEId of more than 3000.</p>
+<p>If the optional <i>filter</i> is provided, the stats will only be calculated for those frames that match that filter. Example: <b>-z &quot;rlc-lte,stat,rlc-lte.ueid&gt;3000&quot;</b> will only collect stats for UEs with a UEId of more than 3000.</p>
 
 </dd>
 <dt id="z-rpc-programs"><b>-z</b> rpc,programs</dt>
@@ -1385,7 +1385,7 @@ Time            |     Frames     |      Bytes     |     FRAMES     |     BYTES  
 
 <p>The <i>preferences</i> files contain global (system-wide) and personal preference settings. If the system-wide preference file exists, it is read first, overriding the default settings. If the personal preferences file exists, it is read next, overriding any previous values. Note: If the command line option <b>-o</b> is used (possibly more than once), it will in turn override values from the preferences files.</p>
 
-<p>The preferences settings are in the form <i>prefname</i><b>:</b><i>value</i>, one per line, where <i>prefname</i> is the name of the preference and <i>value</i> is the value to which it should be set; white space is allowed between <b>:</b> and <i>value</i>. A preference setting can be continued on subsequent lines by indenting the continuation lines with white space. A <b>#</b> character starts a comment that runs to the end of the line:</p>
+<p>The preferences settings are in the form <i>prefname:value</i>, one per line, where <i>prefname</i> is the name of the preference and <i>value</i> is the value to which it should be set; white space is allowed between <b>:</b> and <i>value</i>. A preference setting can be continued on subsequent lines by indenting the continuation lines with white space. A <b>#</b> character starts a comment that runs to the end of the line:</p>
 
 <pre><code># Capture in promiscuous mode?
 # TRUE or FALSE (case-insensitive).

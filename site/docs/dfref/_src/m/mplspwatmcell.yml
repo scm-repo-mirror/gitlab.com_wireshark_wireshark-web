@@ -5,54 +5,54 @@ protocol_fields:
 - field_data_type: Signed integer, 4 bytes
   field_descr: Length
   field_name: atm.cell.len
-  field_versions: 1.4.0 to 3.4.8
+  field_versions: 1.4.0 to 3.4.9
 - field_data_type: Label
   field_descr: PW ATM cell is broken
   field_name: atm.cell_broken
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: Unknown value of PTI field in the ATM cell header
   field_name: atm.pti.invalid
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: '1:1 mode: M bit must be 0 to distinguish from AAL5 PDU mode'
   field_name: atm.pw_control_byte.m.not_zero
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: Reserved bits in the 3rd byte of CW must be 0
   field_name: atm.pw_control_byte.rsv.not_zero
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: '1:1 VPC mode: V bit must be 1 to indicate that VCI is present'
   field_name: atm.pw_control_byte.v.not_one
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: '1:1 VCC mode: V bit must be 0 to indicate that VCI is absent'
   field_name: atm.pw_control_byte.v.not_zero
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: ATM-specific byte of CW is fully dissected below
   field_name: pw.cw.atmbyte
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Label
   field_descr: Bits 0..3 of Control Word must be 0
   field_name: pw.cw.bits03.not_zero
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: Flags must be 0 for PW ATM N:1 encapsulation
   field_name: pw.cw.flags.not_zero
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: 'Bad Length: must be 0 for this encapsulation'
   field_name: pw.cw.length.invalid
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: PW packet size too small
   field_name: pw.packet_size_too_small
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Label
   field_descr: PW payload size invalid
   field_name: pw.payload.size_invalid
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 protocol_name: mplspwatmcell
-protocol_versions: 1.4.0 to 3.4.8
+protocol_versions: 1.4.0 to 3.4.9

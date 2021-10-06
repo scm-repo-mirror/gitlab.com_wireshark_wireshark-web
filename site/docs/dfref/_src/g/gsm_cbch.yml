@@ -5,87 +5,87 @@ protocol_fields:
 - field_data_type: Unsigned integer, 1 byte
   field_descr: CBCH Block
   field_name: gsm_cbch.block
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: GSM CBCH Last Block
   field_name: gsm_cbch.block_type.lb
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: GSM CBCH Link Protocol Discriminator
   field_name: gsm_cbch.block_type.lpd
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Label
   field_descr: Invalid Link Protocol Discriminator
   field_name: gsm_cbch.block_type.lpd.invalid
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: GSM CBCH Sequence Number
   field_name: gsm_cbch.block_type.seq_num
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Label
   field_descr: NULL message
   field_name: gsm_cbch.block_type.seq_num.null
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Label
   field_descr: Reserved Sequence Number
   field_name: gsm_cbch.block_type.seq_num.reserved
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: GSM CBCH spare bit
   field_name: gsm_cbch.block_type.spare
-  field_versions: 1.10.0 to 3.4.8
+  field_versions: 1.10.0 to 3.4.9
 - field_data_type: Frame number
   field_descr: CBCH Fragment
   field_name: gsm_cbch.fragment
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Fragmentation count
   field_name: gsm_cbch.fragment.count
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Frame number
   field_descr: Defragmentation error
   field_name: gsm_cbch.fragment.error
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Multiple tail fragments found
   field_name: gsm_cbch.fragment.multipletails
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Fragment overlap
   field_name: gsm_cbch.fragment.overlap
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Conflicting data in fragment overlap
   field_name: gsm_cbch.fragment.overlap.conflict
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Boolean
   field_descr: Fragment too long
   field_name: gsm_cbch.fragment.toolongfragment
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Label
   field_descr: CBCH Fragments
   field_name: gsm_cbch.fragments
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Sequence of bytes
   field_descr: Padding
   field_name: gsm_cbch.padding
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Frame number
   field_descr: Reassembled in
   field_name: gsm_cbch.reassembled.in
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Unsigned integer, 4 bytes
   field_descr: Reassembled message length is one less than indicated here
   field_name: gsm_cbch.reassembled.length
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: GSM CBCH Schedule End Slot
   field_name: gsm_cbch.sched_end
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Label
   field_descr: 'End Slot Number less than Begin Slot Number: ignoring message'
   field_name: gsm_cbch.sched_end.bad_range
-  field_versions: 2.0.0 to 3.4.8
+  field_versions: 2.0.0 to 3.4.9
 - field_data_type: Unsigned integer, 2 bytes
   field_descr: GSM CBCH Schedule Message ID
   field_name: gsm_cbch.sched_msg_id
@@ -93,19 +93,19 @@ protocol_fields:
 - field_data_type: Unsigned integer, 1 byte
   field_descr: GSM CBCH Schedule Spare Bits
   field_name: gsm_cbch.sched_spare
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: GSM CBCH Schedule Type
   field_name: gsm_cbch.sched_type
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: GSM CBCH Schedule Begin slot
   field_name: gsm_cbch.schedule_begin
-  field_versions: 1.8.0 to 3.4.8
+  field_versions: 1.8.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: Slot
   field_name: gsm_cbch.slot
-  field_versions: 1.12.0 to 3.4.8
+  field_versions: 1.12.0 to 3.4.9
 - field_data_type: Unsigned integer, 1 byte
   field_descr: GSM CBCH Last Block
   field_name: gsm_cbch_block_type.lb
@@ -123,4 +123,4 @@ protocol_fields:
   field_name: gsm_cbch_block_type.spare
   field_versions: 1.8.0 to 1.8.15
 protocol_name: gsm_cbch
-protocol_versions: 1.8.0 to 3.4.8
+protocol_versions: 1.8.0 to 3.4.9
