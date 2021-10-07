@@ -91,7 +91,6 @@ data_types = {
     'FT_IPXNET':	'IPX network number',
     'FT_NONE':	'Label',
     'FT_OID':	'ASN.1 object identifier',
-    'FT_PCRE':	'Compiled Perl-Compatible Regular Expression (GRegex) object',
     'FT_PROTOCOL':	'Protocol',
     'FT_REL_OID':	'ASN.1 relative object identifier',
     'FT_RELATIVE_TIME':	'Time offset',
@@ -111,6 +110,9 @@ data_types = {
     'FT_UINT64':	'Unsigned integer, 8 bytes',
     'FT_UINT8':	'Unsigned integer, 1 byte',
     'FT_VINES':	'VINES address',
+
+    # Removed prior to 3.6
+    'FT_PCRE':	'Compiled Perl-Compatible Regular Expression (GRegex) object',
 
     # 1.[02] only
     'GUID': 'Globally Unique Identifier',
