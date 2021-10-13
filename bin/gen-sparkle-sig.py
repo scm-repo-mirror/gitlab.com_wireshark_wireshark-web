@@ -43,6 +43,10 @@ def main():
 #}
 ''' % (sig_info)
 
+    if version_info['stable'] == '3.6.0':
+        sys.stderr.print("Remember to add Arm for the 3.6.0 release.\n")
+        sys.exit(1)
+
     for arch in ['Intel']:
         arch_lower = arch.lower()
         sig_info['dmg'] = 'Wireshark%20{}%20{}%2064.dmg'.format(version_info['stable'], arch)
