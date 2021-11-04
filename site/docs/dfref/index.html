@@ -38,8 +38,7 @@ manual page or the <a href="../">User's Guide</a>.
 
 {% for section in proto_list.protocol_sections %}
 
-<a name="section_{{ section.name }}"></a>
-<h1>{{ section.name|upper }}</h1>
+<div class="section"><h1 id="section_{{ section.name }}">{{ section.name|upper }}</h1></div>
 
 {% for protocol in section.protocols %}
 
