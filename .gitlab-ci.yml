@@ -14,11 +14,11 @@ Deploy display filter reference to staging:
   stage: build
   image: curlimages/curl
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "push"'
-      changes:
-      - "site/docs/dfref/**"
-      - "site/_templates/dfref_page.html"
-      when: always
+    #- if: '$CI_PIPELINE_SOURCE == "push"'
+    #  changes:
+    #  - "site/docs/dfref/**"
+    #  - "site/_templates/dfref_page.html"
+    #  when: always
     - if: '$CI_PIPELINE_SOURCE == "push"'
       when: manual
   script:
