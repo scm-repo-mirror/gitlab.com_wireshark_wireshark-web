@@ -12,8 +12,8 @@ import os.path
 import locale
 import sys
 import itertools
-import yaml
 from subprocess import call
+import yaml
 
 #
 # Global variables
@@ -31,7 +31,7 @@ version_cache = {}
 # Templates
 #
 
-proto_index_fields = '''\
+PROTO_INDEX_FIELDS = '''\
       {
         'description': '%(protocol_description)s',
         'name': '%(protocol_name)s',
@@ -40,20 +40,20 @@ proto_index_fields = '''\
       },
 '''
 
-proto_index_defs = '''\
+PROTO_INDEX_DEFS = '''\
 {%% set num_protocols = %(num_protocols)s %%}
 {%% set num_fields = %(num_fields)s %%}
 {%% set latest_version = '%(latest_version)s' %%}
 '''
 
-proto_page_defs = '''\
+PROTO_PAGE_DEFS = '''\
 "protocol_name": "%(protocol_name)s",
 "protocol_description": "%(protocol_description)s",
 "protocol_versions": "%(protocol_versions)s",
 "protocol_fields": [
 '''
 
-proto_page_fields = '''\
+PROTO_PAGE_FIELDS = '''\
   {
     "name": "%(field_name)s",
     "data_type": "%(field_data_type)s",
@@ -63,7 +63,7 @@ proto_page_fields = '''\
 '''
 
 # ./run/tshark -G ftypes | sort | sed -e "s/^/    '/" -e $'s/\t/\':\t\'/' -e "s/$/',/"
-data_types = {
+DATA_TYPES = {
     'FT_ABSOLUTE_TIME':	'Date and time',
     'FT_AX25':	'AX.25 address',
     'FT_BOOLEAN':	'Boolean',
@@ -129,16 +129,16 @@ data_types = {
 #
 
 # http://www.codinghorror.com/blog/2007/12/sorting-for-humans-natural-sort-order.html
-def sort_nicely( l ):
+def sort_nicely(unsorted):
     """ Sort the given list in the way that humans expect.
     """
     convert = lambda text: int(text) if text.isdigit() else text
     alphanum_key = lambda key: [ convert(c) for c in re.split('([0-9]+)', key) ]
-    l.sort( key=alphanum_key )
+    unsorted.sort( key=alphanum_key )
 
 # http://stackoverflow.com/questions/4628333/converting-a-list-of-integers-into-range-in-python
 def ranges(i):
-    for a, b in itertools.groupby(enumerate(i), lambda x_y: x_y[1] - x_y[0]):
+    for _, b in itertools.groupby(enumerate(i), lambda x_y: x_y[1] - x_y[0]):
         b = list(b)
         yield b[0][1], b[-1][1]
 
@@ -159,7 +159,7 @@ def version_span(version_list):
 
     span_list = []
     for span in list(ranges(ver_seq)):
-        if (span[0] == span[1]):
+        if span[0] == span[1]:
             span_list.append(all_versions[span[0]])
         else:
             span_list.append(all_versions[span[0]] + ' to ' + all_versions[span[1]])
@@ -171,19 +171,19 @@ def data_type_descr(dtype):
     '''
     Given a data type, return its name
     '''
-    if dtype in data_types:
-        return data_types[dtype]
-    else:
-        sys.stderr.write('Unknown field type ' + dtype + '\n')
-        return "Unknown"
+    if dtype in DATA_TYPES:
+        return DATA_TYPES[dtype]
+
+    sys.stderr.write('Unknown field type ' + dtype + '\n')
+    return "Unknown"
 
 #
 # Classes
 #
 
-class protocol:
+class Protocol:
     '''
-    Protocol class.  Instances are stored in the "protocols" dict.
+    Protocol class. Instances are stored in the "protocols" dict.
     '''
     def __init__(self, descr, name, version):
         self.descr = descr
@@ -201,7 +201,7 @@ class protocol:
         try:
             self.fields[fkey].add_field(descr, name, dtype, version)
         except KeyError:
-            self.fields[fkey] = field(descr, name, dtype, version)
+            self.fields[fkey] = Field(descr, name, dtype, version)
 
     def path(self, ext = 'html'):
         return os.path.join('_src', self.name[0].lower(), self.name.lower() + '.' + ext)
@@ -209,19 +209,14 @@ class protocol:
     def get_values(self, field=None):
         vals = {}
         if field is None:
-            vals['protocol_description'] = self.descr.replace("'", r"\'")
-            #vals['proto_linitial'] = self.name[0].lower()
-            #vals['proto_uinitial'] = self.name[0].upper()
+            # vals['protocol_description'] = self.descr.replace("'", r"\'")
+            vals['protocol_description'] = self.descr
             vals['protocol_name'] = self.name
             vals['protocol_versions'] = version_span(self.versions)
-            #vals['relative_path'] = self.path()
             vals['field_count'] = len(self.fields)
-            #if len(self.fields) == 1:
-            #    vals['plurality'] = ''
-            #else:
-            #    vals['plurality'] = 's'
         else:
-            vals['field_descr'] = self.fields[field].descr.replace("'", r"\'")
+            # vals['field_descr'] = self.fields[field].descr.replace("'", r"\'")
+            vals['field_descr'] = self.fields[field].descr
             vals['field_name'] = self.fields[field].name
             vals['field_data_type'] = data_type_descr(self.fields[field].dtype)
             vals['field_versions'] = version_span(self.fields[field].versions)
@@ -231,9 +226,9 @@ class protocol:
         return len(self.fields) > 0
 
 
-class field:
+class Field:
     '''
-    Field class.  Instances are stored in each protocol's "fields" dict.
+    Field class. Instances are stored in each protocol's "fields" dict.
     '''
     def __init__(self, descr, name, dtype, version):
         self.descr = descr
@@ -263,15 +258,11 @@ def main():
     latest_ver_fields = 0
     latest_ver_protos = 0
 
-    #make_f = open('Makefile.dfilter', 'w')
-    #make_f.write('\nDFILTER_LISTS =')
-
     # Parse through each display filter list
     df_files = glob.glob('_db/dfilter-list-*.txt')
     sort_nicely(df_files)
 
     for filename in df_files:
-        #make_f.write('\\\n\t' + filename + '\t')
         res = version_re.match(filename)
         if res is not None:
             version = res.group(1)
@@ -294,7 +285,7 @@ def main():
                         name = parts[2]
                         pkey = parts[2].lower()
                         if pkey not in protocols:
-                            protocols[pkey] = protocol(descr, name, version)
+                            protocols[pkey] = Protocol(descr, name, version)
                         else:
                             protocols[pkey].add_version(descr, name, version)
                         latest_ver_protos += 1
@@ -329,8 +320,6 @@ def main():
     proto_list_f.write('{# DO NOT EDIT. Generated by ' + this_path + ' #}\n')
     proto_list_f.write('{% set protocol_sections = [\n')
 
-    #make_f.write('\n\nDFILTER_PAGES = ')
-
     initial = ''
 
     for pk in pkeys:
@@ -346,9 +335,7 @@ def main():
         if not protocols[pk].has_fields():
             continue
 
-        #make_f.write('\\\n\t' + protocols[pk].path() + '\t')
-
-        proto_list_f.write(proto_index_fields % protocols[pk].get_values())
+        proto_list_f.write(PROTO_INDEX_FIELDS % protocols[pk].get_values())
 
         proto_dict = {
             '_comment': '# DO NOT EDIT. Generated by ' + this_path,
@@ -363,16 +350,13 @@ def main():
             for fk in fkeys:
                 proto_dict['protocol_fields'].append(protocols[pk].get_values(fk))
 
-                #proto_f.write(proto_page_fields % protocols[pk].get_values(fk))
-
-        proto_f = open(protocols[pk].path('yml'), mode='w', encoding='utf-8')
-        yaml.dump(proto_dict, proto_f, indent=2, allow_unicode=True, Dumper=yaml.CSafeDumper)
-        proto_f.close()
+        with open(protocols[pk].path('yml'), mode='w', encoding='utf-8') as proto_f:
+            yaml.dump(proto_dict, proto_f, indent=2, allow_unicode=True, Dumper=yaml.CSafeDumper)
 
     proto_list_f.write('    ]\n')
     proto_list_f.write('  }\n')
     proto_list_f.write('] %}\n')
-    proto_list_f.write(proto_index_defs % tmpl_data)
+    proto_list_f.write(PROTO_INDEX_DEFS % tmpl_data)
     proto_list_f.close()
 
     #make_f.write('\n')
@@ -387,8 +371,8 @@ def main():
 # On with the show
 #
 if __name__ == '__main__':
-    cProfile = 0
-    if cProfile:
+    PROFILE = 0
+    if PROFILE:
         import cProfile
         outname = os.path.splitext(os.path.basename(__file__))[0] + '.cprofile'
         cProfile.run('main()', filename=outname)

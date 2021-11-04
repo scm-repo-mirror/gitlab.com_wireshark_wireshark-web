@@ -34,14 +34,12 @@ def main(field_file=None, tmpl_path=None):
 
     if tmpl_path is None:
         tmpl_path = os.path.join(os.path.dirname(__file__), 'filter-page-template.html')
-    tmpl_f = codecs.open(tmpl_path, mode='r', encoding='utf-8')
-    tmpl_data = tmpl_f.read().encode('ascii', 'xmlcharrefreplace').decode('utf-8')
-    #tmpl_data
-    tmpl_f.close()
 
-    proto_f = open(field_file, 'r', encoding='utf8')
-    proto_dict = yaml.load(proto_f)
-    proto_f.close()
+    with codecs.open(tmpl_path, mode='r', encoding='utf-8') as tmpl_f:
+        tmpl_data = tmpl_f.read().encode('ascii', 'xmlcharrefreplace').decode('utf-8')
+
+    with open(field_file, 'r', encoding='utf8') as proto_f:
+        proto_dict = yaml.safe_load(proto_f)
 
     proto_dict['protocol_field_rows'] = ''
     for pf in proto_dict['protocol_fields']:
@@ -62,8 +60,8 @@ def main(field_file=None, tmpl_path=None):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         sys.exit('Usage: ' + this_path + ' [yaml data file] [template file]' )
-    profile = 0
-    if profile:
-        profile.run('main(sys.argv[1], sys.argv[2])')
+    PROFILE = 0
+    if PROFILE:
+        PROFILE.run('main(sys.argv[1], sys.argv[2])')
     else:
         sys.exit(main(sys.argv[1], sys.argv[2]))
