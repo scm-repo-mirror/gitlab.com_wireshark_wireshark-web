@@ -1,6 +1,6 @@
 {% extends 'layout-home.html' %}
 
-{% block title %}Display Filter Reference: {{protocol_description }}{% endblock %}
+{% block title %}Display Filter Reference: {{description }}{% endblock %}
 
 {% block content %}
 
@@ -10,11 +10,11 @@
 <div class="row">
   <div class="col col-md">
     <div class="ws-well">
-      <div class="ws-well-heading">Display Filter Reference: {{protocol_description }}</div>
+      <div class="ws-well-heading">Display Filter Reference: {{description }}</div>
 
 
-<div><b>Protocol field name:</b> {{protocol_name }}</div>
-<div><b>Versions:</b> {{protocol_versions }}</div>
+<div><b>Protocol field name:</b> {{name }}</div>
+<div><b>Versions:</b> {{versions }}</div>
 
 <p>
 <a href="../">Back to Display Filter Reference" url="../"</a>
@@ -29,7 +29,7 @@
   <th>Versions</th>
 </tr>
 
-{% for field in protocol_fields %}
+{% for field in fields %}
 <tr>
   <td>{{ field.name }}</td>
   <td>{{ field.data_type }}</td>
@@ -57,10 +57,10 @@ field_section_begin = '''
 
 field_section_entry = '''
 <tr>
-  <td>%(field_name)s</td>
-  <td>%(field_data_type)s</td>
-  <td>%(field_descr)s</td>
-  <td>%(field_versions)s</td>
+  <td>%(name)s</td>
+  <td>%(data_type)s</td>
+  <td>%(description)s</td>
+  <td>%(versions)s</td>
 </tr>
 '''
 

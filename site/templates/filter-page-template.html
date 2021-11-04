@@ -2,7 +2,7 @@
 {% import 'proto_list.html' as proto_list %}
 
 
-{% block title %}Display Filter Reference: ${protocol_description}{% endblock %}
+{% block title %}Display Filter Reference: ${description}{% endblock %}
 
 {% block content %}
 
@@ -12,14 +12,14 @@
 <div class="row">
   <div class="col col-md">
     <div class="ws-well">
-      <div class="ws-well-heading">Display Filter Reference: ${protocol_description}</div>
+      <div class="ws-well-heading">Display Filter Reference: ${description}</div>
 
 
 <p>
-<strong>Protocol field name:</strong> ${protocol_name}
+<strong>Protocol field name:</strong> ${name}
 </p>
 <p>
-<strong>Versions:</strong> ${protocol_versions}
+<strong>Versions:</strong> ${versions}
 </p>
 
 <p>
@@ -33,7 +33,7 @@
   <th>Type</th>
   <th>Versions</th>
 </tr>
-${protocol_field_rows}
+${field_rows}
 
 </table>
 

@@ -41,14 +41,14 @@ def main(field_file=None, tmpl_path=None):
     with open(field_file, 'r', encoding='utf8') as proto_f:
         proto_dict = yaml.safe_load(proto_f)
 
-    proto_dict['protocol_field_rows'] = ''
-    for pf in proto_dict['protocol_fields']:
-        proto_dict['protocol_field_rows'] += '''\
+    proto_dict['field_rows'] = ''
+    for pf in proto_dict['fields']:
+        proto_dict['field_rows'] += '''\
 <tr>
-  <td>%(field_name)s</td>
-  <td>%(field_descr)s</td>
-  <td>%(field_data_type)s</td>
-  <td>%(field_versions)s</td>
+  <td>%(name)s</td>
+  <td>%(description)s</td>
+  <td>%(data_type)s</td>
+  <td>%(versions)s</td>
 </tr>
 ''' % pf
 

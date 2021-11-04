@@ -41,14 +41,14 @@ manual page or the <a href="../">User's Guide</a>.
 <a name="section_{{ section.name }}"></a>
 <h1>{{ section.name|upper }}</h1>
 
-{% for field in section.fields %}
+{% for protocol in section.protocols %}
 
 <div class="dfref-entry">
-  {{ field.name }}: <a href="{{ section.name }}/{{ field.name}}.html">{{ field.description }}</a>
-  ({{ field.versions }}, {{ field.count }} field{% if field.count > 1 %}s{% endif %})
+  {{ protocol.name }}: <a href="{{ section.name }}/{{ protocol.name}}.html">{{ protocol.description }}</a>
+  ({{ protocol.versions }}, {{ protocol.field_count }} protocol{% if protocol.count > 1 %}s{% endif %})
 </div>
 
-{% endfor %} {# field #}
+{% endfor %} {# protocol #}
 {% endfor %} {# section #}
 
   </div>{# ws-well #}

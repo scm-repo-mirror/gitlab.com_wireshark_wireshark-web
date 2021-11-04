@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
+'''\
+    create-filter-directory: Read the outputs of `tshark -G fields` from different versions
+    of TShark and generate a set of YAML files which can then be used to create the display
+    filter reference using site/docs/dfref/_src/create-filter-page.py.
+'''
 #
 # Imports
 #
@@ -10,6 +14,7 @@ import re
 import os
 import os.path
 import locale
+import pprint
 import sys
 import itertools
 from subprocess import call
@@ -31,35 +36,10 @@ version_cache = {}
 # Templates
 #
 
-PROTO_INDEX_FIELDS = '''\
-      {
-        'description': '%(protocol_description)s',
-        'name': '%(protocol_name)s',
-        'count': %(field_count)s,
-        'versions': '%(protocol_versions)s',
-      },
-'''
-
 PROTO_INDEX_DEFS = '''\
 {%% set num_protocols = %(num_protocols)s %%}
 {%% set num_fields = %(num_fields)s %%}
 {%% set latest_version = '%(latest_version)s' %%}
-'''
-
-PROTO_PAGE_DEFS = '''\
-"protocol_name": "%(protocol_name)s",
-"protocol_description": "%(protocol_description)s",
-"protocol_versions": "%(protocol_versions)s",
-"protocol_fields": [
-'''
-
-PROTO_PAGE_FIELDS = '''\
-  {
-    "name": "%(field_name)s",
-    "data_type": "%(field_data_type)s",
-    "description": "%(field_descr)s",
-    "versions": "%(field_versions)s"
-  }
 '''
 
 # ./run/tshark -G ftypes | sort | sed -e "s/^/    '/" -e $'s/\t/\':\t\'/' -e "s/$/',/"
@@ -209,17 +189,17 @@ class Protocol:
     def get_values(self, field=None):
         vals = {}
         if field is None:
-            # vals['protocol_description'] = self.descr.replace("'", r"\'")
-            vals['protocol_description'] = self.descr
-            vals['protocol_name'] = self.name
-            vals['protocol_versions'] = version_span(self.versions)
+            # Index page protocol list
+            vals['description'] = self.descr
+            vals['name'] = self.name
+            vals['versions'] = version_span(self.versions)
             vals['field_count'] = len(self.fields)
         else:
-            # vals['field_descr'] = self.fields[field].descr.replace("'", r"\'")
-            vals['field_descr'] = self.fields[field].descr
-            vals['field_name'] = self.fields[field].name
-            vals['field_data_type'] = data_type_descr(self.fields[field].dtype)
-            vals['field_versions'] = version_span(self.fields[field].versions)
+            # Protocol page field list
+            vals['description'] = self.fields[field].descr
+            vals['name'] = self.fields[field].name
+            vals['data_type'] = data_type_descr(self.fields[field].dtype)
+            vals['versions'] = version_span(self.fields[field].versions)
         return vals
 
     def has_fields(self):
@@ -283,11 +263,11 @@ def main():
                     if parts[0] == 'P':
                         descr = parts[1]
                         name = parts[2]
-                        pkey = parts[2].lower()
-                        if pkey not in protocols:
-                            protocols[pkey] = Protocol(descr, name, version)
+                        proto_key = parts[2].lower()
+                        if proto_key not in protocols:
+                            protocols[proto_key] = Protocol(descr, name, version)
                         else:
-                            protocols[pkey].add_version(descr, name, version)
+                            protocols[proto_key].add_version(descr, name, version)
                         latest_ver_protos += 1
                     else:	# We're assuming 'F'
                         if len(parts) < 5:
@@ -297,20 +277,20 @@ def main():
                         name = parts[2]
                         fkey = name.lower()
                         dtype = parts[3]
-                        pkey = parts[4].lower()
-                        protocols[pkey].add_field(fkey, descr, name, dtype, version)
+                        proto_key = parts[4].lower()
+                        protocols[proto_key].add_field(fkey, descr, name, dtype, version)
                         latest_ver_fields += 1
 
     tmpl_data['num_protocols'] = len(protocols)
-    for pk in list(protocols.keys()):
-        tmpl_data['num_fields'] += len(protocols[pk].fields)
+    for proto_key in iter(protocols.keys()):
+        tmpl_data['num_fields'] += len(protocols[proto_key].fields)
 
     version_enum.update( (v, k) for k, v in enumerate(all_versions) )
 
     # Write out our data
     initial = ''
-    pkeys = list(protocols.keys())
-    pkeys.sort()
+    proto_keys = list(protocols.keys())
+    proto_keys.sort()
     tmpl_data['approx_fields'] = (latest_ver_fields / 1000) * 1000
     tmpl_data['approx_protos'] = (latest_ver_protos / 100) * 100
 
@@ -322,35 +302,37 @@ def main():
 
     initial = ''
 
-    for pk in pkeys:
-        if initial != pk[0]:
+    field_pp = pprint.PrettyPrinter(indent=8, width=1000, compact=True)
+    for proto_key in proto_keys:
+        if initial != proto_key[0]:
             if initial != '':
                 proto_list_f.write('    ],\n')
                 proto_list_f.write('  },\n')
-            initial = pk[0].lower()
+            initial = proto_key[0].lower()
             proto_list_f.write("  {\n")
             proto_list_f.write("    'name': '" + initial + "',\n")
-            proto_list_f.write("    'fields': [\n")
+            proto_list_f.write("    'protocols': [\n")
 
-        if not protocols[pk].has_fields():
+        if not protocols[proto_key].has_fields():
             continue
 
-        proto_list_f.write(PROTO_INDEX_FIELDS % protocols[pk].get_values())
+        proto_list_f.write('      ' +
+            field_pp.pformat(protocols[proto_key].get_values()) +
+            ',\n')
 
         proto_dict = {
             '_comment': '# DO NOT EDIT. Generated by ' + this_path,
-            'protocol_fields': []
+            'fields': []
         }
-        proto_dict.update(protocols[pk].get_values())
+        proto_dict.update(protocols[proto_key].get_values())
 
+        field_keys = list(protocols[proto_key].fields.keys())
+        field_keys.sort()
+        if len(field_keys) > 0:
+            for field_key in field_keys:
+                proto_dict['fields'].append(protocols[proto_key].get_values(field_key))
 
-        fkeys = list(protocols[pk].fields.keys())
-        fkeys.sort()
-        if len(fkeys) > 0:
-            for fk in fkeys:
-                proto_dict['protocol_fields'].append(protocols[pk].get_values(fk))
-
-        with open(protocols[pk].path('yml'), mode='w', encoding='utf-8') as proto_f:
+        with open(protocols[proto_key].path('yml'), mode='w', encoding='utf-8') as proto_f:
             yaml.dump(proto_dict, proto_f, indent=2, allow_unicode=True, Dumper=yaml.CSafeDumper)
 
     proto_list_f.write('    ]\n')
@@ -366,6 +348,8 @@ def main():
     add_cmd.extend(glob.glob('_db/dfilter-list-*.txt'))
     add_cmd.extend(glob.glob('_src/?/*.yml'))
     call(add_cmd)
+
+    return 0
 
 #
 # On with the show
