@@ -9,6 +9,7 @@
 # Imports
 #
 
+import collections
 import glob
 import re
 import os
@@ -31,6 +32,7 @@ version_enum = {}
 protocols = {}
 tmpl_data = {}
 version_cache = {}
+version_spans = {}
 
 #
 # Templates
@@ -134,6 +136,11 @@ def version_span(version_list):
       Collapsed version string, e.g. "0.9.1 to 0.9.12, 0.10.0 to 0.10.2"
     '''
 
+    version_key = ''.join(version_list)
+
+    if version_key in version_spans:
+        return version_spans[version_key]
+
     # Attach numbers to our versions so groupby can tell if they're consecutive
     ver_seq = list( (version_enum[v]) for v in version_list if v in version_enum )
 
@@ -144,7 +151,9 @@ def version_span(version_list):
         else:
             span_list.append(all_versions[span[0]] + ' to ' + all_versions[span[1]])
 
-    return ', '.join(span_list)
+    span_str = ', '.join(span_list)
+    version_spans[version_key] = span_str
+    return span_str
 
 
 def data_type_descr(dtype):
@@ -168,18 +177,16 @@ class Protocol:
     def __init__(self, descr, name, version):
         self.descr = descr
         self.name = name
-        self.versions = [version]
+        self.versions = collections.deque([version])
         self.fields = {}
 
-    def add_version(self, descr, name, version):
-        if version != self.versions[-1]:
-            self.versions.append(version)
-            self.descr = descr
-            self.name = name
+    def update_p_version(self, version):
+        if version != self.versions[0]:
+            self.versions.appendleft(version)
 
     def add_field(self, fkey, descr, name, dtype, version):
         try:
-            self.fields[fkey].add_field(descr, name, dtype, version)
+            self.fields[fkey].update_f_version(version)
         except KeyError:
             self.fields[fkey] = Field(descr, name, dtype, version)
 
@@ -214,14 +221,11 @@ class Field:
         self.descr = descr
         self.name = name
         self.dtype = dtype
-        self.versions = [version]
+        self.versions = collections.deque([version])
 
-    def add_field(self, descr, name, dtype, version):
-        if version != self.versions[-1]:
-            self.versions.append(version)
-            self.descr = descr
-            self.name = name
-            self.dtype = dtype
+    def update_f_version(self, version):
+        if version != self.versions[0]:
+            self.versions.appendleft(version)
 
 #
 # Main program
@@ -242,15 +246,18 @@ def main():
     df_files = glob.glob('_db/dfilter-list-*.txt')
     sort_nicely(df_files)
 
-    for filename in df_files:
+    # The first name, description, and data type wins, so process the most
+    # recent versions first.
+    for filename in reversed(df_files):
         res = version_re.match(filename)
         if res is not None:
             version = res.group(1)
 
-            all_versions.append(version)
+            all_versions.insert(0, version)
             print('Added version ' + version)
 
-            tmpl_data['latest_version'] = version
+            if tmpl_data['latest_version'] == '0.0.0':
+                tmpl_data['latest_version'] = version
             latest_ver_fields = 0
             latest_ver_protos = 0
             line_num = 0
@@ -264,10 +271,10 @@ def main():
                         descr = parts[1]
                         name = parts[2]
                         proto_key = parts[2].lower()
-                        if proto_key not in protocols:
+                        try:
+                            protocols[proto_key].update_p_version(version)
+                        except KeyError:
                             protocols[proto_key] = Protocol(descr, name, version)
-                        else:
-                            protocols[proto_key].add_version(descr, name, version)
                         latest_ver_protos += 1
                     else:	# We're assuming 'F'
                         if len(parts) < 5:
