@@ -14,12 +14,12 @@ import glob
 import re
 import os
 import os.path
+import json
 import locale
 import pprint
 import sys
 import itertools
 from subprocess import call
-import yaml
 
 #
 # Global variables
@@ -340,16 +340,13 @@ def main():
                 proto_dict['fields'].append(protocols[proto_key].get_values(field_key))
 
         with open(protocols[proto_key].path('yml'), mode='w', encoding='utf-8') as proto_f:
-            yaml.dump(proto_dict, proto_f, indent=2, allow_unicode=True, Dumper=yaml.CSafeDumper)
+            json.dump(proto_dict, proto_f, indent=1, sort_keys=True)
 
     proto_list_f.write('    ]\n')
     proto_list_f.write('  }\n')
     proto_list_f.write('] %}\n')
     proto_list_f.write(PROTO_INDEX_DEFS % tmpl_data)
     proto_list_f.close()
-
-    #make_f.write('\n')
-    #make_f.close()
 
     add_cmd = ['git', 'add', proto_list_path]
     add_cmd.extend(glob.glob('_db/dfilter-list-*.txt'))
