@@ -1,0 +1,47 @@
+### Vulnerability Submission
+
+**NOTE:** Only maintainers of GitLab-hosted projects may request a CVE for
+a vulnerability within their project.
+
+#### Publishing Schedule
+
+After a CVE request is validated, a CVE identifier will be assigned. On what
+schedule should the details of the CVE be published?
+
+* [ ] Publish immediately
+* [x] Wait to publish (release is scheduled for November 17)
+
+<!--
+Please fill out the yaml codeblock below
+-->
+
+```yaml
+reporter:
+  name: "Gerald Combs"
+  email: "gerald@wireshark.org"
+vulnerability:
+  description: "Crash in the [COMPONENT] dissector in Wireshark 3.4.0 to 3.4.9 and 3.2.0 to 3.2.17
+    allows denial of service via packet injection or crafted capture file"
+  cwe: "CWE-xxx"
+  product:
+    gitlab_path: "wireshark/wireshark"
+    vendor: "Wireshark Foundation"
+    name: "Wireshark"
+    affected_versions:
+      - ">=3.4.0, <3.4.10"
+      - ">=3.2.0, <3.2.18"
+    fixed_versions:
+      - "3.4.10"
+      - "3.2.18"
+  impact: "AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+  solution: "Upgrade to versions 3.4.10, 3.2.18, or above."
+  credit: "TODO"
+  references:
+    - "https://www.wireshark.org/security/wnpa-sec-2021"
+    - "https://gitlab.com/wireshark/wireshark/-/issues/"
+```
+
+CVSS scores can be computed by means of the [NVD CVSS Calculator](https://nvd.nist.gov/vuln-metrics/cvss/v3-calculator).
+
+/label ~"devops::secure" ~"group::vulnerability research" ~"vulnerability research::cve" ~"advisory::queued"
+
