@@ -8,15 +8,15 @@
   <description>The latest stable release of Wireshark.</description>
   <item>
     <title>Version {{ versions.stable }}</title>
-    <sparkle:minimumSystemVersion>10.12</sparkle:minimumSystemVersion>
+    <sparkle:minimumSystemVersion>{{ signatures.stable_macosintel64_min_version }}</sparkle:minimumSystemVersion>
     <pubDate>{{ versions.stable_macosintel64_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
     <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ versions.stable }}.html</sparkle:releaseNotesLink>
     <enclosure
-        url="https://1.na.dl.wireshark.org/osx/Wireshark%20{{ versions.stable }}%20Intel%2064.dmg"
-        sparkle:version="{{ versions.stable }}" sparkle:shortVersionString="{{ versions.stable }}"
-        {{ signatures.stable_macosintel64_eddsa }}
-        type="application/octet-stream"/>
-    <!-- SHA256: {{ signatures.stable_macosintel64_sha256 }} -->
+      url="https://1.na.dl.wireshark.org/osx/Wireshark%20{{ versions.stable }}%20Intel%2064.dmg"
+      sparkle:version="{{ versions.stable }}" sparkle:shortVersionString="{{ versions.stable }}"
+      {{ signatures.stable_macosintel64_eddsa }}
+      type="application/octet-stream"/>
+      <!-- SHA256: {{ signatures.stable_macosintel64_sha256 }} -->
   </item>
 </channel>
 </rss>

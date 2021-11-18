@@ -1,20 +1,22 @@
 {%- import 'versions.html' as versions -%}
+{%- import 'signatures.html' as signatures -%}
 <?xml version="1.0" encoding="utf-8"?>
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
-    <channel>
-        <title>Wireshark Development Release</title>
-        <item>
-            {% if versions.development_winintel64_bytes|int > 0 %}
-            <title>Version {{ versions.development }}</title>
-            <pubDate>{{ versions.development_winintel32_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
-            <sparkle:minimumSystemVersion>10.12</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ versions.development }}.html</sparkle:releaseNotesLink>
-            <enclosure
-                url="https://1.na.dl.wireshark.org/osx/Wireshark%20{{ versions.development }}%20Intel%2064.dmg"
-                sparkle:version="{{ versions.development }}" sparkle:shortVersionString="{{ versions.development }}"
-                length="9999"
-                type="application/octet-stream"/>
-          {% endif %}
-        </item>
-    </channel>
+<channel>
+  <title>Wireshark Development Release</title>
+  <link>https://www.wireshark.org/download.html</link>
+  <description>The latest development release of Wireshark.</description>
+  <item>
+    <title>Version {{ versions.development }}</title>
+    <sparkle:minimumSystemVersion>{{ signatures.development_macosintel64_min_version }}</sparkle:minimumSystemVersion>
+    <pubDate>{{ versions.development_macosintel64_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
+    <!-- <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ versions.development }}.html</sparkle:releaseNotesLink> -->
+    <enclosure
+      url="https://1.na.dl.wireshark.org/osx/Wireshark%20{{ versions.development }}%20Intel%2064.dmg"
+      sparkle:version="{{ versions.development }}" sparkle:shortVersionString="{{ versions.development }}"
+      {{ signatures.development_macosintel64_eddsa }}
+      type="application/octet-stream"/>
+      <!-- SHA256: {{ signatures.development_macosintel64_sha256 }} -->
+  </item>
+</channel>
 </rss>
