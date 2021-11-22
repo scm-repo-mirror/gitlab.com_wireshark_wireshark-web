@@ -44,7 +44,7 @@ manual page or the <a href="../">User's Guide</a>.
 
 <div class="dfref-entry">
   {{ protocol.name }}: <a href="{{ section.name }}/{{ protocol.name}}.html">{{ protocol.description }}</a>
-  ({{ protocol.versions }}, {{ protocol.field_count }} protocol{% if protocol.field_count > 1 %}s{% endif %})
+  ({{ protocol.versions }}, {{ protocol.field_count }} field{% if protocol.field_count > 1 %}s{% endif %})
 </div>
 
 {% endfor %} {# protocol #}
