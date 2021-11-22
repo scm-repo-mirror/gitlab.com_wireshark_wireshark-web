@@ -20,9 +20,10 @@ from email.utils import parsedate_tz, mktime_tz
 
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
-    'stable':      '3.4.10',
-    'oldstable':   '3.2.18',
-    'development': '3.6.0rc3',
+    'stable':      '3.6.0',
+    'oldstable':   '3.4.10',
+    'development': None,
+    # 'development': '3.7.0',
     'generator':   os.path.basename(__file__)
 }
 
@@ -70,25 +71,17 @@ def main():
         print(('Got date ' + str(stable_macosintel64_time) + ' for ' + version_info['stable']))
         version_info['stable_macosintel64_ts'] = mktime_tz(stable_macosintel64_time)
 
-        try:
-            req = urllib.request.Request(url_pfx + 'osx/Wireshark%20' + version_info['stable'] + '%20Arm%2064.dmg')
-            req.get_method = lambda : 'HEAD'
-            resp = urllib.request.urlopen(req)
-            headers = dict(resp.info())
-            version_info['stable_macosarm64_bytes'] = int(headers['Content-Length'])
-            version_info['stable_macosarm64_kilobytes'] = float(version_info['stable_macosarm64_bytes']) / 1024
-            version_info['stable_macosarm64_megabytes'] = float(version_info['stable_macosarm64_bytes']) / 1024 / 1024
-            version_info['stable_macosarm64_rfc2822date'] = headers['Last-Modified']
-            stable_macosarm64_time = parsedate_tz(headers['Last-Modified'])
-            print(('Got date ' + str(stable_macosarm64_time) + ' for ' + version_info['stable']))
-            version_info['stable_macosarm64_ts'] = mktime_tz(stable_macosintel64_time)
-        except (TypeError, urllib.error.HTTPError):
-            print(('= No date for ' + repr(version_info['development']) + ' ='))
-            version_info['stable_macosarm64_bytes'] = 0
-            version_info['stable_macosarm64_kilobytes'] = 0
-            version_info['stable_macosarm64_megabytes'] = 0
-            version_info['stable_macosarm64_rfc2822date'] = 'unknown'
-            version_info['stable_macosarm64_ts'] = 0
+        req = urllib.request.Request(url_pfx + 'osx/Wireshark%20' + version_info['stable'] + '%20Arm%2064.dmg')
+        req.get_method = lambda : 'HEAD'
+        resp = urllib.request.urlopen(req)
+        headers = dict(resp.info())
+        version_info['stable_macosarm64_bytes'] = int(headers['Content-Length'])
+        version_info['stable_macosarm64_kilobytes'] = float(version_info['stable_macosarm64_bytes']) / 1024
+        version_info['stable_macosarm64_megabytes'] = float(version_info['stable_macosarm64_bytes']) / 1024 / 1024
+        version_info['stable_macosarm64_rfc2822date'] = headers['Last-Modified']
+        stable_macosarm64_time = parsedate_tz(headers['Last-Modified'])
+        print(('Got date ' + str(stable_macosarm64_time) + ' for ' + version_info['stable']))
+        version_info['stable_macosarm64_ts'] = mktime_tz(stable_macosintel64_time)
 
         req_url = url_pfx + 'win64/Wireshark-win64-' + version_info['oldstable'] + '.exe'
         req = urllib.request.Request(req_url)
@@ -116,7 +109,7 @@ def main():
             print(('Got date ' + str(development_winintel64_time) + ' for ' + version_info['development']))
             version_info['development_winintel64_ts'] = mktime_tz(development_winintel64_time)
         except (TypeError, urllib.error.HTTPError):
-            print(('= No date for ' + repr(version_info['development']) + ' ='))
+            print(('= No date for Win64 development (' + repr(version_info['development']) + ') ='))
             version_info['development_winintel64_bytes'] = 0
             version_info['development_winintel64_rfc2822date'] = 'unknown'
             version_info['development_winintel64_ts'] = 0
@@ -132,34 +125,46 @@ def main():
             print(('Got date ' + str(development_winintel32_time) + ' for ' + version_info['development']))
             version_info['development_winintel32_ts'] = mktime_tz(development_winintel32_time)
         except (TypeError, urllib.error.HTTPError):
-            print(('= No date for ' + repr(version_info['development']) + ' ='))
+            print(('= No date for Win32 development (' + repr(version_info['development']) + ') ='))
             version_info['development_winintel32_bytes'] = 0
             version_info['development_winintel32_rfc2822date'] = 'unknown'
             version_info['development_winintel32_ts'] = 0
 
-        req = urllib.request.Request(url_pfx + 'osx/Wireshark%20' + version_info['development'] + '%20Intel%2064.dmg')
-        req.get_method = lambda : 'HEAD'
-        resp = urllib.request.urlopen(req)
-        headers = dict(resp.info())
-        version_info['development_macosintel64_bytes'] = int(headers['Content-Length'])
-        version_info['development_macosintel64_kilobytes'] = float(version_info['development_macosintel64_bytes']) / 1024
-        version_info['development_macosintel64_megabytes'] = float(version_info['development_macosintel64_bytes']) / 1024 / 1024
-        version_info['development_macosintel64_rfc2822date'] = headers['Last-Modified']
-        development_macosintel64_time = parsedate_tz(headers['Last-Modified'])
-        print(('Got date ' + str(development_macosintel64_time) + ' for ' + version_info['development']))
-        version_info['development_macosintel64_ts'] = mktime_tz(development_macosintel64_time)
+        try:
+            req = urllib.request.Request(url_pfx + 'osx/Wireshark%20' + version_info['development'] + '%20Intel%2064.dmg')
+            req.get_method = lambda : 'HEAD'
+            resp = urllib.request.urlopen(req)
+            headers = dict(resp.info())
+            version_info['development_macosintel64_bytes'] = int(headers['Content-Length'])
+            version_info['development_macosintel64_kilobytes'] = float(version_info['development_macosintel64_bytes']) / 1024
+            version_info['development_macosintel64_megabytes'] = float(version_info['development_macosintel64_bytes']) / 1024 / 1024
+            version_info['development_macosintel64_rfc2822date'] = headers['Last-Modified']
+            development_macosintel64_time = parsedate_tz(headers['Last-Modified'])
+            print(('Got date ' + str(development_macosintel64_time) + ' for ' + version_info['development']))
+            version_info['development_macosintel64_ts'] = mktime_tz(development_macosintel64_time)
+        except (TypeError, urllib.error.HTTPError):
+            print(('= No date for macOS Intel development (' + repr(version_info['development']) + ') ='))
+            version_info['development_macosintel64_bytes'] = 0
+            version_info['development_macosintel64_rfc2822date'] = 'unknown'
+            version_info['development_macosintel64_ts'] = 0
 
-        req = urllib.request.Request(url_pfx + 'osx/Wireshark%20' + version_info['development'] + '%20Arm%2064.dmg')
-        req.get_method = lambda : 'HEAD'
-        resp = urllib.request.urlopen(req)
-        headers = dict(resp.info())
-        version_info['development_macosarm64_bytes'] = int(headers['Content-Length'])
-        version_info['development_macosarm64_kilobytes'] = float(version_info['development_macosarm64_bytes']) / 1024
-        version_info['development_macosarm64_megabytes'] = float(version_info['development_macosarm64_bytes']) / 1024 / 1024
-        version_info['development_macosarm64_rfc2822date'] = headers['Last-Modified']
-        development_macosarm64_time = parsedate_tz(headers['Last-Modified'])
-        print(('Got date ' + str(development_macosarm64_time) + ' for ' + version_info['development']))
-        version_info['development_macosarm64_ts'] = mktime_tz(development_macosarm64_time)
+        try:
+            req = urllib.request.Request(url_pfx + 'osx/Wireshark%20' + version_info['development'] + '%20Arm%2064.dmg')
+            req.get_method = lambda : 'HEAD'
+            resp = urllib.request.urlopen(req)
+            headers = dict(resp.info())
+            version_info['development_macosarm64_bytes'] = int(headers['Content-Length'])
+            version_info['development_macosarm64_kilobytes'] = float(version_info['development_macosarm64_bytes']) / 1024
+            version_info['development_macosarm64_megabytes'] = float(version_info['development_macosarm64_bytes']) / 1024 / 1024
+            version_info['development_macosarm64_rfc2822date'] = headers['Last-Modified']
+            development_macosarm64_time = parsedate_tz(headers['Last-Modified'])
+            print(('Got date ' + str(development_macosarm64_time) + ' for ' + version_info['development']))
+            version_info['development_macosarm64_ts'] = mktime_tz(development_macosarm64_time)
+        except (TypeError, urllib.error.HTTPError):
+            print(('= No date for macOS Arm development (' + repr(version_info['development']) + ') ='))
+            version_info['development_macosarm64_bytes'] = 0
+            version_info['development_macosarm64_rfc2822date'] = 'unknown'
+            version_info['development_macosarm64_ts'] = 0
 
     except:
         traceback.print_exc()
