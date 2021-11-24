@@ -1,73 +1,132 @@
-<?xml version="1.0" ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>reordercap - The Wireshark Network Analyzer 3.4.9</title>
-<link rel="stylesheet" href="/assets/css/ws.css" type="text/css" />
-<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.16">
+<title>reordercap(1)</title>
+<link rel="stylesheet" href="/assets/css/ws.css">
 </head>
-
-<body>
-
-
-
-<h1 id="NAME">NAME</h1>
-
+<body class="manpage">
+<div id="header">
+<h1>reordercap(1) Manual Page</h1>
+<h2 id="_name">NAME</h2>
+<div class="sectionbody">
 <p>reordercap - Reorder input file by timestamp into output file</p>
-
-<h1 id="SYNOPSIS">SYNOPSIS</h1>
-
-<p><b>reordercap</b> <span style="white-space: nowrap;">[ <b>-n</b> ]</span> <span style="white-space: nowrap;">[ <b>-v</b> ]</span> &lt;<i>infile</i>&gt; &lt;<i>outfile</i>&gt;</p>
-
-<h1 id="DESCRIPTION">DESCRIPTION</h1>
-
-<p><b>Reordercap</b> is a program that reads an input capture file and rewrites the frames to an output capture file, but with the frames sorted by increasing timestamp.</p>
-
-<p>This functionality may be useful when capture files have been created by combining frames from more than one well-synchronised source, but the frames have not been combined in strict time order.</p>
-
-<p><b>Reordercap</b> writes the output capture file in the same format as the input capture file.</p>
-
-<p><b>Reordercap</b> is able to detect, read and write the same capture files that are supported by <b>Wireshark</b>. The input file doesn&#39;t need a specific filename extension; the file format and an optional gzip compression will be detected automatically. Near the beginning of the DESCRIPTION section of wireshark(1) or <a href="https://www.wireshark.org/docs/man-pages/wireshark.html">https://www.wireshark.org/docs/man-pages/wireshark.html</a> is a detailed description of the way <b>Wireshark</b> handles this, which is the same way <b>reordercap</b> handles this.</p>
-
-<h1 id="OPTIONS">OPTIONS</h1>
-
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_synopsis">SYNOPSIS</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><span class="nowrap"><strong>reordercap</strong></span>
+<span class="nowrap">[ <strong>-n</strong> ]</span>
+<span class="nowrap">[ <strong>-v</strong> ]</span>
+<span class="nowrap">&lt;<em>infile</em>&gt; &lt;<em>outfile</em>&gt;</span></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_description">DESCRIPTION</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>Reordercap</strong> is a program that reads an input capture file and rewrites the
+frames to an output capture file, but with the frames sorted by increasing
+timestamp.</p>
+</div>
+<div class="paragraph">
+<p>This functionality may be useful when capture files have been created by
+combining frames from more than one well-synchronised source, but the
+frames have not been combined in strict time order.</p>
+</div>
+<div class="paragraph">
+<p><strong>Reordercap</strong> writes the output capture file in the same format as the input
+capture file.</p>
+</div>
+<div class="paragraph">
+<p><strong>Reordercap</strong> is able to detect, read and write the same capture files that
+are supported by <strong>Wireshark</strong>.
+The input file doesn&#8217;t need a specific filename extension; the file
+format and an optional gzip, zstd or lz4 compression will be automatically detected.
+Near the beginning of the DESCRIPTION section of <a href="wireshark.html">wireshark</a>(1) or
+<a href="https://www.wireshark.org/docs/man-pages/wireshark.html" class="bare">https://www.wireshark.org/docs/man-pages/wireshark.html</a>
+is a detailed description of the way <strong>Wireshark</strong> handles this, which is
+the same way <strong>reordercap</strong> handles this.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_options">OPTIONS</h2>
+<div class="sectionbody">
+<div class="dlist">
 <dl>
-
-<dt id="n">-n</dt>
+<dt class="hdlist1">-n</dt>
 <dd>
-
-<p>When the <b>-n</b> option is used, <b>reordercap</b> will not write out the output file if it finds that the input file is already in order.</p>
-
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>When the <strong>-n</strong> option is used, <strong>reordercap</strong> will not write out the output
+file if it finds that the input file is already in order.</p>
+</div>
+</div>
+</div>
 </dd>
-<dt id="v">-v</dt>
+<dt class="hdlist1">-v</dt>
 <dd>
-
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
 <p>Print the version and exit.</p>
-
+</div>
+</div>
+</div>
 </dd>
 </dl>
-
-<h1 id="SEE-ALSO">SEE ALSO</h1>
-
-<p>pcap(3), wireshark(1), tshark(1), dumpcap(1), editcap(1), mergecap(1), text2pcap(1), pcap-filter(7) or tcpdump(8)</p>
-
-<h1 id="NOTES">NOTES</h1>
-
-<p><b>Reordercap</b> is part of the <b>Wireshark</b> distribution. The latest version of <b>Wireshark</b> can be found at <a href="https://www.wireshark.org">https://www.wireshark.org</a>.</p>
-
-<p>It may make sense to move this functionality into <b>editcap</b>, or perhaps <b>mergecap</b>, in which case <b>reordercap</b> could be retired.</p>
-
-<p>HTML versions of the Wireshark project man pages are available at: <a href="https://www.wireshark.org/docs/man-pages">https://www.wireshark.org/docs/man-pages</a>.</p>
-
-<h1 id="AUTHORS">AUTHORS</h1>
-
-<pre><code>Original Author
--------- ------
-Martin Mathieson             &lt;martin.r.mathieson[AT]googlemail.com&gt;</code></pre>
-
-
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_see_also">SEE ALSO</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="https://www.tcpdump.org/manpages/pcap.3pcap.html">pcap</a>(3), <a href="wireshark.html">wireshark</a>(1), <a href="tshark.html">tshark</a>(1), <a href="dumpcap.html">dumpcap</a>(1), <a href="editcap.html">editcap</a>(1), <a href="mergecap.html">mergecap</a>(1),
+<a href="text2pcap.html">text2pcap</a>(1), <a href="https://www.tcpdump.org/manpages/pcap-filter.7.html">pcap-filter</a>(7) or <a href="https://www.tcpdump.org/manpages/tcpdump.1.html">tcpdump</a>(8)</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_notes">NOTES</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This is the manual page for <strong>Reordercap</strong> 3.6.0.
+<strong>Reordercap</strong> is part of the <strong>Wireshark</strong> distribution.
+The latest version of <strong>Wireshark</strong> can be found at <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
+</div>
+<div class="paragraph">
+<p>It may make sense to move this functionality into <strong>editcap</strong>, or perhaps <strong>mergecap</strong>, in which case <strong>reordercap</strong> could be retired.</p>
+</div>
+<div class="paragraph">
+<p>HTML versions of the Wireshark project man pages are available at
+<a href="https://www.wireshark.org/docs/man-pages" class="bare">https://www.wireshark.org/docs/man-pages</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_authors">AUTHORS</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<div class="title">Original Author</div>
+<p>Martin Mathieson &lt;martin.r.mathieson[AT]googlemail.com&gt;</p>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Last updated 2021-11-11 20:37:58 UTC
+</div>
+</div>
 </body>
-
 </html>
-
-
