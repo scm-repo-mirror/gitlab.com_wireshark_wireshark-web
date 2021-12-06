@@ -20,10 +20,6 @@
   {# Should be synced with download.html and update-mirror-lists #}
   <ul class="item-list">
 
-    <!--
-    <li>{{ link.self_link('https://wireshark.newworldorder.com.es/') }}: AX mirror, Hungary
-    -->
-
     <li>
       {{ link.self_link('https://1.as.dl.wireshark.org/') }}: Wireshark Foundation, Asia
 
@@ -37,52 +33,17 @@
       {{ link.self_link('https://2.na.dl.wireshark.org/') }}: Wireshark Foundation, North America
 
     <li>
-      {{ link.self_link('http://ftp.uni-kl.de/pub/wireshark/') }} /
-      {{ link.self_link('ftp://ftp.uni-kl.de/pub/wireshark/') }}:
-      University
-      of Kaiserslautern (Technische Universität Kaiserslauter), Germany
+      {{ link.self_link('http://ftp.uni-kl.de/pub/wireshark/') }}: University of Kaiserslautern (Technische Universität Kaiserslauter), Germany
 
     <li>
-      {{ link.self_link('http://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/') }} /
-      {{ link.self_link('ftp://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/') }} /
-      {{ link.self_link('rsync://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/') }}:
-      Yamagata University, Japan
+      {{ link.self_link('https://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/') }}: Yamagata University, Japan
 
     <li>
-      {{ link.self_link('https://wireshark.marwan.ma/download/') }}:
-      MARWAN, Morocco
+      {{ link.self_link('https://wireshark.marwan.ma/download/') }}: MARWAN, Morocco
 
   </ul>
 
-  <a name="howto"></a>
-  <h1>Mirror Us</h1>
-
-  <p>
-  You are welcome to mirror our download directory using
-  {{ link.href('https://rsync.samba.org/', 'rsync') }}.
-  We recommend against using HTTP — it's horribly inefficient for this sort of thing.
-  </p>
-
-  <p>
-  The download area can be mirrored using the following URL:
-  </p>
-
-  <p>
-    <code>rsync://rsync.wireshark.org/wsdl</code>
-  </p>
-
-  <p>
-    To mirror the download area you could do something like this:
-  </p>
-
-  <pre class="term">
-    mkdir wsdownload
-    rsync -rtlvz rsync://rsync.wireshark.org/wsdl wsdownload
-  </pre>
-
-  <p>
-  We recommend updating the mirror between one and four times a day.
-  </p>
+  <p>We do not support additional third party mirrors at this time.</p>
 
   </div>{# ws-well #}
   </div>{# col-md #}
