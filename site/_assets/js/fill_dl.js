@@ -34,11 +34,11 @@ function name_sort(a, b) {
     return ( a.name.toLowerCase() > b.name.toLowerCase() );
 }
 
+var platform = 'unknown';
 // Figure out the client platform. MUST be called before other functions.
 function init_fill_dl() {
   if (fill_dl_nitialized) return;
 
-  let platform = 'unknown';
   if (typeof navigator == 'object') {
     if (typeof navigator.userAgentData == 'object') {
       platform = navigator.userAgentData.platform;
