@@ -35,40 +35,15 @@ function name_sort(a, b) {
 }
 
 // Figure out the client platform. MUST be called before other functions.
-// https://docs.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/ms537503(v=vs.85)
-// http://www.useragentstring.com
-// https://blogs.msdn.microsoft.com/askie/2007/05/11/understanding-the-ie-user-agent-string/
-// https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-platform
-// https://developer.mozilla.org/en-US/docs/Web/API/NavigatorID/platform
-// Chrome Windows 7 64 UA:  Mozilla/5.0 (Windows; U; Windows NT 6.0; en-US) AppleWebKit/532.0 (KHTML, like Gecko) Chrome/3.0.195.33 Safari/532.0
-// Chrome Windows XP 32 UA: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/532.0 (KHTML, like Gecko) Chrome/3.0.195.33 Safari/532.0
-// FF Windows 7 64 UA:  Mozilla/5.0 (Windows; U; Windows NT 6.1; en-US; rv:1.9.1.4) Gecko/20091016 Firefox/3.5.4
-// FF Windows XP 32 UA: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.9.0.15) Gecko/2009101601 Firefox/3.0.15 (.NET CLR 3.5.30729)
-// Safari OS X 10.9: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_3) AppleWebKit/537.76.4 (KHTML, like Gecko) Version/7.0.4 Safari/537.76.4
-// Safari OS X 10.10: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10) AppleWebKit/538.37 (KHTML, like Gecko) Version/8.0 Safari/538.37
-// Chrome OS X 10.9:Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/35.0.1916.114 Safari/537.36
-// Chrome OS X 10.10: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/35.0.1916.114 Safari/537.36
-// Firefox OS X 10.9: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.9; rv:24.0) Gecko/20100101 Firefox/24.0
-// Firefox OS X 10.10: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.10; rv:29.0) Gecko/20100101 Firefox/29.0
-// Chrome Windows Server 2008 r2: Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.116 Safari/537.36
-var platform = 'Unknown';
 function init_fill_dl() {
   if (fill_dl_nitialized) return;
 
-  ua = navigator.userAgent;
+  // https://erikmartinjordan.com/navigator-platform-deprecated-alternative
+  let platform = navigator?.userAgentData?.platform || navigator?.platform || 'unknown';
+  platform = platform.toLowerCase().split(' ')[0];
 
-  if (
-    ua.search(/Win64/i) >= 0 ||
-    ua.search(/x64/i) >= 0 ||
-    ua.search(/x86.64/i) >= 0 ||
-    ua.search(/amd64/i) >= 0 ||
-    ua.search(/WOW64/i) >= 0) {
-    platform = 'win64';
-  } else if (navigator.platform) {
-    // Win32 (even on 64-bit Windows), MacIntel
-    // or "<machine> <sysname>" such as "Linux x86_64" or "Linux aarch64" (includes Android!)
-    platform = navigator.platform.toLowerCase().split(' ')[0];
-  }
+  // Assume that all of our Windows users are 64-bit.
+  if (platform == 'win32') platform = 'win64';
   fill_dl_nitialized = true;
 }
 
