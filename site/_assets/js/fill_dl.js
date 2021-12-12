@@ -38,9 +38,15 @@ function name_sort(a, b) {
 function init_fill_dl() {
   if (fill_dl_nitialized) return;
 
-  // https://erikmartinjordan.com/navigator-platform-deprecated-alternative
-  let platform = navigator?.userAgentData?.platform || navigator?.platform || 'unknown';
-  platform = platform.toLowerCase().split(' ')[0];
+  let platform = 'unknown';
+  if (typeof navigator == 'object') {
+    if (typeof navigator.userAgentData == 'object') {
+      platform = navigator.userAgentData.platform;
+    } else {
+      platform = navigator.platform;
+    }
+  }
+  platform = platform.toLowerCase();
 
   // Assume that all of our Windows users are 64-bit.
   if (platform == 'win32' || platform == 'windows') platform = 'win64';
