@@ -43,7 +43,7 @@ function init_fill_dl() {
   platform = platform.toLowerCase().split(' ')[0];
 
   // Assume that all of our Windows users are 64-bit.
-  if (platform == 'win32') platform = 'win64';
+  if (platform == 'win32' || platform == 'windows') platform = 'win64';
   fill_dl_nitialized = true;
 }
 
