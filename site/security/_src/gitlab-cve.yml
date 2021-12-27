@@ -9,7 +9,7 @@ After a CVE request is validated, a CVE identifier will be assigned. On what
 schedule should the details of the CVE be published?
 
 * [ ] Publish immediately
-* [x] Wait to publish (release is scheduled for November 17)
+* [x] Wait to publish (release is scheduled for December 29)
 
 <!--
 Please fill out the yaml codeblock below
@@ -20,7 +20,7 @@ reporter:
   name: "Gerald Combs"
   email: "gerald@wireshark.org"
 vulnerability:
-  description: "Crash in the [COMPONENT] dissector in Wireshark 3.4.0 to 3.4.9 and 3.2.0 to 3.2.17
+  description: "Crash in the [COMPONENT] dissector in Wireshark 3.6.0 and 3.4.0 to 3.4.10
     allows denial of service via packet injection or crafted capture file"
   cwe: "CWE-xxx"
   product:
@@ -28,16 +28,16 @@ vulnerability:
     vendor: "Wireshark Foundation"
     name: "Wireshark"
     affected_versions:
+      - ">=3.6.0, <3.6.1"
       - ">=3.4.0, <3.4.10"
-      - ">=3.2.0, <3.2.18"
     fixed_versions:
-      - "3.4.10"
-      - "3.2.18"
+      - "3.6.1"
+      - "3.4.11"
   impact: "AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-  solution: "Upgrade to versions 3.4.10, 3.2.18, or above."
+  solution: "Upgrade to versions 3.6.1, 3.4.11, or above."
   credit: "TODO"
   references:
-    - "https://www.wireshark.org/security/wnpa-sec-2021"
+    - "https://www.wireshark.org/security/wnpa-sec-2021-"
     - "https://gitlab.com/wireshark/wireshark/-/issues/"
 ```
 
