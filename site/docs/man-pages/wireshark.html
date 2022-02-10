@@ -290,7 +290,7 @@ fills up, <strong>Wireshark</strong> will switch writing to the next file and so
 <div class="paragraph">
 <p>The created filenames are based on the filename given with the <strong>-w</strong> flag,
 the number of the file and on the creation date and time,
-e.g. outfile_00001_20210714120117.pcap, outfile_00002_20210714120523.pcap, &#8230;&#8203;</p>
+e.g. outfile_00001_20220714120117.pcap, outfile_00002_20220714120523.pcap, &#8230;&#8203;</p>
 </div>
 <div class="paragraph">
 <p>With the <em>files</em> option it&#8217;s also possible to form a "ring buffer".
@@ -581,7 +581,7 @@ capture.</p>
 "<strong>wireshark -D</strong>" (described above); a number, as reported by
 "<strong>wireshark -D</strong>", can also be used.  If you&#8217;re using UNIX, "<strong>netstat
  -i</strong>", "<strong>ifconfig -a</strong>" or "<strong>ip link</strong>" might also work to list interface names,
-although not all versions of UNIX support the <strong>-a</strong> flag to <strong>ifconfig</strong>.</p>
+although not all versions of UNIX support the <strong>-a</strong> option to <strong>ifconfig</strong>.</p>
 </div>
 <div class="paragraph">
 <p>If no interface is specified, <strong>Wireshark</strong> searches the list of
@@ -596,6 +596,10 @@ read data from the standard input.  On Windows systems, pipe names must be
 of the form "\\pipe\.*pipename*".  Data read from pipes must be in
 standard pcapng or pcap format. Pcapng data must have the same
 endianness as the capturing host.</p>
+</div>
+<div class="paragraph">
+<p>"TCP@&lt;host&gt;:&lt;port&gt;" causes <strong>Wireshark</strong> to attempt to connect to the
+specified port on the specified host and read pcapng or pcap data.</p>
 </div>
 <div class="paragraph">
 <p>This option can occur multiple times. When capturing from multiple
@@ -1645,7 +1649,7 @@ which to save it.</p>
 <p>Show a dialog box that lists all files of the file set matching the currently
 loaded file.  A file set is a compound of files resulting from a capture using
 the "multiple files" / "ringbuffer" mode, recognizable by the filename pattern,
-e.g.: Filename_00001_20210714101530.pcap.</p>
+e.g.: Filename_00001_20220714101530.pcap.</p>
 </div>
 </div>
 </div>
@@ -4989,7 +4993,7 @@ by '!' this disables the <code>debug</code> level instead.</p>
 <h2 id="_notes">NOTES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the manual page for <strong>Wireshark</strong> 3.6.1.
+<p>This is the manual page for <strong>Wireshark</strong> 3.6.2.
 The latest version of <strong>Wireshark</strong> can be found at
 <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
 </div>
@@ -5002,7 +5006,7 @@ The latest version of <strong>Wireshark</strong> can be found at
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2021-11-11 20:37:58 UTC
+Last updated 2022-02-04 01:26:15 UTC
 </div>
 </div>
 </body>

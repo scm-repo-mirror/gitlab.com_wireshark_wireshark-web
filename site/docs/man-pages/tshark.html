@@ -257,7 +257,7 @@ fills up, <strong>TShark</strong> will switch writing to the next file and so on
 <div class="paragraph">
 <p>The created filenames are based on the filename given with the <strong>-w</strong> option,
 the number of the file and on the creation date and time,
-e.g. outfile_00001_20210714120117.pcap, outfile_00002_20210714120523.pcap, &#8230;&#8203;</p>
+e.g. outfile_00001_20220714120117.pcap, outfile_00002_20220714120523.pcap, &#8230;&#8203;</p>
 </div>
 <div class="paragraph">
 <p>With the <em>files</em> option it&#8217;s also possible to form a "ring buffer".
@@ -302,7 +302,7 @@ packets.</p>
 <div class="paragraph">
 <p><strong>nametimenum</strong>:<em>value</em> Choose between two save filename templates.  If
 <em>value</em> is 1, make running file number part before start time part; this is
-the original and default behaviour (e.g. log_00001_20210714164426.pcap).  If
+the original and default behaviour (e.g. log_00001_20220714164426.pcap).  If
 <em>value</em> is greater than 1, make start time part before running number part
 (e.g. log_20210828164426_00001.pcap).  The latter makes alphabetical sortig
 order equal to creation time order, and keeps related multiple file sets in
@@ -1126,6 +1126,10 @@ read data from the standard input.  On Windows systems, pipe names must be
 of the form "\\pipe\.*pipename*".  Data read from pipes must be in
 standard pcapng or pcap format. Pcapng data must have the same
 endianness as the capturing host.</p>
+</div>
+<div class="paragraph">
+<p>"TCP@&lt;host&gt;:&lt;port&gt;" causes <strong>TShark</strong> to attempt to connect to the
+specified port on the specified host and read pcapng or pcap data.</p>
 </div>
 <div class="paragraph">
 <p>This option can occur multiple times. When capturing from multiple
@@ -4102,7 +4106,7 @@ by '!' this disables the <code>debug</code> level instead.</p>
 <h2 id="_notes">NOTES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the manual page for <strong>TShark</strong> 3.6.1.
+<p>This is the manual page for <strong>TShark</strong> 3.6.2.
 <strong>TShark</strong> is part of the <strong>Wireshark</strong> distribution.
 The latest version of <strong>Wireshark</strong> can be found at <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
 </div>
@@ -4125,7 +4129,7 @@ authors in the <strong>Wireshark</strong> man page for a list of authors of that
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2021-12-13 22:57:59 UTC
+Last updated 2022-02-04 01:26:15 UTC
 </div>
 </div>
 </body>

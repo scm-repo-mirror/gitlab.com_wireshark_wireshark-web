@@ -554,8 +554,7 @@ driver;</p>
 <div class="ulist">
 <ul>
 <li>
-<p>if you are using Windows, see <a href="https://nmap.org/npcap/">the Npcap
-support page</a> - check the "Patches, Bug Reports, Questions, Suggestions,
+<p>if you are using Windows, see <a href="https://npcap.com/">the Npcap support page</a> - check the "Patches, Bug Reports, Questions, Suggestions,
 etc" section;</p>
 </li>
 <li>
@@ -1076,10 +1075,8 @@ problem with one or more of:</p>
 </ul>
 </div>
 <div class="paragraph">
-<p>so first check <a href="https://nmap.org/npcap/guide/">the Npcap User’s Guide</a> to
-see if your problem is mentioned there. If not, then see
-<a href="https://nmap.org/npcap/">the main Npcap page</a> - check the "Patches, Bug
-Reports, Questions, Suggestions, etc" section.</p>
+<p>so first check <a href="https://npcap.com/guide/npcap-users-guide.html">the Npcap User’s Guide</a> to see if your problem is mentioned there.
+If not, then see <a href="https://npcap.com/">the main Npcap page</a> - check the "Patches, Bug Reports, Questions, Suggestions, etc" section.</p>
 </div>
 <div class="paragraph">
 <p>If you are having trouble capturing on a particular network interface,
@@ -1124,10 +1121,8 @@ certainly a problem with one or more of:</p>
 </ul>
 </div>
 <div class="paragraph">
-<p>so first check <a href="https://nmap.org/npcap/guide/">the Npcap User’s Guide</a> to
-see if your problem is mentioned there. If not, then see
-<a href="https://nmap.org/npcap/">the main Npcap page</a> - check the "Patches, Bug
-Reports, Questions, Suggestions, etc" section.</p>
+<p>so first check <a href="https://npcap.com/guide/npcap-users-guide.html">the Npcap User’s Guide</a> to see if your problem is mentioned there.
+If not, then see <a href="https://npcap.com/">the main Npcap page</a> - check the "Patches, Bug Reports, Questions, Suggestions, etc" section.</p>
 </div>
 <div class="paragraph">
 <p>You may also want to ask the
@@ -1136,7 +1131,7 @@ the <a href="mailto:dev@nmap.org">dev@nmap.org</a> mailing
 lists to see if anybody happens to know about the problem and know a
 workaround or fix for the problem. (Note that you will have to subscribe
 to that list in order to be allowed to mail to it; see
-<a href="https://nmap.org/npcap/">the Npcap support page</a> for information on the
+<a href="https://npcap.com/">the Npcap support page</a> for information on the
 mailing list.) In your mail, please give full details of the problem, as
 described above, and also indicate that the problem occurs with WinDump,
 not just with Wireshark.</p>
@@ -1179,18 +1174,15 @@ on that interface.</p>
 <div class="sect2">
 <h3 id="_im_trying_to_capture_802_11_traffic_on_windows_why_am_i_not_seeing_any_packets">I’m trying to capture 802.11 traffic on Windows; why am I not seeing any packets?</h3>
 <div class="paragraph">
+<p>You should first ensure that Npcap was installed with <a href="https://npcap.com//guide/npcap-devguide.html#npcap-feature-dot11">raw 802.11 support</a> and that monitor mode is enabled.</p>
+</div>
+<div class="paragraph">
 <p>At least some 802.11 card drivers on Windows appear not to see any
 packets if they’re running in promiscuous mode. Try turning promiscuous
 mode off; you’ll only be able to see packets sent by and received by
 your machine, not third-party traffic, and it’ll look like Ethernet
 traffic and won’t include any management or control frames, but that’s a
 limitation of the card drivers.</p>
-</div>
-<div class="paragraph">
-<p>See the archived
-<a href="https://web.archive.org/web/20090226193157/http://www.micro-logix.com/winpcap/Supported.asp">MicroLogix’s
-list of cards supported with WinPcap</a> for information on support of
-various adapters and drivers with WinPcap.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1635,6 +1627,6 @@ bibliography</a></p>
 </div>
 </div><div id="footer">
 <div id="footer-text">
-Last updated 2021-11-19 18:42:33 UTC
+Last updated 2022-02-09 19:51:17 UTC
 </div>
 </div>

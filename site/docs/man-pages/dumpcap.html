@@ -131,7 +131,7 @@ fills up, <strong>Dumpcap</strong> will switch writing to the next file and so o
 <div class="paragraph">
 <p>The created filenames are based on the filename given with the <strong>-w</strong> option,
 the number of the file and on the creation date and time,
-e.g. outfile_00001_20210714120117.pcap, outfile_00002_20210714120523.pcap, &#8230;&#8203;</p>
+e.g. outfile_00001_20220714120117.pcap, outfile_00002_20220714120523.pcap, &#8230;&#8203;</p>
 </div>
 <div class="paragraph">
 <p>With the <em>files</em> option it&#8217;s also possible to form a "ring buffer".
@@ -354,6 +354,10 @@ read data from the standard input.  On Windows systems, pipe names must be
 of the form "\\pipe\.*pipename*".  Data read from pipes must be in
 standard pcapng or pcap format. Pcapng data must have the same
 endianness as the capturing host.</p>
+</div>
+<div class="paragraph">
+<p>"TCP@&lt;host&gt;:&lt;port&gt;" causes <strong>Dumpcap</strong> to attempt to connect to the
+specified port on the specified host and read pcapng or pcap data.</p>
 </div>
 <div class="paragraph">
 <p>This option can occur multiple times. When capturing from multiple
@@ -741,7 +745,7 @@ or, if that doesn&#8217;t exist, <a href="https://gitlab.com/wireshark/wireshark
 <h2 id="_notes">NOTES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the manual page for <strong>Dumpcap</strong> 3.6.1.
+<p>This is the manual page for <strong>Dumpcap</strong> 3.6.2.
 <strong>Dumpcap</strong> is part of the <strong>Wireshark</strong> distribution.
 The latest version of <strong>Wireshark</strong> can be found at <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
 </div>
@@ -764,7 +768,7 @@ authors in the <strong>Wireshark</strong> man page for a list of authors of that
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2021-11-11 20:37:58 UTC
+Last updated 2022-02-04 01:26:15 UTC
 </div>
 </div>
 </body>
