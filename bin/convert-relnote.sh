@@ -10,8 +10,11 @@ WSDIR=$( pwd )
 UPDATEDIR="$BASEDIR/../site/update/relnotes"
 RELNOTE=docbook/release-notes.html
 BUILD_CMD=ninja
+TOP_LEVEL=$( git rev-parse --show-toplevel )
 
-rm -f {.,docbook}/docbook/release-notes.{html,txt}
+cd "${TOP_LEVEL}/build" || exit 1
+
+rm -f docbook/release-notes.{html,txt}
 $BUILD_CMD release_notes_html
 $BUILD_CMD release_notes_txt
 $BUILD_CMD news

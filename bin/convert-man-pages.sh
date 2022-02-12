@@ -6,6 +6,9 @@ set -e
 
 BASEDIR=$(dirname "$0")
 UPDATEDIR="$BASEDIR/../site/docs/man-pages"
+TOP_LEVEL=$( git rev-parse --show-toplevel )
+
+cd "${TOP_LEVEL}/build" || exit 1
 
 ninja docs || cmake --build . --target docs
 cd doc
