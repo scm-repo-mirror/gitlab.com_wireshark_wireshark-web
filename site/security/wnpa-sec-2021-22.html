@@ -1,11 +1,12 @@
 {% extends 'layout-home.html' %}
 
-{%- set affected_versions = '3.6.0' -%}
+{%- set affected_versions = '3.6.0, 3.4.0 to 3.4.11' -%}
 {%- set document_id = 'wnpa-sec-2021-22' -%}
 {%- set file_date = 'December 29, 2021' -%}
-{%- set fixed_versions = '3.6.1' -%}
-{%- set name = 'Kafka dissector infinite loop.' -%}
+{%- set fixed_versions = '3.6.1, 3.4.12' -%}
+{%- set name = 'Kafka dissector infinite loop' -%}
 {%- set issue_ids = [ '17811' ] -%}
+{%- set cve_ids = [ '2021-4190' ] -%}
 
 
 {% block title %}{{ document_id }} &#183; {{ name }}{% endblock %}
@@ -80,9 +81,9 @@
 The Kafka protocol dissector could go into an infinite loop.
 Discovered by Sharon Brizinov.
 <!--
-  Fixed in master: XXXXX
-  Fixed in release-3.6: XXXXX
-  Fixed in release-3.4: n/a
+  Fixed in master: a03f43645d
+  Fixed in release-3.6: c95f6ec5ac
+  Fixed in release-3.4: 18fcff6047
 -->
 </p>
 
