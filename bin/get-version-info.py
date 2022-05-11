@@ -22,8 +22,8 @@ url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'stable':      '3.6.5',
     'oldstable':   '3.4.14',
-    'development': None,
-    # 'development': '4.0.0rc1',
+    #'development': None,
+    'development': '3.7.0',
     'generator':   os.path.basename(__file__)
 }
 
@@ -115,22 +115,6 @@ def main():
             version_info['development_winintel64_ts'] = 0
 
         try:
-            req = urllib.request.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['development'] + '.exe')
-            req.get_method = lambda : 'HEAD'
-            resp = urllib.request.urlopen(req)
-            headers = dict(resp.info())
-            version_info['development_winintel32_bytes'] = int(headers['Content-Length'])
-            version_info['development_winintel32_rfc2822date'] = headers['Last-Modified']
-            development_winintel32_time = parsedate_tz(headers['Last-Modified'])
-            print(('Got date ' + str(development_winintel32_time) + ' for ' + version_info['development']))
-            version_info['development_winintel32_ts'] = mktime_tz(development_winintel32_time)
-        except (TypeError, urllib.error.HTTPError):
-            print(('= No date for Win32 development (' + repr(version_info['development']) + ') ='))
-            version_info['development_winintel32_bytes'] = 0
-            version_info['development_winintel32_rfc2822date'] = 'unknown'
-            version_info['development_winintel32_ts'] = 0
-
-        try:
             req = urllib.request.Request(url_pfx + 'osx/Wireshark%20' + version_info['development'] + '%20Intel%2064.dmg')
             req.get_method = lambda : 'HEAD'
             resp = urllib.request.urlopen(req)
@@ -206,8 +190,6 @@ def main():
 
 {%% set development_winintel64_date = %(development_winintel64_ts).1f %%} ## %(development_winintel64_rfc2822date)s
 {%% set development_winintel64_bytes = '%(development_winintel64_bytes)d' %%}
-{%% set development_winintel32_date = %(development_winintel32_ts).1f %%} ## %(development_winintel32_rfc2822date)s
-{%% set development_winintel32_bytes = '%(development_winintel32_bytes)d' %%}
 
 {%% set development_macosintel64_date = %(development_macosintel64_ts).1f %%} ## %(development_macosintel64_rfc2822date)s
 {%% set development_macosarm64_date = %(development_macosarm64_ts).1f %%} ## %(development_macosarm64_rfc2822date)s
