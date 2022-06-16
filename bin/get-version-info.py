@@ -20,10 +20,13 @@ from email.utils import parsedate_tz, mktime_tz
 
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
-    'stable':      '3.6.6',
-    'oldstable':   '3.4.14',
-    #'development': None,
-    'development': '3.7.0',
+    'stable':           '3.6.6',
+    'oldstable':        '3.4.14',
+    #'development':      None,
+    'development':      '3.7.0',
+    'stable_log':       '0.0.0',
+    'oldstable_log':    '0.0.0',
+    'development_log':  '0.0.0',
     'generator':   os.path.basename(__file__)
 }
 
@@ -150,6 +153,26 @@ def main():
             version_info['development_macosarm64_rfc2822date'] = 'unknown'
             version_info['development_macosarm64_ts'] = 0
 
+        # XXX Logwolf placeholders
+        fake_date = 'Sat, 01 Jan 2022 00:00:00 GMT'
+        fake_time = parsedate_tz(fake_date)
+        version_info['stable_log_winintel64_rfc2822date'] = fake_date
+        version_info['stable_log_winintel64_ts'] = mktime_tz(fake_time)
+        version_info['stable_log_macosintel64_rfc2822date'] = fake_date
+        version_info['stable_log_macosintel64_ts'] = mktime_tz(fake_time)
+        version_info['stable_log_macosarm64_rfc2822date'] = fake_date
+        version_info['stable_log_macosarm64_ts'] = mktime_tz(fake_time)
+        version_info['oldstable_log_winintel64_rfc2822date'] = fake_date
+        version_info['oldstable_log_winintel64_ts'] = mktime_tz(fake_time)
+        version_info['development_log_winintel64_rfc2822date'] = fake_date
+        version_info['development_log_winintel64_ts'] = mktime_tz(fake_time)
+        version_info['development_log_winintel64_bytes'] = 0
+        version_info['development_log_macosintel64_rfc2822date'] = fake_date
+        version_info['development_log_macosintel64_ts'] = mktime_tz(fake_time)
+        version_info['development_log_macosarm64_rfc2822date'] = fake_date
+        version_info['development_log_macosarm64_ts'] = mktime_tz(fake_time)
+
+
     except:
         traceback.print_exc()
         return 1
@@ -193,6 +216,23 @@ def main():
 
 {%% set development_macosintel64_date = %(development_macosintel64_ts).1f %%} ## %(development_macosintel64_rfc2822date)s
 {%% set development_macosarm64_date = %(development_macosarm64_ts).1f %%} ## %(development_macosarm64_rfc2822date)s
+
+
+{%% set stable_log = '%(stable_log)s' %%}
+{%% set oldstable_log = '%(oldstable_log)s' %%}
+{%% set development_log = '%(development_log)s' %%}
+
+{%% set stable_log_winintel64_date = %(stable_log_winintel64_ts).1f %%} ## %(stable_log_winintel64_rfc2822date)s
+{%% set stable_log_macosintel64_date = %(stable_log_macosintel64_ts).1f %%} ## %(stable_log_macosintel64_rfc2822date)s
+{%% set stable_log_macosarm64_date = %(stable_log_macosarm64_ts).1f %%} ## %(stable_log_macosarm64_rfc2822date)s
+
+{%% set oldstable_log_winintel64_date = %(oldstable_log_winintel64_ts).1f %%} ## %(oldstable_log_winintel64_rfc2822date)s
+
+{%% set development_log_winintel64_date = %(development_log_winintel64_ts).1f %%} ## %(development_log_winintel64_rfc2822date)s
+{%% set development_log_winintel64_bytes = '%(development_log_winintel64_bytes)d' %%}
+
+{%% set development_log_macosintel64_date = %(development_log_macosintel64_ts).1f %%} ## %(development_log_macosintel64_rfc2822date)s
+{%% set development_log_macosarm64_date = %(development_log_macosarm64_ts).1f %%} ## %(development_log_macosarm64_rfc2822date)s
 
 {#
   The default prefix for each of the downloads below. fill_dl.js

@@ -1,0 +1,22 @@
+{%- import 'versions.html' as versions -%}
+{%- import 'signatures.html' as signatures -%}
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+<channel>
+  <title>Logwolf Development Release</title>
+  <link>https://www.wireshark.org/download.html</link>
+  <description>The latest development release of Logwolf.</description>
+  <item>
+    <title>Version {{ versions.development_log }}</title>
+    <sparkle:minimumSystemVersion>{{ signatures.development_log_macosintel64_min_version }}</sparkle:minimumSystemVersion>
+    <pubDate>{{ versions.development_log_macosintel64_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
+    <!-- <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/logwolf-{{ versions.development_log }}.html</sparkle:releaseNotesLink> -->
+    <enclosure
+      url="https://1.na.dl.wireshark.org/osx/Logwolf%20{{ versions.development_log }}%20Intel%2064.dmg"
+      sparkle:version="{{ versions.development_log }}" sparkle:shortVersionString="{{ versions.development_log }}"
+      {{ signatures.development_log_macosintel64_eddsa }}
+      type="application/octet-stream"/>
+      <!-- SHA256: {{ signatures.development_log_macosintel64_sha256 }} -->
+  </item>
+</channel>
+</rss>
