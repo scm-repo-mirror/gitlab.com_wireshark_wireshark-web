@@ -153,7 +153,7 @@ def main():
             version_info['development_macosarm64_rfc2822date'] = 'unknown'
             version_info['development_macosarm64_ts'] = 0
 
-        # XXX Logwolf placeholders
+        # XXX Logray placeholders
         fake_date = 'Sat, 01 Jan 2022 00:00:00 GMT'
         fake_time = parsedate_tz(fake_date)
         version_info['stable_log_winintel64_rfc2822date'] = fake_date

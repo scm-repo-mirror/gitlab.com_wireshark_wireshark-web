@@ -3,16 +3,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
 <channel>
-  <title>Logwolf Stable Release</title>
+  <title>Logray Stable Release</title>
   <link>https://www.wireshark.org/download.html</link>
-  <description>The latest stable release of Logwolf.</description>
+  <description>The latest stable release of Logray.</description>
   <item>
     <title>Version {{ versions.stable_log }}</title>
     <sparkle:minimumSystemVersion>{{ signatures.stable_log_macosintel64_min_version }}</sparkle:minimumSystemVersion>
     <pubDate>{{ versions.stable_log_macosintel64_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
-    <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/logwolf-{{ versions.stable_log }}.html</sparkle:releaseNotesLink>
+    <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/logray-{{ versions.stable_log }}.html</sparkle:releaseNotesLink>
     <enclosure
-      url="https://1.na.dl.wireshark.org/osx/Logwolf%20{{ versions.stable_log }}%20Intel%2064.dmg"
+      url="https://1.na.dl.wireshark.org/osx/Logray%20{{ versions.stable_log }}%20Intel%2064.dmg"
       sparkle:version="{{ versions.stable_log }}" sparkle:shortVersionString="{{ versions.stable_log }}"
       {{ signatures.stable_log_macosintel64_eddsa }}
       type="application/octet-stream"/>
