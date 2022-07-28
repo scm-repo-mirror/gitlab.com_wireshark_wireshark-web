@@ -261,16 +261,16 @@ Using only whitespace as a separator was deprecated in 3.6 and is now a syntax e
 </li>
 <li>
 <p>Support for some additional character escape sequences in double quoted strings has been added.
-Along with octal (\&lt;number&gt;) and hex (\x&lt;number&gt;) encoding, the following C escape sequences are now supported with the same meaning: \a, \b, \f, \n, \r, \t, \v.
+Along with octal (&bsol;&lt;number&gt;) and hex (&bsol;x&lt;number&gt;) encoding, the following C escape sequences are now supported with the same meaning: &bsol;a, &bsol;b, &bsol;f, &bsol;n, &bsol;r, &bsol;t, &bsol;v.
 Previously they were only supported with character constants.</p>
 </li>
 <li>
-<p>Unicode universal character names are now supported with the escape sequences \uNNNN or \UNNNNNNNN, where N is a hexadecimal digit.</p>
+<p>Unicode universal character names are now supported with the escape sequences &bsol;uNNNN or &bsol;UNNNNNNNN, where N is a hexadecimal digit.</p>
 </li>
 <li>
 <p>Unrecognized escape sequences are now treated as a syntax error.
 Previously they were treated as a literal character.
-In addition to the sequences indicated above, backslash, single quotation and double quotation mark are also valid sequences: \\, \\', \".</p>
+In addition to the sequences indicated above, backslash, single quotation and double quotation mark are also valid sequences: &bsol;&bsol;, &bsol;\', &bsol;".</p>
 </li>
 <li>
 <p>A new strict equality operator "===" or "all_eq" has been added.
@@ -295,8 +295,8 @@ PCRE2 is compatible with PCRE so any user-visible changes should be minimal.
 Some exotic patterns may now be invalid and require rewriting.</p>
 </li>
 <li>
-<p>Literal strings can handle embedded null bytes (the value \'\0\') correctly. This includes regular expression patterns.
-For example the double-quoted string "\0 is a null byte" is a legal literal value.
+<p>Literal strings can handle embedded null bytes (the value \'&bsol;0\') correctly. This includes regular expression patterns.
+For example the double-quoted string "&bsol;0 is a null byte" is a legal literal value.
 This may be useful to match byte patterns but note that in general protocol fields with a string type still cannot contain embedded null bytes.</p>
 </li>
 <li>
@@ -471,7 +471,7 @@ Official releases are available right now from the
   },
   {
     'filename': '20220627.html',
-    'headline': 'Wireshark 3.7.0 Development Release',
+    'headline': 'Wireshark 3.7.1 Development Release',
     'timestamp': 1656313200.0,
     'body': '<div class="sect1">
 <h2 id="_whats_new">What&#8217;s New</h2>
