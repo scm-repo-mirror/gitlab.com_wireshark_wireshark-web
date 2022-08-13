@@ -9,7 +9,7 @@ const Footer = () => {
     <section id={styles.footer}>
       <div className={styles.leftSide}>
         <img alt="Wireshark logo footer" src="/wireshark-logo.png" height="40px" width="150px" />
-        <p>© 2021 Wireshark Foundation</p>
+        <p>© {new Date().getFullYear()} Wireshark Foundation</p>
         <a href="https://www.facebook.com/WiresharkNews/" target="_blank">Facebook</a><span>•</span>
         <a href="https://twitter.com/WiresharkNews" target="_blank"> Twitter</a><span>•</span>
         <a href="https://www.youtube.com/c/SharkFestWiresharkDeveloperandUserConference" target="_blank"> YouTube</a>
