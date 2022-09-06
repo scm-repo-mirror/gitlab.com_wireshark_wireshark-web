@@ -1,4 +1,4 @@
-import styles from "./Card.module.scss"
+import styles from "./Card.module.scss";
 
 interface CardProps {
   title: string;
@@ -8,14 +8,27 @@ interface CardProps {
   videoUrl: string;
 }
 
-const Card: preact.FunctionComponent<CardProps> = ({ title, subtitle, imgUrl, link, videoUrl }) => {
+const Card: preact.FunctionComponent<CardProps> = ({
+  title,
+  subtitle,
+  imgUrl,
+  link,
+  videoUrl,
+}) => {
   const renderVideoEmbed = () => {
     return (
       <div className={styles.videoWrapper}>
-        <iframe src={videoUrl} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="" width="100%" height="339px" frameBorder="0"></iframe>
+        <iframe
+          src={videoUrl}
+          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen=""
+          width="100%"
+          height="339px"
+          frameBorder="0"
+        ></iframe>
       </div>
-    )
-  }
+    );
+  };
 
   return (
     <div className={styles.cardWrapper}>
@@ -29,7 +42,7 @@ const Card: preact.FunctionComponent<CardProps> = ({ title, subtitle, imgUrl, li
         </div>
       </a>
     </div>
-  )
-}
+  );
+};
 
-export default Card
+export default Card;

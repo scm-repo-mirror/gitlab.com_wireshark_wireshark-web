@@ -1,5 +1,3 @@
-const DownloadSection = () => {
+const DownloadSection = () => {};
 
-}
-
-export default DownloadSection
+export default DownloadSection;

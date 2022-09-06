@@ -1,92 +1,166 @@
-import { DonationsEnabledContext } from "../AppWrapper/AppWrapper"
-import styles from "./Header.module.scss"
-import { FunctionComponent } from "preact"
-import { useContext, useState } from "preact/hooks"
-import links from "./links"
-
+import { DonationsEnabledContext } from "../AppWrapper/AppWrapper";
+import styles from "./Header.module.scss";
+import { FunctionComponent } from "preact";
+import { useContext, useState } from "preact/hooks";
+import links from "./links";
 
 const Header: FunctionComponent = () => {
-    const showDonations = useContext(DonationsEnabledContext)
-    
-    const [responsiveMenuOpen, setResponsiveMenuOpen] = useState<boolean>(false);
-    const [responsiveSubMenuOpen, setResponsiveSubMenuOpen] = useState<boolean>(false);
-    const [hoverMenuOpen, setHoverMenuOpen] = useState<boolean>(false);
-    const [hoveredElementText, setHoveredElementText] = useState({});
+  const showDonations = useContext(DonationsEnabledContext);
 
-    const handleHamburgerClick = (): void => {
-        setResponsiveMenuOpen(true);
+  const [responsiveMenuOpen, setResponsiveMenuOpen] = useState<boolean>(false);
+  const [responsiveSubMenuOpen, setResponsiveSubMenuOpen] =
+    useState<boolean>(false);
+  const [hoverMenuOpen, setHoverMenuOpen] = useState<boolean>(false);
+  const [hoveredElementText, setHoveredElementText] = useState({});
+
+  const handleHamburgerClick = (): void => {
+    setResponsiveMenuOpen(true);
+  };
+
+  const handleCloseResponsiveMenu = (): void => {
+    setResponsiveMenuOpen(false);
+  };
+
+  const onHoverAndClickMain = (e): void => {
+    setHoverMenuOpen(true);
+    setHoveredElementText(e.target.text);
+  };
+
+  const calculateHoveredMenu = () => {
+    if (hoveredElementText === "Get Acquainted") {
+      return renderSubMenu(links.getAcquainted.subLinks);
+    } else if (hoveredElementText === "Get Help") {
+      return renderSubMenu(links.getHelp.subLinks);
+    } else if (hoveredElementText === "Develop") {
+      return renderSubMenu(links.develop.subLinks);
     }
+  };
 
-    const handleCloseResponsiveMenu = (): void => {
-        setResponsiveMenuOpen(false);
-    }
+  const renderSubMenu = (subLinks) => {
+    return subLinks.map((link) => {
+      return (
+        <li>
+          <a href={link.url} target="blank" rel="noopenner noreferrer">
+            {link.name}
+          </a>
+        </li>
+      );
+    });
+  };
 
-    const onHoverAndClickMain = (e): void => {
-        setHoverMenuOpen(true);
-        setHoveredElementText(e.target.text)
-    }
-    
-    const calculateHoveredMenu = () => {
-        if (hoveredElementText === "Get Acquainted") {
-            return renderSubMenu(links.getAcquainted.subLinks)
-        } else if (hoveredElementText === "Get Help") {
-            return renderSubMenu(links.getHelp.subLinks)
-        } else if (hoveredElementText === "Develop") {
-            return renderSubMenu(links.develop.subLinks)
-        }
-    }
+  return (
+    <nav className={styles.mainNav}>
+      <header className={styles.header}>
+        <div className={styles.headerWrapper}>
+          <a href="/">
+            <img
+              alt="Wireshark logo"
+              src="/wireshark-logo.png"
+              height="40px"
+              width="150px"
+            />
+          </a>
+          <ul>
+            <li>
+              <a href={links.download.url}>{links.download.name}</a>
+            </li>
+            <li>
+              <a href={links.sharkFest.url}>{links.sharkFest.name}</a>
+            </li>
+            <li>
+              <a
+                href="/"
+                onClick={onHoverAndClickMain}
+                onMouseEnter={onHoverAndClickMain}
+              >
+                {links.getAcquainted.name}
+                <img src="icons/angle-arrow-down.svg" alt="Angle arrow down" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="/"
+                onClick={onHoverAndClickMain}
+                onMouseEnter={onHoverAndClickMain}
+              >
+                {links.getHelp.name}
+                <img src="icons/angle-arrow-down.svg" alt="Angle arrow down" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="/"
+                onClick={onHoverAndClickMain}
+                onMouseEnter={onHoverAndClickMain}
+              >
+                {links.develop.name}
+                <img src="icons/angle-arrow-down.svg" alt="Angle arrow down" />
+              </a>
+            </li>
+          </ul>
+          {showDonations ? (
+            <button type="button" className={styles.donateButton}>
+              Donate
+            </button>
+          ) : null}
+          <img
+            onClick={handleHamburgerClick}
+            className={styles.headerHamburger}
+            alt="Hamburger icon for responsive menu"
+            src="/icons/hamburger.svg"
+          />
+        </div>
+        {responsiveMenuOpen ? (
+          <div className={styles.responsiveHeader}>
+            <span onClick={handleCloseResponsiveMenu}>X</span>
+            <ul>
+              <li>
+                <a href={links.download.url}>{links.download.name}</a>
+              </li>
+              <li>
+                <a href={links.sharkFest.url}>{links.sharkFest.name}</a>
+              </li>
+              <li>
+                <a>
+                  {links.getAcquainted.name}
+                  <img
+                    src="icons/angle-down-white.png"
+                    alt="Angle arrow down"
+                  />
+                </a>
+              </li>
+              <li>
+                <a>
+                  {links.getHelp.name}
+                  <img
+                    src="icons/angle-down-white.png"
+                    alt="Angle arrow down"
+                  />
+                </a>
+              </li>
+              <li>
+                <a>
+                  {links.develop.name}
+                  <img
+                    src="icons/angle-down-white.png"
+                    alt="Angle arrow down"
+                  />
+                </a>
+              </li>
+            </ul>
+          </div>
+        ) : null}
+      </header>
+      {hoverMenuOpen ? (
+        <div
+          className={styles.hoveredMenu}
+          onMouseLeave={() => setHoverMenuOpen(false)}
+        >
+          <ul>{calculateHoveredMenu()}</ul>
+        </div>
+      ) : null}
+    </nav>
+  );
+};
 
-    const renderSubMenu = (subLinks) => {
-        return subLinks.map(link => {
-            return (
-                <li>
-                    <a href={link.url} target="blank" rel="noopenner noreferrer">{link.name}</a>
-                </li>
-            )
-        })
-    }
-
-    return (
-        <nav className={styles.mainNav}>
-            <header className={styles.header}>
-                <div className={styles.headerWrapper}>
-                      <a href="/">
-                          <img alt="Wireshark logo" src="/wireshark-logo.png" height="40px" width="150px" />
-                      </a>
-                    <ul>
-                        <li><a href={links.download.url}>{links.download.name}</a></li>
-                        <li><a href={links.sharkFest.url}>{links.sharkFest.name}</a></li>
-                        <li><a href="/" onClick={onHoverAndClickMain} onMouseEnter={onHoverAndClickMain}>{links.getAcquainted.name}<img src="icons/angle-arrow-down.svg" alt="Angle arrow down" /></a></li>
-                        <li><a href="/" onClick={onHoverAndClickMain} onMouseEnter={onHoverAndClickMain}>{links.getHelp.name}<img src="icons/angle-arrow-down.svg" alt="Angle arrow down" /></a></li>
-                        <li><a href="/" onClick={onHoverAndClickMain} onMouseEnter={onHoverAndClickMain}>{links.develop.name}<img src="icons/angle-arrow-down.svg" alt="Angle arrow down" /></a></li>
-                    </ul>
-                    {showDonations ? <button type="button" className={styles.donateButton}>Donate</button> : null}
-                    <img onClick={handleHamburgerClick} className={styles.headerHamburger} alt="Hamburger icon for responsive menu" src="/icons/hamburger.svg" />
-                </div>
-                {responsiveMenuOpen ? 
-                    <div className={styles.responsiveHeader}>
-                        <span onClick={handleCloseResponsiveMenu}>X</span>
-                        <ul>
-                            <li><a href={links.download.url}>{links.download.name}</a></li>
-                            <li><a href={links.sharkFest.url}>{links.sharkFest.name}</a></li>
-                            <li><a>{links.getAcquainted.name}<img src="icons/angle-down-white.png" alt="Angle arrow down" /></a></li>
-                            <li><a>{links.getHelp.name}<img src="icons/angle-down-white.png" alt="Angle arrow down" /></a></li>
-                            <li><a>{links.develop.name}<img src="icons/angle-down-white.png" alt="Angle arrow down" /></a></li>
-                        </ul>
-                    </div>
-                    : null 
-                }
-            </header>
-            {hoverMenuOpen ? 
-                <div className={styles.hoveredMenu} onMouseLeave={() => setHoverMenuOpen(false)}>
-                    <ul>
-                        {calculateHoveredMenu()}
-                    </ul>
-                </div>
-                : null
-            }
-        </nav>
-    )
-}
-
-export default Header
+export default Header;

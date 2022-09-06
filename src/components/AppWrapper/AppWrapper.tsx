@@ -1,4 +1,4 @@
-import { FunctionComponent, createContext } from "preact"
+import { FunctionComponent, createContext } from "preact";
 import Header from "../Header/Header";
 import Footer from "../Footer/Footer";
 
@@ -11,7 +11,7 @@ const AppWrapper: FunctionComponent = ({ children }) => {
       {children}
       <Footer />
     </DonationsEnabledContext.Provider>
-  )
-}
+  );
+};
 
-export default AppWrapper
+export default AppWrapper;
