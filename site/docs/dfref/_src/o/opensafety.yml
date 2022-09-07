@@ -4,202 +4,202 @@
  "field_count": 111,
  "fields": [
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "CRC",
    "name": "opensafety.crc.data",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Frame 2 CRC is encoded with byte 6 of SCM UDID due to payload length of 0 in frame 2 or SLIM SSDO",
    "name": "opensafety.crc.error.crc2_scm_udid_encoded",
-   "versions": "2.0.0 to 3.6.7"
+   "versions": "2.0.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Frame 1 CRC invalid, Possible error in package",
    "name": "opensafety.crc.error.frame1_invalid",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Frame 1 is valid, frame 2 id is invalid",
    "name": "opensafety.crc.error.frame1_valid_frame2_invalid",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Frame 2 CRC invalid, Possible error in package or crc calculation",
    "name": "opensafety.crc.error.frame2_invalid",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Frame 2 CRC invalid, SCM UDID was not auto-detected",
    "name": "opensafety.crc.error.frame2_unknown_scmudid",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "CRC Type",
    "name": "opensafety.crc.type",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Is Valid",
    "name": "opensafety.crc.valid",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Frame 1 SPDO CRC is Slim SSDO CRC16 0x5935",
    "name": "opensafety.crc.warning.wrong_crc_for_spdo",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Is Valid",
    "name": "opensafety.crc2.valid",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
-   "data_type": "Sequence of bytes",
+   "data_type": "Byte sequence",
    "description": "Data",
    "name": "opensafety.data",
    "versions": "1.6.0 to 1.8.15"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Length",
    "name": "opensafety.length",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Byte Offset",
    "name": "opensafety.msg.byte_offset",
-   "versions": "2.2.0 to 3.6.7"
+   "versions": "2.2.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Direction",
    "name": "opensafety.msg.direction",
-   "versions": "1.8.0 to 3.6.7"
+   "versions": "1.8.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "ID for frame 2 is not the same as for frame 1",
    "name": "opensafety.msg.error.id.mismatch",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "SPDO address is invalid",
    "name": "opensafety.msg.error.spdo_address_invalid",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Unknown openSAFETY message type",
    "name": "opensafety.msg.error.unknown_type",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Message",
    "name": "opensafety.msg.id",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Safety Domain",
    "name": "opensafety.msg.network",
-   "versions": "1.8.0 to 3.6.7"
+   "versions": "1.8.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Safety Node",
    "name": "opensafety.msg.node",
-   "versions": "1.8.0 to 3.6.7"
+   "versions": "1.8.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "SN send to",
    "name": "opensafety.msg.receiver",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "SN send from",
    "name": "opensafety.msg.sender",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Type",
    "name": "opensafety.msg.type",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "SDN is assumed with 1 to allow 40bit dissection",
    "name": "opensafety.msg.warning.default_domain_40bit",
-   "versions": "2.0.0 to 3.6.7"
+   "versions": "2.0.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Calculation for payload length yielded non-positive result",
    "name": "opensafety.msg.warning.reassembly_length_not_positive",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Reassembled message size differs from size in header",
    "name": "opensafety.msg.warning.reassembly_size_fail",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Unknown payload format detected",
    "name": "opensafety.msg.warning.unknown_format",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Character string",
    "description": "SCM UDID Configured",
    "name": "opensafety.scm_udid",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Character string",
    "description": "SCM UDID Auto Detect",
    "name": "opensafety.scm_udid.auto",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Auto detected payload as SCM UDID",
    "name": "opensafety.scm_udid.note.autodetected",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "openSAFETY protocol settings are invalid! SCM UDID first octet will be assumed to be 00",
    "name": "opensafety.scm_udid.note.invalid_preference",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "SCM UDID Valid",
    "name": "opensafety.scm_udid.valid",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "SCM UDID unknown, assuming 00 as first UDID octet",
    "name": "opensafety.scm_udid.warning.assuming_first_octet",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
    "data_type": "Character string",
@@ -214,370 +214,370 @@
    "versions": "1.6.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Additional SADDR",
    "name": "opensafety.snmt.additional.saddr",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Additional TxSPDO",
    "name": "opensafety.snmt.additional.txspdo",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Error Code",
    "name": "opensafety.snmt.error_code",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Error Group",
    "name": "opensafety.snmt.error_group",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 5 bytes",
+   "data_type": "Unsigned integer (5 bytes)",
    "description": "Initial CT",
    "name": "opensafety.snmt.initct",
-   "versions": "2.0.0 to 3.6.7"
+   "versions": "2.0.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "SNMT Master",
    "name": "opensafety.snmt.master",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Parameter Request Type",
    "name": "opensafety.snmt.parameter_type",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "SCM",
    "name": "opensafety.snmt.scm",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Extended Service ID",
    "name": "opensafety.snmt.service_id",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "SNMT Slave",
    "name": "opensafety.snmt.slave",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Sequence of bytes",
+   "data_type": "Byte sequence",
    "description": "Parameter Timestamp",
    "name": "opensafety.snmt.timestamp",
    "versions": "1.6.0 to 1.8.15"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Tool ID",
    "name": "opensafety.snmt.tool_id",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Ethernet or other MAC address",
    "description": "UDID for SN",
    "name": "opensafety.snmt.udid",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Mapping entry",
    "name": "opensafety.sod.mapping",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Mapping size",
    "name": "opensafety.sod.mapping.bits",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 4 bytes",
+   "data_type": "Unsigned integer (4 bytes)",
    "description": "Parameter Checksum",
    "name": "opensafety.sod.parameter.checksum",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 4 bytes",
+   "data_type": "Unsigned integer (4 bytes)",
    "description": "Parameter Timestamp",
    "name": "opensafety.sod.parameter.timestamp",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Connection Valid Bit",
    "name": "opensafety.spdo.connection_valid",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Consecutive Time",
    "name": "opensafety.spdo.ct",
-   "versions": "2.0.0 to 3.6.7"
+   "versions": "2.0.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 5 bytes",
+   "data_type": "Unsigned integer (5 bytes)",
    "description": "Consecutive Time 40bit",
    "name": "opensafety.spdo.ct40bit",
-   "versions": "2.0.0 to 3.6.7"
+   "versions": "2.0.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Send to",
    "name": "opensafety.spdo.direction",
-   "versions": "2.0.0 to 3.6.7"
+   "versions": "2.0.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "SPDO Feature Flags",
    "name": "opensafety.spdo.featureflags",
-   "versions": "2.0.0 to 3.6.7"
+   "versions": "2.0.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "40Bit Counter",
    "name": "opensafety.spdo.features.40bitactive",
-   "versions": "2.0.0 to 3.6.7"
+   "versions": "2.0.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "40Bit Request",
    "name": "opensafety.spdo.features.40bitrequest",
-   "versions": "2.0.0 to 3.6.7"
+   "versions": "2.0.0 to 3.6.8"
   },
   {
-   "data_type": "Sequence of bytes",
+   "data_type": "Byte sequence",
    "description": "SPDO Payload",
    "name": "opensafety.spdo.payload",
    "versions": "1.6.0 to 1.12.13"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Producer",
    "name": "opensafety.spdo.producer",
    "versions": "1.6.0 to 1.12.13"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Internal Time Producer",
    "name": "opensafety.spdo.time.producer",
    "versions": "1.6.0 to 1.12.13"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Time Request Counter",
    "name": "opensafety.spdo.time.request_counter",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Time Request from",
    "name": "opensafety.spdo.time.request_from",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Time Request by",
    "name": "opensafety.spdo.time.request_to",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Internal Time SN",
    "name": "opensafety.spdo.time.sn",
    "versions": "1.6.0 to 1.12.13"
   },
   {
-   "data_type": "Unsigned integer, 4 bytes",
+   "data_type": "Unsigned integer (4 bytes)",
    "description": "Abort Code",
    "name": "opensafety.ssdo.abortcode",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "SSDO Client",
    "name": "opensafety.ssdo.client",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Character string",
    "description": "Ext. Parameter",
    "name": "opensafety.ssdo.extpar",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 4 bytes",
+   "data_type": "Unsigned integer (4 bytes)",
    "description": "Parameter Set CRC",
    "name": "opensafety.ssdo.extpar.crc",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Sequence of bytes",
+   "data_type": "Byte sequence",
    "description": "Ext. Parameter Data",
    "name": "opensafety.ssdo.extpar.data",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Parameter Set Length",
    "name": "opensafety.ssdo.extpar.length",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Parameter Set for SADDR",
    "name": "opensafety.ssdo.extpar.saddr",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Additional Parameter Set",
    "name": "opensafety.ssdo.extpar.setnr",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 4 bytes",
+   "data_type": "Unsigned integer (4 bytes)",
    "description": "Timestamp",
    "name": "opensafety.ssdo.extpar.timestamp",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Parameter Set Version",
    "name": "opensafety.ssdo.extpar.version",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
    "data_type": "Frame number",
    "description": "Message fragment",
    "name": "opensafety.ssdo.fragment",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 4 bytes",
+   "data_type": "Unsigned integer (4 bytes)",
    "description": "Message fragment count",
    "name": "opensafety.ssdo.fragment.count",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
    "data_type": "Frame number",
    "description": "Message defragmentation error",
    "name": "opensafety.ssdo.fragment.error",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Message has multiple tail fragments",
    "name": "opensafety.ssdo.fragment.multiple_tails",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Message fragment overlap",
    "name": "opensafety.ssdo.fragment.overlap",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Message fragment overlapping with conflicting data",
    "name": "opensafety.ssdo.fragment.overlap.conflicts",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Message fragment too long",
    "name": "opensafety.ssdo.fragment.too_long_fragment",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Message fragments",
    "name": "opensafety.ssdo.fragments",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 4 bytes",
+   "data_type": "Unsigned integer (4 bytes)",
    "description": "Inhibit Time",
    "name": "opensafety.ssdo.inhibittime",
    "versions": "1.6.0 to 1.8.15"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "SSDO Server",
    "name": "opensafety.ssdo.master",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Sequence of bytes",
+   "data_type": "Byte sequence",
    "description": "SOD Payload",
    "name": "opensafety.ssdo.payload",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 4 bytes",
+   "data_type": "Unsigned integer (4 bytes)",
    "description": "SOD Payload Size",
    "name": "opensafety.ssdo.payloadsize",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Wrong/missing segment",
    "name": "opensafety.ssdo.preload.error",
-   "versions": "2.0.0 to 3.6.7"
+   "versions": "2.0.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Preload Queue Size",
    "name": "opensafety.ssdo.preload.queuesize",
-   "versions": "2.0.0 to 3.6.7"
+   "versions": "2.0.0 to 3.6.8"
   },
   {
-   "data_type": "Sequence of bytes",
+   "data_type": "Byte sequence",
    "description": "Reassembled Data",
    "name": "opensafety.ssdo.reassembled.data",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
    "data_type": "Frame number",
    "description": "Reassembled in",
    "name": "opensafety.ssdo.reassembled.in",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 4 bytes",
+   "data_type": "Unsigned integer (4 bytes)",
    "description": "Reassembled length",
    "name": "opensafety.ssdo.reassembled.length",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "SOD Access Command",
    "name": "opensafety.ssdo.sacmd",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Abort Transfer",
    "name": "opensafety.ssdo.sacmd.abort_transfer",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Access Direction",
    "name": "opensafety.ssdo.sacmd.access",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
@@ -589,19 +589,19 @@
    "data_type": "Boolean",
    "description": "End Segment",
    "name": "opensafety.ssdo.sacmd.end_segment",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Initiate Transfer",
    "name": "opensafety.ssdo.sacmd.initiate",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Preload Transfer",
    "name": "opensafety.ssdo.sacmd.preload",
-   "versions": "2.0.0 to 3.6.7"
+   "versions": "2.0.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
@@ -613,63 +613,63 @@
    "data_type": "Boolean",
    "description": "Segmentation",
    "name": "opensafety.ssdo.sacmd.segmentation",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
    "data_type": "Boolean",
    "description": "Toggle Bit",
    "name": "opensafety.ssdo.sacmd.toggle",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "SOD Access Request Number",
    "name": "opensafety.ssdo.sano",
-   "versions": "1.6.0 to 3.6.7"
+   "versions": "1.6.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 4 bytes",
+   "data_type": "Unsigned integer (4 bytes)",
    "description": "SOD Segment Size",
    "name": "opensafety.ssdo.segmentsize",
    "versions": "1.6.0 to 1.8.15"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "SOD Index",
    "name": "opensafety.ssdo.sod_index",
    "versions": "1.6.0 to 1.8.15"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "SOD Sub Index",
    "name": "opensafety.ssdo.sod_subindex",
    "versions": "1.6.0 to 1.8.15"
   },
   {
-   "data_type": "Sequence of bytes",
+   "data_type": "Byte sequence",
    "description": "SOD Data",
    "name": "opensafety.ssdo.sodentry.data",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "SOD Index",
    "name": "opensafety.ssdo.sodentry.index",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 4 bytes",
+   "data_type": "Unsigned integer (4 bytes)",
    "description": "SOD Entry Size",
    "name": "opensafety.ssdo.sodentry.size",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "SOD Sub Index",
    "name": "opensafety.ssdo.sodentry.subindex",
-   "versions": "1.10.0 to 3.6.7"
+   "versions": "1.10.0 to 3.6.8"
   }
  ],
  "name": "opensafety",
- "versions": "1.6.0 to 3.6.7"
+ "versions": "1.6.0 to 3.6.8"
 }

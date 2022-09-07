@@ -4,19 +4,19 @@
  "field_count": 56,
  "fields": [
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Key ID",
    "name": "isis.clv.key_id",
-   "versions": "2.4.0 to 3.6.7"
+   "versions": "2.4.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "PDU length",
    "name": "isis.csnp.pdu_length",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Circuit type",
    "name": "isis.hello.circuit_type",
    "versions": "1.0.0 to 1.10.14"
@@ -34,31 +34,31 @@
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "MT-ID",
    "name": "isis.hello.clv_mt",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Point-to-point Adjacency",
    "name": "isis.hello.clv_ptp_adj",
    "versions": "1.0.0 to 1.8.15"
   },
   {
-   "data_type": "Sequence of bytes",
+   "data_type": "Byte sequence",
    "description": "Restarting Neighbor ID",
    "name": "isis.hello.clv_restart.neighbor",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Remaining holding time",
    "name": "isis.hello.clv_restart.remain_time",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Restart Signaling Flags",
    "name": "isis.hello.clv_restart_flags",
    "versions": "1.0.0 to 1.10.14"
@@ -82,67 +82,67 @@
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Holding timer",
    "name": "isis.hello.holding_timer",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Sequence of bytes",
+   "data_type": "Byte sequence",
    "description": "SystemID{ Designated IS }",
    "name": "isis.hello.lan_id",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Local circuit ID",
    "name": "isis.hello.local_circuit_id",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "PDU length",
    "name": "isis.hello.pdu_length",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Priority",
    "name": "isis.hello.priority",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Sequence of bytes",
+   "data_type": "Byte sequence",
    "description": "SystemID{ Sender of PDU }",
    "name": "isis.hello.source_id",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Intradomain Routing Protocol Discriminator",
    "name": "isis.irpd",
-   "versions": "1.0.0 to 3.6.7"
+   "versions": "1.0.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Length Indicator",
    "name": "isis.len",
-   "versions": "1.0.0 to 3.6.7"
+   "versions": "1.0.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "ISIS length indicator value smaller than the fixed length header size",
    "name": "isis.length_indicator_too_small",
-   "versions": "3.2.3 to 3.6.7"
+   "versions": "3.2.3 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Attachment",
    "name": "isis.lsp.att",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Checksum",
    "name": "isis.lsp.checksum",
    "versions": "1.0.0 to 1.10.14"
@@ -172,7 +172,7 @@
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "MT-ID",
    "name": "isis.lsp.clv_mt",
    "versions": "1.0.0 to 1.10.14"
@@ -190,7 +190,7 @@
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Type of Intermediate System",
    "name": "isis.lsp.is_type",
    "versions": "1.0.0 to 1.10.14"
@@ -214,132 +214,132 @@
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "PDU length",
    "name": "isis.lsp.pdu_length",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Remaining lifetime",
    "name": "isis.lsp.remaining_life",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 8 bytes",
+   "data_type": "Unsigned integer (8 bytes)",
    "description": "Root Bridge ID",
    "name": "isis.lsp.root.id",
    "versions": "1.8.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 4 bytes",
+   "data_type": "Unsigned integer (4 bytes)",
    "description": "Sequence number",
    "name": "isis.lsp.sequence_number",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 3 bytes",
+   "data_type": "Unsigned integer (3 bytes)",
    "description": "SPB Link Metric",
    "name": "isis.lsp.spb.link_metric",
    "versions": "1.8.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Number of Ports",
    "name": "isis.lsp.spb.port_count",
    "versions": "1.8.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "Port Id",
    "name": "isis.lsp.spb.port_id",
    "versions": "1.8.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "SPVID",
    "name": "isis.lsp.spb.spvid",
    "versions": "1.10.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "SR Bit",
    "name": "isis.lsp.spb.sr_bit",
    "versions": "1.10.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Maximum Area Addresses",
    "name": "isis.max_area_adr",
-   "versions": "1.0.0 to 3.6.7"
+   "versions": "1.0.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 2 bytes",
+   "data_type": "Unsigned integer (2 bytes)",
    "description": "PDU length",
    "name": "isis.psnp.pdu_length",
    "versions": "1.0.0 to 1.10.14"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Reserved",
    "name": "isis.reserved",
-   "versions": "1.0.0 to 3.6.7"
+   "versions": "1.0.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Reserved must be 0",
    "name": "isis.reserved.notzero",
-   "versions": "2.4.0 to 3.6.7"
+   "versions": "2.4.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "ID Length",
    "name": "isis.sysid_len",
-   "versions": "1.0.0 to 3.6.7"
+   "versions": "1.0.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "PDU Type",
    "name": "isis.type",
-   "versions": "1.0.0 to 3.6.7"
+   "versions": "1.0.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Reserved",
    "name": "isis.type.reserved",
-   "versions": "2.4.0 to 3.6.7"
+   "versions": "2.4.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Unknown ISIS packet type",
    "name": "isis.type.unknown",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Version/Protocol ID Extension",
    "name": "isis.version",
-   "versions": "1.0.0 to 3.6.7"
+   "versions": "1.0.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Unknown ISIS version",
    "name": "isis.version.unknown",
-   "versions": "1.12.0 to 3.6.7"
+   "versions": "1.12.0 to 3.6.8"
   },
   {
-   "data_type": "Unsigned integer, 1 byte",
+   "data_type": "Unsigned integer (1 byte)",
    "description": "Version",
    "name": "isis.version2",
-   "versions": "1.0.0 to 3.6.7"
+   "versions": "1.0.0 to 3.6.8"
   },
   {
    "data_type": "Label",
    "description": "Version must be 1",
    "name": "isis.version2.notone",
-   "versions": "2.4.0 to 3.6.7"
+   "versions": "2.4.0 to 3.6.8"
   }
  ],
  "name": "isis",
- "versions": "1.0.0 to 3.6.7"
+ "versions": "1.0.0 to 3.6.8"
 }
