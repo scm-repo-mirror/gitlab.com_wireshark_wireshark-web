@@ -30,3 +30,10 @@ Deploy to production:
   when: manual
   script:
     - curl --silent --show-error --fail-with-body --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-production
+
+Purge CloudFlare Cache:
+  stage: build
+  image: curlimages/curl
+  when: manual
+  script:
+    - curl --silent --show-error --fail-with-body --request GET "https://api.cloudflare.com/client/v4/user/tokens/verify" --header "Authorization: Bearer $CLOUDFLARE_PURGE_TOKEN" --header "Content-Type:application/json"
