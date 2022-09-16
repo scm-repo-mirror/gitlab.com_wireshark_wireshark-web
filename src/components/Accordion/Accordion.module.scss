@@ -1,4 +1,31 @@
+@use "../../styles/colors";
+@use "../../styles/breakpoints" as b;
+@use "../../styles/spacings.scss" as s;
+
 .accordionTitle {
     font-size: 1.3rem;
     font-weight: 900;
+    padding: .4rem;
+}
+
+.accordionTitle:hover {
+    cursor: pointer;
+    transition: .3s;
+    background-color: colors.$color-off-white;
+}
+
+.accordionItem:last-child {
+    border-bottom: 1px solid colors.$color-off-white;
+}
+
+.accordionItem {
+    border-top: 1px solid colors.$color-off-white;
+
+    ul {
+        margin-top: 0;
+    }
+
+    li {
+        padding: 3px;
+    }
 }

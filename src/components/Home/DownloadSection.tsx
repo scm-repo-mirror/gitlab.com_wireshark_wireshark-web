@@ -102,6 +102,7 @@ const DownloadSection: preact.FunctionComponent = () => {
         <Accordion title="Development Release" content={accordionContent.developmentRelease} />
         <Accordion title="Documentation" content={accordionContent.documentation} />
       </div>
+      <p>More downloads and documentation can be found on the <a href="/downloads">downloads page</a>.</p>
     </section>
   );
 };

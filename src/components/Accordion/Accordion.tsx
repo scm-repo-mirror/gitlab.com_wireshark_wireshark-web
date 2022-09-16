@@ -12,8 +12,7 @@ const Accordion: preact.FunctionComponent<AccordionProps> = ({ title, content })
     return (
       <div className={styles.accordionItem}>
         <div className={styles.accordionTitle} onClick={() => setIsActive(!isActive)}>
-          <div>{title}</div>
-          <div>{isActive ? '-' : '+'}</div>
+          <div>{title} {isActive ? '-' : '+'}</div>
         </div>
         {isActive && <div className={styles.accordionContent}>
             <ul>

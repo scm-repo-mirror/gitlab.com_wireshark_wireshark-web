@@ -1,4 +1,5 @@
 @use "../styles/colors";
+@use "../styles/breakpoints" as b;
 
 html, body {
   padding: 0;
@@ -14,6 +15,15 @@ html, body {
 
 h1, h2, h3, h4, h5, h6 {
     font-family: "Lato";
+}
+
+h1 {
+    font-size: 3rem; 
+    margin: 0;
+    
+    @media screen and (max-width: b.$mobile) {
+        font-size: 2rem;
+    }
 }
 
 a {
@@ -67,4 +77,11 @@ button:hover {
 .primary-button:hover {
     background-color: rgb(10, 70, 228);
     transition: background-color 0.25s ease 0s;
+}
+/******************
+// INFO PAGE CSS //
+******************/
+
+.main-container {
+    padding: 4rem;
 }

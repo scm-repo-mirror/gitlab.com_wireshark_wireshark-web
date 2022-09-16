@@ -5,7 +5,7 @@ const links = {
   },
   sharkFest: {
       name: "SharkFest",
-      url: "https://sharkfestus.wireshark.org"
+      url: "https://sharkfest.wireshark.org"
   },
   getAcquainted: {
       name: "Get Acquainted",

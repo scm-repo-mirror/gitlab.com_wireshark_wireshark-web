@@ -1,10 +1,9 @@
 @use "../../styles/colors";
 @use "../../styles/breakpoints" as b;
-
-h1 {font-size: 3rem; margin: 0;}
+@use "../../styles/spacings.scss" as s;
 
 #mainLanding, #educationalContent, #donationSection {
-    padding: 4rem;
+    padding: s.$spacing4rem;
 }
 
 #mainLanding {
@@ -106,12 +105,20 @@ h1 {font-size: 3rem; margin: 0;}
 }
 
 #download {
-    h1 {
+    h1, p {
         text-align: center;
+    }
+
+    p {
+        margin: 0;
     }
 
     .downloadAccordion {
         margin: 0 auto;
+        max-width: 600px;
+        padding: s.$spacing4rem;
+        padding-bottom: s.$spacing2rem;
+        padding-top: s.$spacing2rem;
     }
 }
 
