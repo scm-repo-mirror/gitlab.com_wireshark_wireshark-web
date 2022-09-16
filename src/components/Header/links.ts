@@ -16,7 +16,7 @@ const links = {
           },
           {
               name: "Download",
-              url: "#"
+              url: "#download"
           },
           {
               name: "Blog",

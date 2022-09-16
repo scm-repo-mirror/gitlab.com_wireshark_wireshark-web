@@ -22,9 +22,22 @@ a {
 
 a:hover {
     color: colors.$color-primary;
+    cursor: pointer;
 }
 a:active {
     color: rgb(62, 114, 255);
+}
+
+.aDark {
+    color: colors.$color-white;
+}
+
+.aDark:hover {
+    color: colors.$color-off-white;
+}
+
+.aDark:visited {
+    color: colors.$color-secondary;
 }
 
 ul {
@@ -46,8 +59,10 @@ button:hover {
     color: white;
     border-radius: 10px;
     padding: 1.5rem;
-    font-size: 1rem;
+    font-size: 1.4rem;
     max-width: 200px;
+    padding-left: 1rem;
+    padding-right: 1rem;
 }
 .primary-button:hover {
     background-color: rgb(10, 70, 228);

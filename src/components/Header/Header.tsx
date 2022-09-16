@@ -1,17 +1,20 @@
-import { DonationsEnabledContext } from "../AppWrapper/AppWrapper";
-import styles from "./Header.module.scss";
-import { FunctionComponent } from "preact";
 import { useContext, useState } from "preact/hooks";
+import { FunctionComponent } from "preact";
+import { DonationsEnabledContext } from "../AppWrapper/AppWrapper";
+import useScrollToDownloads from "../../hooks/useScrollToDownloads"
+import styles from "./Header.module.scss";
 import links from "./links";
 
 const Header: FunctionComponent = () => {
   const showDonations = useContext(DonationsEnabledContext);
 
+  const { handleDownloadClick } = useScrollToDownloads();
+
   const [responsiveMenuOpen, setResponsiveMenuOpen] = useState<boolean>(false);
   const [responsiveSubMenuOpen, setResponsiveSubMenuOpen] =
     useState<boolean>(false);
   const [hoverMenuOpen, setHoverMenuOpen] = useState<boolean>(false);
-  const [hoveredElementText, setHoveredElementText] = useState({});
+  const [hoveredElementText, setHoveredElementText] = useState("");
 
   const handleHamburgerClick = (): void => {
     setResponsiveMenuOpen(true);
@@ -37,13 +40,17 @@ const Header: FunctionComponent = () => {
   };
 
   const renderSubMenu = (subLinks) => {
-    return subLinks.map((link) => {
+    return subLinks.map((link, idx) => {
       return (
-        <li>
-          <a href={link.url} target="blank" rel="noopenner noreferrer">
+        <a key={idx} href={link.url} target="blank" rel="noopenner noreferrer">
+          <li>
+            {link.name === "Get Involved" && <img src="icons/phosphor/users-three.svg" />}
+            {link.name === "Browse the Code" && <img src="icons/phosphor/code.svg" />}
+            {link.name === "Developer's Guide" && <img src="icons/phosphor/book-open.svg" />}
+            {link.name === "Latest Builds" && <img src="icons/phosphor/download.svg" />}
             {link.name}
-          </a>
-        </li>
+          </li>
+        </a>
       );
     });
   };
@@ -61,8 +68,8 @@ const Header: FunctionComponent = () => {
             />
           </a>
           <ul>
-            <li>
-              <a href={links.download.url}>{links.download.name}</a>
+            <li onClick={handleDownloadClick}>
+              <a>{links.download.name}</a>
             </li>
             <li>
               <a href={links.sharkFest.url}>{links.sharkFest.name}</a>
