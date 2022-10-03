@@ -1,9 +1,16 @@
 import styles from "./Footer.module.scss";
 import { useContext } from "preact/hooks";
 import { DonationsEnabledContext } from "../AppWrapper/AppWrapper";
+import links from "../../utils/links";
 
 const Footer = () => {
   const showDonations = useContext(DonationsEnabledContext);
+
+  const renderGetHelpSection = links.getHelp.subLinks.map(section => (
+    <li>
+      <a href={section.url}>{section.name}</a>
+    </li>
+  ))
 
   return (
     <section id={styles.footer}>
@@ -36,7 +43,7 @@ const Footer = () => {
         <ul>
           <li>Get Wireshark</li>
           <li>
-            <a href="#">Download</a>
+            <a href={links.download}>Download</a>
           </li>
           <li>
             <a href="#">Mailing Lists</a>
@@ -46,22 +53,8 @@ const Footer = () => {
           </li>
         </ul>
         <ul>
-          <li>Get Help</li>
-          <li>
-            <a href="https://ask.wireshark.org">Ask a Question</a>
-          </li>
-          <li>
-            <a href="#">Documentation</a>
-          </li>
-          <li>
-            <a href="#">FAQs</a>
-          </li>
-          <li>
-            <a href="#">Online Tools</a>
-          </li>
-          <li>
-            <a href="https://gitlab.com/wireshark/wireshark/-/wikis">Wiki</a>
-          </li>
+          <li>{links.getHelp.name}</li>
+          {renderGetHelpSection}
         </ul>
       </div>
       <div className={styles.rightSide}>

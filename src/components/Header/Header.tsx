@@ -2,13 +2,15 @@ import { useContext, useState } from "preact/hooks";
 import { FunctionComponent } from "preact";
 import { DonationsEnabledContext } from "../AppWrapper/AppWrapper";
 import useScrollToDownloads from "../../hooks/useScrollToDownloads"
+import useStripe from "../../hooks/useStripe";
 import styles from "./Header.module.scss";
-import links from "./links";
+import links from "../../utils/links";
 
 const Header: FunctionComponent = () => {
   const showDonations = useContext(DonationsEnabledContext);
 
   const { handleDownloadClick } = useScrollToDownloads();
+  const { handleDonateClick } = useStripe();
 
   const [responsiveMenuOpen, setResponsiveMenuOpen] = useState<boolean>(false);
   const [responsiveSubMenuOpen, setResponsiveSubMenuOpen] =
@@ -106,7 +108,7 @@ const Header: FunctionComponent = () => {
             </li>
           </ul>
           {showDonations ? (
-            <button type="button" className={styles.donateButton}>
+            <button onClick={handleDonateClick} type="button" className={styles.donateButton}>
               Donate
             </button>
           ) : null}

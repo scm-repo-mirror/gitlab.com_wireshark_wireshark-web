@@ -3,7 +3,7 @@ import styles from "./Accordion.module.scss"
 
 interface AccordionProps {
     title: string;
-    content: {title: string, link: string}[];
+    content: {title: string, link: string, icon?: string}[];
 }
 
 const Accordion: preact.FunctionComponent<AccordionProps> = ({ title, content }) => {
@@ -17,7 +17,7 @@ const Accordion: preact.FunctionComponent<AccordionProps> = ({ title, content })
         {isActive && <div className={styles.accordionContent}>
             <ul>
                 { content.map(item => (
-                    <li><a href={item.link}>{item.title}</a></li>
+                    <li><a href={item.link}><img src={item.icon} /> {item.title}</a></li>
                 )) }
             </ul>
         </div>}

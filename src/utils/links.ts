@@ -16,7 +16,7 @@ const links = {
           },
           {
               name: "Download",
-              url: "#download"
+              url: "/download"
           },
           {
               name: "Blog",
@@ -85,3 +85,8 @@ const links = {
 }
 
 export default links
+
+export const stripeRedirects = {
+    localSuccess: "http://localhost:3000/thankyou",
+    localCancel: "http://localhost:3000",
+}
