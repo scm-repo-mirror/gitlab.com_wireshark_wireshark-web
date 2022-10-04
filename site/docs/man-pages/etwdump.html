@@ -13,7 +13,7 @@
 <h1>etwdump(1) Manual Page</h1>
 <h2 id="_name">NAME</h2>
 <div class="sectionbody">
-<p>etwdump - Provide an interface to read ETW</p>
+<p>etwdump - Provide an interface to read Event Tracing for Windows (ETW)</p>
 </div>
 </div>
 <div id="content">
@@ -40,8 +40,8 @@
 <h2 id="_description">DESCRIPTION</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p><strong>etwdump</strong> is a extcap tool that provides access to a etl file.
-It is only used to display event trace on Windows.</p>
+<p><strong>etwdump</strong> is a extcap tool that provides access to a event trace log file or an event trace live session.
+It is only used to display event trace on Windows that includes readable text message and different protocols (like MBIM and IP packets).</p>
 </div>
 </div>
 </div>
@@ -232,7 +232,8 @@ arg {number=2}{call=--iue}{display=Should undecidable events be included}{type=b
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>etwdump --extcap-interface etwdump --fifo=/tmp/etw.pcapng --capture --params "--p=Microsoft-Windows-Wmbclass-Opn --p=Microsoft-Windows-wmbclass --k=0xff --l=4"</pre>
+<pre>etwdump --extcap-interface etwdump --fifo=/tmp/etw.pcapng --capture --params "--p=Microsoft-Windows-Wmbclass-Opn --p=Microsoft-Windows-wmbclass --k=0xff --l=4"
+etwdump --extcap-interface etwdump --fifo=/tmp/etw.pcapng --capture --params "--p=Microsoft-Windows-Wmbclass-Opn --p=Microsoft-Windows-NDIS-PacketCapture"</pre>
 </div>
 </div>
 <div class="admonitionblock note">
@@ -242,7 +243,7 @@ arg {number=2}{call=--iue}{display=Should undecidable events be included}{type=b
 <div class="title">Note</div>
 </td>
 <td class="content">
-To stop capturing CTRL+C/kill/terminate application.
+To stop capturing CTRL+C/kill/terminate the application.
 </td>
 </tr>
 </table>

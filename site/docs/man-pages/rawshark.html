@@ -442,6 +442,50 @@ was captured</p>
 </div>
 </div>
 <div class="sect1">
+<h2 id="_diagnostic_options">DIAGNOSTIC OPTIONS</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">--log-level &lt;level&gt;</dt>
+<dd>
+<p>Set the active log level.
+Supported levels in lowest to highest order are "noisy", "debug", "info", "message", "warning", "critical", and "error".
+Messages at each level and higher will be printed, for example "warning" prints "warning", "critical", and "error" messages and "noisy" prints all messages.
+Levels are case insensitive.</p>
+</dd>
+<dt class="hdlist1">--log-fatal &lt;level&gt;</dt>
+<dd>
+<p>Abort the program if any messages are logged at the specified level or higher.
+For example, "warning" aborts on any "warning", "critical", or "error" messages.</p>
+</dd>
+</dl>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">--log-domains &lt;list&gt;</dt>
+<dd>
+<p>Only print messages for the specified log domains, e.g. "GUI,Epan,sshdump".
+List of domains must be comma-separated.</p>
+</dd>
+<dt class="hdlist1">--log-debug &lt;list&gt;</dt>
+<dd>
+<p>Force the specified domains to log at the "debug" level.
+List of domains must be comma-separated.</p>
+</dd>
+<dt class="hdlist1">--log-noisy &lt;list&gt;</dt>
+<dd>
+<p>Force the specified domains to log at the "noisy" level.
+List of domains must be comma-separated.</p>
+</dd>
+<dt class="hdlist1">--log-file &lt;path&gt;</dt>
+<dd>
+<p>Write log messages and stderr output to the specified file.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="_read_filter_syntax">READ FILTER SYNTAX</h2>
 <div class="sectionbody">
 <div class="paragraph">
@@ -862,7 +906,7 @@ troubleshoot a problem with a protocol dissector.</p>
 <h2 id="_notes">NOTES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the manual page for <strong>Rawshark</strong> 3.6.8.
+<p>This is the manual page for <strong>Rawshark</strong> 4.0.0.
 <strong>Rawshark</strong> is part of the <strong>Wireshark</strong> distribution.
 The latest version of <strong>Wireshark</strong> can be found at <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
 </div>

@@ -20,10 +20,10 @@ from email.utils import parsedate_tz, mktime_tz
 
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
-    'stable':           '3.6.8',
-    'oldstable':        '3.4.16',
-    #'development':      None,
-    'development':      '4.0.0rc2',
+    'stable':           '4.0.0',
+    'oldstable':           '3.6.8',
+    'development':      None,
+    #'development':      '4.0.0rc2',
     'stable_log':       '0.0.0',
     'oldstable_log':    '0.0.0',
     'development_log':  '0.0.0',
@@ -50,17 +50,25 @@ def main():
         print(('Got date ' + str(stable_winintel64_time) + ' for ' + version_info['stable']))
         version_info['stable_winintel64_ts'] = mktime_tz(stable_winintel64_time)
 
-        req = urllib.request.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['stable'] + '.exe')
-        req.get_method = lambda : 'HEAD'
-        resp = urllib.request.urlopen(req)
-        headers = dict(resp.info())
-        version_info['stable_winintel32_bytes'] = int(headers['Content-Length'])
-        version_info['stable_winintel32_kilobytes'] = float(version_info['stable_winintel32_bytes']) / 1024
-        version_info['stable_winintel32_megabytes'] = float(version_info['stable_winintel32_bytes']) / 1024 / 1024
-        version_info['stable_winintel32_rfc2822date'] = headers['Last-Modified']
-        stable_winintel32_time = parsedate_tz(headers['Last-Modified'])
-        print(('Got date ' + str(stable_winintel32_time) + ' for ' + version_info['stable']))
-        version_info['stable_winintel32_ts'] = mktime_tz(stable_winintel32_time)
+        try:
+            req = urllib.request.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['stable'] + '.exe')
+            req.get_method = lambda : 'HEAD'
+            resp = urllib.request.urlopen(req)
+            headers = dict(resp.info())
+            version_info['stable_winintel32_bytes'] = int(headers['Content-Length'])
+            version_info['stable_winintel32_kilobytes'] = float(version_info['stable_winintel32_bytes']) / 1024
+            version_info['stable_winintel32_megabytes'] = float(version_info['stable_winintel32_bytes']) / 1024 / 1024
+            version_info['stable_winintel32_rfc2822date'] = headers['Last-Modified']
+            stable_winintel32_time = parsedate_tz(headers['Last-Modified'])
+            print(('Got date ' + str(stable_winintel32_time) + ' for ' + version_info['stable']))
+            version_info['stable_winintel32_ts'] = mktime_tz(stable_winintel32_time)
+        except (TypeError, urllib.error.HTTPError):
+            print(('= No date for Win32 stable (' + repr(version_info['stable']) + ') ='))
+            version_info['stable_winintel32_bytes'] = 0
+            version_info['stable_winintel32_kilobytes'] = 0
+            version_info['stable_winintel32_megabytes'] = 0
+            version_info['stable_winintel32_rfc2822date'] = 'unknown'
+            version_info['stable_winintel32_ts'] = 0
 
         req = urllib.request.Request(url_pfx + 'osx/Wireshark%20' + version_info['stable'] + '%20Intel%2064.dmg')
         req.get_method = lambda : 'HEAD'

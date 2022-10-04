@@ -62,16 +62,26 @@ filter would be "ip" (without the quotation marks). To see all packets
 that contain a Token-Ring RIF field, use "tr.rif".</p>
 </div>
 <div class="paragraph">
-<p>Think of a protocol or field in a filter as implicitly having the "exists"
-operator.</p>
+<p>Whenever a protocol or field appears as the argument of a function in a filter,
+an exists operator for that protocol or field implicitly appears.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_values_and_operators">Values and operators</h3>
+<div class="paragraph">
+<p>Each field has a value, and that value can be used in operations with
+comparable values (which may be literals, other fields, or function results).
+The value of a field is not necessarily what appears in the <strong>Wireshark</strong>
+display or <strong>TShark</strong> output.  For example, a protocol is semantically
+equivalent to the sequence of bytes that it spans, not its displayed text
+in the protocol tree.</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_comparison_operators">Comparison operators</h3>
 <div class="paragraph">
-<p>Fields can also be compared against values.  The comparison operators
-can be expressed either through English-like abbreviations or through
-C-like symbols:</p>
+<p>The comparison operators can be expressed either through English-like
+abbreviations or through C-like symbols:</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -83,6 +93,40 @@ ge, &gt;=    Greater than or Equal to
 le, &lt;=    Less than or Equal to</pre>
 </div>
 </div>
+<div class="paragraph">
+<p>The ordering depends on the value type in the usual way (e.g., lexicographic
+for strings and arithmetic for integers.)  A field may appear more than once
+in a given frame.  In that case equality can be strict (all fields must match
+the condition) or not (any field must match the condition). The inequality is
+the logical negation of equality. The following table contains all equality
+operators, their aliases and meaning:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>eq, any_eq, ==    Any field must be equal
+ne, all_ne, !=    All fields must be not equal
+    all_eq, ===   All fields must be equal
+    any_ne, !==   Any fields must be not equal</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The operators "any" or "all" can be used with any comparison operator to make
+the test match any or all fields:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>all tcp.port &gt; 1024</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>any ip.addr != 1.1.1.1</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The "any" and "all" modifiers take precedence over comparison operators such
+as "===" and "any_eq".</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_search_and_match_operators">Search and match operators</h3>
@@ -92,15 +136,18 @@ le, &lt;=    Less than or Equal to</pre>
 <div class="literalblock">
 <div class="content">
 <pre>contains     Does the protocol, field or slice contain a value
-matches, ~   Does the protocol or text string match the given
-             case-insensitive Perl-compatible regular expression</pre>
+matches, ~   Does the string match the given case-insensitive
+             Perl-compatible regular expression</pre>
 </div>
 </div>
 <div class="paragraph">
 <p>The "contains" operator allows a filter to search for a sequence of
-characters, expressed as a string (quoted or unquoted), or bytes,
-expressed as a byte array, or for a single character, expressed as a
-C-style character constant.  For example, to search for a given HTTP
+characters, expressed as a string, or bytes, expressed as a byte array.
+The type of the left hand side of the "contains" operator must be comparable to
+that of the right hand side after any implicit or explicit conversions.</p>
+</div>
+<div class="paragraph">
+<p>For example, to search for a given HTTP
 URL in a capture, the following filter can be used:</p>
 </div>
 <div class="literalblock">
@@ -113,11 +160,12 @@ URL in a capture, the following filter can be used:</p>
 such as numbers or IP addresses.</p>
 </div>
 <div class="paragraph">
-<p>The "matches"  or "~" operator allows a filter to apply to a specified
-Perl-compatible regular expression (PCRE).  The "matches" operator is only
-implemented for protocols and for protocol fields with a text string
-representation. Matches are case-insensitive by default.  For example,
-to search for a given WAP WSP User-Agent, you can write:</p>
+<p>The "matches" or "~" operator allows a filter to apply to a specified
+Perl-compatible regular expression (PCRE2).  The regular expression must
+be a double quoted string.  The left hand side of the "matches" operator
+must be a string, which can be a non-stringlike field implicitly or
+explicitly converted to a string.  Matches are case-insensitive by default.
+For example, to search for a given WAP WSP User-Agent, you can write:</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -137,10 +185,10 @@ and lower case letters.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>This is an example of PCRE&#8217;s <strong>(?*option</strong>)* construct. <strong>(?-i)</strong> performs a
+<p>This is an example of PCRE2&#8217;s <strong>(?</strong>option<strong>)</strong> construct. <strong>(?-i)</strong> performs a
 case-sensitive pattern match but other options can be specified as well. More
 information can be found in the
-pcrepattern(3)|https://www.pcre.org/original/doc/html/pcrepattern.html man page.</p>
+pcre2pattern(3)|https://www.pcre.org/current/doc/html/pcre2pattern.html man page.</p>
 </div>
 </div>
 <div class="sect2">
@@ -154,7 +202,10 @@ pcrepattern(3)|https://www.pcre.org/original/doc/html/pcrepattern.html man page.
 lower(string-field) - converts a string field to lowercase
 len(field)          - returns the byte length of a string or bytes field
 count(field)        - returns the number of field occurrences in a frame
-string(field)       - converts a non-string field to string</pre>
+string(field)       - converts a non-string field to string
+max(f1,...,fn)      - return the maximum value
+min(f1,...,fn)      - return the minimum value
+abs(field)          - return the absolute value of numeric fields</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -181,6 +232,10 @@ byte fields. For example:</p>
 <div class="paragraph">
 <p>gives you all the odd packets.</p>
 </div>
+<div class="paragraph">
+<p>max() and min() take any number of arguments and returns one value, respectively
+the largest/smallest. The arguments must all have the same type.</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_protocol_field_types">Protocol field types</h3>
@@ -189,32 +244,35 @@ byte fields. For example:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>ASN.1 object identifier
+<pre>ASN.1 object identifier, plain or relative
+AX.25 address
 Boolean
+Byte sequence
 Character string
-Compiled Perl-Compatible Regular Expression (GRegex) object
+Character, 1 byte
 Date and time
 Ethernet or other MAC address
 EUI64 address
-Floating point (double-precision)
-Floating point (single-precision)
+Fibre Channel WWN
+Floating point, single or double precision
 Frame number
 Globally Unique Identifier
+IEEE-11073 floating point, 16 or 32 bits
 IPv4 address
 IPv6 address
 IPX network number
 Label
+OSI System-ID
 Protocol
-Sequence of bytes
 Signed integer, 1, 2, 3, 4, or 8 bytes
 Time offset
 Unsigned integer, 1, 2, 3, 4, or 8 bytes
-1-byte ASCII character</pre>
+VINES address</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>An integer may be expressed in decimal, octal, or hexadecimal notation,
-or as a C-style character constant.  The following six display filters
+<p>An integer may be expressed in decimal, octal, hexadecimal or binary notation,
+or as a C-style character constant.  The following seven display filters
 are equivalent:</p>
 </div>
 <div class="literalblock">
@@ -222,6 +280,7 @@ are equivalent:</p>
 <pre>frame.len &gt; 10
 frame.len &gt; 012
 frame.len &gt; 0xa
+frame.len &gt; 0b1010
 frame.len &gt; '\n'
 frame.len &gt; '\x0a'
 frame.len &gt; '\012'</pre>
@@ -229,14 +288,17 @@ frame.len &gt; '\012'</pre>
 </div>
 <div class="paragraph">
 <p>Boolean values are either true or false.  In a display filter expression
-testing the value of a Boolean field, "true" is expressed as 1 or any
-other non-zero value, and "false" is expressed as zero.  For example, a
-token-ring packet&#8217;s source route field is Boolean.  To find any
-source-routed packets, a display filter would be:</p>
+testing the value of a Boolean field, true is expressed as the word "True"
+or "TRUE" (without quotes) or any non-zero number.  False is expressed as
+"False" or "FALSE" or the number zero. For example, a token-ring packet&#8217;s
+source route field is Boolean.  To find any source-routed packets, a display
+filter would be any of the following:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>tr.sr == 1</pre>
+<pre>tr.sr == 1
+tr.sr == True
+tr.sr == TRUE</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -244,7 +306,9 @@ source-routed packets, a display filter would be:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>tr.sr == 0</pre>
+<pre>tr.sr == 0
+tr.sr == False
+tr.sr == FALSE</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -366,6 +430,44 @@ as</p>
 backslash as a literal character. Double quotes may still be escaped with
 backslash but note that backslashes are always preserved in the result.</p>
 </div>
+<div class="paragraph">
+<p>The following table lists all escape sequences supported with strings
+and character constants:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>\'          single quote
+\"          double quote
+\\          backslash
+\a          audible bell
+\b          backspace
+\f          form feed
+\n          line feed
+\r          carriage return
+\t          horizontal tab
+\v          vertical tab
+\NNN        arbitrary octal value
+\xNN        arbitrary hexadecimal value
+\uNNNN      Unicode codepoint U+NNNN
+\UNNNNNNNN  Unicode codepoint U+NNNNNNNN</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Date and time values can be given in ISO 8601 format or using a legacy
+month-year-time format:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>"2020-07-04T12:34:56"
+"Sep 26, 2004 23:18:04.954975"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The 'T' separator in ISO 8601 can be omitted. ISO 8601 supports timezone
+designators as UTC or an offset from UTC. Legacy formats can append the
+value "UTC" at the end to specify time in Coordinated Universal Time.
+Otherwise date and time values are interpreted as local time.</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_the_slice_operator">The slice operator</h3>
@@ -433,19 +535,7 @@ Here&#8217;s how to check the last four bytes of a frame:</p>
 </div>
 </div>
 <div class="paragraph">
-<p>A slice is always compared against either a string or a byte sequence.
-As a special case, when the slice is only 1 byte wide, you can compare
-it against a hex integer that is 0xff or less (which means it fits inside
-one byte). This is not allowed for byte sequences greater than one byte,
-because then one would need to specify the endianness of the multi-byte
-integer. Also, this is not allowed for decimal numbers, since they
-would be confused with hex numbers that are already allowed as
-byte strings. Nevertheless, single-byte hex integers can be convenient:</p>
-</div>
-<div class="literalblock">
-<div class="content">
-<pre>frame[4] == 0xff</pre>
-</div>
+<p>A slice can always be compared against either a string or a byte sequence.</p>
 </div>
 <div class="paragraph">
 <p>Slices can be combined. You can concatenate them using the comma operator:</p>
@@ -461,6 +551,35 @@ data.</p>
 </div>
 </div>
 <div class="sect2">
+<h3 id="_the_layer_operator">The layer operator</h3>
+<div class="paragraph">
+<p>A field can be restricted to a certain layer in the protocol stack using the
+layer operator (#), followed by a decimal number:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>ip.addr#2 == 192.168.30.40</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>matches only the inner (second) layer in the packet.
+Layers use simple stacking semantics and protocol layers are counted sequentially starting from 1.
+For example, in a packet that contains two IPv4 headers, the outer (first) source address can be matched with "ip.src#1" and the inner (second) source address can be matched with "ip.src#2".</p>
+</div>
+<div class="paragraph">
+<p>For more complicated ranges the same syntax used with slices is valid:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>tcp.port#[2-4]</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>means layers number 2, 3 or 4 inclusive. The hash symbol is required to
+distinguish a layer range from a slice.</p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="_the_membership_operator">The membership operator</h3>
 <div class="paragraph">
 <p>A field may be checked for matches against a set of values simply with the
@@ -469,7 +588,7 @@ ports with the following filter:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>tcp.port in {80, 443, 8080}</pre>
+<pre>tcp.port in {80,443,8080}</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -500,22 +619,23 @@ frame.time_delta in {10 .. 10.5}</pre>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_type_conversions">Type conversions</h3>
+<h3 id="_implicit_type_conversions">Implicit type conversions</h3>
 <div class="paragraph">
-<p>If a field is a text string or a byte array, it can be expressed in whichever
-way is most convenient.</p>
+<p>Fields which are sequences of bytes, including protocols, are implicitly
+converted to strings for comparisons against (double quoted) literal strings
+and raw strings.</p>
 </div>
 <div class="paragraph">
 <p>So, for instance, the following filters are equivalent:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>http.request.method == "GET"
-http.request.method == 47.45.54</pre>
+<pre>tcp.payload contains "GET"
+tcp.payload contains 47.45.54</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>A range can also be expressed in either way:</p>
+<p>As noted above, a slice can also be compared in either way:</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -523,12 +643,34 @@ http.request.method == 47.45.54</pre>
 frame[60:2] gt "PQ"</pre>
 </div>
 </div>
+<div class="paragraph">
+<p>The inverse does not occur; stringlike fields are not implicitly converted to
+byte arrays.  (Some operators allow stringlike fields to be compared with
+unquoted literals, which are then treated as strings; this is deprecated in
+general and specifically disallowed by the "matches" operator.
+Literal strings should be double quoted for clarity.)</p>
+</div>
+<div class="paragraph">
+<p>A hex integer that is 0xff or less (which means it fits inside one byte)
+can be implicitly converted to a byte string.  This is not allowed for
+hex integers greater than one byte, because then one would need to specify
+the endianness of the multi-byte integer. Also, this is not allowed for
+decimal or octal numbers, since they would be confused with the hex numbers
+that make up byte string literals. Nevertheless, single-byte hex integers
+can be convenient:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>frame[4] == 0xff
+frame[1:4] contains 0x02</pre>
+</div>
+</div>
 </div>
 <div class="sect2">
-<h3 id="_bit_field_operations">Bit field operations</h3>
+<h3 id="_bitwise_operators">Bitwise operators</h3>
 <div class="paragraph">
-<p>It is also possible to define tests with bit field operations. Currently the
-following bit field operation is supported:</p>
+<p>It is also possible to define tests with bitwise operations. Currently the
+following bitwise operator is supported:</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -536,8 +678,8 @@ following bit field operation is supported:</p>
 </div>
 </div>
 <div class="paragraph">
-<p>The bitwise AND operation allows testing to see if one or more bits are set.
-Bitwise AND operates on integer protocol fields and slices.</p>
+<p>The bitwise AND operation allows masking bits and testing to see if one or
+more bits are set. Bitwise AND operates on integer protocol fields and slices.</p>
 </div>
 <div class="paragraph">
 <p>When testing for TCP SYN packets, you can write:</p>
@@ -552,11 +694,11 @@ Bitwise AND operates on integer protocol fields and slices.</p>
 with the 0x02 bit, i.e. the SYN bit, set.</p>
 </div>
 <div class="paragraph">
-<p>Similarly, filtering for all WSP GET and extended GET methods is achieved with:</p>
+<p>To match locally administered unicast ethernet addresses you can use:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>wsp.pdu_type &amp; 0x40</pre>
+<pre>eth.addr[0] &amp; 0x0f == 2</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -570,22 +712,92 @@ have the same number of bytes as the slice itself, as in:</p>
 </div>
 </div>
 <div class="sect2">
+<h3 id="_arithmetic_operators">Arithmetic operators</h3>
+<div class="paragraph">
+<p>Arithmetic expressions are supported with the usual operators:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>+   Addition
+-   Subtraction
+*   Multiplication
+/   Division
+%   Modulo (integer remainder)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For example it is possible to filter for UDP destination ports greater or
+equal by one to the source port with the expression:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>udp.dstport &gt;= udp.srcport + 1</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It is possible to group arithmetic expressions using curly brackets (parenthesis
+will not work for this):</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>tcp.dstport &gt;= 4 * {tcp.srcport + 3}</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Do not confuse this usage of curly brackets with set membership.</p>
+</div>
+<div class="paragraph">
+<p>An unfortunate quirk in the filter syntax is that the subtraction operator
+must be preceded by a space character, so "A-B" must be written as "A -B"
+or "A - B".</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_protocol_field_references">Protocol field references</h3>
+<div class="paragraph">
+<p>A variable using a sigil with the form ${some.proto.field} is called a field
+reference. A field reference is a field value read from the currently
+selected frame in the GUI. This is useful to build dynamic filters such as,
+frames since the last five minutes to the selected frame:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>frame.time_relative &gt;= ${frame.time_relative} - 300</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Field references share a similar notation to macros but are distinct
+syntactical elements in the filter language.</p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="_logical_expressions">Logical expressions</h3>
 <div class="paragraph">
 <p>Tests can be combined using logical expressions.
 These too are expressible in C-like syntax or with English-like
-abbreviations:</p>
+abbreviations. The following table lists the logical operators from
+highest to lowest precedence:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>and, &amp;&amp;   Logical AND
-or,  ||   Logical OR
-not, !    Logical NOT</pre>
+<pre>not, !    Logical NOT   (right-associative)
+and, &amp;&amp;   Logical AND   (left-associative)
+or,  ||   Logical OR    (left-associative)</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Expressions can be grouped by parentheses as well.  The following are
-all valid display filter expressions:</p>
+<p>The evaluation is always performed left to right. Expressions can be grouped
+by parentheses as well. The expression "A and B or not C or D and not E or F"
+is read:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>(A and B) or (not C) or (D and (not E)) or F</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It&#8217;s usually better to be explicit about grouping using parenthesis.
+The following are all valid display filter expressions:</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -680,8 +892,8 @@ The latest version of <strong>Wireshark</strong> can be found at
 <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
 </div>
 <div class="paragraph">
-<p>Regular expressions in the "matches" operator are provided by GRegex in GLib.
-See <a href="https://developer-old.gnome.org/glib/stable/glib-regex-syntax.html" class="bare">https://developer-old.gnome.org/glib/stable/glib-regex-syntax.html</a> or <a href="https://www.pcre.org/" class="bare">https://www.pcre.org/</a> for more information.</p>
+<p>Regular expressions in the "matches" operator are provided by the PCRE2 library.
+See <a href="https://www.pcre.org/" class="bare">https://www.pcre.org/</a> for more information.</p>
 </div>
 <div class="paragraph">
 <p>This manpage does not describe the capture filter syntax, which is

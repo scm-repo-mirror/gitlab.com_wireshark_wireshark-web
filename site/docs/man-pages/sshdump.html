@@ -37,6 +37,7 @@
 <span class="nowrap">[ <strong>--remote-password</strong>=&lt;password&gt; ]</span>
 <span class="nowrap">[ <strong>--sshkey</strong>=&lt;public key path&gt; ]</span>
 <span class="nowrap">[ <strong>--remote-interface</strong>=&lt;interface&gt; ]</span>
+<span class="nowrap">[ <strong>--remote-capture-command-select</strong>=&lt;capture command selection&gt; ]</span>
 <span class="nowrap">[ <strong>--remote-capture-command</strong>=&lt;capture command&gt; ]</span>
 <span class="nowrap">[ <strong>--remote-sudo</strong> ]</span></p>
 </div>
@@ -238,7 +239,7 @@ start Wireshark and start capturing from host <strong>remotehost</strong>:</p>
 <div class="openblock">
 <div class="content">
 <div class="paragraph">
-<p>The username for ssh authentication.</p>
+<p>The username for SSH authentication.</p>
 </div>
 </div>
 </div>
@@ -260,7 +261,7 @@ recommended to use keyfiles with a SSH agent.</p>
 <div class="openblock">
 <div class="content">
 <div class="paragraph">
-<p>The path to a private key for authentication.</p>
+<p>The path to a private key for authentication. NOTE: Only OPENSSH key/value pair format is supported.</p>
 </div>
 </div>
 </div>
@@ -271,6 +272,22 @@ recommended to use keyfiles with a SSH agent.</p>
 <div class="content">
 <div class="paragraph">
 <p>The remote network interface to capture from.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">--remote-capture-command-select=&lt;capture command-selection&gt;</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>The selection of the build-in support for remote capture commands. Either <strong>dumpcap</strong> for a remote
+capture command using dumpcap, <strong>tcpdump</strong> for a remote capture command using tcpdump, or <strong>other</strong>,
+where the remote capture command is to be given with the <strong>--remote-capture-command</strong> option.</p>
+</div>
+<div class="paragraph">
+<p>Note that selecting dumpcap allows for specifying multiple capture interfaces as a whitespace
+seperated list, while tcpdump does not.</p>
 </div>
 </div>
 </div>
@@ -382,27 +399,36 @@ arg {number=2}{call=--remote-username}{display=Remote SSH server username}{type=
 arg {number=3}{call=--remote-password}{display=Remote SSH server password}{type=password}
     {tooltip=The SSH password, used when other methods (SSH agent or key files) are unavailable.}{group=Authentication}
 arg {number=4}{call=--sshkey}{display=Path to SSH private key}{type=fileselect}
-    {tooltip=The path on the local filesystem of the private ssh key}{group=Authentication}
+    {tooltip=The path on the local filesystem of the private SSH key (OpenSSH format)}{mustexist=true}{group=Authentication}
 arg {number=5}{call=--sshkey-passphrase}{display=SSH key passphrase}{type=password}
     {tooltip=Passphrase to unlock the SSH private key}{group=Authentication}
 arg {number=6}{call=--proxycommand}{display=ProxyCommand}{type=string}
     {tooltip=The command to use as proxy for the SSH connection}{group=Authentication}
 arg {number=7}{call=--remote-interface}{display=Remote interface}{type=string}
     {tooltip=The remote network interface used for capture}{group=Capture}
-arg {number=8}{call=--remote-capture-command}{display=Remote capture command}{type=string}
+arg {number=8}{call=--remote-capture-command-select}{display=Remote capture command selection}{type=radio}
+    {tooltip=The remote capture command to build a command line for}{group=Capture}
+    value {arg=8}{value=dumpcap}{display=dumpcap}
+    value {arg=8}{value=tcpdump}{display=tcpdump}{default=true}
+    value {arg=8}{value=other}{display=Other:}
+arg {number=9}{call=--remote-capture-command}{display=Remote capture command}{type=string}
     {tooltip=The remote command used to capture}{group=Capture}
-arg {number=9}{call=--remote-sudo}{display=Use sudo on the remote machine}{type=boolean}
+arg {number=10}{call=--remote-sudo}{display=Use sudo on the remote machine}{type=boolflag}
     {tooltip=Prepend the capture command with sudo on the remote machine}{group=Capture}
-arg {number=10}{call=--remote-noprom}{display=No promiscuous mode}{type=boolflag}
+arg {number=11}{call=--remote-noprom}{display=No promiscuous mode}{type=boolflag}
     {tooltip=Don't use promiscuous mode on the remote machine}{group=Capture}
-arg {number=11}{call=--remote-filter}{display=Remote capture filter}{type=string}
+arg {number=12}{call=--remote-filter}{display=Remote capture filter}{type=string}
     {tooltip=The remote capture filter}{default=not ((host myhost) and port 22)}{group=Capture}
-arg {number=12}{call=--remote-count}{display=Packets to capture}{type=unsigned}{default=0}
+arg {number=13}{call=--remote-count}{display=Packets to capture}{type=unsigned}{default=0}
     {tooltip=The number of remote packets to capture. (Default: inf)}{group=Capture}
-arg {number=13}{call=--debug}{display=Run in debug mode}{type=boolflag}{default=false}
-    {tooltip=Print debug messages}{required=false}{group=Debug}
-arg {number=14}{call=--debug-file}{display=Use a file for debug}{type=string}
-    {tooltip=Set a file where the debug messages are written}{required=false}{group=Debug}</pre>
+arg {number=14}{call=--log-level}{display=Set the log level}{type=selector}
+    {tooltip=Set the log level}{required=false}{group=Debug}
+    value {arg=14}{value=message}{display=Message}{default=true}
+    value {arg=14}{value=info}{display=Info}
+    value {arg=14}{value=debug}{display=Debug}
+    value {arg=14}{value=noisy}{display=Noisy}
+arg {number=15}{call=--log-file}{display=Use a file for logging}{type=fileselect}
+    {tooltip=Set a file where log messages are written}{required=false}{group=Debug}</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -436,7 +462,7 @@ arg {number=14}{call=--debug-file}{display=Use a file for debug}{type=string}
 <div class="title">Note</div>
 </td>
 <td class="content">
-To stop capturing CTRL+C/kill/terminate application.
+To stop capturing CTRL+C/kill/terminate the application.
 </td>
 </tr>
 </table>

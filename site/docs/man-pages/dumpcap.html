@@ -47,6 +47,7 @@
 <span class="nowrap">[ <strong>-s</strong>|<strong>--snapshot-length</strong> &lt;capture snaplen&gt; ]</span>
 <span class="nowrap">[ <strong>-S</strong> ]</span>
 <span class="nowrap">[ <strong>-t</strong> ]</span>
+<span class="nowrap">[ <strong>--temp-dir</strong> &lt;directory&gt; ]</span>
 <span class="nowrap">[ <strong>-v</strong>|<strong>--version</strong> ]</span>
 <span class="nowrap">[ <strong>-w</strong> &lt;outfile&gt; ]</span>
 <span class="nowrap">[ <strong>-y</strong>|<strong>--linktype</strong> &lt;capture link type&gt; ]</span>
@@ -114,7 +115,7 @@ is reached.  Note that the filesize is limited to a maximum value of 2 GiB.</p>
 </div>
 <div class="paragraph">
 <p><strong>packets</strong>:<em>value</em> Stop writing to a capture file after <em>value</em> packets
-have been written. Same as <strong>-c</strong> &lt;capture packet count&gt;.</p>
+have been written. Acts the same as <strong>-c</strong> &lt;capture packet count&gt;.</p>
 </div>
 </div>
 </div>
@@ -220,7 +221,7 @@ the default capture buffer size is used instead.</p>
 <div class="content">
 <div class="paragraph">
 <p>Set the maximum number of packets to read when capturing live
-data. Same as <strong>-a packets:</strong>&lt;capture packet count&gt;.</p>
+data. Acts the same as <strong>-a packets:</strong>&lt;capture packet count&gt;.</p>
 </div>
 </div>
 </div>
@@ -351,7 +352,7 @@ there are no non-loopback interfaces. If there are no interfaces at all,
 <div class="paragraph">
 <p>Pipe names should be either the name of a FIFO (named pipe) or "-" to
 read data from the standard input.  On Windows systems, pipe names must be
-of the form "\\pipe\.*pipename*".  Data read from pipes must be in
+of the form "\\.\pipe\<strong>pipename</strong>".  Data read from pipes must be in
 standard pcapng or pcap format. Pcapng data must have the same
 endianness as the capturing host.</p>
 </div>
@@ -382,7 +383,7 @@ interface or pipe specified before it with <strong>-i</strong>.</p>
 <div class="openblock">
 <div class="content">
 <div class="paragraph">
-<p>Use <em>name</em> as the name in the capture file for the the interface or
+<p>Use <em>name</em> as the name in the capture file for the interface or
 pipe specified before it with <strong>-i</strong>.</p>
 </div>
 </div>
@@ -640,6 +641,18 @@ the default snapshot length is used if provided.</p>
 </div>
 </div>
 </dd>
+<dt class="hdlist1">--temp-dir &lt;directory&gt;</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Specifies the directory into which temporary files (including capture files)
+are to be written. The default behaviour is to use your system&#8217;s temporary
+directory (typically <em>/tmp</em> on Linux, and <em>C:\\Temp</em> on Windows).</p>
+</div>
+</div>
+</div>
+</dd>
 <dt class="hdlist1">-v|--version</dt>
 <dd>
 <div class="openblock">
@@ -724,6 +737,50 @@ set, no time stamp types are listed.</p>
 </div>
 </div>
 <div class="sect1">
+<h2 id="_diagnostic_options">DIAGNOSTIC OPTIONS</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">--log-level &lt;level&gt;</dt>
+<dd>
+<p>Set the active log level.
+Supported levels in lowest to highest order are "noisy", "debug", "info", "message", "warning", "critical", and "error".
+Messages at each level and higher will be printed, for example "warning" prints "warning", "critical", and "error" messages and "noisy" prints all messages.
+Levels are case insensitive.</p>
+</dd>
+<dt class="hdlist1">--log-fatal &lt;level&gt;</dt>
+<dd>
+<p>Abort the program if any messages are logged at the specified level or higher.
+For example, "warning" aborts on any "warning", "critical", or "error" messages.</p>
+</dd>
+</dl>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">--log-domains &lt;list&gt;</dt>
+<dd>
+<p>Only print messages for the specified log domains, e.g. "GUI,Epan,sshdump".
+List of domains must be comma-separated.</p>
+</dd>
+<dt class="hdlist1">--log-debug &lt;list&gt;</dt>
+<dd>
+<p>Force the specified domains to log at the "debug" level.
+List of domains must be comma-separated.</p>
+</dd>
+<dt class="hdlist1">--log-noisy &lt;list&gt;</dt>
+<dd>
+<p>Force the specified domains to log at the "noisy" level.
+List of domains must be comma-separated.</p>
+</dd>
+<dt class="hdlist1">--log-file &lt;path&gt;</dt>
+<dd>
+<p>Write log messages and stderr output to the specified file.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="_capture_filter_syntax">CAPTURE FILTER SYNTAX</h2>
 <div class="sectionbody">
 <div class="paragraph">
@@ -745,7 +802,7 @@ or, if that doesn&#8217;t exist, <a href="https://gitlab.com/wireshark/wireshark
 <h2 id="_notes">NOTES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the manual page for <strong>Dumpcap</strong> 3.6.8.
+<p>This is the manual page for <strong>Dumpcap</strong> 4.0.0.
 <strong>Dumpcap</strong> is part of the <strong>Wireshark</strong> distribution.
 The latest version of <strong>Wireshark</strong> can be found at <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
 </div>

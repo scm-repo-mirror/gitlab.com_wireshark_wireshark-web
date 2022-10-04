@@ -29,7 +29,6 @@
 <span class="nowrap">[ <strong>-C</strong> [offset:]&lt;choplen&gt; ]</span>
 <span class="nowrap">[ <strong>-E</strong> &lt;error probability&gt; ]</span>
 <span class="nowrap">[ <strong>-F</strong> &lt;file format&gt; ]</span>
-<span class="nowrap">[ <strong>-h</strong> ]</span>
 <span class="nowrap">[ <strong>-i</strong> &lt;seconds per file&gt; ]</span>
 <span class="nowrap">[ <strong>-o</strong> &lt;change offset&gt; ]</span>
 <span class="nowrap">[ <strong>-L</strong> ]</span>
@@ -38,7 +37,7 @@
 <span class="nowrap">[ <strong>-S</strong> &lt;strict time adjustment&gt; ]</span>
 <span class="nowrap">[ <strong>-t</strong> &lt;time adjustment&gt; ]</span>
 <span class="nowrap">[ <strong>-T</strong> &lt;encapsulation type&gt; ]</span>
-<span class="nowrap">[ <strong>-v</strong> ]</span>
+<span class="nowrap">[ <strong>-V</strong> ]</span>
 <span class="nowrap">[ <strong>--inject-secrets</strong> &lt;secrets type&gt;,&lt;file&gt; ]</span>
 <span class="nowrap">[ <strong>--discard-all-secrets</strong> ]</span>
 <span class="nowrap">[ <strong>--capture-comment</strong> &lt;comment&gt; ]</span>
@@ -52,7 +51,7 @@
 <span class="nowrap"><strong>-d</strong></span>
 <span class="nowrap"><strong>-D</strong> &lt;dup window&gt;</span>
 <span class="nowrap"><strong>-w</strong> &lt;dup time window&gt;</span>
-<span class="nowrap">[ <strong>-v</strong> ]</span>
+<span class="nowrap">[ <strong>-V</strong> ]</span>
 <span class="nowrap">[ <strong>-I</strong> &lt;bytes to ignore&gt; ]</span>
 <span class="nowrap">[ <strong>--skip-radiotap-header</strong> ]</span>
 <span class="nowrap"><em>infile</em></span>
@@ -60,7 +59,11 @@
 </div>
 <div class="paragraph">
 <p><span class="nowrap"><strong>editcap</strong></span>
-<span class="nowrap">[ <strong>-V</strong> ]</span></p>
+<span class="nowrap"><strong>-h|--help</strong></span></p>
+</div>
+<div class="paragraph">
+<p><span class="nowrap"><strong>editcap</strong></span>
+<span class="nowrap"><strong>-v|--version</strong></span></p>
 </div>
 </div>
 </div>
@@ -74,7 +77,8 @@ resulting packets to the capture <em>outfile</em> (or outfiles).</p>
 </div>
 <div class="paragraph">
 <p>By default, it reads all packets from the <em>infile</em> and writes them to the
-<em>outfile</em> in pcapng file format.</p>
+<em>outfile</em> in pcapng file format.  Use '-' for <em>infile</em> or <em>outfile</em>
+to read from standard input or write to standard output, respectively.</p>
 </div>
 <div class="paragraph">
 <p>The <strong>-A</strong> and <strong>-B</strong> option allow you to limit the time range from which packets
@@ -248,9 +252,9 @@ current packet are compared to the previous &lt;dup window&gt; - 1 packets.
 If a match is found, the current packet is skipped.</p>
 </div>
 <div class="paragraph">
-<p>The use of the option <strong>-D 0</strong> combined with the <strong>-v</strong> option is useful
+<p>The use of the option <strong>-D 0</strong> combined with the <strong>-V</strong> option is useful
 in that each packet&#8217;s Packet number, Len and MD5 Hash will be printed
-to standard out.  This verbose output (specifically the MD5 hash strings)
+to standard error.  This verbose output (specifically the MD5 hash strings)
 can be useful in scripts to identify duplicate packets across trace
 files.</p>
 </div>
@@ -302,7 +306,7 @@ is the <strong>pcapng</strong> format.</p>
 </div>
 </div>
 </dd>
-<dt class="hdlist1">-h</dt>
+<dt class="hdlist1">-h|--help</dt>
 <dd>
 <div class="openblock">
 <div class="content">
@@ -523,17 +527,12 @@ packet, you will need od(1)/<a href="text2pcap.html">text2pcap</a>(1).</p>
 </div>
 </div>
 </dd>
-<dt class="hdlist1">-v</dt>
+<dt class="hdlist1">-v|--version</dt>
 <dd>
 <div class="openblock">
 <div class="content">
 <div class="paragraph">
-<p>Causes <strong>editcap</strong> to print verbose messages while it&#8217;s working.</p>
-</div>
-<div class="paragraph">
-<p>Use of <strong>-v</strong> with the de-duplication switches of <strong>-d</strong>, <strong>-D</strong> or <strong>-w</strong>
-will cause all MD5 hashes to be printed whether the packet is skipped
-or not.</p>
+<p>Print the version and exit.</p>
 </div>
 </div>
 </div>
@@ -543,7 +542,12 @@ or not.</p>
 <div class="openblock">
 <div class="content">
 <div class="paragraph">
-<p>Print the version and exit.</p>
+<p>Causes <strong>editcap</strong> to print verbose messages while it&#8217;s working.</p>
+</div>
+<div class="paragraph">
+<p>Use of <strong>-V</strong> with the de-duplication switches of <strong>-d</strong>, <strong>-D</strong> or <strong>-w</strong>
+will cause all MD5 hashes to be printed whether the packet is skipped
+or not.</p>
 </div>
 </div>
 </div>
@@ -666,6 +670,50 @@ command line.</p>
 </div>
 </div>
 <div class="sect1">
+<h2 id="_diagnostic_options">DIAGNOSTIC OPTIONS</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">--log-level &lt;level&gt;</dt>
+<dd>
+<p>Set the active log level.
+Supported levels in lowest to highest order are "noisy", "debug", "info", "message", "warning", "critical", and "error".
+Messages at each level and higher will be printed, for example "warning" prints "warning", "critical", and "error" messages and "noisy" prints all messages.
+Levels are case insensitive.</p>
+</dd>
+<dt class="hdlist1">--log-fatal &lt;level&gt;</dt>
+<dd>
+<p>Abort the program if any messages are logged at the specified level or higher.
+For example, "warning" aborts on any "warning", "critical", or "error" messages.</p>
+</dd>
+</dl>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">--log-domains &lt;list&gt;</dt>
+<dd>
+<p>Only print messages for the specified log domains, e.g. "GUI,Epan,sshdump".
+List of domains must be comma-separated.</p>
+</dd>
+<dt class="hdlist1">--log-debug &lt;list&gt;</dt>
+<dd>
+<p>Force the specified domains to log at the "debug" level.
+List of domains must be comma-separated.</p>
+</dd>
+<dt class="hdlist1">--log-noisy &lt;list&gt;</dt>
+<dd>
+<p>Force the specified domains to log at the "noisy" level.
+List of domains must be comma-separated.</p>
+</dd>
+<dt class="hdlist1">--log-file &lt;path&gt;</dt>
+<dd>
+<p>Write log messages and stderr output to the specified file.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="_examples">EXAMPLES</h2>
 <div class="sectionbody">
 <div class="paragraph">
@@ -770,7 +818,7 @@ real output file):</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>editcap -v -D 0 capture.pcapng /dev/null</pre>
+<pre>editcap -V -D 0 capture.pcapng /dev/null</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -778,7 +826,7 @@ real output file):</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>editcap -v -D 0 capture.pcapng NUL</pre>
+<pre>editcap -V -D 0 capture.pcapng NUL</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -865,7 +913,7 @@ in a single pass, use any of the 8 possible methods provided below:</p>
 <h2 id="_notes">NOTES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the manual page for <strong>Editcap</strong> 3.6.8.
+<p>This is the manual page for <strong>Editcap</strong> 4.0.0.
 <strong>Editcap</strong> is part of the <strong>Wireshark</strong> distribution.
 The latest version of <strong>Wireshark</strong> can be found at <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
 </div>

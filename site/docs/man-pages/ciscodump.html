@@ -13,7 +13,7 @@
 <h1>ciscodump(1) Manual Page</h1>
 <h2 id="_name">NAME</h2>
 <div class="sectionbody">
-<p>ciscodump - Provide interfaces to capture from a remote Cisco router through SSH.</p>
+<p>ciscodump - Provide interfaces to capture from a remote Cisco device through SSH.</p>
 </div>
 </div>
 <div id="content">
@@ -37,7 +37,8 @@
 <span class="nowrap">[ <strong>--remote-password</strong>=&lt;password&gt; ]</span>
 <span class="nowrap">[ <strong>--remote-filter</strong>=&lt;filter&gt; ]</span>
 <span class="nowrap">[ <strong>--sshkey</strong>=&lt;public key path&gt; ]</span>
-<span class="nowrap">[ <strong>--remote-interface</strong>=&lt;interface&gt; ]</span></p>
+<span class="nowrap">[ <strong>--remote-interface</strong>=&lt;interface&gt; ]</span>
+<span class="nowrap">[ <strong>--remote-count</strong>=&lt;count&gt; ]</span></p>
 </div>
 <div class="paragraph">
 <p><span class="nowrap"><strong>ciscodump</strong></span>
@@ -45,23 +46,24 @@
 </div>
 <div class="paragraph">
 <p><span class="nowrap"><strong>ciscodump</strong></span>
-<span class="nowrap"><strong>--extcap-interface</strong>=&lt;interface&gt;</span>
+<span class="nowrap"><strong>--extcap-interface</strong>=ciscodump</span>
 <span class="nowrap"><strong>--extcap-dlts</strong></span></p>
 </div>
 <div class="paragraph">
 <p><span class="nowrap"><strong>ciscodump</strong></span>
-<span class="nowrap"><strong>--extcap-interface</strong>=&lt;interface&gt;</span>
+<span class="nowrap"><strong>--extcap-interface</strong>=ciscodump</span>
 <span class="nowrap"><strong>--extcap-config</strong></span></p>
 </div>
 <div class="paragraph">
 <p><span class="nowrap"><strong>ciscodump</strong></span>
-<span class="nowrap"><strong>--extcap-interface</strong>=&lt;interface&gt;</span>
+<span class="nowrap"><strong>--extcap-interface</strong>=ciscodump</span>
 <span class="nowrap"><strong>--fifo</strong>=&lt;path to file or pipe&gt;</span>
 <span class="nowrap"><strong>--capture</strong></span>
-<span class="nowrap"><strong>--remote-host=remoterouter</strong></span>
-<span class="nowrap"><strong>--remote-port=22</strong></span>
-<span class="nowrap"><strong>--remote-username=user</strong></span>
-<span class="nowrap"><strong>--remote-interface</strong>=&lt;the router interface&gt;</span></p>
+<span class="nowrap"><strong>--remote-host</strong>=remotedevice</span>
+<span class="nowrap"><strong>--remote-port</strong>=22</span>
+<span class="nowrap"><strong>--remote-username</strong>=user</span>
+<span class="nowrap"><strong>--remote-interface</strong>=&lt;the device interface&gt;</span>
+<span class="nowrap"><strong>--remote-count</strong>=&lt;count&gt;</span></p>
 </div>
 </div>
 </div>
@@ -70,19 +72,48 @@
 <div class="sectionbody">
 <div class="paragraph">
 <p><strong>Ciscodump</strong> is an extcap tool that relies on Cisco EPC to allow a user to run a remote capture
-on a Cisco router in a SSH connection. The minimum IOS version supporting this feature is 12.4(20)T. More details can be
-found here:
-<a href="https://www.cisco.com/c/en/us/products/collateral/ios-nx-os-software/ios-embedded-packet-capture/datasheet_c78-502727.html" class="bare">https://www.cisco.com/c/en/us/products/collateral/ios-nx-os-software/ios-embedded-packet-capture/datasheet_c78-502727.html</a></p>
+on a Cisco device in a SSH connection. It supports IOS, IOS-XE based device and ASA devices.</p>
 </div>
 <div class="paragraph">
-<p>Supported interfaces:</p>
+<p>The tool configures capture on the device, reads data and removes configuration from the device. Provided credentials must allow the tool to configure the device.</p>
 </div>
-<div class="olist arabic">
-<ol class="arabic">
+<div class="paragraph">
+<p>When capture is started, packets are provided as they are received from the device. Capture stops when:</p>
+</div>
+<div class="ulist">
+<ul>
 <li>
-<p>cisco</p>
+<p>requested count of packets is reached (<strong>--remote-count</strong> is mandatory)</p>
 </li>
-</ol>
+<li>
+<p>when capture finishes on the device (e.g. capture buffer is full)</p>
+</li>
+<li>
+<p>the capture is stopped by the user</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Capture performance depends on a device type. The tool tries to read packets as soon as they received, but is usually slower than capturing device captures packets. Therefore packets are read in batches.</p>
+</div>
+<div class="paragraph">
+<p>IOS/IOS-XE provides only access to all captured packets from the top. Therefore reading of second batch means to read all packets from first batch, but ignore them and then read new packets in second batch.</p>
+</div>
+<div class="paragraph">
+<p>ASA provides access to specific packet so tool reads every packet just once.</p>
+</div>
+<div class="sect2">
+<h3 id="_supported_cisco_software">SUPPORTED CISCO SOFTWARE</h3>
+<div class="paragraph">
+<p>The application supports IOS version is 12.4 and higher. The IOS version supporting capture feature is 12.4(20)T and higher. More details can be
+found here: <a href="https://www.cisco.com/c/en/us/products/collateral/ios-nx-os-software/ios-embedded-packet-capture/datasheet_c78-502727.html" class="bare">https://www.cisco.com/c/en/us/products/collateral/ios-nx-os-software/ios-embedded-packet-capture/datasheet_c78-502727.html</a></p>
+</div>
+<div class="paragraph">
+<p>The application supports IOS-XE version 16.1 and higher. Search for "Embedded Packet Capture Configuration Guide, Cisco IOS XE" to get more details.</p>
+</div>
+<div class="paragraph">
+<p>The application supports ASA version 8.4 and higher. More details can be found here: <a href="https://community.cisco.com/t5/security-documents/asa-using-packet-capture-to-troubleshoot-asa-firewall/ta-p/3129889" class="bare">https://community.cisco.com/t5/security-documents/asa-using-packet-capture-to-troubleshoot-asa-firewall/ta-p/3129889</a></p>
+</div>
 </div>
 </div>
 </div>
@@ -218,15 +249,22 @@ recommended to use keyfiles with a SSH agent.</p>
 <div class="openblock">
 <div class="content">
 <div class="paragraph">
-<p>The remote filter on the router. This is a capture filter that follows the Cisco
-IOS standards
-(<a href="https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html" class="bare">https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html</a>).
-Multiple filters can be specified using a comma between them. BEWARE: when using
+<p>The remote filter on the device. This is a capture filter that follows the Cisco
+standards.</p>
+</div>
+<div class="paragraph">
+<p>For IOS/IOS-XE see <a href="https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html" class="bare">https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html</a>.</p>
+</div>
+<div class="paragraph">
+<p>For ASA see <a href="https://www.cisco.com/c/en/us/td/docs/security/asa/asa96/configuration/firewall/asa-96-firewall-config/access-acls.html" class="bare">https://www.cisco.com/c/en/us/td/docs/security/asa/asa96/configuration/firewall/asa-96-firewall-config/access-acls.html</a>.</p>
+</div>
+<div class="paragraph">
+<p>Multiple filters can be specified using a comma between them. BEWARE: when using
 a filter, the default behavior is to drop all the packets except the ones that
 fall into the filter.</p>
 </div>
 <div class="paragraph">
-<p>Examples:</p>
+<p>Examples for IOS/IOS-XE:</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -237,6 +275,26 @@ fall into the filter.</p>
 <div class="content">
 <pre>deny ip host MYHOST any, deny ip any host MYHOST, permit ip any any (capture all the traffic except MYHOST)</pre>
 </div>
+</div>
+<div class="paragraph">
+<p>Examples for ASA:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>permit any4 host MYHOST, permit host MYHOST any4 (capture IPv4 traffic for MYHOST)</pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+Different capture types support or do not support specific ACL keywords. The tool is not able to check it, just tries to configure it. If error occurs, the tool just reports it and terminates. Debris are left in configuration in this case.
+</td>
+</tr>
+</table>
 </div>
 </div>
 </div>
@@ -256,7 +314,97 @@ fall into the filter.</p>
 <div class="openblock">
 <div class="content">
 <div class="paragraph">
-<p>The remote network interface to capture from.</p>
+<p>The remote network interface to capture from. One interface or list of interface names can be used. Iterfaces are separated by comma.  Interface names must be supported by the device.</p>
+</div>
+<div class="paragraph">
+<p>There are interface names causing different capture types. They are specific to used Cisco software.</p>
+</div>
+<div class="paragraph">
+<p><strong>IOS special names</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>process-switched</code> - capture process switched packets in both directions</p>
+</li>
+<li>
+<p><code>from-us</code> - capture process switched packets originating at the device</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>IOS-XE special names</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>control-plane</code> - captures in/out packets touching control plane</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>ASA special names</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>asp-drop</code> - capture packets dropped by all asp categories</p>
+</li>
+<li>
+<p><code>TYPE---ifname</code> - syntax to refer ASA capture types, see <a href="https://www.cisco.com/c/en/us/td/docs/security/asa/asa-cli-reference/A-H/asa-command-ref-A-H/ca-cld-commands.html#wp2435483314" class="bare">https://www.cisco.com/c/en/us/td/docs/security/asa/asa-cli-reference/A-H/asa-command-ref-A-H/ca-cld-commands.html#wp2435483314</a></p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>isakmp---ifname</code> - capture isakmp packets</p>
+</li>
+<li>
+<p><code>lacp---ifname</code> - capture lacp packets (just physical interfaces are supported)</p>
+</li>
+<li>
+<p><code>tls-proxy---ifname</code> - capture tls-proxy packets</p>
+</li>
+<li>
+<p><code>inline-tag---ifname</code> - capture all SGT tagget packets</p>
+</li>
+<li>
+<p><code>raw-data---ifname</code> - same as <code>ifname</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>syntax to capture decrypted traffic for some of capture types:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>isakmp/decrypted---ifname</code> - capture isakmp packets including decrypted payload</p>
+</li>
+<li>
+<p><code>tls-proxy/decrypted---ifname</code> - capture tls-proxy packets including decrypted payload</p>
+</li>
+<li>
+<p><code>inline-tag/decrypted---ifname</code> - capture inline-tag packets including decrypted payload</p>
+</li>
+<li>
+<p><code>raw-data/decrypted---ifname</code> - capture raw-data packets including decrypted payload</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Use e. g. <code>isakmp/decrypted---outside</code> to capture encrypted and decrypted isakmp traffic on <code>outside</code> interface.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">--remote-count=&lt;count&gt;</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Count of packets to capture. Capture is stopped when count is reached.</p>
 </div>
 </div>
 </div>
@@ -303,12 +451,12 @@ fall into the filter.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>Only one interface (cisco) is supported.</p>
+<p>Only one interface (ciscodump) is supported.</p>
 </div>
 <div class="literalblock">
 <div class="title">Example output</div>
 <div class="content">
-<pre>interface {value=cisco}{display=SSH remote capture}</pre>
+<pre>interface {value=ciscodump}{display=SSH remote capture}</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -316,13 +464,13 @@ fall into the filter.</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>ciscodump --extcap-interface=cisco --extcap-dlts</pre>
+<pre>ciscodump --extcap-interface=ciscodump --extcap-dlts</pre>
 </div>
 </div>
 <div class="literalblock">
 <div class="title">Example output</div>
 <div class="content">
-<pre>dlt {number=147}{name=cisco}{display=Remote capture dependent DLT}</pre>
+<pre>dlt {number=147}{name=ciscodump}{display=Remote capture dependent DLT}</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -330,56 +478,77 @@ fall into the filter.</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>ciscodump --extcap-interface=cisco --extcap-config</pre>
+<pre>ciscodump --extcap-interface=ciscodump --extcap-config</pre>
 </div>
 </div>
 <div class="literalblock">
 <div class="title">Example output</div>
 <div class="content">
-<pre>ciscodump --extcap-interface=cisco --extcap-config
+<pre>ciscodump --extcap-interface=ciscodump --extcap-config
 arg {number=0}{call=--remote-host}{display=Remote SSH server address}
     {type=string}{tooltip=The remote SSH host. It can be both an IP address or a hostname}
-    {required=true}
-arg {number=1}{call=--remote-port}{display=Remote SSH server port}{type=unsigned}
-    {default=22}{tooltip=The remote SSH host port (1-65535)}{range=1,65535}
-arg {number=2}{call=--remote-username}{display=Remote SSH server username}{type=string}
-    {default=&lt;current user&gt;}{tooltip=The remote SSH username. If not provided, the current
-    user will be used}
-arg {number=3}{call=--remote-password}{display=Remote SSH server password}{type=string}
-    {tooltip=The SSH password, used when other methods (SSH agent or key files) are unavailable.}
-arg {number=4}{call=--sshkey}{display=Path to SSH private key}{type=fileselect}
-    {tooltip=The path on the local filesystem of the private ssh key}
-arg {number=5}{call--sshkey-passphrase}{display=SSH key passphrase}
-    {type=string}{tooltip=Passphrase to unlock the SSH private key}
-arg {number=6}{call=--remote-interface}{display=Remote interface}{type=string}
-    {required=true}{tooltip=The remote network interface used for capture}
-arg {number=7}{call=--remote-filter}{display=Remote capture filter}{type=string}
-    {default=(null)}{tooltip=The remote capture filter}
-arg {number=8}{call=--remote-count}{display=Packets to capture}{type=unsigned}{required=true}
-    {tooltip=The number of remote packets to capture.}</pre>
+    {required=true}{group=Server}
+arg {number=1}{call=--remote-port}{display=Remote SSH server port}
+    {type=unsigned}{default=22}{tooltip=The remote SSH host port (1-65535)}
+    {range=1,65535}{group=Server}
+arg {number=2}{call=--remote-username}{display=Remote SSH server username}
+    {type=string}{default=&lt;current user&gt;}{tooltip=The remote SSH username. If not provided, the current user will be used}
+    {group=Authentication}
+arg {number=3}{call=--remote-password}{display=Remote SSH server password}
+    {type=password}{tooltip=The SSH password, used when other methods (SSH agent or key files) are unavailable.}
+    {group=Authentication}
+arg {number=4}{call=--sshkey}{display=Path to SSH private key}
+    {type=fileselect}{tooltip=The path on the local filesystem of the private ssh key}
+    {group=Authentication}
+arg {number=5}{call=--proxycommand}{display=ProxyCommand}
+    {type=string}{tooltip=The command to use as proxy for the SSH connection}{group=Authentication}
+arg {number=6}{call--sshkey-passphrase}{display=SSH key passphrase}
+    {type=password}{tooltip=Passphrase to unlock the SSH private key}{group=Authentication
+arg {number=7}{call=--remote-interface}{display=Remote interface}
+    {type=string}{tooltip=The remote network interface used for capture}
+    {required=true}{group=Capture}
+arg {number=8}{call=--remote-filter}{display=Remote capture filter}
+    {type=string}{tooltip=The remote capture filter}{default=&lt;filter to exclude current host&gt;}
+    {group=Capture}
+arg {number=9}{call=--remote-count}{display=Packets to capture}
+    {type=unsigned}{tooltip=The number of remote packets to capture.}
+    {required=true}{group=Capture}
+arg {number=10}{call=--debug}{display=Run in debug mode}
+    {type=boolflag}{default=false}{tooltip=Print debug messages}
+    {required=false}{group=Debug}
+arg {number=11}{call=--debug-file}{display=Use a file for debug}
+    {type=string}{tooltip=Set a file where the debug messages are written}
+    {required=false}{group=Debug}</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>To capture:</p>
+<p>To capture on IOS/IOS-XE:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>ciscodump --extcap-interface cisco --fifo=/tmp/cisco.pcap --capture --remote-host 192.168.1.10
-    --remote-username user --remote-interface gigabit0/0
-    --remote-filter "permit ip host 192.168.1.1 any, permit ip any host 192.168.1.1"</pre>
+<pre>ciscodump --extcap-interface ciscodump --fifo=/tmp/cisco.pcap --capture --remote-host 192.168.1.10
+    --remote-username user --remote-interface gigabit0/0,gigiabit0/1
+    --remote-filter "permit ip host 192.168.1.1 any, permit ip any host 192.168.1.1"
+    --remote-count=10</pre>
 </div>
 </div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<div class="title">Note</div>
-</td>
-<td class="content">
-Packet count is mandatory, hence the capture will start after this number.
-</td>
-</tr>
-</table>
+<div class="paragraph">
+<p>To capture on IOS/IOS-XE:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>ciscodump --extcap-interface ciscodump --fifo=/tmp/cisco.pcap --capture --remote-host 192.168.1.10
+    --remote-username user --remote-interface outside,dmz
+    --remote-filter "permit host 192.168.1.1 any4, permit any4 host 192.168.1.1"
+    --remote-count=10</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>ciscodump --extcap-interface ciscodump --fifo=/tmp/cisco.pcap --capture --remote-host 192.168.1.10
+    --remote-username user --remote-interface raw-data/decrypted---outside
+    --remote-filter "permit host 192.168.1.1 any4, permit any4 host 192.168.1.1"</pre>
+</div>
 </div>
 </div>
 </div>
@@ -387,17 +556,65 @@ Packet count is mandatory, hence the capture will start after this number.
 <h2 id="_known_issues">KNOWN ISSUES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The configuration of the capture on the routers is a multi-step process. If the SSH connection is interrupted during
-it, the configuration can be in an inconsistent state. That can happen also if the capture is stopped and ciscodump
-can&#8217;t clean the configuration up. In this case it is necessary to log into the router and manually clean the
-configuration, removing both the capture point (WIRESHARK_CAPTURE_POINT), the capture buffer (WIRESHARK_CAPTURE_BUFFER)
-and the capture filter (WIRESHARK_CAPTURE_FILTER).</p>
+<p>When capture stopped by the user before it finishes on Windows platform, configuration is not cleared on the device. Next run will probably fails because parts of configuration already exists on the device.</p>
 </div>
 <div class="paragraph">
-<p>Another known issues is related to the number of captured packets (--remote-count). Due to the nature of the capture
-buffer, ciscodump waits for the capture to complete and then issues the command to show it. It means that if the user
-specifies a number of packets above the currently captured, the show command is never shown. Not only is the count of
-the maximum number of captured packets, but it is also the <em>exact</em> number of expected packets.</p>
+<p>Reading performance on IOS/IOS-XE is poor because re-reading of capture buffer over and over.</p>
+</div>
+<div class="paragraph">
+<p>The configuration of the capture on the device is a multi-step process. If the SSH connection is interrupted during
+it, the configuration can be in an inconsistent state. That can happen also if the capture is stopped and ciscodump
+can&#8217;t clean the configuration up. In this case it is necessary to log into the device and manually clean the
+configuration, removing configuration elements:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>IOS</p>
+<div class="ulist">
+<ul>
+<li>
+<p>capture points WSC_P_&lt;number&gt; (depends on count of capture interfaces)</p>
+</li>
+<li>
+<p>the capture buffer WSC_B</p>
+</li>
+<li>
+<p>the capture capture acl WSC_ACL (if filter was used)</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>IOS-XE</p>
+<div class="ulist">
+<ul>
+<li>
+<p>the capture WSC</p>
+</li>
+<li>
+<p>the capture capture acl WSC_ACL (if filter was used)</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>ASA</p>
+<div class="ulist">
+<ul>
+<li>
+<p>the capture WSC</p>
+</li>
+<li>
+<p>the capture capture acl WSC_ACL (if filter was used)</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>On IOS platforms, only IPv4 commands issued and only IPv4 packets are captured.</p>
 </div>
 </div>
 </div>

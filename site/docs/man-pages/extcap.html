@@ -50,16 +50,13 @@ called by the GUI in a row. In the following chapters we will refer to them as
 need to be executable without prefacing a script interpreter before the call.</p>
 </div>
 <div class="paragraph">
-<p>WINDOWS USER: Because of restrictions directly calling the script may not always work.
+<p>WINDOWS USERS: Because of restrictions directly calling the script may not always work.
 In such a case, a batch file may be provided, which then in turn executes the script. Please
 refer to doc/extcap_example.py for more information.</p>
 </div>
 <div class="paragraph">
-<p>When Wireshark launches an extcap, it automatically adds its installation path
-(c:\Program Files\Wireshark\) to the DLL search path so that the extcap library dependencies
-can be found (it is not designed to be launched by hand).  This is done on purpose. There should
-only be extcap programs (executable, python scripts, &#8230;&#8203;) in the extcap folder to reduce the startup
-time and not have Wireshark trying to execute other file types.</p>
+<p>When Wireshark launches an extcap, it automatically adds its installation path (normally <em>C:\Program Files\Wireshark\</em>) to the DLL search path so that the extcap library dependencies can be found (it is not designed to be launched by hand).
+This is done on purpose. There should only be extcap programs (executables, Python scripts, &#8230;&#8203;) in the extcap folder to reduce the startup time and not have Wireshark trying to execute other file types.</p>
 </div>
 </div>
 </div>
@@ -73,63 +70,27 @@ time and not have Wireshark trying to execute other file types.</p>
 <dl>
 <dt class="hdlist1">arg (options)</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>argument for CLI calling</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">number</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Reference # of argument for other values, display order</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">call</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Literal argument to call (--call=&#8230;&#8203;)</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">display</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Displayed name</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">default</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Default value, in proper form for type</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">range</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Range of valid values for UI checking (min,max) in proper form</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">type</dt>
 <dd>
@@ -212,36 +173,44 @@ flag {failure=Permission denied opening Ubertooth device}</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Example 4:
-    arg {number=0}{call=--username}{display=Username}{type=string}
-    arg {number=1}{call=--password}{display=Password}{type=password}</p>
+<p>Example 4:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>arg {number=0}{call=--username}{display=Username}{type=string}
+arg {number=1}{call=--password}{display=Password}{type=password}</pre>
+</div>
 </div>
 <div class="paragraph">
-<p>Example 5:
-    arg {number=0}{call=--start}{display=Start Time}{type=timestamp}
-    arg {number=1}{call=--end}{display=End Time}{type=timestamp}</p>
+<p>Example 5:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>arg {number=0}{call=--start}{display=Start Time}{type=timestamp}
+arg {number=1}{call=--end}{display=End Time}{type=timestamp}</pre>
+</div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_security_awareness">Security awareness</h2>
+<h2 id="_security_considerations">Security Considerations</h2>
 <div class="sectionbody">
 <div class="ulist">
 <ul>
 <li>
-<p>Users running wireshark as root, we can&#8217;t save you</p>
+<p>If you&#8217;re running Wireshark as root, we can&#8217;t save you.</p>
 </li>
 <li>
-<p>Dumpcap retains suid/setgid and group+x permissions to allow users in wireshark group only</p>
+<p>Dumpcap retains suid/setgid and group execute permissions for users in the “wireshark” group only.</p>
 </li>
 <li>
-<p>Third-party capture programs run w/ whatever privs they&#8217;re installed with</p>
+<p>Third-party capture programs run with whatever privileges they&#8217;re installed with.</p>
 </li>
 <li>
-<p>If an attacker can write to a system binary directory, we&#8217;re game over anyhow</p>
+<p>If an attacker can write to a system binary directory, it&#8217;s game over.</p>
 </li>
 <li>
-<p>Reference the folders tab in the wireshark&#8594;about information, to see from which directory extcap is being run</p>
+<p>You can find your local extcap directory in <span class="menuseq"><b class="menu">About</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Folders</b></span>.</p>
 </li>
 </ul>
 </div>
@@ -259,8 +228,8 @@ flag {failure=Permission denied opening Ubertooth device}</pre>
 <h2 id="_notes">NOTES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p><strong>Extcap</strong> is feature of <strong>Wireshark</strong>.  The latest version
-of <strong>Wireshark</strong> can be found at <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
+<p><strong>Extcap</strong> is feature of <strong>Wireshark</strong>.
+The latest version of <strong>Wireshark</strong> can be found at <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
 </div>
 <div class="paragraph">
 <p>HTML versions of the Wireshark project man pages are available at

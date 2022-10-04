@@ -93,27 +93,27 @@ for the entire packet and the details will be displayed.</p>
 supports specifying a filter expression; packets that don&#8217;t match that
 filter are discarded.  The <strong>-f</strong> option is used to specify a capture
 filter.  The syntax of a capture filter is defined by the pcap library;
-this syntax is different from the read filter syntax described below,
+this syntax is different from the display filter syntax described below,
 and the filtering mechanism is limited in its abilities.</p>
 </div>
 <div class="paragraph">
-<p>Read filters in <strong>TShark</strong>, which allow you to select which packets are
+<p>Display filters in <strong>TShark</strong>, which allow you to select which packets are
 to be decoded or written to a file, are very powerful; more fields are
 filterable in <strong>TShark</strong> than in other protocol analyzers, and the syntax
 you can use to create your filters is richer.  As <strong>TShark</strong> progresses,
-expect more and more protocol fields to be allowed in read filters.
-Read filters use the same syntax as display and color filters in
-<strong>Wireshark</strong>; a read filter is specified with the <strong>-R</strong> option.</p>
+expect more and more protocol fields to be allowed in display filters.
+Display filters use the same syntax as display and color filters in
+<strong>Wireshark</strong>; a display filter is specified with the <strong>-Y</strong> option.</p>
 </div>
 <div class="paragraph">
-<p>Read filters can be specified when capturing or when reading from a
-capture file.  Note that that capture filters are much more efficient
-than read filters, and it may be more difficult for <strong>TShark</strong> to keep up
-with a busy network if a read filter is specified for a live capture, so
-you might be more likely to lose packets if you&#8217;re using a read filter.</p>
+<p>Display filters can be specified when capturing or when reading from a
+capture file.  Note that capture filters are much more efficient
+than display filters, and it may be more difficult for <strong>TShark</strong> to keep up
+with a busy network if a display filter is specified for a live capture, so
+you might be more likely to lose packets if you&#8217;re using a display filter.</p>
 </div>
 <div class="paragraph">
-<p>A capture or read filter can either be specified with the <strong>-f</strong> or <strong>-R</strong>
+<p>A capture or display filter can either be specified with the <strong>-f</strong> or <strong>-Y</strong>
 option, respectively, in which case the entire filter expression must be
 specified as a single argument (which means that if it contains spaces,
 it must be quoted), or can be specified with command-line arguments
@@ -121,14 +121,15 @@ after the option arguments, in which case all the arguments after the
 filter arguments are treated as a filter expression.  If the filter is
 specified with command-line arguments after the option arguments, it&#8217;s a
 capture filter if a capture is being done (i.e., if no <strong>-r</strong> option was
-specified) and a read filter if a capture file is being read (i.e., if a
+specified) and a display filter if a capture file is being read (i.e., if a
 <strong>-r</strong> option was specified).</p>
 </div>
 <div class="paragraph">
 <p>If the <strong>-w</strong> option is specified when capturing packets or reading from
 a capture file, <strong>TShark</strong> does not display packets on the standard
 output.  Instead, it writes the packets to a capture file with the name
-specified by the <strong>-w</strong> option.</p>
+specified by the <strong>-w</strong> option.  Note that display filters are currently
+not supported when capturing and saving the captured packets.</p>
 </div>
 <div class="paragraph">
 <p>If you want to write the decoded form of packets to a file, run
@@ -226,7 +227,9 @@ the filesize is limited to a maximum value of 2 GiB.</p>
 </div>
 <div class="paragraph">
 <p><strong>packets</strong>:<em>value</em> switch to the next file after it contains <em>value</em>
-packets. Same as <strong>-c</strong>&lt;capture packet count&gt;.</p>
+packets.
+This does not include any packets that do not pass the display filter, so it
+may differ from <strong>-c</strong>&lt;capture packet count&gt;.</p>
 </div>
 </div>
 </div>
@@ -304,7 +307,7 @@ packets.</p>
 <em>value</em> is 1, make running file number part before start time part; this is
 the original and default behaviour (e.g. log_00001_20220714164426.pcap).  If
 <em>value</em> is greater than 1, make start time part before running number part
-(e.g. log_20210828164426_00001.pcap).  The latter makes alphabetical sortig
+(e.g. log_20210828164426_00001.pcap).  The latter makes alphabetical sorting
 order equal to creation time order, and keeps related multiple file sets in
 same directory close to each other.</p>
 </div>
@@ -350,8 +353,10 @@ the default capture buffer size is used instead.</p>
 <div class="content">
 <div class="paragraph">
 <p>Set the maximum number of packets to read when capturing live
-data. Same as <strong>-a packets:</strong>&lt;capture packet count&gt;.
-If reading a capture file, set the maximum number of packets to read.</p>
+data.
+If reading a capture file, set the maximum number of packets to read.
+This includes any packets that do not pass the display filter, so it
+may differ from <strong>-a packets:</strong>&lt;capture packet count&gt;.</p>
 </div>
 </div>
 </div>
@@ -443,10 +448,13 @@ selected. Column names may be used prefixed with "_ws.col."</p>
 <p>Example: <strong>tshark -e frame.number -e ip.addr -e udp -e _ws.col.Info</strong></p>
 </div>
 <div class="paragraph">
-<p>Giving a protocol rather than a single field will print multiple items
-of data about the protocol as a single field.  Fields are separated by
-tab characters by default.  <strong>-E</strong> controls the format of the printed
-fields.</p>
+<p>Fields are separated by tab characters by default.  <strong>-E</strong> controls the
+format of the printed fields.
+Giving a protocol rather than a single field will print the protocol summary
+(subtree label) from the packet details as a single field.
+If the protocol summary contains only the protocol name
+(e.g. "Hypertext Transfer Protocol") then the protocol filter name ("http")
+will be printed.</p>
 </div>
 </div>
 </div>
@@ -1123,7 +1131,7 @@ there are no non-loopback interfaces.  If there are no interfaces at all,
 <div class="paragraph">
 <p>Pipe names should be either the name of a FIFO (named pipe) or "-" to
 read data from the standard input.  On Windows systems, pipe names must be
-of the form "\\pipe\.*pipename*".  Data read from pipes must be in
+of the form "\\.\pipe\<strong>pipename</strong>".  Data read from pipes must be in
 standard pcapng or pcap format. Pcapng data must have the same
 endianness as the capturing host.</p>
 </div>
@@ -1628,6 +1636,18 @@ whether the <strong>-V</strong> option was specified.  This is the default.</p>
 </div>
 </div>
 </dd>
+<dt class="hdlist1">--temp-dir &lt;directory&gt;</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Specifies the directory into which temporary files (including capture files)
+are to be written. The default behaviour is to use your system&#8217;s temporary
+directory (typically <em>/tmp</em> on Linux, and <em>C:\\Temp</em> on Windows).</p>
+</div>
+</div>
+</div>
+</dd>
 <dt class="hdlist1">-u &lt;seconds type&gt;</dt>
 <dd>
 <div class="openblock">
@@ -1744,6 +1764,98 @@ after printing the summary and/or details, if either are also being displayed.</
 </div>
 </div>
 </dd>
+<dt class="hdlist1">--hexdump &lt;hexoption&gt;</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Cause <strong>TShark</strong> to print a hex and ASCII dump of the packet data
+with the ability to select which data sources to dump and how to
+format or exclude the ASCII dump text.</p>
+</div>
+<div class="paragraph">
+<p>This option can be used multiple times where the data source <strong>&lt;hexoption&gt;</strong>
+is <strong>all</strong> or <strong>frames</strong> and the ASCII dump text <strong>&lt;hexoption&gt;</strong> is <strong>ascii</strong>,
+<strong>delimit</strong>, <strong>noascii</strong>.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Example:  tshark ... --hexdump frames --hexdump delimit ...</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>all</strong></dt>
+<dd>
+<p>Enable hexdump, generate hexdump blocks for all data sources associated
+with each frame. Used to negate earlier use of <code>--hexdump frames</code>.
+The <strong>-x</strong> option displays all data sources by default.</p>
+</dd>
+<dt class="hdlist1"><strong>frames</strong></dt>
+<dd>
+<p>Enable hexdump, generate hexdump blocks only for the frame data. Use
+this option to exclude, from hexdump output, any hexdump blocks for
+secondary data sources such as 'Bitstring tvb', 'Reassembled TCP',
+'De-chunked entity body', etc.</p>
+</dd>
+<dt class="hdlist1"><strong>ascii</strong></dt>
+<dd>
+<p>Enable hexdump, with undelimited ASCII dump text. Used to negate earlier
+use of <code>--hexdump delimit</code> or <code>--hexdump noascii</code>. The <strong>-x</strong> option
+displays undelimited ASCII dump text by default.</p>
+</dd>
+<dt class="hdlist1"><strong>delimit</strong></dt>
+<dd>
+<p>Enable hexdump with the ASCII dump text delimited with '|' characters.
+This is useful to unambiguously determine the last of the hex byte text
+and start of the ASCII dump text.</p>
+</dd>
+<dt class="hdlist1"><strong>noascii</strong></dt>
+<dd>
+<p>Enable hexdump without printing any ASCII dump text.</p>
+</dd>
+<dt class="hdlist1"><strong>help</strong></dt>
+<dd>
+<p>Display --hexdump specific help then exit.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>The use of <strong>--hexdump &lt;hexoption&gt;</strong> is particularly useful to generate output
+that can be used to create a pcap or pcapng file from a capture file type such
+as Microsoft NetMon 2.x which <strong>TShark</strong> and <strong>Wireshark</strong> can read but can not
+directly do a "Save as" nor export packets from.</p>
+</div>
+<div class="paragraph">
+<p>Examples:</p>
+</div>
+<div class="paragraph">
+<p>Generate hexdump output, with only the frame data source, with delimited ASCII
+dump text, with each frame hex block preceeded by a human readable timestamp that
+is directly usable by the <strong>text2pcap</strong> utility:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>tshark ... --hexdump frames --hexdump delimit \
+    -P -t ad -o gui.column.format:"Time","%t" \
+    | text2pcap -n -t '%F %T.%f' - MYNEWPCAPNG</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Generate hexdump output, with only the frame data source, with no ASCII dump text,
+with each frame hex block preceeded by an epoch timestamp that is directly
+usable by the <strong>text2pcap</strong> utility:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>tshark ... --hexdump frames --hexdump noascii \
+    -P -t e -o gui.column.format:"Time","%t" \
+    | text2pcap -n -t %s.%f - MYNEWPCAPNG</pre>
+</div>
+</div>
+</div>
+</div>
+</dd>
 <dt class="hdlist1">-X &lt;eXtension options&gt;</dt>
 <dd>
 <div class="openblock">
@@ -1768,8 +1880,17 @@ pass the string 'bar' to the second lua script, namely 'other.lua'.</p>
 <div class="paragraph">
 <p><strong>read_format</strong>:<em>file_format</em> tells <strong>TShark</strong> to use the given file format to
 read in the file (the file given in the <strong>-r</strong> command option). Providing no
-<em>file_format</em> argument, or an invalid one, will produce a file of available
-file formats to use.</p>
+<em>file_format</em> argument, or an invalid one, will produce a list of available
+file formats to use. For example,</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>tshark -r rtcp_broken.pcapng -X read_format:"MIME Files Format" -V</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>will display the internal file structure  and allow access to the
+<code>file-pcapng</code> fields.</p>
 </div>
 </div>
 </div>
@@ -1820,7 +1941,7 @@ is one) will be checked against this filter.</p>
 <div class="content">
 <div class="paragraph">
 <p>Automatically reset internal session when reached to specified number of packets.
-for example,</p>
+For example,</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -1930,6 +2051,19 @@ total number of bytes and average bytes of each message type.</p>
 </div>
 </div>
 </dd>
+<dt class="hdlist1"><strong>-z</strong> asap,stat[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on Aggregate Service Access Protocol (ASAP).
+For each ASAP message type, displays the number, rate, and share among
+all ASAP message types of both packets and bytes, and the first and last
+time that it is seen.</p>
+</div>
+</div>
+</div>
+</dd>
 <dt class="hdlist1"><strong>-z</strong> bacapp_instanceid,tree[,<em>filter</em>]</dt>
 <dd>
 <div class="openblock">
@@ -1978,6 +2112,19 @@ object ID, and instance ID.</p>
 </div>
 </div>
 </dd>
+<dt class="hdlist1"><strong>-z</strong> calcappprotocol,stat[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on the Calculation Application Protocol of
+Reliable Server Pooling.  For each message type, displays the number,
+rate, and share among all message types of both packets and bytes,
+and the first and last time that it is seen.</p>
+</div>
+</div>
+</div>
+</dd>
 <dt class="hdlist1"><strong>-z</strong> camel,counter[,<em>filter</em>]</dt>
 <dd>
 <div class="openblock">
@@ -2013,44 +2160,58 @@ host, plugin, and type of the values.</p>
 </div>
 </div>
 </dd>
+<dt class="hdlist1"><strong>-z</strong> componentstatusprotocol,stat[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on the Calculation Status Protocol of Reliable
+Server Pooling.  For each message type, displays the number, rate
+and share among all message types of both packets and bytes, and the
+first and last time that it is seen.</p>
+</div>
+</div>
+</div>
+</dd>
 <dt class="hdlist1"><strong>-z</strong> conv,<em>type</em>[,<em>filter</em>]</dt>
 <dd>
 <div class="openblock">
 <div class="content">
 <div class="paragraph">
 <p>Create a table that lists all conversations that could be seen in the
-capture.  <em>type</em> specifies the conversation endpoint types for which we
+capture.  <em>type</em> specifies the conversation endpoint type for which we
 want to generate the statistics; currently the supported ones are:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>"bluetooth"  Bluetooth addresses
-"eth"   Ethernet addresses
-"fc"    Fibre Channel addresses
-"fddi"  FDDI addresses
-"ip"    IPv4 addresses
-"ipv6"  IPv6 addresses
-"ipx"   IPX addresses
-"jxta"  JXTA message addresses
-"mptcp" Multipath TCP connections
-"ncp"   NCP connections
-"rsvp"  RSVP connections
-"sctp"  SCTP addresses
-"sll"   Linux "cooked mode" capture addresses
-"tcp"   TCP/IP socket pairs  Both IPv4 and IPv6 are supported
-"tr"    Token Ring addresses
-"udp"   UDP/IP socket pairs  Both IPv4 and IPv6 are supported
-"usb"   USB addresses
-"wlan"  IEEE 802.11 addresses
-"wpan"  IEEE 802.15.4 addresses
-"zbee_nwk" ZigBee Network Layer addresses</pre>
+<pre>"bluetooth" Bluetooth addresses
+"dccp"      DCCP/IP socket pairs Both IPv4 and IPv6 are supported
+"eth"       Ethernet addresses
+"fc"        Fibre Channel addresses
+"fddi"      FDDI addresses
+"ip"        IPv4 addresses
+"ipv6"      IPv6 addresses
+"ipx"       IPX addresses
+"jxta"      JXTA message addresses
+"mptcp"     Multipath TCP connections
+"ncp"       NCP connections
+"rsvp"      RSVP connections
+"sctp"      SCTP/IP socket pairs Both IPv4 and IPv6 are supported
+"sll"       Linux "cooked mode" capture addresses
+"tcp"       TCP/IP socket pairs  Both IPv4 and IPv6 are supported
+"tr"        Token Ring addresses
+"udp"       UDP/IP socket pairs  Both IPv4 and IPv6 are supported
+"usb"       USB addresses
+"wlan"      IEEE 802.11 addresses
+"wpan"      IEEE 802.15.4 addresses
+"zbee_nwk"  ZigBee Network Layer addresses</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The table is presented with one line for each conversation and displays
-the number of packets/bytes in each direction as well as the total
-number of packets/bytes.  The table is sorted according to the total
-number of frames.</p>
+<p>The table is presented with one line for each conversation which displays
+the number of frames/bytes in each direction, the total number of
+frames/bytes, relative start time and duration.
+The table is sorted according to the total number of frames.</p>
 </div>
 </div>
 </div>
@@ -2124,7 +2285,7 @@ capture files. Exactly one text line for each diameter message with matched
 <strong>diameter.cmd.code</strong> will be printed.</p>
 </div>
 <div class="paragraph">
-<p>Empty diameter command code or '<strong>' can be specified to mach any *diameter.cmd.code</strong></p>
+<p>Empty diameter command code or '*' can be specified to match any <strong>diameter.cmd.code</strong></p>
 </div>
 <div class="paragraph">
 <p>Example: <strong>-z diameter,avp</strong>  extract default field set from diameter messages.</p>
@@ -2211,38 +2372,52 @@ payload) max, min and average values are also displayed.</p>
 <div class="content">
 <div class="paragraph">
 <p>Create a table that lists all endpoints that could be seen in the
-capture.  <em>type</em> specifies the endpoint types for which we
+capture.  <em>type</em> specifies the endpoint type for which we
 want to generate the statistics; currently the supported ones are:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>"bluetooth"  Bluetooth addresses
-"eth"   Ethernet addresses
-"fc"    Fibre Channel addresses
-"fddi"  FDDI addresses
-"ip"    IPv4 addresses
-"ipv6"  IPv6 addresses
-"ipx"   IPX addresses
-"jxta"  JXTA message addresses
-"mptcp" Multipath TCP connections
-"ncp"   NCP connections
-"rsvp"  RSVP connections
-"sctp"  SCTP addresses
-"sll"   Linux "cooked mode" capture addresses
-"tcp"   TCP/IP socket pairs  Both IPv4 and IPv6 are supported
-"tr"    Token Ring addresses
-"udp"   UDP/IP socket pairs  Both IPv4 and IPv6 are supported
-"usb"   USB addresses
-"wlan"  IEEE 802.11 addresses
-"wpan"  IEEE 802.15.4 addresses
-"zbee_nwk" ZigBee Network Layer addresses</pre>
+<pre>"bluetooth" Bluetooth addresses
+"dccp"      DCCP/IP socket pairs Both IPv4 and IPv6 are supported
+"eth"       Ethernet addresses
+"fc"        Fibre Channel addresses
+"fddi"      FDDI addresses
+"ip"        IPv4 addresses
+"ipv6"      IPv6 addresses
+"ipx"       IPX addresses
+"jxta"      JXTA message addresses
+"mptcp"     Multipath TCP connections
+"ncp"       NCP connections
+"rsvp"      RSVP connections
+"sctp"      SCTP/IP socket pairs Both IPv4 and IPv6 are supported
+"sll"       Linux "cooked mode" capture addresses
+"tcp"       TCP/IP socket pairs  Both IPv4 and IPv6 are supported
+"tr"        Token Ring addresses
+"udp"       UDP/IP socket pairs  Both IPv4 and IPv6 are supported
+"usb"       USB addresses
+"wlan"      IEEE 802.11 addresses
+"wpan"      IEEE 802.15.4 addresses
+"zbee_nwk"  ZigBee Network Layer addresses</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The table is presented with one line for each conversation and displays
-the number of packets/bytes in each direction as well as the total
-number of packets/bytes.  The table is sorted according to the total
-number of frames.</p>
+<p>The table is presented with one line for each endpoint which displays
+the total number of packets/bytes and the number of packets/bytes in
+each direction.
+The table is sorted according to the total number of packets.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> enrp,stat[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on Endpoint Handlespace Redundancy Protocol (ENRP).
+For each message type, displays the number, rate, and share among
+all message types of both packets and bytes, and the first and last
+time that it is seen.</p>
 </div>
 </div>
 </div>
@@ -2265,6 +2440,57 @@ match the sip protocol.</p>
 <div class="paragraph">
 <p>Example: <strong>-z "expert,note,tcp"</strong> will only collect expert items for frames that
 include the tcp protocol, with a severity of note or higher.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> f1ap,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate the distribution of F1AP packets, grouped by packet types.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> f5_tmm_dist,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate the F5 Ethernet trailer Traffic Managment Microkernel distribution.
+Displayed information is the number of packets and bytes, grouped by the TMM
+slot and number, whether packets are ingress or egress, and whether there is
+a flow ID and virtual server name, a flow ID without virtual server name, or
+no flow ID, along with total for all packets with F5 trailers.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> f5_virt_dist,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate F5 Ethernet trailer Virtual Server distribution.
+Displayed information is the number of packets and bytes, grouped by the
+virtual server name if it exists, or by whether there is a flow ID or not
+if there is no virtual server name, as well as totals for all packets with
+F5 trailers.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> fc,srt[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Collect requests/response SRT (Service Response Time) data for GTP.
+Data collected is the number of request/response pairs, mimimum SRT,
+maximum SRT, average SRT, and sum SRT for each value of the Type field
+(next protocol).  No statistics are gathered on unpaired messages.</p>
 </div>
 </div>
 </div>
@@ -2320,11 +2546,26 @@ data sent by the first node.</p>
 <div class="content">
 <pre>tcp   TCP
 udp   UDP
+dccp  DCCP
 tls   TLS or SSL
 http  HTTP streams
 http2 HTTP/2 streams
 quic  QUIC streams</pre>
 </div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+While the usage help presents sip as an option, the proper
+stream filters are not implemented so SIP calls cannot be followed
+in <strong>TShark</strong>, only in <strong>Wireshark</strong>.
+</td>
+</tr>
+</table>
 </div>
 <div class="paragraph">
 <p><em>mode</em> specifies the output mode.  It can be one of:</p>
@@ -2353,13 +2594,13 @@ stream-index,substream-index</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The first format specifies IP addresses and TCP or UDP port pairs. (TCP ports
-are used for TLS, HTTP, and HTTP2; QUIC does not support address and port
-matching because of connection migration.)</p>
+<p>The first format specifies IP addresses and TCP, UDP, or DCCP port pairs.
+(TCP ports are used for TLS, HTTP, and HTTP2; QUIC does not support address
+and port matching because of connection migration.)</p>
 </div>
 <div class="paragraph">
-<p>The second format specifies stream indices, and is used for TCP, UDP, TLS, and
-HTTP. (TLS and HTTP use TCP stream indices.)</p>
+<p>The second format specifies stream indices, and is used for TCP, UDP, DCCP,
+TLS, and HTTP. (TLS and HTTP use TCP stream indices.)</p>
 </div>
 <div class="paragraph">
 <p>The third format, specifying streams and substreams, is used for HTTP/2 and
@@ -2426,6 +2667,19 @@ Node 1: 172.16.5.10:8443
     00000020  34 a0 5b b8 21 5c 0b ea  62 d1 bf                 4.[.!\.. b..
     0000002B  00 40 00 00 00 00 00 00  01 89 50 4e 47 0d 0a 1a  .@...... ..PNG...</pre>
 </div>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> fractalgeneratorprotocol,stat[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on the Fractal Generator Protocol of Reliable
+Server Pooling.  For each message type, displays the number, rate
+and share among all message types of both packets and bytes, and the
+first and last time that it is seen.</p>
 </div>
 </div>
 </div>
@@ -2546,7 +2800,7 @@ ITU-T H.225 RAS packets exchanged by the host at IP address 1.2.3.4 .</p>
 </div>
 </div>
 </dd>
-<dt class="hdlist1"><strong>-z</strong> hart_ip,tree,[,<em>filter</em>]</dt>
+<dt class="hdlist1"><strong>-z</strong> hart_ip,tree[,<em>filter</em>]</dt>
 <dd>
 <div class="openblock">
 <div class="content">
@@ -3006,6 +3260,129 @@ types and direction (originating point code and destination point code.)</p>
 </div>
 </div>
 </dd>
+<dt class="hdlist1"><strong>-z</strong> lbmr_queue_ads_queue,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on LBM Topic Resolution Packets. Displays queue
+advertisements collated by queue name and then source addresses and port.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> lbmr_queue_ads_source,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on LBM Topic Resolution Packets. Displays queue
+advertisements collated by source address and then queue and port.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> lbmr_queue_queries_queue,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on LBM Topic Resolution Packets. Displays queue
+queries collated by queue name and then receiver addresses.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> lbmr_queue_queries_receiver,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on LBM Topic Resolution Packets. Displays queue
+queries collated by receiver address and then queue.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> lbmr_topic_ads_source,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on LBM Topic Resolution Packets. Displays topic
+advertisements collated by source address and then topic name and
+source string.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> lbmr_topic_ads_topic,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on LBM Topic Resolution Packets. Displays topic
+advertisements collated by topic name and then source address and
+source string.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> lbmr_topic_ads_transport,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on LBM Topic Resolution Packets. Displays topic
+advertisements collated by source string and then topic name.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> lbmr_topic_queries_pattern,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on LBM Topic Resolution Packets. Displays topic
+queries collated by pattern and then receiver address.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> lbmr_topic_queries_pattern_receiver,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on LBM Topic Resolution Packets. Displays topic
+queries collated by receiver address and then pattern.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> lbmr_topic_queries_receiver,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on LBM Topic Resolution Packets. Displays topic
+queries collated by receiver address and then topic name.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> lbmr_topic_queries_topic,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on LBM Topic Resolution Packets. Displays topic
+queries collated by topic name and then receiver address.</p>
+</div>
+</div>
+</div>
+</dd>
 <dt class="hdlist1"><strong>-z</strong> mac-lte,stat[,<em>filter</em>]</dt>
 <dd>
 <div class="openblock">
@@ -3106,6 +3483,19 @@ subfunction, and verb.  No statistics are gathered on unpaired messages.</p>
 Displays the total number of OSmux packets, and displays for each stream
 the number of packets, number of packets with the RTP market bit set,
 number of AMR frames, jitter analysis, and sequence number analysis.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong> pingpongprotocol,stat[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Calculate statistics on the Ping Pong Protocol of Reliable
+Server Pooling.  For each message type, displays the number, rate
+and share among all message types of both packets and bytes, and the
+first and last time that it is seen.</p>
 </div>
 </div>
 </div>
@@ -3379,6 +3769,37 @@ is relatively restricted with a hope of future expansion.</p>
 </div>
 </div>
 </dd>
+<dt class="hdlist1"><strong>-z</strong> smb,srt[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Collect call/reply SRT (Service Response Time) data for SMB.  Data collected
+is number of calls for each SMB command, MinSRT, MaxSRT and AvgSRT.</p>
+</div>
+<div class="paragraph">
+<p>Example: <strong>-z smb,srt</strong></p>
+</div>
+<div class="paragraph">
+<p>The data will be presented as separate tables for all normal SMB commands,
+all Transaction2 commands and all NT Transaction commands.
+Only those commands that are seen in the capture will have its stats
+displayed.
+Only the first command in a xAndX command chain will be used in the
+calculation.  So for common SessionSetupAndX + TreeConnectAndX chains,
+only the SessionSetupAndX call will be used in the statistics.
+This is a flaw that might be fixed in the future.</p>
+</div>
+<div class="paragraph">
+<p>This option can be used multiple times on the command line.</p>
+</div>
+<div class="paragraph">
+<p>Example: <strong>-z "smb,srt,ip.addr==1.2.3.4"</strong> will only collect stats for
+SMB packets exchanged by the host at IP address 1.2.3.4 .</p>
+</div>
+</div>
+</div>
+</dd>
 <dt class="hdlist1"><strong>-z</strong> smb2,srt[,<em>filter</em>]</dt>
 <dd>
 <div class="openblock">
@@ -3413,6 +3834,28 @@ command IDs for both requests and responses, and status for responses.</p>
 collected for each PDU type is the number of request/response pairs,
 MinSRT, MaxSRT, AvgSRT, and SumSRT.  No data is collected on unpaired
 messages.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong>  someip_messages,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Create statistic of SOME/IP messages. Messages are counted and displayed
+as Messages grouped by sender/receiver.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><strong>-z</strong>  someipsd_entries,tree[,<em>filter</em>]</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Create statistic of SOME/IP-SD entries. Entries are counted and displayed
+as Entries grouped by sender/receiver.</p>
 </div>
 </div>
 </div>
@@ -3587,6 +4030,50 @@ before the file extension.</p>
 </div>
 </div>
 </div>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_diagnostic_options">DIAGNOSTIC OPTIONS</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">--log-level &lt;level&gt;</dt>
+<dd>
+<p>Set the active log level.
+Supported levels in lowest to highest order are "noisy", "debug", "info", "message", "warning", "critical", and "error".
+Messages at each level and higher will be printed, for example "warning" prints "warning", "critical", and "error" messages and "noisy" prints all messages.
+Levels are case insensitive.</p>
+</dd>
+<dt class="hdlist1">--log-fatal &lt;level&gt;</dt>
+<dd>
+<p>Abort the program if any messages are logged at the specified level or higher.
+For example, "warning" aborts on any "warning", "critical", or "error" messages.</p>
+</dd>
+</dl>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">--log-domains &lt;list&gt;</dt>
+<dd>
+<p>Only print messages for the specified log domains, e.g. "GUI,Epan,sshdump".
+List of domains must be comma-separated.</p>
+</dd>
+<dt class="hdlist1">--log-debug &lt;list&gt;</dt>
+<dd>
+<p>Force the specified domains to log at the "debug" level.
+List of domains must be comma-separated.</p>
+</dd>
+<dt class="hdlist1">--log-noisy &lt;list&gt;</dt>
+<dd>
+<p>Force the specified domains to log at the "noisy" level.
+List of domains must be comma-separated.</p>
+</dd>
+<dt class="hdlist1">--log-file &lt;path&gt;</dt>
+<dd>
+<p>Write log messages and stderr output to the specified file.</p>
 </dd>
 </dl>
 </div>
@@ -4106,7 +4593,7 @@ by '!' this disables the <code>debug</code> level instead.</p>
 <h2 id="_notes">NOTES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the manual page for <strong>TShark</strong> 3.6.8.
+<p>This is the manual page for <strong>TShark</strong> 4.0.0.
 <strong>TShark</strong> is part of the <strong>Wireshark</strong> distribution.
 The latest version of <strong>Wireshark</strong> can be found at <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
 </div>
