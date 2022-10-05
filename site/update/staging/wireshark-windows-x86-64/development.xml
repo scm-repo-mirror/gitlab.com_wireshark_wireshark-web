@@ -1,4 +1,11 @@
 {%- import 'versions.html' as versions -%}
+{%- if versions.development_winintel64_bytes|int > 0 -%}
+{%- set update_version = versions.development -%}
+{%- set update_winintel64_date = versions.development_winintel64_date -%}
+{%- else -%}
+{%- set update_version = versions.stable -%}
+{%- set update_winintel64_date = versions.stable_winintel64_date -%}
+{%- endif -%}
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
 <channel>
@@ -7,15 +14,13 @@
     <description>The latest development build of Wireshark.</description>
     <language>en</language>
     <item>
-      {% if versions.development_winintel64_bytes|int > 0 %}
-      <title>Version {{ versions.development }}</title>
-      <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ versions.development }}.html</sparkle:releaseNotesLink>
-      <pubDate>{{ versions.development_winintel64_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
-      <enclosure url="https://1.na.dl.wireshark.org/win64/Wireshark-win64-{{ versions.development }}.exe"
-                 sparkle:version="{{ versions.development }}"
+      <title>Version {{ update_version }}</title>
+      <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ update_version }}.html</sparkle:releaseNotesLink>
+      <pubDate>{{ update_winintel64_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
+      <enclosure url="https://1.na.dl.wireshark.org/win64/Wireshark-win64-{{ update_version }}.exe"
+                 sparkle:version="{{ update_version }}"
                  type="application/octet-stream">
       </enclosure>
-      {% endif %}
     </item>
   </channel>
 </rss>

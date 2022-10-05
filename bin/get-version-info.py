@@ -237,7 +237,10 @@ def main():
 {%% set development_winintel64_bytes = '%(development_winintel64_bytes)d' %%}
 
 {%% set development_macosintel64_date = %(development_macosintel64_ts).1f %%} ## %(development_macosintel64_rfc2822date)s
+{%% set development_macosintel64_bytes = '%(development_macosintel64_bytes)d' %%}
+
 {%% set development_macosarm64_date = %(development_macosarm64_ts).1f %%} ## %(development_macosarm64_rfc2822date)s
+{%% set development_macosarm64_bytes = '%(development_macosarm64_bytes)d' %%}
 
 
 {%% set stable_log = '%(stable_log)s' %%}
