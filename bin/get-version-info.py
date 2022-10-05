@@ -110,6 +110,22 @@ def main():
         version_info['oldstable_winintel64_ts'] = mktime_tz(oldstable_winintel64_time)
 
         try:
+            req = urllib.request.Request(url_pfx + 'win32/Wireshark-win32-' + version_info['oldstable'] + '.exe')
+            req.get_method = lambda : 'HEAD'
+            resp = urllib.request.urlopen(req)
+            headers = dict(resp.info())
+            version_info['oldstable_winintel32_bytes'] = int(headers['Content-Length'])
+            version_info['oldstable_winintel32_rfc2822date'] = headers['Last-Modified']
+            oldstable_winintel32_time = parsedate_tz(headers['Last-Modified'])
+            print(('Got date ' + str(oldstable_winintel32_time) + ' for ' + version_info['oldstable']))
+            version_info['oldstable_winintel32_ts'] = mktime_tz(oldstable_winintel32_time)
+        except (TypeError, urllib.error.HTTPError):
+            print(('= No date for Win32 oldstable (' + repr(version_info['oldstable']) + ') ='))
+            version_info['oldstable_winintel32_bytes'] = 0
+            version_info['oldstable_winintel32_rfc2822date'] = 'unknown'
+            version_info['oldstable_winintel32_ts'] = 0
+
+        try:
             req = urllib.request.Request(url_pfx + 'win64/Wireshark-win64-' + version_info['development'] + '.exe')
             req.get_method = lambda : 'HEAD'
             resp = urllib.request.urlopen(req)
@@ -200,10 +216,6 @@ def main():
 {%% set stable_winintel64_kilobytes = '%(stable_winintel64_kilobytes).1f' %%}
 {%% set stable_winintel64_megabytes = '%(stable_winintel64_megabytes).1f' %%}
 
-{%% set stable_winintel32_bytes = '%(stable_winintel32_bytes)d' %%}
-{%% set stable_winintel32_kilobytes = '%(stable_winintel32_kilobytes).1f' %%}
-{%% set stable_winintel32_megabytes = '%(stable_winintel32_megabytes).1f' %%}
-
 {%% set stable_macosintel64_bytes = '%(stable_macosintel64_bytes)d' %%}
 {%% set stable_macosintel64_kilobytes = '%(stable_macosintel64_kilobytes).1f' %%}
 {%% set stable_macosintel64_megabytes = '%(stable_macosintel64_megabytes).1f' %%}
@@ -213,11 +225,13 @@ def main():
 {%% set stable_macosarm64_megabytes = '%(stable_macosarm64_megabytes).1f' %%}
 
 {%% set stable_winintel64_date = %(stable_winintel64_ts).1f %%} ## %(stable_winintel64_rfc2822date)s
-{%% set stable_winintel32_date = %(stable_winintel32_ts).1f %%} ## %(stable_winintel32_rfc2822date)s
 {%% set stable_macosintel64_date = %(stable_macosintel64_ts).1f %%} ## %(stable_macosintel64_rfc2822date)s
 {%% set stable_macosarm64_date = %(stable_macosarm64_ts).1f %%} ## %(stable_macosarm64_rfc2822date)s
 
 {%% set oldstable_winintel64_date = %(oldstable_winintel64_ts).1f %%} ## %(oldstable_winintel64_rfc2822date)s
+
+{%% set oldstable_winintel32_bytes = '%(oldstable_winintel32_bytes)d' %%}
+{%% set oldstable_winintel32_date = %(oldstable_winintel32_ts).1f %%} ## %(oldstable_winintel32_rfc2822date)s
 
 {%% set development_winintel64_date = %(development_winintel64_ts).1f %%} ## %(development_winintel64_rfc2822date)s
 {%% set development_winintel64_bytes = '%(development_winintel64_bytes)d' %%}
