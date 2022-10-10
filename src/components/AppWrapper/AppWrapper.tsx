@@ -7,9 +7,9 @@ export const DonationsEnabledContext = createContext<boolean>(true);
 const AppWrapper: FunctionComponent = ({ children }) => {
   return (
     <DonationsEnabledContext.Provider children={children} value={true}>
-        <Header />
-        {children}
-        <Footer />
+      <Header />
+      {children}
+      <Footer />
     </DonationsEnabledContext.Provider>
   );
 };

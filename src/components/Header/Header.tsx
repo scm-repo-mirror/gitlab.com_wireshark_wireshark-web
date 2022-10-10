@@ -1,16 +1,11 @@
 import { useContext, useState } from "preact/hooks";
 import { FunctionComponent } from "preact";
 import { DonationsEnabledContext } from "../AppWrapper/AppWrapper";
-import useScrollToDownloads from "../../hooks/useScrollToDownloads"
-import useStripe from "../../hooks/useStripe";
 import styles from "./Header.module.scss";
 import links from "../../utils/links";
 
 const Header: FunctionComponent = () => {
   const showDonations = useContext(DonationsEnabledContext);
-
-  const { handleDownloadClick } = useScrollToDownloads();
-  const { handleDonateClick } = useStripe();
 
   const [responsiveMenuOpen, setResponsiveMenuOpen] = useState<boolean>(false);
   const [responsiveSubMenuOpen, setResponsiveSubMenuOpen] =
@@ -44,12 +39,20 @@ const Header: FunctionComponent = () => {
   const renderSubMenu = (subLinks) => {
     return subLinks.map((link, idx) => {
       return (
-        <a key={idx} href={link.url} target="blank" rel="noopenner noreferrer">
+        <a key={idx} href={link.url} rel="noopenner noreferrer">
           <li>
-            {link.name === "Get Involved" && <img src="icons/phosphor/users-three.svg" />}
-            {link.name === "Browse the Code" && <img src="icons/phosphor/code.svg" />}
-            {link.name === "Developer's Guide" && <img src="icons/phosphor/book-open.svg" />}
-            {link.name === "Latest Builds" && <img src="icons/phosphor/download.svg" />}
+            {link.name === "Get Involved" && (
+              <img src="icons/phosphor/users-three.svg" />
+            )}
+            {link.name === "Browse the Code" && (
+              <img src="icons/phosphor/code.svg" />
+            )}
+            {link.name === "Developer's Guide" && (
+              <img src="icons/phosphor/book-open.svg" />
+            )}
+            {link.name === "Latest Builds" && (
+              <img src="icons/phosphor/download.svg" />
+            )}
             {link.name}
           </li>
         </a>
@@ -59,6 +62,7 @@ const Header: FunctionComponent = () => {
 
   return (
     <nav className={styles.mainNav}>
+      <div className={styles.callToAction}>Sign up for our mailing list</div>
       <header className={styles.header}>
         <div className={styles.headerWrapper}>
           <a href="/">
@@ -70,15 +74,14 @@ const Header: FunctionComponent = () => {
             />
           </a>
           <ul>
-            <li onClick={handleDownloadClick}>
-              <a>{links.download.name}</a>
+            <li>
+              <a href={links.download.url}>{links.download.name}</a>
             </li>
             <li>
               <a href={links.sharkFest.url}>{links.sharkFest.name}</a>
             </li>
             <li>
               <a
-                href="/"
                 onClick={onHoverAndClickMain}
                 onMouseEnter={onHoverAndClickMain}
               >
@@ -88,7 +91,6 @@ const Header: FunctionComponent = () => {
             </li>
             <li>
               <a
-                href="/"
                 onClick={onHoverAndClickMain}
                 onMouseEnter={onHoverAndClickMain}
               >
@@ -98,7 +100,6 @@ const Header: FunctionComponent = () => {
             </li>
             <li>
               <a
-                href="/"
                 onClick={onHoverAndClickMain}
                 onMouseEnter={onHoverAndClickMain}
               >
@@ -108,9 +109,11 @@ const Header: FunctionComponent = () => {
             </li>
           </ul>
           {showDonations ? (
-            <button onClick={handleDonateClick} type="button" className={styles.donateButton}>
-              Donate
-            </button>
+            <a href="/donate">
+              <button type="button" className={styles.donateButton}>
+                Donate
+              </button>
+            </a>
           ) : null}
           <img
             onClick={handleHamburgerClick}

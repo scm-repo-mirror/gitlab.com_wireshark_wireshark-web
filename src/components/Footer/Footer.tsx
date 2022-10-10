@@ -6,11 +6,11 @@ import links from "../../utils/links";
 const Footer = () => {
   const showDonations = useContext(DonationsEnabledContext);
 
-  const renderGetHelpSection = links.getHelp.subLinks.map(section => (
+  const renderGetHelpSection = links.getHelp.subLinks.map((section) => (
     <li>
       <a href={section.url}>{section.name}</a>
     </li>
-  ))
+  ));
 
   return (
     <section id={styles.footer}>
@@ -31,10 +31,7 @@ const Footer = () => {
           Twitter
         </a>
         <span>•</span>
-        <a
-          href="https://www.youtube.com/c/SharkFestWiresharkDeveloperandUserConference"
-          target="_blank"
-        >
+        <a href={links.sharkFestYouTube} target="_blank">
           {" "}
           YouTube
         </a>
@@ -43,7 +40,7 @@ const Footer = () => {
         <ul>
           <li>Get Wireshark</li>
           <li>
-            <a href={links.download}>Download</a>
+            <a href={links.download.url}>{links.download.name}</a>
           </li>
           <li>
             <a href="#">Mailing Lists</a>
@@ -90,11 +87,16 @@ const Footer = () => {
         <ul>
           <li>Learn</li>
           <li>
-            <a href="https://sharkfest.wireshark.org">SharkFest</a>
+            <a href={links.getAcquainted.subLinks[0].url}>
+              {links.getAcquainted.subLinks[0].name}
+            </a>
           </li>
           <li>
-            <a href="https://www.youtube.com/c/SharkFestWiresharkDeveloperandUserConference">
-              SharkFest YouTube
+            <a href={links.sharkFest.url}>{links.sharkFest.name}</a>
+          </li>
+          <li>
+            <a href={links.sharkFestYouTube.url}>
+              {links.sharkFestYouTube.name}
             </a>
           </li>
           <li>

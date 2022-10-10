@@ -43,7 +43,12 @@
 
         @media screen and (max-width: b.$tablet) {
             padding: 0px;
-            padding-top: 5rem;
+            padding-top: 2rem;
+        }
+
+        @media screen and (max-width: b.$mobile) {
+            padding: 0px;
+            padding-top: 0;
         }
 
         h1 {
@@ -60,7 +65,7 @@
             }
 
             @media screen and (max-width: b.$mobile) {
-                font-size: 2.5rem;
+                font-size: 2rem;
             }
         }
 
@@ -165,6 +170,17 @@
     .donationWrapper {
         background: #ededf0;
         padding: 3rem;
-        p {font-size: 1.3rem;}
+
+        @media screen and (max-width: b.$smaller) {
+            padding: 2rem;
+        }
+
+        p {
+            font-size: 1.3rem;
+
+            @media screen and (max-width: b.$smaller) {
+                font-size: 1rem;
+            }
+        }
     }
 }

@@ -6,7 +6,10 @@ const DownloadSection: preact.FunctionComponent = () => {
     <section id={styles.download}>
       <h1>Download Wireshark</h1>
       <DownloadAccordion />
-      <p>More downloads and documentation can be found on the <a href="/downloads">downloads page</a>.</p>
+      <p>
+        More downloads and documentation can be found on the{" "}
+        <a href="/download">downloads page</a>.
+      </p>
     </section>
   );
 };

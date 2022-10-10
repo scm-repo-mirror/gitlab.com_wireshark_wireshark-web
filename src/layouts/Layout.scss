@@ -54,6 +54,10 @@ ul {
     list-style-type: none;
 }
 
+button {
+    border-radius: 10px;
+}
+
 button:hover {
     cursor: pointer;
 }
@@ -67,7 +71,6 @@ button:hover {
     border: none;
     background: colors.$color-primary;
     color: white;
-    border-radius: 10px;
     padding: 1.5rem;
     font-size: 1.4rem;
     max-width: 200px;
@@ -86,4 +89,8 @@ button:hover {
     max-width: 800px;
     margin: 0 auto;
     margin-top: 2rem;
+
+    @media screen and (max-width: b.$tablet) {
+        padding: 2rem;
+    }
 }

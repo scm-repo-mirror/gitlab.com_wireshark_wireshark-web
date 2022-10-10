@@ -3,6 +3,8 @@
 
 .header {
     padding: 2rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
     text-align: right;
     width: 100%;
     font-family: "Lato";
@@ -10,11 +12,10 @@
 
     .donateButton {
         border: 0px;
-        border-radius: 10%;
-        padding: 10px 12px;
+        padding: 1rem;
         background: colors.$color-primary;
         color: white;
-        font-size: 1.3rem;
+        font-size: 1rem;
         margin-left: 1rem;
 
         @media screen and (max-width: b.$tablet) {
@@ -26,16 +27,13 @@
         background-color: rgb(10, 70, 228);
         transition: background-color 0.25s ease 0s;
     }
-
-    .headerWrapper > a {
-        flex: 2 1 0%;
-    }
     
     .headerWrapper {
         display: flex;
-        align-items: stretch;
+        align-items: center;
         margin: 0 auto;
         box-sizing: content-box;
+        justify-content: space-between;
 
         .headerHamburger {
             display: none;
@@ -173,6 +171,14 @@
     li {
         display: flex;
         padding: 1rem;
-        font-size: 1.12rem;
+        font-size: 1rem;
     }   
+
+    .callToAction {
+        background-color: colors.$color-primary;
+        color: white;
+        padding: .7rem;
+        text-align: center;
+        font-weight: 700;
+    }
 }

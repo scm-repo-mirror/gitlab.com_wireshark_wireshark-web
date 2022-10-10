@@ -1,18 +1,22 @@
 const links = {
   download: {
       name: "Download",
-      url: "#"
+      url: "/download"
   },
   sharkFest: {
       name: "SharkFest",
       url: "https://sharkfest.wireshark.org"
+  },
+  sharkFestYouTube: {
+    name: "SharkFest YouTube",
+    url: "https://www.youtube.com/c/SharkFestWiresharkDeveloperandUserConference"
   },
   getAcquainted: {
       name: "Get Acquainted",
       subLinks: [
           {
               name: "About",
-              url: "#"
+              url: "/about"
           },
           {
               name: "Download",
@@ -24,7 +28,7 @@ const links = {
           },
           {
               name: "Code of Conduct",
-              url: "#"
+              url: "/code-of-conduct"
           }
       ]
   },
@@ -88,5 +92,49 @@ export default links
 
 export const stripeRedirects = {
     localSuccess: "http://localhost:3000/thankyou",
-    localCancel: "http://localhost:3000",
+    localCancel: "http://localhost:3000/donate",
+}
+
+export const paymentLinks = {
+    amounts: [
+        {
+            cost: "$10",
+            priceIdMonthly: import.meta.env.PUBLIC_TEN_DOLLAR_PRICE_ID_MONTHLY,
+            priceIdOneTime: import.meta.env.PUBLIC_TEN_DOLLAR_PRICE_ID,
+        },
+        {
+            cost: "$20",
+            priceIdMonthly: import.meta.env.PUBLIC_TWENTY_DOLLAR_PRICE_ID_MONTHLY,
+            priceIdOneTime: import.meta.env.PUBLIC_TWENTY_DOLLAR_PRICE_ID,
+        },
+        {
+            cost: "$50",
+            priceIdMonthly: import.meta.env.PUBLIC_FIFTY_DOLLAR_PRICE_ID_MONTHLY,
+            priceIdOneTime: import.meta.env.PUBLIC_FIFTY_DOLLAR_PRICE_ID,
+        },
+        {
+            cost: "$100",
+            priceIdMonthly: import.meta.env.PUBLIC_HUNDRED_DOLLAR_PRICE_ID_MONTHLY,
+            priceIdOneTime: import.meta.env.PUBLIC_HUNDRED_DOLLAR_PRICE_ID,
+        },
+        {
+            cost: "$250",
+            priceIdMonthly: import.meta.env.PUBLIC_TWO_FIFTY_DOLLAR_PRICE_ID_MONTHLY,
+            priceIdOneTime: import.meta.env.PUBLIC_TWO_FIFTY_DOLLAR_PRICE_ID,
+        },
+        {
+            cost: "$500",
+            priceIdMonthly: import.meta.env.PUBLIC_FIVE_HUNDRED_DOLLAR_PRICE_ID_MONTHLY,
+            priceIdOneTime: import.meta.env.PUBLIC_FIVE_HUNDRED_DOLLAR_PRICE_ID,
+        },
+        {
+            cost: "$1000",
+            priceIdMonthly: import.meta.env.PUBLIC_THOUSAND_DOLLAR_PRICE_ID_MONTHLY,
+            priceIdOneTime: import.meta.env.PUBLIC_THOUSAND_DOLLAR_PRICE_ID,
+        },
+    ],
+    custom: {
+        name: "Custom",
+        url: "https://donate.stripe.com/dR6dSJ71E53x8IUcMM"
+    }
 }

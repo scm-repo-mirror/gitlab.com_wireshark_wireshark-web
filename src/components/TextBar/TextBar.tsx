@@ -1,5 +1,5 @@
 import styleVariables from "../../styles/colors.module.scss";
-import styles from "./TextBar.module.scss"
+import styles from "./TextBar.module.scss";
 
 interface TextBarProps {
   backgroundColor?: string;

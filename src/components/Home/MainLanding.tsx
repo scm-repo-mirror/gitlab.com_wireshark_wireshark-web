@@ -1,14 +1,14 @@
-import { FunctionComponent } from 'preact';
-import useScrollToDownloads from "../../hooks/useScrollToDownloads"
+import { FunctionComponent } from "preact";
+import useScrollToDownloads from "../../hooks/useScrollToDownloads";
 import styles from "./Homepage.module.scss";
 
 const MainLanding: FunctionComponent = () => {
-  const { handleDownloadClick } = useScrollToDownloads()
+  const { handleDownloadClick } = useScrollToDownloads();
 
   return (
     <section id={styles.mainLanding}>
       <div className={styles.mainWrapper}>
-        <div className={styles.leftSide} >
+        <div className={styles.leftSide}>
           <a onClick={handleDownloadClick}>
             <img
               src="/icons/wireshark-fin.png"
@@ -30,7 +30,9 @@ const MainLanding: FunctionComponent = () => {
             Get started with Wireshark today and see why it is the standard
             across many commercial and non-profit enterprises.
           </h3>
-          <button onClick={handleDownloadClick} className="primary-button">Get started</button>
+          <button onClick={handleDownloadClick} className="primary-button">
+            Get started
+          </button>
         </div>
         <div className={styles.rightSide}>
           <img src="/img/wireshark.png" alt="Wireshark home screen" />

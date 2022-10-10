@@ -49,7 +49,7 @@ const Download: preact.FunctionComponent = () => {
           You can download source code packages and Windows installers which are
           automatically created each time code is checked into the{" "}
           <a target="_blank" href="https://gitlab.com/wireshark/wireshark/">
-             source code repository
+            source code repository
           </a>
           . These packages are available in the{" "}
           <a href="/download/automated/">automated build section</a> of our
@@ -141,8 +141,8 @@ const Download: preact.FunctionComponent = () => {
         <p>
           You can stay informed about new Wireshark releases by subscribing to
           the <a href="/lists">wireshark-announce mailing list</a>. We also
-          provide a <a href="xml/wireshark-pad.xml">PAD file</a> to make automated
-          checking easier.
+          provide a <a href="xml/wireshark-pad.xml">PAD file</a> to make
+          automated checking easier.
         </p>
 
         <h3>Verify Downloads</h3>
@@ -165,8 +165,8 @@ const Download: preact.FunctionComponent = () => {
         <h3>Stay Legal</h3>
         <p>
           Wireshark is subject to
-          <a href="/export"> U.S. export regulations</a>. Take heed. Consult
-          a lawyer if you have any questions.
+          <a href="/export"> U.S. export regulations</a>. Take heed. Consult a
+          lawyer if you have any questions.
         </p>
       </div>
       <div>
@@ -175,8 +175,10 @@ const Download: preact.FunctionComponent = () => {
           Wireshark packages are available for most platforms, including the
           ones listed below.
         </p>
-        <p><strong>Standard package</strong>: Wireshark is available via the
-            default packaging system on that platform.</p>
+        <p>
+          <strong>Standard package</strong>: Wireshark is available via the
+          default packaging system on that platform.
+        </p>
         <table>
           <tbody>
             <tr>
