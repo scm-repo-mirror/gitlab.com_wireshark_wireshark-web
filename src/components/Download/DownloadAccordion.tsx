@@ -119,18 +119,22 @@ const DownloadAccordion: preact.FunctionComponent = () => {
       <Accordion
         title="Stable Release"
         content={accordionContent.stableRelease}
+        variant="bordered"
       />
       <Accordion
         title="Old Stable Release"
         content={accordionContent.oldStableRelease}
+        variant="bordered"
       />
       <Accordion
         title="Development Release"
         content={accordionContent.developmentRelease}
+        variant="bordered"
       />
       <Accordion
         title="Documentation"
         content={accordionContent.documentation}
+        variant="bordered"
       />
     </div>
   );

@@ -1,6 +1,7 @@
 import { useContext, useState } from "preact/hooks";
 import { FunctionComponent } from "preact";
 import { DonationsEnabledContext } from "../AppWrapper/AppWrapper";
+import Accordion from "../Accordion/Accordion";
 import styles from "./Header.module.scss";
 import links from "../../utils/links";
 
@@ -11,7 +12,7 @@ const Header: FunctionComponent = () => {
   const [responsiveSubMenuOpen, setResponsiveSubMenuOpen] =
     useState<boolean>(false);
   const [hoverMenuOpen, setHoverMenuOpen] = useState<boolean>(false);
-  const [hoveredElementText, setHoveredElementText] = useState("");
+  const [hoveredElementText, setHoveredElementText] = useState<string>("");
 
   const handleHamburgerClick = (): void => {
     setResponsiveMenuOpen(true);
@@ -19,6 +20,7 @@ const Header: FunctionComponent = () => {
 
   const handleCloseResponsiveMenu = (): void => {
     setResponsiveMenuOpen(false);
+    setResponsiveSubMenuOpen(false);
   };
 
   const onHoverAndClickMain = (e): void => {
@@ -107,6 +109,9 @@ const Header: FunctionComponent = () => {
                 <img src="icons/angle-arrow-down.svg" alt="Angle arrow down" />
               </a>
             </li>
+            <li>
+              <a href={links.shop.url}>{links.shop.name}</a>
+            </li>
           </ul>
           {showDonations ? (
             <a href="/donate">
@@ -125,7 +130,7 @@ const Header: FunctionComponent = () => {
         {responsiveMenuOpen ? (
           <div className={styles.responsiveHeader}>
             <span onClick={handleCloseResponsiveMenu}>X</span>
-            <ul>
+            <ul className={styles.responsiveList}>
               <li>
                 <a href={links.download.url}>{links.download.name}</a>
               </li>
@@ -134,31 +139,27 @@ const Header: FunctionComponent = () => {
               </li>
               <li>
                 <a>
-                  {links.getAcquainted.name}
-                  <img
-                    src="icons/angle-down-white.png"
-                    alt="Angle arrow down"
-                  />
+                  <Accordion title={links.getAcquainted.name} headerContent={links.getAcquainted} variant="simple" />
                 </a>
               </li>
               <li>
                 <a>
-                  {links.getHelp.name}
-                  <img
-                    src="icons/angle-down-white.png"
-                    alt="Angle arrow down"
-                  />
+                  <Accordion title={links.getHelp.name} headerContent={links.getHelp} variant="simple" />
                 </a>
               </li>
               <li>
                 <a>
-                  {links.develop.name}
-                  <img
-                    src="icons/angle-down-white.png"
-                    alt="Angle arrow down"
-                  />
+                  <Accordion title={links.develop.name} headerContent={links.develop} variant="simple" />
                 </a>
               </li>
+              <li>
+                <a href={links.shop.url}>{links.shop.name}</a>
+              </li>
+              {showDonations ? (
+                <li>
+                  <a href="/donate">Donate</a>
+                </li>
+              ) : null}
             </ul>
           </div>
         ) : null}

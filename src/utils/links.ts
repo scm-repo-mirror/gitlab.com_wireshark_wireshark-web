@@ -11,6 +11,10 @@ const links = {
     name: "SharkFest YouTube",
     url: "https://www.youtube.com/c/SharkFestWiresharkDeveloperandUserConference"
   },
+  shop: {
+    name: "Shop",
+    url: "/shop"
+  },
   getAcquainted: {
       name: "Get Acquainted",
       subLinks: [

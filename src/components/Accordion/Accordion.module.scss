@@ -14,11 +14,11 @@
     background-color: colors.$color-off-white;
 }
 
-.accordionItem:last-child {
+.accordionItemBordered:last-child {
     border-bottom: 1px solid colors.$color-off-white;
 }
 
-.accordionItem {
+.accordionItemBordered {
     border-top: 1px solid colors.$color-off-white;
 
     ul {
@@ -28,5 +28,16 @@
 
     li {
         padding: 3px;
+    }
+}
+
+.accordionItemBordered, .accordionItem {
+    div {
+        div {
+            .caretIcon {
+                font-size: .8rem;
+                position: inherit;
+            }
+        }
     }
 }
