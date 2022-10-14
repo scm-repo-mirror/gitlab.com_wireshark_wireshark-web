@@ -1,0 +1,17 @@
+import styles from "./Homepage.module.scss";
+import DownloadAccordion from "../Download/DownloadAccordion";
+
+const DownloadSection: preact.FunctionComponent = () => {
+  return (
+    <section id={styles.download}>
+      <h1>Download Wireshark</h1>
+      <DownloadAccordion />
+      <p>
+        More downloads and documentation can be found on the{" "}
+        <a href="/download">downloads page</a>.
+      </p>
+    </section>
+  );
+};
+
+export default DownloadSection;

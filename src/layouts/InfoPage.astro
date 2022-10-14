@@ -1,0 +1,12 @@
+---
+import Layout from './Layout.astro';
+import { LayoutProps } from './Layout.astro';
+
+const { title } = Astro.props as LayoutProps;
+---
+
+<Layout title={title || "Wireshark • Go Deep"}>
+    <div class="main-container">
+        <slot />
+    </div>
+</Layout>

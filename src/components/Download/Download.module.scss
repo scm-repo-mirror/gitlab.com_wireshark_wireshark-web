@@ -1,0 +1,53 @@
+@use "../../styles/breakpoints" as b;
+@use "../../styles/spacings" as s;
+@use "../../styles/colors.module.scss";
+
+.downloadAccordion {
+    margin: 0 auto;
+    max-width: 800px;
+    padding-bottom: s.$spacing2rem;
+    padding-top: s.$spacing2rem;
+
+    @media screen and (max-width: b.$tablet) {
+        max-width: 500px;
+    }
+
+    a {
+        display: flex;
+        justify-content: start;
+        align-items: center;
+    }
+
+    img {
+        max-width: 30px;
+        margin-right: 5px;
+    }
+}
+
+#downloadPage {
+    p {
+        margin-bottom: 0;
+    }
+
+    hr {
+        position: absolute;
+    }
+
+    table {
+        text-align: left;
+        margin-top: 1rem;
+
+        tr {
+            padding-top: .5rem;
+            padding-bottom: .5rem;
+        }
+
+        th, td {
+            padding: .5rem;
+        }
+
+        tr:nth-child(even) {
+            background-color: #82b9ff2e;
+        }
+    }
+}

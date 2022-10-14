@@ -1,0 +1,54 @@
+@use "../../styles/colors.module.scss";
+@use "../../styles/breakpoints" as b;
+@use "../../styles/spacings.scss" as s;
+
+#donatePage {
+    display: flex;
+    flex-direction: row;
+
+    @media screen and (max-width: b.$tablet) {
+        flex-direction: column;
+    }
+
+    > div {
+        max-width: 400px;
+        padding-left: 1rem;
+        padding-right: 1rem;
+
+        @media screen and (max-width: b.$tablet) {
+            max-width: 100%;
+        }
+
+        button {
+            padding: 1rem;
+            margin: .2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border: 4px solid colors.$color-secondary;
+            min-width: 47%;
+
+            img {
+                max-width: 25px;
+                margin-right: .2rem;
+            }
+        }
+
+        .monthlySection {
+            .active {
+                background-color: colors.$color-primary;
+                color: white;
+                display: flex;
+                align-items: center;
+            }
+            
+            button {
+                min-width: 206px;
+            }
+
+            .monthlyButtonContainer {
+                display: flex;
+            }
+        }
+
+    }
+}
