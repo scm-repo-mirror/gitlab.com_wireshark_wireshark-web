@@ -2,7 +2,7 @@
 @use "../../styles/breakpoints" as b;
 @use "../../styles/spacings.scss" as s;
 
-#mainLanding, #educationalContent, #donationSection {
+#mainLanding, #educationalContent, #donationSectionHome {
     padding: s.$spacing4rem;
 }
 
@@ -166,7 +166,7 @@
     }
 }
 
-#donationSection {
+#donationSectionHome {
     .donationWrapper {
         background: #ededf0;
         padding: 3rem;
@@ -181,6 +181,30 @@
             @media screen and (max-width: b.$smaller) {
                 font-size: 1rem;
             }
+        }
+    }
+}
+
+#donationSection {
+    .donationWrapper {
+        background: #ededf0;
+        padding: 1.5rem;
+
+        @media screen and (max-width: b.$smaller) {
+            padding: 1rem;
+        }
+
+        p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+
+            @media screen and (max-width: b.$smaller) {
+                font-size: .7rem;
+            }
+        }
+
+        h2 {
+            margin-top: 0;
         }
     }
 }

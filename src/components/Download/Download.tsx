@@ -1,4 +1,5 @@
 import DownloadAccordion from "./DownloadAccordion";
+import DonationSection from "../Home/DonationSection";
 import styles from "./Download.module.scss";
 import TextBar from "../TextBar/TextBar";
 
@@ -14,6 +15,7 @@ const Download: preact.FunctionComponent = () => {
         </p>
         <DownloadAccordion />
       </div>
+      <DonationSection />
       <div>
         <TextBar text="Not What You're Looking For?" />
         <h3>Older Releases</h3>

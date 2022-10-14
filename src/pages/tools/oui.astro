@@ -3,7 +3,7 @@
 import InfoPage from "../../layouts/InfoPage.astro"
 ---
 
-<InfoPage>
+<InfoPage title="Wireshark • OUI Lookup Tool">
   <h3>OUI Lookup Tool</h3>
 
   <p>
@@ -41,10 +41,11 @@ import InfoPage from "../../layouts/InfoPage.astro"
 <h4>Results</h4>
 <p id="matches" style="white-space: pre-line"><i>No matches</i></p>
 
-<script>
+<script is:inline>
+
 (function () {
     'use strict';
-    let manuf_file = { get_asset('/json/manuf.json': JSON) };
+    let manuf_file = {{ get_asset('../../json/manuf.json') | tojson}};
     let manuf_entries;
 
     const parse_mac_address = function (val) {

@@ -15,7 +15,7 @@ const Homepage: preact.FunctionComponent = () => {
       <MainLanding />
       <EducationalContent />
       <SponsorSection />
-      {showDonations ? <DonationSection /> : null}
+      {showDonations ? <DonationSection fromHomepage={true} /> : null}
       <AboutSection />
       <DownloadSection />
     </>
