@@ -88,7 +88,7 @@ const Header: FunctionComponent = () => {
                 onMouseEnter={onHoverAndClickMain}
               >
                 {links.getAcquainted.name}
-                <img src="icons/angle-arrow-down.svg" alt="Angle arrow down" />
+                <img src="/icons/angle-arrow-down.svg" alt="Angle arrow down" />
               </a>
             </li>
             <li>
@@ -97,7 +97,7 @@ const Header: FunctionComponent = () => {
                 onMouseEnter={onHoverAndClickMain}
               >
                 {links.getHelp.name}
-                <img src="icons/angle-arrow-down.svg" alt="Angle arrow down" />
+                <img src="/icons/angle-arrow-down.svg" alt="Angle arrow down" />
               </a>
             </li>
             <li>
@@ -106,7 +106,7 @@ const Header: FunctionComponent = () => {
                 onMouseEnter={onHoverAndClickMain}
               >
                 {links.develop.name}
-                <img src="icons/angle-arrow-down.svg" alt="Angle arrow down" />
+                <img src="/icons/angle-arrow-down.svg" alt="Angle arrow down" />
               </a>
             </li>
             <li>
@@ -139,17 +139,29 @@ const Header: FunctionComponent = () => {
               </li>
               <li>
                 <a>
-                  <Accordion title={links.getAcquainted.name} headerContent={links.getAcquainted} variant="simple" />
+                  <Accordion
+                    title={links.getAcquainted.name}
+                    headerContent={links.getAcquainted}
+                    variant="simple"
+                  />
                 </a>
               </li>
               <li>
                 <a>
-                  <Accordion title={links.getHelp.name} headerContent={links.getHelp} variant="simple" />
+                  <Accordion
+                    title={links.getHelp.name}
+                    headerContent={links.getHelp}
+                    variant="simple"
+                  />
                 </a>
               </li>
               <li>
                 <a>
-                  <Accordion title={links.develop.name} headerContent={links.develop} variant="simple" />
+                  <Accordion
+                    title={links.develop.name}
+                    headerContent={links.develop}
+                    variant="simple"
+                  />
                 </a>
               </li>
               <li>

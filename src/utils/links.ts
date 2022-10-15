@@ -45,7 +45,7 @@ const links = {
           },
           {
               name: "FAQs",
-              url: "#"
+              url: "/faq"
           },
           {
               name: "Documentation",
@@ -57,7 +57,7 @@ const links = {
           },
           {
               name: "Online Tools",
-              url: "#"
+              url: "/tools"
           },
           {
               name: "Issue Tracker",
