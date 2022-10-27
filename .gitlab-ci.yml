@@ -12,7 +12,15 @@ Deploy to staging:
 
 Test Mynt+Astro staging:
   stage: build
-  image: python:2.7
+  image: node:16-bullseye7
+  rules:
+    #- if: '$CI_PIPELINE_SOURCE == "push"'
+    #  changes:
+    #  - "site/docs/dfref/**"
+    #  - "site/_templates/dfref_page.html"
+    #  when: always
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      when: manual
   variables:
     DEBIAN_FRONTEND: "noninteractive"
     DEBCONF_NONINTERACTIVE_SEEN: "true"
