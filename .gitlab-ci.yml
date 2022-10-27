@@ -26,7 +26,7 @@ Test Mynt+Astro staging:
     DEBCONF_NONINTERACTIVE_SEEN: "true"
   script:
     - apt-get update
-    - apt-get install python2 python2-dev
+    - apt-get install --yes --no-install-recommends python2 python2-dev
     - curl -JLO https://bootstrap.pypa.io/pip/2.7/get-pip.py
     - python2 get-pip.py
     - python2 -m pip install mynt
