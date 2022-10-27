@@ -24,13 +24,16 @@ Test Mynt+Astro staging:
   variables:
     DEBIAN_FRONTEND: "noninteractive"
     DEBCONF_NONINTERACTIVE_SEEN: "true"
+  before_script:
+    - set GIT_STRATEGY=
   script:
     - apt-get update
     - apt-get install --yes --no-install-recommends python2 python2-dev
     - curl -JLO https://bootstrap.pypa.io/pip/2.7/get-pip.py
     - python2 get-pip.py
     - python2 -m pip install mynt
-    - mkdir public
+    - pwd
+    - ls
     - /usr/local/bin/mynt gen -f site public
     # - curl --silent --show-error --fail-with-body --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-staging
   artifacts:
