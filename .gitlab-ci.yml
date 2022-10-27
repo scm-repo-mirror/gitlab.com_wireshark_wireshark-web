@@ -1,12 +1,11 @@
-variables:
-  GIT_STRATEGY: "none"
-
 stages:
   - build
 
 Deploy to staging:
   stage: build
   image: curlimages/curl
+  variables:
+    GIT_STRATEGY: "none"
   script:
     - curl --silent --show-error --fail-with-body --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-staging
 
@@ -24,8 +23,6 @@ Test Mynt+Astro staging:
   variables:
     DEBIAN_FRONTEND: "noninteractive"
     DEBCONF_NONINTERACTIVE_SEEN: "true"
-  before_script:
-    - set GIT_STRATEGY=
   script:
     - apt-get update
     - apt-get install --yes --no-install-recommends python2 python2-dev
@@ -43,6 +40,8 @@ Test Mynt+Astro staging:
 Deploy display filter reference to staging:
   stage: build
   image: curlimages/curl
+  variables:
+    GIT_STRATEGY: "none"
   rules:
     #- if: '$CI_PIPELINE_SOURCE == "push"'
     #  changes:
@@ -57,6 +56,8 @@ Deploy display filter reference to staging:
 Deploy to production:
   stage: build
   image: curlimages/curl
+  variables:
+    GIT_STRATEGY: "none"
   when: manual
   script:
     - curl --silent --show-error --fail-with-body --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-production
@@ -64,6 +65,8 @@ Deploy to production:
 Purge CloudFlare Cache:
   stage: build
   image: curlimages/curl
+  variables:
+    GIT_STRATEGY: "none"
   when: manual
   script: >-
     curl --silent --show-error --fail-with-body --request GET "https://api.cloudflare.com/client/v4/user/tokens/verify" --header "Authorization: Bearer $CLOUDFLARE_PURGE_TOKEN" --header "Content-Type: application/json"
