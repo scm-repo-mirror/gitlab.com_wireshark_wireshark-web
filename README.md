@@ -6,7 +6,7 @@ This repository contains the following:
 
 - bin: Support scripts
 
-- site: Current site assets built using Myng
+- site: Current site assets built using Mynt
 
 - .gitlab-ci.yml: GitLab CI
 
