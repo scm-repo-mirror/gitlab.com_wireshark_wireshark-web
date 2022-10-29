@@ -82,9 +82,6 @@ const Header: FunctionComponent = () => {
           </a>
           <ul>
             <li>
-              <a href={links.download.url}>{links.download.name}</a>
-            </li>
-            <li>
               <a href={links.sharkFest.url}>{links.sharkFest.name}</a>
             </li>
             <li>
@@ -117,11 +114,14 @@ const Header: FunctionComponent = () => {
             <li>
               <a href={links.shop.url}>{links.shop.name}</a>
             </li>
+            <li>
+              <a href={links.members.url}>{links.members.name}</a>
+            </li>
           </ul>
           {showDonations ? (
-            <a href="/donate">
+            <a href={links.donate.url}>
               <button type="button" className={styles.donateButton}>
-                Donate
+                {links.donate.name}
               </button>
             </a>
           ) : null}
@@ -171,6 +171,9 @@ const Header: FunctionComponent = () => {
               </li>
               <li>
                 <a href={links.shop.url}>{links.shop.name}</a>
+              </li>
+              <li>
+                <a href={links.members.url}>{links.members.name}</a>
               </li>
               {showDonations ? (
                 <li>

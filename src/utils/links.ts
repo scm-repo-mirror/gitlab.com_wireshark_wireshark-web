@@ -19,6 +19,10 @@ const links = {
     name: "Members",
     url: "/members"
   },
+  donate: {
+    name: "Donate",
+    url: "/donate"
+  },
   getAcquainted: {
       name: "Get Acquainted",
       subLinks: [
@@ -146,3 +150,26 @@ export const paymentLinks = {
         url: "https://donate.stripe.com/dR6dSJ71E53x8IUcMM"
     }
 }
+
+export const sponsorLinks = [
+    {
+        url: "https://sysdig.com",
+        name: "Sysdig",
+        imgPath: "img/sponsors/sysdig-white.png"
+    },
+    {
+        url: "https://scos.nl/",
+        name: "SCOS",
+        imgPath: "img/sponsors/scos-white.png"
+    },
+    {
+        url: "https://endace.com",
+        name: "Endace",
+        imgPath: "img/sponsors/endace_big.png"
+    },
+    {
+        url: "https://www.fmad.io/",
+        name: "fmadio",
+        imgPath: "img/sponsors/fmadio.png"
+    }
+]

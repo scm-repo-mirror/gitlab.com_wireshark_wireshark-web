@@ -40,11 +40,12 @@ import InfoPage from "../../layouts/InfoPage.astro"
 <h4>Results</h4>
 <p id="matches" style="white-space: pre-line"><i>No matches</i></p>
 
-<script is:inline>
+<script>
 
-(function () {
+(async function () {
     'use strict';
-    let manuf_file = {{ get_asset('../../json/manuf.json') | tojson}};
+    let response = await fetch("../../json/manuf.json");
+    let manuf_file = await response.json();
     let manuf_entries;
 
     const parse_mac_address = function (val) {
@@ -77,7 +78,8 @@ import InfoPage from "../../layouts/InfoPage.astro"
     };
 
     const do_oui_lookup = function () {
-        var queries = document.getElementById('ffentry').value.split('\n');
+        var q = document.getElementById('ffentry') as HTMLInputElement;
+        var queries = q.value.split('\n');
         var prefixes = [], names = [], name_regex;
         queries.forEach(function (query) {
             query = query.replace(/^\s+|\s+$/g, '');
@@ -122,7 +124,7 @@ import InfoPage from "../../layouts/InfoPage.astro"
             return {prefix: prefix, name: mapping[prefix]};
         });
 
-        var button = document.getElementById('oui-lookup-button');
+        var button = document.getElementById('oui-lookup-button') as HTMLInputElement;
         button.onclick = do_oui_lookup;
         button.textContent = 'Find';
         button.disabled = false;

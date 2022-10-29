@@ -1,5 +1,6 @@
 ---
 import InfoPage from "../layouts/InfoPage.astro"
+import { sponsorLinks } from "../utils/links"
 ---
 
 <style lang="scss">
@@ -8,6 +9,7 @@ import InfoPage from "../layouts/InfoPage.astro"
     .member-top-container {
         text-align: center;
         padding: 4rem 0;
+        padding-top: 2rem;
     }
     .member-top-container h2 {
         font-weight: 500;
@@ -22,13 +24,13 @@ import InfoPage from "../layouts/InfoPage.astro"
         border-radius: 10px;
 
         h2 {
-            color: colors.$color-off-white;
+            color: colors.$color-off-white2;
             margin: 0;
             margin-bottom: 1.5rem;
         }
 
         img {
-            max-width: 180px;
+            max-width: 100%;
         }
 
         .member-list {
@@ -36,9 +38,10 @@ import InfoPage from "../layouts/InfoPage.astro"
             display: flex;
             flex-wrap: wrap;
             align-items: baseline;
+            justify-content: space-between;
         }
         .member-list>* {
-            flex: 0 0 18%;
+            flex: 0 0 21%;
             margin: 1rem;
         }
     }
@@ -54,21 +57,11 @@ import InfoPage from "../layouts/InfoPage.astro"
     <div class="members-container">
         <h2>Current Wireshark Foundation Members</h2>
         <div class="member-list">
-            <div>
-                <img alt="Sysdig logo" src="img/sponsors/sysdig-white.png" />
-            </div>
-            <div>
-                <img alt="Endace logo" src="img/sponsors/endace_big.png" />
-            </div>
-            <div>
-                <img alt="Fmadio logo" src="img/sponsors/fmadio.png" />
-            </div>
-            <div>
-                <img alt="SCOS logo" src="img/sponsors/scos-white.png" />
-            </div>
-            <div>
-                <img alt="SCOS logo" src="img/sponsors/scos-white.png" />
-            </div>
+            {sponsorLinks.map(sponsor => (
+                <div>
+                    <a href={sponsor.url}><img alt={sponsor.name + " logo"} src={sponsor.imgPath} /></a>
+                </div>
+            ))}
         </div>
     </div>
 </InfoPage>

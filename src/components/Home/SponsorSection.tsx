@@ -1,26 +1,20 @@
 import styles from "./Homepage.module.scss";
+import { sponsorLinks } from "../../utils/links";
 
 const SponsorSection: preact.FunctionComponent = () => {
   return (
     <section id={styles.sponsors}>
       <div className={styles.sponsorWrapper}>
         <ul>
-          <li>
-            <img alt="Sysdig logo" src="img/sponsors/sysdig-white.png" />
-          </li>
-          <li>
-            <img alt="Endace logo" src="img/sponsors/endace_big.png" />
-          </li>
-          <li>
-            <img alt="Fmadio logo" src="img/sponsors/fmadio.png" />
-          </li>
-          <li>
-            <img alt="SCOS logo" src="img/sponsors/scos-white.png" />
-          </li>
+          {sponsorLinks.map(sponsor => (
+            <li>
+              <img alt={sponsor + " logo"} src={sponsor.imgPath} />
+            </li>
+          ))}
         </ul>
         <h3>
           <a className="aDark" href="/members">
-            Meet our sponsors
+            Meet our members
           </a>{" "}
         </h3>
       </div>
