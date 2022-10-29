@@ -46,7 +46,7 @@ const Footer = () => {
             <a href="#">Mailing Lists</a>
           </li>
           <li>
-            <a href="#">Code of Conduct</a>
+            <a href="/code-of-conduct">Code of Conduct</a>
           </li>
         </ul>
         <ul>
@@ -75,9 +75,12 @@ const Footer = () => {
           <li>
             <a href="#">Authors</a>
           </li>
+          <li>
+            <a href={links.members.url}>{links.members.name}</a>
+          </li>
           {showDonations ? (
             <li>
-              <a href="#">Donate</a>
+              <a href="/donate">Donate</a>
             </li>
           ) : null}
           <li>

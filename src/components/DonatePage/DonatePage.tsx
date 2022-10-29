@@ -51,6 +51,9 @@ const DonatePage: preact.FunctionComponent = () => {
       <div>
         <h2>Choose an amount</h2>
         {renderPaymentLinks}
+        <a href={paymentLinks.custom.url}>
+          <button className="primary-button">{paymentLinks.custom.name}</button>
+        </a>
         <div className={styles.monthlySection}>
           <h2>Make it monthly!</h2>
           <div className={styles.monthlyButtonContainer}>

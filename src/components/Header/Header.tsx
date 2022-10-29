@@ -64,7 +64,12 @@ const Header: FunctionComponent = () => {
 
   return (
     <nav className={styles.mainNav}>
-      <div className={styles.callToAction}>Sign up for our mailing list</div>
+      <a href="/donate">
+        <div className={styles.callToAction}>
+          We're now a non-profit! Support open source packet analysis by making
+          a donation.
+        </div>
+      </a>
       <header className={styles.header}>
         <div className={styles.headerWrapper}>
           <a href="/">

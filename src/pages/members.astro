@@ -1,0 +1,74 @@
+---
+import InfoPage from "../layouts/InfoPage.astro"
+---
+
+<style lang="scss">
+    @use "../styles/colors.module.scss";
+
+    .member-top-container {
+        text-align: center;
+        padding: 4rem 0;
+    }
+    .member-top-container h2 {
+        font-weight: 500;
+        margin-bottom: 2rem;
+    }
+    button {
+        min-width: 242px;
+    }
+    .members-container {
+        background: #7c7c7c;
+        padding: 2.5rem;
+        border-radius: 10px;
+
+        h2 {
+            color: colors.$color-off-white;
+            margin: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        img {
+            max-width: 180px;
+        }
+
+        .member-list {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+        }
+        .member-list>* {
+            flex: 0 0 18%;
+            margin: 1rem;
+        }
+    }
+</style>
+
+<InfoPage>
+    <div class="member-top-container">
+        <h1>Members</h1>
+        <h2>Our members help build the future of packet analysis. They foster open source development and enable us to explore new ways of educating the public.
+        </h2>
+        <a href="/pdf/members-document.pdf"><button class="primary-button">Explore Memberships</button></a>
+    </div>
+    <div class="members-container">
+        <h2>Current Wireshark Foundation Members</h2>
+        <div class="member-list">
+            <div>
+                <img alt="Sysdig logo" src="img/sponsors/sysdig-white.png" />
+            </div>
+            <div>
+                <img alt="Endace logo" src="img/sponsors/endace_big.png" />
+            </div>
+            <div>
+                <img alt="Fmadio logo" src="img/sponsors/fmadio.png" />
+            </div>
+            <div>
+                <img alt="SCOS logo" src="img/sponsors/scos-white.png" />
+            </div>
+            <div>
+                <img alt="SCOS logo" src="img/sponsors/scos-white.png" />
+            </div>
+        </div>
+    </div>
+</InfoPage>

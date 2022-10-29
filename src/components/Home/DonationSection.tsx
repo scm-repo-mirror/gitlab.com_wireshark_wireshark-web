@@ -4,8 +4,9 @@ interface DonationSectionProps {
   fromHomepage?: boolean;
 }
 
-const DonationSection: preact.FunctionComponent<DonationSectionProps> = ({ fromHomepage = false }) => {
-  
+const DonationSection: preact.FunctionComponent<DonationSectionProps> = ({
+  fromHomepage = false,
+}) => {
   if (fromHomepage) {
     return (
       <section id={styles.donationSectionHome}>
@@ -43,7 +44,7 @@ const DonationSection: preact.FunctionComponent<DonationSectionProps> = ({ fromH
           <div></div>
         </div>
       </section>
-    )
+    );
   }
 };
 

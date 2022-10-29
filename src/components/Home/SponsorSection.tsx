@@ -19,7 +19,7 @@ const SponsorSection: preact.FunctionComponent = () => {
           </li>
         </ul>
         <h3>
-          <a className="aDark" href="#">
+          <a className="aDark" href="/members">
             Meet our sponsors
           </a>{" "}
         </h3>

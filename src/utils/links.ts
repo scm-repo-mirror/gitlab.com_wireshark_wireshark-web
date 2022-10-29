@@ -15,6 +15,10 @@ const links = {
     name: "Shop",
     url: "/shop"
   },
+  members: {
+    name: "Members",
+    url: "/members"
+  },
   getAcquainted: {
       name: "Get Acquainted",
       subLinks: [
