@@ -20,6 +20,10 @@ Test Mynt+Astro staging:
     #  when: always
     - if: '$CI_PIPELINE_SOURCE == "push"'
       when: manual
+  cache:
+    key: ${CI_JOB_NAME}-master
+    paths:
+      - node_modules/
   variables:
     DEBIAN_FRONTEND: "noninteractive"
     DEBCONF_NONINTERACTIVE_SEEN: "true"
@@ -31,11 +35,13 @@ Test Mynt+Astro staging:
     - python2 -m pip install mynt
     - pwd
     - ls
-    - /usr/local/bin/mynt gen -f site public
+    - yarn install
+    - yarn run astro build
+    - /usr/local/bin/mynt gen -f site dist
     # - curl --silent --show-error --fail-with-body --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-staging
   artifacts:
     paths:
-      - public
+      - dist
 
 Deploy display filter reference to staging:
   stage: build
