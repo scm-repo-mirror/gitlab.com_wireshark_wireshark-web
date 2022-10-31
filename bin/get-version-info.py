@@ -7,6 +7,7 @@ get-version-info - Generate Jinja2 macros for version numbers, dates, and sizes.
 # Imports
 #
 
+import json
 import os.path
 import sys
 import time
@@ -36,7 +37,6 @@ version_info = {
 
 # XXX Mynt uses GMT-based date functions. We might want to add a local-fudged time value.
 def main():
-    version_path = os.path.join(os.path.dirname(__file__), '..', 'site', '_templates')
     try:
         req = urllib.request.Request(url_pfx + 'win64/Wireshark-win64-' + version_info['stable'] + '.exe')
         req.get_method = lambda : 'HEAD'
@@ -201,6 +201,10 @@ def main():
         traceback.print_exc()
         return 1
 
+    version_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'components', 'Download', 'Versions.json')
+    with open (version_path, 'w') as vj:
+        json.dump(version_info, vj, sort_keys=True, indent=4)
+
     content = u'''\
 {#
     Version definitions and macros
@@ -266,7 +270,8 @@ def main():
 {%% set download_prefix='https://1.na.dl.wireshark.org' %%}
 ''' % version_info
 
-    version_info_f = open(os.path.join(version_path, 'versions.html'), 'w')
+    mynt_version_path = os.path.join(os.path.dirname(__file__), '..', 'site', '_templates')
+    version_info_f = open(os.path.join(mynt_version_path, 'versions.html'), 'w')
     version_info_f.write(content)
     return 0
 
