@@ -16,7 +16,6 @@ import sys
 import urllib.request, urllib.parse, urllib.error
 
 manuf_url = 'https://gitlab.com/wireshark/wireshark/-/raw/master/manuf'
-manuf_json = os.path.join(os.path.dirname(__file__), '..', 'site', '_assets', 'js', 'manuf.json')
 
 # The manuf contains comments, empty lines or tab-separated fields:
 # 1. Address prefix, exactly one of:
@@ -94,9 +93,10 @@ def main():
         print(('Too few entries: %d' % entry_count))
         return 1
 
-    print('Writing %d entries to %s' % (entry_count, manuf_json))
+    manuf_json = os.path.join(os.path.dirname(__file__), '..', 'public', 'json', 'manuf.json')
 
     try:
+        print('Writing %d entries to %s' % (entry_count, manuf_json))
         with open(manuf_json, 'w') as f:
             obj = {
                 'created_at': now,
