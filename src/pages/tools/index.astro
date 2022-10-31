@@ -2,10 +2,20 @@
 import InfoPage from "../../layouts/InfoPage.astro";
 ---
 
+<style>
+    .tool-list a {
+        display: block;
+        font-size: 1.2rem;
+        padding-top: .2rem;
+        padding-bottom: .2rem;
+    }
+</style>
+
 <InfoPage title="Wireshark • Online Tools">
     <h1>Wireshark Online Tools</h1>
     <h3>The following tools are available:</h3>
-    <div>
+    <div class="tool-list">
         <a href="/tools/oui">OUI Lookup Tool</a>
+        <a href="/tools/wpa-psk">WPA PSK Generator</a>
     </div>
 </InfoPage>

@@ -70,7 +70,7 @@ const Footer = () => {
             <a href="#">Latest Builds</a>
           </li>
           <li>
-            <a href="#">Online Tools</a>
+            <a href="tools/oui">Online Tools</a>
           </li>
           <li>
             <a href="#">Authors</a>
