@@ -32,7 +32,11 @@ const Accordion: preact.FunctionComponent<AccordionProps> = ({
       >
         <div>
           {title || headerContent.name}{" "}
-          <span className={styles.caretIcon}>{isActive ? "▲" : "▼"}</span>
+          {/*
+            Use right- and downward-pointing triangles as described at
+            https://developer.apple.com/design/human-interface-guidelines/components/layout-and-organization/disclosure-controls/
+          */}
+          <span className={styles.caretIcon}>{isActive ? "▼" : "▶"}</span>
         </div>
       </div>
       {isActive && (

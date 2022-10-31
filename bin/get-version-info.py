@@ -28,7 +28,10 @@ version_info = {
     'stable_log':       '0.0.0',
     'oldstable_log':    '0.0.0',
     'development_log':  '0.0.0',
-    'generator':   os.path.basename(__file__)
+    'generator':   os.path.basename(__file__),
+    # The default prefix for each of the downloads below. fill_dl.js
+    # will replace this with the nearest mirror.
+    'download_prefix':  'https://1.na.dl.wireshark.org',
 }
 
 #
