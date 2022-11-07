@@ -140,8 +140,6 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         variant="bordered"
       />
     </div>
-    <script src="/mirrors.js?geo=1"></script>
-    <script src="/js/fill_dl.js"></script>
   );
 };
 
