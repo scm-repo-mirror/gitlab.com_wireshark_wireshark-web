@@ -25,6 +25,7 @@ function weighted_random_location(locations) {
 
 const DownloadAccordion: preact.FunctionComponent = () => {
   // Set a default download prefix, then update it via /mirrors.json.
+  // XXX Updating on the client side doesn't work.
   var download_prefix = versions.download_prefix;
 
   try {
