@@ -148,6 +148,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         title="Stable Release"
         content={accordionContent.stableRelease}
         variant="bordered"
+        active={true}
       />
       <Accordion
         title="Old Stable Release"

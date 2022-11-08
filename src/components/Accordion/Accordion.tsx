@@ -8,6 +8,7 @@ interface AccordionProps {
   content?: { title: string; link: string; icon?: string }[];
   headerContent?: { name: string; subLinks: { name: string; url: string }[] };
   variant: AccordionVariants;
+  active?: boolean;
 }
 
 const Accordion: preact.FunctionComponent<AccordionProps> = ({
@@ -15,8 +16,12 @@ const Accordion: preact.FunctionComponent<AccordionProps> = ({
   content,
   headerContent,
   variant,
+  active,
 }) => {
-  const [isActive, setIsActive] = useState(false);
+  if (typeof(active) === 'undefined') {
+    const active = false;
+  }
+  const [isActive, setIsActive] = useState(active);
 
   return (
     <div
