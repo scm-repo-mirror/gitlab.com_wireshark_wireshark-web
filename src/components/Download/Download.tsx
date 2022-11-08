@@ -2,6 +2,7 @@ import DownloadAccordion from "./DownloadAccordion";
 import DonationSection from "../Home/DonationSection";
 import styles from "./Download.module.scss";
 import TextBar from "../TextBar/TextBar";
+import versions from "./Versions.json";
 
 const Download: preact.FunctionComponent = () => {
   return (
@@ -9,9 +10,11 @@ const Download: preact.FunctionComponent = () => {
       <div>
         <h1>Download Wireshark</h1>
         <p>
-          The current stable release of Wireshark is 3.6.8. It supersedes all
-          previous releases. You can also download the latest development
-          release (4.0.0rc2) and documentation.
+          The current stable release of Wireshark is {versions.stable}.
+          It supersedes all previous releases.
+          { versions.development != null &&
+            <span>You can also download the latest development release ({versions.development}) and documentation.</span>
+          }
         </p>
         <DownloadAccordion />
       </div>
