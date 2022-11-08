@@ -10,6 +10,14 @@ import { sponsorLinks } from "../utils/links"
         text-align: center;
         padding: 4rem 0;
         padding-top: 2rem;
+        background: linear-gradient(110deg,#018bee,#006ebd 30.07%,#002f66 99.55%);
+        color: white;
+
+        div {
+            max-width: 900px;
+            margin: 0 auto;
+            margin-top: 2rem;
+        }
     }
     .member-top-container h2 {
         font-weight: 500;
@@ -22,6 +30,9 @@ import { sponsorLinks } from "../utils/links"
         background: #7c7c7c;
         padding: 2.5rem;
         border-radius: 10px;
+        max-width: 900px;
+        margin: 0 auto;
+        margin-top: 2rem;
 
         h2 {
             color: colors.$color-off-white2;
@@ -31,6 +42,10 @@ import { sponsorLinks } from "../utils/links"
 
         img {
             max-width: 100%;
+
+            &:hover {
+                cursor: pointer;
+            }
         }
 
         .member-list {
@@ -47,19 +62,21 @@ import { sponsorLinks } from "../utils/links"
     }
 </style>
 
-<InfoPage>
+<InfoPage title="Wireshark • Members" disableMainContainer={true}>
     <div class="member-top-container">
-        <h1>Members</h1>
-        <h2>Our members help build the future of packet analysis. They foster open source development and enable us to explore new ways of educating the public.
-        </h2>
-        <a href="/pdf/members-document.pdf"><button class="primary-button">Explore Memberships</button></a>
+        <div>
+            <h1>Members</h1>
+            <h2>Our members help build the future of packet analysis. They foster open source development and enable us to explore new ways of educating the public.
+            </h2>
+            <a href="/pdf/members-document.pdf"><button class="primary-button">Explore Memberships</button></a>
+        </div>
     </div>
     <div class="members-container">
         <h2>Current Wireshark Foundation Members</h2>
         <div class="member-list">
             {sponsorLinks.map(sponsor => (
                 <div>
-                    <a href={sponsor.url}><img alt={sponsor.name + " logo"} src={sponsor.imgPath} /></a>
+                    <a target="_blank" href={sponsor.url}><img alt={sponsor.name + " logo"} src={sponsor.imgPath} /></a>
                 </div>
             ))}
         </div>
