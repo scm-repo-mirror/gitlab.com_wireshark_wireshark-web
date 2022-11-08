@@ -1,8 +1,1 @@
-// Dummy mirrors.js. This is overwritten on the server by a cron job.
-var region="na";
-var locations=new Array(
-	{"name":"Wireshark AS 1 (https, sg)","url":"https://1.as.dl.wireshark.org","weight":1},
-	{"name":"Wireshark EU 1 (https, nl)","url":"https://1.eu.dl.wireshark.org","weight":1},
-	{"name":"Wireshark NA 1 (https, us)","url":"https://1.na.dl.wireshark.org","weight":10},
-	{"name":"Wireshark NA 2 (https, us)","url":"https://2.na.dl.wireshark.org","weight":90}
-);
+var region="na";var locations=new Array({"name":"MARWAN (https, ma)","url":"https://wireshark.marwan.ma/download/","weight":0},{"name":"University of Kaiserslautern (ftp, de)","url":"ftp://ftp.uni-kl.de/pub/wireshark","weight":0},{"name":"University of Kaiserslautern (http, de)","url":"http://ftp.uni-kl.de/pub/wireshark/","weight":0},{"name":"Wireshark AS 1 (https, sg)","url":"https://1.as.dl.wireshark.org","weight":1},{"name":"Wireshark EU 1 (https, nl)","url":"https://1.eu.dl.wireshark.org","weight":1},{"name":"Wireshark NA 1 (https, us)","url":"https://1.na.dl.wireshark.org","weight":10},{"name":"Wireshark NA 2 (https, us)","url":"https://2.na.dl.wireshark.org","weight":90},{"name":"Wireshark.org (https, us)","url":"https://www.wireshark.org/download","weight":0},{"name":"Yamagata University (http, jp)","url":"http://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/","weight":0});
