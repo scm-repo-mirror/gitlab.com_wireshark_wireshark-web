@@ -22,7 +22,7 @@ const Download: preact.FunctionComponent = () => {
       <div>
         <TextBar text="Not What You're Looking For?" />
         <h3>Older Releases</h3>
-        <p>All present and past releases can be found in our download area.</p>
+        <p>All present and past releases can be found in our <a href="#spelunking">our download area</a>.</p>
         <h3>Installation Notes</h3>
         <p>
           For a complete list of system requirements and supported platforms,
@@ -60,7 +60,7 @@ const Download: preact.FunctionComponent = () => {
           <a href="/download/automated/">automated build section</a> of our
           download area.
         </p>
-        <h3>Go Spelunking</h3>
+        <h3 id="spelunking">Go Spelunking</h3>
         <p>
           You can explore the download areas of the main site and mirrors below.
           Past releases can be found by browsing the <i>all-versions</i>{" "}
@@ -99,11 +99,6 @@ const Download: preact.FunctionComponent = () => {
               </a>
             </li>
             <li>
-              <a href="http://nervion.us.es/wsdownload/">
-                University of Seville (http, es)
-              </a>
-            </li>
-            <li>
               <a href="http://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/">
                 Yamagata University, Japan (http, jp)
               </a>
@@ -116,16 +111,6 @@ const Download: preact.FunctionComponent = () => {
             <li>
               <a href="rsync://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/">
                 Yamagata University, Japan (rsync, jp)
-              </a>
-            </li>
-            <li>
-              <a href="http://mirrors.vinahost.vn/wsdownload/">
-                VinaHost, Vietnam (http, vn)
-              </a>
-            </li>
-            <li>
-              <a href="rsync://mirrors.vinahost.vn/wsdownload/">
-                VinaHost, Vietnam (rsync, vn)
               </a>
             </li>
             <li>
@@ -154,7 +139,7 @@ const Download: preact.FunctionComponent = () => {
 
         <p>
           File hashes for the current release can be found in the{" "}
-          <a href="/download/SIGNATURES-{{ versions.stable }}.txt">
+          <a href={"/download/SIGNATURES-" + versions.stable + ".txt"}>
             signatures file
           </a>
           . It is signed with{" "}
@@ -282,7 +267,7 @@ const Download: preact.FunctionComponent = () => {
               </td>
             </tr>
             <tr>
-              <td>Novell / openSUSE, SUSE Linux</td> <td>Standard package</td>
+              <td>openSUSE / openSUSE</td> <td>Standard package</td>
             </tr>
             <tr>
               <td>Offensive Security / Kali Linux</td>
