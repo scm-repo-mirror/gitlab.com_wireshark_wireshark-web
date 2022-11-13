@@ -11,6 +11,7 @@
 # Imports
 #
 
+import html
 import os.path
 import sys
 import re
@@ -68,16 +69,16 @@ Where <version> is 'trunk' or a valid wireshark version under
 
 fmt_str = '    <tr><td>%s</td><td>&lt;%s&gt;</td></tr>\n'
 
-authors_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'components', 'AboutPage', 'Authors.astro')
+authors_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'components', 'AboutPage', 'AuthorList.astro')
 with open(authors_path, 'w') as authors_f:
     authors_f.write('''\
-<!--
-    Author list
-    = DO NOT EDIT =
-    Automatically generated using %(generator)s
--->
-{%% block authors %%}
+---
+// Author list
+// DO NOT EDIT
+// Automatically generated using %(generator)s
+---
 
+<table id="authorList">
 <tr><th colspan="2">Original Author</th></tr>
 ''' % { 'generator' : os.path.basename(__file__) } )
 
@@ -89,8 +90,11 @@ with open(authors_path, 'w') as authors_f:
 ''')
 
     for name, addr in authors[1:]:
+        name = html.escape(name)
+        addr = html.escape(addr)
         authors_f.write(fmt_str % (name, addr))
 
+    authors_f.write('</table>\n')
 
 authors_path = os.path.join(os.path.dirname(__file__), '..', 'site', '_templates')
 with open(os.path.join(authors_path, 'authors.html'), 'w') as authors_f:
@@ -114,6 +118,8 @@ with open(os.path.join(authors_path, 'authors.html'), 'w') as authors_f:
 
 
     for name, addr in authors[1:]:
+        name = html.escape(name)
+        addr = html.escape(addr)
         authors_f.write(fmt_str % (name, addr))
 
     authors_f.write('''
