@@ -155,7 +155,7 @@ const Download: preact.FunctionComponent = () => {
         <h3>Stay Legal</h3>
         <p>
           Wireshark is subject to
-          <a href="/export"> U.S. export regulations</a>. Take heed. Consult a
+          <a href="/export.html"> U.S. export regulations</a>. Take heed. Consult a
           lawyer if you have any questions.
         </p>
       </div>

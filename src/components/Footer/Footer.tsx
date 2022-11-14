@@ -43,10 +43,10 @@ const Footer = () => {
             <a href={links.download.url}>{links.download.name}</a>
           </li>
           <li>
-            <a href="#">Mailing Lists</a>
+            <a href="/lists/">Mailing Lists</a>
           </li>
           <li>
-            <a href="/code-of-conduct">Code of Conduct</a>
+            <a href="/code-of-conduct.html">Code of Conduct</a>
           </li>
         </ul>
         <ul>
@@ -57,34 +57,31 @@ const Footer = () => {
       <div className={styles.rightSide}>
         <ul>
           <li>Contribute</li>
-          <li>
+          {/* <li>
             <a href="#">Get Involved</a>
+          </li> */}
+          <li>
+            <a href="/docs/wsdg_html_chunked/">Developer's Guide</a>
           </li>
           <li>
-            <a href="#">Developer's Guide</a>
+            <a href="https://gitlab.com/wireshark/wireshark/-/tree/master">Browse the Code</a>
           </li>
           <li>
-            <a href="#">Browse the Code</a>
+            <a href="tools/oui.html">Online Tools</a>
           </li>
           <li>
-            <a href="#">Latest Builds</a>
-          </li>
-          <li>
-            <a href="tools/oui">Online Tools</a>
-          </li>
-          <li>
-            <a href="#">Authors</a>
+            <a href="/about.html#authors">Authors</a>
           </li>
           <li>
             <a href={links.members.url}>{links.members.name}</a>
           </li>
           {showDonations ? (
             <li>
-              <a href="/donate">Donate</a>
+              <a href="/donate.html">Donate</a>
             </li>
           ) : null}
           <li>
-            <a href="https://gitlab.com/wireshark/wireshark/-/wikis">Wiki</a>
+            <a href="https://wiki.wireshark.org/">Wiki</a>
           </li>
         </ul>
         <ul>

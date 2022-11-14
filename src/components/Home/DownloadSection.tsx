@@ -8,7 +8,7 @@ const DownloadSection: preact.FunctionComponent = () => {
       <DownloadAccordion />
       <p>
         More downloads and documentation can be found on the{" "}
-        <a href="/download">downloads page</a>.
+        <a href="/download.html">downloads page</a>.
       </p>
     </section>
   );

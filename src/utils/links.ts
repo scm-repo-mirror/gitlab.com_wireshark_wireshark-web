@@ -1,7 +1,7 @@
 const links = {
   download: {
       name: "Download",
-      url: "/download"
+      url: "/download.html"
   },
   sharkFest: {
       name: "SharkFest",
@@ -17,7 +17,7 @@ const links = {
   },
   members: {
     name: "Members",
-    url: "/members"
+    url: "/members.html"
   },
   donate: {
     name: "Donate",
@@ -28,11 +28,11 @@ const links = {
       subLinks: [
           {
               name: "About",
-              url: "/about"
+              url: "/about.html"
           },
           {
               name: "Download",
-              url: "/download"
+              url: "/download.html"
           },
           {
               name: "Blog",
@@ -40,7 +40,7 @@ const links = {
           },
           {
               name: "Code of Conduct",
-              url: "/code-of-conduct"
+              url: "/code-of-conduct.html"
           }
       ]
   },
@@ -53,19 +53,19 @@ const links = {
           },
           {
               name: "FAQs",
-              url: "/faq"
+              url: "/faq.html"
           },
           {
               name: "Documentation",
-              url: "#"
+              url: "/docs/"
           },
           {
               name: "Mailing Lists",
-              url: "#"
+              url: "/lists/"
           },
           {
               name: "Online Tools",
-              url: "/tools"
+              url: "/tools/"
           },
           {
               name: "Issue Tracker",
@@ -73,7 +73,7 @@ const links = {
           },
           {
               name: "Wiki",
-              url: "https://gitlab.com/wireshark/wireshark/-/wikis"
+              url: "https://wiki.wireshark.org/"
           },
       ]
   },
