@@ -8,7 +8,7 @@ interface AccordionProps {
   content?: { title: string; link: string; icon?: string }[];
   headerContent?: { name: string; subLinks: { name: string; url: string }[] };
   variant: AccordionVariants;
-  active?: boolean;
+  open?: boolean;
 }
 
 const Accordion: preact.FunctionComponent<AccordionProps> = ({
@@ -16,12 +16,11 @@ const Accordion: preact.FunctionComponent<AccordionProps> = ({
   content,
   headerContent,
   variant,
-  active,
+  open,
 }) => {
-  if (typeof(active) === 'undefined') {
-    const active = false;
+  if (typeof(open) === 'undefined') {
+    const open = false;
   }
-  const [isActive, setIsActive] = useState(active);
 
   return (
     <div
@@ -31,20 +30,13 @@ const Accordion: preact.FunctionComponent<AccordionProps> = ({
           : styles.accordionItem
       }
     >
-      <div
+      <details
         className={variant === "bordered" ? styles.accordionTitle : ""}
-        onClick={() => setIsActive(!isActive)}
+        open={open}
       >
-        <div>
+        <summary>
           {title || headerContent.name}{" "}
-          {/*
-            Use right- and downward-pointing triangles as described at
-            https://developer.apple.com/design/human-interface-guidelines/components/layout-and-organization/disclosure-controls/
-          */}
-          <span className={styles.caretIcon}>{isActive ? "▼" : "▶"}</span>
-        </div>
-      </div>
-      {isActive && (
+        </summary>
         <div className={styles.accordionContent}>
           <ul>
             {!!content
@@ -62,7 +54,7 @@ const Accordion: preact.FunctionComponent<AccordionProps> = ({
                 ))}
           </ul>
         </div>
-      )}
+      </details>
     </div>
   );
 };

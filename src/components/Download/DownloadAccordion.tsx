@@ -143,12 +143,12 @@ const DownloadAccordion: preact.FunctionComponent = () => {
   };
 
   return (
-    <div className={styles.downloadAccordion} onLoad={() => click()}>
+    <div className={styles.downloadAccordion}/* onLoad={() => click()}*/>
       <Accordion
         title={"Stable Release: " + versions.stable}
         content={accordionContent.stableRelease}
         variant="bordered"
-        active={true}
+        open={true}
       />
       <Accordion
         title={"Old Stable Release: " + versions.oldstable}
