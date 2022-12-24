@@ -16,3 +16,8 @@ This repository contains the following:
 ## Include how to run the server locally
 
 ## Keep track of current progress
+
+## History
+
+The Wireshark web site (and the Ethereal site before that) has used templating almost from its inception.
+It orignally used [GNU m4](https://en.wikipedia.org/wiki/M4_(computer_language)), then the [Website Meta Language](https://thewml.github.io/), then [Mynt](https://github.com/uhnomoli/mynt).
