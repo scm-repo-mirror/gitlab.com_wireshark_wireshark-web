@@ -3,7 +3,9 @@ import InfoPage from "../layouts/InfoPage.astro";
 import Download from "../components/Download/Download"
 ---
 <script is:inline src="/mirrors.js"/>
+<script is:inline src="/js/update_mirror_url.js"></script>
+<script type="module">update_mirror_url();</script>
 
 <InfoPage title="Wireshark • Download">
-    <Download client:load />
+    <Download />
 </InfoPage>

@@ -6,33 +6,17 @@ const APPLE_LOGO_PATH = "icons/phosphor/apple-logo.svg";
 const WINDOWS_LOGO_PATH = "icons/phosphor/windows-logo.svg";
 const CODE_ICON_PATH = "icons/phosphor/code-black.svg";
 
-function weighted_random_location(locations) {
-  for (var i = 0; i < locations.length; i++) {
-    total_weight += locations[i]['weight'];
-  }
-  rand_weight = Math.floor(total_weight * Math.random());
-
-  for (i = 0; i < locations.length; i++) {
-    cur_weight += locations[i]['weight'];
-
-    if (cur_weight > rand_weight) {
-      break;
-    }
-  }
-
-  return locations[i];
-}
+// This uses the default prefix set in Versions.json.
+// Pages using this component should have
+//   <script is:inline src="/mirrors.js"/>
+//   <script is:inline src="/js/update_mirror_url.js"></script>
+//   <script type="module">update_mirror_url();</script>
+// at the top of the page. /mirrors.js is generated every two minutes on the server.
+// update_mirror_url() chooses a weighted random location set in mirrors.js and
+// updates the download accordion URLs.
 
 const DownloadAccordion: preact.FunctionComponent = () => {
-  // Set a default download prefix, then update it via /mirrors.json.
-  // XXX Updating on the client side doesn't work.
-  var download_prefix = versions.download_prefix;
-
-  try {
-    var wr_loc = weighted_random_location(mirrors.locations);
-    download_prefix = wr_loc['url'];
-    console.log("== dp: " + download_prefix);
-  } catch(error) {};
+  download_prefix = versions.download_prefix;
 
   const accordionContent = {
     stableRelease: [
@@ -143,7 +127,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
   };
 
   return (
-    <div className={styles.downloadAccordion}/* onLoad={() => click()}*/>
+    <div id="download-accordion" className={styles.downloadAccordion}>
       <Accordion
         title={"Stable Release: " + versions.stable}
         content={accordionContent.stableRelease}
