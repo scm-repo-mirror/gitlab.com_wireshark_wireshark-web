@@ -108,14 +108,6 @@ def main():
             article['headline_escaped'] = article['headline'].replace("'", r"\'")
             article['body'] = article['body'].replace('{', '&#123;')
             article['body'] = article['body'].replace('}', '&#125;')
-            # We need the first few article bodies for the "What's New" section in the main news page.
-            if article_num < 10:
-                print(year, month, day, article['headline'])
-                article['body_escaped'] = "'" + article['body'].replace("'", r"\'") + "'"
-            else:
-                article['body_escaped'] = "none"
-
-            articles.append(article)
 
             # Mynt article file
             with open(article['filename'], 'w') as m_art_f:
@@ -125,6 +117,16 @@ def main():
             astro_filename = os.path.splitext(yart_basename)[0] + '.astro'
             with open(os.path.join(astro_article_path, astro_filename), 'w') as a_art_f:
                 a_art_f.write(Template(a_tmpl_data).safe_substitute(article))
+
+            # We need the first few article bodies for the "What's New" section in the main news page.
+            if article_num < 10:
+                print(year, month, day, article['headline'])
+                article['body_escaped'] = "'" + article['body'].replace("'", r"\'") + "'"
+            else:
+                article['body_escaped'] = "none"
+                del(article['body'])
+
+            articles.append(article)
 
             # Article entry
             news_list_f.write('''\
