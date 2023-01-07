@@ -3,7 +3,7 @@
 import InfoPage from "../../layouts/InfoPage.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News">
+<InfoPage title="Wireshark &#8226; News" is:raw>
 
 <section id="news_article_background">
 
@@ -160,7 +160,7 @@ For example the expression <span class="menuseq"><b class="menu">all tcp.port</b
 Previously only the default behaviour to return true if any one field matches was supported.</p>
 </li>
 <li>
-<p>Field references, of the form $&#123;some.field&#125;, are now part of the syntax of display filters. Previously they were implemented as macros.
+<p>Field references, of the form ${some.field}, are now part of the syntax of display filters. Previously they were implemented as macros.
 The new implementation is more efficient and has the same properties as protocol fields, like matching on multiple values
 using quantifiers and support for layer filtering.</p>
 </li>
@@ -201,7 +201,7 @@ following expression tests the last two bytes of the TCP protocol field: tcp[-2:
 This was a longstanding bug that has been fixed in this release.</p>
 </li>
 <li>
-<p>Set elements must be separated using a comma, e.g: &#123;1, 2, "foo"&#125;.
+<p>Set elements must be separated using a comma, e.g: {1, 2, "foo"}.
 Using only whitespace as a separator was deprecated in 3.6 and is now a syntax error.</p>
 </li>
 <li>

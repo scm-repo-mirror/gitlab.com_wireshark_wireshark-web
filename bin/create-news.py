@@ -106,8 +106,6 @@ def main():
             article['date'] = date.strftime('%B %e, %Y')
             article['filename'] = os.path.splitext(yart_basename)[0] + '.html'
             article['headline_escaped'] = article['headline'].replace("'", r"\'")
-            article['body'] = article['body'].replace('{', '&#123;')
-            article['body'] = article['body'].replace('}', '&#125;')
 
             # Mynt article file
             with open(article['filename'], 'w') as m_art_f:
