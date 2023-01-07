@@ -1,13 +1,20 @@
 ---
 import InfoPage from "../../layouts/InfoPage.astro";
-import {RecentArticles, OldArticles} from "../../components/News/News";
----
+import articles from "../../Components/News/Articles.json";
 
-<style>
-    .article-date {
-        /* font-weight: bold; */
-    }
-</style>
+const article_split = 2;
+
+var RecentArticles = [];
+var OldArticles = [];
+
+for (const article of articles) {
+  if (RecentArticles.length < article_split) {
+    RecentArticles.push(article);
+  } else {
+    OldArticles.push(article);
+  }
+}
+---
 
 <InfoPage title="Wireshark • News">
 
@@ -27,8 +34,8 @@ import {RecentArticles, OldArticles} from "../../components/News/News";
     {OldArticles.map((article) => (
         <p>
         <a href={"news/" + article.filename}>{article.headline}</a>
-        <span>·</span>
-        <span class="article-date">{article.date}</span>
+        ·
+        {article.date}
         </p>
     ))}
     </section>
