@@ -1,0 +1,29 @@
+---
+import InfoPage from "../../../layouts/InfoPage.astro";
+import ReleaseNotes from "../../../components/ReleaseNotes/ReleaseNotes.json";
+
+var subsections = [];
+for (const branch_info of ReleaseNotes) {
+    var subsection = {};
+    subsection.branch = branch_info.branch
+    subsection.versions = "";
+    for (const version of branch_info.versions) {
+        subsection.versions += "<p><a href=\"relnotes/wireshark-" + version + ".html\">" + version + "</a></p>\n\n";
+    }
+    subsections.push(subsection);
+}
+---
+
+<InfoPage title="Wireshark • Release Notes">
+
+    <section id="release-notes">
+        <p>Release notes are available for the following versions of Wireshark:</p>
+
+    {subsections.map((subsection) => (
+        <h3>{subsection.branch}</h3>
+
+        <div set:html={subsection.versions} />
+    ))}
+
+    </section>
+</InfoPage>
