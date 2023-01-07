@@ -1,0 +1,35 @@
+---
+import InfoPage from "../../layouts/InfoPage.astro";
+import {RecentArticles, OldArticles} from "../../components/News/News";
+---
+
+<style>
+    .article-date {
+        /* font-weight: bold; */
+    }
+</style>
+
+<InfoPage title="Wireshark • News">
+
+    <section id="news">
+    <h2>What's New</h2>
+
+    {RecentArticles.map((article) => (
+        <h3><a href={"news/" + article.filename}>{article.headline}</a></h3>
+
+        <h3>{article.date}</h3>
+
+        <div set:html={article.body}></div>
+    ))}
+
+    <h2>What's Not As New</h2>
+
+    {OldArticles.map((article) => (
+        <p>
+        <a href={"news/" + article.filename}>{article.headline}</a>
+        <span>·</span>
+        <span class="article-date">{article.date}</span>
+        </p>
+    ))}
+    </section>
+</InfoPage>

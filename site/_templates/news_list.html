@@ -255,7 +255,7 @@ For example the expression "all tcp.port &gt; 1024" is true if and only if all t
 Previously only the default behaviour to return true if any one field matches was supported.</p>
 </li>
 <li>
-<p>Field references, of the form ${some.field}, are now part of the syntax of display filters. Previously they were implemented as macros.
+<p>Field references, of the form $&#123;some.field&#125;, are now part of the syntax of display filters. Previously they were implemented as macros.
 The new implementation is more efficient and has the same properties as protocol fields, like matching on multiple values
 using quantifiers and support for layer filtering.</p>
 </li>
@@ -296,7 +296,7 @@ following expression tests the last two bytes of the TCP protocol field: tcp[-2:
 This was a longstanding bug that has been fixed in this release.</p>
 </li>
 <li>
-<p>Set elements must be separated using a comma, e.g: {1, 2, "foo"}.
+<p>Set elements must be separated using a comma, e.g: &#123;1, 2, "foo"&#125;.
 Using only whitespace as a separator was deprecated in 3.6 and is now a syntax error.</p>
 </li>
 <li>
@@ -798,7 +798,7 @@ For example the expression <span class="menuseq"><b class="menu">all tcp.port</b
 Previously only the default behaviour to return true if any one field matches was supported.</p>
 </li>
 <li>
-<p>Field references, of the form ${some.field}, are now part of the syntax of display filters. Previously they were implemented as macros.
+<p>Field references, of the form $&#123;some.field&#125;, are now part of the syntax of display filters. Previously they were implemented as macros.
 The new implementation is more efficient and has the same properties as protocol fields, like matching on multiple values
 using quantifiers and support for layer filtering.</p>
 </li>
@@ -839,7 +839,7 @@ following expression tests the last two bytes of the TCP protocol field: tcp[-2:
 This was a longstanding bug that has been fixed in this release.</p>
 </li>
 <li>
-<p>Set elements must be separated using a comma, e.g: {1, 2, "foo"}.
+<p>Set elements must be separated using a comma, e.g: &#123;1, 2, "foo"&#125;.
 Using only whitespace as a separator was deprecated in 3.6 and is now a syntax error.</p>
 </li>
 <li>
@@ -1295,7 +1295,7 @@ For example the expression <span class="menuseq"><b class="menu">all tcp.port</b
 Previously only the default behaviour to return true if any one field matches was supported.</p>
 </li>
 <li>
-<p>Field references, of the form ${some.field}, are now part of the syntax of display filters. Previously they were implemented as macros.
+<p>Field references, of the form $&#123;some.field&#125;, are now part of the syntax of display filters. Previously they were implemented as macros.
 The new implementation is more efficient and has the same properties as protocol fields, like matching on multiple values
 using quantifiers and support for layer filtering.</p>
 </li>
@@ -1336,7 +1336,7 @@ following expression tests the last two bytes of the TCP protocol field: tcp[-2:
 This was a longstanding bug that has been fixed in this release.</p>
 </li>
 <li>
-<p>Set elements must be separated using a comma, e.g: {1, 2, "foo"}.
+<p>Set elements must be separated using a comma, e.g: &#123;1, 2, "foo"&#125;.
 Using only whitespace as a separator was deprecated in 3.6 and is now a syntax error.</p>
 </li>
 <li>
@@ -1731,7 +1731,7 @@ For example the expression <span class="menuseq"><b class="menu">all tcp.port</b
 Previously only the default behaviour to return true if any one field matches was supported.</p>
 </li>
 <li>
-<p>Field references, of the form ${some.field}, are now part of the syntax of display filters. Previously they were implemented as macros.
+<p>Field references, of the form $&#123;some.field&#125;, are now part of the syntax of display filters. Previously they were implemented as macros.
 The new implementation is more efficient and has the same properties as protocol fields, like matching on multiple values
 using quantifiers and support for layer filtering.</p>
 </li>
@@ -1772,7 +1772,7 @@ following expression tests the last two bytes of the TCP protocol field: tcp[-2:
 This was a longstanding bug that has been fixed in this release.</p>
 </li>
 <li>
-<p>Set elements must be separated using a comma, e.g: {1, 2, "foo"}.
+<p>Set elements must be separated using a comma, e.g: &#123;1, 2, "foo"&#125;.
 Using only whitespace as a separator was deprecated in 3.6 and is now a syntax error.</p>
 </li>
 <li>
@@ -2138,7 +2138,7 @@ For example the expression <span class="menuseq"><b class="menu">all tcp.port</b
 Previously only the default behaviour to return true if any one field matches was supported.</p>
 </li>
 <li>
-<p>Field references, of the form ${some.field}, are now part of the syntax of display filters. Previously they were implemented as macros.
+<p>Field references, of the form $&#123;some.field&#125;, are now part of the syntax of display filters. Previously they were implemented as macros.
 The new implementation is more efficient and has the same properties as protocol fields, like matching on multiple values
 using quantifiers and support for layer filtering.</p>
 </li>
@@ -2179,7 +2179,7 @@ following expression tests the last two bytes of the TCP protocol field: tcp[-2:
 This was a longstanding bug that has been fixed in this release.</p>
 </li>
 <li>
-<p>Set elements must be separated using a comma, e.g: {1, 2, "foo"}.
+<p>Set elements must be separated using a comma, e.g: &#123;1, 2, "foo"&#125;.
 Using only whitespace as a separator was deprecated in 3.6 and is now a syntax error.</p>
 </li>
 <li>
@@ -2349,23 +2349,7 @@ Use "BASE_NONE" instead.</p>
     'filename': '20220615.html',
     'headline': 'Wireshark 3.6.6 Released',
     'timestamp': 1655276400.0,
-    'body': '<p>
-Wireshark 3.6.6 has been released.
-Installers for Windows, Mac OS X 10.13 and later, and source code are now available.
-</p>
-
-<h4>In 3.6.6</h4>
-
-<p>
-Several bugs have been fixed.
-See the release notes for details.
-</p>
-
-<p>
-For a complete list of changes, please refer to the
-<a href="../docs/relnotes/wireshark-3.6.6.html">3.6.6 release notes</a>.
-</p>
-'
+    'body': none
   },
   {
     'filename': '20220511.html',
