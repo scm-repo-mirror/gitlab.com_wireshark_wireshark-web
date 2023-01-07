@@ -44,16 +44,16 @@ const Header: FunctionComponent = () => {
         <a key={idx} href={link.url} rel="noopenner noreferrer">
           <li>
             {link.name === "Get Involved" && (
-              <img src="icons/phosphor/users-three.svg" />
+              <img src="/icons/phosphor/users-three.svg" />
             )}
             {link.name === "Browse the Code" && (
-              <img src="icons/phosphor/code.svg" />
+              <img src="/icons/phosphor/code.svg" />
             )}
             {link.name === "Developer's Guide" && (
-              <img src="icons/phosphor/book-open.svg" />
+              <img src="/icons/phosphor/book-open.svg" />
             )}
             {link.name === "Latest Builds" && (
-              <img src="icons/phosphor/download.svg" />
+              <img src="/icons/phosphor/download.svg" />
             )}
             {link.name}
           </li>
