@@ -8,6 +8,6 @@ export default defineConfig({
   // and so that download.html and download/ both work.
   build: {format: 'file'},
   // Make sure we don't confuse ourselves during development.
-  trailingSlash: 'never',
+  trailingSlash: 'ignore',
   integrations: [preact()]
 });
