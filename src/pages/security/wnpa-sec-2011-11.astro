@@ -1,0 +1,140 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `1.6.0 up to and including
+1.6.0
+`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "1.6.0 up to and including 1.6.0"; 
+}
+
+const related = `
+<a href="wnpa-sec-2011-10.html">wnpa-sec-2011-10</a>
+(Lucent/Ascend file parser and ANSI MAP vulnerabilities in Wireshark version 1.4.0 to 1.4.7)
+<a href="wnpa-sec-2011-09.html">wnpa-sec-2011-09</a>
+(Lucent/Ascend file parser vulnerability in Wireshark version 1.2.0 to 1.2.17)
+`;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("[]")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("[]")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2011-11 Lucent/Ascend file parser and ANSI MAP vulnerabilities in Wireshark">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2011-11 &#183; Lucent/Ascend file parser and ANSI MAP vulnerabilities in Wireshark</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Lucent/Ascend file parser and ANSI MAP vulnerabilities in Wireshark</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2011-11</p>
+    
+    <p><strong>Date:</strong> July 18, 2011</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 1.6.1</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+Wireshark 1.6.1 fixes the following vulnerabilities:
+</p>
+
+<p>
+<ul>
+
+<li>
+    The Lucent/Ascend file parser was susceptible to an infinite loop.
+    <!-- Fixed in trunk: r37625 -->
+    <!-- Fixed in trunk-1.6: r????? -->
+    <!-- Fixed in trunk-1.4: r????? -->
+    <!-- Fixed in trunk-1.2: r37809 -->
+    </br>
+    Versions affected: 1.2.0 to 1.2.17, 1.4.0 to 1.4.7, and 1.6.0.
+    </br>
+    <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-2597">CVE-2011-2597</a>
+
+<li>
+    The ANSI MAP dissector was susceptible to an infinite loop.
+    <!-- Fixed in trunk: r37930 -->
+    <!-- Fixed in trunk-1.6: r37966 -->
+    <!-- Fixed in trunk-1.4: r38010 -->
+    (<ulink url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=6044">Bug
+    6044</ulink>)
+    </br>
+    Versions affected: 1.4.0 to 1.4.7 and 1.6.0.
+    </br>
+    <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-2698">CVE-2011-2698</a>
+
+</ul>
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash by injecting a series of malformed
+packets onto the wire or by convincing someone to read a malformed packet trace
+file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.6.1 or later.
+Although you can disable the ANSI MAP dissector it is not possible to work
+around the Lucent/Ascend parser bug.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

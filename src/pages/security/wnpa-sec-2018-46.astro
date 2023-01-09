@@ -1,0 +1,113 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `2.6.0 to 2.6.2, 2.4.0 to 2.4.8, 2.2.0 to 2.2.16`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "${start_version} up to and including ${end_version}"; 
+}
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("['15022']")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("['2018-16057']")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2018-46 Radiotap dissector crash">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2018-46 &#183; Radiotap dissector crash</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Radiotap dissector crash</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2018-46</p>
+    
+    <p><strong>Date:</strong> August 29, 2018</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 2.6.3, 2.4.9, 2.2.17</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The Radiotap dissector could crash.
+<!--
+  Fixed in master: 739eebd3d2
+  Fixed in master-2.6: 1576ae10e7
+  Fixed in master-2.4: bbf46eb46a
+  Fixed in master-2.2: af9fc0e15e
+-->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark
+crash
+<!--
+consume excessive CPU resources
+-->
+by injecting a malformed packet onto the wire or
+by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 2.6.3, 2.4.9, 2.2.17 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

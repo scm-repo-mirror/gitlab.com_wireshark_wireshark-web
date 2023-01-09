@@ -1,0 +1,113 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `3.6.0 to 3.6.7, 3.4.0 to 3.4.15`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "${start_version} up to and including ${end_version}"; 
+}
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("['18307']")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("['2022-3190']")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2022-06 F5 Ethernet Trailer dissector infinite loop">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2022-06 &#183; F5 Ethernet Trailer dissector infinite loop</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> F5 Ethernet Trailer dissector infinite loop</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2022-06</p>
+    
+    <p><strong>Date:</strong> September 7, 2022</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 3.6.8, 3.4.16</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The F5 Ethernet Trailer dissector could go into an infinite loop.
+Discovered by Jason Cohen.
+<!--
+  Fixed in master: 67326401a5
+  Fixed in release-3.6: 68c3d706c7
+  Fixed in release-3.4: 0664b90b35
+-->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark
+<!--
+crash
+-->
+consume excessive CPU resources
+by injecting a malformed packet onto the wire or
+by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 3.6.8, 3.4.16 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

@@ -1,0 +1,128 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `1.2.0 up to and including
+1.2.10
+`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "1.2.0 up to and including 1.2.10"; 
+}
+
+const related = `<a href="wnpa-sec-2010-10.html">wnpa-sec-2010-10</a> (DLL hijacking vulnerability in Wireshark version 1.2.0 to 1.2.10)
+`;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("[]")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("[]")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2010-10 DLL hijacking vulnerability in Wireshark">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2010-10 &#183; DLL hijacking vulnerability in Wireshark</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> DLL hijacking vulnerability in Wireshark</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2010-10</p>
+    
+    <p><strong>Date:</strong> August 30, 2010</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 1.2.11</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+Wireshark 1.2.11 fixes the following vulnerability:
+</p>
+
+<p>
+<ul>
+
+<li>
+  Wireshark is vulnerable to DLL hijacking as described in
+  <ulink url="http://www.microsoft.com/technet/security/advisory/2269637.mspx">Microsoft
+  Security Advisory 2269637</ulink>. This problem is fully fixed on
+  Windows XP SP1 and later. It is partially fixed on Windows 2000 and
+  XP without service packs. We expect to address those platforms in
+  future releases. If you are running Wireshark on Windows 2000 or XP
+  we recommend that you only open capture files within Wireshark.
+  <!-- Fixed in trunk: r33916, r33917, r33924, r33925, r33958 -->
+  <!-- Fixed in trunk-1.4: r33932, r33934, r33957 -->
+  <!-- Fixed in trunk-1.2: r33935, r33956 -->
+  <!-- Fixed in trunk-1.0: r33940, r33943, r33953 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=5133">Bug
+  5133</a>)
+  <br>
+  Versions affected: 0.8.4 to 1.0.15, 1.2.0 to 1.2.10
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-3133">CVE-2010-3133</a>
+
+</ul>
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark to run hostile code by placing a
+specially-coded DLL in the same directory as a capture file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.2.11 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

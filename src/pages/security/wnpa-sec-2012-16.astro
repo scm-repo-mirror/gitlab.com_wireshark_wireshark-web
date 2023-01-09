@@ -1,0 +1,111 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `1.8.0 to 1.8.1
+`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "${start_version} up to and including ${end_version}"; 
+}
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = `
+<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=7563">Wireshark bug 7563</a>
+<br/>
+<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-4294">CVE-2012-4294</a>
+<br/>
+<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-4295">CVE-2012-4295</a>
+`;
+
+const issue_ids = [];
+for (const iid of eval("[]")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("[]")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2012-16 Wireshark ERF dissector flaws">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2012-16 &#183; Wireshark ERF dissector flaws</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Wireshark ERF dissector flaws</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2012-16</p>
+    
+    <p><strong>Date:</strong> August 15, 2012</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 1.8.2</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The ERF dissector could overflow a buffer. Reported by Laurent Butti.
+<!-- Fixed in trunk: r44306, r44377, r44419 -->
+<!-- Fixed in trunk-1.8: r44347, r44431 -->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash, hang, or execute code by
+injecting a malformed packet onto the wire or by convincing someone to read a
+malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.8.2 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

@@ -1,0 +1,107 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `1.10.0, 1.8.0 to 1.8.8`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "${start_version} up to and including ${end_version}"; 
+}
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = `<br/><a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=8923">Wireshark bug 8923</a>
+<br/><a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-4931">CVE-2013-4931</a>
+`;
+
+const issue_ids = [];
+for (const iid of eval("[]")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("[]")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2013-49 GSM RR dissector large loop">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2013-49 &#183; GSM RR dissector large loop</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> GSM RR dissector large loop</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2013-49</p>
+    
+    <p><strong>Date:</strong> July 26, 2013</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 1.10.1, 1.8.9</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The GSM RR dissector (and possibly others) could go into a large loop.
+<!-- Fixed in trunk: r50504 -->
+<!-- Fixed in trunk-1.10: r50505 -->
+<!-- Fixed in trunk-1.8: r50506 -->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark consume excessive CPU resources
+by injecting a malformed packet onto the wire or by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.10.1, 1.8.9 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

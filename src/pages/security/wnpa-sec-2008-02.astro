@@ -1,0 +1,162 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `0.99.2 up to and including 0.99.8
+`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "${start_version} up to and including ${end_version}"; 
+}
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("[]")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("[]")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2008-02 Multiple problems in Wireshark">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2008-02 &#183; Multiple problems in Wireshark</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Multiple problems in Wireshark</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2008-02</p>
+    
+    <p><strong>Date:</strong> March 31, 2008</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 1.0.0</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+Wireshark 1.0.0 fixes the following vulnerabilities:
+</p>
+
+<ul>
+
+<li>
+  The X.509sat dissector could crash.
+  <!-- Fixed in r24543 -->
+  (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2329" name="2329">)
+  <br />
+  Versions affected: 0.99.5 to 0.99.8
+  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????">CVE-2008-????</ulink> -->
+
+<li>
+  The Roofnet dissector could crash on Windows, Solaris, and
+  other platforms.
+  <!-- Fixed in r24555 -->
+  (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2331" name="2331">)
+  <br />
+  Versions affected: 0.99.5 to 0.99.8
+  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????">CVE-2008-????</ulink> -->
+
+<li>
+  The LDAP dissector could crash on Windows and other platforms.
+  <!-- Fixed in 24660 -->
+  (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1613" name="1613">)
+  <br />
+  Versions affected: 0.99.2 to 0.99.8
+  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????">CVE-2008-????</ulink> -->
+
+<li>
+  The SCCP dissector could crash while using the "decode as" feature.
+  <!-- Fixed in 24740 -->
+  (Bug <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2392" name="2392">)
+  <br />
+  Versions affected: 0.99.6 to 0.99.8
+  <!-- <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-????">CVE-2008-????</ulink> -->
+
+</ul>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crashby injecting a purposefully malformed
+packet onto the wire or by convincing someone to read a malformed packet trace
+file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.0.0 or later.
+</p>
+
+<p>
+If are running Wireshark 0.99.8 or earlier and
+cannot upgrade, you can work around each of the problems listed above
+by doing the following:
+</p>
+
+<ul class="item-list">
+
+  <li>Disable the LDAP, Roofnet, and X.509sat dissectors:
+
+    <ul>
+
+      <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+
+      <li>Make sure "LDAP," "Roofnet," and "X509SAT" are un-checked.
+
+      <li>Click "Save", then click "OK".
+
+    </ul>
+
+</ul>
+
+</div>
+
+</section>
+
+</InfoPage>

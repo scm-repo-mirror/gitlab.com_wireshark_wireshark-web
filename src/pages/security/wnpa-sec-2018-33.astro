@@ -1,0 +1,113 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `2.6.0, 2.4.0 to 2.4.6, 2.2.0 to 2.2.14`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "${start_version} up to and including ${end_version}"; 
+}
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("['14703']")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("['2018-11359']")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2018-33 Multiple dissectors could crash">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2018-33 &#183; Multiple dissectors could crash</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Multiple dissectors could crash</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2018-33</p>
+    
+    <p><strong>Date:</strong> May 22, 2018</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 2.6.1, 2.4.7, 2.2.15</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The RRC dissector and other dissectors could crash.
+<!--
+  Fixed in master: 40dbc0ccf2
+  Fixed in master-2.6: e50f7ced83
+  Fixed in master-2.4: fb9e31f0aa
+  Fixed in master-2.2: beaebe91b1
+-->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark
+crash
+<!--
+consume excessive CPU resources
+-->
+by injecting a malformed packet onto the wire or
+by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 2.6.1, 2.4.7, 2.2.15 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

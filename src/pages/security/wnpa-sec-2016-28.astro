@@ -1,0 +1,111 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `1.12.0 to 1.12.10`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "${start_version} up to and including ${end_version}"; 
+}
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("['12293']")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("['2016-4085']")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2016-28 NCP dissector crash">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2016-28 &#183; NCP dissector crash</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> NCP dissector crash</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2016-28</p>
+    
+    <p><strong>Date:</strong> April 22, 2016</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 1.12.11</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The NCP dissector could crash.
+Discovered by Chris Benedict.
+<!-- Fixed in master: N/A -->
+<!-- Fixed in master-2.0: N/A -->
+<!-- Fixed in master-1.12: 99efcb0 -->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark
+crash
+<!--
+consume excessive CPU resources
+-->
+by injecting a malformed packet onto the wire or
+by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.12.11 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

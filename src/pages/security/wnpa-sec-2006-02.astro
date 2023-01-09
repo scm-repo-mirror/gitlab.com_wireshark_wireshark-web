@@ -1,0 +1,179 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `0.7.9 up to and including 0.99.2
+`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "${start_version} up to and including ${end_version}"; 
+}
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("[]")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("[]")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2006-02 Multiple problems in Wireshark (Ethereal)">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2006-02 &#183; Multiple problems in Wireshark (Ethereal)</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Multiple problems in Wireshark (Ethereal)</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2006-02</p>
+    
+    <p><strong>Date:</strong> August 23, 2006</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 0.99.3</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+Wireshark 0.99.3 fixes the following vulnerabilities:
+</p>
+
+<ul class="item-list">
+
+<li>
+    The SCSI dissector could crash.
+    <!-- Fixed in r18832 -->
+    <!-- Bug IDs: 1034 -->
+    Versions affected: 0.99.2.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-4330">CVE-2006-4330</a>
+
+<li>
+    If Wireshark was compiled with ESP decryption support, the
+    IPsec ESP preference parser was susceptible to off-by-one
+    errors.
+    <!-- Fixed in r18856, r18915, r18943 -->
+    <!-- Bug IDs: None -->
+    Versions affected: 0.99.2.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-4331">CVE-2006-4331</a>
+
+<li>
+    The DHCP dissector (and possibly others) in the Windows version of
+    Wireshark could trigger a bug in Glib and crash.
+    <!-- Fixed in r18883 -->
+    <!-- Bug IDs: 1025 -->
+    <!-- Gnome bug ID: 351034 -->
+    Versions affected: 0.10.13 - 0.99.2.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-4332">CVE-2006-4332</a>
+
+<li>
+    If the SSCOP dissector has a port range configured
+    <strong>and</strong> the SSCOP payload protocol is
+    Q.2931, a malformed packet could make the Q.2931 dissector
+    use up available memory.  No port range is configured
+    by default.
+    <!-- Fixed in r18992 -->
+    <!-- Bug IDs: None -->
+    Versions affected: 0.7.9 - 0.99.2.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-4333">CVE-2006-4333</a>
+
+</ul>
+
+<h2>Impact</h2>
+
+	It may be possible to make Wireshark or Ethereal crash, use
+	up available memory, or run arbitrary code by injecting a
+	purposefully malformed packet onto the wire or by convincing
+	someone to read a malformed packet trace file.
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 0.99.3.
+</p>
+
+<p>
+If are running Wireshark 0.99.2 or Ethereal 0.99.0 or earlier and
+cannot upgrade, you can work around each of the problems listed above
+by doing the following:
+</p>
+
+<ul class="item-list">
+
+  <li>Disable the SCSI and Q.2931 dissectors.  If you're running
+  Wireshark under Windows, disable the DHCP dissector.
+
+    <ul class="item-list">
+
+      <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+
+      <li>Make sure "SCSI", "Q.2931", and "BOOTP/DHCP" (if needed)
+      are un-checked.
+
+      <li>Click "Save", then click "OK".
+
+    </ul>
+
+  <li>If your copy of Wireshark has ESP decryption compiled in, make
+  sure it's disabled.
+
+    <ul class="item-list">
+
+      <li>Select <em>Edit&#8594;Preferences</em>, then
+      <em>Protocols&#8594;ESP</em> from the menu.
+
+      <li>Make sure "Attempt to detect/decode encrypted ESP payloads"
+      is un-checked.
+
+    </ul>
+
+</ul>
+
+</div>
+
+</section>
+
+</InfoPage>

@@ -1,0 +1,137 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `0.10.8 up to and including
+1.0.14
+`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "0.10.8 up to and including 1.0.14"; 
+}
+
+const related = `<a href="wnpa-sec-2010-08.html">wnpa-sec-2010-08</a> (Multiple vulnerbilities in Wireshark version 1.2.0 to 1.2.9 )
+`;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("[]")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("[]")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2010-07 Vulnerabilities in Wireshark">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2010-07 &#183; Vulnerabilities in Wireshark</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Vulnerabilities in Wireshark</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2010-07</p>
+    
+    <p><strong>Date:</strong> July 29, 2010</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 1.0.15</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+Wireshark 1.0.15 fixes the following vulnerabilities:
+</p>
+
+<p>
+<ul>
+
+<li>
+  The SigComp Universal Decompressor Virtual Machine could overrun a buffer.
+  <!-- Fixed in trunk: r33321 -->
+  <!-- Fixed in trunk-1.2: r33547 -->
+  <!-- Fixed in trunk-1.0: r33363 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4867">Bug
+  4867</a>)
+  <br>
+  Versions affected: 0.10.8 to 1.0.14, 1.2.0 to 1.2.9
+  <br>
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-2995">CVE-2010-2995</a>
+
+<li>
+  Due to a regression the ASN.1 BER dissector could exhaust stack memory.
+  <!-- Fixed in trunk: r33505 -->
+  <!-- Fixed in trunk-1.2: r33508 -->
+  <!-- Fixed in trunk-1.0: r33662 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4984">Bug
+  4984</a>)
+  <br>
+  Versions affected: 0.10.13 to 1.0.14, 1.2.0 to 1.2.9
+  <br>
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-2994">CVE-2010-2994</a>
+
+</ul>
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash, hang, or execute code by injecting a
+series of malformed packets onto the wire or by convincing someone to read a
+malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.0.15 or later.
+Due to the nature of these bugs we do not recommend trying to work around the
+problem by disabling dissectors.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

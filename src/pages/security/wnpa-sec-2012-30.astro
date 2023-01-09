@@ -1,0 +1,108 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `1.8.0 to 1.8.3
+`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "${start_version} up to and including ${end_version}"; 
+}
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = `
+<!--<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-X">CVE-2012-X</a>-->
+`;
+
+const issue_ids = [];
+for (const iid of eval("[]")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("[]")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2012-30 Wireshark pcap-ng host name disclosure">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2012-30 &#183; Wireshark pcap-ng host name disclosure</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Wireshark pcap-ng host name disclosure</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2012-30</p>
+    
+    <p><strong>Date:</strong> November 28, 2012</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 1.8.4</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+Wireshark could leak potentially sensitive host name resolution
+information when working with multiple pcap-ng files. Discovered by
+Laura Chappell.
+<!-- Fixed in trunk: r45511, r45674, r46238 -->
+<!-- Fixed in trunk-1.8: r46211, r46241 -->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+Pcap-ng files created with Wireshark could contain sensitive host name
+information.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.8.4 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

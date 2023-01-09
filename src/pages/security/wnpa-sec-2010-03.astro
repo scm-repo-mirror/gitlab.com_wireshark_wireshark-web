@@ -1,0 +1,146 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `0.9.6 up to and including
+1.0.12
+`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "0.9.6 up to and including 1.0.12"; 
+}
+
+const related = `<a href="wnpa-sec-2010-04.html">wnpa-sec-2010-04</a> (DOCSIS vulnerabilities in Wireshark version 1.2.0 to 1.2.7 )
+`;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("[]")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("[]")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2010-03 DOCSIS vulnerabilities in Wireshark">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2010-03 &#183; DOCSIS vulnerabilities in Wireshark</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> DOCSIS vulnerabilities in Wireshark</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2010-03</p>
+    
+    <p><strong>Date:</strong> May 5, 2010</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 1.0.13</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+Wireshark 1.0.13 fixes the following vulnerability:
+</p>
+
+<p>
+<ul>
+
+<li>
+  The DOCSIS dissector could crash.
+  <!-- Fixed in trunk: r32396, r32398, r32400 -->
+  <!-- Fixed in trunk-1.2: r32655 -->
+  <!-- Fixed in trunk-1.0: r32662 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4644">Bug
+  4644</a> &amp;
+  <a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4646">bug
+  4646</a>)
+  <br>
+  Versions affected: 0.9.6 to 1.0.12
+  <br>
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2010-1455">CVE-2010-1455</a>
+
+</ul>
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.0.13 or later.
+</p>
+
+<p>
+If are running Wireshark {{ end_version }} or earlier (including Ethereal)
+and cannot upgrade, you can work around each of the problems listed above by
+doing the following:
+</p>
+
+<ul class="item-list">
+
+  <li>Disable the affected dissectors:
+
+    <ul>
+
+      <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+
+      <li>Make sure "DOCSIS" is un-checked.
+
+      <li>Click "Save", then click "OK".
+
+    </ul>
+
+</ul>
+
+</div>
+
+</section>
+
+</InfoPage>

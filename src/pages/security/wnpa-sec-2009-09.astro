@@ -1,0 +1,136 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `0.9.0 up to and including
+1.2.4
+`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "0.9.0 up to and including 1.2.4"; 
+}
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("[]")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("[]")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2009-09 Multiple vulnerabilities in Wireshark">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2009-09 &#183; Multiple vulnerabilities in Wireshark</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Multiple vulnerabilities in Wireshark</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2009-09</p>
+    
+    <p><strong>Date:</strong> December 17, 2009</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 1.2.5</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+Wireshark 1.2.5 fixes the following vulnerabilities:
+</p>
+
+<ul>
+
+<li>
+  The Daintree SNA file parser could overflow a buffer.
+  <!-- Fixed in trunk: r31172, r31173 -->
+  <!-- Fixed in trunk-1.2: r31211 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4294">Bug
+  4294</a>)<br>
+  Versions affected: 1.2.0 to 1.2.4
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-4376">CVE-2009-4376</a>
+
+<li>
+  The SMB and SMB2 dissectors could crash.
+  <!-- Fixed in trunk: r31187 -->
+  <!-- Fixed in trunk-1.2: r31211 -->
+  <!-- Fixed in trunk-1.0: pending -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4301">Bug
+  4301</a>)<br>
+  Versions affected: 0.9.0 to 1.2.4
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-4377">CVE-2009-4377</a>
+
+<li>
+  The IPMI dissector could crash on Windows.
+  <!-- Fixed in trunk: r31187 -->
+  <!-- Fixed in trunk-1.2: r31211 -->
+  (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4319">Bug
+  4319</a>)<br>
+  Versions affected: 1.2.0 to 1.2.4
+  <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-4378">CVE-2009-4378</a>
+
+</ul>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash remotely or by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.2.5 or later. Due to the nature of the
+Daintree SNA vulnerability, there is no workaround.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

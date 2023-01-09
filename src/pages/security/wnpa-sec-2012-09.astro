@@ -1,0 +1,109 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `1.4.0 to 1.4.12, 1.6.0 to 1.6.7
+`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "${start_version} up to and including ${end_version}"; 
+}
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = `
+<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=7138">Wireshark bug 7138</a>
+<br/>
+<a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-2393">CVE-2012-2393</a>
+`;
+
+const issue_ids = [];
+for (const iid of eval("[]")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("[]")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2012-09 Wireshark DIAMETER memory allocation flaw">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2012-09 &#183; Wireshark DIAMETER memory allocation flaw</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Wireshark DIAMETER memory allocation flaw</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2012-09</p>
+    
+    <p><strong>Date:</strong> May 21, 2012</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 1.4.13, 1.6.8</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The DIAMETER dissector could try to allocate memory improperly and crash.
+<!-- Fixed in trunk: r42200 -->
+<!-- Fixed in trunk-1.6: r42369 -->
+<!-- Fixed in trunk-1.4: r42691 -->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash by injecting a malformed packet onto
+the wire or by convincing someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.4.13, 1.6.8 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

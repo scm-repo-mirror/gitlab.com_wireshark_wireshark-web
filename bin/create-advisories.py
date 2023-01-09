@@ -7,16 +7,18 @@
 #
 
 import codecs
-import sys
+import datetime
 import glob
+import json
 import os
 import os.path
 import re
-from types import *
+import sys
 import time
-import datetime
 import yaml
+
 from string import Template
+from types import *
 
 #
 # Global variables
@@ -61,14 +63,18 @@ def prep_str(s):
 def main():
     security_path = os.path.join(os.path.dirname(__file__), '..', 'site', 'security')
     this_path = os.path.join('_bin', os.path.basename(__file__))
+    astro_advisory_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'pages', 'security')
     os.chdir(security_path)
 
     yadvisories = glob.glob(os.path.join('_src', 'wnpa-sec-20*.yml'))
     yadvisories.sort()
     yadvisories.reverse()
 
-    tmpl_f = codecs.open(os.path.join('_src', 'security-advisory-template.html'), mode='r', encoding='utf-8')
-    tmpl_data = tmpl_f.read().encode('ascii', 'xmlcharrefreplace').decode('utf-8')
+    with codecs.open(os.path.join('_src', 'security-advisory-template.html'), mode='r', encoding='utf-8') as m_tmpl_f:
+        m_tmpl_data = m_tmpl_f.read().encode('ascii', 'xmlcharrefreplace').decode('utf-8')
+
+    with codecs.open(os.path.join('_src', 'security-advisory-template.astro'), mode='r', encoding='utf-8') as a_tmpl_f:
+        a_tmpl_data = a_tmpl_f.read().encode('ascii', 'xmlcharrefreplace').decode('utf-8')
 
     # Write out our data
 
@@ -77,7 +83,7 @@ def main():
     advisory_list_f.write('{% set security_advisories = [\n')
 
     year = None
-    for yidx, yadv in enumerate(yadvisories):
+    for _, yadv in enumerate(yadvisories):
         res = adv_re.search(yadv)
         if res:
             template_vars = {'variable_definitions': ''}
@@ -93,9 +99,8 @@ def main():
     'advisories': [
 ''' % year)
 
-            yadv_f = codecs.open(yadv, mode='r', encoding='utf-8')
-            yadv_data = yadv_f.read().encode('ascii', 'xmlcharrefreplace')
-            yadv_f.close()
+            with codecs.open(yadv, mode='r', encoding='utf-8') as yadv_f:
+                yadv_data = yadv_f.read().encode('ascii', 'xmlcharrefreplace')
             advisory = yaml.safe_load(yadv_data)
             advisory['document_id'] = document_id
             advisory['filename'] = os.path.splitext(os.path.basename(yadv))[0] + '.html'
@@ -110,10 +115,9 @@ def main():
                     jlist = '[ ' + ', '.join(map(prep_str, advisory[key])) + ' ]'
                     template_vars['variable_definitions'] += '{%- set ' + key + " = " + jlist + " -%}\n"
             template_vars['body'] = advisory['body'].replace("'", r"\'")
-            hadv_f = open(advisory['filename'], 'w')
-            hadv_f.write(Template(tmpl_data).safe_substitute(template_vars))
-            hadv_f.close()
-
+            with open(advisory['filename'], 'w') as m_adv_f:
+                m_adv_f.write(Template(m_tmpl_data).safe_substitute(template_vars))
+    
             if '.x' in advisory['affected_versions'] or '.x' in advisory['fixed_versions']:
                 exit_err(yadv + ': Bad version information')
 
@@ -132,25 +136,65 @@ def main():
     advisory_list_f.write('] %}\n')
     advisory_list_f.close()
 
-    #    print_article(spec, out_type)
-    #else:
-    #    articles = []
-    #    fnames = os.listdir(news_dir())
-    #    for fname in fnames:
-    #        m = art_re.match(fname)
-    #        if m: articles.append(fname)
-    #    articles.sort()
-    #    articles.reverse()
-    #
-    #    try:
-    #        art_list = eval('articles[' + spec + ']')
-    #    except IndexError:
-    #        sys.exit(0)
-    #    if type(art_list) is StringType:
-    #        print_article(art_list, out_type)
-    #    else:
-    #        for art in art_list:
-    #            print_article(art, out_type)
+    # Write out our Astro index
+    advisories = []
+    section_init = {'year': '', 'advisories': []}
+    section_data = section_init.copy()
+    advisory_init = {
+        'affected_versions': '',
+        'related': '',
+        'issue_ids': '[]',
+        'cve_ids': '[]',
+        'references': '',
+        }
+
+    for _, yadv in enumerate(yadvisories):
+        res = adv_re.search(yadv)
+        if res is None:
+            sys.stderr.write(f'Skipping Astro advisory {yadv}\n')
+            continue
+
+        if section_data['year'] != res.group(2):
+            section_data = section_init.copy()
+            section_data['year'] = res.group(2)
+            section_data['advisories'] = []
+            advisories.append(section_data)
+
+        with codecs.open(yadv, mode='r', encoding='utf-8') as yadv_f:
+            yadv_data = yadv_f.read().encode('ascii', 'xmlcharrefreplace')
+        advisory = advisory_init.copy()
+        advisory['document_id'] = res.group(1)
+        advisory.update(yaml.safe_load(yadv_data))
+        advisory['name'] = advisory['name'].rstrip('.')
+        advisory['name'] = advisory['name'].rstrip()
+
+        # Jinja2 replacements from when we used Mynt
+        advisory['body'] = re.sub('{{\s*fixed_versions\s+}}', advisory['fixed_versions'], advisory['body'])
+        try:
+            advisory['affected_versions'] = re.sub('{{\s* start_version\s*}}', advisory['start_version'], advisory['affected_versions'])
+        except KeyError:
+            pass
+        try:
+            advisory['affected_versions'] = re.sub('{{\s* end_version\s*}}', advisory['end_version'], advisory['affected_versions'])
+        except KeyError:
+            pass
+
+        # for k in ('affected_versions', 'references', 'related'):
+        #     advisory[k] = advisory[k].rstrip()
+        #     advisory[k] = ' '.join(advisory[k].splitlines())
+
+        advisory_basename = os.path.basename(yadv)
+        astro_advisory_file = os.path.splitext(advisory_basename)[0] + '.astro'
+        with open(os.path.join(astro_advisory_path, astro_advisory_file), 'w') as a_advisory_file_f:
+            a_advisory_file_f.write(Template(a_tmpl_data).safe_substitute(advisory))
+
+        del advisory['body']
+        section_data['advisories'].append(advisory)
+
+    astro_advisories_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'components', 'SecurityAdvisories')
+    with open(os.path.join(astro_advisories_path, 'SecurityAdvisories.json'), 'w') as astro_advisory_list_f:
+        json.dump(advisories, astro_advisory_list_f, indent=2)
+
 
 #
 # On with the show

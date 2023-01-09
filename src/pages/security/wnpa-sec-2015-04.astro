@@ -1,0 +1,110 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `1.12.0 to 1.12.2, 1.10.0 to 1.10.11`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "${start_version} up to and including ${end_version}"; 
+}
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("['10823']")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("['2015-0563']")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2015-04 SMTP dissector crash">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2015-04 &#183; SMTP dissector crash</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> SMTP dissector crash</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2015-04</p>
+    
+    <p><strong>Date:</strong> January 7, 2015</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 1.12.3, 1.10.12</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The SMTP dissector could crash.
+<!-- Fixed in master: g8541578, g611cfd0 -->
+<!-- Fixed in master-1.12: ge3c0c98, gde70b34 -->
+<!-- Fixed in master-1.10: g2d23bcd, gda8282d -->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark
+crash
+<!--
+consume excessive CPU resources
+-->
+by injecting a malformed packet onto the wire or
+by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.12.3, 1.10.12 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

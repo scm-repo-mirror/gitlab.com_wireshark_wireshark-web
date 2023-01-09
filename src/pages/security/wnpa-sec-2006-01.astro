@@ -1,0 +1,202 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `0.8.16 up to and including 0.99.0
+`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "${start_version} up to and including ${end_version}"; 
+}
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("[]")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("[]")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2006-01 Multiple problems in Ethereal">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2006-01 &#183; Multiple problems in Ethereal</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Multiple problems in Ethereal</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2006-01</p>
+    
+    <p><strong>Date:</strong> July 17, 2006</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 0.99.2</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+Wireshark 0.99.2 fixes the following vulnerabilities:
+</p>
+
+<ul class="item-list">
+
+<li>
+    The GSM BSSMAP dissector could crash.
+    <!-- Fixed in r18586 -->
+    <!-- Bug IDs: none -->
+    Versions affected: 0.10.11 to 0.99.0.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-3627">CVE-2006-3627</a>
+
+</ul>
+
+      Ilja van Sprundel discovered the following vulnerabilities:
+
+<ul class="item-list">
+
+<li>
+    The ANSI MAP dissector was vulnerable to a format string overflow.
+    <!-- Fixed in r18677 -->
+    <!-- Bug IDs: none -->
+    Versions affected: 0.10.0 to 0.99.0.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-3628">CVE-2006-3628</a>
+
+<li>
+    The Checkpoint FW-1 dissector was vulnerable to a format string
+          overflow.
+    <!-- Fixed in r18677 -->
+    <!-- Bug IDs: none -->
+    Versions affected: 0.10.10 to 0.99.0.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-3628">CVE-2006-3628</a>
+
+<li>
+    The MQ dissector was vulnerable to a format string overflow.
+    <!-- Fixed in r18677 -->
+    <!-- Bug IDs: none -->
+    Versions affected: 0.10.4 to 0.99.0.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-3628">CVE-2006-3628</a>
+
+<li>
+    The XML dissector was vulnerable to a format string overflow.
+    <!-- Fixed in r18677 -->
+    <!-- Bug IDs: none -->
+    Versions affected: 0.10.13 to 0.99.0.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-3628">CVE-2006-3628</a>
+
+<li>
+    The MOUNT dissector could attempt to allocate large amounts of
+    memory.
+    <!-- Fixed in r18678, r18684, r18693 -->
+    <!-- Bug IDs: none -->
+    Versions affected: 0.9.4 to 0.99.0.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-3629">CVE-2006-3629</a>
+
+<li>
+    The NCP NMAS and NDPS dissectors were susceptible to
+    off-by-one errors.
+    <!-- Fixed in r18678, r18710 -->
+    <!-- Bug IDs: none -->
+    Versions affected: 0.9.7 to 0.99.0.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-3630">CVE-2006-3630</a>
+
+<li>
+    The NTP dissector was vulnerable to a format string overflow.
+    <!-- Fixed in r18678 -->
+    <!-- Bug IDs: none -->
+    Versions affected: 0.10.13 to 0.99.0.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-3628">CVE-2006-3628</a>
+
+<li>
+    The SSH dissector was vulnerable to an infinite loop.
+    <!-- Fixed in r18692, r18693 -->
+    <!-- Bug IDs: none -->
+    Versions affected: 0.9.10 to 0.99.0.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-3631">CVE-2006-3631</a>
+
+<li>
+    The NFS dissector may have been susceptible to a buffer overflow.
+    <!-- Fixed in r18699 -->
+    <!-- Bug IDs: none -->
+    Versions affected: 0.8.16 to 0.99.0.
+    CVE: <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2006-3632">CVE-2006-3632</a>
+
+</ul>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Ethereal crash, use up available
+memory, or run arbitrary code by injecting a purposefully
+malformed packet onto the wire or by convincing someone to read
+a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 0.99.2.
+</p>
+
+<p>
+If are running Ethereal 0.99.0 or earlier and cannot upgrade, you can disable
+each of the dissectors listed above by doing the following:
+</p>
+
+<ul class="item-list">
+
+  <li>Select <em>Analyze&#8594;Enabled Protocols...</em> from the menu.
+
+  <li>Make sure <strong>every</strong> protocol listed above is un-checked.
+
+  <li>Click "Save", then click "OK".
+
+</ul>
+
+</div>
+
+</section>
+
+</InfoPage>

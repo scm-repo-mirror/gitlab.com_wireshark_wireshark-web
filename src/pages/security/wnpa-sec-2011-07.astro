@@ -1,0 +1,171 @@
+---
+// Do not edit. Generated from ${raw_file} by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `1.2.0 up to and including
+1.2.16
+`;
+var affected_versions_html = affected_versions;
+if (!affected_versions) {
+    affected_versions_html = "1.2.0 up to and including 1.2.16"; 
+}
+
+const related = `<a href="wnpa-sec-2011-08.html">wnpa-sec-2011-08</a>
+(Multiple vulnerabilities in Wireshark version 1.4.0 to 1.4.6)
+`;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+
+const references = ``;
+
+const issue_ids = [];
+for (const iid of eval("[]")) {
+    issue_ids.push(iid);
+}
+
+const cve_ids = [];
+for (const cid of eval("[]")) {
+    cve_ids.push(cid);
+}
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2011-07 Multiple vulnerabilities in Wireshark">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2011-07 &#183; Multiple vulnerabilities in Wireshark</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Multiple vulnerabilities in Wireshark</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2011-07</p>
+    
+    <p><strong>Date:</strong> May 31, 2011</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    
+    <p><strong>Fixed versions:</strong> 1.2.17</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+Wireshark 1.2.17 fixes the following vulnerabilities:
+</p>
+
+<p>
+<ul>
+
+<li>
+    Large/infinite loop in the DICOM dissector.
+    <!-- Fixed in trunk: r36958 -->
+    <!-- Fixed in trunk-1.4: r37222 -->
+    <!-- Fixed in trunk-1.2: r37213 -->
+    (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=5876">Bug
+    5876</a>)
+    </br>
+    Versions affected: 1.2.0 to 1.2.16 and 1.4.0 to 1.4.6.</br>
+    <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-1957">CVE-2011-1957</a>
+
+<li>
+    Huzaifa Sidhpurwala of the Red Hat Security Response Team discovered
+    that a corrupted Diameter dictionary file could crash Wireshark.
+    <!-- Fixed in trunk: r37011 -->
+    <!-- Fixed in trunk-1.4: r37221 -->
+    <!-- Fixed in trunk-1.2: r37213 -->
+    </br>
+    Versions affected: 1.2.0 to 1.2.16 and 1.4.0 to 1.4.6.</br>
+    <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-1958">CVE-2011-1958</a>
+
+<li>
+    Huzaifa Sidhpurwala of the Red Hat Security Response Team discovered
+    that a corrupted snoop file could crash Wireshark.
+    <!-- Fixed in trunk: r37068 -->
+    <!-- Fixed in trunk-1.4: r37252 -->
+    <!-- Fixed in trunk-1.2: r37213 -->
+    (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=5912">Bug
+    5912</a>)
+    </br>
+    Versions affected: 1.2.0 to 1.2.16 and 1.4.0 to 1.4.6.</br>
+    <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-1959">CVE-2011-1959</a>
+
+<li>
+    David Maciejak of Fortinet's FortiGuard Labs discovered that
+    malformed compressed capture data could crash Wireshark.
+    <!-- Fixed in trunk: r37081 -->
+    <!-- Fixed in trunk-1.4: r37257 -->
+    <!-- Fixed in trunk-1.2: r37213 -->
+    (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=5908">Bug
+    5908</a>)
+    </br>
+    Versions affected: 1.2.0 to 1.2.16 and 1.4.0 to 1.4.6.</br>
+    <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-2174">CVE-2011-2174</a>
+
+<li>
+    Huzaifa Sidhpurwala of the Red Hat Security Response Team discovered
+    that a corrupted Visual Networks file could crash Wireshark.
+    <!-- Fixed in trunk: r37128 -->
+    <!-- Fixed in trunk-1.4: r37258 -->
+    <!-- Fixed in trunk-1.2: r37213 -->
+    (<a href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=5934">Bug
+    5934</a>)
+    </br>
+    Versions affected: 1.2.0 to 1.2.16 and 1.4.0 to 1.4.6.</br>
+    <a href="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-2175">CVE-2011-2175</a>
+
+</ul>
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark crash by injecting a series of malformed
+packets onto the wire or by convincing someone to read a malformed packet trace
+file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 1.2.17 or later.
+Due to the nature of these bugs we do not recommend trying to work around the
+problem by disabling individual dissectors.</p>
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>
