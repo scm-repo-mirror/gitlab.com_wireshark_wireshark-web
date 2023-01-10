@@ -57,15 +57,15 @@ const links = {
           },
           {
               name: "Documentation",
-              url: "/docs/"
+              url: "/docs"
           },
           {
               name: "Mailing Lists",
-              url: "/lists/"
+              url: "/lists"
           },
           {
               name: "Online Tools",
-              url: "/tools/"
+              url: "/tools"
           },
           {
               name: "Issue Tracker",
