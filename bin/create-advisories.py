@@ -116,7 +116,7 @@ def main():
                     template_vars['variable_definitions'] += '{%- set ' + key + " = " + jlist + " -%}\n"
             template_vars['body'] = advisory['body'].replace("'", r"\'")
             with open(advisory['filename'], 'w') as m_adv_f:
-                m_adv_f.write(Template(m_tmpl_data).safe_substitute(template_vars))
+                m_adv_f.write(Template(m_tmpl_data).substitute(template_vars))
     
             if '.x' in advisory['affected_versions'] or '.x' in advisory['fixed_versions']:
                 exit_err(yadv + ': Bad version information')
@@ -141,6 +141,8 @@ def main():
     section_init = {'year': '', 'advisories': []}
     section_data = section_init.copy()
     advisory_init = {
+        'start_version': 'Unknown',
+        'end_version': 'Unknown',
         'affected_versions': '',
         'related': '',
         'issue_ids': [],
@@ -163,6 +165,7 @@ def main():
         with codecs.open(yadv, mode='r', encoding='utf-8') as yadv_f:
             yadv_data = yadv_f.read().encode('ascii', 'xmlcharrefreplace')
         advisory = advisory_init.copy()
+        advisory['yaml_file'] = os.path.basename(yadv)
         advisory['document_id'] = res.group(1)
         advisory.update(yaml.safe_load(yadv_data))
         advisory['name'] = advisory['name'].rstrip('.')
@@ -179,10 +182,9 @@ def main():
         except KeyError:
             pass
 
-        advisory_basename = os.path.basename(yadv)
-        astro_advisory_file = os.path.splitext(advisory_basename)[0] + '.astro'
+        astro_advisory_file = os.path.splitext(advisory['yaml_file'])[0] + '.astro'
         with open(os.path.join(astro_advisory_path, astro_advisory_file), 'w') as a_advisory_file_f:
-            a_advisory_file_f.write(Template(a_tmpl_data).safe_substitute(advisory))
+            a_advisory_file_f.write(Template(a_tmpl_data).substitute(advisory))
 
         del advisory['body']
         section_data['advisories'].append(advisory)

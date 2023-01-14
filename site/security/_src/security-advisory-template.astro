@@ -1,5 +1,5 @@
 ---
-// Do not edit. Generated from ${raw_file} by create-advisories.py.
+// Do not edit. Generated from ${yaml_file} and security-advisory-template.astro by create-advisories.py.
 import InfoPage from "../../layouts/InfoPage.astro";
 
 const affected_versions = `${affected_versions}`;
@@ -27,11 +27,11 @@ if (references || issue_ids.length > 0 || cve_ids.length > 0) {
     }
 
     for (const iid of issue_ids) {
-        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/$${iid}">Wireshark issue $${iid}</a>.`;
     }
 
     for (const cid of cve_ids) {
-        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-$${cid}">CVE-$${cid}</a>.`;
     }
 
     references_html += "</p>";
