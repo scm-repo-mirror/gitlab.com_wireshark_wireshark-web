@@ -7,10 +7,6 @@ const affected_versions = `1.2.0 up to and including
 <p>
 <strong>Related:</strong> <a href="wnpa-sec-2010-03.html">wnpa-sec-2010-03</a> (DOCSIS vulnerabilities in Wireshark version 0.9.6 to 1.0.12)
 `;
-var affected_versions_html = affected_versions;
-if (!affected_versions) {
-    affected_versions_html = "1.2.0 up to and including 1.2.7"; 
-}
 
 const related = `<a href="wnpa-sec-2010-03.html">wnpa-sec-2010-03</a> (DOCSIS vulnerabilities in Wireshark version 0.9.6 to 1.0.12)
 `;
@@ -60,7 +56,7 @@ if (references || issue_ids.length > 0 || cve_ids.length > 0) {
     
     <p><strong>Date:</strong> May 5, 2010</p>
 
-    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
     
     <p><strong>Fixed versions:</strong> 1.2.8</p>
 

@@ -141,9 +141,6 @@ def main():
     section_init = {'year': '', 'advisories': []}
     section_data = section_init.copy()
     advisory_init = {
-        'start_version': 'Unknown',
-        'end_version': 'Unknown',
-        'affected_versions': '',
         'related': '',
         'issue_ids': [],
         'cve_ids': [],
@@ -170,6 +167,8 @@ def main():
         advisory.update(yaml.safe_load(yadv_data))
         advisory['name'] = advisory['name'].rstrip('.')
         advisory['name'] = advisory['name'].rstrip()
+        if not advisory['affected_versions']:
+            advisory['affected_versions'] = f"{advisory['start_version']} up to and including {advisory['end_version']}"
 
         # Jinja2 replacements from when we used Mynt
         advisory['body'] = re.sub('{{\s*fixed_versions\s+}}', advisory['fixed_versions'], advisory['body'])
@@ -184,6 +183,7 @@ def main():
 
         astro_advisory_file = os.path.splitext(advisory['yaml_file'])[0] + '.astro'
         with open(os.path.join(astro_advisory_path, astro_advisory_file), 'w') as a_advisory_file_f:
+            # print(f'Writing {astro_advisory_file}')
             a_advisory_file_f.write(Template(a_tmpl_data).substitute(advisory))
 
         del advisory['body']

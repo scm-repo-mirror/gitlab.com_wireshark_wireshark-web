@@ -5,10 +5,6 @@ import InfoPage from "../../layouts/InfoPage.astro";
 const affected_versions = `1.4.0 <!-- up to and including
 1.4.3 -->
 `;
-var affected_versions_html = affected_versions;
-if (!affected_versions) {
-    affected_versions_html = "1.4.0 up to and including 1.4.3"; 
-}
 
 const related = `<a href="wnpa-sec-2011-03.html">wnpa-sec-2011-03</a>
 (MAC-LTE and ENTTEC vulnerabilities in Wireshark version 1.2.0 to 1.2.14 )
@@ -59,7 +55,7 @@ if (references || issue_ids.length > 0 || cve_ids.length > 0) {
     
     <p><strong>Date:</strong> March 1, 2011</p>
 
-    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
     
     <p><strong>Fixed versions:</strong> 1.4.4</p>
 

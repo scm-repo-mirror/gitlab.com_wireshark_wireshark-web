@@ -5,10 +5,6 @@ import InfoPage from "../../layouts/InfoPage.astro";
 const affected_versions = `0.10.10 up to and including
 1.0.9
 `;
-var affected_versions_html = affected_versions;
-if (!affected_versions) {
-    affected_versions_html = "0.10.10 up to and including 1.0.9"; 
-}
 
 const related = ``;
 var related_html = "";
@@ -57,7 +53,7 @@ if (references || issue_ids.length > 0 || cve_ids.length > 0) {
     
     <p><strong>Date:</strong> October 26, 2009</p>
 
-    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
     
     <p><strong>Fixed versions:</strong> 1.0.10</p>
 

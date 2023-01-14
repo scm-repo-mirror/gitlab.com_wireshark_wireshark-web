@@ -5,10 +5,6 @@ import InfoPage from "../../layouts/InfoPage.astro";
 const affected_versions = `1.2.0 up to and including
 1.2.8
 `;
-var affected_versions_html = affected_versions;
-if (!affected_versions) {
-    affected_versions_html = "1.2.0 up to and including 1.2.8"; 
-}
 
 const related = `<a href="wnpa-sec-2010-05.html">wnpa-sec-2010-05</a> (Multiple in Wireshark version 0.8.20 to 1.0.13 )
 `;
@@ -58,7 +54,7 @@ if (references || issue_ids.length > 0 || cve_ids.length > 0) {
     
     <p><strong>Date:</strong> June 9, 2010</p>
 
-    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
     
     <p><strong>Fixed versions:</strong> 1.2.9</p>
 

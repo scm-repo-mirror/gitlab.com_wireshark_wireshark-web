@@ -3,10 +3,6 @@
 import InfoPage from "../../layouts/InfoPage.astro";
 
 const affected_versions = `${affected_versions}`;
-var affected_versions_html = affected_versions;
-if (!affected_versions) {
-    affected_versions_html = "${start_version} up to and including ${end_version}"; 
-}
 
 const related = `${related}`;
 var related_html = "";
@@ -55,7 +51,7 @@ if (references || issue_ids.length > 0 || cve_ids.length > 0) {
     
     <p><strong>Date:</strong> ${file_date}</p>
 
-    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
     
     <p><strong>Fixed versions:</strong> ${fixed_versions}</p>
 

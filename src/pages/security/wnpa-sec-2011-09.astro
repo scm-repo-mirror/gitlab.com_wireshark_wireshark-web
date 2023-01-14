@@ -5,10 +5,6 @@ import InfoPage from "../../layouts/InfoPage.astro";
 const affected_versions = `1.2.0 up to and including
 1.2.17
 `;
-var affected_versions_html = affected_versions;
-if (!affected_versions) {
-    affected_versions_html = "1.2.0 up to and including 1.2.17"; 
-}
 
 const related = `
 <a href="wnpa-sec-2011-11.html">wnpa-sec-2011-11</a>
@@ -62,7 +58,7 @@ if (references || issue_ids.length > 0 || cve_ids.length > 0) {
     
     <p><strong>Date:</strong> May 31, 2011</p>
 
-    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
     
     <p><strong>Fixed versions:</strong> 1.2.18</p>
 

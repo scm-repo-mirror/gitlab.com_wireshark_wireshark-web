@@ -5,10 +5,6 @@ import InfoPage from "../../layouts/InfoPage.astro";
 const affected_versions = `1.2.0 up to and including
 1.2.11
 `;
-var affected_versions_html = affected_versions;
-if (!affected_versions) {
-    affected_versions_html = "1.2.0 up to and including 1.2.11"; 
-}
 
 const related = `<a href="wnpa-sec-2010-12.html">wnpa-sec-2010-12</a>
 (ASN.1 BER vulnerability in Wireshark version 1.4.0 )
@@ -59,7 +55,7 @@ if (references || issue_ids.length > 0 || cve_ids.length > 0) {
     
     <p><strong>Date:</strong> October 11, 2010</p>
 
-    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions_html}/></p>
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
     
     <p><strong>Fixed versions:</strong> 1.2.12</p>
 
