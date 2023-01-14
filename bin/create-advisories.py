@@ -143,8 +143,8 @@ def main():
     advisory_init = {
         'affected_versions': '',
         'related': '',
-        'issue_ids': '[]',
-        'cve_ids': '[]',
+        'issue_ids': [],
+        'cve_ids': [],
         'references': '',
         }
 
@@ -178,10 +178,6 @@ def main():
             advisory['affected_versions'] = re.sub('{{\s* end_version\s*}}', advisory['end_version'], advisory['affected_versions'])
         except KeyError:
             pass
-
-        # for k in ('affected_versions', 'references', 'related'):
-        #     advisory[k] = advisory[k].rstrip()
-        #     advisory[k] = ' '.join(advisory[k].splitlines())
 
         advisory_basename = os.path.basename(yadv)
         astro_advisory_file = os.path.splitext(advisory_basename)[0] + '.astro'

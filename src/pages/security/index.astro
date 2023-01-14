@@ -9,7 +9,7 @@ for (const advisory_info of SecurityAdvisories) {
     subsection.advisories = "";
     for (const advisory of advisory_info.advisories) {
         subsection.advisories += `\n`
-            + `<p><a href="security/${advisory.document_id}.html">${advisory.document_id}</a>.`
+            + `<p><a href="${advisory.document_id}.html">${advisory.document_id}</a>.`
             + ` ${advisory.name}.`
             + ` Fixed in ${advisory.fixed_versions}.`
             + `</p>`;

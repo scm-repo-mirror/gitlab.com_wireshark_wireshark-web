@@ -14,19 +14,10 @@ if (related) {
     related_html = "<p><strong>Related:</strong> " + related + "</p>";
 }
 
-
 const references = `<br/><a href="https://code.google.com/p/google-security-research/issues/detail?id=647">Project Zero Issue 647</a>
 `;
-
-const issue_ids = [];
-for (const iid of eval("['11795']")) {
-    issue_ids.push(iid);
-}
-
-const cve_ids = [];
-for (const cid of eval("['2016-4415']")) {
-    cve_ids.push(cid);
-}
+const issue_ids = ['11795'];
+const cve_ids = ['2016-4415'];
 
 var references_html = "";
 if (references || issue_ids.length > 0 || cve_ids.length > 0) {

@@ -14,18 +14,9 @@ if (related) {
     related_html = "<p><strong>Related:</strong> " + related + "</p>";
 }
 
-
 const references = ``;
-
-const issue_ids = [];
-for (const iid of eval("['17829', '17842', '17847', '17855', '17891', '17925', '17926', '17931', '17932', '17933']")) {
-    issue_ids.push(iid);
-}
-
-const cve_ids = [];
-for (const cid of eval("['2022-0585']")) {
-    cve_ids.push(cid);
-}
+const issue_ids = ['17829', '17842', '17847', '17855', '17891', '17925', '17926', '17931', '17932', '17933'];
+const cve_ids = ['2022-0585'];
 
 var references_html = "";
 if (references || issue_ids.length > 0 || cve_ids.length > 0) {

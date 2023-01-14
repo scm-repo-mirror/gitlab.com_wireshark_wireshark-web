@@ -15,23 +15,14 @@ if (related) {
     related_html = "<p><strong>Related:</strong> " + related + "</p>";
 }
 
-
 const references = `
 <ulink url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=6135">Bug
 6135</ulink>
 <br/>
 <ulink url="http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2011-3483">CVE-2011-3483</ulink>
 `;
-
 const issue_ids = [];
-for (const iid of eval("[]")) {
-    issue_ids.push(iid);
-}
-
 const cve_ids = [];
-for (const cid of eval("[]")) {
-    cve_ids.push(cid);
-}
 
 var references_html = "";
 if (references || issue_ids.length > 0 || cve_ids.length > 0) {

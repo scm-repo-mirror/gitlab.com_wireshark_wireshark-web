@@ -14,18 +14,9 @@ if (related) {
     related_html = "<p><strong>Related:</strong> " + related + "</p>";
 }
 
-
 const references = ``;
-
-const issue_ids = [];
-for (const iid of eval("['10720', '10806']")) {
-    issue_ids.push(iid);
-}
-
-const cve_ids = [];
-for (const cid of eval("['2015-0559', '2015-0560']")) {
-    cve_ids.push(cid);
-}
+const issue_ids = ['10720', '10806'];
+const cve_ids = ['2015-0559', '2015-0560'];
 
 var references_html = "";
 if (references || issue_ids.length > 0 || cve_ids.length > 0) {
