@@ -162,7 +162,6 @@ def main():
         with codecs.open(yadv, mode='r', encoding='utf-8') as yadv_f:
             yadv_data = yadv_f.read().encode('ascii', 'xmlcharrefreplace')
         advisory = advisory_init.copy()
-        advisory['yaml_file'] = os.path.basename(yadv)
         advisory['document_id'] = res.group(1)
         advisory.update(yaml.safe_load(yadv_data))
         advisory['name'] = advisory['name'].rstrip('.')
@@ -181,7 +180,7 @@ def main():
         except KeyError:
             pass
 
-        astro_advisory_file = os.path.splitext(advisory['yaml_file'])[0] + '.astro'
+        astro_advisory_file = advisory['document_id'] + '.astro'
         with open(os.path.join(astro_advisory_path, astro_advisory_file), 'w') as a_advisory_file_f:
             # print(f'Writing {astro_advisory_file}')
             a_advisory_file_f.write(Template(a_tmpl_data).substitute(advisory))
