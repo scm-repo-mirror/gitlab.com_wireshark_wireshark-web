@@ -21,7 +21,7 @@ const Footer = () => {
           height="40px"
           width="150px"
         />
-        <p>© {new Date().getFullYear()} Wireshark Foundation</p>
+        <p>© <a href={links.foundation.url}>{links.foundation.name}</a></p>
         <a href="https://www.facebook.com/WiresharkNews/" target="_blank">
           Facebook
         </a>
@@ -41,9 +41,6 @@ const Footer = () => {
           <li>Get Wireshark</li>
           <li>
             <a href={links.download.url}>{links.download.name}</a>
-          </li>
-          <li>
-            <a href="/lists/">Mailing Lists</a>
           </li>
           <li>
             <a href="/code-of-conduct.html">Code of Conduct</a>
@@ -67,9 +64,6 @@ const Footer = () => {
             <a href="https://gitlab.com/wireshark/wireshark/-/tree/master">Browse the Code</a>
           </li>
           <li>
-            <a href="tools/oui.html">Online Tools</a>
-          </li>
-          <li>
             <a href="/about.html#authors">Authors</a>
           </li>
           <li>
@@ -90,6 +84,9 @@ const Footer = () => {
             <a href={links.getAcquainted.subLinks[0].url}>
               {links.getAcquainted.subLinks[0].name}
             </a>
+          </li>
+          <li>
+            <a href={links.news.url}>{links.news.name}</a>
           </li>
           <li>
             <a href={links.sharkFest.url}>{links.sharkFest.name}</a>

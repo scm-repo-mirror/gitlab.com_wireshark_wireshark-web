@@ -82,6 +82,9 @@ const Header: FunctionComponent = () => {
           </a>
           <ul>
             <li>
+              <a href={links.news.url}>{links.news.name}</a>
+            </li>
+            <li>
               <a href={links.sharkFest.url}>{links.sharkFest.name}</a>
             </li>
             <li>

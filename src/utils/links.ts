@@ -3,6 +3,14 @@ const links = {
       name: "Download",
       url: "/download.html"
   },
+  foundation: {
+    name: "Wireshark Foundation",
+    url: "https://wiresharkfoundation.org/"
+  },
+  news: {
+    name: "News",
+    url: "/news/"
+  },
   sharkFest: {
       name: "SharkFest",
       url: "https://sharkfest.wireshark.org"
@@ -13,7 +21,7 @@ const links = {
   },
   shop: {
     name: "Shop",
-    url: "/shop"
+    url: "/shop/"
   },
   members: {
     name: "Members",
@@ -21,7 +29,7 @@ const links = {
   },
   donate: {
     name: "Donate",
-    url: "/donate"
+    url: "/donate/"
   },
   getAcquainted: {
       name: "Get Acquainted",
@@ -57,15 +65,15 @@ const links = {
           },
           {
               name: "Documentation",
-              url: "/docs"
+              url: "/docs/"
           },
           {
               name: "Mailing Lists",
-              url: "/lists"
+              url: "/lists/"
           },
           {
               name: "Online Tools",
-              url: "/tools"
+              url: "/tools/"
           },
           {
               name: "Issue Tracker",
