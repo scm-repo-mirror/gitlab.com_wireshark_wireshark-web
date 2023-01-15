@@ -5,7 +5,8 @@
 set -e
 
 BASEDIR=$(dirname "$0")
-UPDATEDIR="$BASEDIR/../site/docs/man-pages"
+ASTRO_SITE_DIR="$BASEDIR/../src/pages/docs/man-pages"
+MYNT_SITE_DIR="$BASEDIR/../site/docs/man-pages"
 TOP_LEVEL=$( git rev-parse --show-toplevel )
 
 cd "${TOP_LEVEL}/build" || exit 1
@@ -18,13 +19,24 @@ if [[ ! -s wireshark.1 ]] || [[ ! -s wireshark.html ]] || [[ ! -s tshark.1 ]] ||
     exit 1
 fi
 
+# Astro
 ls *.html | grep -v 2deb.html | \
 while read -r MANPAGE ; do
-    echo "Converting $MANPAGE → $UPDATEDIR/$MANPAGE"
+    echo "Converting $MANPAGE → $ASTRO_SITE_DIR/$MANPAGE"
+    sed \
+        -e 's:href=".*ws.css":href="/css/ws.css":' \
+        -e '/link rev="made" href="mailto:/d' \
+        < "$MANPAGE" > "$ASTRO_SITE_DIR/$MANPAGE"
+done
+
+# Mynt
+ls *.html | grep -v 2deb.html | \
+while read -r MANPAGE ; do
+    echo "Converting $MANPAGE → $MYNT_SITE_DIR/$MANPAGE"
     sed \
         -e 's:href=".*ws.css":href="/assets/css/ws.css":' \
         -e '/link rev="made" href="mailto:/d' \
-        < "$MANPAGE" > "$UPDATEDIR/$MANPAGE"
+        < "$MANPAGE" > "$MYNT_SITE_DIR/$MANPAGE"
 done
 
 echo "Running create-man-page-list"

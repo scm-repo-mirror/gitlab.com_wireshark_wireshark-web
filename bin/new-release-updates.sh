@@ -4,7 +4,8 @@
 set -e
 
 BINDIR=$( dirname "$0" )
-SITEDIR="$BINDIR/../site"
+ASTRO_SITE_DIR="$BINDIR/../src"
+MYNT_SITE_DIR="$BINDIR/../site"
 WSDEVDIR=~/Development/wireshark
 
 if [ -d "$WSDEVDIR/build" ] ;then
@@ -17,23 +18,30 @@ if [ -d "$WSDEVDIR/build" ] ;then
         --format \
         --xpath '//body/*' \
         "$WSDEVDIR/build/docbook/faq.html" \
-        > "$SITEDIR/src/components/FAQContents/FAQContents.html"
-    cp "$SITEDIR/src/components/FAQContents/FAQContents.html" "$SITEDIR/_templates/faq_contents.html"
+        > "$MYNT_SITE_DIR/src/components/FAQContents/FAQContents.html"
+    cp "$MYNT_SITE_DIR/src/components/FAQContents/FAQContents.html" "$MYNT_SITE_DIR/_templates/faq_contents.html"
 fi
 
 "$BINDIR/get-version-info.py"
 "$BINDIR/create-relnote-list.py"
 "$BINDIR/get-authors.py"
 "$BINDIR/gen-js-oui.py"
-"$BINDIR/get-blog-entries.py" > "$SITEDIR/_templates/blog-entries.html"
+"$BINDIR/get-blog-entries.py" > "$MYNT_SITE_DIR/_templates/blog-entries.html"
 
 "$BINDIR/create-advisories.py"
-git add "$SITEDIR/security/wnpa-sec-[0-9][0-9][0-9][0-9]-[0-9][0-9]*.html" 2> /dev/null
+git add "$ASTRO_SITE_DIR/pages/security/wnpa-sec-[0-9][0-9][0-9][0-9]-[0-9][0-9]*.astro" 2> /dev/null
+git add "$MYNT_SITE_DIR/security/wnpa-sec-[0-9][0-9][0-9][0-9]-[0-9][0-9]*.html" 2> /dev/null
 
 "$BINDIR/create-news.py"
-git add "$SITEDIR/news/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.html" 2> /dev/null
-git add "$SITEDIR/news/_src/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.yml" 2> /dev/null
-git add "$SITEDIR/_templates/news_list.html"
+git add "$ASTRO_SITE_DIR/src/pages/news/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.astro" 2> /dev/null
+git add "$ASTRO_SITE_DIR/src/pages/news/index.astro" 2> /dev/null
+# git add "$ASTRO_SITE_DIR/news/_src/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.yml" 2> /dev/null
+git add "$ASTRO_SITE_DIR/_templates/news_list.html"
+git add "$MYNT_SITE_DIR/news/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.html" 2> /dev/null
+git add "$MYNT_SITE_DIR/news/_src/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.yml" 2> /dev/null
+git add "$MYNT_SITE_DIR/_templates/news_list.html"
 
-cp "$WSDEVDIR/docbook/ws.css" "$SITEDIR/_assets/css/ws.css"
-git add "$SITEDIR/_assets/css/ws.css"
+cp "$WSDEVDIR/docbook/ws.css" "$ASTRO_SITE_DIR/../public/css/ws.css"
+git add "$ASTRO_SITE_DIR/../public/css/ws.css"
+cp "$WSDEVDIR/docbook/ws.css" "$MYNT_SITE_DIR/_assets/css/ws.css"
+git add "$MYNT_SITE_DIR/_assets/css/ws.css"

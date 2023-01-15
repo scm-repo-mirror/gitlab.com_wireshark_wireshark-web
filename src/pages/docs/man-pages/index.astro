@@ -19,7 +19,7 @@ import ManPages from "../../../components/ManPages/ManPages.json";
         </p>
 
         {ManPages.map((man_page) => (
-            <p class="manpage-entry"><code><a href="man_page.file_name">{man_page.name}</a></code> -
+            <p class="manpage-entry"><code><a href={man_page.file_name}>{man_page.name}</a></code> -
                 {man_page.description}
             </p>
         ))}
