@@ -25,7 +25,7 @@ from subprocess import call
 # Global variables
 #
 
-version_re = re.compile(r'_db/dfilter-list-(\d+\.\d+\.\d+[^.]*)\.txt')
+version_re = re.compile(r'dfilter-list-(\d+\.\d+\.\d+[^.]*)\.txt')
 
 all_versions = []
 version_enum = {}
@@ -191,7 +191,8 @@ class Protocol:
             self.fields[fkey] = Field(descr, name, dtype, version)
 
     def path(self, ext = 'html'):
-        return os.path.join('_src', self.name[0].lower(), self.name.lower() + '.' + ext)
+        this_path = os.path.dirname(__file__)
+        return os.path.join(this_path, '..', 'site', 'docs', 'dfref', '_src', self.name[0].lower(), self.name.lower() + '.' + ext)
 
     def get_values(self, field=None):
         vals = {}
@@ -232,9 +233,10 @@ class Field:
 #
 
 def main():
-    dfref_path = os.path.join(os.path.dirname(__file__), '..', 'site', 'docs', 'dfref')
-    this_path = os.path.join('_bin', os.path.basename(__file__))
-    os.chdir(dfref_path)
+    this_file = os.path.basename(__file__)
+    this_path = os.path.dirname(__file__)
+    # dfref_path = os.path.join(this_path, '..', 'site', 'docs', 'dfref')
+    # os.chdir(dfref_path)
 
     tmpl_data['num_protocols'] = 0
     tmpl_data['num_fields'] = 0
@@ -243,50 +245,53 @@ def main():
     latest_ver_protos = 0
 
     # Parse through each display filter list
-    df_files = glob.glob('_db/dfilter-list-*.txt')
+    df_files = glob.glob(os.path.join(this_path, '..', 'site', 'docs', 'dfref', '_db', 'dfilter-list-*.txt'))
     sort_nicely(df_files)
 
     # The first name, description, and data type wins, so process the most
     # recent versions first.
     for filename in reversed(df_files):
-        res = version_re.match(filename)
-        if res is not None:
-            version = res.group(1)
+        res = version_re.match(os.path.basename(filename))
+        if res is None:
+            print(f'Unable to process {filename}')
+            continue
 
-            all_versions.insert(0, version)
-            print('Added version ' + version)
+        version = res.group(1)
 
-            if tmpl_data['latest_version'] == '0.0.0':
-                tmpl_data['latest_version'] = version
-            latest_ver_fields = 0
-            latest_ver_protos = 0
-            line_num = 0
+        all_versions.insert(0, version)
+        print('Added version ' + version)
 
-            with open(filename, mode='r', encoding='utf-8') as dump_f:
-                for line in dump_f.readlines():
-                    line_num += 1
-                    line = line.strip()
-                    parts = line.split('\t')
-                    if parts[0] == 'P':
-                        descr = parts[1]
-                        name = parts[2]
-                        proto_key = parts[2].lower()
-                        try:
-                            protocols[proto_key].update_p_version(version)
-                        except KeyError:
-                            protocols[proto_key] = Protocol(descr, name, version)
-                        latest_ver_protos += 1
-                    else:	# We're assuming 'F'
-                        if len(parts) < 5:
-                            print('Error in %s:%d: %s' % (filename, line_num, line))
-                            return 1
-                        descr = parts[1]
-                        name = parts[2]
-                        fkey = name.lower()
-                        dtype = parts[3]
-                        proto_key = parts[4].lower()
-                        protocols[proto_key].add_field(fkey, descr, name, dtype, version)
-                        latest_ver_fields += 1
+        if tmpl_data['latest_version'] == '0.0.0':
+            tmpl_data['latest_version'] = version
+        latest_ver_fields = 0
+        latest_ver_protos = 0
+        line_num = 0
+
+        with open(filename, mode='r', encoding='utf-8') as dump_f:
+            for line in dump_f.readlines():
+                line_num += 1
+                line = line.strip()
+                parts = line.split('\t')
+                if parts[0] == 'P':
+                    descr = parts[1]
+                    name = parts[2]
+                    proto_key = parts[2].lower()
+                    try:
+                        protocols[proto_key].update_p_version(version)
+                    except KeyError:
+                        protocols[proto_key] = Protocol(descr, name, version)
+                    latest_ver_protos += 1
+                else:	# We're assuming 'F'
+                    if len(parts) < 5:
+                        print('Error in %s:%d: %s' % (filename, line_num, line))
+                        return 1
+                    descr = parts[1]
+                    name = parts[2]
+                    fkey = name.lower()
+                    dtype = parts[3]
+                    proto_key = parts[4].lower()
+                    protocols[proto_key].add_field(fkey, descr, name, dtype, version)
+                    latest_ver_fields += 1
 
     tmpl_data['num_protocols'] = len(protocols)
     for proto_key in iter(protocols.keys()):
@@ -294,21 +299,64 @@ def main():
 
     version_enum.update( (v, k) for k, v in enumerate(all_versions) )
 
-    # Write out our data
-    initial = ''
     proto_keys = list(protocols.keys())
     proto_keys.sort()
+
+    # Astro data
+    # astro_param_list = []
+    # for proto_key in proto_keys:
+    #     field_keys = list(protocols[proto_key].fields.keys())
+    #     field_keys.sort()
+    #     fields = []
+    #     if len(field_keys) > 0:
+    #         for field_key in field_keys:
+    #             fields.append(protocols[proto_key].get_values(field_key))
+
+    #     proto_dict = {
+    #         'fields': fields
+    #     }
+    #     proto_dict.update(protocols[proto_key].get_values())
+
+    #     astro_param_list.append({ 'params': proto_dict })
+
+    # astro_dfref_path = os.path.join(this_path, '..', 'src', 'components', 'DisplayFilterReference', 'DisplayFilterReference.json')
+    # with open(astro_dfref_path, mode='w') as astro_dfref_f:
+    #     json.dump(astro_param_list, astro_dfref_f, indent=2)
+
+    astro_proto_list = []
+    section_proto_list = []
+    initial = ''
+    for proto_key in proto_keys:
+        if not protocols[proto_key].has_fields():
+            continue
+
+        if initial != proto_key[0].lower():
+            initial = proto_key[0].lower()
+            section_proto_list = []
+            astro_proto_list.append({'name': initial, 'protocols': section_proto_list})
+
+        section_proto_list.append(protocols[proto_key].get_values())
+
+    astro_proto_list_path = os.path.join(this_path, '..', 'src', 'components', 'DisplayFilterReference', 'ProtocolList.json')
+    with open(astro_proto_list_path, mode='w') as astro_proto_list_f:
+        json.dump(astro_proto_list, astro_proto_list_f, indent=2)
+
+    astro_metadata_path = os.path.join(this_path, '..', 'src', 'components', 'DisplayFilterReference', 'Metadata.json')
+    with open(astro_metadata_path, mode='w') as astro_metadata_f:
+        json.dump(tmpl_data, astro_metadata_f, indent=2)
+
+    # Mynt data
+    initial = ''
     tmpl_data['approx_fields'] = (latest_ver_fields / 1000) * 1000
     tmpl_data['approx_protos'] = (latest_ver_protos / 100) * 100
 
     locale.setlocale(locale.LC_NUMERIC, 'en_US.UTF-8')
-    proto_list_path = os.path.join('..', '..', '_templates', 'proto_list.html')
+    proto_list_path = os.path.join(this_path, '..', 'site', '_templates', 'proto_list.html')
     proto_list_f = open(proto_list_path, mode='w', encoding='utf-8')
-    proto_list_f.write('{# DO NOT EDIT. Generated by ' + this_path + ' #}\n')
+    proto_list_f.write('{# DO NOT EDIT. Generated by _bin/' + this_file + ' #}\n')
     proto_list_f.write('{% set protocol_sections = [\n')
 
     initial = ''
-
     field_pp = pprint.PrettyPrinter(indent=8, width=1000, compact=True)
     for proto_key in proto_keys:
         if initial != proto_key[0]:
@@ -328,7 +376,7 @@ def main():
             ',\n')
 
         proto_dict = {
-            '_comment': '# DO NOT EDIT. Generated by ' + this_path,
+            '_comment': '# DO NOT EDIT. Generated by _bin/' + this_file,
             'fields': []
         }
         proto_dict.update(protocols[proto_key].get_values())
