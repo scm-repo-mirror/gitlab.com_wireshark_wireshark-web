@@ -1,0 +1,53 @@
+---
+import InfoPage from "../../../../layouts/InfoPage.astro";
+
+const proto_values = {"description": "TEKLINK", "name": "teklink", "versions": "1.6.0 to 4.0.2", "field_count": 20, "fields": [{"description": "Clock Edge", "name": "teklink.clock.clkedge", "data_type": "Unsigned integer (4 bytes)", "versions": "4.0.0 to 4.0.2"}, {"description": "Clock Mode", "name": "teklink.clock.mode", "data_type": "Unsigned integer (4 bytes)", "versions": "4.0.0 to 4.0.2"}, {"description": "Clock Mode", "name": "teklink.clock.polarity", "data_type": "Unsigned integer (4 bytes)", "versions": "1.6.0 to 3.6.10"}, {"description": "Clock Source", "name": "teklink.clock.source", "data_type": "Unsigned integer (4 bytes)", "versions": "1.6.0 to 4.0.2"}, {"description": "Command", "name": "teklink.command", "data_type": "Unsigned integer (4 bytes)", "versions": "1.6.0 to 4.0.2"}, {"description": "Host", "name": "teklink.host", "data_type": "Character string", "versions": "1.6.0 to 4.0.2"}, {"description": "Location", "name": "teklink.location", "data_type": "Character string", "versions": "1.6.0 to 4.0.2"}, {"description": "Locked", "name": "teklink.locked", "data_type": "Unsigned integer (4 bytes)", "versions": "1.6.0 to 4.0.2"}, {"description": "Unknown long", "name": "teklink.long", "data_type": "Unsigned integer (4 bytes)", "versions": "1.6.0 to 4.0.2"}, {"description": "Procedure", "name": "teklink.procedure", "data_type": "Unsigned integer (1 byte)", "versions": "1.6.0 to 4.0.2"}, {"description": "Destination signal", "name": "teklink.signal.destination", "data_type": "Unsigned integer (4 bytes)", "versions": "1.6.0 to 4.0.2"}, {"description": "Signal Edge", "name": "teklink.signal.edge", "data_type": "Unsigned integer (4 bytes)", "versions": "1.6.0 to 4.0.2"}, {"description": "Signal Enable", "name": "teklink.signal.enable", "data_type": "Unsigned integer (4 bytes)", "versions": "1.6.0 to 4.0.2"}, {"description": "Signal Feedbmode", "name": "teklink.signal.feedback", "data_type": "Unsigned integer (4 bytes)", "versions": "1.6.0 to 4.0.2"}, {"description": "Signal Mode", "name": "teklink.signal.mode", "data_type": "Unsigned integer (4 bytes)", "versions": "1.6.0 to 4.0.2"}, {"description": "Signal Polarity", "name": "teklink.signal.polarity", "data_type": "Unsigned integer (4 bytes)", "versions": "1.6.0 to 4.0.2"}, {"description": "Source signal", "name": "teklink.signal.source", "data_type": "Unsigned integer (4 bytes)", "versions": "1.6.0 to 4.0.2"}, {"description": "Unknown String", "name": "teklink.string", "data_type": "Character string", "versions": "1.6.0 to 4.0.2"}, {"description": "TLA Type", "name": "teklink.tla_type", "data_type": "Unsigned integer (4 bytes)", "versions": "1.6.0 to 4.0.2"}, {"description": "User", "name": "teklink.user", "data_type": "Character string", "versions": "1.6.0 to 4.0.2"}]}
+---
+
+<style>
+table.display-filter th {
+    text-align: left;
+}
+
+table.display-filter tr {
+    line-height: 2rem;
+}
+</style>
+
+<InfoPage title={"Wireshark • Display Filter Reference: " + proto_values.description}>
+
+    <section id="display-filter-reference">
+
+        <h2>{"Display Filter Reference: " + proto_values.description}</h2>
+
+        <p><strong>Protocol field name:</strong> {proto_values.name}</p>
+
+        <p><strong>Versions:</strong> {proto_values.versions}</p>
+
+        <p><a href="../">Back to Display Filter Reference</a></p>
+
+        <p>
+            <table class="display-filter">
+            <tr>
+            <th>Field name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Versions</th>
+            </tr>
+
+            {proto_values.fields.map((field) => (
+                <tr>
+                    <td>{field.name}</td>
+                    <td>{field.data_type}</td>
+                    <td>{field.description}</td>
+                    <td>{field.versions}</td>
+                </tr>
+            ))}
+
+            </table>
+        </p>
+            
+            
+    </section>
+
+</InfoPage>

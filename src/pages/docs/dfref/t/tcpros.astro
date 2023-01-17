@@ -1,0 +1,53 @@
+---
+import InfoPage from "../../../../layouts/InfoPage.astro";
+
+const proto_values = {"description": "TCP based Robot Operating System protocol (TCPROS)", "name": "tcpros", "versions": "2.0.0 to 4.0.2", "field_count": 22, "fields": [{"description": "ROS Clock", "name": "tcpros.clock", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "Clock Length", "name": "tcpros.clock.length", "data_type": "Unsigned integer (4 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "ROS Connection", "name": "tcpros.header", "data_type": "Byte sequence", "versions": "2.0.0 to 4.0.2"}, {"description": "Header Content", "name": "tcpros.header_content", "data_type": "Byte sequence", "versions": "2.0.0 to 4.0.2"}, {"description": "Field", "name": "tcpros.header_field", "data_type": "Character string", "versions": "2.0.0 to 4.0.2"}, {"description": "Field Content", "name": "tcpros.header_field_data", "data_type": "Character string", "versions": "2.0.0 to 4.0.2"}, {"description": "Field Length", "name": "tcpros.header_field_length", "data_type": "Unsigned integer (4 bytes)", "versions": "2.0.0 to 4.0.2"}, {"description": "Name", "name": "tcpros.header_field_name", "data_type": "Character string", "versions": "2.0.0 to 4.0.2"}, {"description": "Value", "name": "tcpros.header_field_value", "data_type": "Character string", "versions": "2.0.0 to 4.0.2"}, {"description": "Header Length", "name": "tcpros.header_length", "data_type": "Unsigned integer (4 bytes)", "versions": "2.0.0 to 4.0.2"}, {"description": "ROS Message", "name": "tcpros.message", "data_type": "Byte sequence", "versions": "2.0.0 to 4.0.2"}, {"description": "Message Content", "name": "tcpros.message.body", "data_type": "Byte sequence", "versions": "2.0.0 to 4.0.2"}, {"description": "Header", "name": "tcpros.message.header", "data_type": "Byte sequence", "versions": "2.0.0 to 4.0.2"}, {"description": "Frame ID", "name": "tcpros.message.header.frame", "data_type": "Character string", "versions": "2.0.0 to 4.0.2"}, {"description": "Length", "name": "tcpros.message.header.frame.len", "data_type": "Unsigned integer (4 bytes)", "versions": "2.0.0 to 4.0.2"}, {"description": "Value", "name": "tcpros.message.header.frame.value", "data_type": "Character string", "versions": "2.0.0 to 4.0.2"}, {"description": "Sequence ID", "name": "tcpros.message.header.seq", "data_type": "Unsigned integer (4 bytes)", "versions": "2.0.0 to 4.0.2"}, {"description": "Timestamp", "name": "tcpros.message.header.stamp", "data_type": "Date and time", "versions": "2.0.0 to 4.0.2"}, {"description": "Nanoseconds", "name": "tcpros.message.header.stamp.nsec", "data_type": "Unsigned integer (4 bytes)", "versions": "2.0.0 to 4.0.2"}, {"description": "Seconds", "name": "tcpros.message.header.stamp.sec", "data_type": "Unsigned integer (4 bytes)", "versions": "2.0.0 to 4.0.2"}, {"description": "Message Length", "name": "tcpros.message.length", "data_type": "Unsigned integer (4 bytes)", "versions": "2.0.0 to 4.0.2"}, {"description": "Payload", "name": "tcpros.message.payload", "data_type": "Byte sequence", "versions": "2.0.0 to 4.0.2"}]}
+---
+
+<style>
+table.display-filter th {
+    text-align: left;
+}
+
+table.display-filter tr {
+    line-height: 2rem;
+}
+</style>
+
+<InfoPage title={"Wireshark • Display Filter Reference: " + proto_values.description}>
+
+    <section id="display-filter-reference">
+
+        <h2>{"Display Filter Reference: " + proto_values.description}</h2>
+
+        <p><strong>Protocol field name:</strong> {proto_values.name}</p>
+
+        <p><strong>Versions:</strong> {proto_values.versions}</p>
+
+        <p><a href="../">Back to Display Filter Reference</a></p>
+
+        <p>
+            <table class="display-filter">
+            <tr>
+            <th>Field name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Versions</th>
+            </tr>
+
+            {proto_values.fields.map((field) => (
+                <tr>
+                    <td>{field.name}</td>
+                    <td>{field.data_type}</td>
+                    <td>{field.description}</td>
+                    <td>{field.versions}</td>
+                </tr>
+            ))}
+
+            </table>
+        </p>
+            
+            
+    </section>
+
+</InfoPage>

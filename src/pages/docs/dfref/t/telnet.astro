@@ -1,0 +1,53 @@
+---
+import InfoPage from "../../../../layouts/InfoPage.astro";
+
+const proto_values = {"description": "Telnet", "name": "telnet", "versions": "1.0.0 to 4.0.2", "field_count": 58, "fields": [{"description": "Auth Cmd", "name": "telnet.auth.cmd", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Command", "name": "telnet.auth.krb5.cmd", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Cred Fwd", "name": "telnet.auth.mod.cred_fwd", "data_type": "Boolean", "versions": "1.0.0 to 4.0.2"}, {"description": "Encrypt", "name": "telnet.auth.mod.enc", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "How", "name": "telnet.auth.mod.how", "data_type": "Boolean", "versions": "1.0.0 to 4.0.2"}, {"description": "Who", "name": "telnet.auth.mod.who", "data_type": "Boolean", "versions": "1.0.0 to 4.0.2"}, {"description": "Name", "name": "telnet.auth.name", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "Auth Type", "name": "telnet.auth.type", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Command", "name": "telnet.cmd", "data_type": "Unsigned integer (1 byte)", "versions": "1.10.0 to 4.0.2"}, {"description": "Baud Rate", "name": "telnet.comport_subopt.baud_rate", "data_type": "Unsigned integer (4 bytes)", "versions": "1.10.0 to 4.0.2"}, {"description": "Control", "name": "telnet.comport_subopt.control", "data_type": "Unsigned integer (1 byte)", "versions": "1.10.0 to 4.0.2"}, {"description": "Data Size", "name": "telnet.comport_subopt.data_size", "data_type": "Unsigned integer (1 byte)", "versions": "1.10.0 to 4.0.2"}, {"description": "Flow Control Resume", "name": "telnet.comport_subopt.flow_control_resume", "data_type": "Label", "versions": "2.0.0 to 4.0.2"}, {"description": "Flow Control Suspend", "name": "telnet.comport_subopt.flow_control_suspend", "data_type": "Label", "versions": "2.0.0 to 4.0.2"}, {"description": "Linestate", "name": "telnet.comport_subopt.linestate", "data_type": "Character string", "versions": "2.0.0 to 4.0.2"}, {"description": "Modemstate", "name": "telnet.comport_subopt.modemstate", "data_type": "Character string", "versions": "2.0.0 to 4.0.2"}, {"description": "Parity", "name": "telnet.comport_subopt.parity", "data_type": "Unsigned integer (1 byte)", "versions": "1.10.0 to 4.0.2"}, {"description": "Purge", "name": "telnet.comport_subopt.purge", "data_type": "Unsigned integer (1 byte)", "versions": "1.10.0 to 4.0.2"}, {"description": "Set Linestate Mask", "name": "telnet.comport_subopt.set_linestate_mask", "data_type": "Character string", "versions": "2.0.0 to 4.0.2"}, {"description": "Set Modemstate Mask", "name": "telnet.comport_subopt.set_modemstate_mask", "data_type": "Character string", "versions": "2.0.0 to 4.0.2"}, {"description": "Signature", "name": "telnet.comport_subopt.signature", "data_type": "Character string", "versions": "1.10.0 to 4.0.2"}, {"description": "Stop Bits", "name": "telnet.comport_subopt.stop", "data_type": "Unsigned integer (1 byte)", "versions": "1.10.0 to 4.0.2"}, {"description": "Data", "name": "telnet.data", "data_type": "Character string", "versions": "1.4.2 to 4.0.2"}, {"description": "Enc Cmd", "name": "telnet.enc.cmd", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Unknown encryption command", "name": "telnet.enc.cmd.unknown", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Key ID", "name": "telnet.enc.key_id", "data_type": "Byte sequence", "versions": "2.0.0 to 4.0.2"}, {"description": "Enc Type", "name": "telnet.enc.type", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Type-specific data", "name": "telnet.enc.type_data", "data_type": "Byte sequence", "versions": "2.0.0 to 4.0.2"}, {"description": "Invalid Baud Rate", "name": "telnet.invalid_baud_rate", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Invalid Control Packet", "name": "telnet.invalid_control", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Invalid Data Size", "name": "telnet.invalid_data_size", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Invalid linestate", "name": "telnet.invalid_linestate", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Invalid Modemstate", "name": "telnet.invalid_modemstate", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Invalid Parity Packet", "name": "telnet.invalid_parity", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Invalid Purge Packet", "name": "telnet.invalid_purge", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Invalid Stop Packet", "name": "telnet.invalid_stop", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Invalid subcommand", "name": "telnet.invalid_subcommand", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Kerberos blob too long to dissect", "name": "telnet.kerberos_blob_too_long", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Height", "name": "telnet.naws_subopt.height", "data_type": "Unsigned integer (2 bytes)", "versions": "1.10.0 to 4.0.2"}, {"description": "Width", "name": "telnet.naws_subopt.width", "data_type": "Unsigned integer (2 bytes)", "versions": "1.10.0 to 4.0.2"}, {"description": "Option data", "name": "telnet.option_data", "data_type": "Byte sequence", "versions": "2.0.0 to 4.0.2"}, {"description": "Banner", "name": "telnet.outmark_subopt.banner", "data_type": "Character string", "versions": "1.10.0 to 4.0.2"}, {"description": "Command", "name": "telnet.outmark_subopt.cmd", "data_type": "Character (1 byte)", "versions": "1.10.0 to 4.0.2"}, {"description": "Cmd", "name": "telnet.regime_cmd", "data_type": "Unsigned integer (1 byte)", "versions": "2.0.0 to 4.0.2"}, {"description": "Command", "name": "telnet.rfc_subopt.cmd", "data_type": "Unsigned integer (1 byte)", "versions": "1.10.0 to 4.0.2"}, {"description": "Follows", "name": "telnet.starttls", "data_type": "Unsigned integer (1 byte)", "versions": "2.2.0 to 4.0.2"}, {"description": "Value", "name": "telnet.string_subopt.value", "data_type": "Character string", "versions": "1.10.0 to 4.0.2"}, {"description": "Subcommand", "name": "telnet.subcmd", "data_type": "Unsigned integer (1 byte)", "versions": "1.10.0 to 4.0.2"}, {"description": "Subcommand data", "name": "telnet.subcommand_data", "data_type": "Byte sequence", "versions": "2.0.0 to 4.0.2"}, {"description": "Bogus suboption data", "name": "telnet.suboption_length.invalid", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Tabstop value", "name": "telnet.tabstop", "data_type": "Unsigned integer (1 byte)", "versions": "2.0.0 to 4.0.2"}, {"description": "Connect", "name": "telnet.tn3270.connect", "data_type": "Character string", "versions": "1.10.0 to 4.0.2"}, {"description": "Is", "name": "telnet.tn3270.is", "data_type": "Character string", "versions": "1.10.0 to 4.0.2"}, {"description": "Reason", "name": "telnet.tn3270.reason", "data_type": "Unsigned integer (1 byte)", "versions": "1.10.0 to 4.0.2"}, {"description": "Value", "name": "telnet.tn3270.regime_subopt.value", "data_type": "Character string", "versions": "1.10.0 to 4.0.2"}, {"description": "Request", "name": "telnet.tn3270.request", "data_type": "Unsigned integer (1 byte)", "versions": "1.10.0 to 4.0.2"}, {"description": "Request", "name": "telnet.tn3270.request_string", "data_type": "Character string", "versions": "1.10.0 to 4.0.2"}, {"description": "Suboption", "name": "telnet.tn3270.subopt", "data_type": "Unsigned integer (1 byte)", "versions": "1.10.0 to 4.0.2"}]}
+---
+
+<style>
+table.display-filter th {
+    text-align: left;
+}
+
+table.display-filter tr {
+    line-height: 2rem;
+}
+</style>
+
+<InfoPage title={"Wireshark • Display Filter Reference: " + proto_values.description}>
+
+    <section id="display-filter-reference">
+
+        <h2>{"Display Filter Reference: " + proto_values.description}</h2>
+
+        <p><strong>Protocol field name:</strong> {proto_values.name}</p>
+
+        <p><strong>Versions:</strong> {proto_values.versions}</p>
+
+        <p><a href="../">Back to Display Filter Reference</a></p>
+
+        <p>
+            <table class="display-filter">
+            <tr>
+            <th>Field name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Versions</th>
+            </tr>
+
+            {proto_values.fields.map((field) => (
+                <tr>
+                    <td>{field.name}</td>
+                    <td>{field.data_type}</td>
+                    <td>{field.description}</td>
+                    <td>{field.versions}</td>
+                </tr>
+            ))}
+
+            </table>
+        </p>
+            
+            
+    </section>
+
+</InfoPage>

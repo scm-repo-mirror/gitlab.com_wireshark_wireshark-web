@@ -1,0 +1,53 @@
+---
+import InfoPage from "../../../../layouts/InfoPage.astro";
+
+const proto_values = {"description": "Trivial File Transfer Protocol", "name": "tftp", "versions": "1.0.0 to 4.0.2", "field_count": 31, "fields": [{"description": "Block", "name": "tftp.block", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Full Block Number", "name": "tftp.block.full", "data_type": "Unsigned integer (4 bytes)", "versions": "3.0.0 to 4.0.2"}, {"description": "TFTP block number is about to wrap", "name": "tftp.block.wrap", "data_type": "Label", "versions": "3.0.0 to 4.0.2"}, {"description": "TFTP blocksize out of range", "name": "tftp.blocksize_range", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Data", "name": "tftp.data", "data_type": "Byte sequence", "versions": "2.0.0 to 4.0.2"}, {"description": "Destination File", "name": "tftp.destination_file", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "TFTP ERROR packet", "name": "tftp.error", "data_type": "Label", "versions": "3.0.0 to 4.0.2"}, {"description": "Error code", "name": "tftp.error.code", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Error message", "name": "tftp.error.message", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "TFTP Fragment", "name": "tftp.fragment", "data_type": "Frame number", "versions": "3.4.0 to 4.0.2"}, {"description": "Fragment count", "name": "tftp.fragment.count", "data_type": "Unsigned integer (4 bytes)", "versions": "3.4.0 to 4.0.2"}, {"description": "Defragmentation error", "name": "tftp.fragment.error", "data_type": "Frame number", "versions": "3.4.0 to 4.0.2"}, {"description": "Multiple tail fragments found", "name": "tftp.fragment.multipletails", "data_type": "Boolean", "versions": "3.4.0 to 4.0.2"}, {"description": "Fragment overlap", "name": "tftp.fragment.overlap", "data_type": "Boolean", "versions": "3.4.0 to 4.0.2"}, {"description": "Conflicting data in fragment overlap", "name": "tftp.fragment.overlap.conflicts", "data_type": "Boolean", "versions": "3.4.0 to 4.0.2"}, {"description": "Fragment too long", "name": "tftp.fragment.toolongfragment", "data_type": "Boolean", "versions": "3.4.0 to 4.0.2"}, {"description": "TFTP Fragments", "name": "tftp.fragments", "data_type": "Label", "versions": "3.4.0 to 4.0.2"}, {"description": "Likely transfer size (tsize) probe", "name": "tftp.likely_tsize_probe", "data_type": "Label", "versions": "3.0.0 to 4.0.2"}, {"description": "Unrecognized msftwindow option", "name": "tftp.msftwindow.unrecognized", "data_type": "Label", "versions": "3.6.0 to 4.0.2"}, {"description": "Next Window Size", "name": "tftp.nextwindowsize", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Opcode", "name": "tftp.opcode", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Option name", "name": "tftp.option.name", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "Option value", "name": "tftp.option.value", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "Reassembled TFTP data", "name": "tftp.reassembled.data", "data_type": "Byte sequence", "versions": "3.4.0 to 4.0.2"}, {"description": "Reassembled TFTP length", "name": "tftp.reassembled.length", "data_type": "Unsigned integer (4 bytes)", "versions": "3.4.0 to 4.0.2"}, {"description": "Reassembled TFTP in frame", "name": "tftp.reassembled_in", "data_type": "Frame number", "versions": "3.4.0 to 4.0.2"}, {"description": "Request frame", "name": "tftp.request_frame", "data_type": "Frame number", "versions": "3.6.0 to 4.0.2"}, {"description": "Source File", "name": "tftp.source_file", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "Type", "name": "tftp.type", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "TFTP window size is changing", "name": "tftp.windowsize.change", "data_type": "Label", "versions": "3.6.0 to 4.0.2"}, {"description": "TFTP windowsize out of range", "name": "tftp.windowsize_range", "data_type": "Label", "versions": "3.6.0 to 4.0.2"}]}
+---
+
+<style>
+table.display-filter th {
+    text-align: left;
+}
+
+table.display-filter tr {
+    line-height: 2rem;
+}
+</style>
+
+<InfoPage title={"Wireshark • Display Filter Reference: " + proto_values.description}>
+
+    <section id="display-filter-reference">
+
+        <h2>{"Display Filter Reference: " + proto_values.description}</h2>
+
+        <p><strong>Protocol field name:</strong> {proto_values.name}</p>
+
+        <p><strong>Versions:</strong> {proto_values.versions}</p>
+
+        <p><a href="../">Back to Display Filter Reference</a></p>
+
+        <p>
+            <table class="display-filter">
+            <tr>
+            <th>Field name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Versions</th>
+            </tr>
+
+            {proto_values.fields.map((field) => (
+                <tr>
+                    <td>{field.name}</td>
+                    <td>{field.data_type}</td>
+                    <td>{field.description}</td>
+                    <td>{field.versions}</td>
+                </tr>
+            ))}
+
+            </table>
+        </p>
+            
+            
+    </section>
+
+</InfoPage>

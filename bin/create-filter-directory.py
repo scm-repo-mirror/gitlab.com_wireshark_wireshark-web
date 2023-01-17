@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 '''\
     create-filter-directory: Read the outputs of `tshark -G fields` from different versions
     of TShark and generate a set of YAML files which can then be used to create the display
     filter reference using site/docs/dfref/_src/create-filter-page.py.
 '''
-#
+
 # Imports
-#
 
 import collections
 import glob
@@ -19,11 +17,11 @@ import locale
 import pprint
 import sys
 import itertools
+
+from string import Template
 from subprocess import call
 
-#
 # Global variables
-#
 
 version_re = re.compile(r'dfilter-list-(\d+\.\d+\.\d+[^.]*)\.txt')
 
@@ -34,9 +32,7 @@ tmpl_data = {}
 version_cache = {}
 version_spans = {}
 
-#
 # Templates
-#
 
 PROTO_INDEX_DEFS = '''\
 {%% set num_protocols = %(num_protocols)s %%}
@@ -194,6 +190,10 @@ class Protocol:
         this_path = os.path.dirname(__file__)
         return os.path.join(this_path, '..', 'site', 'docs', 'dfref', '_src', self.name[0].lower(), self.name.lower() + '.' + ext)
 
+    def astro_path(self):
+        this_path = os.path.dirname(__file__)
+        return os.path.join(this_path, '..', 'src', 'pages', 'docs', 'dfref', self.name[0].lower(), self.name.lower() + '.astro')
+
     def get_values(self, field=None):
         vals = {}
         if field is None:
@@ -247,6 +247,10 @@ def main():
     # Parse through each display filter list
     df_files = glob.glob(os.path.join(this_path, '..', 'site', 'docs', 'dfref', '_db', 'dfilter-list-*.txt'))
     sort_nicely(df_files)
+
+    astro_proto_tmpl_path = os.path.join(this_path, '..', 'src', 'pages', 'docs', 'dfref', '_display-filter-reference-template.astro')
+    with open(astro_proto_tmpl_path, mode='r') as astro_proto_tmpl_f:
+        astro_proto_tmpl = astro_proto_tmpl_f.read()
 
     # The first name, description, and data type wins, so process the most
     # recent versions first.
@@ -302,27 +306,6 @@ def main():
     proto_keys = list(protocols.keys())
     proto_keys.sort()
 
-    # Astro data
-    # astro_param_list = []
-    # for proto_key in proto_keys:
-    #     field_keys = list(protocols[proto_key].fields.keys())
-    #     field_keys.sort()
-    #     fields = []
-    #     if len(field_keys) > 0:
-    #         for field_key in field_keys:
-    #             fields.append(protocols[proto_key].get_values(field_key))
-
-    #     proto_dict = {
-    #         'fields': fields
-    #     }
-    #     proto_dict.update(protocols[proto_key].get_values())
-
-    #     astro_param_list.append({ 'params': proto_dict })
-
-    # astro_dfref_path = os.path.join(this_path, '..', 'src', 'components', 'DisplayFilterReference', 'DisplayFilterReference.json')
-    # with open(astro_dfref_path, mode='w') as astro_dfref_f:
-    #     json.dump(astro_param_list, astro_dfref_f, indent=2)
-
     astro_proto_list = []
     section_proto_list = []
     initial = ''
@@ -335,7 +318,22 @@ def main():
             section_proto_list = []
             astro_proto_list.append({'name': initial, 'protocols': section_proto_list})
 
-        section_proto_list.append(protocols[proto_key].get_values())
+        # We want two copies: One with a 'fields' element for the individual page
+        # and one without for the index page.
+        proto_values = protocols[proto_key].get_values()
+        section_proto_list.append(proto_values.copy())
+        proto_values['fields'] = []
+
+        if not proto_key.lower().startswith('t'):
+            continue
+        field_keys = list(protocols[proto_key].fields.keys())
+        field_keys.sort()
+        for field_key in field_keys:
+            proto_values['fields'].append(protocols[proto_key].get_values(field_key))
+
+        with open(protocols[proto_key].astro_path(), mode='w', encoding='utf-8') as proto_f:
+            proto_f.write(Template(astro_proto_tmpl).substitute({'proto_values': json.dumps(proto_values)}))
+
 
     astro_proto_list_path = os.path.join(this_path, '..', 'src', 'components', 'DisplayFilterReference', 'ProtocolList.json')
     with open(astro_proto_list_path, mode='w') as astro_proto_list_f:

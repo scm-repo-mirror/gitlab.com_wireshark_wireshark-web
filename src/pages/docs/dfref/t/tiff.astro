@@ -1,0 +1,53 @@
+---
+import InfoPage from "../../../../layouts/InfoPage.astro";
+
+const proto_values = {"description": "Tagged Image File Format", "name": "tiff", "versions": "3.6.0 to 4.0.2", "field_count": 54, "fields": [{"description": "Artist", "name": "tiff.artist", "data_type": "Character string", "versions": "3.6.0 to 4.0.2"}, {"description": "Invalid entry contents", "name": "tiff.bad_entry", "data_type": "Label", "versions": "3.6.0 to 4.0.2"}, {"description": "Bits per Sample", "name": "tiff.bits_per_sample", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Cell Length", "name": "tiff.cell_length", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Cell Width", "name": "tiff.cell_width", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Compression", "name": "tiff.compression", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Copyright", "name": "tiff.copyright", "data_type": "Character string", "versions": "3.6.0 to 4.0.2"}, {"description": "Count", "name": "tiff.count", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Date/Time", "name": "tiff.date_time", "data_type": "Character string", "versions": "3.6.0 to 4.0.2"}, {"description": "Document Name", "name": "tiff.document_name", "data_type": "Character string", "versions": "3.6.0 to 4.0.2"}, {"description": "Endianness", "name": "tiff.endianness", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Fill Order", "name": "tiff.fill_order", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Gray Response Unit", "name": "tiff.gray_response_unit", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Host Computer", "name": "tiff.host_computer", "data_type": "Character string", "versions": "3.6.0 to 4.0.2"}, {"description": "Number of Entries", "name": "tiff.ifd_count", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Image Description", "name": "tiff.image_description", "data_type": "Character string", "versions": "3.6.0 to 4.0.2"}, {"description": "Image Length", "name": "tiff.image_length", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Image Width", "name": "tiff.image_width", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Ink Set", "name": "tiff.ink_set", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Lead IFD Offset", "name": "tiff.lead_ifd", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Magic", "name": "tiff.magic", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Make", "name": "tiff.make", "data_type": "Character string", "versions": "3.6.0 to 4.0.2"}, {"description": "Model", "name": "tiff.model", "data_type": "Character string", "versions": "3.6.0 to 4.0.2"}, {"description": "Next IFD Offset", "name": "tiff.next_ifd", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Number of Inks", "name": "tiff.number_of_inks", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Offset", "name": "tiff.offset", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Orientation", "name": "tiff.orientation", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Page Name", "name": "tiff.page_name", "data_type": "Character string", "versions": "3.6.0 to 4.0.2"}, {"description": "Photometric Interpretation", "name": "tiff.photometric_interp", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Planar Configuration", "name": "tiff.planar_configuration", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Predictor", "name": "tiff.predictor", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Resolution Unit", "name": "tiff.resolution_unit", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Rows per Strip", "name": "tiff.rows_per_strip", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Samples per Pixel", "name": "tiff.samples_per_pixel", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Software", "name": "tiff.software", "data_type": "Character string", "versions": "3.6.0 to 4.0.2"}, {"description": "Strip Byte Count", "name": "tiff.strip_byte_count", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Strip Offset", "name": "tiff.strip_offset", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "T6 Options", "name": "tiff.t6", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Allow Uncompressed", "name": "tiff.t6.allow_uncompressed", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Unused", "name": "tiff.t6.unused", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Tag", "name": "tiff.tag", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Target Printer", "name": "tiff.target_printer", "data_type": "Character string", "versions": "3.6.0 to 4.0.2"}, {"description": "Threshholding", "name": "tiff.threshholding", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Tile Width", "name": "tiff.tile_length", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Tile Width", "name": "tiff.tile_width", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Type", "name": "tiff.type", "data_type": "Unsigned integer (2 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Unknown Data", "name": "tiff.unknown", "data_type": "Byte sequence", "versions": "3.6.0 to 4.0.2"}, {"description": "Unknown tag", "name": "tiff.unknown_tag", "data_type": "Label", "versions": "3.6.0 to 4.0.2"}, {"description": "X Resolution Approximation", "name": "tiff.x_res_approx", "data_type": "Floating point (double-precision)", "versions": "3.6.0 to 4.0.2"}, {"description": "X Resolution Denominator", "name": "tiff.x_res_denom", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "X Resolution Numerator", "name": "tiff.x_res_numer", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Y Resolution Approximation", "name": "tiff.y_res_approx", "data_type": "Floating point (double-precision)", "versions": "3.6.0 to 4.0.2"}, {"description": "Y Resolution Denominator", "name": "tiff.y_res_denom", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}, {"description": "Y Resolution Numerator", "name": "tiff.y_res_numer", "data_type": "Unsigned integer (4 bytes)", "versions": "3.6.0 to 4.0.2"}]}
+---
+
+<style>
+table.display-filter th {
+    text-align: left;
+}
+
+table.display-filter tr {
+    line-height: 2rem;
+}
+</style>
+
+<InfoPage title={"Wireshark • Display Filter Reference: " + proto_values.description}>
+
+    <section id="display-filter-reference">
+
+        <h2>{"Display Filter Reference: " + proto_values.description}</h2>
+
+        <p><strong>Protocol field name:</strong> {proto_values.name}</p>
+
+        <p><strong>Versions:</strong> {proto_values.versions}</p>
+
+        <p><a href="../">Back to Display Filter Reference</a></p>
+
+        <p>
+            <table class="display-filter">
+            <tr>
+            <th>Field name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Versions</th>
+            </tr>
+
+            {proto_values.fields.map((field) => (
+                <tr>
+                    <td>{field.name}</td>
+                    <td>{field.data_type}</td>
+                    <td>{field.description}</td>
+                    <td>{field.versions}</td>
+                </tr>
+            ))}
+
+            </table>
+        </p>
+            
+            
+    </section>
+
+</InfoPage>

@@ -1,0 +1,53 @@
+---
+import InfoPage from "../../../../layouts/InfoPage.astro";
+
+const proto_values = {"description": "Tazmen Sniffer Protocol", "name": "tzsp", "versions": "1.0.0 to 4.0.2", "field_count": 25, "fields": [{"description": "Capture Location", "name": "tzsp.capture_location", "data_type": "Character string", "versions": "3.4.0 to 4.0.2"}, {"description": "Capture Id", "name": "tzsp.device_id", "data_type": "Unsigned integer (4 bytes)", "versions": "3.0.0 to 4.0.2"}, {"description": "Capture Information", "name": "tzsp.device_info", "data_type": "Character string", "versions": "3.0.0 to 4.0.2"}, {"description": "Device Name", "name": "tzsp.device_name", "data_type": "Character string", "versions": "3.0.0 to 4.0.2"}, {"description": "Encapsulation", "name": "tzsp.encap", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Option Length", "name": "tzsp.option_length", "data_type": "Unsigned integer (1 byte)", "versions": "1.12.0 to 4.0.2"}, {"description": "Option Tag", "name": "tzsp.option_tag", "data_type": "Unsigned integer (1 byte)", "versions": "1.12.0 to 4.0.2"}, {"description": "Original Length", "name": "tzsp.original_length", "data_type": "Signed integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Packet Id", "name": "tzsp.packet_id", "data_type": "Unsigned integer (4 bytes)", "versions": "3.0.0 to 4.0.2"}, {"description": "Sensor Address", "name": "tzsp.sensormac", "data_type": "Ethernet or other MAC address", "versions": "1.0.0 to 4.0.2"}, {"description": "Time Stamp", "name": "tzsp.time_stamp", "data_type": "Date and time", "versions": "3.0.0 to 4.0.2"}, {"description": "Type", "name": "tzsp.type", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Unknown tag", "name": "tzsp.unknown", "data_type": "Byte sequence", "versions": "1.0.0 to 4.0.2"}, {"description": "Version", "name": "tzsp.version", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Channel", "name": "tzsp.wlan.channel", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Rate", "name": "tzsp.wlan.rate", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Signal", "name": "tzsp.wlan.signal", "data_type": "Signed integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Silence", "name": "tzsp.wlan.silence", "data_type": "Signed integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Status", "name": "tzsp.wlan.status", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 1.8.15"}, {"description": "FCS", "name": "tzsp.wlan.status.fcs_err", "data_type": "Boolean", "versions": "1.0.0 to 4.0.2"}, {"description": "Port", "name": "tzsp.wlan.status.mac_port", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 1.8.15"}, {"description": "Type", "name": "tzsp.wlan.status.msg_type", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "PCF", "name": "tzsp.wlan.status.pcf", "data_type": "Boolean", "versions": "1.0.0 to 4.0.2"}, {"description": "Undecrypted", "name": "tzsp.wlan.status.undecrypted", "data_type": "Boolean", "versions": "1.0.0 to 4.0.2"}, {"description": "Time", "name": "tzsp.wlan.time", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}]}
+---
+
+<style>
+table.display-filter th {
+    text-align: left;
+}
+
+table.display-filter tr {
+    line-height: 2rem;
+}
+</style>
+
+<InfoPage title={"Wireshark • Display Filter Reference: " + proto_values.description}>
+
+    <section id="display-filter-reference">
+
+        <h2>{"Display Filter Reference: " + proto_values.description}</h2>
+
+        <p><strong>Protocol field name:</strong> {proto_values.name}</p>
+
+        <p><strong>Versions:</strong> {proto_values.versions}</p>
+
+        <p><a href="../">Back to Display Filter Reference</a></p>
+
+        <p>
+            <table class="display-filter">
+            <tr>
+            <th>Field name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Versions</th>
+            </tr>
+
+            {proto_values.fields.map((field) => (
+                <tr>
+                    <td>{field.name}</td>
+                    <td>{field.data_type}</td>
+                    <td>{field.description}</td>
+                    <td>{field.versions}</td>
+                </tr>
+            ))}
+
+            </table>
+        </p>
+            
+            
+    </section>
+
+</InfoPage>

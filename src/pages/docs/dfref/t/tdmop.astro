@@ -1,0 +1,53 @@
+---
+import InfoPage from "../../../../layouts/InfoPage.astro";
+
+const proto_values = {"description": "TDMoP protocol", "name": "tdmop", "versions": "2.0.0 to 4.0.2", "field_count": 15, "fields": [{"description": "TDMoP Compression mask", "name": "tdmop.cmask", "data_type": "Unsigned integer (4 bytes)", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP Delay", "name": "tdmop.delay", "data_type": "Unsigned integer (2 bytes)", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP Dst Ch", "name": "tdmop.dstch", "data_type": "Unsigned integer (1 byte)", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP Flags", "name": "tdmop.flags", "data_type": "Unsigned integer (1 byte)", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP compressed framed", "name": "tdmop.flags.compressed", "data_type": "Boolean", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP Lost Request Flag", "name": "tdmop.flags.lostrequest", "data_type": "Boolean", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP No data flag", "name": "tdmop.flags.nodata", "data_type": "Boolean", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP No data received from remote side flag", "name": "tdmop.flags.remotenodata", "data_type": "Boolean", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP Payload", "name": "tdmop.payload", "data_type": "Byte sequence", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP Last Received number", "name": "tdmop.recvnumber", "data_type": "Unsigned integer (2 bytes)", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP Reserved", "name": "tdmop.reserved", "data_type": "Unsigned integer (2 bytes)", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP Sequence number", "name": "tdmop.seqnum", "data_type": "Unsigned integer (2 bytes)", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP Src Ch", "name": "tdmop.srcch", "data_type": "Unsigned integer (1 byte)", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP Short SrcDst", "name": "tdmop.srcdst", "data_type": "Unsigned integer (1 byte)", "versions": "2.0.0 to 4.0.2"}, {"description": "TDMoP Transfer ID", "name": "tdmop.transferid", "data_type": "Unsigned integer (4 bytes)", "versions": "2.0.0 to 4.0.2"}]}
+---
+
+<style>
+table.display-filter th {
+    text-align: left;
+}
+
+table.display-filter tr {
+    line-height: 2rem;
+}
+</style>
+
+<InfoPage title={"Wireshark • Display Filter Reference: " + proto_values.description}>
+
+    <section id="display-filter-reference">
+
+        <h2>{"Display Filter Reference: " + proto_values.description}</h2>
+
+        <p><strong>Protocol field name:</strong> {proto_values.name}</p>
+
+        <p><strong>Versions:</strong> {proto_values.versions}</p>
+
+        <p><a href="../">Back to Display Filter Reference</a></p>
+
+        <p>
+            <table class="display-filter">
+            <tr>
+            <th>Field name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Versions</th>
+            </tr>
+
+            {proto_values.fields.map((field) => (
+                <tr>
+                    <td>{field.name}</td>
+                    <td>{field.data_type}</td>
+                    <td>{field.description}</td>
+                    <td>{field.versions}</td>
+                </tr>
+            ))}
+
+            </table>
+        </p>
+            
+            
+    </section>
+
+</InfoPage>

@@ -1,0 +1,53 @@
+---
+import InfoPage from "../../../../layouts/InfoPage.astro";
+
+const proto_values = {"description": "Transport-Neutral Encapsulation Format", "name": "tnef", "versions": "1.0.0 to 4.0.2", "field_count": 61, "fields": [{"description": "Attribute", "name": "tnef.attribute", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Checksum", "name": "tnef.attribute.checksum", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Date", "name": "tnef.attribute.date", "data_type": "Label", "versions": "1.4.0 to 4.0.2"}, {"description": "Day", "name": "tnef.attribute.date.day", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Day Of Week", "name": "tnef.attribute.date.day_of_week", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Hour", "name": "tnef.attribute.date.hour", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Minute", "name": "tnef.attribute.date.minute", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Month", "name": "tnef.attribute.date.month", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Second", "name": "tnef.attribute.date.second", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Year", "name": "tnef.attribute.date.year", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Display Name", "name": "tnef.attribute.display_name", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "Email Address", "name": "tnef.attribute.email_address", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "Length", "name": "tnef.attribute.length", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Type", "name": "tnef.attribute.lvl", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "String", "name": "tnef.attribute.string", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "Tag", "name": "tnef.attribute.tag", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Tag", "name": "tnef.attribute.tag.id", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Kind", "name": "tnef.attribute.tag.kind", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Name", "name": "tnef.attribute.tag.name.id", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Length", "name": "tnef.attribute.tag.name.length", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Name", "name": "tnef.attribute.tag.name.string", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "Set", "name": "tnef.attribute.tag.set", "data_type": "Globally Unique Identifier", "versions": "1.0.0 to 4.0.2"}, {"description": "Type", "name": "tnef.attribute.tag.type", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Value", "name": "tnef.attribute.value", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Expected single item", "name": "tnef.expect_single_item", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Key", "name": "tnef.key", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "MAPI Properties", "name": "tnef.mapi_props", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Count", "name": "tnef.mapi_props.count", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Message Class", "name": "tnef.message_class", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "Original Message Class", "name": "tnef.message_class.original", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "OEM Codepage", "name": "tnef.oem_codepage", "data_type": "Unsigned integer (8 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Padding", "name": "tnef.padding", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Priority", "name": "tnef.priority", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Property", "name": "tnef.property", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Padding", "name": "tnef.property.padding", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Tag", "name": "tnef.property.tag", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Tag", "name": "tnef.property.tag.id", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Type", "name": "tnef.property.tag.type", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "B", "name": "tnef.PropValue.b", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Bin", "name": "tnef.PropValue.bin", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Err", "name": "tnef.PropValue.err", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Ft", "name": "tnef.PropValue.ft", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "I", "name": "tnef.PropValue.i", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "L", "name": "tnef.PropValue.l", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Lpguid", "name": "tnef.PropValue.lpguid", "data_type": "Label", "versions": "1.2.0 to 4.0.2"}, {"description": "Lpsza", "name": "tnef.PropValue.lpszA", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "Lpszw", "name": "tnef.PropValue.lpszW", "data_type": "Character string", "versions": "1.2.0 to 4.0.2"}, {"description": "Mvbin", "name": "tnef.PropValue.MVbin", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Mvft", "name": "tnef.PropValue.MVft", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Mvguid", "name": "tnef.PropValue.MVguid", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Mvi", "name": "tnef.PropValue.MVi", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Mvl", "name": "tnef.PropValue.MVl", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Mvsza", "name": "tnef.PropValue.MVszA", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Mvszw", "name": "tnef.PropValue.MVszW", "data_type": "Label", "versions": "1.0.0 to 4.0.2"}, {"description": "Null", "name": "tnef.PropValue.null", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Object", "name": "tnef.PropValue.object", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Signature", "name": "tnef.signature", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Incorrect signature", "name": "tnef.signature.incorrect", "data_type": "Label", "versions": "1.12.0 to 4.0.2"}, {"description": "Length", "name": "tnef.value.length", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Count", "name": "tnef.values.count", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "Version", "name": "tnef.version", "data_type": "Unsigned integer (4 bytes)", "versions": "1.0.0 to 4.0.2"}]}
+---
+
+<style>
+table.display-filter th {
+    text-align: left;
+}
+
+table.display-filter tr {
+    line-height: 2rem;
+}
+</style>
+
+<InfoPage title={"Wireshark • Display Filter Reference: " + proto_values.description}>
+
+    <section id="display-filter-reference">
+
+        <h2>{"Display Filter Reference: " + proto_values.description}</h2>
+
+        <p><strong>Protocol field name:</strong> {proto_values.name}</p>
+
+        <p><strong>Versions:</strong> {proto_values.versions}</p>
+
+        <p><a href="../">Back to Display Filter Reference</a></p>
+
+        <p>
+            <table class="display-filter">
+            <tr>
+            <th>Field name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Versions</th>
+            </tr>
+
+            {proto_values.fields.map((field) => (
+                <tr>
+                    <td>{field.name}</td>
+                    <td>{field.data_type}</td>
+                    <td>{field.description}</td>
+                    <td>{field.versions}</td>
+                </tr>
+            ))}
+
+            </table>
+        </p>
+            
+            
+    </section>
+
+</InfoPage>

@@ -1,0 +1,53 @@
+---
+import InfoPage from "../../../../layouts/InfoPage.astro";
+
+const proto_values = {"description": "TeamSpeak3 DNS", "name": "tsdns", "versions": "3.0.0 to 4.0.2", "field_count": 8, "fields": [{"description": "Data", "name": "tsdns.data", "data_type": "Character string", "versions": "3.0.0 to 4.0.2"}, {"description": "Request", "name": "tsdns.request", "data_type": "Boolean", "versions": "3.0.0 to 4.0.2"}, {"description": "Requested Domain", "name": "tsdns.request.domain", "data_type": "Character string", "versions": "3.0.0 to 4.0.2"}, {"description": "Response", "name": "tsdns.response", "data_type": "Boolean", "versions": "3.0.0 to 4.0.2"}, {"description": "Response Address", "name": "tsdns.response.address", "data_type": "Character string", "versions": "3.0.0 to 4.0.2"}, {"description": "Response IP", "name": "tsdns.response.ip", "data_type": "Character string", "versions": "3.0.0 to 4.0.2"}, {"description": "Response Port", "name": "tsdns.response.port", "data_type": "Unsigned integer (2 bytes)", "versions": "3.0.0 to 4.0.2"}, {"description": "Address port is not an integer or not contained in address", "name": "tsdns.response.port.malformed", "data_type": "Label", "versions": "3.0.0 to 4.0.2"}]}
+---
+
+<style>
+table.display-filter th {
+    text-align: left;
+}
+
+table.display-filter tr {
+    line-height: 2rem;
+}
+</style>
+
+<InfoPage title={"Wireshark • Display Filter Reference: " + proto_values.description}>
+
+    <section id="display-filter-reference">
+
+        <h2>{"Display Filter Reference: " + proto_values.description}</h2>
+
+        <p><strong>Protocol field name:</strong> {proto_values.name}</p>
+
+        <p><strong>Versions:</strong> {proto_values.versions}</p>
+
+        <p><a href="../">Back to Display Filter Reference</a></p>
+
+        <p>
+            <table class="display-filter">
+            <tr>
+            <th>Field name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Versions</th>
+            </tr>
+
+            {proto_values.fields.map((field) => (
+                <tr>
+                    <td>{field.name}</td>
+                    <td>{field.data_type}</td>
+                    <td>{field.description}</td>
+                    <td>{field.versions}</td>
+                </tr>
+            ))}
+
+            </table>
+        </p>
+            
+            
+    </section>
+
+</InfoPage>

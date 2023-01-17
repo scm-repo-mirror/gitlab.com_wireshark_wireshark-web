@@ -1,0 +1,53 @@
+---
+import InfoPage from "../../../../layouts/InfoPage.astro";
+
+const proto_values = {"description": "Thread MeshCoP", "name": "thread_meshcop", "versions": "2.4.0 to 4.0.2", "field_count": 60, "fields": [{"description": "TLV Length & Size field disagree", "name": "thread_meshcop.len_size_mismatch", "data_type": "Label", "versions": "2.4.0 to 4.0.2"}, {"description": "TLV Length too long", "name": "thread_meshcop.len_too_long", "data_type": "Label", "versions": "2.4.0 to 4.0.2"}, {"description": "TLV", "name": "thread_meshcop.tlv", "data_type": "Label", "versions": "2.4.0 to 4.0.2"}, {"description": "Active Timestamp", "name": "thread_meshcop.tlv.active_tstamp", "data_type": "Date and time", "versions": "2.4.0 to 4.0.2"}, {"description": "Border Agent Locator", "name": "thread_meshcop.tlv.ba_locator", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "Channel Mask", "name": "thread_meshcop.tlv.chan_mask", "data_type": "Label", "versions": "2.4.0 to 4.0.2"}, {"description": "Mask Length", "name": "thread_meshcop.tlv.chan_mask_len", "data_type": "Unsigned integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "Mask", "name": "thread_meshcop.tlv.chan_mask_mask", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "Channel Page", "name": "thread_meshcop.tlv.chan_mask_page", "data_type": "Unsigned integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "Channel", "name": "thread_meshcop.tlv.channel", "data_type": "Unsigned integer (2 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "Channel Page", "name": "thread_meshcop.tlv.channel_page", "data_type": "Unsigned integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "Commissioner ID", "name": "thread_meshcop.tlv.commissioner_id", "data_type": "Character string", "versions": "2.4.0 to 4.0.2"}, {"description": "Commissioner Session ID", "name": "thread_meshcop.tlv.commissioner_sess_id", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "Count", "name": "thread_meshcop.tlv.count", "data_type": "Unsigned integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "Delay Timer", "name": "thread_meshcop.tlv.delay_timer", "data_type": "Unsigned integer (4 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "Joiner Flag", "name": "thread_meshcop.tlv.discovery_req_j", "data_type": "Boolean", "versions": "2.4.0 to 4.0.2"}, {"description": "Version", "name": "thread_meshcop.tlv.discovery_req_ver", "data_type": "Unsigned integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "Native Commissioning", "name": "thread_meshcop.tlv.discovery_rsp_n", "data_type": "Boolean", "versions": "2.4.0 to 4.0.2"}, {"description": "Version", "name": "thread_meshcop.tlv.discovery_rsp_ver", "data_type": "Unsigned integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "Count", "name": "thread_meshcop.tlv.el_count", "data_type": "Label", "versions": "2.4.0 to 4.0.2"}, {"description": "Energy List", "name": "thread_meshcop.tlv.energy_list", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "Interface Identifier", "name": "thread_meshcop.tlv.iid", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "IPv6 Address", "name": "thread_meshcop.tlv.ipv6_addr", "data_type": "IPv6 address", "versions": "2.4.0 to 4.0.2"}, {"description": "Joiner Router Locator", "name": "thread_meshcop.tlv.jr_locator", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "Key Encryption Key (KEK)", "name": "thread_meshcop.tlv.kek", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "Length", "name": "thread_meshcop.tlv.len16", "data_type": "Unsigned integer (2 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "Length", "name": "thread_meshcop.tlv.len8", "data_type": "Unsigned integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "Master Key", "name": "thread_meshcop.tlv.master_key", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "Mesh Local Prefix", "name": "thread_meshcop.tlv.ml_prefix", "data_type": "IPv6 address", "versions": "2.4.0 to 4.0.2"}, {"description": "Network Key Sequence Counter", "name": "thread_meshcop.tlv.net_key_seq_ctr", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "Network Name", "name": "thread_meshcop.tlv.net_name", "data_type": "Character string", "versions": "2.4.0 to 4.0.2"}, {"description": "PAN ID", "name": "thread_meshcop.tlv.pan_id", "data_type": "Unsigned integer (2 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "Pending Timestamp", "name": "thread_meshcop.tlv.pending_tstamp", "data_type": "Date and time", "versions": "2.4.0 to 4.0.2"}, {"description": "Period", "name": "thread_meshcop.tlv.period", "data_type": "Unsigned integer (2 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "Provisioning URL", "name": "thread_meshcop.tlv.provisioning_url", "data_type": "Character string", "versions": "2.4.0 to 4.0.2"}, {"description": "PSKc", "name": "thread_meshcop.tlv.pskc", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "Scan Duration", "name": "thread_meshcop.tlv.scan_duration", "data_type": "Unsigned integer (2 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "Thread 1.x Beacons", "name": "thread_meshcop.tlv.sec_policy_b", "data_type": "Boolean", "versions": "2.4.0 to 4.0.2"}, {"description": "PSKc-based Commissioning", "name": "thread_meshcop.tlv.sec_policy_c", "data_type": "Boolean", "versions": "2.4.0 to 4.0.2"}, {"description": "Native Commissioning", "name": "thread_meshcop.tlv.sec_policy_n", "data_type": "Boolean", "versions": "2.4.0 to 4.0.2"}, {"description": "Out-of-band Commissioning", "name": "thread_meshcop.tlv.sec_policy_o", "data_type": "Boolean", "versions": "2.4.0 to 4.0.2"}, {"description": "Thread 1.x Routers", "name": "thread_meshcop.tlv.sec_policy_r", "data_type": "Boolean", "versions": "2.4.0 to 4.0.2"}, {"description": "Rotation Time", "name": "thread_meshcop.tlv.sec_policy_rot", "data_type": "Unsigned integer (2 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "State", "name": "thread_meshcop.tlv.state", "data_type": "Signed integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "Steering Data", "name": "thread_meshcop.tlv.steering_data", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "Type", "name": "thread_meshcop.tlv.type", "data_type": "Unsigned integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "Destination UDP Port", "name": "thread_meshcop.tlv.udp_encap_dst_port", "data_type": "Unsigned integer (2 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "Source UDP Port", "name": "thread_meshcop.tlv.udp_encap_src_port", "data_type": "Unsigned integer (2 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "UDP Port", "name": "thread_meshcop.tlv.udp_port", "data_type": "Unsigned integer (2 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "Unknown", "name": "thread_meshcop.tlv.unknown", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "Vendor Model", "name": "thread_meshcop.tlv.vendor_model", "data_type": "Character string", "versions": "2.4.0 to 4.0.2"}, {"description": "Vendor Name", "name": "thread_meshcop.tlv.vendor_name", "data_type": "Character string", "versions": "2.4.0 to 4.0.2"}, {"description": "Build", "name": "thread_meshcop.tlv.vendor_stack_ver_build", "data_type": "Unsigned integer (2 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "Major", "name": "thread_meshcop.tlv.vendor_stack_ver_maj", "data_type": "Unsigned integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "Minor", "name": "thread_meshcop.tlv.vendor_stack_ver_min", "data_type": "Unsigned integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "OUI", "name": "thread_meshcop.tlv.vendor_stack_ver_oui", "data_type": "Unsigned integer (3 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "Revision", "name": "thread_meshcop.tlv.vendor_stack_ver_rev", "data_type": "Unsigned integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "Vendor Software Version", "name": "thread_meshcop.tlv.vendor_sw_ver", "data_type": "Character string", "versions": "2.4.0 to 4.0.2"}, {"description": "Extended PAN ID", "name": "thread_meshcop.tlv.xpan_id", "data_type": "Unsigned integer (8 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "TLV Length inconsistent", "name": "thread_meshcop.tlv_length_failed", "data_type": "Label", "versions": "2.4.0 to 4.0.2"}]}
+---
+
+<style>
+table.display-filter th {
+    text-align: left;
+}
+
+table.display-filter tr {
+    line-height: 2rem;
+}
+</style>
+
+<InfoPage title={"Wireshark • Display Filter Reference: " + proto_values.description}>
+
+    <section id="display-filter-reference">
+
+        <h2>{"Display Filter Reference: " + proto_values.description}</h2>
+
+        <p><strong>Protocol field name:</strong> {proto_values.name}</p>
+
+        <p><strong>Versions:</strong> {proto_values.versions}</p>
+
+        <p><a href="../">Back to Display Filter Reference</a></p>
+
+        <p>
+            <table class="display-filter">
+            <tr>
+            <th>Field name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Versions</th>
+            </tr>
+
+            {proto_values.fields.map((field) => (
+                <tr>
+                    <td>{field.name}</td>
+                    <td>{field.data_type}</td>
+                    <td>{field.description}</td>
+                    <td>{field.versions}</td>
+                </tr>
+            ))}
+
+            </table>
+        </p>
+            
+            
+    </section>
+
+</InfoPage>

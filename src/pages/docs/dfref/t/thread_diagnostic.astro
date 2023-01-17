@@ -1,0 +1,53 @@
+---
+import InfoPage from "../../../../layouts/InfoPage.astro";
+
+const proto_values = {"description": "Thread Diagnostics", "name": "thread_diagnostic", "versions": "2.4.0 to 4.0.2", "field_count": 6, "fields": [{"description": "TLV", "name": "thread_diagnostic.tlv", "data_type": "Label", "versions": "2.4.0 to 4.0.2"}, {"description": "General", "name": "thread_diagnostic.tlv.general", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}, {"description": "Length", "name": "thread_diagnostic.tlv.len16", "data_type": "Unsigned integer (2 bytes)", "versions": "2.4.0 to 4.0.2"}, {"description": "Length", "name": "thread_diagnostic.tlv.len8", "data_type": "Unsigned integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "Type", "name": "thread_diagnostic.tlv.type", "data_type": "Unsigned integer (1 byte)", "versions": "2.4.0 to 4.0.2"}, {"description": "Unknown", "name": "thread_diagnostic.tlv.unknown", "data_type": "Byte sequence", "versions": "2.4.0 to 4.0.2"}]}
+---
+
+<style>
+table.display-filter th {
+    text-align: left;
+}
+
+table.display-filter tr {
+    line-height: 2rem;
+}
+</style>
+
+<InfoPage title={"Wireshark • Display Filter Reference: " + proto_values.description}>
+
+    <section id="display-filter-reference">
+
+        <h2>{"Display Filter Reference: " + proto_values.description}</h2>
+
+        <p><strong>Protocol field name:</strong> {proto_values.name}</p>
+
+        <p><strong>Versions:</strong> {proto_values.versions}</p>
+
+        <p><a href="../">Back to Display Filter Reference</a></p>
+
+        <p>
+            <table class="display-filter">
+            <tr>
+            <th>Field name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Versions</th>
+            </tr>
+
+            {proto_values.fields.map((field) => (
+                <tr>
+                    <td>{field.name}</td>
+                    <td>{field.data_type}</td>
+                    <td>{field.description}</td>
+                    <td>{field.versions}</td>
+                </tr>
+            ))}
+
+            </table>
+        </p>
+            
+            
+    </section>
+
+</InfoPage>

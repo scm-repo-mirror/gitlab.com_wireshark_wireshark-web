@@ -1,0 +1,53 @@
+---
+import InfoPage from "../../../../layouts/InfoPage.astro";
+
+const proto_values = {"description": "Token-Ring", "name": "tr", "versions": "1.0.0 to 4.0.2", "field_count": 22, "fields": [{"description": "Access Control", "name": "tr.ac", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Source or Destination Address", "name": "tr.addr", "data_type": "Ethernet or other MAC address", "versions": "1.0.0 to 4.0.2"}, {"description": "Broadcast Type", "name": "tr.broadcast", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Direction", "name": "tr.direction", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Destination", "name": "tr.dst", "data_type": "Ethernet or other MAC address", "versions": "1.0.0 to 4.0.2"}, {"description": "Empty RIF from Linux 2.0.x driver. The sniffing NIC is also running a protocol stack.", "name": "tr.empty_rif", "data_type": "Label", "versions": "2.0.0 to 4.0.2"}, {"description": "Linux 2.0.x fake LLC and SNAP header", "name": "tr.fake_llc_snap_header", "data_type": "Label", "versions": "2.0.0 to 4.0.2"}, {"description": "Frame Control", "name": "tr.fc", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Frame", "name": "tr.frame", "data_type": "Boolean", "versions": "1.0.0 to 4.0.2"}, {"description": "Frame PCF", "name": "tr.frame_pcf", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Frame Type", "name": "tr.frame_type", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Maximum Frame Size", "name": "tr.max_frame_size", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Monitor Count", "name": "tr.monitor_cnt", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Priority", "name": "tr.priority", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Priority Reservation", "name": "tr.priority_reservation", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Ring-Bridge Pairs", "name": "tr.rif", "data_type": "Character string", "versions": "1.0.0 to 4.0.2"}, {"description": "RIF Bridge", "name": "tr.rif.bridge", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Extra RIF bytes beyond spec", "name": "tr.rif.extra", "data_type": "Byte sequence", "versions": "2.0.0 to 4.0.2"}, {"description": "RIF Ring", "name": "tr.rif.ring", "data_type": "Unsigned integer (2 bytes)", "versions": "1.0.0 to 4.0.2"}, {"description": "RIF Bytes", "name": "tr.rif_bytes", "data_type": "Unsigned integer (1 byte)", "versions": "1.0.0 to 4.0.2"}, {"description": "Source Routed", "name": "tr.sr", "data_type": "Boolean", "versions": "1.0.0 to 4.0.2"}, {"description": "Source", "name": "tr.src", "data_type": "Ethernet or other MAC address", "versions": "1.0.0 to 4.0.2"}]}
+---
+
+<style>
+table.display-filter th {
+    text-align: left;
+}
+
+table.display-filter tr {
+    line-height: 2rem;
+}
+</style>
+
+<InfoPage title={"Wireshark • Display Filter Reference: " + proto_values.description}>
+
+    <section id="display-filter-reference">
+
+        <h2>{"Display Filter Reference: " + proto_values.description}</h2>
+
+        <p><strong>Protocol field name:</strong> {proto_values.name}</p>
+
+        <p><strong>Versions:</strong> {proto_values.versions}</p>
+
+        <p><a href="../">Back to Display Filter Reference</a></p>
+
+        <p>
+            <table class="display-filter">
+            <tr>
+            <th>Field name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Versions</th>
+            </tr>
+
+            {proto_values.fields.map((field) => (
+                <tr>
+                    <td>{field.name}</td>
+                    <td>{field.data_type}</td>
+                    <td>{field.description}</td>
+                    <td>{field.versions}</td>
+                </tr>
+            ))}
+
+            </table>
+        </p>
+            
+            
+    </section>
+
+</InfoPage>
