@@ -18,8 +18,8 @@ if [ -d "$WSDEVDIR/build" ] ;then
         --format \
         --xpath '//body/*' \
         "$WSDEVDIR/build/docbook/faq.html" \
-        > "$MYNT_SITE_DIR/src/components/FAQContents/FAQContents.html"
-    cp "$MYNT_SITE_DIR/src/components/FAQContents/FAQContents.html" "$MYNT_SITE_DIR/_templates/faq_contents.html"
+        > "$ASTRO_SITE_DIR/components/FAQContents/FAQContents.html"
+    cp "$ASTRO_SITE_DIR/components/FAQContents/FAQContents.html" "$MYNT_SITE_DIR/_templates/faq_contents.html"
 fi
 
 "$BINDIR/get-version-info.py"
