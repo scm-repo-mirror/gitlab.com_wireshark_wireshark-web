@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.18">
+<title>Wireshark 4.0.3 Release Notes</title>
+<link rel="stylesheet" href="./ws.css">
+<!--[if IE]><base target="_blank"><![endif]-->
+</head>
+<body class="article">
+<div id="header">
+<h1>Wireshark 4.0.3 Release Notes</h1>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_what_is_wireshark">What is Wireshark?</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Wireshark is the world’s most popular network protocol analyzer.
+It is used for troubleshooting, analysis, development and education.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_whats_new">What’s New</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><em>We do not ship official 32-bit Windows packages for Wireshark 4.0 and later</em>.
+If you need to use Wireshark on that platform, we recommend using the latest 3.6 release.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/17779">Issue 17779</a></p>
+</div>
+<div class="sect2">
+<h3 id="_bug_fixes">Bug Fixes</h3>
+<div class="paragraph">
+<p>The following vulnerabilities have been fixed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2023-01">wnpa-sec-2023-01</a>
+EAP dissector crash.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/18622">Issue 18622</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2023-02">wnpa-sec-2023-02</a>
+NFS dissector memory leak.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/18628">Issue 18628</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2023-03">wnpa-sec-2023-03</a>
+Dissection engine crash.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/18766">Issue 18766</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2023-04">wnpa-sec-2023-04</a>
+GNW dissector crash.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/18779">Issue 18779</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2023-05">wnpa-sec-2023-05</a>
+iSCSI dissector crash.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/18796">Issue 18796</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2023-06">wnpa-sec-2023-06</a>
+Multiple dissector excessive loops.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/18711">Issue 18711</a>. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18720">Issue 18720</a>, <a href="https://gitlab.com/wireshark/wireshark/-/issues/18737">Issue 18737</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2023-07">wnpa-sec-2023-07</a>
+TIPC dissector crash.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/18770">Issue 18770</a>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following bugs have been fixed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Qt: After modifying coloring rules, the coloring rule applied to the first packet reflects the coloring rules previously in effect. <a href="https://gitlab.com/wireshark/wireshark/-/issues/12475">Issue 12475</a>.</p>
+</li>
+<li>
+<p>Help file doesn&#8217;t display for extcap interfaces. <a href="https://gitlab.com/wireshark/wireshark/-/issues/15592">Issue 15592</a>.</p>
+</li>
+<li>
+<p>For USB traffic on XHC20 interface destination is always given as Host. <a href="https://gitlab.com/wireshark/wireshark/-/issues/16768">Issue 16768</a>.</p>
+</li>
+<li>
+<p>Wireshark Expert Info - cannot deselect the limit to display filter tick box. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18461">Issue 18461</a>.</p>
+</li>
+<li>
+<p>Wrong pointer conversion in get_data_source_tvb_by_name() <a href="https://gitlab.com/wireshark/wireshark/-/issues/18517">Issue 18517</a>.</p>
+</li>
+<li>
+<p>Wrong number of bits skipped while decoding an empty UTF8String on UPER packet. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18702">Issue 18702</a>.</p>
+</li>
+<li>
+<p>Crash when analyzing protobuf packets. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18730">Issue 18730</a>.</p>
+</li>
+<li>
+<p>Uninitialized values in various dissectors. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18742">Issue 18742</a>.</p>
+</li>
+<li>
+<p>String (GeoIP country/city) ordering doesn&#8217;t work in Endpoints. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18749">Issue 18749</a>.</p>
+</li>
+<li>
+<p>Wireshark crashes with an assertion failure on stray minus in filter. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18750">Issue 18750</a>.</p>
+</li>
+<li>
+<p>IO Graph: Add new graph only works until the 10th graph. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18762">Issue 18762</a>.</p>
+</li>
+<li>
+<p>Fuzz job crash output: fuzz-2022-12-30-11007.pcap. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18770">Issue 18770</a>.</p>
+</li>
+<li>
+<p>Q.850 - error in label for cause 0x7F. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18780">Issue 18780</a>.</p>
+</li>
+<li>
+<p>Uninitialized values in CoAP and RTPS dissectors. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18785">Issue 18785</a>.</p>
+</li>
+<li>
+<p>Screenshots in AppStream metainfo.xml file not available. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18801">Issue 18801</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_features">New and Updated Features</h3>
+
+</div>
+<div class="sect2">
+<h3 id="_removed_features_and_support">Removed Features and Support</h3>
+
+</div>
+<div class="sect2">
+<h3 id="_new_protocol_support">New Protocol Support</h3>
+<div class="paragraph">
+<p>There are no new protocols in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_protocol_support">Updated Protocol Support</h3>
+<div class="paragraph">
+<p>ASTERIX, BEEP, BGP, BPv6, CoAP, EAP, GNW, GSM A-bis P-GSL, iSCSI, ISUP, LwM2M-TLV, MBIM, NBAP, NFS, OBD-II, OPUS, ProtoBuf, RLC, ROHC, RTPS, Telnet, TIPC, and USB</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_capture_file_support">New and Updated Capture File Support</h3>
+<div class="paragraph">
+<p>There is no new or updated capture file support in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_file_format_decoding_support">New File Format Decoding Support</h3>
+<div class="paragraph">
+<p>There is no new or updated file format support in this release.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_getting_wireshark">Getting Wireshark</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Wireshark source code and installation packages are available from
+<a href="https://www.wireshark.org/download.html" class="bare">https://www.wireshark.org/download.html</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="_vendor_supplied_packages">Vendor-supplied Packages</h3>
+<div class="paragraph">
+<p>Most Linux and Unix vendors supply their own Wireshark packages.
+You can usually install or upgrade Wireshark using the package management system specific to that platform.
+A list of third-party packages can be found on the
+<a href="https://www.wireshark.org/download.html">download page</a>
+on the Wireshark web site.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_file_locations">File Locations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Wireshark and TShark look in several different locations for preference files, plugins, SNMP MIBS, and RADIUS dictionaries.
+These locations vary from platform to platform.
+You can use <span class="menuseq"><b class="menu">Help</b>&#160;<b class="caret">&#8250;</b> <b class="submenu">About Wireshark</b>&#160;<b class="caret">&#8250;</b> <b class="menuitem">Folders</b></span> or <code>tshark -G folders</code> to find the default locations on your system.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_getting_help">Getting Help</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The User’s Guide, manual pages and various other documentation can be found at
+<a href="https://www.wireshark.org/docs/" class="bare">https://www.wireshark.org/docs/</a></p>
+</div>
+<div class="paragraph">
+<p>Community support is available on
+<a href="https://ask.wireshark.org/">Wireshark’s Q&amp;A site</a>
+and on the wireshark-users mailing list.
+Subscription information and archives for all of Wireshark’s mailing lists can be found on
+<a href="https://www.wireshark.org/lists/">the web site</a>.</p>
+</div>
+<div class="paragraph">
+<p>Bugs and feature requests can be reported on
+<a href="https://gitlab.com/wireshark/wireshark/-/issues">the issue tracker</a>.</p>
+</div>
+<div class="paragraph">
+<p>You can learn protocol analysis and meet Wireshark’s developers at
+<a href="https://sharkfest.wireshark.org">SharkFest</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_you_can_help">How You Can Help</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Wireshark Foundation helps as many people as possible understand their networks as much as possible.
+You can find out more and donate at <a href="https://wiresharkfoundation.org">wiresharkfoundation.org</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_frequently_asked_questions">Frequently Asked Questions</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A complete FAQ is available on the
+<a href="https://www.wireshark.org/faq.html">Wireshark web site</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
