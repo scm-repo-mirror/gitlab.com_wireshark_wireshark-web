@@ -170,6 +170,7 @@ def main():
             advisory['affected_versions'] = f"{advisory['start_version']} up to and including {advisory['end_version']}"
 
         # Jinja2 replacements from when we used Mynt
+        # XXX We should probably switch to string.Template.
         advisory['body'] = re.sub('{{\s*fixed_versions\s+}}', advisory['fixed_versions'], advisory['body'])
         try:
             advisory['affected_versions'] = re.sub('{{\s* start_version\s*}}', advisory['start_version'], advisory['affected_versions'])
