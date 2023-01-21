@@ -1,21 +1,30 @@
 ---
 import InfoPage from "../../layouts/InfoPage.astro";
+
+const tools = [
+    { 'url': 'modelines.html', 'name': 'Editor Modeline Generator' },
+    { 'url': 'v46status.html', 'name': 'IPv4 and IPv6 Connectivity Test' },
+    { 'url': 'oui-lookup.html', 'name': 'OUI Lookup Tool' },
+    { 'url': 'string-cf.html', 'name': 'String-Matching Capture Filter Generator' },
+    { 'url': 'wpa-psk.html', 'name': 'WPA PSK Generator' },
+];
+    // { 'url': 'helpdesk.html', 'name': 'Wireshark! Live! Helpdesk' },
 ---
 
-<style>
-    .tool-list a {
-        display: block;
-        font-size: 1.2rem;
-        padding-top: .2rem;
-        padding-bottom: .2rem;
-    }
-</style>
+<InfoPage title="Wireshark • Tools">
+    <section id="tools">
 
-<InfoPage title="Wireshark • Online Tools">
-    <h1>Wireshark Online Tools</h1>
-    <h3>The following tools are available:</h3>
-    <div class="tool-list">
-        <a href="/tools/oui">OUI Lookup Tool</a>
-        <a href="/tools/wpa-psk">WPA PSK Generator</a>
-    </div>
+    <h2>Wireshark Online Tools</h2>
+  
+    <p>
+    The following tools are available:
+    </p>
+
+    {tools.map(tool => (
+        <p>
+            <a href={tool.url}>{tool.name}</a>
+        </p>
+    ))}
+        
+    </section>
 </InfoPage>
