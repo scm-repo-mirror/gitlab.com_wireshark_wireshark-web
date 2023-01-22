@@ -62,7 +62,7 @@ import DonationBlock from "./donation-block.astro"
         });
     </script>
 
-    <section id="FAQbackground" class="section swatch-white">
+    <section id="wpa-psk">
         <div class="left-side">
             <h3>WPA PSK (Raw Key) Generator</h3>
 
@@ -81,8 +81,13 @@ import DonationBlock from "./donation-block.astro"
                 information will be sent over the network. Run a trace with Wireshark
                 if you don't believe us.
             </p>
+            </div>
 
-            <p></p><form name="pskform">
+        <DonationBlock />
+
+        <div class="left-side">
+
+            <form name="pskform">
                 <table border="0">
                     <tr>
                         <td>Passphrase</td>
@@ -110,7 +115,6 @@ import DonationBlock from "./donation-block.astro"
                 by Parvez Anandam and
                 <a href="http://pajhome.org.uk/crypt/md5/">sha1.js</a> by Paul Johnston.
             </p>
-        </div>
-        <DonationBlock />
+            </div>
     </section>
 </InfoPage>
