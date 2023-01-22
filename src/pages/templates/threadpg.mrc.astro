@@ -1,0 +1,47 @@
+---
+import InfoPage from "../../layouts/InfoPage.astro";
+---
+{/*
+  Thread pages look like:
+
+  tidxpgbegin
+    thead
+      tlitxt
+      [ tlitxt ]
+    tfoot
+  tidxpgend
+*/}
+<InfoPage title="Wireshark • $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$" rss_title="$WS_CAPNAME$" rss_url="/lists/$WS_LISTNAME$.rss" is:raw>
+
+<!-- Thread index page -->
+<tidxpgbegin>
+<section id="$WS_LISTNAME$-threads">
+<h2>$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$</h2>
+
+$WS_LIST_NOTE$
+<div class="list-menu">
+    <a href="$IDXFNAME$">Date Index</a>
+    <span class="list-menu-separator">·</span>
+    <a href="..">Other Months</a>
+    <span class="list-menu-separator">·</span>
+    <a href="/lists/">All Mailing Lists</a>
+</div>
+</tidxpgbegin>
+
+<thead>
+<table border=0>
+<div class="list-thread">
+<ul>
+</thead>
+
+<tfoot>
+</ul>
+</div>
+</table>
+</tfoot>
+
+<tidxpgend>
+</section>
+</tidxpgend>
+
+</InfoPage>

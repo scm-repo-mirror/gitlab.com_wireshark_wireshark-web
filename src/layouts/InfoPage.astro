@@ -2,10 +2,10 @@
 import Layout from './Layout.astro';
 import { LayoutProps } from './Layout.astro';
 
-const { title, disableMainContainer } = Astro.props as LayoutProps;
+const { title, rss_title, rss_url, disableMainContainer } = Astro.props as LayoutProps;
 ---
 
-<Layout title={title || "Wireshark • Go Deep"}>
+<Layout title={title || "Wireshark • Go Deep"} rss_title={rss_title || ""} rss_url={rss_url || ""}>
     <div class={disableMainContainer ? "" : "main-container"}>
         <slot />
     </div>

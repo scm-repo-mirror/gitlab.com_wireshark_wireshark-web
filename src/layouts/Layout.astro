@@ -3,24 +3,27 @@ import AppWrapper from "../components/AppWrapper/AppWrapper"
 import './Layout.scss'
 
 export interface LayoutProps {
-	title: string;
+    title: string;
+    rss_title?: string;
+    rss_url?: string;
     disableMainContainer?: boolean;
 }
 
-const { title } = Astro.props as LayoutProps;
+const { title, rss_title = "", rss_url = "" } = Astro.props as LayoutProps;
 ---
 
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
-		<title>{title}</title>
-	</head>
-	<body>
-		<AppWrapper client:load>
-			<slot />
-		</AppWrapper>
-	</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <title>{title}</title>
+        {rss_title && rss_url && <link rel="alternate" type="application/rss+xml" href={rss_url} title={rss_title}/>}
+    </head>
+    <body>
+        <AppWrapper client:load>
+            <slot />
+        </AppWrapper>
+    </body>
 </html>

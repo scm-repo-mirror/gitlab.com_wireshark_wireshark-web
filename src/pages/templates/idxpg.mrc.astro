@@ -1,0 +1,63 @@
+---
+import InfoPage from "../../layouts/InfoPage.astro";
+---
+{/*
+  Main (index) pages look like:
+
+  idxpgbegin
+    listbegin
+      daybegin
+      litemplate
+      dayend
+      [ daybegin + litemplate + dayend ]
+    listend
+  idxpgend
+*/}
+<InfoPage title="Wireshark • $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$" rss_title="$WS_CAPNAME$" rss_url="/lists/$WS_LISTNAME$.rss" is:raw>
+
+<!-- Begin main index page -->
+<idxpgbegin>
+    <section id="$WS_LISTNAME$-index">
+    <h2>$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$</h2>
+
+    $WS_LIST_NOTE$
+    <div class="list-menu">
+      <a href="$TIDXFNAME$">Thread Index</a>
+      <span class="list-menu-separator">·</span>
+      <a href="..">Other Months</a>
+      <span class="list-menu-separator">·</span>
+      <a href="/lists/">All Mailing Lists</a>
+    </div>
+</idxpgbegin>
+
+<!-- Begin message list.  Follows <idxpgbegin> -->
+<ListBegin>
+<table class="list-messages">
+</ListBegin>
+
+<!-- Begin a day's message.  Follows <listbegin> -->
+<DayBegin>
+<tr><th colspan=4>$MSGLOCALDATE$</th></tr>
+</DayBegin>
+
+<!-- Message list entry.  Follows <daybegin> -->
+<LiTemplate>
+<tr valign=top>
+<td>$MSGLOCALDATE(CUR;%H:%M)$</td>
+<td><strong>$SUBJECT$</strong></td>
+<td>$FROMNAME$</td>
+<td>$NOTE$</td>
+</tr>
+</LiTemplate>
+
+<!-- Close out a message list.  Follows last <dayend> -->
+<ListEnd>
+</table>
+</ListEnd>
+
+<!-- Close out a message index page. -->
+<idxpgend>
+</section>
+</idxpgend>
+
+</InfoPage>
