@@ -20,8 +20,10 @@ if [[ ! -s wireshark.1 ]] || [[ ! -s wireshark.html ]] || [[ ! -s tshark.1 ]] ||
 fi
 
 # Astro
-ls *.html | grep -v 2deb.html | \
+ls *.html | \
 while read -r MANPAGE ; do
+    [[ $MANPAGE = *2deb.html ]] && continue
+    [[ $MANPAGE = *dftest.html ]] && continue
     echo "Converting $MANPAGE → $ASTRO_SITE_DIR/$MANPAGE"
     sed \
         -e 's:href=".*ws.css":href="/css/ws.css":' \
@@ -30,8 +32,10 @@ while read -r MANPAGE ; do
 done
 
 # Mynt
-ls *.html | grep -v 2deb.html | \
+ls *.html | \
 while read -r MANPAGE ; do
+    [[ $MANPAGE = *2deb.html ]] && continue
+    [[ $MANPAGE = *dftest.html ]] && continue
     echo "Converting $MANPAGE → $MYNT_SITE_DIR/$MANPAGE"
     sed \
         -e 's:href=".*ws.css":href="/assets/css/ws.css":' \
