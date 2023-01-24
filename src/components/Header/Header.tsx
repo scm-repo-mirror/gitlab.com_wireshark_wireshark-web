@@ -180,7 +180,7 @@ const Header: FunctionComponent = () => {
               </li>
               {showDonations ? (
                 <li>
-                  <a href="/donate">Donate</a>
+                  <a href="/donate.html">Donate</a>
                 </li>
               ) : null}
             </ul>

@@ -90,19 +90,15 @@ const links = {
       subLinks: [
           {
               name: "Get Involved",
-              url: "#"
+              url: "/develop.html"
           },
           {
               name: "Developer's Guide",
-              url: "#"
+              url: "/docs/wsdg_html_chunked"
           },
           {
               name: "Browse the Code",
               url: "https://gitlab.com/wireshark/wireshark/-/tree/master"
-          },
-          {
-              name: "Latest Builds",
-              url: "#"
           }
       ]
   },
