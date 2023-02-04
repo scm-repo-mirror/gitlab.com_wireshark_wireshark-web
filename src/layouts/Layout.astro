@@ -17,6 +17,9 @@ const { title, rss_title = "", rss_url = "" } = Astro.props as LayoutProps;
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
+        <link rel="preload" href="/fonts/Lato-Regular.woff2" />
+        <link rel="preload" href="/fonts/Lato-Bold.woff2" />
+        <link rel="preload" href="/fonts/Lato-Heavy.woff2" />
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <title>{title}</title>
         {rss_title && rss_url && <link rel="alternate" type="application/rss+xml" href={rss_url} title={rss_title}/>}
