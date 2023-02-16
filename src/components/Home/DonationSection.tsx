@@ -1,4 +1,5 @@
 import styles from "./Homepage.module.scss";
+import links from "../../utils/links";
 
 interface DonationSectionProps {
   fromHomepage?: boolean;
@@ -18,7 +19,7 @@ const DonationSection: preact.FunctionComponent<DonationSectionProps> = ({
               Wireshark, a free, open-source tool used by millions around the
               world.
             </p>
-            <a href="/donate">
+            <a href={links.donate.url}>
               <button className="primary-button">Make a donation</button>
             </a>
           </div>
@@ -37,7 +38,7 @@ const DonationSection: preact.FunctionComponent<DonationSectionProps> = ({
               Wireshark, a free, open-source tool used by millions around the
               world.
             </p>
-            <a href="/donate">
+            <a href={links.donate.url}>
               <button className="primary-button">Make a donation</button>
             </a>
           </div>

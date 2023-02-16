@@ -71,7 +71,7 @@ const Footer = () => {
           </li>
           {showDonations ? (
             <li>
-              <a href="/donate.html">Donate</a>
+              <a href={links.donate.url}>Donate</a>
             </li>
           ) : null}
           <li>

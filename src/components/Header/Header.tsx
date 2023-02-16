@@ -64,7 +64,7 @@ const Header: FunctionComponent = () => {
 
   return (
     <nav className={styles.mainNav}>
-      <a href="/donate">
+      <a href={links.donate.url}>
         <div className={styles.callToAction}>
           We're now a non-profit! Support open source packet analysis by making
           a donation.
@@ -180,7 +180,7 @@ const Header: FunctionComponent = () => {
               </li>
               {showDonations ? (
                 <li>
-                  <a href="/donate.html">Donate</a>
+                  <a href={links.donate.url}>Donate</a>
                 </li>
               ) : null}
             </ul>
