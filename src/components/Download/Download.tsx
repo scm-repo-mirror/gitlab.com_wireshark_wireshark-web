@@ -1,6 +1,5 @@
 import DownloadAccordion from "./DownloadAccordion";
 import DonationSection from "../Home/DonationSection";
-import styles from "./Download.module.scss";
 import TextBar from "../TextBar/TextBar";
 import versions from "./Versions.json";
 
