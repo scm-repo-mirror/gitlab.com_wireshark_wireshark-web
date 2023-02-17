@@ -26,159 +26,68 @@
         background-color: rgb(10, 70, 228);
         transition: background-color 0.25s ease 0s;
     }
-    
+
     .headerWrapper {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         margin: 0 auto;
         box-sizing: content-box;
         justify-content: space-between;
 
+        #hamburgerLabel {
+            margin-left: auto;
+            margin-bottom: auto;
+            @media screen and (max-width: b.$tablet) {
+                break-after: always;
+            }
+        }
+
+        // Always show on mobile, always hide otherwise
         .headerHamburger {
             display: none;
             cursor: pointer;
             height: 30px;
             width: 30px;
             margin-top: 8px;
-    
+
             @media screen and (max-width: b.$tablet) {
                 display: inline-block;
             }
         }
 
-        ul {
-            display: flex;
-            margin: 0;
-
-            @media screen and (max-width: b.$tablet) {
-                display: none;
-            }
-        }
-
-        li {
-            img {
-                max-width: 10px;
-                margin-left: 3px;
-                margin-top: 3px;
-            }
-        }
-    }
-
-    .responsiveHeader {
-        @media screen and (min-width: b.$tablet) {
+        // Always hide
+        #headerMenuToggle {
             display: none;
         }
 
-        position: fixed;
-        right: 0;
-        top: 0;
-        width: 50%;
-        z-index: 1;
-
-        @media screen and (max-width: b.$smaller) {
-            width: 100%;
-        }
-
-        .accordionItem {
-            border: none;
-        }
-
-        .responsiveList {
-            padding-top: 6rem;
-            padding-left: 3rem;
-            height: 100vh;
-            top: 0;
-            background: #0051fe;
-            margin: 0;
-
-            li {
-                display: flex;
-                padding: 1rem;
-                font-size: 1.5rem;
-    
-                img {
-                    max-width: 13px;
-                    margin-left: 5px;
-                    margin-top: 13px;
-                    max-height: 8px;
-                }
-            }
-
-            ul {
-                margin-top: .5rem;
-                padding: 0;
-                padding-left: 1rem;
-                list-style: circle;
-
-                li {
-                    font-size: 1.3rem;
-                    padding: .3rem;
-                    padding-left: 0;
-                    display: list-item;
-                }
-            }
-        }
-
-
-        a {
-            color: white;
-            display: inline-flex;
-        }
-
-        a:hover {
-            color: white;
-        }
-
-        span { 
-            color: white;
-            z-index: 100;
-            position: absolute;
-            top: 2rem;
-            right: 2rem;
-            font-size: 1.5rem;
-            cursor: pointer;
+        // Show <nav> when checked
+        #headerMenuToggle:checked + nav {
+            display: flex;
         }
     }
 
 }
 
-.hoveredMenu {
-    min-height: 150px;
-    position: absolute;
-    background: white;
-    z-index: 2;
-    width: 100%;
-    box-shadow: 0px 3px 2px -2px #8888882b;
-
-    ul {
-        padding-right: 40px;
-        margin: 0 auto;
-        margin-top: 1rem;
-        margin-bottom: 1rem;
-
-        img {
-            max-width: 40px;
-            border-radius: 100%;
-            padding: .4rem;
-            margin-right: 10px;
-            background-color: colors.$color-primary;
-            box-shadow: 1px 3px 5px 1px #0000005c;
-        }
-
-        li {
-            align-items: center;
-            transition: 0.3s;
-        }
-
-        li:hover {
-            background-color: #0052ff17;
-            border-radius: 5px;
-            transition: 0.3s;
-        }
-    }
+.callToAction {
+    background-color: colors.$color-primary;
+    color: white;
+    padding: .7rem;
+    text-align: center;
+    font-weight: 700;
 }
 
+// https://css-tricks.com/solved-with-css-dropdown-menus/
+// https://codepen.io/andornagy/pen/RNeydj
 .mainNav {
+    position: relative;
+
+    // Start hidden on mobile
+    @media screen and (max-width: b.$tablet) {
+        text-align: left;
+        display: none;
+    }
+
     a {
         color: black;
         text-align: left;
@@ -186,17 +95,65 @@
     a:hover {
         color: colors.$color-primary;
     }
-    li {
-        display: flex;
-        padding: .9rem;
-        font-size: 1rem;
-    }   
 
-    .callToAction {
-        background-color: colors.$color-primary;
-        color: white;
-        padding: .7rem;
-        text-align: center;
-        font-weight: 700;
+    ul {
+        display: flex;
+        margin: 0;
+
+        @media screen and (max-width: b.$tablet) {
+            flex-direction: column;
+            padding-left: 0;
+        }
+    }
+
+    li {
+        display: block;
+        transition-duration: 0.5s;
+        padding: .9rem;
+        img {
+            max-width: 10px;
+            margin-left: 3px;
+            margin-top: 3px;
+        }
+        @media screen and (max-width: b.$tablet) {
+            padding-left: 0;
+        }
+
+    }
+    li a {
+        color: black;
+    }
+
+    li:hover {
+        cursor: pointer;
+    }
+
+    ul li ul {
+        position: absolute;
+        top: 1.25em;
+        transition: all 0.5s ease;
+        margin-top: 1rem;
+        padding-left: 0;
+        border-radius: 4px;
+        box-shadow: 0.1em 0.1em 0.25em rgba(black, 0.25);
+        display: none;
+        flex-direction: column;
+        text-align: left;
+        @media screen and (max-width: b.$tablet) {
+            padding-left: 1rem;
+        }
+    }
+
+    ul li:hover > ul,
+    ul li:focus-within > ul,
+    ul li ul:hover,
+    ul li ul:focus {
+        background: white;
+        display: flex;
+    }
+
+    ul li ul li {
+        clear: both;
+        width: 100%;
     }
 }
