@@ -22,19 +22,15 @@ const Footer = () => {
           width="150px"
         />
         <p>© <a href={links.foundation.url}>{links.foundation.name}</a></p>
-        <a href="https://www.facebook.com/WiresharkNews/" target="_blank">
-          Facebook
-        </a>
-        <span>•</span>
-        <a href="https://twitter.com/WiresharkNews" target="_blank">
-          {" "}
-          Twitter
-        </a>
-        <span>•</span>
-        <a href={links.sharkFestYouTube} target="_blank">
-          {" "}
-          YouTube
-        </a>
+        <span className={styles.socialMedia}>
+        <a href={links.wiresharkNewsFacebook.url}>Facebook</a>
+        <span>·</span>
+        <a href={links.wiresharkIOCExchange.url}>Mastodon</a>
+        <span>·</span>
+        <a href={links.wiresharkNewsTwitter.url}>Twitter</a>
+        <span>·</span>
+        <a href={links.sharkFestYouTube.url}>YouTube</a>
+        </span>
       </div>
       <div className={styles.center}>
         <ul>

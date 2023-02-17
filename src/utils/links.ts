@@ -15,6 +15,18 @@ const links = {
       name: "SharkFest",
       url: "https://sharkfest.wireshark.org"
   },
+  wiresharkNewsFacebook: {
+    name: "WiresharkNews on Facebook",
+    url: "https://www.facebook.com/WiresharkNews/"
+  },
+  wiresharkIOCExchange: {
+    name: "WiresharkNews on the Fediverse",
+    url: "https://ioc.exchange/@wireshark"
+  },
+  wiresharkNewsTwitter: {
+    name: "WiresharkNews on Twitter",
+    url: "https://twitter.com/WiresharkNews"
+  },
   sharkFestYouTube: {
     name: "SharkFest YouTube",
     url: "https://www.youtube.com/c/SharkFestWiresharkDeveloperandUserConference"
