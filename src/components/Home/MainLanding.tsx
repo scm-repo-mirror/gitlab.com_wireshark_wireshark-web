@@ -12,6 +12,7 @@ const MainLanding: FunctionComponent = () => {
           <a onClick={handleDownloadClick}>
             <img
               src="/icons/wireshark-fin.png"
+              srcset="/icons/wireshark-fin@2x.png 2x"
               alt="Wireshark fin"
               width="30px"
               height="30px"
