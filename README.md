@@ -2,23 +2,49 @@
 
 This repository contains the following:
 
-- README.md: This file
+- `README.md`: This file.
 
-- bin: Support scripts
+- `src`: Astro.js sources.
 
-- site: Current site assets built using Mynt
+- `public`: Static site assets.
 
-- .gitlab-ci.yml: GitLab CI
+- `bin`: Support scripts.
 
-- astro.config.mjs, package.json, public, scripts, src, tsconfig.json, tslint.json, yarn.lock: Future site assets built using Astro
+- `site`: Old site assets built using Mynt.
 
+- `.gitlab-ci.yml`: GitLab CI.
 
-## Include how to run the server locally
-Run `yarn` to install necessary packages
+- `astro.config.mjs`, `package.json`, `tsconfig.json`, `tslint.json`, `yarn.lock`: Various configuration and metadata files.
 
-Run `yarn dev` to start the development server.
+## Building the Site
 
-## Keep track of current progress
+Run `yarn` to install necessary packages.
+
+For local testing run
+
+    yarn dev
+
+To test a site build locally, run
+
+    bin/build-dist.sh
+
+This runs `yarn run astro build` and works around a [bug in Astro.js](https://github.com/withastro/astro/issues/6167).
+
+You can serve and test your local build by running
+
+    python3 -m http.server --directory dist
+
+## Style Guildelines
+
+Our official font is Lato.
+
+Try to be as static as possible.
+People like fast web sites.
+
+## Caveats
+
+Index files in subdirectories need to be named `default.html` instead of `index.html`.
+See `astro.config.mjs` for details.
 
 ## History
 
