@@ -7,7 +7,7 @@ set -e
 
 BASEDIR=$( dirname "$0" )
 WSDIR=$( pwd )
-UPDATEDIR="$BASEDIR/../site/update/relnotes"
+UPDATEDIR="$BASEDIR/../public/update/relnotes"
 RELNOTE=docbook/release-notes.html
 BUILD_CMD=ninja
 TOP_LEVEL=$( git rev-parse --show-toplevel )
@@ -54,7 +54,7 @@ sed -e 's:content="IE=.*">:content="IE=EmulateIE9">:' \
 
 echo "Converting $RELNOTE to $VER_FILE"
 
-cd "$BASEDIR/../site/docs/relnotes/_src"
+cd "$BASEDIR/../src/pages/docs/relnotes/_src"
 
 # Asciidoctor: /html/body[@class="article"]
 xmllint \
