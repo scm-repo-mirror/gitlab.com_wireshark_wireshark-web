@@ -33,7 +33,7 @@ const links = {
   },
   shop: {
     name: "Shop",
-    url: "/shop/"
+    url: "https://wiresharkfoundation.org/shop/#!/"
   },
   members: {
     name: "Members",
