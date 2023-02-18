@@ -10,6 +10,8 @@ This repository contains the following:
 
 - `bin`: Support scripts.
 
+- `update`: Appcasts and release notes for automatic updates.
+
 - `site`: Old site assets built using Mynt.
 
 - `.gitlab-ci.yml`: GitLab CI.

@@ -38,7 +38,7 @@ def sort_nicely( l ):
 
 def main():
     relnote_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'pages', 'docs', 'relnotes')
-    this_path = os.path.join('_bin', os.path.basename(__file__))
+    # this_path = os.path.join('_bin', os.path.basename(__file__))
     os.chdir(relnote_path)
 
     # with codecs.open(os.path.join('_src', 'release-note-template.html'), mode='r', encoding='utf-8') as m_tmpl_f:
