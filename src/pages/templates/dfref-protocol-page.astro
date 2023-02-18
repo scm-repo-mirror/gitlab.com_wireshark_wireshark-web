@@ -1,7 +1,7 @@
 ---
 import InfoPage from "../../layouts/InfoPage.astro";
 
-const page_contents=`
+const python_template=`
 <section id="display-filter-reference">
 
 <h2>Display Filter Reference: %{description}</h2>
@@ -13,7 +13,7 @@ const page_contents=`
 <p><a href="../">Back to Display Filter Reference</a></p>
 
 <p>
-    <table class="display-filter">
+    <table class="display-filter"><tbody>
     <tr>
     <th>Field name</th>
     <th>Description</th>
@@ -23,7 +23,7 @@ const page_contents=`
 
 %{fields}
 
-    </table>
+    </tbody></table>
 </p>
 
 
@@ -32,18 +32,18 @@ const page_contents=`
 ---
 
 <style>
-table.display-filter tbody th, table.display-filter th {
+table.display-filter tbody th {
     text-align: left;
 }
 
-table.display-filter tbody tr, table.display-filter {
+table.display-filter tbody tr {
     line-height: 1.8em;
 }
 </style>
 
 <InfoPage
   title={"Wireshark · Display Filter Reference: %{description}"}
-  set:html={page_contents}
+  set:html={python_template}
   >
 
 </InfoPage>

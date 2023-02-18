@@ -10,7 +10,7 @@ import InfoPage from "../../layouts/InfoPage.astro";
     tfoot
   tidxpgend
 */
-const page_contents=`
+const mhonarc_template=`
 <!-- Thread index page -->
 <tidxpgbegin>
 <section id="$WS_LISTNAME$-threads">
@@ -47,5 +47,5 @@ $WS_LIST_NOTE$
   title="Wireshark · $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$"
   rss_title="$WS_CAPNAME$"
   rss_url="/lists/$WS_LISTNAME$.rss"
-  set:html={page_contents}
+  set:html={mhonarc_template}
   />
