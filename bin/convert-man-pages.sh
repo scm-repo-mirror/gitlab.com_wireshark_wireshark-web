@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Convert-man-pages - convert
+# Convert-man-pages - Publish man pages in a Wireshark build directory.
 
 set -e
 
