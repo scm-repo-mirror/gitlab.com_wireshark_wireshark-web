@@ -37,6 +37,7 @@ Test Mynt+Astro staging:
     - ls
     - yarn install
     - yarn run astro build --silent
+    - while IFS= read -r df ; do mv -v "$df" "${df/default.html/index.html}" ; done <<(find dist -name default.html)
     - /usr/local/bin/mynt gen -f site dist
     # - curl --silent --show-error --fail-with-body --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-staging
   artifacts:

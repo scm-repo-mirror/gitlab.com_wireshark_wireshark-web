@@ -1,7 +1,36 @@
 ---
-import InfoPage from "../layouts/InfoPage.astro";
+import InfoPage from "../../layouts/InfoPage.astro";
 
-const proto_values = ${proto_values}
+// const proto_values = ${proto_values}
+const page_contents=`
+<section id="display-filter-reference">
+
+<h2>Display Filter Reference: $&#x7b;proto_values.description&#x7d;</h2>
+
+<p><strong>Protocol field name:</strong> $&#x7b;proto_values.name&#x7d;</p>
+
+<p><strong>Versions:</strong> $&#x7b;proto_values.versions&#x7d;</p>
+
+<p><a href="../">Back to Display Filter Reference</a></p>
+
+<p>
+    <table class="display-filter">
+    <tr>
+    <th>Field name</th>
+    <th>Type</th>
+    <th>Description</th>
+    <th>Versions</th>
+    </tr>
+
+    $&#x7b;proto_values.field_rows&#x7d;
+
+    </table>
+</p>
+
+
+</section>
+
+`;
 ---
 
 <style>
@@ -14,40 +43,9 @@ table.display-filter tr {
 }
 </style>
 
-<InfoPage title={"Wireshark · Display Filter Reference: " + proto_values.description}>
-
-    <section id="display-filter-reference">
-
-        <h2>{"Display Filter Reference: " + proto_values.description}</h2>
-
-        <p><strong>Protocol field name:</strong> {proto_values.name}</p>
-
-        <p><strong>Versions:</strong> {proto_values.versions}</p>
-
-        <p><a href="../">Back to Display Filter Reference</a></p>
-
-        <p>
-            <table class="display-filter">
-            <tr>
-            <th>Field name</th>
-            <th>Type</th>
-            <th>Description</th>
-            <th>Versions</th>
-            </tr>
-
-            {proto_values.fields.map((field) => (
-                <tr>
-                    <td>{field.name}</td>
-                    <td>{field.data_type}</td>
-                    <td>{field.description}</td>
-                    <td>{field.versions}</td>
-                </tr>
-            ))}
-
-            </table>
-        </p>
-
-
-    </section>
+<InfoPage
+  title={"Wireshark · Display Filter Reference: ${proto_values.title}"}
+  set:html={page_contents}
+  >
 
 </InfoPage>
