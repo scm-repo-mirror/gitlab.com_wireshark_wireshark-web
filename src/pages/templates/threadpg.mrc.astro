@@ -1,7 +1,6 @@
 ---
 import InfoPage from "../../layouts/InfoPage.astro";
----
-{/*
+/*
   Thread pages look like:
 
   tidxpgbegin
@@ -10,9 +9,8 @@ import InfoPage from "../../layouts/InfoPage.astro";
       [ tlitxt ]
     tfoot
   tidxpgend
-*/}
-<InfoPage title="Wireshark · $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$" rss_title="$WS_CAPNAME$" rss_url="/lists/$WS_LISTNAME$.rss" is:raw>
-
+*/
+const page_contents=`
 <!-- Thread index page -->
 <tidxpgbegin>
 <section id="$WS_LISTNAME$-threads">
@@ -43,5 +41,11 @@ $WS_LIST_NOTE$
 <tidxpgend>
 </section>
 </tidxpgend>
-
-</InfoPage>
+`;
+---
+<InfoPage
+  title="Wireshark · $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$"
+  rss_title="$WS_CAPNAME$"
+  rss_url="/lists/$WS_LISTNAME$.rss"
+  set:html={page_contents}
+  />

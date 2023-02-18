@@ -1,7 +1,6 @@
 ---
 import InfoPage from "../../layouts/InfoPage.astro";
----
-{/*
+/*
   Main (index) pages look like:
 
   idxpgbegin
@@ -12,9 +11,8 @@ import InfoPage from "../../layouts/InfoPage.astro";
       [ daybegin + litemplate + dayend ]
     listend
   idxpgend
-*/}
-<InfoPage title="Wireshark · $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$" rss_title="$WS_CAPNAME$" rss_url="/lists/$WS_LISTNAME$.rss" is:raw>
-
+*/
+const page_contents=`
 <!-- Begin main index page -->
 <idxpgbegin>
     <section id="$WS_LISTNAME$-index">
@@ -59,5 +57,10 @@ import InfoPage from "../../layouts/InfoPage.astro";
 <idxpgend>
 </section>
 </idxpgend>
-
-</InfoPage>
+`;
+---
+<InfoPage title="Wireshark · $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$"
+  rss_title="$WS_CAPNAME$"
+  rss_url="/lists/$WS_LISTNAME$.rss"
+  set:html={page_contents}
+  />
