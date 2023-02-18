@@ -1,15 +1,14 @@
 ---
 import InfoPage from "../../layouts/InfoPage.astro";
 
-// const proto_values = ${proto_values}
 const page_contents=`
 <section id="display-filter-reference">
 
-<h2>Display Filter Reference: $&#x7b;proto_values.description&#x7d;</h2>
+<h2>Display Filter Reference: %{description}</h2>
 
-<p><strong>Protocol field name:</strong> $&#x7b;proto_values.name&#x7d;</p>
+<p><strong>Protocol field name:</strong> %{name}</p>
 
-<p><strong>Versions:</strong> $&#x7b;proto_values.versions&#x7d;</p>
+<p><strong>Versions:</strong> %{versions}</p>
 
 <p><a href="../">Back to Display Filter Reference</a></p>
 
@@ -17,19 +16,18 @@ const page_contents=`
     <table class="display-filter">
     <tr>
     <th>Field name</th>
-    <th>Type</th>
     <th>Description</th>
+    <th>Type</th>
     <th>Versions</th>
     </tr>
 
-    $&#x7b;proto_values.field_rows&#x7d;
+%{fields}
 
     </table>
 </p>
 
 
 </section>
-
 `;
 ---
 
@@ -44,7 +42,7 @@ table.display-filter tr {
 </style>
 
 <InfoPage
-  title={"Wireshark · Display Filter Reference: ${proto_values.title}"}
+  title={"Wireshark · Display Filter Reference: %{description}"}
   set:html={page_contents}
   >
 
