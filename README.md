@@ -41,6 +41,8 @@ You can serve and test your local build by running
 Assets (fonts, images, etc) should be stored in `assets`.
 This makes cache configuration easier on the server side.
 
+Same-site links should be absolute (e.g. `/assets/some/file`, `/docs/`) and not relative.
+
 Our official font is Lato.
 
 Try to be as static as possible.
