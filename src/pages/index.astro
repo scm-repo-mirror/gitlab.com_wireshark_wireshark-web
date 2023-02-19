@@ -1,13 +1,26 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Home from "../components/Home/Home";
+import MainLanding from "../components/Home/MainLanding";
+import EducationalContent from "../components/Home/EducationalContent";
+import AboutSection from "../components/Home/AboutSection";
+import DonationSection from "../components/Home/DonationSection";
+import DownloadSection from "../components/Home/DownloadSection";
+import SponsorSection from "../components/Home/SponsorSection";
 ---
-<script is:inline src="/mirrors.js"/>
+
+<script is:inline src="/mirrors.js"></script>
 <script is:inline src="/js/update_mirror_url.js"></script>
-<script type="module">update_mirror_url();</script>
+<script type="module">
+    update_mirror_url();
+</script>
 
 <Layout title="Wireshark · Go Deep">
     <main>
-        <Home client:load />
+        <MainLanding client:load />
+        <EducationalContent />
+        <SponsorSection />
+        <DonationSection fromHomepage={true} />
+        <AboutSection />
+        <DownloadSection />
     </main>
 </Layout>
