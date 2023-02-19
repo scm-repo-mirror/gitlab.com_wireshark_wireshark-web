@@ -1,9 +1,9 @@
 stages:
   - build
-  - stage
-  - deploy
   - build-dfref
-  - deploy-dfref
+  - stage
+  - stage-dfref
+  - deploy
 
 Build site:
   stage: build
@@ -68,7 +68,7 @@ Build dfref:
   needs: [ 'Build site' ]
 
 Deploy dfref to staging:
-  stage: deploy-dfref
+  stage: stage-dfref
   image: curlimages/curl
   variables:
     GIT_STRATEGY: "none"
