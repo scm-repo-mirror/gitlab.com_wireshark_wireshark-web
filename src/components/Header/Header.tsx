@@ -19,7 +19,7 @@ const Header: FunctionComponent = () => {
           <a href="/">
             <img
               alt="Wireshark logo"
-              src="/assets/image/wireshark-logo.png"
+              src="/assets/img/wireshark-logo.png"
               height="40px"
               width="150px"
             />
