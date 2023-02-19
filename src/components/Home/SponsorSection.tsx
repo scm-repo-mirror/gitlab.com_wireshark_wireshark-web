@@ -6,7 +6,7 @@ const SponsorSection: preact.FunctionComponent = () => {
     <section id={styles.sponsors}>
       <div className={styles.sponsorWrapper}>
         <ul>
-          {sponsorLinks.map(sponsor => (
+          {sponsorLinks.map((sponsor) => (
             <li>
               <img alt={sponsor + " logo"} src={sponsor.imgPath} />
             </li>

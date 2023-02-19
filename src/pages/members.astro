@@ -1,22 +1,33 @@
 ---
-import InfoPage from "../layouts/InfoPage.astro"
-import { sponsorLinks } from "../utils/links"
+import InfoPage from "../layouts/InfoPage.astro";
+import { sponsorLinks } from "../utils/links";
 ---
 
 <style lang="scss">
     @use "../styles/colors.module.scss";
+    @use "../styles/breakpoints" as b;
 
     .member-top-container {
         text-align: center;
         padding: 4rem 0;
         padding-top: 2rem;
-        background: linear-gradient(110deg,#018bee,#006ebd 30.07%,#002f66 99.55%);
+        background: linear-gradient(
+            110deg,
+            #018bee,
+            #006ebd 30.07%,
+            #002f66 99.55%
+        );
         color: white;
 
         div {
             max-width: 900px;
             margin: 0 auto;
             margin-top: 2rem;
+
+            @media screen and (max-width: b.$tablet) {
+                margin-left: 2rem;
+                margin-right: 2rem;
+            }
         }
     }
     .member-top-container h2 {
@@ -33,6 +44,11 @@ import { sponsorLinks } from "../utils/links"
         max-width: 900px;
         margin: 0 auto;
         margin-top: 2rem;
+
+        @media screen and (max-width: b.$tablet) {
+            margin-left: 2rem;
+            margin-right: 2rem;
+        }
 
         h2 {
             color: colors.$color-off-white2;
@@ -55,9 +71,15 @@ import { sponsorLinks } from "../utils/links"
             align-items: baseline;
             justify-content: space-between;
         }
-        .member-list>* {
+        .member-list > * {
             flex: 0 0 21%;
             margin: 1rem;
+
+            @media screen and (max-width: b.$mobile) {
+                flex: 0 0 100%;
+                padding: 1rem;
+                margin: 0;
+            }
         }
     }
 </style>
@@ -66,19 +88,31 @@ import { sponsorLinks } from "../utils/links"
     <div class="member-top-container">
         <div>
             <h1>Members</h1>
-            <h2>Our members help build the future of packet analysis. They foster open source development and enable us to explore new ways of educating the public.
+            <h2>
+                Our members help build the future of packet analysis. They
+                foster open source development and enable us to explore new ways
+                of educating the public.
             </h2>
-            <a href="https://wiresharkfoundation.org/pdf/become-a-member.pdf"><button class="primary-button">Explore Memberships</button></a>
+            <a href="https://wiresharkfoundation.org/pdf/become-a-member.pdf"
+                ><button class="primary-button">Explore Memberships</button></a
+            >
         </div>
     </div>
     <div class="members-container">
         <h2>Current Wireshark Foundation Members</h2>
         <div class="member-list">
-            {sponsorLinks.map(sponsor => (
-                <div>
-                    <a target="_blank" href={sponsor.url}><img alt={sponsor.name + " logo"} src={sponsor.imgPath} /></a>
-                </div>
-            ))}
+            {
+                sponsorLinks.map((sponsor) => (
+                    <div>
+                        <a target="_blank" href={sponsor.url}>
+                            <img
+                                alt={sponsor.name + " logo"}
+                                src={sponsor.imgPath}
+                            />
+                        </a>
+                    </div>
+                ))
+            }
         </div>
     </div>
 </InfoPage>

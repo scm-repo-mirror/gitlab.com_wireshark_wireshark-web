@@ -9,6 +9,10 @@
     width: 100%;
     border-bottom: 1px solid rgb(236, 239, 241);
 
+    @media screen and (max-width: b.$tablet) {
+        font-size: 1.2rem;
+    }
+
     .donateButton {
         border: 0px;
         padding: 1rem;
@@ -38,8 +42,11 @@
         #hamburgerLabel {
             margin-left: auto;
             margin-bottom: auto;
+            display: none;
+
             @media screen and (max-width: b.$tablet) {
                 break-after: always;
+                display: block;
             }
         }
 
@@ -66,7 +73,6 @@
             display: flex;
         }
     }
-
 }
 
 .callToAction {
@@ -99,17 +105,23 @@
     ul {
         display: flex;
         margin: 0;
+        font-size: 1.05rem;
+        padding-left: 0;
 
         @media screen and (max-width: b.$tablet) {
             flex-direction: column;
             padding-left: 0;
+            margin-top: 1rem;
         }
     }
 
     li {
         display: block;
+        position: relative;
         transition-duration: 0.5s;
-        padding: .9rem;
+        padding: 0.9rem;
+        letter-spacing: -.5px;
+
         img {
             max-width: 10px;
             margin-left: 3px;
@@ -139,6 +151,8 @@
         display: none;
         flex-direction: column;
         text-align: left;
+        padding: 1rem;
+        z-index: 1;
         @media screen and (max-width: b.$tablet) {
             padding-left: 1rem;
         }
@@ -150,6 +164,7 @@
     ul li ul:focus {
         background: white;
         display: flex;
+        white-space: nowrap;
     }
 
     ul li ul li {

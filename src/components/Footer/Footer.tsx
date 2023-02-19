@@ -1,11 +1,7 @@
 import styles from "./Footer.module.scss";
-import { useContext } from "preact/hooks";
-import { DonationsEnabledContext } from "../AppWrapper/AppWrapper";
 import links from "../../utils/links";
 
 const Footer = () => {
-  const showDonations = useContext(DonationsEnabledContext);
-
   const renderGetHelpSection = links.getHelp.subLinks.map((section) => (
     <li>
       <a href={section.url}>{section.name}</a>
@@ -21,15 +17,17 @@ const Footer = () => {
           height="40px"
           width="150px"
         />
-        <p>© <a href={links.foundation.url}>{links.foundation.name}</a></p>
+        <p>
+          © <a href={links.foundation.url}>{links.foundation.name}</a>
+        </p>
         <span>
-        <a href={links.wiresharkNewsFacebook.url}>Facebook</a>
-        <span className={styles.separator}>·</span>
-        <a href={links.wiresharkIOCExchange.url}>Mastodon</a>
-        <span className={styles.separator}>·</span>
-        <a href={links.wiresharkNewsTwitter.url}>Twitter</a>
-        <span className={styles.separator}>·</span>
-        <a href={links.sharkFestYouTube.url}>YouTube</a>
+          <a href={links.wiresharkNewsFacebook.url}>Facebook</a>
+          <span className={styles.separator}>·</span>
+          <a href={links.wiresharkIOCExchange.url}>Mastodon</a>
+          <span className={styles.separator}>·</span>
+          <a href={links.wiresharkNewsTwitter.url}>Twitter</a>
+          <span className={styles.separator}>·</span>
+          <a href={links.sharkFestYouTube.url}>YouTube</a>
         </span>
       </div>
       <div className={styles.center}>
@@ -57,7 +55,9 @@ const Footer = () => {
             <a href="/docs/wsdg_html_chunked/">Developer's Guide</a>
           </li>
           <li>
-            <a href="https://gitlab.com/wireshark/wireshark/-/tree/master">Browse the Code</a>
+            <a href="https://gitlab.com/wireshark/wireshark/-/tree/master">
+              Browse the Code
+            </a>
           </li>
           <li>
             <a href="/about.html#authors">Authors</a>
@@ -65,11 +65,9 @@ const Footer = () => {
           <li>
             <a href={links.members.url}>{links.members.name}</a>
           </li>
-          {showDonations ? (
-            <li>
-              <a href={links.donate.url}>Donate</a>
-            </li>
-          ) : null}
+          <li>
+            <a href={links.donate.url}>Donate</a>
+          </li>
           <li>
             <a href="https://wiki.wireshark.org/">Wiki</a>
           </li>

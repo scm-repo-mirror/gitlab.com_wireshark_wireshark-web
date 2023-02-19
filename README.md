@@ -14,6 +14,9 @@ This repository contains the following:
 
 
 ## Include how to run the server locally
+Run `yarn` to install necessary packages
+
+Run `yarn dev` to start the development server.
 
 ## Keep track of current progress
 

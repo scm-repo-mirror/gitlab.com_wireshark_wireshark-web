@@ -10,11 +10,14 @@ const Download: preact.FunctionComponent = () => {
       <div>
         <h1>Download Wireshark</h1>
         <p>
-          The current stable release of Wireshark is {versions.stable}.
-          It supersedes all previous releases.
-          { versions.development != null &&
-            <span>You can also download the latest development release ({versions.development}) and documentation.</span>
-          }
+          The current stable release of Wireshark is {versions.stable}. It
+          supersedes all previous releases.
+          {versions.development != null && (
+            <span>
+              You can also download the latest development release (
+              {versions.development}) and documentation.
+            </span>
+          )}
         </p>
         <DownloadAccordion />
       </div>
@@ -22,7 +25,10 @@ const Download: preact.FunctionComponent = () => {
       <div>
         <TextBar text="Not What You're Looking For?" />
         <h3>Older Releases</h3>
-        <p>All present and past releases can be found in our <a href="#spelunking">our download area</a>.</p>
+        <p>
+          All present and past releases can be found in our{" "}
+          <a href="#spelunking">our download area</a>.
+        </p>
         <h3>Installation Notes</h3>
         <p>
           For a complete list of system requirements and supported platforms,
@@ -155,8 +161,8 @@ const Download: preact.FunctionComponent = () => {
         <h3>Stay Legal</h3>
         <p>
           Wireshark is subject to
-          <a href="/export.html"> U.S. export regulations</a>. Take heed. Consult a
-          lawyer if you have any questions.
+          <a href="/export.html"> U.S. export regulations</a>. Take heed.
+          Consult a lawyer if you have any questions.
         </p>
       </div>
       <div>

@@ -14,6 +14,8 @@ const EducationalContent: preact.FunctionComponent = () => {
           imgUrl={cardInfo.imgUrl}
           link={cardInfo.link}
           videoUrl={cardInfo.videoUrl}
+          shouldLinkToModal={cardInfo.shouldLinkToModal}
+          modalData={cardInfo.modalData}
         />
       );
     });

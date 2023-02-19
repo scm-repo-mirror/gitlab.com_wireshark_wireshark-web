@@ -1,4 +1,8 @@
+import { useMemo } from "preact/hooks";
 import styles from "./Card.module.scss";
+import Modal from "../Modal/Modal";
+import { ModalData } from "../Modal/types";
+import useRenderVideoEmbed from "../../hooks/useRenderVideoEmbed";
 
 interface CardProps {
   title: string;
@@ -6,6 +10,8 @@ interface CardProps {
   imgUrl: string;
   link: string;
   videoUrl: string;
+  shouldLinkToModal?: boolean;
+  modalData: ModalData[];
 }
 
 const Card: preact.FunctionComponent<CardProps> = ({
@@ -14,32 +20,29 @@ const Card: preact.FunctionComponent<CardProps> = ({
   imgUrl,
   link,
   videoUrl,
+  shouldLinkToModal,
+  modalData,
 }) => {
-  const renderVideoEmbed = () => {
-    return (
-      <div className={styles.videoWrapper}>
-        <iframe
-          src={videoUrl}
-          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen=""
-          width="100%"
-          height="339px"
-          frameBorder="0"
-        ></iframe>
-      </div>
-    );
-  };
+  const { renderVideoEmbed } = useRenderVideoEmbed(videoUrl);
 
   return (
     <div className={styles.cardWrapper}>
-      <a href={link} target="_blank">
+      <a href={shouldLinkToModal ? `#modal-${title}` : link}>
         <div className={styles.imgSection}>
-          {imgUrl ? <img src={imgUrl} /> : renderVideoEmbed()}
+          {imgUrl ? <img src={imgUrl} /> : renderVideoEmbed}
         </div>
         <div className={styles.cardContent}>
           <h2>{title}</h2>
           <p>{subtitle}</p>
         </div>
+        {shouldLinkToModal && (
+          <Modal
+            title={title}
+            subtitle={subtitle}
+            link={link}
+            modalData={modalData}
+          />
+        )}
       </a>
     </div>
   );

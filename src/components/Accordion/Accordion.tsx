@@ -18,7 +18,7 @@ const Accordion: preact.FunctionComponent<AccordionProps> = ({
   variant,
   open,
 }) => {
-  if (typeof(open) === 'undefined') {
+  if (typeof open === "undefined") {
     const open = false;
   }
 
@@ -34,9 +34,7 @@ const Accordion: preact.FunctionComponent<AccordionProps> = ({
         className={variant === "bordered" ? styles.accordionTitle : ""}
         open={open}
       >
-        <summary>
-          {title || headerContent.name}{" "}
-        </summary>
+        <summary>{title || headerContent.name} </summary>
         <div className={styles.accordionContent}>
           <ul>
             {!!content

@@ -157,6 +157,10 @@
         grid-auto-rows: auto;
         grid-gap: 3rem;
 
+        @media screen and (max-width: b.$desktop) {
+            grid-gap: 1rem;
+        }
+
         @media screen and (max-width: b.$tablet) {
             grid-template-columns: repeat(2, 1fr);
         }
