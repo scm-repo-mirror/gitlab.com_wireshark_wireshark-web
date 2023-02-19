@@ -256,7 +256,7 @@ def main():
     df_files = glob.glob(os.path.join(this_path, '..', 'data', 'dfilter-db', 'dfilter-list-*.txt'))
     sort_nicely(df_files)
 
-    astro_proto_tmpl_path = os.path.normpath(os.path.join(this_path, '..', 'dist', 'templates','dfref-protocol-page.html'))
+    astro_proto_tmpl_path = os.path.normpath(os.path.join(this_path, '..', 'templates', 'dfref-protocol-page.html'))
     try:
         with open(astro_proto_tmpl_path, mode='r') as astro_proto_tmpl_f:
             astro_proto_tmpl = astro_proto_tmpl_f.read()
