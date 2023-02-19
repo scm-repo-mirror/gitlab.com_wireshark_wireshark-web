@@ -68,12 +68,12 @@ Build dfref:
   needs: [ 'Build site' ]
 
 Deploy dfref to staging:
-  stage: build
+  stage: deploy-dfref
   image: curlimages/curl
   variables:
     GIT_STRATEGY: "none"
   script:
-    - curl --silent --show-error --header "X-Webhook-Token:$WEBHOOK_TOKEN" "https://staging.wireshark.org/hooks/deploy-dfref-to-staging?BUILD_JOB_ID=$BUILD_JOB_ID"
+    - curl --silent --show-error --header "X-Webhook-Token:$WEBHOOK_TOKEN" "https://staging.wireshark.org/hooks/deploy-dfref-to-staging?BUILD_JOB_ID=$BUILD_JOB_ID&ARTIFACT_TOKEN=$ARTIFACT_TOKEN"
   needs: [ 'Build dfref' ]
 
 Purge CloudFlare Cache:
