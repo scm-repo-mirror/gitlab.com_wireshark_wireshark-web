@@ -15,6 +15,7 @@ Build site:
     - yarn install
     - ./bin/build-dist.sh
     - mv --verbose dist/templates .
+    - chmod -R u=rwX,go=rX dist templates update
     - echo "BUILD_JOB_ID=$CI_JOB_ID" >> build-job.env
     - cat build-job.env
   artifacts:
@@ -47,6 +48,7 @@ Build dfref:
       when: manual
   script:
     - bin/create-filter-directory.py
+    - chmod -R u=rwX,go=rX dist-dfref
     - echo "BUILD_JOB_ID=$CI_JOB_ID" >> build-job.env
     - cat build-job.env
   artifacts:
