@@ -19,7 +19,7 @@ const Header: FunctionComponent = () => {
           <a href="/">
             <img
               alt="Wireshark logo"
-              src="/wireshark-logo.png"
+              src="/assets/image/wireshark-logo.png"
               height="40px"
               width="150px"
             />
@@ -29,7 +29,7 @@ const Header: FunctionComponent = () => {
               className={styles.headerHamburger}
               alt="Main menu"
               aria-label="Main menu"
-              src="/icons/hamburger.svg"
+              src="/assets/icons/hamburger.svg"
             />
           </label>
           <input type="checkbox" id={styles.headerMenuToggle} />
@@ -45,7 +45,7 @@ const Header: FunctionComponent = () => {
                 <a href="#">
                   {links.getAcquainted.name}
                   <img
-                    src="/icons/angle-arrow-down.svg"
+                    src="/assets/icons/angle-arrow-down.svg"
                     alt="Angle arrow down"
                   />
                 </a>
@@ -61,7 +61,7 @@ const Header: FunctionComponent = () => {
                 <a href="#">
                   {links.getHelp.name}
                   <img
-                    src="/icons/angle-arrow-down.svg"
+                    src="/assets/icons/angle-arrow-down.svg"
                     alt="Angle arrow down"
                   />
                 </a>
@@ -77,7 +77,7 @@ const Header: FunctionComponent = () => {
                 <a href="#">
                   {links.develop.name}
                   <img
-                    src="/icons/angle-arrow-down.svg"
+                    src="/assets/icons/angle-arrow-down.svg"
                     alt="Angle arrow down"
                   />
                 </a>

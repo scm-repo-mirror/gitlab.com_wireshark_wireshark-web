@@ -13,7 +13,7 @@ const Footer = () => {
       <div className={styles.leftSide}>
         <img
           alt="Wireshark logo footer"
-          src="/wireshark-logo.png"
+          src="/assets/img/wireshark-logo.png"
           height="40px"
           width="150px"
         />

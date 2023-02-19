@@ -38,6 +38,9 @@ You can serve and test your local build by running
 
 ## Style Guildelines
 
+Assets (fonts, images, etc) should be stored in `assets`.
+This makes cache configuration easier on the server side.
+
 Our official font is Lato.
 
 Try to be as static as possible.

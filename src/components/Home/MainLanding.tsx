@@ -11,15 +11,15 @@ const MainLanding: FunctionComponent = () => {
         <div className={styles.leftSide}>
           <a onClick={handleDownloadClick}>
             <img
-              src="/icons/wireshark-fin.png"
-              srcset="/icons/wireshark-fin@2x.png 2x"
+              src="/assets/icons/wireshark-fin.png"
+              srcset="/assets/icons/wireshark-fin@2x.png 2x"
               alt="Wireshark fin"
               width="30px"
               height="30px"
             />
             <h2>Download Wireshark Now</h2>
             <img
-              src="/icons/right-arrow-blue.png"
+              src="/assets/icons/right-arrow-blue.png"
               alt="Right arrow"
               width="25px"
               height="14px"
@@ -36,7 +36,7 @@ const MainLanding: FunctionComponent = () => {
           </button>
         </div>
         <div className={styles.rightSide}>
-          <img src="/img/wireshark.png" alt="Wireshark home screen" />
+          <img src="/assets/img/wireshark.png" alt="Wireshark home screen" />
         </div>
       </div>
     </section>
