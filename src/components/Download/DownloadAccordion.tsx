@@ -2,9 +2,9 @@ import Accordion from "../Accordion/Accordion";
 import styles from "./Download.module.scss";
 import versions from "./Versions.json";
 
-const APPLE_LOGO_PATH = "icons/phosphor/apple-logo.svg";
-const WINDOWS_LOGO_PATH = "icons/phosphor/windows-logo.svg";
-const CODE_ICON_PATH = "icons/phosphor/code-black.svg";
+const APPLE_LOGO_PATH = "/assets/icons/phosphor/apple-logo.svg";
+const WINDOWS_LOGO_PATH = "/assets/icons/phosphor/windows-logo.svg";
+const CODE_ICON_PATH = "/assets/icons/phosphor/code-black.svg";
 
 // This uses the default prefix set in Versions.json.
 // Pages using this component should have
