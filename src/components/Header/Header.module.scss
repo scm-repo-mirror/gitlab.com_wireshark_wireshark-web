@@ -143,7 +143,7 @@
     ul li ul {
         position: absolute;
         top: 1.25em;
-        transition: all 0.5s ease;
+        // transition: all 0.5s ease;
         margin-top: 1rem;
         padding-left: 0;
         border-radius: 4px;
@@ -155,6 +155,9 @@
         z-index: 1;
         @media screen and (max-width: b.$tablet) {
             padding-left: 1rem;
+        }
+        @media screen and (min-width: b.$tablet) {
+            transform: translate(-2rem); // Negative of padding + margin
         }
     }
 
