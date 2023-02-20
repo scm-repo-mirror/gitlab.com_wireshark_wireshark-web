@@ -1,5 +1,3 @@
-{%- import 'versions.html' as versions -%}
-{%- import 'signatures.html' as signatures -%}
 <?xml version="1.0" encoding="utf-8"?>
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
 <channel>
@@ -7,16 +5,16 @@
   <link>https://www.wireshark.org/download.html</link>
   <description>The latest development release of Logray.</description>
   <item>
-    <title>Version {{ versions.development_log }}</title>
-    <sparkle:minimumSystemVersion>{{ signatures.development_log_macosintel64_min_version }}</sparkle:minimumSystemVersion>
-    <pubDate>{{ versions.development_log_macosintel64_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
-    <!-- <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/logray-{{ versions.development_log }}.html</sparkle:releaseNotesLink> -->
+    <title>Version 0.0.0</title>
+    <sparkle:minimumSystemVersion></sparkle:minimumSystemVersion>
+    <pubDate>Sat, 01 Jan 2022 00:00:00 GMT</pubDate>
+    <!-- <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/logray-0.0.0.html</sparkle:releaseNotesLink> -->
     <enclosure
-      url="https://1.na.dl.wireshark.org/osx/Logray%20{{ versions.development_log }}%20Intel%2064.dmg"
-      sparkle:version="{{ versions.development_log }}" sparkle:shortVersionString="{{ versions.development_log }}"
-      {{ signatures.development_log_macosintel64_eddsa }}
+      url="https://1.na.dl.wireshark.org/osx/Logray%200.0.0%20Intel%2064.dmg"
+      sparkle:version="0.0.0" sparkle:shortVersionString="0.0.0"
+
       type="application/octet-stream"/>
-      <!-- SHA256: {{ signatures.development_log_macosintel64_sha256 }} -->
+      <!-- SHA256:  -->
   </item>
 </channel>
 </rss>

@@ -1,4 +1,3 @@
-{%- import 'versions.html' as versions -%}
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
 <channel>
@@ -7,13 +6,13 @@
   <description>The latest stable release of Wireshark.</description>
   <language>en</language>
   <item>
-    <title>Version {{ versions.oldstable }}</title>
-    <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ versions.oldstable }}.html</sparkle:releaseNotesLink>
-    <pubDate>{{ versions.oldstable_winintel32_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
+    <title>Version 3.6.11</title>
+    <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-3.6.11.html</sparkle:releaseNotesLink>
+    <pubDate>Wed, 18 Jan 2023 21:28:17 GMT</pubDate>
     <enclosure
-      url="https://1.na.dl.wireshark.org/win32/Wireshark-win32-{{ versions.oldstable }}.exe"
-      sparkle:version="{{ versions.oldstable }}" sparkle:shortVersionString="{{ versions.oldstable }}"
-      length="{{ versions.oldstable_winintel32_bytes }}"
+      url="https://1.na.dl.wireshark.org/win32/Wireshark-win32-3.6.11.exe"
+      sparkle:version="3.6.11" sparkle:shortVersionString="3.6.11"
+      length="61128592"
       type="application/octet-stream">
     </enclosure>
   </item>

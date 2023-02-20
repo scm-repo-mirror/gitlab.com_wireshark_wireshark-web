@@ -1,18 +1,3 @@
-{%- import 'versions.html' as versions -%}
-{%- import 'signatures.html' as signatures -%}
-{%- if versions.development_macosarm64_bytes|int > 0 -%}
-{%- set update_version = versions.development -%}
-{%- set update_macosarm64_date = versions.development_macosarm64_date -%}
-{%- set update_macosarm64_min_version = signatures.development_macosarm64_min_version -%}
-{%- set update_macosarm64_eddsa = signatures.development_macosarm64_eddsa -%}
-{%- set update_macosarm64_sha256 = signatures.development_macosarm64_sha256 -%}
-{%- else -%}
-{%- set update_version = versions.stable -%}
-{%- set update_macosarm64_date = versions.stable_macosarm64_date -%}
-{%- set update_macosarm64_min_version = signatures.stable_macosarm64_min_version -%}
-{%- set update_macosarm64_eddsa = signatures.stable_macosarm64_eddsa -%}
-{%- set update_macosarm64_sha256 = signatures.stable_macosarm64_sha256 -%}
-{%- endif -%}
 <?xml version="1.0" encoding="utf-8"?>
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
 <channel>
@@ -20,16 +5,16 @@
   <link>https://www.wireshark.org/download.html</link>
   <description>The latest development release of Wireshark.</description>
   <item>
-    <title>Version {{ update_version }}</title>
-    <sparkle:minimumSystemVersion>{{ update_macosarm64_min_version }}</sparkle:minimumSystemVersion>
-    <pubDate>{{ update_macosarm64_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
-    <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ update_version }}.html</sparkle:releaseNotesLink>
+    <title>Version 4.0.3</title>
+    <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
+    <pubDate>Wed, 18 Jan 2023 21:24:57 GMT</pubDate>
+    <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-4.0.3.html</sparkle:releaseNotesLink>
     <enclosure
-      url="https://1.na.dl.wireshark.org/osx/Wireshark%20{{ update_version }}%20Arm%2064.dmg"
-      sparkle:version="{{ update_version }}" sparkle:shortVersionString="{{ update_version }}"
-      {{ update_macosarm64_eddsa }}
+      url="https://1.na.dl.wireshark.org/osx/Wireshark%204.0.3%20Arm%2064.dmg"
+      sparkle:version="4.0.3" sparkle:shortVersionString="4.0.3"
+      sparkle:edSignature="e0pFo+J+14/55UInaEbGPgBH+t46kPDEO3SQI/oVqdiMl1eQbcjHjpiy8BtIYh+m7Y7KIYbTiUbT9TvHKaDqCg==" length="62713393"
       type="application/octet-stream"/>
-      <!-- SHA256: {{ update_macosarm64_sha256 }} -->
+      <!-- SHA256: 6f942be07fbbdaf53118e457ccb0392b00c2b5854167d77884a7b3492eb8b6a6 -->
   </item>
 </channel>
 </rss>

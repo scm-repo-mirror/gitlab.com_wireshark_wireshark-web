@@ -1,18 +1,3 @@
-{%- import 'versions.html' as versions -%}
-{%- import 'signatures.html' as signatures -%}
-{%- if versions.development_macosintel64_bytes|int > 0 -%}
-{%- set update_version = versions.development -%}
-{%- set update_macosintel64_date = versions.development_macosintel64_date -%}
-{%- set update_macosintel64_min_version = signatures.development_macosintel64_min_version -%}
-{%- set update_macosintel64_eddsa = signatures.development_macosintel64_eddsa -%}
-{%- set update_macosintel64_sha256 = signatures.development_macosintel64_sha256 -%}
-{%- else -%}
-{%- set update_version = versions.stable -%}
-{%- set update_macosintel64_date = versions.stable_macosintel64_date -%}
-{%- set update_macosintel64_min_version = signatures.stable_macosintel64_min_version -%}
-{%- set update_macosintel64_eddsa = signatures.stable_macosintel64_eddsa -%}
-{%- set update_macosintel64_sha256 = signatures.stable_macosintel64_sha256 -%}
-{%- endif -%}
 <?xml version="1.0" encoding="utf-8"?>
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
 <channel>
@@ -20,16 +5,16 @@
   <link>https://www.wireshark.org/download.html</link>
   <description>The latest development release of Wireshark.</description>
   <item>
-    <title>Version {{ update_version }}</title>
-    <sparkle:minimumSystemVersion>{{ update_macosintel64_min_version }}</sparkle:minimumSystemVersion>
-    <pubDate>{{ update_macosintel64_date|date('%a, %d %b %Y %T GMT') }}</pubDate>
-    <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-{{ update_version }}.html</sparkle:releaseNotesLink>
+    <title>Version 4.0.3</title>
+    <sparkle:minimumSystemVersion>10.12</sparkle:minimumSystemVersion>
+    <pubDate>Wed, 18 Jan 2023 21:24:57 GMT</pubDate>
+    <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-4.0.3.html</sparkle:releaseNotesLink>
     <enclosure
-      url="https://1.na.dl.wireshark.org/osx/Wireshark%20{{ update_version }}%20Intel%2064.dmg"
-      sparkle:version="{{ update_version }}" sparkle:shortVersionString="{{ update_version }}"
-      {{ update_macosintel64_eddsa }}
+      url="https://1.na.dl.wireshark.org/osx/Wireshark%204.0.3%20Intel%2064.dmg"
+      sparkle:version="4.0.3" sparkle:shortVersionString="4.0.3"
+      sparkle:edSignature="cu2yDuz2oatRe13ia7ON3zl5BuF9fspHLLkCUAqKVhxF7C+OYwIvNVfussFJG4kTRrwHAiCDRB1poHj9Yv6jDA==" length="65623912"
       type="application/octet-stream"/>
-      <!-- SHA256: {{ update_macosintel64_sha256 }} -->
+      <!-- SHA256: aca5a032af016e5bf61f2b64dfc3c64cb3c51276768ca5fc8cb5f5cd264b559a -->
   </item>
 </channel>
 </rss>
