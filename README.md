@@ -10,6 +10,8 @@ This repository contains the following:
 
 - `bin`: Support scripts.
 
+- `data`: Data files.
+
 - `update`: Appcasts and release notes for automatic updates.
 
 - `site`: Old site assets built using Mynt.
@@ -59,8 +61,8 @@ I (Gerald) tend to agree.
 
 ## Caveats
 
-Index files in subdirectories need to be named `default.html` instead of `index.html`.
-See `astro.config.mjs` for details.
+Index files in subdirectories need to be named `default.html` instead of `index.html` when building.
+See `astro.config.mjs` and `bin/build-dist.sh` for details.
 
 ## History
 
