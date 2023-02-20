@@ -48,6 +48,9 @@ Our official font is Lato.
 Try to be as static as possible.
 People like fast web sites.
 
+Please don't use `<a target="_blank" ...`.
+We can assume that our users know how to open links in new tabs, so we shouldn't force that decision.
+
 ## Caveats
 
 Index files in subdirectories need to be named `default.html` instead of `index.html`.

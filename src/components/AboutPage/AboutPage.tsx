@@ -27,15 +27,17 @@ const AboutPage: preact.FunctionComponent = () => {
           </a>
         </li>
         <li>
-          <a href="http://www.infoworld.com/slideshow/2008/08/170-best_of_open_so-8.html">
+          {/* <a href="http://www.infoworld.com/slideshow/2008/08/170-best_of_open_so-8.html"> */}
+          <a href="https://web.archive.org/web/20081220223304/http://www.infoworld.com/slideshow/2008/08/170-best_of_open_so-8.html">
             InfoWorld BOSSIE 2008 - VoIP Monitoring
           </a>
         </li>
-        <li>
+        {/* Dead link */}
+        {/* <li>
           <a href="http://www.infoworld.com/archives/t.jsp?N=s&amp;V=91650">
             InfoWorld BOSSIE 2007 - Network Protocol Analysis
           </a>
-        </li>
+        </li> */}
         <li>
           <a href="http://www.eweek.com/c/a/Linux-and-Open-Source/The-Most-Important-OpenSource-Apps-of-All-Time/5/">
             eWeek &#183; The Most Important Open-Source Apps of All Time

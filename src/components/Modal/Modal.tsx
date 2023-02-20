@@ -27,7 +27,7 @@ const Modal: preact.FunctionComponent<ModalProps> = ({
     return (
       <>
         {!!link ? (
-          <a href={link} target="_blank">
+          <a href={link}>
             <h4>{modalContent.name}</h4>
           </a>
         ) : (
@@ -38,7 +38,7 @@ const Modal: preact.FunctionComponent<ModalProps> = ({
           <ul>
             {links.map((linkData) => {
               return (
-                <a href={linkData.link} target="_blank">
+                <a href={linkData.link}>
                   <li>{linkData.title}</li>
                 </a>
               );
@@ -57,7 +57,7 @@ const Modal: preact.FunctionComponent<ModalProps> = ({
           <p>{subtitle}</p>
           <div>{renderModalData}</div>
           <div class={styles.modalFooter}>
-            <a href={link} target="_blank">
+            <a href={link}>
               Learn More
             </a>
           </div>

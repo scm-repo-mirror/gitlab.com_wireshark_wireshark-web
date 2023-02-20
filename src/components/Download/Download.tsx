@@ -50,7 +50,7 @@ const Download: preact.FunctionComponent = () => {
         </p>
         <p>
           You can also capture packets using{" "}
-          <a target="_blank" href="https://www.winpcap.org/">
+          <a href="https://www.winpcap.org/">
             WinPcap
           </a>
           , although it is no longer maintained or supported.
@@ -59,7 +59,7 @@ const Download: preact.FunctionComponent = () => {
         <p>
           You can download source code packages and Windows installers which are
           automatically created each time code is checked into the{" "}
-          <a target="_blank" href="https://gitlab.com/wireshark/wireshark/">
+          <a href="https://gitlab.com/wireshark/wireshark/">
             source code repository
           </a>
           . These packages are available in the{" "}
