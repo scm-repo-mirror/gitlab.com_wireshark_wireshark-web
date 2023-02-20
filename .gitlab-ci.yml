@@ -2,6 +2,7 @@ stages:
   - build
   - build-dfref
   - deploy
+  - purge
 
 Build site:
   stage: build
@@ -77,14 +78,14 @@ Deploy to production:
   needs: [ 'Deploy to staging' ]
 
 Purge CloudFlare Cache:
-  stage: deploy
+  stage: purge
   image: curlimages/curl
   variables:
     GIT_STRATEGY: "none"
   when: manual
   script: >-
     curl --silent --show-error --fail-with-body --request GET "https://api.cloudflare.com/client/v4/user/tokens/verify" --header "Authorization: Bearer $CLOUDFLARE_PURGE_TOKEN" --header "Content-Type: application/json"
-
+needs: []
 
 .Deploy site to staging:
   stage: build
