@@ -17,23 +17,23 @@ th {
             var tabWidth = document.querySelector("input[name='tabWidth']:checked").value;
             var tabWidthCustom = document.querySelector("input[id='twCustom']").value;
             var doExpand = document.querySelector("input[name='doExpand']:checked").value;
-        
+
             var commentType = document.querySelector("input[name='commentType']:checked").value;
-        
+
             var topEntry = document.getElementById("topEntry");
             var botEntry = document.getElementById("botEntry");
-        
+
             var topMode = "";
             var topModeLast = "";
             var botMode = "";
             var botModePfx = "";
             var botModeLast = "";
             var eolComment = true;
-        
+
             var emacsModes = new Array();
             var vimModes = new Array();
             var jEditModes = new Array();
-        
+
             switch(commentType) {
                 case "c":
                     topMode += "/*";
@@ -71,18 +71,18 @@ th {
                     botModePfx ="REM";
                     break;
             }
-        
+
             if (eolComment) {
                 botMode += botModePfx + "\n";
                 botModeLast = botModePfx + "\n";
             }
-        
+
             topMode += " ";
-        
+
             botMode += botModePfx +
                 " Editor modelines  -  https://www.wireshark.org/tools/modelines.html\n" +
                 botModePfx + "\n";
-        
+
             switch(indentWidth) {
               case "2":
               case "4":
@@ -99,7 +99,7 @@ th {
                 }
                 break;
             }
-        
+
             switch(tabWidth) {
               case "2":
               case "4":
@@ -116,7 +116,7 @@ th {
                 }
                 break;
             }
-        
+
             switch(doExpand.toLowerCase()) {
               case "yes":
                 emacsModes.push("indent-tabs-mode: nil");
@@ -129,7 +129,7 @@ th {
                 jEditModes.push("noTabs=false");
                 break;
             }
-        
+
             if (emacsModes.length > 0) {
               topMode += emacsModes.join("; ") + "\n";
               emacsModes.push("");
@@ -137,25 +137,25 @@ th {
               botMode += botModePfx + " Local variables:" +
                 emacsModes.join("\n" + botModePfx + " ") + "End:\n" + botModePfx + "\n";
             }
-        
+
             if (vimModes.length > 0) {
               vimMode = botModePfx + " vi: set " + vimModes.join(" ") + ":\n";
               topMode += vimMode;
               botMode += vimMode;
             }
-        
+
             if (jEditModes.length > 0) {
               jEditMode = botModePfx + " :" + jEditModes.join(":") + ":\n";
               topMode += jEditMode;
               botMode += jEditMode;
             }
-        
+
             topEntry.innerHTML = topMode + topModeLast;
             botEntry.innerHTML = botMode + botModeLast;
         }
-        
+
         function setModes(indentWidth, tabWidth, doExpand, commentType) {
-        
+
           switch(indentWidth) {
             case 2:
             case 4:
@@ -166,7 +166,7 @@ th {
               $("#iwDontCare").attr("checked", "checked");
               break;
           }
-        
+
           switch(tabWidth) {
             case 2:
             case 4:
@@ -177,7 +177,7 @@ th {
               $("#twDontCare").attr("checked", "checked");
               break;
           }
-        
+
           switch (doExpand) {
             case "Yes":
             case "No":
@@ -187,7 +187,7 @@ th {
               $("#deDontCare").attr("checked", "checked");
               break;
           }
-        
+
           switch (commentType) {
             case "C":
             case "CPP":
@@ -198,20 +198,20 @@ th {
               $("#ct" + commentType).attr("checked", "checked");
               break;
           }
-        
+
           getModes();
         }
-        
+
         document.addEventListener('DOMContentLoaded', function() {
           getModes();
         });
-        
+
     </script>
 
     <section id="modelines">
 
     <h2>Editor Modeline Generator</h2>
-        
+
     <h3>Note</h3>
 
     <p>
@@ -219,7 +219,7 @@ th {
         <a href="https://clang.llvm.org/docs/ClangFormat.html">clang-format</a>,
         <a href="https://editorconfig.org/">EditorConfig</a>,
         and other formatters and is here for historical interest.
-        You're probably better off using something else.
+        <a href="https://gitlab.com/wireshark/wireshark/-/issues/17253">You're probably better off using something else.</a>
     </p>
 
     <p>
@@ -229,25 +229,25 @@ th {
         indentation width, tab width, and indentation behavior can vary widely and can
         often be a religious (and in the case of Python, sanity) issue.
     </p>
-        
+
     <p>
         Some editors are nice enough to let you configure indentation and tab behavior
         <em>inside the file you're editing</em>. This feature has many
         different names, such as "modelines," "buffer-local properties", or "file
         variables". We use the term "modline" here.
     </p>
-    
+
     <p>
         The form below lets you create modeline blurbs that you can copy and paste
         into the file you're editing. Simply select the settings you would like to
         apply, then copy and paste. You can also create modelines from a set of
         existing coding styles below.
     </p>
-    
+
     <form method="POST">
-    
+
     <h4>How wide should each indentation level be?</h4>
-    
+
     <ul class="list-unstyled">
         <li>
         <label class="radio-inline">
@@ -255,28 +255,28 @@ th {
             I don't care
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="indentWidth" id="iw2" value="2" onChange="getModes();" />
             2
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="indentWidth" id="iw4" value="4" onChange="getModes();" checked/>
             4
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="indentWidth" id="iw8" value="8" onChange="getModes();" />
             8
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="indentWidth" id="iwFreak" value="-2" onChange="getModes();" />
@@ -285,10 +285,10 @@ th {
         <input type="text" name="customIndentWidth" id="iwCustom" size="4" onChange="getModes();" onkeyup="getModes();">
         </li>
     </ul>
-    
+
     <h4>A <a href="http://en.wikipedia.org/wiki/Tab_key">horizontal tab</a>
     character (U+0009) should advance the cursor to the next multiple of...</h4>
-    
+
     <ul class="list-unstyled">
         <li>
         <label class="radio-inline">
@@ -296,28 +296,28 @@ th {
             I don't care
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="tabWidth" id="tw2" value="2" onChange="getModes();" />
             2
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="tabWidth" id="tw4" value="4" onChange="getModes();" />
             4
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="tabWidth" id="tw8" value="8" onChange="getModes();" checked />
             8
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="tabWidth" id="twFreak" value="-2" onChange="getModes();" />
@@ -326,10 +326,10 @@ th {
         <input type="text" name="customTabWidth" id="twCustom" size="4" onChange="getModes();" onkeyup="getModes();">
         </li>
     </ul>
-    
-    
+
+
     <h4>Should tab characters be replaced with an equivalent number of spaces?</h4>
-    
+
     <ul class="list-unstyled">
         <li>
         <label class="radio-inline">
@@ -337,25 +337,25 @@ th {
             I don't care
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="doExpand" id="deYes" value="yes" onChange="getModes();" checked />
             Yes
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="doExpand" id="deNo" value="no" onChange="getModes();" />
             No
         </label>
         </li>
-    
+
     </ul>
-    
+
     <h4>What comment characters do you require?</h4>
-    
+
     <ul class="list-unstyled">
         <li>
         <label class="radio-inline">
@@ -363,42 +363,42 @@ th {
             /* */ (C-style)
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="commentType" id="ctCPP" value="c++" onChange="getModes();" />
             // (C++-style)
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="commentType" id="ctScript" value="script" onChange="getModes();" />
             # (Most scripting languages)
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="commentType" id="ctXml" value="xml" onChange="getModes();" />
             &lt;!-- --&gt; (XML)
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="commentType" id="ctSql" value="sql" onChange="getModes();" />
             -- (SQL)
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="commentType" id="ctVB" value="vb" onChange="getModes();" />
             ' (Microsoft Visual Basic)
         </label>
         </li>
-    
+
         <li>
         <label class="radio-inline">
             <input type="radio" name="commentType" id="ctBasic" value="basic" onChange="getModes();" />
@@ -406,21 +406,21 @@ th {
         </label>
         </li>
     </ul>
-    
+
     <h2>Top Modeline</h2>
     Place this at the beginning of your file:<br>
     <textarea rows="4" cols="72" id="topEntry">
     </textarea>
-    
+
     <h2>Bottom Modeline</h2>
     Place this at the end of your file:<br>
     <textarea rows="12" cols="72" id="botEntry">
     </textarea>
-    
+
     </form>
-    
+
     <h2>Official Coding Standards</h2>
-    
+
     <table id="codingstyles" class="shaded">
         <thead>
         <tr>
@@ -493,22 +493,22 @@ th {
         </tr>
         </tbody>
     </table>
-    
-    
+
+
     <h2>Editor Modeline Documentation</h2>
-    
+
     <ul class="item-list">
         <li><a href="http://www.gnu.org/software/emacs/manual/html_node/emacs/File-Variables.html#File-Variables">Emacs</a></li>
         <li><a href="http://www.jedit.org/users-guide/buffer-local.html">jEdit</a></li>
         <li><a href="http://community.activestate.com/forum/komode-modeline-support-komodo">Komodo</a></li>
         <li><a href="http://vimdoc.sourceforge.net/htmldoc/usr_21.html#21.6">vim</a></li>
     </ul>
-    
+
     <p>
         Visual Studio modeline support is available via the
         <a href="http://code.google.com/p/extabsettings/">exTabSettings addin</a>.
     </p>
-    
+
     <p>
         Most of the editor- and language-specific information was gathered from a
         hastily done survey. If you have corrections, please
@@ -520,7 +520,7 @@ th {
     </p>
 
     <h2>Links</h2>
-    
+
     <ul class="item-list">
         <li><a href="http://astyle.sourceforge.net/">Artistic Style</a>, a source code formatter</li>
         <li><a href="http://uncrustify.sourceforge.net/">Uncrustify</a>, a richly-featured source code beautifier</li>
@@ -530,6 +530,6 @@ th {
         <li><a href="http://craigrandall.net/archives/2006/09/ruby-coding-stds-etc/">Ruby coding conventions, standards and best practices</a></li>
         <li><a href="http://codinghorror.com/blog/archives/001254.html">Death to the Space Infidels!</a></li>
     </ul>
-    </section>    
+    </section>
 
 </InfoPage>
