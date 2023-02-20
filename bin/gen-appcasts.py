@@ -84,7 +84,7 @@ class Channel(Enum):
 def main():
     channel = 'stable'
     top_level = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
-    # version_path = os.path.join(os.path.dirname(__file__), '..', 'site', '_templates')
+    signatures_path = os.path.join(top_level, 'data', 'sparkle-signatures.json')
     component_path = os.path.join(top_level, 'src', 'components', 'Download')
 
     parser = argparse.ArgumentParser(description='Generate Sparkle signatures.')
@@ -99,8 +99,8 @@ def main():
     with open(os.path.join(component_path, 'Versions.json'), 'r') as key_f:
         versions = json.load(key_f)
 
-    # Update SparkleSignatures.json
-    with open(os.path.join(component_path, 'SparkleSignatures.json'), 'r') as sig_f:
+    # Update sparkle-signatures.json
+    with open(signatures_path, 'r') as sig_f:
         signatures = json.load(sig_f)
     signatures['generator'] = os.path.basename(__file__)
 
@@ -144,9 +144,9 @@ def main():
     signatures['wireshark-macos-arm64']['development']['min_system_version'] = '11.0'
     signatures['wireshark-macos-x86-64']['development']['min_system_version'] = '10.13'
 
-    with open(os.path.join(component_path, 'SparkleSignatures.json'), 'w') as sig_f:
+    with open(signatures_path, 'w') as sig_f:
         sig_f.write(json.dumps(signatures, indent=2))
-    print('Updated SparkleSignatures.json\n')
+    print('Updated sparkle-signatures.json\n')
 
     appcast_init = {
         Channel.STABLE: {
@@ -187,11 +187,7 @@ def main():
             'pub_date': versions[key_pfx + 'rfc2822date'],
             'version': versions[old_pfx + 'stable'],
         })
-
-        try:
-            stable_info.update(signatures[sparkle_arch]['stable'])
-        except KeyError:
-            pass
+        stable_info.update(signatures[sparkle_arch]['stable'])
 
         download_arch = sparkle_arch_to_download_arch[sparkle_arch]
 
@@ -223,10 +219,7 @@ def main():
                 'pub_date': versions[key_pfx + 'rfc2822date'],
                 'version': versions['development'],
             })
-            try:
-                stable_info.update(signatures[sparkle_arch]['development'])
-            except KeyError:
-                pass
+            development_info.update(signatures[sparkle_arch]['development'])
 
             if 'macos' in sparkle_arch:
                 development_info['enclosure'] = f'''\
