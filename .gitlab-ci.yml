@@ -2,7 +2,6 @@ stages:
   - build
   - build-dfref
   - deploy
-  - purge
 
 Build site:
   stage: build
@@ -78,7 +77,7 @@ Deploy to production:
   needs: [ 'Deploy to staging' ]
 
 Purge CloudFlare Cache:
-  stage: purge
+  stage: deploy
   image: curlimages/curl
   variables:
     GIT_STRATEGY: "none"
