@@ -51,6 +51,12 @@ People like fast web sites.
 Please don't use `<a target="_blank" ...`.
 We can assume that our users know how to open links in new tabs, so we shouldn't force that decision.
 
+Table headers should be left-aligned.
+
+Should we remove top-level bullet points?
+As Edward Tufte said, "Sentences are smarter than the grunts of bullet points."
+I (Gerald) tend to agree.
+
 ## Caveats
 
 Index files in subdirectories need to be named `default.html` instead of `index.html`.
