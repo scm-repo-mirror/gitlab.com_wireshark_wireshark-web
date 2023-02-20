@@ -36,7 +36,7 @@ const MainLanding: FunctionComponent = () => {
           </button>
         </div>
         <div className={styles.rightSide}>
-          <img src="/assets/img/wireshark.png" alt="Wireshark home screen" />
+          <img src="/assets/img/wireshark.webp" alt="Wireshark home screen" />
         </div>
       </div>
     </section>
