@@ -68,9 +68,6 @@ const Footer = () => {
           <li>
             <a href={links.donate.url}>Donate</a>
           </li>
-          <li>
-            <a href="https://wiki.wireshark.org/">Wiki</a>
-          </li>
         </ul>
         <ul>
           <li>Learn</li>
