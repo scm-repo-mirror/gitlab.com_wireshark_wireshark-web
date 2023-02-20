@@ -41,9 +41,10 @@ table.display-filter tbody tr {
 }
 </style>
 
-<InfoPage
-  title={"Wireshark · Display Filter Reference: %{description}"}
-  set:html={python_template}
-  >
+<InfoPage title={"Wireshark · Display Filter Reference: %{description}"}>
+
+  <section class="dfref">
+  <Fragment set:html={python_template} />
+  </section>
 
 </InfoPage>
