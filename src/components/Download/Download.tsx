@@ -43,18 +43,16 @@ const Download: preact.FunctionComponent = () => {
           <a href="/docs/relnotes/">the release notes</a>.
         </p>
         <p>
-          Each Windows package comes with the latest stable release of Npcap,
-          which is required for live packet capture. If needed you can download
-          separately from the <a href="https://nmap.org/npcap/">Npcap</a> web
-          site.
+          Each Windows package comes with the latest stable release of Npcap, which is required for live packet capture.
+          If needed you can download separately from the <a href="https://npcap.com/">Npcap</a> web site.
         </p>
-        <p>
+        {/* <p>
           You can also capture packets using{" "}
           <a href="https://www.winpcap.org/">
             WinPcap
           </a>
           , although it is no longer maintained or supported.
-        </p>
+        </p> */}
         <h3>Live on the Bleeding Edge</h3>
         <p>
           You can download source code packages and Windows installers which are
