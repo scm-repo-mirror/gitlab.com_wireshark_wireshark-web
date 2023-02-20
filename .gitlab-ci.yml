@@ -85,7 +85,7 @@ Purge CloudFlare Cache:
   when: manual
   script: >-
     curl --silent --show-error --fail-with-body --request GET "https://api.cloudflare.com/client/v4/user/tokens/verify" --header "Authorization: Bearer $CLOUDFLARE_PURGE_TOKEN" --header "Content-Type: application/json"
-needs: []
+  needs: []
 
 .Deploy site to staging:
   stage: build
