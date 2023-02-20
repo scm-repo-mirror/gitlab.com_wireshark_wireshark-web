@@ -1,6 +1,17 @@
 ---
 import InfoPage from "../../layouts/InfoPage.astro";
 ---
+<style is:global>
+table tbody th {
+    text-align: left;
+    text-transform: uppercase;
+}
+
+table tbody tr {
+    line-height: 1.8em;
+}
+</style>
+
 <InfoPage title="Wireshark · %(cap_name)s Archives" rss_title="%(cap_name)s" rss_url="/lists/%(list_name).rss">
     <section id="list-index">
 
