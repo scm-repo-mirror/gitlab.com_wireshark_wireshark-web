@@ -1,5 +1,5 @@
 ---
-import InfoPage from "../../layouts/InfoPage.astro";
+import Bare from "../../layouts/Bare.astro";
 /*
   Main (index) pages look like:
 
@@ -67,7 +67,7 @@ const mhonarc_template=`
 }
 </style>
 
-<InfoPage title="Wireshark · $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$"
+<Bare title="Wireshark · $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$"
   rss_title="$WS_CAPNAME$"
   rss_url="/lists/$WS_LISTNAME$.rss"
   >
@@ -76,4 +76,4 @@ const mhonarc_template=`
     <Fragment set:html={mhonarc_template} />
 </section>
 
-</InfoPage>
+</Bare>

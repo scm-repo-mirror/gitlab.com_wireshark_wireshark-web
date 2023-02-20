@@ -1,5 +1,5 @@
 ---
-import InfoPage from "../../layouts/InfoPage.astro";
+import Bare from "../../layouts/Bare.astro";
 ---
 <style is:global>
 table tbody th {
@@ -12,7 +12,7 @@ table tbody tr {
 }
 </style>
 
-<InfoPage title="Wireshark · %(cap_name)s Archives" rss_title="%(cap_name)s" rss_url="/lists/%(list_name).rss">
+<Bare title="Wireshark · %(cap_name)s Archives" rss_title="%(cap_name)s" rss_url="/lists/%(list_name).rss">
     <section id="list-index">
 
     <h2>%(cap_name)s Archives</h2>
@@ -30,4 +30,4 @@ table tbody tr {
     </p>
 
     </section>
-</InfoPage>
+</Bare>
