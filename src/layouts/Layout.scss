@@ -8,6 +8,7 @@ html, body {
   font-family: LatoWeb, Roboto, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto,
   Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue,
   sans-serif;
+  line-height: 1.5;
 }
 
 * {
@@ -16,20 +17,39 @@ html, body {
 
 h1, h2, h3, h4, h5, h6 {
     font-family: LatoWebBold;
+    line-height: 1.2;
 }
 
 h1 {
-    font-size: 2em; 
+    font-size: 2em;
     margin: 0;
-    
+
     @media screen and (max-width: b.$mobile) {
         font-size: 2rem;
     }
 }
 
+// Tables
+
+th {
+    text-align: left;
+}
+
+tr {
+    line-height: 1.8rem;
+}
+
 a {
     text-decoration: none;
 }
+
+// Lists
+
+li {
+    line-height: 1.8rem;
+}
+
+// Links
 
 a:hover {
     color: colors.$color-primary;
@@ -127,12 +147,11 @@ button:hover {
 #faq ul {
     list-style-type: disc;
 }
-#faq li {
-    padding-top: 0.5rem;
-}
+
 #faq h1 {
     font-size: 2.5rem;
 }
+
 #faq p {
     margin-top: 0;
     margin-bottom: 0.5rem;
