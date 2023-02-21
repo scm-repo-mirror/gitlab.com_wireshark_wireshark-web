@@ -15,6 +15,9 @@ Build site:
     - yarn install
     - ./bin/build-dist.sh
     - mv --verbose dist/templates .
+    # Escape our non-MHonArc dollar signs
+    # https://www.mhonarc.org/MHonArc/doc/rcvars.html
+    - sed -i -e 's/${/$${/' templates/*.mrc.html
     - chmod -R u=rwX,go=rX dist templates update
     - echo "BUILD_JOB_ID=$CI_JOB_ID" >> build-job.env
     - cat build-job.env
