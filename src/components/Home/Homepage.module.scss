@@ -4,6 +4,10 @@
 
 #mainLanding, #educationalContent, #donationSectionHome {
     padding: s.$spacing4rem;
+
+    @media screen and (max-width: b.$tablet) {
+        padding: s.$spacing2rem;
+    }
 }
 
 #mainLanding {
@@ -80,7 +84,7 @@
 
             @media screen and (max-width: b.$desktop) {
                 letter-spacing: -1px;
-                font-size: 1.4rem;
+                font-size: 1.2rem;
             }
         }
 
@@ -94,12 +98,9 @@
             }
         }
 
-        .rightArrow {
-            margin-top: 7px;
-        }
-
         a {
             display: flex;
+            align-items: center;
         }
     }
 }

@@ -18,7 +18,7 @@ const Footer = () => {
           width="150px"
         />
         <p>
-          © <a href={links.foundation.url}>{links.foundation.name}</a>
+          © <a href={links.foundation.url}>{links.foundation.name} <span className={styles.separator}>·</span> <a href={links.privacyPolicy.url}>{links.privacyPolicy.name}</a></a>
         </p>
         <span>
           <a href={links.wiresharkNewsFacebook.url}>Facebook</a>

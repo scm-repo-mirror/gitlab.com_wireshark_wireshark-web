@@ -7,6 +7,10 @@ const links = {
     name: "Wireshark Foundation",
     url: "https://wiresharkfoundation.org/"
   },
+  privacyPolicy: {
+    name: "Privacy Policy",
+    url: "https://wiresharkfoundation.org/privacy-policy/"
+  },
   news: {
     name: "News",
     url: "/news/"
