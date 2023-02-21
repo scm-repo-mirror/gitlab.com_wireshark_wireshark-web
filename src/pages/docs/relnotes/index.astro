@@ -8,7 +8,7 @@ for (const branch_info of ReleaseNotes) {
     subsection.branch = branch_info.branch
     subsection.versions = "";
     for (const version of branch_info.versions) {
-        subsection.versions += "<p><a href=\"relnotes/wireshark-" + version + ".html\">" + version + "</a></p>\n\n";
+        subsection.versions += "<p><a href=\"/docs/relnotes/wireshark-" + version + ".html\">" + version + "</a></p>\n";
     }
     subsections.push(subsection);
 }
