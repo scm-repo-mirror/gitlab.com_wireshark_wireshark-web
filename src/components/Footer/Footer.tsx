@@ -18,15 +18,15 @@ const Footer = () => {
           width="150px"
         />
         <p>
-          © <a href={links.foundation.url}>{links.foundation.name} <span className={styles.separator}>·</span> <a href={links.privacyPolicy.url}>{links.privacyPolicy.name}</a></a>
+          © <a href={links.foundation.url}>{links.foundation.name} <span class="separator">·</span> <a href={links.privacyPolicy.url}>{links.privacyPolicy.name}</a></a>
         </p>
         <span>
           <a href={links.wiresharkNewsFacebook.url}>Facebook</a>
-          <span className={styles.separator}>·</span>
+          <span class="separator">·</span>
           <a href={links.wiresharkIOCExchange.url}>Mastodon</a>
-          <span className={styles.separator}>·</span>
+          <span class="separator">·</span>
           <a href={links.wiresharkNewsTwitter.url}>Twitter</a>
-          <span className={styles.separator}>·</span>
+          <span class="separator">·</span>
           <a href={links.sharkFestYouTube.url}>YouTube</a>
         </span>
       </div>
