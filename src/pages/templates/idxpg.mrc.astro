@@ -1,5 +1,6 @@
 ---
 import InfoPage from "../../layouts/InfoPage.astro";
+import "../../styles/mhonarc.scss";
 /*
   Main (index) pages look like:
 
@@ -65,14 +66,6 @@ const body_post=`
 </idxpgend>
 `;
 ---
-<style is:global>
-.list-menu-separator {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-bottom: 1rem;
-}
-</style>
-
 <Fragment is:raw set:html={body_pre} />
 
 <InfoPage title="Wireshark · $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$"
@@ -80,9 +73,7 @@ const body_post=`
   rss_url="/lists/$WS_LISTNAME$.rss"
   >
 
-<section id="idxpg">
-    <Fragment set:html={body} />
-</section>
+<Fragment set:html={body} />
 
 </InfoPage>
 
