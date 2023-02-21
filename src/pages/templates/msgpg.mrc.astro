@@ -1,5 +1,5 @@
 ---
-import Bare from "../../layouts/Bare.astro";
+import InfoPage from "../../layouts/InfoPage.astro";
 
 /*
 Message pages look like:
@@ -22,7 +22,7 @@ MSGPGBEGIN
     MSGFOOT
 MSGPGEND
 */
-const mhonarc_template=`
+const body_pre=`
 <PrevButton chop>
 <a href="$MSG(PREV)$" title="Previous message by date">Date Prev</a>
 </PrevButton>
@@ -53,6 +53,9 @@ const mhonarc_template=`
 
 
 <msgpgbegin>
+`;
+
+const body=`
 <section id="$WS_LISTNAME$-messages">
 <h2 class="ws-well-heading">$WS_CAPNAME$: $SUBJECTNA:80$</h2>
 
@@ -115,6 +118,9 @@ $WS_LIST_NOTE$
 
 <msgpgend>
 </section>
+`;
+
+const body_post=`
 </msgpgend>
 `;
 ---
@@ -126,14 +132,12 @@ $WS_LIST_NOTE$
 }
 </style>
 
-<Bare
+<Fragment is:raw set:html={body_pre} />
+
+<InfoPage
   title="Wireshark · $WS_CAPNAME$: $SUBJECTNA:100"
   rss_title="$WS_CAPNAME$"
   rss_url="lists/$WS_LISTNAME$.rss"
-  >
+  set:html={body} />
 
-<section id="msgpg">
-    <Fragment set:html={mhonarc_template} />
-</section>
-
-</Bare>
+<Fragment is:raw set:html={body_post} />

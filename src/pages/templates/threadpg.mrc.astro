@@ -1,5 +1,5 @@
 ---
-import Bare from "../../layouts/Bare.astro";
+import InfoPage from "../../layouts/InfoPage.astro";
 /*
   Thread pages look like:
 
@@ -51,7 +51,7 @@ $WS_LIST_NOTE$
 }
 </style>
 
-<Bare
+<InfoPage
   title="Wireshark · $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$"
   rss_title="$WS_CAPNAME$"
   rss_url="/lists/$WS_LISTNAME$.rss"
@@ -61,4 +61,4 @@ $WS_LIST_NOTE$
     <Fragment set:html={mhonarc_template} />
 </section>
 
-</Bare>
+</InfoPage>
