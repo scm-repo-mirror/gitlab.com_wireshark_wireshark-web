@@ -5,10 +5,12 @@ import ReleaseNotes from "../../../components/ReleaseNotes/ReleaseNotes.json";
 var subsections = [];
 for (const branch_info of ReleaseNotes) {
     var subsection = {};
+    const separator = `<span class="separator">·</span>\n`;
     subsection.branch = branch_info.branch
-    subsection.versions = "";
-    for (const version of branch_info.versions) {
-        subsection.versions += "<p><a href=\"/docs/relnotes/wireshark-" + version + ".html\">" + version + "</a></p>\n";
+    subsection.versions = "\n<p>\n";
+    for (var idx = 0; idx < branch_info.versions.length; idx++) {
+        const version = branch_info.versions[idx];
+        subsection.versions += (idx == 0 ? "" : separator) + "<a href=\"/docs/relnotes/wireshark-" + version + ".html\">" + version + "</a>\n";
     }
     subsections.push(subsection);
 }
