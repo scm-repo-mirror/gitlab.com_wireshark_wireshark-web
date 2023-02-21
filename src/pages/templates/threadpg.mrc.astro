@@ -10,9 +10,12 @@ import InfoPage from "../../layouts/InfoPage.astro";
     tfoot
   tidxpgend
 */
-const mhonarc_template=`
+const body_pre=`
 <!-- Thread index page -->
 <tidxpgbegin>
+`;
+
+const body=`
 <section id="$WS_LISTNAME$-threads">
 <h2>$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$</h2>
 
@@ -40,6 +43,9 @@ $WS_LIST_NOTE$
 
 <tidxpgend>
 </section>
+`;
+
+const body_post=`
 </tidxpgend>
 `;
 ---
@@ -51,6 +57,8 @@ $WS_LIST_NOTE$
 }
 </style>
 
+<Fragment is:raw set:html={body_pre} />
+
 <InfoPage
   title="Wireshark · $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$"
   rss_title="$WS_CAPNAME$"
@@ -58,7 +66,9 @@ $WS_LIST_NOTE$
   >
 
 <section id="threadpg">
-    <Fragment set:html={mhonarc_template} />
+    <Fragment set:html={body} />
 </section>
 
 </InfoPage>
+
+<Fragment is:raw set:html={body_post} />

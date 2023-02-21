@@ -1,5 +1,5 @@
 ---
-import Bare from "../../layouts/Bare.astro";
+import InfoPage from "../../layouts/InfoPage.astro";
 /*
   Main (index) pages look like:
 
@@ -12,9 +12,12 @@ import Bare from "../../layouts/Bare.astro";
     listend
   idxpgend
 */
-const mhonarc_template=`
+const body_pre=`
 <!-- Begin main index page -->
 <idxpgbegin>
+    `;
+
+const body=`
     <section id="$WS_LISTNAME$-index">
     <h2>$WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$</h2>
 
@@ -56,6 +59,9 @@ const mhonarc_template=`
 <!-- Close out a message index page. -->
 <idxpgend>
 </section>
+`;
+
+const body_post=`
 </idxpgend>
 `;
 ---
@@ -67,13 +73,17 @@ const mhonarc_template=`
 }
 </style>
 
-<Bare title="Wireshark · $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$"
+<Fragment is:raw set:html={body_pre} />
+
+<InfoPage title="Wireshark · $WS_CAPNAME$, $WS_MONTHNAME$ $WS_YEAR$"
   rss_title="$WS_CAPNAME$"
   rss_url="/lists/$WS_LISTNAME$.rss"
   >
 
 <section id="idxpg">
-    <Fragment set:html={mhonarc_template} />
+    <Fragment set:html={body} />
 </section>
 
-</Bare>
+</InfoPage>
+
+<Fragment is:raw set:html={body_post} />
