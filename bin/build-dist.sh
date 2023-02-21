@@ -24,7 +24,7 @@ while IFS= read -r def_f ; do
     mv -v "$def_f" "${def_f/default.html/index.html}"
 done < <(find dist -name default.html)
 
-# www.mhonarc.jp/mirror/MHonArc/doc/rcvars.html
+# https://www.mhonarc.org/MHonArc/doc/rcvars.html
 printf "Escaping MHonArc metacharacters\n"
 sed -i.bak -e 's/${/$${/' dist/templates/*.mrc.html
 rm dist/templates/*.bak
