@@ -13,6 +13,7 @@ Build site:
       - node_modules/
   script:
     - yarn install
+    - ./bin/gen-js-oui.py
     - ./bin/build-dist.sh
     - mv --verbose dist/templates .
     # Escape our non-MHonArc dollar signs

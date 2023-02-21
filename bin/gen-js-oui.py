@@ -93,7 +93,7 @@ def main():
         print(('Too few entries: %d' % entry_count))
         return 1
 
-    manuf_json = os.path.join(os.path.dirname(__file__), '..', 'public', 'json', 'manuf.json')
+    manuf_json = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'public', 'assets', 'json', 'manuf.json'))
 
     try:
         print('Writing %d entries to %s' % (entry_count, manuf_json))
