@@ -36,7 +36,7 @@ Deploy to staging:
   variables:
     GIT_STRATEGY: "none"
   script:
-    - curl --silent --show-error --header "X-Webhook-Token:$WEBHOOK_TOKEN" "https://staging.wireshark.org/hooks/deploy-to-staging?BUILD_JOB_ID=$BUILD_JOB_ID&ARTIFACT_TOKEN=$ARTIFACT_TOKEN"
+    - curl --silent --show-error --header "X-Webhook-Token:$WEBHOOK_TOKEN" --request POST --form "BUILD_JOB_ID=$BUILD_JOB_ID" --form "ARTIFACT_TOKEN=$ARTIFACT_TOKEN" "https://staging.wireshark.org/hooks/deploy-to-staging"
   needs: [ 'Build site' ]
 
 Build dfref:
