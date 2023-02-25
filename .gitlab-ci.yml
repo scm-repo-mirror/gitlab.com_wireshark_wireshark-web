@@ -36,7 +36,15 @@ Deploy to staging:
   variables:
     GIT_STRATEGY: "none"
   script:
-    - curl --silent --show-error --header "X-Webhook-Token:$WEBHOOK_TOKEN" --request POST --form "BUILD_JOB_ID=$BUILD_JOB_ID" --form "ARTIFACT_TOKEN=$ARTIFACT_TOKEN" "https://staging.wireshark.org/hooks/deploy-to-staging"
+    - >
+      curl
+        --silent
+        --show-error
+        --header "X-Webhook-Token:$WEBHOOK_TOKEN"
+        --request POST
+        --form "BUILD_JOB_ID=$BUILD_JOB_ID"
+        --form "ARTIFACT_TOKEN=$ARTIFACT_TOKEN"
+        "https://staging.wireshark.org/hooks/deploy-to-staging"
   needs: [ 'Build site' ]
 
 Build dfref:
@@ -68,7 +76,15 @@ Deploy dfref to staging:
   variables:
     GIT_STRATEGY: "none"
   script:
-    - curl --silent --show-error --header "X-Webhook-Token:$WEBHOOK_TOKEN" "https://staging.wireshark.org/hooks/deploy-dfref-to-staging?BUILD_JOB_ID=$BUILD_JOB_ID&ARTIFACT_TOKEN=$ARTIFACT_TOKEN"
+    - >
+      curl
+        --silent
+        --show-error
+        --header "X-Webhook-Token:$WEBHOOK_TOKEN"
+        --request POST
+        --form "BUILD_JOB_ID=$BUILD_JOB_ID"
+        --form "ARTIFACT_TOKEN=$ARTIFACT_TOKEN"
+        "https://staging.wireshark.org/hooks/deploy-dfref-to-staging"
   needs: [ 'Build dfref' ]
 
 Deploy to production:
@@ -78,7 +94,12 @@ Deploy to production:
     GIT_STRATEGY: "none"
   when: manual
   script:
-    - curl --silent --show-error --fail-with-body --header "X-Webhook-Token:$WEBHOOK_TOKEN" https://staging.wireshark.org/hooks/deploy-to-production
+    - >
+      curl
+        --silent
+        --show-error
+        --header "X-Webhook-Token:$WEBHOOK_TOKEN"
+        "https://staging.wireshark.org/hooks/deploy-to-production"
   needs: [ 'Deploy to staging' ]
 
 Purge CloudFlare Cache:
@@ -87,6 +108,13 @@ Purge CloudFlare Cache:
   variables:
     GIT_STRATEGY: "none"
   when: manual
-  script: >-
-    curl --silent --show-error --fail-with-body --request GET "https://api.cloudflare.com/client/v4/user/tokens/verify" --header "Authorization: Bearer $CLOUDFLARE_PURGE_TOKEN" --header "Content-Type: application/json"
+  script:
+    - >
+      curl
+        --silent
+        --show-error
+        --fail-with-body
+        --request GET "https://api.cloudflare.com/client/v4/user/tokens/verify"
+        --header "Authorization: Bearer $CLOUDFLARE_PURGE_TOKEN"
+        --header "Content-Type: application/json"
   needs: []
