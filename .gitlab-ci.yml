@@ -92,12 +92,11 @@ Deploy to production:
     GIT_STRATEGY: "none"
   when: manual
   script:
-    - >
-      curl
-        --silent
-        --show-error
-        --header "X-Webhook-Token:$WEBHOOK_TOKEN"
-        "https://staging.wireshark.org/hooks/deploy-to-production"
+    - curl
+      --silent
+      --show-error
+      --header "X-Webhook-Token:$WEBHOOK_TOKEN"
+      "https://staging.wireshark.org/hooks/deploy-to-production"
   needs: [ 'Deploy to staging' ]
 
 Purge CloudFlare Cache:
@@ -107,12 +106,11 @@ Purge CloudFlare Cache:
     GIT_STRATEGY: "none"
   when: manual
   script:
-    - >
-      curl
-        --silent
-        --show-error
-        --fail-with-body
-        --request GET "https://api.cloudflare.com/client/v4/user/tokens/verify"
-        --header "Authorization: Bearer $CLOUDFLARE_PURGE_TOKEN"
-        --header "Content-Type: application/json"
+    - curl
+      --silent
+      --show-error
+      --fail-with-body
+      --request GET "https://api.cloudflare.com/client/v4/user/tokens/verify"
+      --header "Authorization: Bearer $CLOUDFLARE_PURGE_TOKEN"
+      --header "Content-Type: application/json"
   needs: []
