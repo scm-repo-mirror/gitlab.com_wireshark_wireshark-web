@@ -106,11 +106,12 @@ Purge CloudFlare Cache:
     GIT_STRATEGY: "none"
   when: manual
   script:
-    - curl
-      --silent
-      --show-error
-      --fail-with-body
-      --request GET "https://api.cloudflare.com/client/v4/user/tokens/verify"
-      --header "Authorization: Bearer $CLOUDFLARE_PURGE_TOKEN"
-      --header "Content-Type: application/json"
+    - >-
+      curl
+        --silent
+        --show-error
+        --fail-with-body
+        --request GET "https://api.cloudflare.com/client/v4/user/tokens/verify"
+        --header "Authorization: Bearer $CLOUDFLARE_PURGE_TOKEN"
+        --header "Content-Type: application/json"
   needs: []
