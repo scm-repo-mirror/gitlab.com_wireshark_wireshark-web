@@ -6,7 +6,6 @@ set -e
 
 BASEDIR=$(dirname "$0")
 ASTRO_SITE_DIR="$BASEDIR/../public/docs/man-pages"
-# MYNT_SITE_DIR="$BASEDIR/../site/docs/man-pages"
 TOP_LEVEL=$( git rev-parse --show-toplevel )
 
 cd "${TOP_LEVEL}/build" || exit 1
@@ -30,18 +29,6 @@ while read -r MANPAGE ; do
         -e '/link rev="made" href="mailto:/d' \
         < "$MANPAGE" > "$ASTRO_SITE_DIR/$MANPAGE"
 done
-
-# Mynt
-# ls *.html | \
-# while read -r MANPAGE ; do
-#     [[ $MANPAGE = *2deb.html ]] && continue
-#     [[ $MANPAGE = *dftest.html ]] && continue
-#     echo "Converting $MANPAGE → $MYNT_SITE_DIR/$MANPAGE"
-#     sed \
-#         -e 's:href=".*ws.css":href="/assets/css/ws.css":' \
-#         -e '/link rev="made" href="mailto:/d' \
-#         < "$MANPAGE" > "$MYNT_SITE_DIR/$MANPAGE"
-# done
 
 echo "Running create-man-page-list"
 "$BASEDIR/create-man-page-list.py"

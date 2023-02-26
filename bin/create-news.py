@@ -82,9 +82,6 @@ def main():
         '</h2>': '</h3>',
     }
 
-    with codecs.open(os.path.join('_src', 'news-article-template.html'), mode='r', encoding='utf-8') as m_tmpl_f:
-        m_tmpl_data = m_tmpl_f.read().encode('ascii', 'xmlcharrefreplace').decode('utf-8')
-
     with codecs.open(os.path.join('_src', 'news-article-template.astro'), mode='r', encoding='utf-8') as a_tmpl_f:
         a_tmpl_data = a_tmpl_f.read().encode('ascii', 'xmlcharrefreplace').decode('utf-8')
 
@@ -115,10 +112,6 @@ def main():
             article['headline_escaped'] = article['headline'].replace("'", r"\'")
             for from_str, to_str in body_replacements.items():
                 article['body'] = article['body'].replace(from_str, to_str)
-
-            # Mynt article file
-            with open(article['filename'], 'w') as m_art_f:
-                m_art_f.write(Template(m_tmpl_data).safe_substitute(article))
 
             # Astro article file
             astro_filename = os.path.splitext(yart_basename)[0] + '.astro'
