@@ -68,6 +68,13 @@ ${enclosure}
 </channel>
 </rss>
 ''')
+architectures = (
+    'wireshark-macos-arm64',
+    'wireshark-macos-x86-64',
+    'wireshark-windows-x86',
+    'wireshark-windows-x86-64',
+)
+
 
 #
 # Classes
@@ -161,40 +168,22 @@ def main():
         },
     }
 
-    sparkle_arch_to_version_arch = {
-        'wireshark-macos-arm64': 'macosarm64',
-        'wireshark-macos-x86-64': 'macosintel64',
-        'wireshark-windows-x86': 'winintel32',
-        'wireshark-windows-x86-64': 'winintel64',
-    }
-
-    sparkle_arch_to_download_arch = {
-        'wireshark-macos-arm64': 'Arm',
-        'wireshark-macos-x86-64': 'Intel',
-        'wireshark-windows-x86': 'win32',
-        'wireshark-windows-x86-64': 'win64',
-    }
-
-    for sparkle_arch in sparkle_arch_to_version_arch.keys():
+    for sparkle_arch in architectures:
         is_oldstable = sparkle_arch == 'wireshark-windows-x86'
         stable_info = appcast_init[Channel.STABLE].copy()
         old_pfx = ''
         if is_oldstable:
             old_pfx = 'old'
-        key_pfx = f'stable_{sparkle_arch_to_version_arch[sparkle_arch]}_'
-        key_pfx = old_pfx + key_pfx
         stable_info.update({
-            'pub_date': versions[key_pfx + 'rfc2822date'],
             'version': versions[old_pfx + 'stable'],
         })
         stable_info.update(signatures[sparkle_arch]['stable'])
-
-        download_arch = sparkle_arch_to_download_arch[sparkle_arch]
+        stable_info.update(versions[sparkle_arch][old_pfx + 'stable'])
 
         if 'macos' in sparkle_arch:
             appcast_tmpl = macos_tmpl
             stable_info['enclosure'] = f'''\
-      url="{versions["download_prefix"]}/osx/Wireshark%20{versions["stable"]}%20{download_arch}%2064.dmg"
+      url="{versions["download_prefix"]}/{stable_info["download_path"]}"
       sparkle:version="{versions["stable"]}" sparkle:shortVersionString="{versions["stable"]}"
       {stable_info["eddsa"]}\
 '''
@@ -202,9 +191,9 @@ def main():
             appcast_tmpl = windows_tmpl
             version = versions[old_pfx + 'stable']
             stable_info['enclosure'] = f'''\
-      url="{versions["download_prefix"]}/{download_arch}/Wireshark-{download_arch}-{version}.exe"
+      url="{versions["download_prefix"]}/{stable_info["download_path"]}"
       sparkle:version="{version}" sparkle:shortVersionString="{version}"
-      length="{versions[key_pfx + "bytes"]}"\
+      length="{stable_info["bytes"]}"\
 '''
 
         if is_oldstable:
@@ -214,23 +203,22 @@ def main():
             development_info.update(appcast_init[Channel.DEVELOPMENT])
         else:
             development_info = appcast_init[Channel.DEVELOPMENT].copy()
-            key_pfx = f'devlopment_{sparkle_arch_to_version_arch[sparkle_arch]}_'
             development_info.update({
-                'pub_date': versions[key_pfx + 'rfc2822date'],
                 'version': versions['development'],
             })
             development_info.update(signatures[sparkle_arch]['development'])
+            development_info.update(versions[sparkle_arch]['development'])
 
             if 'macos' in sparkle_arch:
                 development_info['enclosure'] = f'''\
-      url="{versions["download_prefix"]}/osx/Wireshark%20{versions["development"]}%20Arm%2064.dmg"
+      url="{versions["download_prefix"]}/{devlopment_info["download_path"]}"
       sparkle:version="{versions["development"]}" sparkle:shortVersionString="{versions["development"]}"
       {stable_info["eddsa"]}\
 '''
             else:
                 appcast_tmpl = windows_tmpl
                 stable_info['enclosure'] = f'''\
-        url="{versions["download_prefix"]}/{download_arch}/Wireshark-{download_arch}-{versions["stable"]}.exe"
+        url="{versions["download_prefix"]}/{devlopment_info["download_path"]}"
         sparkle:version="{versions["development"]}" sparkle:shortVersionString="{versions["development"]}"\
     '''
 
