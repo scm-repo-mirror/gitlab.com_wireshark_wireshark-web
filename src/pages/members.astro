@@ -6,11 +6,12 @@ import { sponsorLinks } from "../utils/links";
 <style lang="scss">
     @use "../styles/colors.module.scss";
     @use "../styles/breakpoints" as b;
+    @use "../styles/spacings" as s;
 
     .member-top-container {
         text-align: center;
         padding: 4rem 0;
-        padding-top: 2rem;
+        padding-top: s.$spacing2rem;
         background: linear-gradient(
             110deg,
             #018bee,
@@ -22,17 +23,17 @@ import { sponsorLinks } from "../utils/links";
         div {
             max-width: 900px;
             margin: 0 auto;
-            margin-top: 2rem;
+            margin-top: s.$spacing2rem;
 
             @media screen and (max-width: b.$tablet) {
-                margin-left: 2rem;
-                margin-right: 2rem;
+                margin-left: s.$spacing2rem;
+                margin-right: s.$spacing2rem;
             }
         }
     }
     .member-top-container h2 {
         font-weight: 500;
-        margin-bottom: 2rem;
+        margin-bottom: s.$spacing2rem;
     }
     button {
         min-width: 242px;
@@ -43,17 +44,17 @@ import { sponsorLinks } from "../utils/links";
         border-radius: 10px;
         max-width: 900px;
         margin: 0 auto;
-        margin-top: 2rem;
+        margin-top: s.$spacing2rem;
 
         @media screen and (max-width: b.$tablet) {
-            margin-left: 2rem;
-            margin-right: 2rem;
+            margin-left: s.$spacing2rem;
+            margin-right: s.$spacing2rem;
         }
 
         h2 {
             color: colors.$color-off-white2;
             margin: 0;
-            margin-bottom: 1.5rem;
+            margin-bottom: s.$spacing2rem;
         }
 
         img {
@@ -66,19 +67,18 @@ import { sponsorLinks } from "../utils/links";
 
         .member-list {
             width: 100%;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            justify-content: space-between;
-        }
-        .member-list > * {
-            flex: 0 0 21%;
-            margin: 1rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: auto;
+            grid-gap: s.$spacing4rem;
+            align-items: center;
+
+            @media screen and (max-width: b.$tablet) {
+                grid-template-columns: repeat(2, 1fr);
+            }
 
             @media screen and (max-width: b.$mobile) {
-                flex: 0 0 100%;
-                padding: 1rem;
-                margin: 0;
+                grid-template-columns: repeat(1, 1fr);
             }
         }
     }

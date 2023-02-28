@@ -1,5 +1,6 @@
 import DownloadAccordion from "./DownloadAccordion";
 import DonationSection from "../Home/DonationSection";
+import SponsorBanners from "../SponsorBanners/SponsorBanners";
 import styles from "./Download.module.scss";
 import TextBar from "../TextBar/TextBar";
 import versions from "./Versions.json";
@@ -20,6 +21,7 @@ const Download: preact.FunctionComponent = () => {
           )}
         </p>
         <DownloadAccordion />
+        <SponsorBanners />
       </div>
       <DonationSection />
       <div>
@@ -43,8 +45,9 @@ const Download: preact.FunctionComponent = () => {
           <a href="/docs/relnotes/">the release notes</a>.
         </p>
         <p>
-          Each Windows package comes with the latest stable release of Npcap, which is required for live packet capture.
-          If needed you can download separately from the <a href="https://npcap.com/">Npcap</a> web site.
+          Each Windows package comes with the latest stable release of Npcap,
+          which is required for live packet capture. If needed you can download
+          separately from the <a href="https://npcap.com/">Npcap</a> web site.
         </p>
         {/* <p>
           You can also capture packets using{" "}

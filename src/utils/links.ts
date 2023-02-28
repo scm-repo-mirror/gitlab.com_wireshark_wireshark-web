@@ -142,5 +142,10 @@ export const sponsorLinks = [
         url: "https://www.fmad.io/",
         name: "fmadio",
         imgPath: "/assets/img/sponsors/fmadio.png"
+    },
+    {
+        url: "https://www.comworth.com.sg",
+        name: "Comworth",
+        imgPath: "/assets/img/sponsors/comworth.png"
     }
 ]

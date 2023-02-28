@@ -3,10 +3,14 @@
 @use "../../styles/colors.module.scss";
 
 .downloadAccordion {
-    margin: 0 auto;
     max-width: 900px;
+    min-width: 600px;
     padding-bottom: s.$spacing2rem;
     padding-top: s.$spacing2rem;
+
+    @media screen and (max-width: b.$desktop) {
+        margin: 0 auto;
+    }
 
     @media screen and (max-width: b.$tablet) {
         max-width: 500px;

@@ -121,6 +121,14 @@
     }
 }
 
+.downloadWrapper {
+    @media screen and (min-width: b.$desktop) {
+        display: flex;
+        margin: 0 auto;
+        width: 1200px;
+    }
+}
+
 #sponsors {
     background: rgb(0,113,212);
     background: linear-gradient(90deg, rgba(0,113,212,1) 0%, rgba(0,47,108,1) 100%);
@@ -203,10 +211,6 @@
         p {
             font-size: 1rem;
             margin-bottom: 1rem;
-
-            @media screen and (max-width: b.$smaller) {
-                font-size: .7rem;
-            }
         }
 
         h2 {
