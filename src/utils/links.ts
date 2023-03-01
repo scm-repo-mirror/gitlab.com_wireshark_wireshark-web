@@ -122,12 +122,18 @@ const links = {
 
 export default links
 
+export interface SponsorLink {
+    url: string;
+    name: string;
+    imgPath: string;
+}
+
 export const sponsorLinks = [
-    {
-        url: "https://sysdig.com",
-        name: "Sysdig",
-        imgPath: "/assets/img/sponsors/sysdig-white.png"
-    },
+    // {
+    //     url: "https://sysdig.com",
+    //     name: "Sysdig",
+    //     imgPath: "/assets/img/sponsors/sysdig-white.png"
+    // },
     {
         url: "https://scos.nl/",
         name: "SCOS",
@@ -147,5 +153,20 @@ export const sponsorLinks = [
         url: "https://www.comworth.com.sg",
         name: "Comworth",
         imgPath: "/assets/img/sponsors/comworth.png"
+    },
+    {
+        url: "https://ntop.org",
+        name: "ntop",
+        imgPath: "/assets/img/sponsors/ntop.png"
+    },
+    {
+        url: "https://www.hostingsolutions.it/en/",
+        name: "Hosting Solutions",
+        imgPath: "/assets/img/sponsors/hosting-solutions.png"
+    },
+    {
+        url: "https://digitalocean.com",
+        name: "DigitalOcean",
+        imgPath: "/assets/img/sponsors/digital-ocean.png"
     }
 ]

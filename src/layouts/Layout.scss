@@ -2,114 +2,129 @@
 @use "../styles/breakpoints" as b;
 @use "../styles/latofonts.scss"; // https://www.latofonts.com/
 
-html, body {
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  box-sizing: border-box;
+}
+
+html,
+body {
   padding: 0;
   margin: 0;
-  font-family: LatoWeb, Roboto, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto,
-  Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue,
-  sans-serif;
+  font-family: LatoWeb, Roboto, -apple-system, BlinkMacSystemFont, Segoe UI,
+    Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue,
+    sans-serif;
   line-height: 1.5;
 }
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
-h1, h2, h3, h4, h5, h6 {
-    font-family: LatoWebBold;
-    line-height: 1.2;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: LatoWebBold;
+  line-height: 1.2;
 }
 
 h1 {
-    font-size: 2em;
-    margin: 0;
+  font-size: 2em;
+  margin: 0;
 
-    @media screen and (max-width: b.$mobile) {
-        font-size: 2rem;
-    }
+  @media screen and (max-width: b.$mobile) {
+    font-size: 2rem;
+  }
 }
 
 // Tables
 
 th {
-    text-align: left;
+  text-align: left;
 }
 
 tr {
-    line-height: 1.8rem;
+  line-height: 1.8rem;
 }
 
 a {
-    text-decoration: none;
+  text-decoration: none;
 }
 
 // Lists
 
 ul {
-    list-style-type: none;
+  list-style-type: none;
 }
 
 li {
-    line-height: 1.8rem;
+  line-height: 1.8rem;
 }
 
 // Links
 
 a:hover {
-    color: colors.$color-primary;
-    cursor: pointer;
+  color: colors.$color-primary;
+  cursor: pointer;
 }
 a:active {
-    color: rgb(62, 114, 255);
+  color: rgb(62, 114, 255);
 }
 
 .aDark {
-    color: colors.$color-white;
+  color: colors.$color-white;
 }
 
 .aDark:hover {
-    color: colors.$color-off-white;
+  color: colors.$color-off-white;
 }
 
 .aDark:visited {
-    color: colors.$color-secondary;
+  color: colors.$color-secondary;
 }
 
 // Other
 
 button {
-    border-radius: 10px;
+  border-radius: 10px;
 }
 
 button:hover {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 .site-container {
-    max-width: 1400px;
-    margin: 0 auto;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 .primary-button {
-    border: none;
-    background: colors.$color-primary;
-    color: white;
-    padding: 1.5rem;
-    font-size: 1.4rem;
-    max-width: 200px;
-    padding-left: 1rem;
-    padding-right: 1rem;
+  border: none;
+  background: colors.$color-primary;
+  color: white;
+  padding: 1.5rem;
+  font-size: 1.4rem;
+  max-width: 200px;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 .primary-button:hover {
-    background-color: rgb(10, 70, 228);
-    transition: background-color 0.25s ease 0s;
+  background-color: rgb(10, 70, 228);
+  transition: background-color 0.25s ease 0s;
 }
 
 // <span class="separator">·</span>
 .separator {
-    color: colors.$color-gray;
-    padding-left: .25rem;
-    padding-right: .25rem;
+  color: colors.$color-gray;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
 }
 
 /******************
@@ -117,13 +132,13 @@ button:hover {
 ******************/
 
 .main-container {
-    max-width: 900px;
-    margin: 0 auto;
-    margin-top: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  margin-top: 2rem;
 
-    @media screen and (max-width: b.$tablet) {
-        padding: 2rem;
-    }
+  @media screen and (max-width: b.$tablet) {
+    padding: 2rem;
+  }
 }
 
 /*****************************
@@ -131,13 +146,13 @@ button:hover {
 *****************************/
 
 .left-side {
-    display: inline-grid;
-    width: 50%;
-    padding: 1rem;
+  display: inline-grid;
+  width: 50%;
+  padding: 1rem;
 
-    @media screen and (max-width: b.$tablet) {
-        width: 100%;
-    }
+  @media screen and (max-width: b.$tablet) {
+    width: 100%;
+  }
 }
 
 // Asciidoctor
@@ -145,9 +160,9 @@ button:hover {
 // Admon blocks
 
 .admonitionblock td.icon {
-    padding-right: 1em;
-    vertical-align: top;
-    font-family: LatoWebBold;
+  padding-right: 1em;
+  vertical-align: top;
+  font-family: LatoWebBold;
 }
 
 /******************
@@ -155,14 +170,14 @@ button:hover {
 ******************/
 
 #faq ul {
-    list-style-type: disc;
+  list-style-type: disc;
 }
 
 #faq h1 {
-    font-size: 2.5rem;
+  font-size: 2.5rem;
 }
 
 #faq p {
-    margin-top: 0;
-    margin-bottom: 0.5rem;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
 }
