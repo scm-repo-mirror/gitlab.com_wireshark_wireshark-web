@@ -1,6 +1,6 @@
 ---
-import AppWrapper from "../components/AppWrapper/AppWrapper"
-import './Layout.scss'
+import AppWrapper from "../components/AppWrapper/AppWrapper";
+import "./Layout.scss";
 
 export interface LayoutProps {
     title: string;
@@ -17,12 +17,43 @@ const { title, rss_title = "", rss_url = "" } = Astro.props as LayoutProps;
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
+
+        <meta property="og:title" content={title} />
+        <meta
+            property="og:description"
+            content="Wireshark: The world's most popular network protocol analyzer"
+        />
+        <meta property="og:type" content="website" />
+        <meta
+            property="og:site_name"
+            content="Wireshark"
+        />
+        <meta property="og:url" content={Astro.url.href} />
+        <meta
+            property="og:image"
+            content="https://www.wireshark.org/assets/img/wireshark-logo-big.png"
+        />
+        <meta
+            name="twitter:image:alt"
+            content="Image for the website for Wireshark, the world's premiere network analyzer"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+
         <link rel="preload" href="/assets/fonts/Lato-Regular.woff2" />
         <link rel="preload" href="/assets/fonts/Lato-Bold.woff2" />
         <link rel="preload" href="/assets/fonts/Lato-Heavy.woff2" />
         <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico" />
         <title>{title}</title>
-        {rss_title && rss_url && <link rel="alternate" type="application/rss+xml" href={rss_url} title={rss_title}/>}
+        {
+            rss_title && rss_url && (
+                <link
+                    rel="alternate"
+                    type="application/rss+xml"
+                    href={rss_url}
+                    title={rss_title}
+                />
+            )
+        }
     </head>
     <body>
         <AppWrapper client:load>
