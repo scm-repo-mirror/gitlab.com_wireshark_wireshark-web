@@ -22,20 +22,20 @@ def exit_err(msg=None):
     sys.exit(1)
 
 def main():
-    manpage_path = os.path.join(os.path.dirname(__file__), '..', 'site', 'docs', 'man-pages')
-    this_path = os.path.join('_bin', os.path.basename(__file__))
-    os.chdir(manpage_path)
+    top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
+    manpage_path = os.path.join(top_dir, 'public', 'docs', 'man-pages')
 
-    manpage_files = glob.glob('*.html')
+    manpage_files = glob.glob(os.path.join(manpage_path, '*.html'))
     manpage_files.sort()
 
     # Write out our Astro list
 
     manpages = []
-    for fname in manpage_files:
-        print(('Found ' + fname))
-        with open(fname, 'r') as mpf:
-            name = os.path.splitext(os.path.basename(fname))[0]
+    for manpage_file in manpage_files:
+        manpage_base = os.path.basename(manpage_file)
+        print(('Found ' + manpage_base))
+        with open(os.path.join(manpage_path, manpage_file), 'r') as mpf:
+            name = os.path.splitext(manpage_base)[0]
             mp_re = re.compile(f'<p>{name} - (.*)</p>')
             for line in mpf:
                 line = line.strip()
@@ -44,11 +44,10 @@ def main():
                     description = m.group(1)
                     if not description.endswith('.'):
                         description += '.'
-                    manpages.append({'name': name, 'file_name': fname, 'description': description})
+                    manpages.append({'name': name, 'file_name': manpage_base, 'description': description})
                     break
 
-    astro_manpages_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'components', 'ManPages')
-    with open(os.path.join(astro_manpages_path, 'ManPages.json'), 'w') as astro_manpage_list_f:
+    with open(os.path.join(top_dir, 'src', 'components', 'ManPages', 'ManPages.json'), 'w') as astro_manpage_list_f:
         json.dump(manpages, astro_manpage_list_f, indent=2)
 
 if __name__ == '__main__':
