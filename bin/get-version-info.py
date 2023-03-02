@@ -22,8 +22,8 @@ from email.utils import parsedate_tz, mktime_tz
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'generator':   os.path.basename(__file__),
-    'stable':           '4.0.3',
-    'oldstable':        '3.6.11',
+    'stable':           '4.0.4',
+    'oldstable':        '3.6.12',
     'development':      None,
     #'development':      '4.0.0rc2',
     # 'stable_log':       '0.0.0',
@@ -31,7 +31,7 @@ version_info = {
     # 'development_log':  '0.0.0',
     # The default prefix for each of the downloads below. fill_dl.js
     # will replace this with the nearest mirror.
-    'download_prefix':  'https://1.na.dl.wireshark.org',
+    'download_prefix':  'https://2.na.dl.wireshark.org',
     'wireshark-macos-arm64': {
         'stable': { 'pub_date': 'unknown' },
         'oldstable': { 'pub_date': 'unknown' },
