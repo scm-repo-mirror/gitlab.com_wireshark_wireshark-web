@@ -7,6 +7,7 @@
 
 # Imports
 
+import argparse
 import collections
 import glob
 import re
@@ -189,10 +190,6 @@ class Protocol:
         except KeyError:
             self.fields[fkey] = Field(descr, name, dtype, version)
 
-    def path(self, ext = 'html'):
-        this_path = os.path.dirname(__file__)
-        return os.path.join(this_path, '..', 'site', 'docs', 'dfref', '_src', self.name[0].lower(), self.name.lower() + '.' + ext)
-
     def html_path(self):
         dp_dir = os.path.join(dfref_path, self.name[0].lower())
         if not os.path.isdir(dp_dir):
@@ -242,8 +239,13 @@ class PctTemplate(Template):
 #
 
 def main():
+    top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
     # this_file = os.path.basename(__file__)
     locale.setlocale(locale.LC_NUMERIC, 'en_US.UTF-8')
+
+    parser = argparse.ArgumentParser(description='Display filter reference generator.')
+    parser.add_argument('--html-only', action='store_true', help='Only update the reference HTML pages.')
+    args = parser.parse_args()
 
     tmpl_data['num_protocols'] = 0
     tmpl_data['num_fields'] = 0
@@ -253,16 +255,18 @@ def main():
     tr_tmpl = Template('    <tr><td>${name}</td><td>${description}</td><td>${data_type}</td><td>${versions}</td></tr>\n')
 
     # Parse through each display filter list
-    df_files = glob.glob(os.path.join(this_path, '..', 'data', 'dfilter-db', 'dfilter-list-*.txt'))
+    df_files = glob.glob(os.path.join(top_dir, 'data', 'dfilter-db', 'dfilter-list-*.txt'))
     sort_nicely(df_files)
 
-    astro_proto_tmpl_path = os.path.normpath(os.path.join(this_path, '..', 'templates', 'dfref-protocol-page.html'))
-    try:
-        with open(astro_proto_tmpl_path, mode='r') as astro_proto_tmpl_f:
-            astro_proto_tmpl = astro_proto_tmpl_f.read()
-    except:
-        sys.stderr.write(f'Unable to open {astro_proto_tmpl_path}. Did you build the site?\n')
-        sys.exit(1)
+    astro_proto_tmpl = None
+    if args.html_only:
+        astro_proto_tmpl_path = os.path.normpath(os.path.join(top_dir, 'templates', 'dfref-protocol-page.html'))
+        try:
+            with open(astro_proto_tmpl_path, mode='r') as astro_proto_tmpl_f:
+                astro_proto_tmpl = astro_proto_tmpl_f.read()
+        except:
+            sys.stderr.write(f'Unable to open {astro_proto_tmpl_path}. Did you build the site?\n')
+            sys.exit(1)
 
 
     if not os.path.isdir(dfref_path):
@@ -345,17 +349,18 @@ def main():
         for field_key in field_keys:
             proto_values['fields'] += tr_tmpl.substitute(protocols[proto_key].get_values(field_key))
 
-        with open(protocols[proto_key].html_path(), mode='w', encoding='utf-8') as proto_f:
-            proto_f.write(PctTemplate(astro_proto_tmpl).substitute(proto_values))
+        if args.html_only:
+            with open(protocols[proto_key].html_path(), mode='w', encoding='utf-8') as proto_f:
+                proto_f.write(PctTemplate(astro_proto_tmpl).substitute(proto_values))
 
+    if not args.html_only:
+        astro_proto_list_path = os.path.join(top_dir, 'src', 'components', 'DisplayFilterReference', 'ProtocolList.json')
+        with open(astro_proto_list_path, mode='w') as astro_proto_list_f:
+            json.dump(astro_proto_list, astro_proto_list_f, indent=2)
 
-    astro_proto_list_path = os.path.join(this_path, '..', 'src', 'components', 'DisplayFilterReference', 'ProtocolList.json')
-    with open(astro_proto_list_path, mode='w') as astro_proto_list_f:
-        json.dump(astro_proto_list, astro_proto_list_f, indent=2)
-
-    astro_metadata_path = os.path.join(this_path, '..', 'src', 'components', 'DisplayFilterReference', 'Metadata.json')
-    with open(astro_metadata_path, mode='w') as astro_metadata_f:
-        json.dump(tmpl_data, astro_metadata_f, indent=2)
+        astro_metadata_path = os.path.join(top_dir, 'src', 'components', 'DisplayFilterReference', 'Metadata.json')
+        with open(astro_metadata_path, mode='w') as astro_metadata_f:
+            json.dump(tmpl_data, astro_metadata_f, indent=2)
 
     return 0
 

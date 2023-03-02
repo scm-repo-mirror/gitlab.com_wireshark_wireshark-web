@@ -58,7 +58,7 @@ Build dfref:
     - if: '$CI_PIPELINE_SOURCE == "push"'
       when: manual
   script:
-    - bin/create-filter-directory.py
+    - bin/create-filter-directory.py --html-only
     - chmod -R u=rwX,go=rX dist-dfref
     - echo "BUILD_JOB_ID=$CI_JOB_ID" >> build-job.env
     - cat build-job.env
