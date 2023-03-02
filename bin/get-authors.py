@@ -74,7 +74,7 @@ with open(authors_path, 'w') as authors_f:
     authors_f.write('''\
 ---
 // Author list
-// DO NOT EDIT
+// Do not edit
 // Automatically generated using %(generator)s
 ---
 
@@ -95,34 +95,3 @@ with open(authors_path, 'w') as authors_f:
         authors_f.write(fmt_str % (name, addr))
 
     authors_f.write('</table>\n')
-
-authors_path = os.path.join(os.path.dirname(__file__), '..', 'site', '_templates')
-with open(os.path.join(authors_path, 'authors.html'), 'w') as authors_f:
-    authors_f.write('''\
-{#
-    Author list
-    = DO NOT EDIT =
-    Automatically generated using %(generator)s
-#}
-{%% block authors %%}
-
-<tr><th colspan="2">Original Author</th></tr>
-''' % { 'generator' : os.path.basename(__file__) } )
-
-    name, addr = authors[0]
-    authors_f.write(fmt_str % (name, addr))
-
-    authors_f.write(''' \
-<tr><th colspan="2">Contributors</th></tr>
-''')
-
-
-    for name, addr in authors[1:]:
-        name = html.escape(name)
-        addr = html.escape(addr)
-        authors_f.write(fmt_str % (name, addr))
-
-    authors_f.write('''
-
-{% endblock %} {# authors #}
-''')
