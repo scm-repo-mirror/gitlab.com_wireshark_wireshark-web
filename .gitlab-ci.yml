@@ -20,6 +20,7 @@ Build site:
     # https://www.mhonarc.org/MHonArc/doc/rcvars.html
     - sed -i -e 's/${/$${/' templates/*.mrc.html
     - chmod -R u=rwX,go=rX dist templates update
+    - du -sm dist templates update
     - echo "BUILD_JOB_ID=$CI_JOB_ID" >> build-job.env
     - cat build-job.env
   artifacts:
@@ -59,6 +60,7 @@ Build dfref:
       when: manual
   script:
     - bin/create-filter-directory.py --html-only
+    - du -sm dist-dfref
     - chmod -R u=rwX,go=rX dist-dfref
     - echo "BUILD_JOB_ID=$CI_JOB_ID" >> build-job.env
     - cat build-job.env
