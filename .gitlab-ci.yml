@@ -112,7 +112,9 @@ Purge CloudFlare Cache:
       --silent
       --show-error
       --fail-with-body
-      --request GET "https://api.cloudflare.com/client/v4/user/tokens/verify"
+      --request POST
       --header "Authorization:Bearer $CLOUDFLARE_PURGE_TOKEN"
       --header "Content-Type:application/json"
+      --data '{"purge_everything":true}'
+      "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/purge_cache"
   needs: []
