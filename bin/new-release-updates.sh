@@ -24,6 +24,7 @@ fi
 "$BINDIR/create-relnote-list.py"
 "$BINDIR/get-authors.py"
 "$BINDIR/gen-js-oui.py"
+"$BINDIR/gen-appcasts.py"
 
 "$BINDIR/create-advisories.py"
 git add "$ASTRO_SITE_DIR/pages/security/wnpa-sec-[0-9][0-9][0-9][0-9]-[0-9][0-9]*.astro" 2> /dev/null
