@@ -25,7 +25,7 @@ while read -r MANPAGE ; do
     [[ $MANPAGE = *dftest.html ]] && continue
     echo "Converting $MANPAGE → $ASTRO_SITE_DIR/$MANPAGE"
     sed \
-        -e 's:href=".*ws.css":href="/css/ws.css":' \
+        -e 's:href=".*ws.css":href="/assets/css/ws.css":' \
         -e '/link rev="made" href="mailto:/d' \
         < "$MANPAGE" > "$ASTRO_SITE_DIR/$MANPAGE"
 done
