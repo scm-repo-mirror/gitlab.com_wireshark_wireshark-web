@@ -1,23 +1,23 @@
-import styles from "./SponsorBanners.module.scss"
+import styles from "./SponsorBanners.module.scss";
 
 const SponsorBanners: preact.FunctionComponent = () => {
   return (
     <div className={styles.sponsorCardWrapper}>
-      <div class="">
-        <a target="_blank" href="https://www.comworth.com.sg/swiftwing/?from=wireshark">
-          <img
-            class="banner-img-downloads"
-            src="/assets/img/sponsors/banners/comworth.png"
-            alt="Comworth"
-          />
-        </a>
-      </div>
       <div class="">
         <a target="_blank" href="https://www.endace.com/endaceprobe?utm_source=wireshark&utm_medium=banner&utm_campaign=dl-page">
           <img
             class="banner-img-downloads"
             src="/assets/img/sponsors/banners/endace.png"
             alt="Endace"
+          />
+        </a>
+      </div>
+      <div class="">
+        <a target="_blank" href="https://www.comworth.com.sg/swiftwing/?from=wireshark">
+          <img
+            class="banner-img-downloads"
+            src="/assets/img/sponsors/banners/comworth.png"
+            alt="Comworth"
           />
         </a>
       </div>

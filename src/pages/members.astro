@@ -1,6 +1,7 @@
 ---
 import InfoPage from "../layouts/InfoPage.astro";
 import { sponsorLinks } from "../utils/links";
+import { MEMBERSHIP_LEVELS } from "../utils/types";
 ---
 
 <style lang="scss">
@@ -39,7 +40,12 @@ import { sponsorLinks } from "../utils/links";
         min-width: 242px;
     }
     .members-container {
-        background: #7c7c7c;
+        background: linear-gradient(
+            110deg,
+            #018bee,
+            #006ebd 30.07%,
+            #002f66 99.55%
+        );
         padding: 2.5rem;
         border-radius: 10px;
         max-width: 900px;
@@ -82,6 +88,11 @@ import { sponsorLinks } from "../utils/links";
                 grid-template-columns: repeat(1, 1fr);
             }
         }
+
+        // Couldn't use :first-child here because I'm targeting a class
+        .member-list:nth-of-type(1) {
+            margin-bottom: 2rem;
+        }
     }
 </style>
 
@@ -100,19 +111,42 @@ import { sponsorLinks } from "../utils/links";
         </div>
     </div>
     <div class="members-container">
-        <h2>Current Wireshark Foundation Members</h2>
+        <h2>Platinum Members</h2>
         <div class="member-list">
             {
-                sponsorLinks.map((sponsor) => (
-                    <div>
-                        <a href={sponsor.url}>
-                            <img
-                                alt={sponsor.name + " logo"}
-                                src={sponsor.imgPath}
-                            />
-                        </a>
-                    </div>
-                ))
+                sponsorLinks.map((sponsor) => {
+                    if (sponsor.sponsorshipLevel === MEMBERSHIP_LEVELS.PLATINUM) {
+                        return (
+                            <div>
+                                <a href={sponsor.url}>
+                                    <img
+                                        alt={sponsor.name + " logo"}
+                                        src={sponsor.imgPath}
+                                    />
+                                </a>
+                            </div>
+                        )
+                    }
+                })
+            }
+        </div>
+        <h2>Other Members</h2>
+        <div class="member-list">
+            {
+                sponsorLinks.map((sponsor) => {
+                    if (sponsor.sponsorshipLevel !== MEMBERSHIP_LEVELS.PLATINUM) {
+                        return (
+                            <div>
+                                <a href={sponsor.url}>
+                                    <img
+                                        alt={sponsor.name + " logo"}
+                                        src={sponsor.imgPath}
+                                    />
+                                </a>
+                            </div>
+                        )
+                    }
+                })
             }
         </div>
     </div>

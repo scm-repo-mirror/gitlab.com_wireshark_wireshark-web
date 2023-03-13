@@ -126,6 +126,7 @@ export interface SponsorLink {
     url: string;
     name: string;
     imgPath: string;
+    sponsorshipLevel?: string;
 }
 
 export const sponsorLinks = [
@@ -142,7 +143,8 @@ export const sponsorLinks = [
     {
         url: "https://endace.com",
         name: "Endace",
-        imgPath: "/assets/img/sponsors/endace_big.png"
+        imgPath: "/assets/img/sponsors/endace_big.png",
+        sponsorshipLevel: "platinum"
     },
     {
         url: "https://www.fmad.io/",

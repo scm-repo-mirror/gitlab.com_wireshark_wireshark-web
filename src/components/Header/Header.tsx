@@ -1,11 +1,13 @@
 import { Fragment, FunctionComponent } from "preact";
 import styles from "./Header.module.scss";
 import links from "../../utils/links";
+import Switcher from "../Switcher/Switcher";
+import { THEME_OPTIONS } from "../../utils/types";
 
 const Header: FunctionComponent = () => {
   return (
     <Fragment>
-      <div>
+      <div className={styles.topBannerWrapper}>
         {/* Top banner */}
         <a href={links.donate.url}>
           <div className={styles.callToAction}>
@@ -13,6 +15,7 @@ const Header: FunctionComponent = () => {
             making a donation.
           </div>
         </a>
+        <Switcher />
       </div>
       <header className={styles.header}>
         <div className={styles.headerWrapper}>
@@ -29,7 +32,7 @@ const Header: FunctionComponent = () => {
               className={styles.headerHamburger}
               alt="Main menu"
               aria-label="Main menu"
-              src="/assets/icons/hamburger.svg"
+              src={localStorage.getItem("theme") === THEME_OPTIONS.LIGHT ? "/assets/icons/hamburger.svg" : "assets/icons/hamburger-white.svg"}
             />
           </label>
           <input type="checkbox" id={styles.headerMenuToggle} />

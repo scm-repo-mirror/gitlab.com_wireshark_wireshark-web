@@ -12,7 +12,11 @@ export interface LayoutProps {
 const { title, rss_title = "", rss_url = "" } = Astro.props as LayoutProps;
 ---
 
-<!DOCTYPE html>
+<script is:inline>
+    const currentTheme = localStorage.getItem("theme");
+    document.documentElement.className = currentTheme;
+</script>
+
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
@@ -24,10 +28,7 @@ const { title, rss_title = "", rss_url = "" } = Astro.props as LayoutProps;
             content="Wireshark: The world's most popular network protocol analyzer"
         />
         <meta property="og:type" content="website" />
-        <meta
-            property="og:site_name"
-            content="Wireshark"
-        />
+        <meta property="og:site_name" content="Wireshark" />
         <meta property="og:url" content={Astro.url.href} />
         <meta
             property="og:image"

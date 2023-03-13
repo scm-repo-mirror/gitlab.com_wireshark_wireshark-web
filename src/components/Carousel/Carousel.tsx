@@ -1,5 +1,5 @@
 import styles from "./Carousel.module.scss";
-import { SponsorLink } from "../../utils/links";
+import { SponsorLink } from "../../utils/types";
 
 interface CarouselProps {
   data: SponsorLink[];
