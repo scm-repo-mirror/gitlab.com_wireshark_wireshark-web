@@ -7,7 +7,7 @@ const Switcher = () => {
 
   useEffect(() => {
     if (isLightMode) {
-      localStorage.setItem("theme", THEME_OPTIONS.LIGHT)
+      localStorage.setItem("theme", THEME_OPTIONS.LIGHT);
       document.documentElement.className = THEME_OPTIONS.LIGHT
     } else {
       localStorage.setItem("theme", THEME_OPTIONS.DARK)
