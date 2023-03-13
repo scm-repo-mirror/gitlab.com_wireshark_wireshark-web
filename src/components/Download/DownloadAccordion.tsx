@@ -17,7 +17,6 @@ const CODE_ICON_PATH = "/assets/icons/phosphor/code.svg";
 // updates the download accordion URLs.
 
 const DownloadAccordion: preact.FunctionComponent = () => {
-  console.log(localStorage.getItem('theme') === THEME_OPTIONS.DARK)
   const download_prefix = versions.download_prefix;
 
   const accordionContent = {
