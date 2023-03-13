@@ -1,6 +1,6 @@
 @use "../styles/colors.module.scss";
+@use "../styles/fonts.module.scss";
 @use "../styles/breakpoints" as b;
-@use "../styles/latofonts.scss"; // https://www.latofonts.com/
 
 *::after,
 *::before {
@@ -40,9 +40,7 @@ html,
 body {
   padding: 0;
   margin: 0;
-  font-family: LatoWeb, Roboto, -apple-system, BlinkMacSystemFont, Segoe UI,
-    Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue,
-    sans-serif;
+  font-family: fonts.$normal;
   line-height: 1.5;
   background: var(--background);
 }
@@ -57,7 +55,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: LatoWebBold;
+  font-family: fonts.$bold;
   line-height: 1.2;
 }
 
@@ -192,7 +190,7 @@ pre {
 .admonitionblock td.icon {
   padding-right: 1em;
   vertical-align: top;
-  font-family: LatoWebBold;
+  font-family: fonts.$bold;
 }
 
 /******************
