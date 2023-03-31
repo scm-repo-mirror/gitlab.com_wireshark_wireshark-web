@@ -36,7 +36,7 @@ const MainLanding: FunctionComponent = () => {
           </button>
         </div>
         <div className={styles.rightSide}>
-          <img src="/assets/img/wireshark.webp" alt="Wireshark home screen" />
+          <iframe width="100%" height="100%" loading="lazy" src="https://www.youtube-nocookie.com/embed/3HdKhen0Gqw" srcdoc="<style>*{padding:0;margin:0;overflow:hidden}html,body{height:100%}img,span{position:absolute;width:100%;top:0;bottom:0;margin:auto;height:100%}span{height:1.5em;text-align:center;font:48px/1.5 sans-serif;color:white;text-shadow:0 0 0.5em black}</style><a href=https://www.youtube-nocookie.com/embed/3HdKhen0Gqw><img src=/assets/img/wireshark4-overview.webp alt='Wireshark 4.0 Overview Video'><span>▶</span></a>"title="Wireshark 4.0 Overview Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
         </div>
       </div>
     </section>

@@ -1,10 +1,10 @@
-import { useMemo } from "preact/hooks";
 import styles from "./Card.module.scss";
 import Modal from "../Modal/Modal";
 import { ModalData } from "../Modal/types";
 import useRenderVideoEmbed from "../../hooks/useRenderVideoEmbed";
 
 interface CardProps {
+  id?: string;
   title: string;
   subtitle: string;
   imgUrl: string;
@@ -15,6 +15,7 @@ interface CardProps {
 }
 
 const Card: preact.FunctionComponent<CardProps> = ({
+  id,
   title,
   subtitle,
   imgUrl,
@@ -26,7 +27,7 @@ const Card: preact.FunctionComponent<CardProps> = ({
   const { renderVideoEmbed } = useRenderVideoEmbed(videoUrl);
 
   return (
-    <div className={styles.cardWrapper}>
+    <div id={id} className={styles.cardWrapper}>
       <a href={shouldLinkToModal ? `#modal-${title}` : link}>
         <div className={styles.imgSection}>
           {imgUrl ? <img src={imgUrl} /> : renderVideoEmbed}

@@ -209,3 +209,15 @@ pre {
   margin-top: 0;
   margin-bottom: 0.5rem;
 }
+
+/******************
+// HOMEPAGE CSS  //
+******************/
+// Including this id here since it wasn't working in the Card or Homepage scss modules
+// I think this is because I'm passing the css id as a prop to the component
+// so the ID is being applied after the render.
+#Wireshark4 {
+  @media screen and (min-width: b.$tablet) {
+      display: none;
+  }
+}

@@ -1,16 +1,28 @@
-import { FunctionComponent, createContext } from "preact";
+import { FunctionComponent } from "preact";
+import { useEffect, useState } from "preact/hooks";
 import Header from "../Header/Header";
 import Footer from "../Footer/Footer";
-
-export const DonationsEnabledContext = createContext<boolean>(true);
+import { THEME_OPTIONS } from "../../utils/types";
 
 const AppWrapper: FunctionComponent = ({ children }) => {
+  const [isLightMode, setIsLightMode] = useState(localStorage.getItem("theme") === THEME_OPTIONS.LIGHT);
+
+  useEffect(() => {
+    if (isLightMode) {
+      localStorage.setItem("theme", THEME_OPTIONS.LIGHT);
+      document.documentElement.className = THEME_OPTIONS.LIGHT
+    } else {
+      localStorage.setItem("theme", THEME_OPTIONS.DARK)
+      document.documentElement.className = THEME_OPTIONS.DARK
+    }
+  }, [isLightMode])
+
   return (
-    <DonationsEnabledContext.Provider children={children} value={true}>
-      <Header />
+    <>
+      <Header isLightMode={isLightMode} setIsLightMode={setIsLightMode} />
       {children}
       <Footer />
-    </DonationsEnabledContext.Provider>
+    </>
   );
 };
 

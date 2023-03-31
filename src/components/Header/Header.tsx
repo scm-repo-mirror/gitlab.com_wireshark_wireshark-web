@@ -1,10 +1,15 @@
 import { Fragment, FunctionComponent } from "preact";
+import { useContext, useEffect } from 'preact/hooks';
 import styles from "./Header.module.scss";
 import links from "../../utils/links";
 import Switcher from "../Switcher/Switcher";
-import { THEME_OPTIONS } from "../../utils/types";
 
-const Header: FunctionComponent = () => {
+interface HeaderProps {
+  isLightMode: boolean;
+  setIsLightMode: (isLightMode: boolean) => void;
+}
+
+const Header: FunctionComponent<HeaderProps> = ({ isLightMode, setIsLightMode }) => {
   return (
     <Fragment>
       <div className={styles.topBannerWrapper}>
@@ -15,7 +20,7 @@ const Header: FunctionComponent = () => {
             making a donation.
           </div>
         </a>
-        <Switcher />
+        <Switcher isLightMode={isLightMode} setIsLightMode={setIsLightMode} />
       </div>
       <header className={styles.header}>
         <div className={styles.headerWrapper}>
@@ -32,7 +37,7 @@ const Header: FunctionComponent = () => {
               className={styles.headerHamburger}
               alt="Main menu"
               aria-label="Main menu"
-              src={localStorage.getItem("theme") === THEME_OPTIONS.LIGHT ? "/assets/icons/hamburger.svg" : "assets/icons/hamburger-white.svg"}
+              src={isLightMode ? "/assets/icons/hamburger.svg" : "assets/icons/hamburger-white.svg"}
             />
           </label>
           <input type="checkbox" id={styles.headerMenuToggle} />
@@ -48,7 +53,7 @@ const Header: FunctionComponent = () => {
                 <a href="#">
                   {links.getAcquainted.name}
                   <img
-                    src="/assets/icons/angle-arrow-down.svg"
+                    src={isLightMode ? "/assets/icons/angle-arrow-down.svg" : "/assets/icons/angle-down-white.svg"}
                     alt="Angle arrow down"
                   />
                 </a>
@@ -64,7 +69,7 @@ const Header: FunctionComponent = () => {
                 <a href="#">
                   {links.getHelp.name}
                   <img
-                    src="/assets/icons/angle-arrow-down.svg"
+                    src={isLightMode ? "/assets/icons/angle-arrow-down.svg" : "/assets/icons/angle-down-white.svg"}
                     alt="Angle arrow down"
                   />
                 </a>
@@ -80,7 +85,7 @@ const Header: FunctionComponent = () => {
                 <a href="#">
                   {links.develop.name}
                   <img
-                    src="/assets/icons/angle-arrow-down.svg"
+                    src={isLightMode ? "/assets/icons/angle-arrow-down.svg" : "/assets/icons/angle-down-white.svg"}
                     alt="Angle arrow down"
                   />
                 </a>
