@@ -2,9 +2,9 @@
 #
 # Convert-man-pages - Publish man pages in a Wireshark build directory.
 
-set -e
+set -e -u -o pipefail
 
-BASEDIR=$(dirname "$0")
+BASEDIR="$( realpath "$( dirname "$0" )" )"
 ASTRO_SITE_DIR="$BASEDIR/../public/docs/man-pages"
 TOP_LEVEL=$( git rev-parse --show-toplevel )
 
