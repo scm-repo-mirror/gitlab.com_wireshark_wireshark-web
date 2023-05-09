@@ -329,6 +329,9 @@ def main():
     astro_proto_list = []
     section_proto_list = []
     initial = ''
+    # For html-only, break field names before each period and underscore.
+    wbr_table = {k: f'<wbr/>{k}' for k in '._'}
+    wbr_trans = str.maketrans(wbr_table)
     for proto_key in proto_keys:
         if not protocols[proto_key].has_fields():
             continue
@@ -347,7 +350,10 @@ def main():
         field_keys = list(protocols[proto_key].fields.keys())
         field_keys.sort()
         for field_key in field_keys:
-            proto_values['fields'] += tr_tmpl.substitute(protocols[proto_key].get_values(field_key))
+            field_values = protocols[proto_key].get_values(field_key)
+            if args.html_only:
+                field_values['name'] = field_values['name'].translate(wbr_trans)
+            proto_values['fields'] += tr_tmpl.substitute(field_values)
 
         if args.html_only:
             with open(protocols[proto_key].html_path(), mode='w', encoding='utf-8') as proto_f:
