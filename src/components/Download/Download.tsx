@@ -76,16 +76,6 @@ const Download: preact.FunctionComponent = () => {
         <div id="dl_mirrors">
           <ul>
             <li>
-              <a href="https://1.as.dl.wireshark.org">
-                Wireshark Foundation (https, us)
-              </a>
-            </li>
-            <li>
-              <a href="https://1.eu.dl.wireshark.org">
-                Wireshark Foundation (https, us)
-              </a>
-            </li>
-            <li>
               <a href="https://1.na.dl.wireshark.org">
                 Wireshark Foundation (https, us)
               </a>
@@ -93,6 +83,16 @@ const Download: preact.FunctionComponent = () => {
             <li>
               <a href="https://2.na.dl.wireshark.org">
                 Wireshark Foundation (https, us)
+              </a>
+            </li>
+            <li>
+              <a href="https://1.eu.dl.wireshark.org">
+                Wireshark Foundation (https, nl)
+              </a>
+            </li>
+            <li>
+              <a href="https://1.as.dl.wireshark.org">
+                Wireshark Foundation (https, singapore)
               </a>
             </li>
             <li>
