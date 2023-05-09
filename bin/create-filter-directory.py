@@ -330,7 +330,7 @@ def main():
     section_proto_list = []
     initial = ''
     # For html-only, break field names before each period and underscore.
-    wbr_table = {k: f'<wbr/>{k}' for k in '._'}
+    wbr_table = {k: f'<wbr>{k}' for k in '._'}
     wbr_trans = str.maketrans(wbr_table)
     for proto_key in proto_keys:
         if not protocols[proto_key].has_fields():
