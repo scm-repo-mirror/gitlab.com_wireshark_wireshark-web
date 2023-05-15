@@ -51,11 +51,10 @@ Build dfref:
   stage: build-dfref
   image: python:3-alpine
   rules:
-    #- if: '$CI_PIPELINE_SOURCE == "push"'
-    #  changes:
-    #  - "site/docs/dfref/**"
-    #  - "site/_templates/dfref_page.html"
-    #  when: always
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+      changes:
+      - "site/docs/dfref/**"
+      - "site/_templates/dfref_page.html"
     - if: '$CI_PIPELINE_SOURCE == "push"'
       when: manual
   script:
