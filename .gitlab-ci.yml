@@ -57,6 +57,7 @@ Build dfref:
       - "site/_templates/dfref_page.html"
     - if: '$CI_PIPELINE_SOURCE == "push"'
       when: manual
+      allow_failure: true
   script:
     - bin/create-filter-directory.py --html-only
     - du -sm dist-dfref
