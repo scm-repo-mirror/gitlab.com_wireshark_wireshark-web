@@ -71,6 +71,7 @@ ${enclosure}
 architectures = (
     'wireshark-macos-arm64',
     'wireshark-macos-x86-64',
+    'wireshark-windows-arm64',
     'wireshark-windows-x86',
     'wireshark-windows-x86-64',
 )

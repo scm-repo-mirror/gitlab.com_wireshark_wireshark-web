@@ -43,6 +43,11 @@ version_info = {
         'oldstable': { 'pub_date': 'unknown' },
         'development': { 'pub_date': 'unknown' }
     },
+    'wireshark-windows-arm64': {
+        'stable': { 'pub_date': None },
+        'oldstable': { 'pub_date': 'unknown' },
+        'development': { 'pub_date': None }
+    },
     'wireshark-windows-x86': {
         'stable': { 'pub_date': None },
         'oldstable': { 'pub_date': 'unknown' },
