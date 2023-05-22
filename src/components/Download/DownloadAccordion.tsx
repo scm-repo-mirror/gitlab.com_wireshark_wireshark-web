@@ -22,7 +22,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
   const accordionContent = {
     stableRelease: [
       {
-        title: "Windows Installer (64-bit)",
+        title: "Windows Intel Installer",
         link:
           download_prefix +
           "/win64/Wireshark-win64-" +
@@ -31,7 +31,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: WINDOWS_LOGO_PATH,
       },
       {
-        title: "Windows PortableApps® (64-bit)",
+        title: "Windows Intel PortableApps®",
         link:
           download_prefix +
           "/win64/WiresharkPortable64_" +
@@ -40,7 +40,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: WINDOWS_LOGO_PATH,
       },
       {
-        title: "macOS Arm 64-bit.dmg",
+        title: "macOS Arm Disk Image",
         link:
           download_prefix +
           "/osx/Wireshark%20" +
@@ -49,7 +49,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: APPLE_LOGO_PATH,
       },
       {
-        title: "macOS Intel 64-bit.dmg",
+        title: "macOS Intel Disk Image",
         link:
           download_prefix +
           "/osx/Wireshark%20" +
@@ -65,7 +65,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
     ],
     oldStableRelease: [
       {
-        title: "Windows Installer (64-bit)",
+        title: "Windows 64-bit Installer",
         link:
           download_prefix +
           "/win64/Wireshark-win64-" +
@@ -74,7 +74,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: WINDOWS_LOGO_PATH,
       },
       {
-        title: "Windows PortableApps® (64-bit)",
+        title: "Windows 64-bit PortableApps®",
         link:
           download_prefix +
           "/win64/WiresharkPortable64_" +
@@ -83,7 +83,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: WINDOWS_LOGO_PATH,
       },
       {
-        title: "Windows Installer (32-bit)",
+        title: "Windows 32-bit Installer",
         link:
           download_prefix +
           "/win32/Wireshark-win32-" +
@@ -92,7 +92,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: WINDOWS_LOGO_PATH,
       },
       {
-        title: "Windows PortableApps® (32-bit)",
+        title: "Windows 32-bit PortableApps®",
         link:
           versions.download_prefix +
           "/win32/WiresharkPortable32_" +
@@ -101,7 +101,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: WINDOWS_LOGO_PATH,
       },
       {
-        title: "macOS Arm 64-bit.dmg",
+        title: "macOS Arm Disk Image",
         link:
           download_prefix +
           "/osx/Wireshark%20" +
@@ -110,7 +110,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: APPLE_LOGO_PATH,
       },
       {
-        title: "macOS Intel 64-bit.dmg",
+        title: "macOS Intel Disk Image",
         link:
           download_prefix +
           "/osx/Wireshark%20" +
@@ -127,7 +127,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
     ],
     developmentRelease: [
       {
-        title: "Windows Installer (64-bit)",
+        title: "Windows Intel Installer",
         link:
           download_prefix +
           "/win64/Wireshark-win64-" +
@@ -136,7 +136,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: WINDOWS_LOGO_PATH,
       },
       {
-        title: "Windows PortableApps® (64-bit)",
+        title: "Windows Intel PortableApps®",
         link:
           download_prefix +
           "/win64/WiresharkPortable64_" +
@@ -145,7 +145,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: WINDOWS_LOGO_PATH,
       },
       {
-        title: "macOS Arm 64-bit.dmg",
+        title: "macOS Arm Disk Image",
         link:
           download_prefix +
           "/osx/Wireshark%20" +
@@ -154,7 +154,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: APPLE_LOGO_PATH,
       },
       {
-        title: "macOS Intel 64-bit.dmg",
+        title: "macOS Intel Disk Image",
         link:
           download_prefix +
           "/osx/Wireshark%20" +
