@@ -87,6 +87,7 @@ def main():
 
     articles = []
 
+    print("Recent news:")
     for article_num, yart in enumerate(yarticles):
         res = art_re.search(yart)
         if res:
@@ -114,7 +115,7 @@ def main():
 
             # We need the first few article bodies for the "What's New" section in the main news page.
             if article_num < 10:
-                print(year, month, day, article['headline'])
+                print(f"  {year}-{month:02d}-{day:02d} {article['headline']}")
                 article['body_escaped'] = "'" + article['body'].replace("'", r"\'") + "'"
             else:
                 article['body_escaped'] = "none"

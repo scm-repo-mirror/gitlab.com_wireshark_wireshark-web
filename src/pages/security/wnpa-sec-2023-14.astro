@@ -1,0 +1,99 @@
+---
+// Do not edit. Generated from wnpa-sec-2023-14.yml and security-advisory-template.astro by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `4.0.0 to 4.0.5, 3.6.0 to 3.6.13`;
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+const references = ``;
+const issue_ids = ['19068'];
+const cve_ids = [];
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2023-14 GDSDB dissector infinite loop">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2023-14 &#183; GDSDB dissector infinite loop</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> GDSDB dissector infinite loop</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2023-14</p>
+    
+    <p><strong>Date:</strong> May 24, 2023</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
+    
+    <p><strong>Fixed versions:</strong> 4.0.6, 3.6.14</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The GDSDB dissector could go into an infinite loop.
+<!--
+  Fixed in master: XXXXX
+  Fixed in release-4.0: XXXXX
+  Fixed in release-3.6: XXXXX
+-->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark
+<!--
+crash
+-->
+consume excessive CPU resources
+by injecting a malformed packet onto the wire or
+by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 4.0.6, 3.6.14 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>
