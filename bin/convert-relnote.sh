@@ -44,10 +44,39 @@ echo "Copying $RELNOTE to $UPDATEDIR/$VER_FILE"
 # https://github.com/sparkle-project/Sparkle/issues/430
 # https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=16091
 # https://github.com/vslavik/winsparkle/issues/177
-sed -e 's:content="IE=.*">:content="IE=EmulateIE9">:' \
-    < $RELNOTE \
-    | gsed '/<\/head>/i <!--[if IE]><base target="_blank"><![endif]-->' \
-    > "$UPDATEDIR/$VER_FILE" || exit 1
+
+# sed -e 's:content="IE=.*">:content="IE=EmulateIE9">:' \
+#     < $RELNOTE \
+#     | gsed '/<\/head>/i <!--[if IE]><base target="_blank"><![endif]-->' \
+#     > "$UPDATEDIR/$VER_FILE" || exit 1
+
+WHATS_NEW=$(xmllint \
+        --html \
+        --format \
+        --xpath '/html/body[@class="article"]/div[@id="content"]/div[@class="sect1"]/h2[@id="_whats_new"]/..' \
+        "$RELNOTE" \
+        | sed -e 's/ *target="_top"//g' \
+)
+
+cat > "$UPDATEDIR/$VER_FILE" <<FIN
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.18">
+<title>Wireshark $VERSION Release Notes</title>
+<link rel="stylesheet" href="./ws.css">
+<!--[if IE]><base target="_blank"><![endif]-->
+</head>
+<body class="article">
+
+$WHATS_NEW
+
+</body>
+</html>
+FIN
 
 ( cd "$UPDATEDIR" && git add "$VER_FILE" )
 
