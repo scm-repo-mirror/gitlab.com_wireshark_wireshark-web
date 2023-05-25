@@ -71,11 +71,11 @@ When the <strong>-P</strong> option is specified, the output file is written in 
 <p>Without any options set it will use the libpcap, Npcap, or WinPcap library to
 capture traffic from the first available network interface and writes
 the received raw packet data, along with the packets' time stamps into a
-pcap file.</p>
+capture file.</p>
 </div>
 <div class="paragraph">
 <p>If the <strong>-w</strong> option is not specified, <strong>Dumpcap</strong> writes to a newly
-created pcap file with a randomly chosen name.
+created capture file with a randomly chosen name.
 If the <strong>-w</strong> option is specified, <strong>Dumpcap</strong> writes to the file
 specified by that option.</p>
 </div>
@@ -130,9 +130,10 @@ have been written. Acts the same as <strong>-c</strong> &lt;capture packet count
 fills up, <strong>Dumpcap</strong> will switch writing to the next file and so on.</p>
 </div>
 <div class="paragraph">
-<p>The created filenames are based on the filename given with the <strong>-w</strong> option,
-the number of the file and on the creation date and time,
-e.g. outfile_00001_20230714120117.pcap, outfile_00002_20230714120523.pcap, &#8230;&#8203;</p>
+<p>The created filenames are based on the filename given with the <strong>-w</strong>
+option, the number of the file and on the creation date and time, e.g.
+outfile_00001_20230714120117.pcapng,
+outfile_00002_20230714120523.pcapng, &#8230;&#8203;</p>
 </div>
 <div class="paragraph">
 <p>With the <em>files</em> option it&#8217;s also possible to form a "ring buffer".
@@ -362,7 +363,8 @@ specified port on the specified host and read pcapng or pcap data.</p>
 </div>
 <div class="paragraph">
 <p>This option can occur multiple times. When capturing from multiple
-interfaces, the capture file will be saved in pcapng format.</p>
+interfaces, the capture file will be saved in pcapng format, even if
+<strong>-P</strong> is specified.</p>
 </div>
 </div>
 </div>
@@ -802,7 +804,7 @@ or, if that doesn&#8217;t exist, <a href="https://gitlab.com/wireshark/wireshark
 <h2 id="_notes">NOTES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the manual page for <strong>Dumpcap</strong> 4.0.5.
+<p>This is the manual page for <strong>Dumpcap</strong> 4.0.6.
 <strong>Dumpcap</strong> is part of the <strong>Wireshark</strong> distribution.
 The latest version of <strong>Wireshark</strong> can be found at <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
 </div>

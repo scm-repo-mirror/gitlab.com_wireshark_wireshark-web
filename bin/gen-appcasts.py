@@ -71,6 +71,7 @@ ${enclosure}
 architectures = (
     'wireshark-macos-arm64',
     'wireshark-macos-x86-64',
+    'wireshark-windows-arm64',
     'wireshark-windows-x86',
     'wireshark-windows-x86-64',
 )
@@ -169,6 +170,9 @@ def main():
     }
 
     for sparkle_arch in architectures:
+        if sparkle_arch == 'wireshark-windows-arm64':
+            print(f"= Skipping {sparkle_arch}\n")
+            continue
         is_oldstable = sparkle_arch == 'wireshark-windows-x86'
         stable_info = appcast_init[Channel.STABLE].copy()
         old_pfx = ''

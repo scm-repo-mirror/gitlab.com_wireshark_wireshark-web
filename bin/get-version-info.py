@@ -23,8 +23,8 @@ from email.utils import parsedate_tz
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'generator':   os.path.basename(__file__),
-    'stable':           '4.0.5',
-    'oldstable':        '3.6.13',
+    'stable':           '4.0.6',
+    'oldstable':        '3.6.14',
     'development':      None,
     #'development':      '4.0.0rc2',
     # 'stable_log':       '0.0.0',
@@ -42,6 +42,11 @@ version_info = {
         'stable': { 'pub_date': 'unknown' },
         'oldstable': { 'pub_date': 'unknown' },
         'development': { 'pub_date': 'unknown' }
+    },
+    'wireshark-windows-arm64': {
+        'stable': { 'pub_date': None },
+        'oldstable': { 'pub_date': 'unknown' },
+        'development': { 'pub_date': None }
     },
     'wireshark-windows-x86': {
         'stable': { 'pub_date': None },
