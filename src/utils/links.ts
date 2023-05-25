@@ -130,11 +130,11 @@ export interface SponsorLink {
 }
 
 export const sponsorLinks = [
-    // {
-    //     url: "https://sysdig.com",
-    //     name: "Sysdig",
-    //     imgPath: "/assets/img/sponsors/sysdig-white.png"
-    // },
+    {
+        url: "https://sysdig.com",
+        name: "Sysdig",
+        imgPath: "/assets/img/sponsors/sysdig-white.png"
+    },
     {
         url: "https://scos.nl/",
         name: "SCOS",
