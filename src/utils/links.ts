@@ -128,7 +128,6 @@ export interface SponsorLink {
     imgPath: string;
     sponsorshipLevel?: string;
 }
-
 export const sponsorLinks = [
     {
         url: "https://sysdig.com",
