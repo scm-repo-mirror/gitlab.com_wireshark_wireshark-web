@@ -1,4 +1,3 @@
-import { useState } from "preact/hooks";
 import styles from "./Homepage.module.scss";
 import Card from "../Card/Card";
 import cardDataJson from "./homepageCardData.json";
