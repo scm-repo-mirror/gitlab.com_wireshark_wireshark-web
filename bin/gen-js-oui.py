@@ -31,7 +31,7 @@ re_line = re.compile(r'''
     # 1. prefix
     (?P<prefix>[0-9a-f]{2}:[0-9a-f:]+)
     (?:/(?P<mask>28|36))?
-    \t
+    \t+
     # Skip the short name if the long name is present.
     (?:\S+ \t+)?
     (?P<name>[^\t#].*)
