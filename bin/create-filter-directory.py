@@ -252,7 +252,7 @@ def main():
     tmpl_data['latest_version'] = '0.0.0'
     latest_ver_fields = 0
     latest_ver_protos = 0
-    tr_tmpl = Template('    <tr id="field=${name}"><td>${name}</td><td>${description}</td><td>${data_type}</td><td>${versions}</td></tr>\n')
+    tr_tmpl = Template('    <tr id="${name}"><td>${wbr_name}</td><td>${description}</td><td>${data_type}</td><td>${versions}</td></tr>\n')
 
     # Parse through each display filter list
     df_files = glob.glob(os.path.join(top_dir, 'data', 'dfilter-db', 'dfilter-list-*.txt'))
@@ -352,7 +352,7 @@ def main():
         for field_key in field_keys:
             field_values = protocols[proto_key].get_values(field_key)
             if args.html_only:
-                field_values['name'] = field_values['name'].translate(wbr_trans)
+                field_values['wbr_name'] = field_values['name'].translate(wbr_trans)
             proto_values['fields'] += tr_tmpl.substitute(field_values)
 
         if args.html_only:
