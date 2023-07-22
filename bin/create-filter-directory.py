@@ -252,7 +252,7 @@ def main():
     tmpl_data['latest_version'] = '0.0.0'
     latest_ver_fields = 0
     latest_ver_protos = 0
-    tr_tmpl = Template('    <tr><td>${name}</td><td>${description}</td><td>${data_type}</td><td>${versions}</td></tr>\n')
+    tr_tmpl = Template('    <tr id="field=${name}"><td>${name}</td><td>${description}</td><td>${data_type}</td><td>${versions}</td></tr>\n')
 
     # Parse through each display filter list
     df_files = glob.glob(os.path.join(top_dir, 'data', 'dfilter-db', 'dfilter-list-*.txt'))
