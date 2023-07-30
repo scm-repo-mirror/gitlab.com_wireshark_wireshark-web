@@ -15,7 +15,7 @@ import re
 import sys
 import urllib.request, urllib.parse, urllib.error
 
-manuf_url = 'https://gitlab.com/wireshark/wireshark/-/raw/release-4.0/manuf'
+manuf_url = 'https://www.wireshark.org/download/automated/data/manuf'
 
 # The manuf contains comments, empty lines or tab-separated fields:
 # 1. Address prefix, exactly one of:
