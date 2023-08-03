@@ -15,6 +15,10 @@ const links = {
     name: "News",
     url: "/news/"
   },
+  learn: {
+    name: "Learn",
+    url: "/#educationalContent"
+  },
   sharkFest: {
       name: "SharkFest",
       url: "https://sharkfest.wireshark.org"

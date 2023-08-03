@@ -37,7 +37,7 @@ const EducationalContent: preact.FunctionComponent = () => {
   };
 
   return (
-    <section id={styles.educationalContent}>
+    <section id="educationalContent" className={styles.educationalContent}>
       <div className={styles.cardsContainer}>{renderCards()}</div>
     </section>
   );

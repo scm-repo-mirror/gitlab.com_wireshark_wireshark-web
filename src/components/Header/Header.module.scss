@@ -45,6 +45,36 @@
             margin-bottom: auto;
             display: none;
 
+            .navicon {
+                background: #fff;
+                display: block;
+                height: 2.5px;
+                width: 22px;
+                position: relative;
+                z-index: 15;
+                margin-top: 26px;
+
+                &:before {
+                    top: 7px;
+                }
+
+                &:after {
+                    top: -7px;
+                }
+
+                &:before,
+                &::after {
+                    background: #fff;
+                    display: block;
+                    width: 100%;
+                    height: 100%;
+                    content: '';
+                    position: absolute;
+                    transition: all .2s ease-out;
+                    z-index: 20;
+                }
+            }
+
             @media screen and (max-width: b.$tablet) {
                 break-after: always;
                 display: block;
@@ -54,6 +84,8 @@
         // Always show on mobile, always hide otherwise
         .headerHamburger {
             display: none;
+            position: relative;
+            z-index: 15;
             cursor: pointer;
             height: 30px;
             width: 30px;
@@ -61,6 +93,12 @@
 
             @media screen and (max-width: b.$tablet) {
                 display: inline-block;
+            }
+
+            &:before {
+                display: inline-block;
+                content: "\00d7";
+                /* This will render the 'X' */
             }
         }
 
@@ -70,8 +108,45 @@
         }
 
         // Show <nav> when checked
-        #headerMenuToggle:checked + nav {
+        #headerMenuToggle:checked ~ nav {
             display: flex;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            z-index: 10;
+            left: 0;
+            height: 100%;
+            padding: 3rem;
+            padding-top: 0;
+
+            &::before {
+                content: "";
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                left: 0;
+                background-color: var(--background);
+                opacity: 0.95;
+            }
+        }
+
+        #headerMenuToggle:checked ~ #hamburgerLabel .navicon {
+            background: transparent;
+            position: fixed;
+            right: 2rem;
+        }
+
+        #headerMenuToggle:checked ~ #hamburgerLabel .navicon:before {
+            transform: rotate(-45deg);
+        }
+
+        #headerMenuToggle:checked ~ #hamburgerLabel .navicon:after {
+            transform: rotate(45deg);
+        }
+
+        #headerMenuToggle:checked ~ #hamburgerLabel .navicon:before,
+        #headerMenuToggle:checked ~ #hamburgerLabel .navicon:after {
+            top: 0;
         }
     }
 }
@@ -107,6 +182,7 @@
         color: var(--header-text);
         text-align: left;
     }
+
     a:hover {
         color: colors.$color-primary;
     }
@@ -120,7 +196,7 @@
         @media screen and (max-width: b.$tablet) {
             flex-direction: column;
             padding-left: 0;
-            margin-top: 1rem;
+            margin-top: 6rem;
         }
     }
 
@@ -136,11 +212,13 @@
             margin-left: 3px;
             margin-top: 3px;
         }
+
         @media screen and (max-width: b.$tablet) {
             padding-left: 0;
         }
 
     }
+
     li a {
         color: var(--header-text);
     }
@@ -162,16 +240,18 @@
         text-align: left;
         padding: 1rem;
         z-index: 1;
+
         @media screen and (max-width: b.$tablet) {
             padding-left: 1rem;
         }
+
         @media screen and (min-width: b.$tablet) {
             transform: translate(-2rem); // Negative of padding + margin
         }
     }
 
-    ul li:hover > ul,
-    ul li:focus-within > ul,
+    ul li:hover>ul,
+    ul li:focus-within>ul,
     ul li ul:hover,
     ul li ul:focus {
         background: var(--background);

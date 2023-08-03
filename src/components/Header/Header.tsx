@@ -32,19 +32,17 @@ const Header: FunctionComponent<HeaderProps> = ({ isLightMode, setIsLightMode })
               width="150px"
             />
           </a>
-          <label for={styles.headerMenuToggle} id={styles.hamburgerLabel}>
-            <img
-              className={styles.headerHamburger}
-              alt="Main menu"
-              aria-label="Main menu"
-              src={isLightMode ? "/assets/icons/hamburger.svg" : "assets/icons/hamburger-white.svg"}
-            />
-          </label>
           <input type="checkbox" id={styles.headerMenuToggle} />
+          <label for={styles.headerMenuToggle} id={styles.hamburgerLabel}>
+            <span className={styles.navicon}></span>
+          </label>
           <nav className={styles.mainNav} role="navigation" aria-label="Main">
             <ul>
               <li>
                 <a href={links.news.url}>{links.news.name}</a>
+              </li>
+              <li>
+                <a href={links.learn.url}>{links.learn.name}</a>
               </li>
               <li>
                 <a href={links.sharkFest.url}>{links.sharkFest.name}</a>
