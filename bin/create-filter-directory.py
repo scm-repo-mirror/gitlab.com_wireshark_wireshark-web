@@ -351,8 +351,7 @@ def main():
         field_keys.sort()
         for field_key in field_keys:
             field_values = protocols[proto_key].get_values(field_key)
-            if args.html_only:
-                field_values['wbr_name'] = field_values['name'].translate(wbr_trans)
+            field_values['wbr_name'] = field_values['name'].translate(wbr_trans)
             proto_values['fields'] += tr_tmpl.substitute(field_values)
 
         if args.html_only:

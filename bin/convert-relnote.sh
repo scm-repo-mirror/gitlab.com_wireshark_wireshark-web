@@ -7,9 +7,9 @@ set -e -u -o pipefail
 
 BASEDIR="$( realpath "$( dirname "$0" )" )"
 UPDATEDIR="$( realpath "$BASEDIR/../update/relnotes" )"
-RELNOTE="$( realpath build/docbook/release-notes.html )"
 BUILD_CMD=ninja
 TOP_LEVEL=$( git rev-parse --show-toplevel )
+RELNOTE="$( realpath "${TOP_LEVEL}"/build/docbook/release-notes.html )"
 
 cd "${TOP_LEVEL}/build" || exit 1
 
