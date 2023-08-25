@@ -25,8 +25,8 @@ version_info = {
     'generator':   os.path.basename(__file__),
     'stable':           '4.0.8',
     'oldstable':        '3.6.16',
-    'development':      None,
-    #'development':      '4.0.0rc2',
+    #'development':      None,
+    'development':      '4.1.0',
     # 'stable_log':       '0.0.0',
     # 'oldstable_log':    '0.0.0',
     # 'development_log':  '0.0.0',
@@ -34,29 +34,29 @@ version_info = {
     # will replace this with the nearest mirror.
     'download_prefix':  'https://2.na.dl.wireshark.org',
     'wireshark-macos-arm64': {
-        'stable': { 'pub_date': 'unknown' },
-        'oldstable': { 'pub_date': 'unknown' },
-        'development': { 'pub_date': 'unknown' }
+        'stable': { 'pub_date': None },
+        'oldstable': { 'pub_date': None },
+        'development': { 'pub_date': None }
     },
     'wireshark-macos-x86-64': {
-        'stable': { 'pub_date': 'unknown' },
-        'oldstable': { 'pub_date': 'unknown' },
-        'development': { 'pub_date': 'unknown' }
+        'stable': { 'pub_date': None },
+        'oldstable': { 'pub_date': None },
+        'development': { 'pub_date': None }
     },
     'wireshark-windows-arm64': {
         'stable': { 'pub_date': None },
-        'oldstable': { 'pub_date': 'unknown' },
+        'oldstable': { 'pub_date': None },
         'development': { 'pub_date': None }
     },
     'wireshark-windows-x86': {
         'stable': { 'pub_date': None },
-        'oldstable': { 'pub_date': 'unknown' },
+        'oldstable': { 'pub_date': None },
         'development': { 'pub_date': None }
     },
     'wireshark-windows-x86-64': {
-        'stable': { 'pub_date': 'unknown' },
-        'oldstable': { 'pub_date': 'unknown' },
-        'development': { 'pub_date': 'unknown' }
+        'stable': { 'pub_date': None },
+        'oldstable': { 'pub_date': None },
+        'development': { 'pub_date': None }
     },
 }
 
@@ -144,10 +144,16 @@ def main():
             print(('= No date for Win32 oldstable (' + repr(version_info['oldstable']) + ')'))
 
         try:
-            installer = f"Wireshark-win64-{version_info['development']}.exe"
+            installer = f"Wireshark-{version_info['development']}-x64.exe"
             version_info['wireshark-windows-x86-64']['development'].update(get_installer_info('win64', installer))
         except (TypeError, urllib.error.HTTPError):
-            print(('= No date for Win64 development (' + repr(version_info['development']) + ')'))
+            print(('= No date for Windows x64 development (' + repr(version_info['development']) + ')'))
+
+        try:
+            installer = f"Wireshark-{version_info['development']}-arm64.exe"
+            version_info['wireshark-windows-arm64']['development'].update(get_installer_info('win64', installer))
+        except (TypeError, urllib.error.HTTPError):
+            print(('= No date for Windows arm64 development (' + repr(version_info['development']) + ')'))
 
         try:
             installer = f"Wireshark%20{version_info['development']}%20Intel%2064.dmg"
