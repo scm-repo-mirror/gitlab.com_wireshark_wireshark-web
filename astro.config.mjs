@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
-
 import preact from "@astrojs/preact";
+
+import partytown from "@astrojs/partytown";
 
 // https://astro.build/config
 export default defineConfig({
@@ -18,8 +19,10 @@ export default defineConfig({
   // They *don't* say "‘file’ will force /foo/index.astro to /foo.html whether you like it or not",
   // but that's what Astro does: https://github.com/withastro/astro/issues/6167
   // For now, name each of subdirectory index files `default.astro` and rename them after build.
-  build: {format: 'file'},
+  build: {
+    format: 'file'
+  },
   // Make sure we don't confuse ourselves during development.
   trailingSlash: 'ignore',
-  integrations: [preact()]
+  integrations: [preact(), partytown()]
 });
