@@ -92,7 +92,6 @@ const Footer = () => {
           </li>
         </ul>
       </div>
-      <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e2b217f4cd1643178b66920245ab057f"}'></script>
     </section>
   );
 };
