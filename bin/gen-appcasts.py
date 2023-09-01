@@ -170,9 +170,6 @@ def main():
     }
 
     for sparkle_arch in architectures:
-        if sparkle_arch == 'wireshark-windows-arm64':
-            print(f"= Skipping {sparkle_arch}\n")
-            continue
         is_oldstable = sparkle_arch == 'wireshark-windows-x86'
         stable_info = appcast_init[Channel.STABLE].copy()
         old_pfx = ''
@@ -192,13 +189,16 @@ def main():
       {stable_info["eddsa"]}\
 '''
         else:
-            appcast_tmpl = windows_tmpl
-            version = versions[old_pfx + 'stable']
-            stable_info['enclosure'] = f'''\
-      url="{versions["download_prefix"]}/{stable_info["download_path"]}"
-      sparkle:version="{version}" sparkle:shortVersionString="{version}"
-      length="{stable_info["bytes"]}"\
+            try:
+                appcast_tmpl = windows_tmpl
+                version = versions[old_pfx + 'stable']
+                stable_info['enclosure'] = f'''\
+        url="{versions["download_prefix"]}/{stable_info["download_path"]}"
+        sparkle:version="{version}" sparkle:shortVersionString="{version}"
+        length="{stable_info["bytes"]}"\
 '''
+            except KeyError:
+                print(f'= Unable to create stable info enclosure for {sparkle_arch}')
 
         if is_oldstable:
             development_info = stable_info.copy()
@@ -215,19 +215,22 @@ def main():
 
             if 'macos' in sparkle_arch:
                 development_info['enclosure'] = f'''\
-      url="{versions["download_prefix"]}/{devlopment_info["download_path"]}"
+      url="{versions["download_prefix"]}/{development_info["download_path"]}"
       sparkle:version="{versions["development"]}" sparkle:shortVersionString="{versions["development"]}"
       {stable_info["eddsa"]}\
 '''
             else:
                 appcast_tmpl = windows_tmpl
-                stable_info['enclosure'] = f'''\
-        url="{versions["download_prefix"]}/{devlopment_info["download_path"]}"
+                development_info['enclosure'] = f'''\
+        url="{versions["download_prefix"]}/{development_info["download_path"]}"
         sparkle:version="{versions["development"]}" sparkle:shortVersionString="{versions["development"]}"\
-    '''
+'''
 
-        with open(os.path.join(top_level, 'update', 'staging', sparkle_arch, f'stable.xml'), 'w') as appcast_f:
-            appcast_f.write(appcast_tmpl.substitute(stable_info))
+        try:
+            with open(os.path.join(top_level, 'update', 'staging', sparkle_arch, f'stable.xml'), 'w') as appcast_f:
+                appcast_f.write(appcast_tmpl.substitute(stable_info))
+        except:
+            print(f'= Skipping {sparkle_arch}/stable.xml')
 
         with open(os.path.join(top_level, 'update', 'staging', sparkle_arch, f'development.xml'), 'w') as appcast_f:
             appcast_f.write(appcast_tmpl.substitute(development_info))

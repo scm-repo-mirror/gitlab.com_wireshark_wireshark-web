@@ -22,7 +22,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
   const accordionContent = {
     stableRelease: [
       {
-        title: "Windows Intel Installer",
+        title: "Windows x64 Installer",
         link:
           download_prefix +
           "/win64/Wireshark-win64-" +
@@ -31,7 +31,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: WINDOWS_LOGO_PATH,
       },
       {
-        title: "Windows Intel PortableApps®",
+        title: "Windows x64 PortableApps®",
         link:
           download_prefix +
           "/win64/WiresharkPortable64_" +
@@ -127,16 +127,25 @@ const DownloadAccordion: preact.FunctionComponent = () => {
     ],
     developmentRelease: [
       {
-        title: "Windows Intel Installer",
+        title: "Windows x64 Installer",
         link:
           download_prefix +
-          "/win64/Wireshark-win64-" +
+          "/win64/Wireshark-" +
           versions.development +
-          ".exe",
+          "-x64.exe",
         icon: WINDOWS_LOGO_PATH,
       },
       {
-        title: "Windows Intel PortableApps®",
+        title: "Windows Arm64 Installer",
+        link:
+          download_prefix +
+          "/win64/Wireshark-" +
+          versions.development +
+          "-arm64.exe",
+        icon: WINDOWS_LOGO_PATH,
+      },
+      {
+        title: "Windows x64 PortableApps®",
         link:
           download_prefix +
           "/win64/WiresharkPortable64_" +
