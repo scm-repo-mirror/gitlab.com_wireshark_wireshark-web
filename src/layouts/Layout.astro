@@ -18,8 +18,8 @@ const { title, rss_title = "", rss_url = "" } = Astro.props as LayoutProps;
 </script>
 
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-605389-2"></script>
-<script type="application/javascript">
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=UA-605389-2"></script>
+<script is:inline type="application/javascript">
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
