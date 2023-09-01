@@ -17,16 +17,6 @@ const { title, rss_title = "", rss_url = "" } = Astro.props as LayoutProps;
     document.documentElement.className = currentTheme;
 </script>
 
-<!-- Google tag (gtag.js) -->
-<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=UA-605389-2"></script>
-<script is:inline type="application/javascript">
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-605389-2');
-</script>
-
 
 <html lang="en">
     <head>
@@ -66,6 +56,15 @@ const { title, rss_title = "", rss_url = "" } = Astro.props as LayoutProps;
                 />
             )
         }
+        <!-- Google tag (gtag.js) -->
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=UA-605389-2"></script>
+        <script is:inline type="application/javascript">
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'UA-605389-2');
+        </script>
     </head>
     <body>
         <AppWrapper client:load>
