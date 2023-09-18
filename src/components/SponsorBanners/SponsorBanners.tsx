@@ -13,6 +13,15 @@ const SponsorBanners: preact.FunctionComponent = () => {
         </a>
       </div>
       <div class="">
+        <a target="_blank" href="https://www.liveaction.com">
+          <img
+            class="banner-img-downloads"
+            src="/assets/img/sponsors/banners/liveaction.jpg"
+            alt="LiveAction"
+          />
+        </a>
+      </div>
+      <div class="">
         <a target="_blank" href="https://www.comworth.com.sg/swiftwing/?from=wireshark">
           <img
             class="banner-img-downloads"
