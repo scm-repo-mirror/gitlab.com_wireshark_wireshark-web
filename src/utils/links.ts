@@ -150,6 +150,12 @@ export const sponsorLinks = [
         sponsorshipLevel: "platinum"
     },
     {
+        url: "https://liveaction.com",
+        name: "LiveAction",
+        imgPath: "/assets/img/sponsors/liveaction.png",
+        sponsorshipLevel: "platinum"
+    },
+    {
         url: "https://www.fmad.io/",
         name: "fmadio",
         imgPath: "/assets/img/sponsors/fmadio.png"
