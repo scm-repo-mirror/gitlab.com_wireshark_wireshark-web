@@ -150,9 +150,9 @@ def main():
 
     # XXX We should update this automatically.
     signatures['wireshark-macos-arm64']['stable']['min_system_version'] = '11.0'
-    signatures['wireshark-macos-x86-64']['stable']['min_system_version'] = '10.12'
+    signatures['wireshark-macos-x86-64']['stable']['min_system_version'] = '10.13'
     signatures['wireshark-macos-arm64']['development']['min_system_version'] = '11.0'
-    signatures['wireshark-macos-x86-64']['development']['min_system_version'] = '10.13'
+    signatures['wireshark-macos-x86-64']['development']['min_system_version'] = '11.0'
 
     with open(signatures_path, 'w') as sig_f:
         sig_f.write(json.dumps(signatures, indent=2))
