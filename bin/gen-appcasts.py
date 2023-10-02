@@ -121,24 +121,26 @@ def main():
             sparkle_arch = 'wireshark-macos-x86-64'
 
         dmg = 'Wireshark%20{}%20{}%2064.dmg'.format(dmg_version, arch)
-        dmg_url = '{}/osx/{}'.format(dl_pfx, dmg)
-        dmg_sha256 = hashlib.sha256()
-        with urllib.request.urlopen(dmg_url) as response:
-            with tempfile.NamedTemporaryFile(prefix=dmg+'.', delete=False) as dmg_tmp:
-                print('Downloading {}\n  to {}'.format(dmg_url, dmg_tmp.name))
-                while True:
-                    dmg_data = response.read(2**20)
-                    if not dmg_data: break
-                    dmg_sha256.update(dmg_data)
-                    dmg_tmp.write(dmg_data)
+        signatures[sparkle_arch][channel]['eddsa'] = input(f'Enter the Sparkle signature for {dmg}: ')
+        signatures[sparkle_arch][channel]['sha256'] = input(f'Enter the SHA256 for {dmg}: ')
+        # dmg_url = '{}/osx/{}'.format(dl_pfx, dmg)
+        # dmg_sha256 = hashlib.sha256()
+        # with urllib.request.urlopen(dmg_url) as response:
+        #     with tempfile.NamedTemporaryFile(prefix=dmg+'.', delete=False) as dmg_tmp:
+        #         print('Downloading {}\n  to {}'.format(dmg_url, dmg_tmp.name))
+        #         while True:
+        #             dmg_data = response.read(2**20)
+        #             if not dmg_data: break
+        #             dmg_sha256.update(dmg_data)
+        #             dmg_tmp.write(dmg_data)
 
-                dmg_tmp.flush()
-                su_cmd = subprocess.run(['sign_update', dmg_tmp.name],
-                    capture_output=True,
-                    encoding='UTF-8'
-                    )
-                signatures[sparkle_arch][channel]['eddsa'] = su_cmd.stdout.strip()
-                signatures[sparkle_arch][channel]['sha256'] = dmg_sha256.hexdigest()
+        #         dmg_tmp.flush()
+        #         su_cmd = subprocess.run(['sign_update', dmg_tmp.name],
+        #             capture_output=True,
+        #             encoding='UTF-8'
+        #             )
+        #         signatures[sparkle_arch][channel]['eddsa'] = su_cmd.stdout.strip()
+        #         signatures[sparkle_arch][channel]['sha256'] = dmg_sha256.hexdigest()
 
         print(f'''
 {dmg}:
