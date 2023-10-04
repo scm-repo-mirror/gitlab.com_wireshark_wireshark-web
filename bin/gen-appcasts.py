@@ -229,7 +229,7 @@ def main():
                 development_info['enclosure'] = f'''\
       url="{versions["download_prefix"]}/{development_info["download_path"]}"
       sparkle:version="{versions["development"]}" sparkle:shortVersionString="{versions["development"]}"
-      {stable_info["eddsa"]}\
+      {development_info["eddsa"]}\
 '''
             else:
                 appcast_tmpl = windows_tmpl

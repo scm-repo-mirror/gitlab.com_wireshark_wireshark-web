@@ -20,11 +20,12 @@ from email.utils import parsedate_tz
 # Global variables
 #
 
+top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'generator':   os.path.basename(__file__),
-    'stable':           '4.0.9',
-    'oldstable':        '3.6.17',
+    'stable':           '4.0.10',
+    'oldstable':        '3.6.18',
     #'development':      None,
     'development':      '4.1.0',
     # 'stable_log':       '0.0.0',
@@ -82,7 +83,6 @@ def get_installer_info(dl_dir, installer):
 
 def update_pad_xml():
     '''wireshark-pad.xml is used by our monitoring system to determine the current stable version number.'''
-    top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
     lines = ''
     pub_time = parsedate_tz(version_info['wireshark-windows-x86-64']['stable']['pub_date'])
     pub_year = pub_time[0]
@@ -114,6 +114,18 @@ def update_pad_xml():
     with open(os.path.join(top_dir, 'public', 'wireshark-pad.xml'), 'w') as pad_xml_f:
         pad_xml_f.write(lines)
         print('\nUpdated wireshark-pad.xml')
+
+
+def get_dfilter_list(version):
+    dfilter_file = f'dfilter-list-{version}.txt'
+    req = urllib.request.Request(f'{url_pfx}automated/.release/{dfilter_file}')
+    req.get_method = lambda : 'HEAD'
+    resp = urllib.request.urlopen(req)
+    dfilter_lines = resp.read().decode('utf-8')
+
+    with open(os.path.join(top_dir, 'data/dfilter-db', dfilter_file), 'w') as dfilter_f:
+        dfilter_f.write(dfilter_lines)
+        print(f'\nFetched {dfilter_file}')
 
 
 # The server returns GMT dates. We might want to add a local-fudged time value.
@@ -177,6 +189,9 @@ def main():
         print('\nUpdated Versions.json')
 
     update_pad_xml()
+    
+    get_dfilter_list(version_info['stable'])
+    get_dfilter_list(version_info['oldstable'])
 
     return 0
 
