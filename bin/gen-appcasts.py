@@ -8,6 +8,7 @@ gen-appcasts.py - Generate signed Sparkle Appcasts for the latest release.
 #
 
 import argparse
+import configparser
 import hashlib
 import importlib
 import json
@@ -120,9 +121,17 @@ def main():
         else:
             sparkle_arch = 'wireshark-macos-x86-64'
 
-        dmg = 'Wireshark%20{}%20{}%2064.dmg'.format(dmg_version, arch)
-        signatures[sparkle_arch][channel]['eddsa'] = input(f'Enter the Sparkle signature for {dmg}: ')
-        signatures[sparkle_arch][channel]['sha256'] = input(f'Enter the SHA256 for {dmg}: ')
+        # signatures[sparkle_arch][channel]['eddsa'] = input(f'Enter the Sparkle signature for {dmg}: ')
+        # signatures[sparkle_arch][channel]['sha256'] = input(f'Enter the SHA256 for {dmg}: ')
+
+        relinfo_url = f'{dl_pfx}/automated/.release/release-info-{dmg_version}-macos-{arch.lower()}64.ini'
+        with urllib.request.urlopen(relinfo_url) as response:
+            relinfo = configparser.ConfigParser()
+            relinfo.read_string(response.read().decode('utf-8'))
+
+            signatures[sparkle_arch][channel]['eddsa'] = relinfo['DEFAULT']['sparkle_signature']
+            signatures[sparkle_arch][channel]['sha256'] = relinfo['DEFAULT']['dmg_sha256']
+
         # dmg_url = '{}/osx/{}'.format(dl_pfx, dmg)
         # dmg_sha256 = hashlib.sha256()
         # with urllib.request.urlopen(dmg_url) as response:
@@ -142,6 +151,7 @@ def main():
         #         signatures[sparkle_arch][channel]['eddsa'] = su_cmd.stdout.strip()
         #         signatures[sparkle_arch][channel]['sha256'] = dmg_sha256.hexdigest()
 
+        dmg = 'Wireshark%20{}%20{}%2064.dmg'.format(dmg_version, arch)
         print(f'''
 {dmg}:
   Signature : {signatures[sparkle_arch][channel]['eddsa']}

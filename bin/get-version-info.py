@@ -23,8 +23,8 @@ from email.utils import parsedate_tz
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'generator':   os.path.basename(__file__),
-    'stable':           '4.0.8',
-    'oldstable':        '3.6.16',
+    'stable':           '4.0.9',
+    'oldstable':        '3.6.17',
     #'development':      None,
     'development':      '4.1.0',
     # 'stable_log':       '0.0.0',

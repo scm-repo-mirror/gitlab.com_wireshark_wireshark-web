@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.18">
+<title>Wireshark 3.6.17 Release Notes</title>
+<link rel="stylesheet" href="./ws.css">
+<!--[if IE]><base target="_blank"><![endif]-->
+</head>
+<body class="article">
+
+<div class="sect1">
+<h2 id="_whats_new">What’s New</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><em>This is the last release branch with support for 32-bit Windows.</em>
+Updates will no longer be available after May 22, 2024 for that platform.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/17779">Issue 17779</a></p>
+</div>
+<div class="paragraph">
+<p>If you’re running Wireshark on macOS and upgraded to macOS 13 from an earlier version, you might have to open and run the “Uninstall ChmodBPF” package, then open and run “Install ChmodBPF” in order to reset the ChmodBPF Launch Daemon.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/18734">Issue 18734</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="_bug_fixes">Bug Fixes</h3>
+<div class="paragraph">
+<p>The following vulnerabilities have been fixed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2023-27">wnpa-sec-2023-27</a>
+RTPS dissector memory leak.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/19322">Issue 19322</a>.
+<a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-5371">CVE-2023-5371</a>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following bugs have been fixed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>ESL timestamp provided by ET2000 not displayed <a href="https://gitlab.com/wireshark/wireshark/-/issues/18308">Issue 18308</a>.</p>
+</li>
+<li>
+<p>Kafka: dissect_kafka_sync_group_request missing version check for instance_id <a href="https://gitlab.com/wireshark/wireshark/-/issues/19290">Issue 19290</a>.</p>
+</li>
+<li>
+<p>Missing one bit in SCCP::sequencing/segmenting <a href="https://gitlab.com/wireshark/wireshark/-/issues/19336">Issue 19336</a>.</p>
+</li>
+<li>
+<p>RTP/RFC 4571: Wrong desegmentation/reassembly in RTP over TCP packets <a href="https://gitlab.com/wireshark/wireshark/-/issues/19345">Issue 19345</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_features">New and Updated Features</h3>
+<div class="paragraph">
+<p>There are no new or updated features in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_protocol_support">New Protocol Support</h3>
+<div class="paragraph">
+<p>There are no new protocols in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_protocol_support">Updated Protocol Support</h3>
+<div class="paragraph">
+<p>ESL, IEEE 1905.1a, ITS, Kafka, RTP, RTPS, SCCP, and Tibia</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_capture_file_support">New and Updated Capture File Support</h3>
+<div class="paragraph">
+<p>There is no new or updated capture file support in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_file_format_decoding_support">New File Format Decoding Support</h3>
+<div class="paragraph">
+<p>There is no new or updated file format support in this release.</p>
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>

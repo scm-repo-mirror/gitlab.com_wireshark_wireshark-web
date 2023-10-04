@@ -1,0 +1,99 @@
+---
+// Do not edit. Generated from wnpa-sec-2023-27.yml and security-advisory-template.astro by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `4.0.0 to 4.0.8, 3.6.0 to 3.6.16`;
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+const references = ``;
+const issue_ids = ['19322'];
+const cve_ids = ['2023-5371'];
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2023-27 RTPS dissector memory leak">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2023-27 &#183; RTPS dissector memory leak</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> RTPS dissector memory leak</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2023-27</p>
+    
+    <p><strong>Date:</strong> October 4, 2023</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
+    
+    <p><strong>Fixed versions:</strong> 4.0.9, 3.6.17</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The RTPS dissector could leak memory.
+<!--
+  Fixed in master: 0de07f8fe4
+  Fixed in release-4.0: 5fe1d08979
+  Fixed in release-3.6: 1921740b0b
+-->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+It may be possible to make Wireshark
+<!--
+crash
+-->
+consume excessive CPU resources
+by injecting a malformed packet onto the wire or
+by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 4.0.9, 3.6.17 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>
