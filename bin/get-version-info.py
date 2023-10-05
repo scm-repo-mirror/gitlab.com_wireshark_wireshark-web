@@ -27,7 +27,7 @@ version_info = {
     'stable':           '4.0.10',
     'oldstable':        '3.6.18',
     #'development':      None,
-    'development':      '4.1.0',
+    'development':      '4.2.0rc1',
     # 'stable_log':       '0.0.0',
     # 'oldstable_log':    '0.0.0',
     # 'development_log':  '0.0.0',
@@ -189,7 +189,7 @@ def main():
         print('\nUpdated Versions.json')
 
     update_pad_xml()
-    
+
     get_dfilter_list(version_info['stable'])
     get_dfilter_list(version_info['oldstable'])
 

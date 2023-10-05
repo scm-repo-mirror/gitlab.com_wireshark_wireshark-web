@@ -9,7 +9,7 @@ BASEDIR="$( realpath "$( dirname "$0" )" )"
 UPDATEDIR="$( realpath "$BASEDIR/../update/relnotes" )"
 BUILD_CMD=ninja
 TOP_LEVEL=$( git rev-parse --show-toplevel )
-if [ -f "${TOP_LEVEL}"/build/doc/release-notes.html ] ; then
+if [ -f "${TOP_LEVEL}"/doc/release-notes.adoc ] ; then
     RELNOTE="$( realpath "${TOP_LEVEL}"/build/doc/release-notes.html )"
 else
     RELNOTE="$( realpath "${TOP_LEVEL}"/build/docbook/release-notes.html )"
@@ -22,13 +22,13 @@ $BUILD_CMD release_notes_html
 $BUILD_CMD release_notes_txt
 $BUILD_CMD news
 
-if [ ! -s $RELNOTE ] ; then
+if [ ! -s "$RELNOTE" ] ; then
     echo "Can't find $RELNOTE (or it's empty)"
     exit 1
 fi
 
 VERSION=$(\
-    xmllint --html --format --xpath '/html/head/title/text()' $RELNOTE | \
+    xmllint --html --format --xpath '/html/head/title/text()' "$RELNOTE" | \
     head -n 1 | \
     sed -E -e 's:^.*Wireshark ([0-9.]+) Release Notes.*$:\1:' \
     )
