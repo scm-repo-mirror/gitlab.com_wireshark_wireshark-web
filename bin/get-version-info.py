@@ -33,7 +33,7 @@ version_info = {
     # 'development_log':  '0.0.0',
     # The default prefix for each of the downloads below. fill_dl.js
     # will replace this with the nearest mirror.
-    'download_prefix':  'https://2.na.dl.wireshark.org',
+    'download_prefix':  'https://1.na.dl.wireshark.org',
     'wireshark-macos-arm64': {
         'stable': { 'pub_date': None },
         'oldstable': { 'pub_date': None },
