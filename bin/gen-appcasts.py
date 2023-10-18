@@ -8,16 +8,14 @@ gen-appcasts.py - Generate signed Sparkle Appcasts for the latest release.
 #
 
 import argparse
-import configparser
-import hashlib
+# import hashlib
 import importlib
 import json
 import os.path
-import re
-import subprocess
+# import re
+# import subprocess
 import sys
-import tempfile
-import urllib.request
+# import tempfile
 
 from enum import Enum
 from string import Template
@@ -44,7 +42,7 @@ macos_tmpl = Template('''\
     <enclosure
 ${enclosure}
       type="application/octet-stream"/>
-      <!-- SHA256: ${sha256} -->
+      <!-- SHA256: ${installer_sha256} -->
   </item>
 </channel>
 </rss>
@@ -93,7 +91,6 @@ class Channel(Enum):
 def main():
     channel = 'stable'
     top_level = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
-    signatures_path = os.path.join(top_level, 'data', 'sparkle-signatures.json')
     component_path = os.path.join(top_level, 'src', 'components', 'Download')
 
     parser = argparse.ArgumentParser(description='Generate Sparkle signatures.')
@@ -108,11 +105,6 @@ def main():
     with open(os.path.join(component_path, 'Versions.json'), 'r') as key_f:
         versions = json.load(key_f)
 
-    # Update sparkle-signatures.json
-    with open(signatures_path, 'r') as sig_f:
-        signatures = json.load(sig_f)
-    signatures['generator'] = os.path.basename(__file__)
-
     macos_architectures = ('Arm', 'Intel')
     # macos_architectures = ()
     for arch in macos_architectures:
@@ -123,14 +115,6 @@ def main():
 
         # signatures[sparkle_arch][channel]['eddsa'] = input(f'Enter the Sparkle signature for {dmg}: ')
         # signatures[sparkle_arch][channel]['sha256'] = input(f'Enter the SHA256 for {dmg}: ')
-
-        relinfo_url = f'{dl_pfx}/automated/.release/release-info-{dmg_version}-macos-{arch.lower()}64.ini'
-        with urllib.request.urlopen(relinfo_url) as response:
-            relinfo = configparser.ConfigParser()
-            relinfo.read_string(response.read().decode('utf-8'))
-
-            signatures[sparkle_arch][channel]['eddsa'] = relinfo['DEFAULT']['sparkle_signature']
-            signatures[sparkle_arch][channel]['sha256'] = relinfo['DEFAULT']['dmg_sha256']
 
         # dmg_url = '{}/osx/{}'.format(dl_pfx, dmg)
         # dmg_sha256 = hashlib.sha256()
@@ -154,19 +138,15 @@ def main():
         dmg = 'Wireshark%20{}%20{}%2064.dmg'.format(dmg_version, arch)
         print(f'''
 {dmg}:
-  Signature : {signatures[sparkle_arch][channel]['eddsa']}
-  SHA256    : {signatures[sparkle_arch][channel]['sha256']}
+  Signature : {versions[sparkle_arch][channel]['sparkle_signature']}
+  SHA256    : {versions[sparkle_arch][channel]['installer_sha256']}
 ''')
 
     # XXX We should update this automatically.
-    signatures['wireshark-macos-arm64']['stable']['min_system_version'] = '11.0'
-    signatures['wireshark-macos-x86-64']['stable']['min_system_version'] = '10.13'
-    signatures['wireshark-macos-arm64']['development']['min_system_version'] = '11.0'
-    signatures['wireshark-macos-x86-64']['development']['min_system_version'] = '11.0'
-
-    with open(signatures_path, 'w') as sig_f:
-        sig_f.write(json.dumps(signatures, indent=2))
-    print('Updated sparkle-signatures.json\n')
+    versions['wireshark-macos-arm64']['stable']['min_system_version'] = '11.0'
+    versions['wireshark-macos-x86-64']['stable']['min_system_version'] = '10.13'
+    versions['wireshark-macos-arm64']['development']['min_system_version'] = '11.0'
+    versions['wireshark-macos-x86-64']['development']['min_system_version'] = '11.0'
 
     appcast_init = {
         Channel.STABLE: {
@@ -190,7 +170,6 @@ def main():
         stable_info.update({
             'version': versions[old_pfx + 'stable'],
         })
-        stable_info.update(signatures[sparkle_arch]['stable'])
         stable_info.update(versions[sparkle_arch][old_pfx + 'stable'])
 
         if 'macos' in sparkle_arch:
@@ -198,7 +177,7 @@ def main():
             stable_info['enclosure'] = f'''\
       url="{versions["download_prefix"]}/{stable_info["download_path"]}"
       sparkle:version="{versions["stable"]}" sparkle:shortVersionString="{versions["stable"]}"
-      {stable_info["eddsa"]}\
+      {stable_info["sparkle_signature"]}\
 '''
         else:
             try:
@@ -222,14 +201,13 @@ def main():
             development_info.update({
                 'version': versions['development'],
             })
-            development_info.update(signatures[sparkle_arch]['development'])
             development_info.update(versions[sparkle_arch]['development'])
 
             if 'macos' in sparkle_arch:
                 development_info['enclosure'] = f'''\
       url="{versions["download_prefix"]}/{development_info["download_path"]}"
       sparkle:version="{versions["development"]}" sparkle:shortVersionString="{versions["development"]}"
-      {development_info["eddsa"]}\
+      {development_info["sparkle_signature"]}\
 '''
             else:
                 appcast_tmpl = windows_tmpl

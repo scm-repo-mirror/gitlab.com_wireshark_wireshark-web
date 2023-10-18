@@ -7,6 +7,7 @@ get-version-info - Generate Jinja2 macros for version numbers, dates, and sizes.
 # Imports
 #
 
+import configparser
 import json
 import os.path
 import re
@@ -27,7 +28,7 @@ version_info = {
     'stable':           '4.0.10',
     'oldstable':        '3.6.18',
     #'development':      None,
-    'development':      '4.2.0rc1',
+    'development':      '4.2.0rc2',
     # 'stable_log':       '0.0.0',
     # 'oldstable_log':    '0.0.0',
     # 'development_log':  '0.0.0',
@@ -78,6 +79,23 @@ def get_installer_info(dl_dir, installer):
         'bytes': content_length,
         'download_path': download_path,
         'pub_date': last_modified,
+    }
+
+
+def get_signature_info(version, os, arch):
+    relinfo_ini = f'release-info-{version}-{os}-{arch}.ini'
+    relinfo_url = f'{url_pfx}/automated/.release/{relinfo_ini}'
+    with urllib.request.urlopen(relinfo_url) as response:
+        relinfo = configparser.ConfigParser()
+        relinfo.read_string(response.read().decode('utf-8'))
+
+    sparkle_signature = relinfo['DEFAULT']['sparkle_signature']
+    installer_sha256 = relinfo['DEFAULT']['dmg_sha256']
+    print(f'Got {sparkle_signature}, {installer_sha256} MiB for {relinfo_ini}')
+
+    return {
+        'sparkle_signature': sparkle_signature,
+        'installer_sha256': installer_sha256,
     }
 
 
@@ -136,9 +154,11 @@ def main():
 
         installer = f"Wireshark%20{version_info['stable']}%20Intel%2064.dmg"
         version_info['wireshark-macos-x86-64']['stable'].update(get_installer_info('osx', installer))
+        version_info['wireshark-macos-x86-64']['stable'].update(get_signature_info(version_info['stable'], 'macos', 'intel64'))
 
         installer = f"Wireshark%20{version_info['stable']}%20Arm%2064.dmg"
         version_info['wireshark-macos-arm64']['stable'].update(get_installer_info('osx', installer))
+        version_info['wireshark-macos-arm64']['stable'].update(get_signature_info(version_info['stable'], 'macos', 'arm64'))
 
         installer = f"Wireshark-win64-{version_info['oldstable']}.exe"
         version_info['wireshark-windows-x86-64']['oldstable'].update(get_installer_info('win64', installer))
@@ -170,12 +190,14 @@ def main():
         try:
             installer = f"Wireshark%20{version_info['development']}%20Intel%2064.dmg"
             version_info['wireshark-macos-x86-64']['development'].update(get_installer_info('osx', installer))
+            version_info['wireshark-macos-x86-64']['development'].update(get_signature_info(version_info['development'], 'macos', 'intel64'))
         except (TypeError, urllib.error.HTTPError):
             print(('= No date for macOS Intel development (' + repr(version_info['development']) + ')'))
 
         try:
             installer = f"Wireshark%20{version_info['development']}%20Arm%2064.dmg"
             version_info['wireshark-macos-arm64']['development'].update(get_installer_info('osx', installer))
+            version_info['wireshark-macos-arm64']['development'].update(get_signature_info(version_info['development'], 'macos', 'arm64'))
         except (TypeError, urllib.error.HTTPError):
             print(('= No date for macOS Arm development (' + repr(version_info['development']) + ')'))
 
