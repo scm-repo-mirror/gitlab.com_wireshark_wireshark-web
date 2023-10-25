@@ -30,7 +30,7 @@ fi
 VERSION=$(\
     xmllint --html --format --xpath '/html/head/title/text()' "$RELNOTE" | \
     head -n 1 | \
-    sed -E -e 's:^.*Wireshark ([0-9.]+) Release Notes.*$:\1:' \
+    sed -E -e 's:^.*Wireshark ([0-9rc.]+) Release Notes.*$:\1:' \
     )
 if [ -z "$VERSION" ] ; then
     echo "Can't find version"
