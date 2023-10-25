@@ -28,7 +28,7 @@ version_info = {
     'stable':           '4.0.10',
     'oldstable':        '3.6.18',
     #'development':      None,
-    'development':      '4.2.0rc2',
+    'development':      '4.2.0rc3',
     # 'stable_log':       '0.0.0',
     # 'oldstable_log':    '0.0.0',
     # 'development_log':  '0.0.0',
