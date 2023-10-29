@@ -89,9 +89,14 @@ def get_signature_info(version, os, arch):
         relinfo = configparser.ConfigParser()
         relinfo.read_string(response.read().decode('utf-8'))
 
-    sparkle_signature = relinfo['DEFAULT']['sparkle_signature']
-    installer_sha256 = relinfo['DEFAULT']['dmg_sha256']
-    print(f'Got {sparkle_signature}, {installer_sha256} MiB for {relinfo_ini}')
+    try:
+        sparkle_signature = relinfo['DEFAULT']['sparkle_signature']
+        installer_sha256 = relinfo['DEFAULT']['dmg_sha256']
+        print(f'Got {sparkle_signature}, {installer_sha256} MiB for {relinfo_ini}')
+    except KeyError:
+        sparkle_signature = '<no signature>'
+        installer_sha256 = relinfo['DEFAULT']['nsis_sha256']
+        print(f'Got {installer_sha256} MiB for {relinfo_ini}')
 
     return {
         'sparkle_signature': sparkle_signature,
@@ -149,8 +154,17 @@ def get_dfilter_list(version):
 # The server returns GMT dates. We might want to add a local-fudged time value.
 def main():
     try:
+        installer = f"Wireshark-{version_info['stable']}-x64.exe"
+        version_info['wireshark-windows-x86-64']['stable'].update(get_installer_info('win64', installer))
+        version_info['wireshark-windows-x86-64']['stable'].update(get_signature_info(version_info['stable'], 'windows', 'x64'))
+
+        installer = f"Wireshark-{version_info['stable']}-arm64.exe"
+        version_info['wireshark-windows-arm64']['stable'].update(get_installer_info('win64', installer))
+        version_info['wireshark-windows-arm64']['stable'].update(get_signature_info(version_info['stable'], 'windows', 'arm64'))
+
         installer = f"Wireshark-win64-{version_info['stable']}.exe"
         version_info['wireshark-windows-x86-64']['stable'].update(get_installer_info('win64', installer))
+        version_info['wireshark-windows-x86-64']['stable'].update(get_signature_info(version_info['stable'], 'windows', 'x64'))
 
         installer = f"Wireshark%20{version_info['stable']}%20Intel%2064.dmg"
         version_info['wireshark-macos-x86-64']['stable'].update(get_installer_info('osx', installer))
