@@ -62,6 +62,7 @@ windows_tmpl = Template('''\
     <enclosure
 ${enclosure}
       type="application/octet-stream">
+      <!-- SHA256: ${installer_sha256} -->
     </enclosure>
   </item>
 </channel>

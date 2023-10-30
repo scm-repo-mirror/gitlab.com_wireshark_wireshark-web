@@ -189,31 +189,21 @@ def main():
         except (TypeError, urllib.error.HTTPError):
             print(('= No date for Win32 oldstable (' + repr(version_info['oldstable']) + ')'))
 
-        try:
-            installer = f"Wireshark-{version_info['development']}-x64.exe"
-            version_info['wireshark-windows-x86-64']['development'].update(get_installer_info('win64', installer))
-        except (TypeError, urllib.error.HTTPError):
-            print(('= No date for Windows x64 development (' + repr(version_info['development']) + ')'))
+        installer = f"Wireshark-{version_info['development']}-x64.exe"
+        version_info['wireshark-windows-x86-64']['development'].update(get_installer_info('win64', installer))
+        version_info['wireshark-windows-x86-64']['development'].update(get_signature_info(version_info['development'], 'windows', 'x64'))
 
-        try:
-            installer = f"Wireshark-{version_info['development']}-arm64.exe"
-            version_info['wireshark-windows-arm64']['development'].update(get_installer_info('win64', installer))
-        except (TypeError, urllib.error.HTTPError):
-            print(('= No date for Windows arm64 development (' + repr(version_info['development']) + ')'))
+        installer = f"Wireshark-{version_info['development']}-arm64.exe"
+        version_info['wireshark-windows-arm64']['development'].update(get_installer_info('win64', installer))
+        version_info['wireshark-windows-arm64']['development'].update(get_signature_info(version_info['development'], 'windows', 'arm64'))
 
-        try:
-            installer = f"Wireshark%20{version_info['development']}%20Intel%2064.dmg"
-            version_info['wireshark-macos-x86-64']['development'].update(get_installer_info('osx', installer))
-            version_info['wireshark-macos-x86-64']['development'].update(get_signature_info(version_info['development'], 'macos', 'intel64'))
-        except (TypeError, urllib.error.HTTPError):
-            print(('= No date for macOS Intel development (' + repr(version_info['development']) + ')'))
+        installer = f"Wireshark%20{version_info['development']}%20Intel%2064.dmg"
+        version_info['wireshark-macos-x86-64']['development'].update(get_installer_info('osx', installer))
+        version_info['wireshark-macos-x86-64']['development'].update(get_signature_info(version_info['development'], 'macos', 'intel64'))
 
-        try:
-            installer = f"Wireshark%20{version_info['development']}%20Arm%2064.dmg"
-            version_info['wireshark-macos-arm64']['development'].update(get_installer_info('osx', installer))
-            version_info['wireshark-macos-arm64']['development'].update(get_signature_info(version_info['development'], 'macos', 'arm64'))
-        except (TypeError, urllib.error.HTTPError):
-            print(('= No date for macOS Arm development (' + repr(version_info['development']) + ')'))
+        installer = f"Wireshark%20{version_info['development']}%20Arm%2064.dmg"
+        version_info['wireshark-macos-arm64']['development'].update(get_installer_info('osx', installer))
+        version_info['wireshark-macos-arm64']['development'].update(get_signature_info(version_info['development'], 'macos', 'arm64'))
 
     except:
         traceback.print_exc()
