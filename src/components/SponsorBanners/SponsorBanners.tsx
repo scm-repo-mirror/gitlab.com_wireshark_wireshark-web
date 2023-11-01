@@ -22,15 +22,6 @@ const SponsorBanners: preact.FunctionComponent = () => {
         </a>
       </div>
       <div class="">
-        <a target="_blank" href="https://www.comworth.com.sg/swiftwing/?from=wireshark">
-          <img
-            class="banner-img-downloads"
-            src="/assets/img/sponsors/banners/comworth.png"
-            alt="Comworth"
-          />
-        </a>
-      </div>
-      <div class="">
         <a target="_blank" href="https://fmad.io/001bbf9ab910b0556e4b666b370abffb.html">
           <img
             class="banner-img-downloads"
