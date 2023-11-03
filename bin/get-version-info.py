@@ -145,6 +145,9 @@ def get_dfilter_list(version):
     req.get_method = lambda : 'HEAD'
     resp = urllib.request.urlopen(req)
     dfilter_lines = resp.read().decode('utf-8')
+    if len(dfilter_lines) < 1 * 1000 * 1000:
+        sys.stderr.write(f'{dfilter_file} has length {len(dfilter_lines)}')
+        sys.exit(1)
 
     with open(os.path.join(top_dir, 'data/dfilter-db', dfilter_file), 'w') as dfilter_f:
         dfilter_f.write(dfilter_lines)
