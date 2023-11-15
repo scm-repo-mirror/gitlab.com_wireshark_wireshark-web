@@ -21,6 +21,7 @@ fi
 # Astro
 ls *.html | \
 while read -r MANPAGE ; do
+    [[ $MANPAGE = release-notes.html ]] && continue
     [[ $MANPAGE = *2deb.html ]] && continue
     [[ $MANPAGE = *dftest.html ]] && continue
     echo "Converting $MANPAGE → $ASTRO_SITE_DIR/$MANPAGE"

@@ -25,10 +25,10 @@ top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'generator':   os.path.basename(__file__),
-    'stable':           '4.0.10',
-    'oldstable':        '3.6.18',
-    #'development':      None,
-    'development':      '4.2.0rc3',
+    'stable':           '4.2.0',
+    'oldstable':        '4.0.11',
+    'development':      None,
+    #'development':      '4.2.0rc3',
     # 'stable_log':       '0.0.0',
     # 'oldstable_log':    '0.0.0',
     # 'development_log':  '0.0.0',
@@ -70,16 +70,25 @@ def get_installer_info(dl_dir, installer):
     download_path = f'{dl_dir}/{installer}'
     req = urllib.request.Request(f'{url_pfx}{download_path}')
     req.get_method = lambda : 'HEAD'
-    resp = urllib.request.urlopen(req)
-    headers = dict(resp.info())
-    content_length = int(headers['Content-Length'])
-    last_modified = headers['Last-Modified']
-    print(f'Got {last_modified}, {content_length / 1024 / 1024:.0f} MiB for {urllib.parse.unquote(installer)}')
-    return {
-        'bytes': content_length,
-        'download_path': download_path,
-        'pub_date': last_modified,
-    }
+    installer_info = None
+    try:
+        resp = urllib.request.urlopen(req)
+        headers = dict(resp.info())
+        content_length = int(headers['Content-Length'])
+        last_modified = headers['Last-Modified']
+        print(f'Got {last_modified}, {content_length / 1024 / 1024:.0f} MiB for {urllib.parse.unquote(installer)}')
+        installer_info = {
+            'bytes': content_length,
+            'download_path': download_path,
+            'pub_date': last_modified,
+        }
+    except urllib.error.HTTPError as err:
+        sys.stderr.write(f'\n= ERROR: Unable to download {url_pfx}{download_path}: {err.code}\n')
+
+    if installer_info is None:
+        sys.exit(1)
+
+    return installer_info
 
 
 def get_signature_info(version, os, arch):
@@ -142,11 +151,10 @@ def update_pad_xml():
 def get_dfilter_list(version):
     dfilter_file = f'dfilter-list-{version}.txt'
     req = urllib.request.Request(f'{url_pfx}automated/.release/{dfilter_file}')
-    req.get_method = lambda : 'HEAD'
     resp = urllib.request.urlopen(req)
     dfilter_lines = resp.read().decode('utf-8')
     if len(dfilter_lines) < 1 * 1000 * 1000:
-        sys.stderr.write(f'{dfilter_file} has length {len(dfilter_lines)}')
+        sys.stderr.write(f'{dfilter_file} has length {len(dfilter_lines)}\n')
         sys.exit(1)
 
     with open(os.path.join(top_dir, 'data/dfilter-db', dfilter_file), 'w') as dfilter_f:
@@ -156,6 +164,9 @@ def get_dfilter_list(version):
 
 # The server returns GMT dates. We might want to add a local-fudged time value.
 def main():
+    if version_info['development'] is None:
+        version_info['development'] = version_info['stable']
+
     try:
         installer = f"Wireshark-{version_info['stable']}-x64.exe"
         version_info['wireshark-windows-x86-64']['stable'].update(get_installer_info('win64', installer))
@@ -164,10 +175,6 @@ def main():
         installer = f"Wireshark-{version_info['stable']}-arm64.exe"
         version_info['wireshark-windows-arm64']['stable'].update(get_installer_info('win64', installer))
         version_info['wireshark-windows-arm64']['stable'].update(get_signature_info(version_info['stable'], 'windows', 'arm64'))
-
-        installer = f"Wireshark-win64-{version_info['stable']}.exe"
-        version_info['wireshark-windows-x86-64']['stable'].update(get_installer_info('win64', installer))
-        version_info['wireshark-windows-x86-64']['stable'].update(get_signature_info(version_info['stable'], 'windows', 'x64'))
 
         installer = f"Wireshark%20{version_info['stable']}%20Intel%2064.dmg"
         version_info['wireshark-macos-x86-64']['stable'].update(get_installer_info('osx', installer))
@@ -186,12 +193,6 @@ def main():
         installer = f"Wireshark%20{version_info['oldstable']}%20Arm%2064.dmg"
         version_info['wireshark-macos-arm64']['oldstable'].update(get_installer_info('osx', installer))
 
-        try:
-            installer = f"Wireshark-win32-{version_info['oldstable']}.exe"
-            version_info['wireshark-windows-x86']['oldstable'].update(get_installer_info('win32', installer))
-        except (TypeError, urllib.error.HTTPError):
-            print(('= No date for Win32 oldstable (' + repr(version_info['oldstable']) + ')'))
-
         installer = f"Wireshark-{version_info['development']}-x64.exe"
         version_info['wireshark-windows-x86-64']['development'].update(get_installer_info('win64', installer))
         version_info['wireshark-windows-x86-64']['development'].update(get_signature_info(version_info['development'], 'windows', 'x64'))
@@ -208,6 +209,8 @@ def main():
         version_info['wireshark-macos-arm64']['development'].update(get_installer_info('osx', installer))
         version_info['wireshark-macos-arm64']['development'].update(get_signature_info(version_info['development'], 'macos', 'arm64'))
 
+    except SystemExit:
+        return 1
     except:
         traceback.print_exc()
         return 1

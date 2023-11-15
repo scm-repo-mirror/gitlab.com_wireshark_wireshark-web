@@ -9,9 +9,9 @@ BASEDIR="$( realpath "$( dirname "$0" )" )"
 UPDATEDIR="$( realpath "$BASEDIR/../update/relnotes" )"
 BUILD_CMD=ninja
 TOP_LEVEL=$( git rev-parse --show-toplevel )
-if [ -f "${TOP_LEVEL}"/doc/release-notes.adoc ] ; then
-    RELNOTE="$( realpath "${TOP_LEVEL}"/build/doc/release-notes.html )"
-else
+
+RELNOTE="$( realpath "${TOP_LEVEL}"/build/doc/release-notes.html )"
+if [ ! -f "${RELNOTE}" ] ; then
     RELNOTE="$( realpath "${TOP_LEVEL}"/build/docbook/release-notes.html )"
 fi
 
