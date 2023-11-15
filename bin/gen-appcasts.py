@@ -226,6 +226,7 @@ def main():
         with open(os.path.join(top_level, 'update', 'staging', sparkle_arch, f'development.xml'), 'w') as appcast_f:
             appcast_f.write(appcast_tmpl.substitute(development_info))
 
+    # We don't have an oldoldstable version.
     print("\nYou'll have to update update/staging/wireshark-windows-x86/stable.xml manually.\n")
 
     return 0
