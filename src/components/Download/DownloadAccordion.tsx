@@ -72,24 +72,6 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: WINDOWS_LOGO_PATH,
       },
       {
-        title: "Windows 32-bit Installer",
-        link:
-          download_prefix +
-          "/win32/Wireshark-win32-" +
-          versions.oldstable +
-          ".exe",
-        icon: WINDOWS_LOGO_PATH,
-      },
-      {
-        title: "Windows 32-bit PortableApps®",
-        link:
-          versions.download_prefix +
-          "/win32/WiresharkPortable32_" +
-          versions.oldstable +
-          ".paf.exe",
-        icon: WINDOWS_LOGO_PATH,
-      },
-      {
         title: "macOS Arm Disk Image",
         link:
           download_prefix +
