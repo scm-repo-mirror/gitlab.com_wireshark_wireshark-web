@@ -8,7 +8,7 @@ gen-js-oui - Generates a list of OUIs formatted as a JSON array.
 # Imports
 #
 
-import datetime
+from datetime import datetime, timezone
 import json
 import os.path
 import re
@@ -52,7 +52,7 @@ def main():
         mf = urllib.request.urlopen(req)
         # Ideally this is the date when the manuf file is last modified, but
         # that might require a direct query to the GitLab API.
-        now = datetime.datetime.utcnow().isoformat(timespec='seconds') + 'Z'
+        now = datetime.now(timezone.utc).isoformat(timespec='seconds') + 'Z'
         comma = ''
         for line in mf:
             entry = {'comma': comma}
