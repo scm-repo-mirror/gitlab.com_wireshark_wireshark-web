@@ -35,11 +35,17 @@
 <span class="nowrap">[ <strong>--remote-port</strong>=&lt;TCP port&gt; ]</span>
 <span class="nowrap">[ <strong>--remote-username</strong>=&lt;username&gt; ]</span>
 <span class="nowrap">[ <strong>--remote-password</strong>=&lt;password&gt; ]</span>
-<span class="nowrap">[ <strong>--sshkey</strong>=&lt;public key path&gt; ]</span>
+<span class="nowrap">[ <strong>--sshkey</strong>=&lt;private key path&gt; ]</span>
+<span class="nowrap">[ <strong>--sshkey-passphrase</strong>=&lt;private key passphrase&gt; ]</span>
+<span class="nowrap">[ <strong>--proxycommand</strong>=&lt;SSH proxy command&gt; ]</span>
 <span class="nowrap">[ <strong>--remote-interface</strong>=&lt;interface&gt; ]</span>
 <span class="nowrap">[ <strong>--remote-capture-command-select</strong>=&lt;capture command selection&gt; ]</span>
 <span class="nowrap">[ <strong>--remote-capture-command</strong>=&lt;capture command&gt; ]</span>
-<span class="nowrap">[ <strong>--remote-sudo</strong> ]</span></p>
+<span class="nowrap">[ <strong>--remote-priv</strong>=&lt;privilege elevation command selection&gt; ]</span>
+<span class="nowrap">[ <strong>--remote-priv-user</strong>=&lt;privileged user name&gt; ]</span>
+<span class="nowrap">[ <strong>--remote-noprom</strong> ]</span>
+<span class="nowrap">[ <strong>--remote-filter</strong>=&lt;remote capture filter&gt; ]</span>
+<span class="nowrap">[ <strong>--remote-count</strong>=&lt;number&gt; ]</span></p>
 </div>
 <div class="paragraph">
 <p><span class="nowrap"><strong>sshdump</strong></span>
@@ -136,145 +142,75 @@ start Wireshark and start capturing from host <strong>remotehost</strong>:</p>
 <dl>
 <dt class="hdlist1">--help</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Print program arguments.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--version</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Print program version.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--extcap-interfaces</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>List available interfaces.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--extcap-interface=&lt;interface&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Use specified interfaces.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--extcap-dlts</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>List DLTs of specified interface.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--extcap-config</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>List configuration options of specified interface.</p>
-</div>
-</div>
-</div>
+</dd>
+<dt class="hdlist1">--extcap-capture-filter=&lt;capture filter&gt;</dt>
+<dd>
+<p>The capture filter. It corresponds to the value provided via the <strong>tshark -f</strong>
+option, and the Capture Filter field next to the interfaces list in the
+Wireshark interface.</p>
 </dd>
 <dt class="hdlist1">--capture</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Start capturing from specified interface and write raw packet data to the location specified by --fifo.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--fifo=&lt;path to file or pipe&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Save captured packet to file or send it through pipe.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--remote-host=&lt;remote host&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>The address of the remote host for capture.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--remote-port=&lt;remote port&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>The SSH port of the remote host.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--remote-username=&lt;username&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>The username for SSH authentication.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--remote-password=&lt;password&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>The password to use (if not ssh-agent and pubkey are used). WARNING: the
 passwords are stored in plaintext and visible to all users on this system. It is
 recommended to use keyfiles with a SSH agent.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--sshkey=&lt;SSH private key path&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>The path to a private key for authentication. NOTE: Only OPENSSH key/value pair format is supported.</p>
-</div>
-</div>
-</div>
+</dd>
+<dt class="hdlist1">--sshkey-passphrase=&lt;SSH private key passphrase&gt;</dt>
+<dd>
+<p>The passphrase for the private key for authentication.</p>
+</dd>
+<dt class="hdlist1">--proxycommand=&lt;proxy command&gt;</dt>
+<dd>
+<p>The command to use as proxy for the SSH connection.</p>
 </dd>
 <dt class="hdlist1">--remote-interface=&lt;remote interface&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>The remote network interface to capture from.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--remote-capture-command-select=&lt;capture command-selection&gt;</dt>
 <dd>
@@ -287,7 +223,7 @@ where the remote capture command is to be given with the <strong>--remote-captur
 </div>
 <div class="paragraph">
 <p>Note that selecting dumpcap allows for specifying multiple capture interfaces as a whitespace
-seperated list, while tcpdump does not.</p>
+separated list, while tcpdump does not.</p>
 </div>
 </div>
 </div>
@@ -313,17 +249,24 @@ filter (<strong>--extcap-capture-filter</strong>) will not be appended.</p>
 </div>
 </div>
 </dd>
-<dt class="hdlist1">--extcap-capture-filter=&lt;capture filter&gt;</dt>
+<dt class="hdlist1">--remote-priv=&lt;privilege elevation command selection&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
-<p>The capture filter. It corresponds to the value provided via the <strong>tshark -f</strong>
+<p>The command to use to achieve privilege elevation to capture on the remote host. Either none, sudo or doas.</p>
+</dd>
+<dt class="hdlist1">--remote-priv-user=&lt;privileged user name&gt;</dt>
+<dd>
+<p>If a command is used to achieve privilege elevation to capture on the remote host this may require a user name.
+If needed use this option to give that user name.</p>
+</dd>
+<dt class="hdlist1">--remote-filter=&lt;capture filter&gt;</dt>
+<dd>
+<p>The remote capture filter. It corresponds to the value provided via the <strong>tshark -f</strong>
 option, and the Capture Filter field next to the interfaces list in the
 Wireshark interface.</p>
-</div>
-</div>
-</div>
+</dd>
+<dt class="hdlist1">--remote-count=&lt;number&gt;</dt>
+<dd>
+<p>The number of packets to capture.</p>
 </dd>
 </dl>
 </div>
@@ -392,7 +335,7 @@ Wireshark interface.</p>
 <div class="content">
 <pre>arg {number=0}{call=--remote-host}{display=Remote SSH server address}{type=string}
     {tooltip=The remote SSH host. It can be both an IP address or a hostname}{required=true}{group=Server}
-arg {number=1}{call=--remote-port}{display=Remote SSH server port}{type=unsigned}
+arg {number=1}{call=--remote-port}{display=Remote SSH server port}{type=unsigned}{default=22}
     {tooltip=The remote SSH host port (1-65535)}{range=1,65535}{group=Server}
 arg {number=2}{call=--remote-username}{display=Remote SSH server username}{type=string}
     {tooltip=The remote SSH username. If not provided, the current user will be used}{group=Authentication}
@@ -413,21 +356,26 @@ arg {number=8}{call=--remote-capture-command-select}{display=Remote capture comm
     value {arg=8}{value=other}{display=Other:}
 arg {number=9}{call=--remote-capture-command}{display=Remote capture command}{type=string}
     {tooltip=The remote command used to capture}{group=Capture}
-arg {number=10}{call=--remote-sudo}{display=Use sudo on the remote machine}{type=boolflag}
-    {tooltip=Prepend the capture command with sudo on the remote machine}{group=Capture}
-arg {number=11}{call=--remote-noprom}{display=No promiscuous mode}{type=boolflag}
+arg {number=10}{call=--remote-priv}{display=Gain capture privilege on the remote machine}{type=radio}
+    {tooltip=Optionally prepend the capture command with sudo or doas on the remote machine}{group=Capture}
+    value {arg=10}{value=none}{display=none}{default=true}
+    value {arg=10}{value=sudo}{display=sudo}
+    value {arg=10}{value=doas -n}{display=doas}
+arg {number=11}{call=--remote-priv-user}{display=Privileged user name for sudo or doas}{type=string}
+    {tooltip=User name of privileged user to execute the capture command on the remote machine}{group=Capture}
+arg {number=12}{call=--remote-noprom}{display=No promiscuous mode}{type=boolflag}
     {tooltip=Don't use promiscuous mode on the remote machine}{group=Capture}
-arg {number=12}{call=--remote-filter}{display=Remote capture filter}{type=string}
+arg {number=13}{call=--remote-filter}{display=Remote capture filter}{type=string}
     {tooltip=The remote capture filter}{default=not ((host myhost) and port 22)}{group=Capture}
-arg {number=13}{call=--remote-count}{display=Packets to capture}{type=unsigned}{default=0}
+arg {number=14}{call=--remote-count}{display=Packets to capture}{type=unsigned}{default=0}
     {tooltip=The number of remote packets to capture. (Default: inf)}{group=Capture}
-arg {number=14}{call=--log-level}{display=Set the log level}{type=selector}
+arg {number=15}{call=--log-level}{display=Set the log level}{type=selector}
     {tooltip=Set the log level}{required=false}{group=Debug}
     value {arg=14}{value=message}{display=Message}{default=true}
     value {arg=14}{value=info}{display=Info}
     value {arg=14}{value=debug}{display=Debug}
     value {arg=14}{value=noisy}{display=Noisy}
-arg {number=15}{call=--log-file}{display=Use a file for logging}{type=fileselect}
+arg {number=16}{call=--log-file}{display=Use a file for logging}{type=fileselect}
     {tooltip=Set a file where log messages are written}{required=false}{group=Debug}</pre>
 </div>
 </div>
@@ -442,6 +390,13 @@ arg {number=15}{call=--log-file}{display=Use a file for logging}{type=fileselect
 </div>
 <div class="paragraph">
 <p>To use different capture binaries:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>sshdump --extcap-interface=sshdump --fifo=/tmp/ssh.pcap --capture --remote-host 192.168.1.10
+--remote-username user --remote-priv sudo --remote-capture-command-select tcpdump
+--remote-interface eth0 --remote-noprom</pre>
+</div>
 </div>
 <div class="literalblock">
 <div class="content">

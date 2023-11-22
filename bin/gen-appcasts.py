@@ -72,7 +72,7 @@ architectures = (
     'wireshark-macos-arm64',
     'wireshark-macos-x86-64',
     'wireshark-windows-arm64',
-    'wireshark-windows-x86',
+    # 'wireshark-windows-x86',
     'wireshark-windows-x86-64',
 )
 
@@ -190,7 +190,7 @@ def main():
         length="{stable_info["bytes"]}"\
 '''
             except KeyError:
-                print(f'= Unable to create stable info enclosure for {sparkle_arch}')
+                print(f'= Unable to create {old_pfx}stable info enclosure for {sparkle_arch}: {repr(stable_info)}')
 
         if is_oldstable:
             development_info = stable_info.copy()
@@ -225,6 +225,9 @@ def main():
 
         with open(os.path.join(top_level, 'update', 'staging', sparkle_arch, f'development.xml'), 'w') as appcast_f:
             appcast_f.write(appcast_tmpl.substitute(development_info))
+
+    # We don't have an oldoldstable version.
+    print("\nYou'll have to update update/staging/wireshark-windows-x86/stable.xml manually.\n")
 
     return 0
 

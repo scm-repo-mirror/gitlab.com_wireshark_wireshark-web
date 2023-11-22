@@ -23,38 +23,27 @@ const DownloadAccordion: preact.FunctionComponent = () => {
     stableRelease: [
       {
         title: "Windows x64 Installer",
-        link:
-          download_prefix +
-          "/win64/Wireshark-win64-" +
-          versions.stable +
-          ".exe",
+        link: download_prefix + "/win64/Wireshark-" + versions.stable + "-x64.exe",
+        icon: WINDOWS_LOGO_PATH,
+      },
+      {
+        title: "Windows Arm64 Installer",
+        link: download_prefix + "/win64/Wireshark-" + versions.stable + "-arm64.exe",
         icon: WINDOWS_LOGO_PATH,
       },
       {
         title: "Windows x64 PortableApps®",
-        link:
-          download_prefix +
-          "/win64/WiresharkPortable64_" +
-          versions.stable +
-          ".paf.exe",
+        link: download_prefix + "/win64/WiresharkPortable64_" + versions.stable + ".paf.exe",
         icon: WINDOWS_LOGO_PATH,
       },
       {
         title: "macOS Arm Disk Image",
-        link:
-          download_prefix +
-          "/osx/Wireshark%20" +
-          versions.stable +
-          "%20Arm%2064.dmg",
+        link: download_prefix + "/osx/Wireshark%20" + versions.stable + "%20Arm%2064.dmg",
         icon: APPLE_LOGO_PATH,
       },
       {
         title: "macOS Intel Disk Image",
-        link:
-          download_prefix +
-          "/osx/Wireshark%20" +
-          versions.stable +
-          "%20Intel%2064.dmg",
+        link: download_prefix + "/osx/Wireshark%20" + versions.stable + "%20Intel%2064.dmg",
         icon: APPLE_LOGO_PATH,
       },
       {
@@ -65,57 +54,27 @@ const DownloadAccordion: preact.FunctionComponent = () => {
     ],
     oldStableRelease: [
       {
-        title: "Windows 64-bit Installer",
+        title: "Windows x64 Installer",
         link:
-          download_prefix +
-          "/win64/Wireshark-win64-" +
-          versions.oldstable +
-          ".exe",
+          download_prefix + "/win64/Wireshark-win64-" + versions.oldstable + ".exe",
         icon: WINDOWS_LOGO_PATH,
       },
       {
-        title: "Windows 64-bit PortableApps®",
+        title: "Windows x64 PortableApps®",
         link:
-          download_prefix +
-          "/win64/WiresharkPortable64_" +
-          versions.oldstable +
-          ".paf.exe",
-        icon: WINDOWS_LOGO_PATH,
-      },
-      {
-        title: "Windows 32-bit Installer",
-        link:
-          download_prefix +
-          "/win32/Wireshark-win32-" +
-          versions.oldstable +
-          ".exe",
-        icon: WINDOWS_LOGO_PATH,
-      },
-      {
-        title: "Windows 32-bit PortableApps®",
-        link:
-          versions.download_prefix +
-          "/win32/WiresharkPortable32_" +
-          versions.oldstable +
-          ".paf.exe",
+          download_prefix + "/win64/WiresharkPortable64_" + versions.oldstable + ".paf.exe",
         icon: WINDOWS_LOGO_PATH,
       },
       {
         title: "macOS Arm Disk Image",
         link:
-          download_prefix +
-          "/osx/Wireshark%20" +
-          versions.oldstable +
-          "%20Arm%2064.dmg",
+          download_prefix + "/osx/Wireshark%20" + versions.oldstable + "%20Arm%2064.dmg",
         icon: APPLE_LOGO_PATH,
       },
       {
         title: "macOS Intel Disk Image",
         link:
-          download_prefix +
-          "/osx/Wireshark%20" +
-          versions.oldstable +
-          "%20Intel%2064.dmg",
+          download_prefix + "/osx/Wireshark%20" + versions.oldstable + "%20Intel%2064.dmg",
         icon: APPLE_LOGO_PATH,
       },
       {
@@ -210,7 +169,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         content={accordionContent.oldStableRelease}
         variant="bordered"
       />
-      {versions.development == null ? (
+      {versions.development == null || versions.development == versions.stable ? (
         ""
       ) : (
         <Accordion

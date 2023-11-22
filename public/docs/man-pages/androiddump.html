@@ -30,6 +30,7 @@
 <span class="nowrap">[ <strong>--extcap-dlts</strong> ]</span>
 <span class="nowrap">[ <strong>--extcap-interface</strong>=&lt;interface&gt; ]</span>
 <span class="nowrap">[ <strong>--extcap-config</strong> ]</span>
+<span class="nowrap">[ <strong>--extcap-capture-filter</strong>=&lt;capture filter&gt; ]</span>
 <span class="nowrap">[ <strong>--capture</strong> ]</span>
 <span class="nowrap">[ <strong>--fifo</strong>=&lt;path to file or pipe&gt; ]</span>
 <span class="nowrap">[ <strong>--adb-server-ip</strong>=&lt;IP address&gt; ]</span>
@@ -115,7 +116,7 @@ Some Android devices require on-screen authentication.</p>
 <p>Bluetooth BtsnoopNet [&gt;=Lollipop]</p>
 </li>
 <li>
-<p>WiFi tcpdump [need tcpdump on phone]</p>
+<p>WiFi/Ethernet tcpdump [needs tcpdump on phone]</p>
 </li>
 </ol>
 </div>
@@ -132,124 +133,71 @@ Android-based operating systems.</p>
 <dl>
 <dt class="hdlist1">--help</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Print program arguments.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--version</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Print program version.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--extcap-version</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Print extcapized version.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--debug</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Print additional messages.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--extcap-interfaces</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>List available interfaces.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--extcap-interface=&lt;interface&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Use specified interfaces.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--extcap-dlts</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>List DLTs of specified interface.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--extcap-config</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>List configuration options of specified interface.</p>
-</div>
-</div>
+</dd>
+<dt class="hdlist1">--extcap-capture-filter=&lt;capture filter&gt;</dt>
+<dd>
+<p>The capture filter. It corresponds to the value provided via the <strong>tshark -f</strong>
+option, and the Capture Filter field next to the interfaces list in the
+Wireshark interface.</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Note</div>
+</td>
+<td class="content">
+This is only respected for Wifi/Ethernet (tcpdump) capturing, not for
+Bluetooth or logcat.
+</td>
+</tr>
+</table>
 </div>
 </dd>
 <dt class="hdlist1">--capture</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Start capturing from the specified interface and save it in the location
 specified with --fifo.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--fifo=&lt;path to file or pipe&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Save captured packet to file or send it through pipe.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--adb-server-ip=&lt;IP address&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Use other than default (127.0.0.1) ADB daemon&#8217;s IP address.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--adb-server-tcp-port=&lt;TCP port&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Use other than default (5037) ADB daemon&#8217;s TCP port.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--logcat-text=&lt;TRUE or FALSE&gt;</dt>
 <dd>
@@ -293,23 +241,11 @@ On Lollipop defaults is 8872, earlier 4330.</p>
 </dd>
 <dt class="hdlist1">--bt-local-ip=&lt;IP address&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Use other than default (127.0.0.1) IP address on host side for forwarded socket.</p>
-</div>
-</div>
-</div>
 </dd>
 <dt class="hdlist1">--bt-local-tcp-port=&lt;TCP port&gt;</dt>
 <dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
 <p>Specify port to be used on host side for forwarded socket.</p>
-</div>
-</div>
-</div>
 </dd>
 </dl>
 </div>
@@ -349,32 +285,53 @@ On Lollipop defaults is 8872, earlier 4330.</p>
 interface {display=Android Logcat System unknown MSM7627A}{value=android-logcat-system-MSM7627A}
 interface {display=Android Logcat Radio unknown MSM7627A}{value=android-logcat-radio-MSM7627A}
 interface {display=Android Logcat Events unknown MSM7627A}{value=android-logcat-events-MSM7627A}
-interface {display=Android Bluetooth Hcidump unknown MSM7627A}{value=android-bluetooth-hcidump-MSM7627A}
-
-Human-readable display name of interfaces contains interface type, one of:
-    android-logcat-main (Android Logcat Main)
-    android-logcat-system (Android Logcat System)
-    android-logcat-radio (Android Logcat Radio)
-    android-logcat-events (Android Logcat Events)
-    android-logcat-text-main (Android Logcat Main)
-    android-logcat-text-system (Android Logcat System)
-    android-logcat-text-radio (Android Logcat Radio)
-    android-logcat-text-events (Android Logcat Events)
-    android-logcat-text-crash (Android Logcat Crash)
-    android-bluetooth-hcidump (Android Bluetooth Hcidump)
-    android-bluetooth-external-parser (Android Bluetooth External Parser)
-    android-bluetooth-btsnoop-net (Android Bluetooth Btsnoop Net)
-    android-wifi-tcpdump (Android WiFi)
-Then Android Device's name if available, otherwise "unknown".
-Last part of it is DeviceID - the identificator of the device provided by Android SDK (see "adb devices").
-
-For example:
-"Android Logcat Main unknown MSM7627A"
-
-"Android Logcat Main" - user-friendly type of interface
-"unknown" - name of Android Device
-"MSM7627A" - device ID</pre>
+interface {display=Android Bluetooth Hcidump unknown MSM7627A}{value=android-bluetooth-hcidump-MSM7627A}</pre>
 </div>
+</div>
+<div class="paragraph">
+<p>Human-readable display name of interfaces contains interface type, one of:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>android-logcat-main (Android Logcat Main)
+android-logcat-system (Android Logcat System)
+android-logcat-radio (Android Logcat Radio)
+android-logcat-events (Android Logcat Events)
+android-logcat-text-main (Android Logcat Main)
+android-logcat-text-system (Android Logcat System)
+android-logcat-text-radio (Android Logcat Radio)
+android-logcat-text-events (Android Logcat Events)
+android-logcat-text-crash (Android Logcat Crash)
+android-bluetooth-hcidump (Android Bluetooth Hcidump)
+android-bluetooth-external-parser (Android Bluetooth External Parser)
+android-bluetooth-btsnoop-net (Android Bluetooth Btsnoop Net)
+android-tcpdump (Android tcpdump)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For tcpdump this is followed by target network device name (like <code>eth0</code>).</p>
+</div>
+<div class="paragraph">
+<p>Then Android Device&#8217;s name if available, otherwise <code>unknown</code>.</p>
+</div>
+<div class="paragraph">
+<p>Last part of it is DeviceID - the identificator of the device provided by Android SDK (see <code>adb devices</code>).</p>
+</div>
+<div class="paragraph">
+<p>For example: <code>Android Logcat Main unknown MSM7627A</code></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Android Logcat Main</code> - user-friendly type of interface</p>
+</li>
+<li>
+<p><code>unknown</code> - name of Android Device</p>
+</li>
+<li>
+<p><code>MSM7627A</code> - device ID</p>
+</li>
+</ul>
 </div>
 <div class="paragraph">
 <p>To see interface DLTs:</p>
