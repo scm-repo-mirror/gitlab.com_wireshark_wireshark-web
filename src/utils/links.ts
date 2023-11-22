@@ -166,11 +166,6 @@ export const sponsorLinks = [
         imgPath: "/assets/img/sponsors/profitap-white.png"
     },
     {
-        url: "https://www.comworth.com.sg",
-        name: "Comworth",
-        imgPath: "/assets/img/sponsors/comworth.png"
-    },
-    {
         url: "https://ntop.org",
         name: "ntop",
         imgPath: "/assets/img/sponsors/ntop.png"
