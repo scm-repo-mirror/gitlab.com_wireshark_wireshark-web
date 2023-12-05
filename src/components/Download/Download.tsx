@@ -13,7 +13,7 @@ const Download: preact.FunctionComponent = () => {
         <p>
           The current stable release of Wireshark is {versions.stable}. It
           supersedes all previous releases.
-          {versions.development != null && (
+          {versions.development != null && versions.development != versions.stable && (
             <span>
               You can also download the latest development release (
               {versions.development}) and documentation.
