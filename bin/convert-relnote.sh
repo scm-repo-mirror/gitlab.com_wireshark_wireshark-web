@@ -10,17 +10,18 @@ UPDATEDIR="$( realpath "$BASEDIR/../update/relnotes" )"
 BUILD_CMD=ninja
 TOP_LEVEL=$( git rev-parse --show-toplevel )
 
-RELNOTE="$( realpath "${TOP_LEVEL}"/build/doc/release-notes.html )"
-if [ ! -f "${RELNOTE}" ] ; then
-    RELNOTE="$( realpath "${TOP_LEVEL}"/build/docbook/release-notes.html )"
-fi
-
 cd "${TOP_LEVEL}/build" || exit 1
 
 rm -f doc*/release-notes.{html,txt}
 $BUILD_CMD release_notes_html
 $BUILD_CMD release_notes_txt
 $BUILD_CMD news
+
+if [ -f "${TOP_LEVEL}"/build/doc/release-notes.html ] ; then
+    RELNOTE="$( realpath "${TOP_LEVEL}"/build/doc/release-notes.html )"
+else
+    RELNOTE="$( realpath "${TOP_LEVEL}"/build/docbook/release-notes.html )"
+fi
 
 if [ ! -s "$RELNOTE" ] ; then
     echo "Can't find $RELNOTE (or it's empty)"

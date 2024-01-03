@@ -25,8 +25,8 @@ top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'generator':   os.path.basename(__file__),
-    'stable':           '4.2.0',
-    'oldstable':        '4.0.11',
+    'stable':           '4.2.1',
+    'oldstable':        '4.0.12',
     'development':      None,
     #'development':      '4.2.0rc3',
     # 'stable_log':       '0.0.0',
