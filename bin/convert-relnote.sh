@@ -5,43 +5,14 @@
 
 set -e -u -o pipefail
 
+VERSION="$1"
 BASEDIR="$( realpath "$( dirname "$0" )" )"
 UPDATEDIR="$( realpath "$BASEDIR/../update/relnotes" )"
-BUILD_CMD=ninja
-TOP_LEVEL=$( git rev-parse --show-toplevel )
-
-RELNOTE="$( realpath "${TOP_LEVEL}"/build/doc/release-notes.html )"
-if [ ! -f "${RELNOTE}" ] ; then
-    RELNOTE="$( realpath "${TOP_LEVEL}"/build/docbook/release-notes.html )"
-fi
-
-cd "${TOP_LEVEL}/build" || exit 1
-
-rm -f doc*/release-notes.{html,txt}
-$BUILD_CMD release_notes_html
-$BUILD_CMD release_notes_txt
-$BUILD_CMD news
-
-if [ ! -s "$RELNOTE" ] ; then
-    echo "Can't find $RELNOTE (or it's empty)"
-    exit 1
-fi
-
-VERSION=$(\
-    xmllint --html --format --xpath '/html/head/title/text()' "$RELNOTE" | \
-    head -n 1 | \
-    sed -E -e 's:^.*Wireshark ([0-9rc.]+) Release Notes.*$:\1:' \
-    )
-if [ -z "$VERSION" ] ; then
-    echo "Can't find version"
-    exit 1
-fi
 
 VER_FILE="wireshark-$VERSION.html"
+RELEASE_NOTES=$( curl --silent --fail "https://www.wireshark.org/download/automated/.release/release-notes-$VERSION.html" )
 
-echo "Copying $RELNOTE to $UPDATEDIR/$VER_FILE"
-
-#cp $RELNOTE $UPDATEDIR/$VER_FILE || exit 1
+echo "Generating $UPDATEDIR/$VER_FILE"
 
 # Nice things are always just out of reach.
 # https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=16337
@@ -54,12 +25,14 @@ echo "Copying $RELNOTE to $UPDATEDIR/$VER_FILE"
 #     | gsed '/<\/head>/i <!--[if IE]><base target="_blank"><![endif]-->' \
 #     > "$UPDATEDIR/$VER_FILE" || exit 1
 
-WHATS_NEW=$(xmllint \
+WHATS_NEW=$(
+    printf "%s" "$RELEASE_NOTES" \
+    | xmllint \
         --html \
         --format \
         --xpath '/html/body[@class="article"]/div[@id="content"]/div[@class="sect1"]/h2[@id="_whats_new"]/..' \
-        "$RELNOTE" \
-        | sed -e 's/ *target="_top"//g' \
+        - \
+    | sed -e 's/ *target="_top"//g' \
 )
 
 cat > "$UPDATEDIR/$VER_FILE" <<FIN
@@ -84,16 +57,17 @@ FIN
 
 ( cd "$UPDATEDIR" && git add "$VER_FILE" )
 
-echo "Converting $RELNOTE to $VER_FILE"
+echo "Generating $VER_FILE"
 
 cd "$BASEDIR/../src/pages/docs/relnotes/_src"
 
 # Asciidoctor: /html/body[@class="article"]
-xmllint \
-    --html \
-    --format \
-    --xpath '/html/body[@class="article"]/*' \
-    "$RELNOTE" \
+printf "%s" "$RELEASE_NOTES" \
+    | xmllint \
+        --html \
+        --format \
+        --xpath '/html/body[@class="article"]/*' \
+        - \
     | sed -e 's/ *target="_top"//g' \
     > "$VER_FILE"
 

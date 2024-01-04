@@ -25,8 +25,8 @@ top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'generator':   os.path.basename(__file__),
-    'stable':           '4.2.0',
-    'oldstable':        '4.0.11',
+    'stable':           '4.2.1',
+    'oldstable':        '4.0.12',
     'development':      None,
     #'development':      '4.2.0rc3',
     # 'stable_log':       '0.0.0',
@@ -34,7 +34,7 @@ version_info = {
     # 'development_log':  '0.0.0',
     # The default prefix for each of the downloads below. fill_dl.js
     # will replace this with the nearest mirror.
-    'download_prefix':  'https://1.na.dl.wireshark.org',
+    'download_prefix':  'https://2.na.dl.wireshark.org',
     'wireshark-macos-arm64': {
         'stable': { 'pub_date': None },
         'oldstable': { 'pub_date': None },
