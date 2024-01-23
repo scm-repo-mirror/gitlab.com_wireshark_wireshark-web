@@ -130,6 +130,25 @@ import { MEMBERSHIP_LEVELS } from "../utils/types";
                 })
             }
         </div>
+        <h2>Silver Members</h2>
+        <div style="margin-bottom: 2rem" class="member-list">
+            {
+                sponsorLinks.map((sponsor) => {
+                    if (sponsor.sponsorshipLevel === MEMBERSHIP_LEVELS.SILVER) {
+                        return (
+                            <div>
+                                <a href={sponsor.url}>
+                                    <img
+                                        alt={sponsor.name + " logo"}
+                                        src={sponsor.imgPath}
+                                    />
+                                </a>
+                            </div>
+                        )
+                    }
+                })
+            }
+        </div>
         <h2>Other Members</h2>
         <div class="member-list">
             {

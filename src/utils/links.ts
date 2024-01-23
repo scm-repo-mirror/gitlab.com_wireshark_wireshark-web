@@ -156,6 +156,12 @@ export const sponsorLinks = [
         sponsorshipLevel: "platinum"
     },
     {
+        url: "https://liveaction.com",
+        name: "Veeam",
+        imgPath: "/assets/img/sponsors/veeam-white.png",
+        sponsorshipLevel: "silver"
+    },
+    {
         url: "https://www.fmad.io/",
         name: "fmadio",
         imgPath: "/assets/img/sponsors/fmadio.png"
