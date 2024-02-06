@@ -144,10 +144,10 @@ def main():
 ''')
 
     # XXX We should update this automatically.
-    versions['wireshark-macos-arm64']['stable']['min_system_version'] = '11.0'
-    versions['wireshark-macos-x86-64']['stable']['min_system_version'] = '10.13'
-    versions['wireshark-macos-arm64']['development']['min_system_version'] = '11.0'
-    versions['wireshark-macos-x86-64']['development']['min_system_version'] = '11.0'
+    versions['wireshark-macos-arm64']['stable']['min_system_version'] = '11.0.0'
+    versions['wireshark-macos-x86-64']['stable']['min_system_version'] = '10.13.0'
+    versions['wireshark-macos-arm64']['development']['min_system_version'] = '11.0.0'
+    versions['wireshark-macos-x86-64']['development']['min_system_version'] = '11.0.0'
 
     appcast_init = {
         Channel.STABLE: {
