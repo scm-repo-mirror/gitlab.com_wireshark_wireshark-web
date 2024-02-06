@@ -31,6 +31,15 @@ const SponsorBanners: preact.FunctionComponent = () => {
         </a>
       </div>
       <div class="">
+        <a target="_blank" href="https://www.veeam.com/backup-replication-virtual-physical-cloud.html?utm_source=display&utm_medium=banner&utm_source=wireshark">
+          <img
+            class="banner-img-downloads"
+            src="/assets/img/sponsors/banners/veeam.png"
+            alt="Veeam"
+          />
+        </a>
+      </div>
+      <div class="">
         <a target="_blank" href="https://www.scos.training/wireshark-training/troubleshooting-tcp-ip-networks/">
           <img
             class="banner-img-downloads"
