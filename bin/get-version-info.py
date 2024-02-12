@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 '''\
-get-version-info - Generate Jinja2 macros for version numbers, dates, and sizes.
+get-version-info - Generate configuration files for version numbers, dates, and sizes.
 '''
 
 #
@@ -27,6 +27,7 @@ version_info = {
     'generator':   os.path.basename(__file__),
     'stable':           '4.2.2',
     'oldstable':        '4.0.12',
+    'oldoldstable':     '3.6.20',
     'development':      None,
     #'development':      '4.2.0rc3',
     # 'stable_log':       '0.0.0',
@@ -38,26 +39,31 @@ version_info = {
     'wireshark-macos-arm64': {
         'stable': { 'pub_date': None },
         'oldstable': { 'pub_date': None },
+        'oldoldstable': { 'pub_date': None },
         'development': { 'pub_date': None }
     },
     'wireshark-macos-x86-64': {
         'stable': { 'pub_date': None },
         'oldstable': { 'pub_date': None },
+        'oldoldstable': { 'pub_date': None },
         'development': { 'pub_date': None }
     },
     'wireshark-windows-arm64': {
         'stable': { 'pub_date': None },
         'oldstable': { 'pub_date': None },
+        'oldoldstable': { 'pub_date': None },
         'development': { 'pub_date': None }
     },
     'wireshark-windows-x86': {
         'stable': { 'pub_date': None },
         'oldstable': { 'pub_date': None },
+        'oldoldstable': { 'pub_date': None },
         'development': { 'pub_date': None }
     },
     'wireshark-windows-x86-64': {
         'stable': { 'pub_date': None },
         'oldstable': { 'pub_date': None },
+        'oldoldstable': { 'pub_date': None },
         'development': { 'pub_date': None }
     },
 }
@@ -189,9 +195,22 @@ def main():
 
         installer = f"Wireshark%20{version_info['oldstable']}%20Intel%2064.dmg"
         version_info['wireshark-macos-x86-64']['oldstable'].update(get_installer_info('osx', installer))
+        version_info['wireshark-macos-x86-64']['oldstable'].update(get_signature_info(version_info['oldstable'], 'macos', 'intel64'))
 
         installer = f"Wireshark%20{version_info['oldstable']}%20Arm%2064.dmg"
         version_info['wireshark-macos-arm64']['oldstable'].update(get_installer_info('osx', installer))
+        version_info['wireshark-macos-arm64']['oldstable'].update(get_signature_info(version_info['oldstable'], 'macos', 'arm64'))
+
+        installer = f"Wireshark-win64-{version_info['oldoldstable']}.exe"
+        version_info['wireshark-windows-x86-64']['oldoldstable'].update(get_installer_info('win64', installer))
+
+        installer = f"Wireshark%20{version_info['oldoldstable']}%20Intel%2064.dmg"
+        version_info['wireshark-macos-x86-64']['oldoldstable'].update(get_installer_info('osx', installer))
+        version_info['wireshark-macos-x86-64']['oldoldstable'].update(get_signature_info(version_info['oldoldstable'], 'macos', 'intel64'))
+
+        installer = f"Wireshark%20{version_info['oldoldstable']}%20Arm%2064.dmg"
+        version_info['wireshark-macos-arm64']['oldoldstable'].update(get_installer_info('osx', installer))
+        version_info['wireshark-macos-arm64']['oldoldstable'].update(get_signature_info(version_info['oldoldstable'], 'macos', 'arm64'))
 
         installer = f"Wireshark-{version_info['development']}-x64.exe"
         version_info['wireshark-windows-x86-64']['development'].update(get_installer_info('win64', installer))
@@ -209,6 +228,9 @@ def main():
         version_info['wireshark-macos-arm64']['development'].update(get_installer_info('osx', installer))
         version_info['wireshark-macos-arm64']['development'].update(get_signature_info(version_info['development'], 'macos', 'arm64'))
 
+        installer = f"Wireshark-win32-{version_info['oldoldstable']}.exe"
+        version_info['wireshark-windows-x86']['oldoldstable'].update(get_installer_info('win32', installer))
+
     except SystemExit:
         return 1
     except:
@@ -224,6 +246,7 @@ def main():
 
     get_dfilter_list(version_info['stable'])
     get_dfilter_list(version_info['oldstable'])
+    get_dfilter_list(version_info['oldoldstable'])
 
     return 0
 
