@@ -190,6 +190,7 @@ def main():
             'wireshark-macos-x86-64': ['development', 'oldoldstable'],
             'wireshark-windows-arm64': ['development'],
             'wireshark-windows-x86-64': ['development'],
+            'wireshark-windows-x86': ['oldoldstable'],
         }
 
     for channel in channel_items:
