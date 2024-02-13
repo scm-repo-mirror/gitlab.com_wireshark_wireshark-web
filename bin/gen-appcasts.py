@@ -209,11 +209,6 @@ def main():
                     'download_prefix': versions['download_prefix'],
                     'version': versions[item_version],
                 })
-                item_info.update(versions[arch][item_version])
-                try:
-                    item_info['min_system_version'] = versions[arch][item_version]['min_min_system_version']
-                except KeyError:
-                    pass
 
                 appcast_info['items'] += item_tmpl.substitute(item_info)
 
