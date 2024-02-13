@@ -149,12 +149,14 @@ def main():
 # ''')
 
     # XXX We should update this automatically.
-    versions['wireshark-macos-arm64']['stable']['min_system_version'] = '11.0.0'
-    versions['wireshark-macos-x86-64']['stable']['min_system_version'] = '10.13.0'
-    versions['wireshark-macos-arm64']['oldoldstable']['min_system_version'] = '10.13.0'
-    versions['wireshark-macos-x86-64']['oldoldstable']['min_system_version'] = '10.13.0'
-    versions['wireshark-macos-arm64']['development']['min_system_version'] = '11.0.0'
-    versions['wireshark-macos-x86-64']['development']['min_system_version'] = '11.0.0'
+    versions['wireshark-macos-arm64']['stable']['min_system_version'] = '11.0.0' # Qt 6.2.4
+    versions['wireshark-macos-x86-64']['stable']['min_system_version'] = '10.14.0' # Qt 6.2.4
+    versions['wireshark-macos-arm64']['oldstable']['min_system_version'] = '11.0.0' # Qt 6.2.4
+    versions['wireshark-macos-x86-64']['oldstable']['min_system_version'] = '10.14.0' # Qt 6.2.4
+    versions['wireshark-macos-arm64']['oldoldstable']['min_system_version'] = '11.0.0' # Qt 5.15.3
+    versions['wireshark-macos-x86-64']['oldoldstable']['min_system_version'] = '10.13.0' # Qt 5.15.3
+    versions['wireshark-macos-arm64']['development']['min_system_version'] = '11.0.0' # 6.5.3
+    versions['wireshark-macos-x86-64']['development']['min_system_version'] = '11.0.0' # 6.5.3
 
     appcast_init = {
         'stable': {
