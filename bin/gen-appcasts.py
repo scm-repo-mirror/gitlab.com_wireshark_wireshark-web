@@ -26,13 +26,14 @@ from string import Template
 dl_pfx = 'https://www.wireshark.org/download'
 version_info = importlib.import_module("get-version-info").version_info
 # https://github.com/sparkle-project/Sparkle/blob/2.x/Resources/SampleAppcast.xml
-macos_tmpl = Template('''\
+appcast_tmpl = Template('''\
 <?xml version="1.0" encoding="utf-8"?>
-<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
 <channel>
   <title>Wireshark ${channel_title} Release</title>
   <link>${link}</link>
   <description>The latest ${channel} release of Wireshark.</description>
+  <language>en</language>
 ${items}\
 </channel>
 </rss>
@@ -50,18 +51,6 @@ macos_item_tmpl = Template('''\
       type="application/octet-stream"/>
       <!-- SHA256: ${installer_sha256} -->
   </item>
-''')
-windows_tmpl = Template('''\
-<?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
-<channel>
-  <title>Wireshark ${channel_title} Release</title>
-  <link>${link}</link>
-  <description>The latest ${channel} release of Wireshark.</description>
-  <language>en</language>
-${items}\
-</channel>
-</rss>
 ''')
 windows_item_tmpl = Template('''\
   <item>
@@ -172,10 +161,8 @@ def main():
     for channel in channel_items:
         print(f'Generating {channel} Appcasts')
         for arch in channel_items[channel]:
-            appcast_tmpl = macos_tmpl
             item_tmpl = macos_item_tmpl
             if 'windows' in arch:
-                appcast_tmpl = windows_tmpl
                 item_tmpl = windows_item_tmpl
 
             appcast_info = appcast_init[channel].copy()
