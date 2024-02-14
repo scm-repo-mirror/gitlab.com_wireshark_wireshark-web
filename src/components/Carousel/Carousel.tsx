@@ -16,9 +16,9 @@ const Carousel: preact.FunctionComponent<CarouselProps> = ({ data }) => {
         <div className={`${styles.scrollElement} ${styles.primary}`}>
           {renderCarouselImages}
         </div>
-        <div className={`${styles.scrollElement} ${styles.secondary}`}>
+        {/* <div className={`${styles.scrollElement} ${styles.secondary}`}>
           {renderCarouselImages}
-        </div>
+        </div> */}
       </div>
     </section>
   );

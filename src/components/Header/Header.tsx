@@ -14,10 +14,9 @@ const Header: FunctionComponent<HeaderProps> = ({ isLightMode, setIsLightMode })
     <Fragment>
       <div className={styles.topBannerWrapper}>
         {/* Top banner */}
-        <a href={links.donate.url}>
+        <a href={links.members.url}>
           <div className={styles.callToAction}>
-            We're now a non-profit! Support open source packet analysis by
-            making a donation.
+            Thank you to our Platinum Members Endace and LiveAction for supporting the Wireshark project.
           </div>
         </a>
         <Switcher isLightMode={isLightMode} setIsLightMode={setIsLightMode} />
