@@ -68,6 +68,7 @@ windows_item_tmpl = Template('''\
     <title>Version ${version}</title>
     <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-${version}.html</sparkle:releaseNotesLink>
     <pubDate>${pub_date}</pubDate>
+    <sparkle:minimumSystemVersion>${min_system_version}</sparkle:minimumSystemVersion>
     <enclosure
       url="${download_prefix}/${download_path}"
       sparkle:version="${version}" sparkle:shortVersionString="${version}"
@@ -148,15 +149,26 @@ def main():
 #   SHA256    : {versions[sparkle_arch][channel]['installer_sha256']}
 # ''')
 
-    # XXX We should update this automatically.
+    # XXX We should update these automatically.
+    versions['wireshark-macos-arm64']['development']['min_system_version'] = '11.0.0' # Qt 6.5.3
     versions['wireshark-macos-arm64']['stable']['min_system_version'] = '11.0.0' # Qt 6.2.4
-    versions['wireshark-macos-x86-64']['stable']['min_system_version'] = '10.14.0' # Qt 6.2.4
     versions['wireshark-macos-arm64']['oldstable']['min_system_version'] = '11.0.0' # Qt 6.2.4
-    versions['wireshark-macos-x86-64']['oldstable']['min_system_version'] = '10.14.0' # Qt 6.2.4
     versions['wireshark-macos-arm64']['oldoldstable']['min_system_version'] = '11.0.0' # Qt 5.15.3
+
+    versions['wireshark-macos-x86-64']['development']['min_system_version'] = '11.0.0' # Qt 6.5.3
+    versions['wireshark-macos-x86-64']['stable']['min_system_version'] = '10.14.0' # Qt 6.2.4
+    versions['wireshark-macos-x86-64']['oldstable']['min_system_version'] = '10.14.0' # Qt 6.2.4
     versions['wireshark-macos-x86-64']['oldoldstable']['min_system_version'] = '10.13.0' # Qt 5.15.3
-    versions['wireshark-macos-arm64']['development']['min_system_version'] = '11.0.0' # 6.5.3
-    versions['wireshark-macos-x86-64']['development']['min_system_version'] = '11.0.0' # 6.5.3
+
+    versions['wireshark-windows-arm64']['development']['min_system_version'] = '10.0.0' # Qt 6.5.3
+    versions['wireshark-windows-arm64']['stable']['min_system_version'] = '10.0.0' # Qt 6.5.3
+
+    versions['wireshark-windows-x86-64']['development']['min_system_version'] = '10.0.0' # Qt 6.5.3
+    versions['wireshark-windows-x86-64']['stable']['min_system_version'] = '10.0.0' # Qt 6.5.3
+    versions['wireshark-windows-x86-64']['oldstable']['min_system_version'] = '6.1.0' # Qt 5.15.2
+    versions['wireshark-windows-x86-64']['oldoldstable']['min_system_version'] = '6.1.0' # Qt 5.15.2
+
+    versions['wireshark-windows-x86']['oldoldstable']['min_system_version'] = '6.1.0' # Qt 5.15.2
 
     appcast_init = {
         'stable': {
@@ -172,27 +184,29 @@ def main():
     }
 
     # This determines which <item> tags are listed in each Appcast
+    # XXX We should fill this in automatically.
     channel_items = {
         'stable': {
-            'wireshark-macos-arm64': ['stable', 'oldoldstable'],
+            'wireshark-macos-arm64': ['stable'],
             'wireshark-macos-x86-64': ['stable', 'oldoldstable'],
             'wireshark-windows-arm64': ['stable'],
-            'wireshark-windows-x86-64': ['stable'],
+            'wireshark-windows-x86-64': ['stable', 'oldstable'],
             'wireshark-windows-x86': ['oldoldstable'],
         }
     }
 
-    if versions['development'] is None:
+    if versions['development'] is None or versions['development'] == versions['stable']:
         channel_items['development'] = channel_items['stable']
     else:
         channel_items['development'] = {
-            'wireshark-macos-arm64': ['development', 'oldoldstable'],
-            'wireshark-macos-x86-64': ['development', 'oldoldstable'],
+            'wireshark-macos-arm64': ['development'],
+            'wireshark-macos-x86-64': ['development', 'stable', 'oldstable', 'oldoldstable'],
             'wireshark-windows-arm64': ['development'],
             'wireshark-windows-x86-64': ['development'],
             'wireshark-windows-x86': ['oldoldstable'],
         }
 
+    print(repr(channel_items))
     for channel in channel_items:
         for arch in channel_items[channel]:
             appcast_tmpl = macos_tmpl
@@ -203,6 +217,7 @@ def main():
 
             appcast_info = appcast_init[channel].copy()
             appcast_info['items'] = ''
+            installer_versions = []
             for item_version in channel_items[channel][arch]:
                 item_info = appcast_init[channel].copy()
                 item_info.update(versions[arch][item_version])
@@ -210,12 +225,21 @@ def main():
                     'download_prefix': versions['download_prefix'],
                     'version': versions[item_version],
                 })
+                installer_versions.append(versions[item_version])
 
-                appcast_info['items'] += item_tmpl.substitute(item_info)
+                try:
+                    appcast_info['items'] += item_tmpl.substitute(item_info)
+                except KeyError as e:
+                    sys.stderr.write(f'Missing key {e.args[0]} in {channel} {arch} {item_version}:\n{repr(appcast_info)}')
+                    sys.exit(1)
 
-            print(f'Generating {channel} Appcast for {arch}')
+            print(f'Generating {channel} Appcast for {arch} ({", ".join(installer_versions)})')
             with open(os.path.join(top_level, 'update', 'staging', arch, f'{channel}.xml'), 'w') as appcast_f:
-                appcast_f.write(appcast_tmpl.substitute(appcast_info))
+                try:
+                    appcast_f.write(appcast_tmpl.substitute(appcast_info))
+                except KeyError as e:
+                    sys.stderr.write(f'Missing key {e.args[0]} in:\n{repr(appcast_info)}')
+                    sys.exit(1)
 
 #
 # On with the show

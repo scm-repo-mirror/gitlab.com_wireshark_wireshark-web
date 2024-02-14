@@ -87,6 +87,7 @@ def get_installer_info(dl_dir, installer):
             'bytes': content_length,
             'download_path': download_path,
             'pub_date': last_modified,
+            'installer_sha256': '<no sha256>', # Should be overwritten by get_signature_info().
         }
     except urllib.error.HTTPError as err:
         sys.stderr.write(f'\n= ERROR: Unable to download {url_pfx}{download_path}: {err.code}\n')
