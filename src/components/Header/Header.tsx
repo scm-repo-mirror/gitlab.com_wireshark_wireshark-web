@@ -16,7 +16,8 @@ const Header: FunctionComponent<HeaderProps> = ({ isLightMode, setIsLightMode })
         {/* Top banner */}
         <a href={links.members.url}>
           <div className={styles.callToAction}>
-            Thank you to our Platinum Members Endace and LiveAction for supporting the Wireshark project.
+          Huge thanks to our Platinum Members Endace and LiveAction, <br/>
+          and our Silver Member Veeam, for supporting the Wireshark Foundation and project.
           </div>
         </a>
         <Switcher isLightMode={isLightMode} setIsLightMode={setIsLightMode} />
