@@ -84,6 +84,50 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: CODE_ICON_PATH,
       },
     ],
+    oldOldStableRelease: [
+      {
+        title: "Windows x64 Installer",
+        link:
+          download_prefix + "/win64/Wireshark-win64-" + versions.oldoldstable + ".exe",
+        icon: WINDOWS_LOGO_PATH,
+      },
+      {
+        title: "Windows x64 PortableApps®",
+        link:
+          download_prefix + "/win64/WiresharkPortable64_" + versions.oldoldstable + ".paf.exe",
+        icon: WINDOWS_LOGO_PATH,
+      },
+      {
+        title: "Windows x86 Installer",
+        link:
+          download_prefix + "/win32/Wireshark-win32-" + versions.oldoldstable + ".exe",
+        icon: WINDOWS_LOGO_PATH,
+      },
+      {
+        title: "Windows x86 PortableApps®",
+        link:
+          download_prefix + "/win32/WiresharkPortable32_" + versions.oldoldstable + ".paf.exe",
+        icon: WINDOWS_LOGO_PATH,
+      },
+      {
+        title: "macOS Arm Disk Image",
+        link:
+          download_prefix + "/osx/Wireshark%20" + versions.oldoldstable + "%20Arm%2064.dmg",
+        icon: APPLE_LOGO_PATH,
+      },
+      {
+        title: "macOS Intel Disk Image",
+        link:
+          download_prefix + "/osx/Wireshark%20" + versions.oldoldstable + "%20Intel%2064.dmg",
+        icon: APPLE_LOGO_PATH,
+      },
+      {
+        title: "Source Code",
+        link:
+          download_prefix + "/src/wireshark-" + versions.oldoldstable + ".tar.xz",
+        icon: CODE_ICON_PATH,
+      },
+    ],
     developmentRelease: [
       {
         title: "Windows x64 Installer",
@@ -169,6 +213,15 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         content={accordionContent.oldStableRelease}
         variant="bordered"
       />
+      {versions.oldoldstable == null ? (
+        ""
+      ) : (
+        <Accordion
+          title={"Older Stable Release: " + versions.oldoldstable}
+          content={accordionContent.oldOldStableRelease}
+          variant="bordered"
+        />
+      )}
       {versions.development == null || versions.development == versions.stable ? (
         ""
       ) : (
