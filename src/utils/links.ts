@@ -51,6 +51,10 @@ const links = {
     name: "Donate",
     url: "https://wiresharkfoundation.org/donate/"
   },
+  apac24: {
+    name: "Apac 24",
+    url: "/register/apac-24"
+  },
   getAcquainted: {
       name: "Get Acquainted",
       subLinks: [
