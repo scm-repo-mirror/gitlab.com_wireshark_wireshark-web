@@ -17,7 +17,7 @@ const links = {
   },
   learn: {
     name: "Learn",
-    url: "/#educationalContent"
+    url: "/learn"
   },
   sharkFest: {
       name: "SharkFest",
@@ -170,6 +170,11 @@ export const sponsorLinks = [
         url: "https://www.fmad.io/",
         name: "fmadio",
         imgPath: "/assets/img/sponsors/fmadio.png"
+    },
+    {
+        url: "https://allegro-packets.com/en/",
+        name: "Allegro Packets",
+        imgPath: "/assets/img/sponsors/allegro.png"
     },
     {
         url: "https://www.profitap.com/",

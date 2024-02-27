@@ -1,32 +1,12 @@
 @use "../../styles/breakpoints" as b;
 
-@keyframes primary {
-  from {
-    left: 0%;
-  }
-
-  to {
-    left: -100%;
-  }
-}
-
 @keyframes scroll {
   0% {
-    left: 0%;
+    left: 35%;
   }
 
   100% {
-    left: -160%;
-  }
-}
-
-@keyframes secondary {
-  from {
-    left: 100%;
-  }
-
-  to {
-    left: 0%;
+    left: -100%;
   }
 }
 
@@ -70,9 +50,5 @@
 }
 
 .primary {
-  animation: scroll 55s linear infinite;
-}
-
-.secondary {
-  animation: secondary 55s linear infinite;
+  animation: scroll 100s linear infinite;
 }

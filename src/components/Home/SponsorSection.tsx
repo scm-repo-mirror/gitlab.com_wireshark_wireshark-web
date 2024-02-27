@@ -9,7 +9,7 @@ const SponsorSection: preact.FunctionComponent = () => {
         <Carousel data={sponsorLinks} />
         <h3>
           <a className="aDark" href="/members">
-            Meet our members
+            Meet our members & sponsors
           </a>{" "}
         </h3>
       </div>
