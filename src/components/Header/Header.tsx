@@ -14,10 +14,10 @@ const Header: FunctionComponent<HeaderProps> = ({ isLightMode, setIsLightMode })
     <Fragment>
       <div className={styles.topBannerWrapper}>
         {/* Top banner */}
-        <a href={links.members.url}>
+        <a href={links.apac24.url}>
           <div className={styles.callToAction}>
-          Huge thanks to our Platinum Members Endace and LiveAction, <br/>
-          and our Silver Member Veeam, for supporting the Wireshark Foundation and project.
+          ANNOUNCEMENT: Live Wireshark University & Allegro Packets online APAC Wireshark Training Session <br/>
+          April 17th, 2024 | 14:30-16:00 SGT (UTC+8) | Online
           </div>
         </a>
         <Switcher isLightMode={isLightMode} setIsLightMode={setIsLightMode} />
