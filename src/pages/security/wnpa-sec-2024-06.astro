@@ -1,0 +1,103 @@
+---
+// Do not edit. Generated from wnpa-sec-2024-06.yml and security-advisory-template.astro by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `4.2.0 to 4.2.3, 4.0.0 to 4.0.13`;
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+const references = ``;
+const issue_ids = ['19695'];
+const cve_ids = ['2024-2955'];
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2024-06 T.38 dissector crash">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2024-06 &#183; T.38 dissector crash</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> T.38 dissector crash</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2024-06</p>
+    
+    <p><strong>Date:</strong> March 27, 2024</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
+    
+    <p><strong>Fixed versions:</strong> 4.2.4, 4.0.14</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The T.38 protocol dissector could crash.
+<!--
+    Fixed in master: 6fd3af5e99
+    Fixed in release-4.2: 7be4bbb413d
+    Fixed in release-4.0: c04f268605c
+    Fixed in release-3.6: n/a
+-->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+Discovered
+in our internal testing environment.
+We are unaware of any exploits for this issue.
+It may be possible to make Wireshark
+crash
+<!--
+consume excessive CPU resources
+-->
+by injecting a malformed packet onto the wire or
+by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 4.2.4, 4.0.14 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>
