@@ -187,6 +187,11 @@ export const sponsorLinks = [
         imgPath: "/assets/img/sponsors/ntop.png"
     },
     {
+        url: "https://riverbed.com",
+        name: "Riverbed",
+        imgPath: "/assets/img/sponsors/riverbed-white.png"
+    },
+    {
         url: "https://www.hostingsolutions.it/en/",
         name: "Hosting Solutions",
         imgPath: "/assets/img/sponsors/hosting-solutions.png"
