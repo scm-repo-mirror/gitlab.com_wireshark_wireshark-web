@@ -87,12 +87,12 @@ const Download: preact.FunctionComponent = () => {
             </li>
             <li>
               <a href="https://1.eu.dl.wireshark.org">
-                Wireshark Foundation (https, nl)
+                Wireshark Foundation (https, fi)
               </a>
             </li>
             <li>
               <a href="https://1.as.dl.wireshark.org">
-                Wireshark Foundation (https, singapore)
+                Wireshark Foundation (https, sg)
               </a>
             </li>
             <li>
