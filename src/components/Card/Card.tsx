@@ -3,7 +3,7 @@ import Modal from "../Modal/Modal";
 import { ModalData } from "../Modal/types";
 import useRenderVideoEmbed from "../../hooks/useRenderVideoEmbed";
 
-interface CardProps {
+export interface CardProps {
   id?: string;
   title: string;
   subtitle: string;

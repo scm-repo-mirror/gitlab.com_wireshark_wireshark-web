@@ -1,12 +1,21 @@
 ---
 import InfoPage from "../layouts/InfoPage.astro";
 import links from "../utils/links";
+import WiresharkUContent from "../components/Learn/WiresharkUContent";
 ---
 
 <style lang="scss">
     #wireshark-university {
-        h2, h4 {
+
+        .top-section {
+            margin-bottom: 4rem;
+        }
+        h3, h4 {
             margin-bottom: 0;
+        }
+        strong {
+            text-transform: uppercase;
+            font-size: 1.2rem;
         }
         
         .info-reg {
@@ -24,18 +33,23 @@ import links from "../utils/links";
 
 <InfoPage title="Wireshark • Learn">
     <section id="wireshark-university">
-        <h1>Wireshark University</h1>
-        <p>Check here to learn about upcoming opportunities to learn packet analysis with Wireshark experts.</p>
+        <div class="top-section">
+            <h1>WIRESHARK UNIVERSITY</h1>
+            <p>Check here to learn about upcoming opportunities to learn packet analysis with Wireshark experts.</p>
+            <h2><a href="#WiresharkUniversityUS">US</a> || <a href="#WiresharkUniversityEU">EUROPE</a> || <a href="#WiresharkUniversityASIA">ASIA</a></h2>
+        </div>
+        <WiresharkUContent client:load />
+        <h2 id="WiresharkUniversityASIA">WIRESHARK UNIVERSITY ASIA</h2>
 
         <div>
-            <h2>Wireshark University & Allegro Packets online APAC Wireshark Training Session:</h2>
-            <h3><a href={links.apac24.url}>Identifying indications of Compromise (IoC) using Allegro Network Multimeter & Wireshark</a></h3>
+            <h3>Wireshark University & Allegro Packets online APAC Wireshark Training Session:</h3>
+            <h4><a href={links.apac24.url}>Simplifying troubleshooting in modern networks using Wireshark + Allegro Packets</a></h4>
             <div class="info-reg">
-                <p><b>April 17th, 2024<br/>
-                14:30-16:00</b> SGT (UTC+8)<br/>
-                <b>14:30</b> Welcome by Gerald Combs<br/>
-                <b>14:40-15:00</b> Allegro Packets<br/>
-                <b>15:00-16:00</b> Phill Shade<br/>
+                <p><b><strong>July 17th, 2024</strong><br/>
+                10:00-11:55</b> SGT (UTC+8)<br/>
+                <b>10:00-10:05</b> Gerald Combs' welcome<br/>
+                <b>10:05-11:40</b> Phill Shade's training<br/>
+                <b>11:40-11:55</b> Allegro Packets<br/>
                 <b>S$65 (Singapore Dollars)</b>
             </p>
                 <a href={links.apac24.url}><button class="primary-button">Register Now</button></a>
@@ -51,7 +65,7 @@ import links from "../utils/links";
 
             <h4>Allegro Packets' Network Analysis & Packet Capture Solutions</h4>
             <p>
-            Allegro Packets offers cost-effective appliances for high-performance network analysis and packet capturing, ranging from 1 to 400G. These appliances, known as "Allegro Network Multimeters" provide highly granular and detailed analysis through powerful software algorithms. They effectively uncover network problems, performance bottlenecks, and protocol disturbances. With advanced incident monitoring capabilities based on thresholds and regular expressions, Allegro Network Multimeters proactively assist IT teams and service providers in network performance management, root cause analysis, and making informed network-related decisions, including security considerations.<br/><br/>
+            Allegro Packets offers the world's fastest 240Gbps(60Mpps), L2-to-L7 packet analyzer for IT/OT/IoT Metadata Observability with one-second granularity and Microburst(ms) in real time for long term. These appliances, known as "Allegro Network Multimeters" provide highly granular and detailed analysis through innovative system architecture and powerful software algorithms. They effectively uncover network problems, performance bottlenecks, and protocol disturbances. With advanced incident monitoring capabilities based on thresholds and notifications, Allegro Network Multimeters proactively assist IT teams and service providers in network performance management, root cause analysis, and simplifying informed network-related decisions, including security considerations. <br/><br/>
             Learn more at: <a target="_blank" rel="noopener noreferrer" href="https://allegro-packets.com/en/">https://allegro-packets.com/en/</a>
             </p>
         </div>
