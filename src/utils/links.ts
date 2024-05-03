@@ -200,5 +200,10 @@ export const sponsorLinks = [
         url: "https://digitalocean.com",
         name: "DigitalOcean",
         imgPath: "/assets/img/sponsors/digital-ocean.png"
+    },
+    {
+        url: "https://npcap.com/",
+        name: "Npcap",
+        imgPath: "/assets/img/sponsors/npcap.png"
     }
 ]
