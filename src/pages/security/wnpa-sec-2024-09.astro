@@ -1,0 +1,101 @@
+---
+// Do not edit. Generated from wnpa-sec-2024-09.yml and security-advisory-template.astro by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `4.2.0 to 4.2.4, 4.0.0 to 4.0.14, 3.6.0 to 3.6.22`;
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+const references = ``;
+const issue_ids = ['19782', '19783', '19784'];
+const cve_ids = ['2024-4855'];
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2024-09 Editcap secret injection crash">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2024-09 &#183; Editcap secret injection crash</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Editcap secret injection crash</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2024-09</p>
+    
+    <p><strong>Date:</strong> May 15, 2024</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
+    
+    <p><strong>Fixed versions:</strong> 4.2.5, 4.0.15, 3.6.23</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The editcap command line utility could crash when injecting secrets while writing multiple files.
+<!--
+    Fixed in master: be3550b3b1
+    Fixed in release-4.2: 32bde22d9b
+    Fixed in release-4.0: f6cb547426d
+    Fixed in release-3.6: xxx
+-->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+Discovered by Dawei Wang and Geng Zhou, from Zhongguancun Laboratory.
+</p>
+
+<p>
+We are unaware of any active exploits for this issue.
+It may be possible to make editcap
+crash
+by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 4.2.5, 4.0.15, 3.6.23 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

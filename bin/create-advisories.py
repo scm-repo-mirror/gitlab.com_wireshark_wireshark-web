@@ -106,13 +106,13 @@ def main():
 
         # Jinja2 replacements from when we used Mynt
         # XXX We should probably switch to string.Template.
-        advisory['body'] = re.sub('{{\s*fixed_versions\s+}}', advisory['fixed_versions'], advisory['body'])
+        advisory['body'] = re.sub(r'{{\s*fixed_versions\s+}}', advisory['fixed_versions'], advisory['body'])
         try:
-            advisory['affected_versions'] = re.sub('{{\s* start_version\s*}}', advisory['start_version'], advisory['affected_versions'])
+            advisory['affected_versions'] = re.sub(r'{{\s* start_version\s*}}', advisory['start_version'], advisory['affected_versions'])
         except KeyError:
             pass
         try:
-            advisory['affected_versions'] = re.sub('{{\s* end_version\s*}}', advisory['end_version'], advisory['affected_versions'])
+            advisory['affected_versions'] = re.sub(r'{{\s* end_version\s*}}', advisory['end_version'], advisory['affected_versions'])
         except KeyError:
             pass
 

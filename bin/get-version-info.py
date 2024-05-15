@@ -25,9 +25,9 @@ top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'generator':   os.path.basename(__file__),
-    'stable':           '4.2.4',
-    'oldstable':        '4.0.14',
-    'oldoldstable':     '3.6.22',
+    'stable':           '4.2.5',
+    'oldstable':        '4.0.15',
+    'oldoldstable':     '3.6.23',
     'development':      None,
     #'development':      '4.3.0rc1',
     # 'stable_log':       '0.0.0',
@@ -108,11 +108,11 @@ def get_signature_info(version, os, arch):
     try:
         sparkle_signature = relinfo['DEFAULT']['sparkle_signature']
         installer_sha256 = relinfo['DEFAULT']['dmg_sha256']
-        print(f'Got {sparkle_signature}, {installer_sha256} MiB for {relinfo_ini}')
+        print(f'Got {sparkle_signature}, {installer_sha256} for {relinfo_ini}')
     except KeyError:
         sparkle_signature = '<no signature>'
         installer_sha256 = relinfo['DEFAULT']['nsis_sha256']
-        print(f'Got {installer_sha256} MiB for {relinfo_ini}')
+        print(f'Got {installer_sha256} for {relinfo_ini}')
 
     return {
         'sparkle_signature': sparkle_signature,

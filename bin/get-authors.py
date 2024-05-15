@@ -30,7 +30,7 @@ version = u'master'
 
 def try_url(url):
     authors = []	# Too bad dictionaries don't preserve sequence order
-    pat = '(.+)\s+<(.+\[AT].+)>'
+    pat = r'(.+)\s+<(.+\[AT].+)>'
     req_headers = { 'User-Agent': 'Wireshark get-authors' }
     req = urllib.request.Request(url, headers=req_headers)
     authfile = urllib.request.urlopen(req)

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.18">
+<title>Wireshark 4.0.15 Release Notes</title>
+<link rel="stylesheet" href="./ws.css">
+<!--[if IE]><base target="_blank"><![endif]-->
+</head>
+<body class="article">
+
+<div class="sect1">
+<h2 id="_whats_new">What’s New</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><em>We do not ship official 32-bit Windows packages for Wireshark 4.0 and later</em>.
+If you need to use Wireshark on that platform, we recommend using the latest 3.6 release.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/17779">Issue 17779</a></p>
+</div>
+<div class="sect2">
+<h3 id="_bug_fixes">Bug Fixes</h3>
+<div class="paragraph">
+<p>The following vulnerabilities have been fixed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2024-07">wnpa-sec-2024-07</a>
+MONGO and ZigBee TLV dissector infinite loops.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/19726">Issue 19726</a>.
+<a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-4854">CVE-2024-4854</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2024-08">wnpa-sec-2024-08</a>
+The editcap command line utility could crash when chopping bytes from the beginning of a packet.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/19724">Issue 19724</a>.
+<a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-4853">CVE-2024-4853</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2024-09">wnpa-sec-2024-09</a>
+The editcap command line utility could crash when injecting secrets while writing multiple files.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/19782">Issue 19782</a>.
+<a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-4855">CVE-2024-4855</a>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following bugs have been fixed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Flow Graph scrolls in the wrong direction vertically when pressing Up/Down. <a href="https://gitlab.com/wireshark/wireshark/-/issues/12932">Issue 12932</a>.</p>
+</li>
+<li>
+<p>TCP Stream Window Scaling not working in version 2.6.1 and later. <a href="https://gitlab.com/wireshark/wireshark/-/issues/15016">Issue 15016</a>.</p>
+</li>
+<li>
+<p>TCP stream graphs (Window scaling) axis display is confusing. <a href="https://gitlab.com/wireshark/wireshark/-/issues/17425">Issue 17425</a>.</p>
+</li>
+<li>
+<p>LUA get_dissector does not give the correct dissector under 32-bit version. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18367">Issue 18367</a>.</p>
+</li>
+<li>
+<p>Lua: Segfault when registering a field or expert info twice. <a href="https://gitlab.com/wireshark/wireshark/-/issues/19194">Issue 19194</a>.</p>
+</li>
+<li>
+<p>SSH can not decrypt when KEX is <a href="/cdn-cgi/l/email-protection#721107000417404747434b5f011a13404744321e1b1001011a5c1d0015"><span class="__cf_email__" data-cfemail="c4a7b1b6b2a1f6f1f1f5fde9b7aca5f6f1f284a8ada6b7b7aceaabb6a3">[email protected]</span></a>. <a href="https://gitlab.com/wireshark/wireshark/-/issues/19240">Issue 19240</a>.</p>
+</li>
+<li>
+<p>Win64 4.1.0rc0: Crash in Capture Options after closing Manage Interfaces. <a href="https://gitlab.com/wireshark/wireshark/-/issues/19287">Issue 19287</a>.</p>
+</li>
+<li>
+<p>NAS 5G message container dissection. <a href="https://gitlab.com/wireshark/wireshark/-/issues/19793">Issue 19793</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_features">New and Updated Features</h3>
+<div class="paragraph">
+<p>There are no new or updated features in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_protocol_support">New Protocol Support</h3>
+<div class="paragraph">
+<p>There are no new protocols in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_protocol_support">Updated Protocol Support</h3>
+<div class="paragraph">
+<p>5co_legacy, DOCSIS MAC MGMT, FC FZS, GQUIC, IPARS, MONGO, NAS-5GS, PTP, SSH, and TIPC</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_capture_file_support">New and Updated Capture File Support</h3>
+<div class="paragraph">
+<p>There is no new or updated capture file support in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_file_format_decoding_support">Updated File Format Decoding Support</h3>
+<div class="paragraph">
+<p>There is no updated file format support in this release.</p>
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>
