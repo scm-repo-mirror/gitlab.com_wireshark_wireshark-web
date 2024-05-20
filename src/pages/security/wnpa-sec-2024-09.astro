@@ -2,7 +2,7 @@
 // Do not edit. Generated from wnpa-sec-2024-09.yml and security-advisory-template.astro by create-advisories.py.
 import InfoPage from "../../layouts/InfoPage.astro";
 
-const affected_versions = `4.2.0 to 4.2.4, 4.0.0 to 4.0.14, 3.6.0 to 3.6.22`;
+const affected_versions = `4.2.0 to 4.2.4, 4.0.0 to 4.0.14, 3.6.0 to 3.6.23`;
 
 const related = ``;
 var related_html = "";
@@ -53,7 +53,7 @@ if (references || issue_ids.length > 0 || cve_ids.length > 0) {
 
     <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
     
-    <p><strong>Fixed versions:</strong> 4.2.5, 4.0.15, 3.6.23</p>
+    <p><strong>Fixed versions:</strong> 4.2.5, 4.0.15, 3.6.24</p>
 
     {/* Optional */}
 
@@ -70,7 +70,7 @@ The editcap command line utility could crash when injecting secrets while writin
     Fixed in master: be3550b3b1
     Fixed in release-4.2: 32bde22d9b
     Fixed in release-4.0: f6cb547426d
-    Fixed in release-3.6: xxx
+    Fixed in release-3.6: 00bc42b4cfe
 -->
 </p>
 
@@ -91,7 +91,7 @@ someone to read a malformed packet trace file.
 <h2>Resolution</h2>
 
 <p>
-Upgrade to Wireshark 4.2.5, 4.0.15, 3.6.23 or later.
+Upgrade to Wireshark 4.2.5, 4.0.15, 3.6.24 or later.
 </p>
 
 </div>

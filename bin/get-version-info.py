@@ -27,7 +27,7 @@ version_info = {
     'generator':   os.path.basename(__file__),
     'stable':           '4.2.5',
     'oldstable':        '4.0.15',
-    'oldoldstable':     '3.6.23',
+    'oldoldstable':     '3.6.24',
     'development':      None,
     #'development':      '4.3.0rc1',
     # 'stable_log':       '0.0.0',
