@@ -11,8 +11,8 @@ import configparser
 import json
 import os.path
 import re
+import subprocess
 import sys
-import time
 import traceback
 import urllib.request, urllib.error, urllib.parse
 from email.utils import parsedate_tz
@@ -166,7 +166,7 @@ def get_dfilter_list(version):
 
     with open(os.path.join(top_dir, 'data/dfilter-db', dfilter_file), 'w') as dfilter_f:
         dfilter_f.write(dfilter_lines)
-        print(f'\nFetched {dfilter_file}')
+        print(f'Fetched {dfilter_file}')
 
 
 # The server returns GMT dates. We might want to add a local-fudged time value.
@@ -245,9 +245,20 @@ def main():
 
     update_pad_xml()
 
+    print()
+
     get_dfilter_list(version_info['stable'])
     get_dfilter_list(version_info['oldstable'])
-    get_dfilter_list(version_info['oldoldstable'])
+    if version_info['oldoldstable']:
+        get_dfilter_list(version_info['oldoldstable'])
+
+    print()
+
+    convert_relnote_path = os.path.join(os.path.dirname(__file__), 'convert-relnote.sh')
+    subprocess.call([convert_relnote_path, version_info['stable']])
+    subprocess.call([convert_relnote_path, version_info['oldstable']])
+    if version_info['oldoldstable']:
+        subprocess.call([convert_relnote_path, version_info['oldoldstable']])
 
     return 0
 

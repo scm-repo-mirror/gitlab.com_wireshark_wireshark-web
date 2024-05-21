@@ -12,7 +12,7 @@ UPDATEDIR="$( realpath "$BASEDIR/../update/relnotes" )"
 VER_FILE="wireshark-$VERSION.html"
 RELEASE_NOTES=$( curl --silent --fail "https://www.wireshark.org/download/automated/.release/release-notes-$VERSION.html" )
 
-echo "Generating $UPDATEDIR/$VER_FILE"
+echo "Generating update/relnotes/$( basename "$VER_FILE" )"
 
 # Nice things are always just out of reach.
 # https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=16337
@@ -57,7 +57,7 @@ FIN
 
 ( cd "$UPDATEDIR" && git add "$VER_FILE" )
 
-echo "Generating $VER_FILE"
+echo "Generating src/pages/docs/relnotes/_src/$( basename "$VER_FILE" )"
 
 cd "$BASEDIR/../src/pages/docs/relnotes/_src"
 
