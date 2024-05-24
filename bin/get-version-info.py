@@ -15,7 +15,9 @@ import subprocess
 import sys
 import traceback
 import urllib.request, urllib.error, urllib.parse
+
 from email.utils import parsedate_tz
+from string import Template
 
 #
 # Global variables
@@ -67,6 +69,27 @@ version_info = {
         'development': { 'pub_date': None }
     },
 }
+
+update_relnote_tmpl = Template('''\
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.18">
+<title>Wireshark ${version} Release Notes</title>
+<link rel="stylesheet" href="./ws.css">
+<!--[if IE]><base target="_blank"><![endif]-->
+</head>
+<body class="article">
+
+${whats_new}
+
+</body>
+</html>
+''')
+
 
 #
 # Functions
@@ -169,6 +192,58 @@ def get_dfilter_list(version):
         print(f'Fetched {dfilter_file}')
 
 
+def convert_release_note(version):
+    release_note_file = f'wireshark-{version}.html'
+    req = urllib.request.Request(f'{url_pfx}automated/.release/release-notes-{version}.html')
+    resp = urllib.request.urlopen(req)
+    release_note_lines = resp.read().decode('utf-8')
+
+    if len(release_note_lines) < 1 * 1000:
+        sys.stderr.write(f'{release_note_lines} has length {len(release_note_lines)}\n')
+        sys.exit(1)
+
+    wn_proc = subprocess.run(
+        [
+            'xmllint',
+            '--html',
+            '--format',
+            '--xpath', '/html/body[@class="article"]/div[@id="content"]/div[@class="sect1"]/h2[@id="_whats_new"]/..',
+            '-'
+        ],
+        encoding='utf-8',
+        input=release_note_lines,
+        capture_output=True
+    )
+    if wn_proc.returncode:
+        sys.stderr.write(wn_proc.stderr)
+        return wn_proc.returncode
+
+    whats_new = re.sub(r's/ *target="_top"', '', wn_proc.stdout).strip()
+    with open(os.path.join(top_dir, 'update', 'relnotes', release_note_file), 'w') as relnote_f:
+        relnote_f.write(update_relnote_tmpl.substitute({'version': version, 'whats_new': whats_new}))
+        print(f'Generated update/relnotes/{release_note_file}')
+
+    article_proc = subprocess.run(
+        [
+            'xmllint',
+            '--html',
+            '--format',
+            '--xpath', '/html/body[@class="article"]/*',
+            '-'
+        ],
+        encoding='utf-8',
+        input=release_note_lines,
+        capture_output=True
+    )
+    if article_proc.returncode:
+        sys.stderr.write(article_proc.stderr)
+        return article_proc.returncode
+
+    article = re.sub(r's/ *target="_top"', '', article_proc.stdout)
+    with open(os.path.join(top_dir, 'src', 'pages', 'docs', 'relnotes', '_src', release_note_file), 'w') as relnote_f:
+        relnote_f.write(article)
+        print(f'Generated src/pages/docs/relnotes/_src/{release_note_file}')
+
 # The server returns GMT dates. We might want to add a local-fudged time value.
 def main():
     if version_info['development'] is None:
@@ -254,11 +329,10 @@ def main():
 
     print()
 
-    convert_relnote_path = os.path.join(os.path.dirname(__file__), 'convert-relnote.sh')
-    subprocess.call([convert_relnote_path, version_info['stable']])
-    subprocess.call([convert_relnote_path, version_info['oldstable']])
+    convert_release_note(version_info['stable'])
+    convert_release_note(version_info['oldstable'])
     if version_info['oldoldstable']:
-        subprocess.call([convert_relnote_path, version_info['oldoldstable']])
+        convert_release_note(version_info['oldoldstable'])
 
     return 0
 
