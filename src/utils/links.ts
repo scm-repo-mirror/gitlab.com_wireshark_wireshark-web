@@ -204,6 +204,7 @@ export const sponsorLinks = [
     {
         url: "https://npcap.com/",
         name: "Npcap",
-        imgPath: "/assets/img/sponsors/npcap.png"
+        imgPath: "/assets/img/sponsors/npcap.png",
+        sponsorshipLevel: "silver"
     }
 ]
