@@ -16,7 +16,7 @@ const useRenderVideoEmbed: RenderVideoEmbed = (
       <iframe
         src={videoUrl}
         allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen=""
+        allowFullScreen
         width={width}
         height={height}
         frameBorder="0"
