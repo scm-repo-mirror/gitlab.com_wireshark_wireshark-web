@@ -1,7 +1,6 @@
 import Accordion from "../Accordion/Accordion";
 import styles from "./Download.module.scss";
 import versions from "./Versions.json";
-import { THEME_OPTIONS } from '../../utils/types';
 
 const APPLE_LOGO_PATH = "/assets/icons/phosphor/apple-logo.svg";
 const WINDOWS_LOGO_PATH = "/assets/icons/phosphor/windows-logo.svg";

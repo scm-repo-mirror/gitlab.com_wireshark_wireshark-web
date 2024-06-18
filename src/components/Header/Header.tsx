@@ -1,5 +1,4 @@
-import { Fragment, FunctionComponent } from "preact";
-import { useContext, useEffect } from 'preact/hooks';
+import { FunctionComponent } from "preact";
 import styles from "./Header.module.scss";
 import links from "../../utils/links";
 import Switcher from "../Switcher/Switcher";
@@ -11,12 +10,12 @@ interface HeaderProps {
 
 const Header: FunctionComponent<HeaderProps> = ({ isLightMode, setIsLightMode }) => {
   return (
-    <Fragment>
+    <div className={styles.headerContainer}>
       <div className={styles.topBannerWrapper}>
         {/* Top banner */}
         <a href={links.sharkFest.url}>
           <div className={styles.callToAction}>
-          Join us June 15-20 for SharkFest'24 US, the official Wireshark Developer & User Conference
+          Join us this 4-8 November in Vienna for SharkFest'24 EUROPE, the official Wireshark Developer and User Conference
           </div>
         </a>
         <Switcher isLightMode={isLightMode} setIsLightMode={setIsLightMode} />
@@ -38,29 +37,19 @@ const Header: FunctionComponent<HeaderProps> = ({ isLightMode, setIsLightMode })
           <nav className={styles.mainNav} role="navigation" aria-label="Main">
             <ul>
               <li>
-                <a href={links.news.url}>{links.news.name}</a>
+                <a href={links.download.url}>{links.download.name}</a>
+              </li>
+              <li>
+                <a href={links.shop.url}>{links.shop.name}</a>
               </li>
               <li>
                 <a href={links.learn.url}>{links.learn.name}</a>
               </li>
               <li>
-                <a href={links.sharkFest.url}>{links.sharkFest.name}</a>
+                <a href={links.about.url}>{links.about.name}</a>
               </li>
-              <li aria-haspopup="true">
-                <a href="#">
-                  {links.getAcquainted.name}
-                  <img
-                    src={isLightMode ? "/assets/icons/angle-arrow-down.svg" : "/assets/icons/angle-down-white.svg"}
-                    alt="Angle arrow down"
-                  />
-                </a>
-                <ul className={styles.mainNavDropDown}>
-                  {links.getAcquainted.subLinks.map((subLink) => (
-                    <li>
-                      <a href={subLink.url}>{subLink.name}</a>
-                    </li>
-                  ))}
-                </ul>
+              <li>
+                <a href={links.blog.url}>{links.blog.name}</a>
               </li>
               <li aria-haspopup="true">
                 <a href="#">
@@ -95,9 +84,6 @@ const Header: FunctionComponent<HeaderProps> = ({ isLightMode, setIsLightMode })
                 </ul>
               </li>
               <li>
-                <a href={links.shop.url}>{links.shop.name}</a>
-              </li>
-              <li>
                 <a href={links.members.url}>{links.members.name}</a>
               </li>
             </ul>
@@ -109,7 +95,7 @@ const Header: FunctionComponent<HeaderProps> = ({ isLightMode, setIsLightMode })
           </a>
         </div>
       </header>
-    </Fragment>
+    </div>
   );
 };
 

@@ -6,7 +6,7 @@ import SponsorBanners from "../SponsorBanners/SponsorBanners";
 const DownloadSection: preact.FunctionComponent = () => {
   return (
     <section id={styles.download}>
-      <h1>Download Wireshark</h1>
+      <h2>Download Wireshark</h2>
       <div className={styles.downloadWrapper}>
         <DownloadAccordion />
         <SponsorBanners />

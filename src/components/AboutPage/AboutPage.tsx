@@ -104,7 +104,6 @@ const AboutPage: preact.FunctionComponent = () => {
           Output can be exported to XML, PostScript&#174;, CSV, or plain text
         </li>
       </ul>
-      <h2 id="authors">Authors</h2>
     </section>
   );
 };

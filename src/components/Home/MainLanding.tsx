@@ -1,7 +1,6 @@
 import { FunctionComponent } from "preact";
 import useScrollToDownloads from "../../hooks/useScrollToDownloads";
 import styles from "./Homepage.module.scss";
-import links from "../../utils/links";
 
 const MainLanding: FunctionComponent = () => {
   const { handleDownloadClick } = useScrollToDownloads();
@@ -20,7 +19,7 @@ const MainLanding: FunctionComponent = () => {
             />
             <h2>Download Wireshark Now</h2>
             <img
-              src="/assets/icons/right-arrow-blue.png"
+              src="/assets/icons/right-arrow-light-blue.png"
               alt="Right arrow"
               width="25px"
               height="14px"
@@ -34,11 +33,8 @@ const MainLanding: FunctionComponent = () => {
           </h3>
           <div className={styles.buttonContainer}>
             <button onClick={handleDownloadClick} className="primary-button">
-              Get started
+              Download
             </button>
-            <a target="_blank" rel="noreferrer" href={links.donate.url}><button className="primary-button">
-              {links.donate.name}
-            </button></a>
           </div>
         </div>
         <div className={styles.rightSide}>

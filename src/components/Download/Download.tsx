@@ -12,7 +12,7 @@ const Download: preact.FunctionComponent = () => {
         <h1>Download Wireshark</h1>
         <p>
           The current stable release of Wireshark is {versions.stable}. It
-          supersedes all previous releases.
+          supersedes all previous releases. 
           {versions.development != null && versions.development != versions.stable && (
             <span>
               You can also download the latest development release (

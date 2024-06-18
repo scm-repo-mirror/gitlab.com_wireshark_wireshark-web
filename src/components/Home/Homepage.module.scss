@@ -90,13 +90,6 @@
             margin-bottom: 0;
             padding-left: .5rem;
             padding-right: .6rem;
-            font-family: fonts.$normal;
-            color: colors.$color-primary;
-
-            @media screen and (max-width: b.$desktop) {
-                letter-spacing: -1px;
-                font-size: 1.2rem;
-            }
         }
 
         h3 {
@@ -123,7 +116,9 @@
 }
 
 #download {
-    h1, p {
+    padding-top: 4rem;
+    
+    h2, p {
         text-align: center;
     }
 
@@ -150,7 +145,31 @@
     }
 
     .sponsorWrapper {
-        padding-bottom: 3rem;
+        padding: 3rem;
+
+        h3 {
+            color: white;
+            text-align: center;
+        }
+        
+        div {
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            padding-bottom: 3rem;
+
+            @media screen and (max-width: b.$tablet) {
+                flex-direction: column;
+
+                img:nth-child(2) {
+                    margin-top: 3rem;
+                }
+            }
+
+            img {
+                max-width: 250px;
+            }
+        }
     }
 }
 
@@ -159,7 +178,7 @@
 
     .cardsContainer {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         grid-auto-rows: auto;
         grid-gap: 3rem;
 

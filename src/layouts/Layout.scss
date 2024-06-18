@@ -16,7 +16,7 @@
   --background-rgb: rgb(6, 17, 33);
   --header-text: #cdd9e5;
   --general-text: #adbac7; 
-  --box-shadow: 0 4px 8px 0 rgb(200 199 199 / 8%);
+  --box-shadow: 0 1px 3px 0 rgb(200 199 199 / 4%);
   --color-off-white: #00306e52;
   --secondary-background: #0052ff;
 
@@ -35,7 +35,7 @@
   --background: white;
   --background-rgb: rgb(255, 255, 255);
   --general-text: #000; 
-  --box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  --box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
   --color-off-white: #d1d1d1;
   --secondary-background: #0052ff;
 }
@@ -217,6 +217,10 @@ pre {
 // Including this id here since it wasn't working in the Card or Homepage scss modules
 // I think this is because I'm passing the css id as a prop to the component
 // so the ID is being applied after the render.
+#WiresharkU {
+  display: none;
+}
+
 #Wireshark4 {
   @media screen and (min-width: b.$tablet) {
       display: none;

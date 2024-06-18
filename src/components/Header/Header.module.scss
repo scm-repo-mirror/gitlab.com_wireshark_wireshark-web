@@ -2,6 +2,13 @@
 @use "../../styles/breakpoints" as b;
 @use "../../styles/spacings" as s;
 
+.headerContainer {
+    position: fixed;
+    width: 100%;
+    z-index: 2;
+    top: 0;
+}
+
 .header {
     padding: s.$spacing2rem;
     padding-top: 1rem;
@@ -9,6 +16,7 @@
     text-align: right;
     width: 100%;
     border-bottom: 1px solid rgb(236, 239, 241);
+    background: var(--background);
 
     @media screen and (max-width: b.$tablet) {
         font-size: 1.2rem;

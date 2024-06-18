@@ -55,6 +55,14 @@ const links = {
     name: "Apac 24",
     url: "/register/apac-24"
   },
+  about: {
+    name: "About",
+    url: "/about.html"
+  },
+  blog:  {
+    name: "Blog",
+    url: "https://blog.wireshark.org/"
+},
   getAcquainted: {
       name: "Get Acquainted",
       subLinks: [
