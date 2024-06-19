@@ -9,21 +9,13 @@ const MainLanding: FunctionComponent = () => {
     <section id={styles.mainLanding}>
       <div className={styles.mainWrapper}>
         <div className={styles.leftSide}>
-          <a onClick={handleDownloadClick}>
+          <a href="#homeMemberLink" onClick={handleDownloadClick}>
             <img
               src="/assets/icons/wireshark-fin.png"
               srcset="/assets/icons/wireshark-fin@2x.png 2x"
               alt="Wireshark fin"
               width="30px"
               height="30px"
-            />
-            <h2>Download Wireshark Now</h2>
-            <img
-              src="/assets/icons/right-arrow-light-blue.png"
-              alt="Right arrow"
-              width="25px"
-              height="14px"
-              className={styles.rightArrow}
             />
           </a>
           <h1>The world's most popular network protocol analyzer</h1>
@@ -32,9 +24,11 @@ const MainLanding: FunctionComponent = () => {
             across many commercial and non-profit enterprises.
           </h3>
           <div className={styles.buttonContainer}>
-            <button onClick={handleDownloadClick} className="primary-button">
-              Download
-            </button>
+            <a href="#homeMemberLink">
+              <button href="#homeMemberLink" className="primary-button">
+                Download
+              </button>
+            </a>
           </div>
         </div>
         <div className={styles.rightSide}>

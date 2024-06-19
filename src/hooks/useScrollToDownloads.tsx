@@ -1,7 +1,7 @@
 const useScrollToDownloads = () => {
   const handleDownloadClick = (): void => {
     window.scrollTo({
-      top: 2000,
+      top: 1600,
       left: 0,
       behavior: "smooth",
     });

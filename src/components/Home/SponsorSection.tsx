@@ -11,7 +11,7 @@ const SponsorSection: preact.FunctionComponent = () => {
           <img src="/assets/img/sponsors/liveaction.png" alt="LiveAction Logo" />
         </div>
         <h3>
-          <a className="aDark" href="/members">
+          <a id="homeMemberLink" className="aDark" href="/members">
             Meet our members & sponsors
           </a>{" "}
         </h3>
