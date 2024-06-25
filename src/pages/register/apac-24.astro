@@ -2,13 +2,12 @@
 import InfoPage from "../../layouts/InfoPage.astro";
 ---
 
-<script>
-    setTimeout(() => {
-        document?.querySelector?.(".pretix-widget-attribution").style.setProperty("opacity", 0)
-    }, 300)
-</script>
-
 <InfoPage title="Wireshark • Wireshark University & Allegro Packets online APAC Wireshark Training Session.">
+    <script>
+        setTimeout(() => {
+            document?.querySelector?.(".pretix-widget-attribution").style.setProperty("opacity", 0)
+        }, 300)
+    </script>
     <pretix-widget event="https://ticketing.wireshark.org/sf/WSAllegro2/" single-item-select="button"></pretix-widget>
     <noscript>
        <div class="pretix-widget">
