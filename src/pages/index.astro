@@ -8,13 +8,13 @@ import DownloadSection from "../components/Home/DownloadSection";
 import SponsorSection from "../components/Home/SponsorSection";
 ---
 
-<script is:inline src="/mirrors.js"></script>
-<script is:inline src="/js/update_mirror_url.js"></script>
-<script type="module">
-    update_mirror_url();
-</script>
-
 <Layout title="Wireshark · Go Deep">
+    <script is:inline src="/mirrors.js"></script>
+    <script is:inline src="/js/update_mirror_url.js"></script>
+    <script type="module">
+        update_mirror_url();
+    </script>
+
     <main>
         <MainLanding client:load />
         <EducationalContent />
