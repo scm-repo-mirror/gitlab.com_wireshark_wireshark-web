@@ -13,11 +13,6 @@ export interface LayoutProps {
 const { title, rss_title = "", rss_url = "" } = Astro.props as LayoutProps;
 ---
 
-<script is:inline>
-    const currentTheme = localStorage.getItem("theme");
-    document.documentElement.className = currentTheme;
-</script>
-
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
@@ -45,6 +40,11 @@ const { title, rss_title = "", rss_url = "" } = Astro.props as LayoutProps;
         <link rel="preload" href="/assets/fonts/Lato-Bold.woff2" />
         <link rel="preload" href="/assets/fonts/Lato-Heavy.woff2" />
         <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico" />
+
+        <script is:inline>
+            const currentTheme = localStorage.getItem("theme");
+            document.documentElement.className = currentTheme;
+        </script>
 
         <!-- Pretix -->
         <link rel="stylesheet" type="text/css" href="https://ticketing.wireshark.org/sf/apac-training-24/widget/v1.css">
