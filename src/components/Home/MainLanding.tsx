@@ -9,7 +9,7 @@ const MainLanding: FunctionComponent = () => {
     <section id={styles.mainLanding}>
       <div className={styles.mainWrapper}>
         <div className={styles.leftSide}>
-          <a href="#homeMemberLink" onClick={handleDownloadClick}>
+          <a href="#downloadLink" onClick={handleDownloadClick}>
             <img
               src="/assets/icons/wireshark-fin.png"
               srcset="/assets/icons/wireshark-fin@2x.png 2x"
@@ -24,8 +24,8 @@ const MainLanding: FunctionComponent = () => {
             across many commercial and non-profit enterprises.
           </h3>
           <div className={styles.buttonContainer}>
-            <a href="#homeMemberLink">
-              <button href="#homeMemberLink" className="primary-button">
+            <a href="#downloadLink">
+              <button href="#downloadLink" className="primary-button">
                 Download
               </button>
             </a>

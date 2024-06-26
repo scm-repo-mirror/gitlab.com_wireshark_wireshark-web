@@ -18,16 +18,12 @@
         display: flex;
         width: 100%;
         justify-content: space-between;
-        padding-top: 4rem;
-        padding-bottom: 4rem;
-        min-height: 500px;
     }
 
     .rightSide {
         display: flex;
         flex-direction: column;
         box-shadow: 1px 0px 44px #00000021;
-        margin-top: 2rem;
         max-height: 510px;
         min-width: 450px;
 
@@ -110,13 +106,18 @@
 }
 
 #about {
-    h1 {
+    padding: 4rem;
+    background: linear-gradient(90deg, rgb(0, 113, 212) 0%, rgb(0, 47, 108) 100%);
+    color: white;
+
+    h2 {
         text-align: center;
     }
 }
 
 #download {
     padding-top: 4rem;
+    padding-bottom: 4rem;
     
     h2, p {
         text-align: center;
@@ -145,9 +146,9 @@
     }
 
     .sponsorWrapper {
-        padding: 3rem;
+        padding: 1rem;
 
-        h3 {
+        p, h2 {
             color: white;
             text-align: center;
         }
@@ -156,7 +157,8 @@
             display: flex;
             align-items: center;
             justify-content: space-evenly;
-            padding-bottom: 3rem;
+            padding-top: 1rem;
+            padding-bottom: 2rem;
 
             @media screen and (max-width: b.$tablet) {
                 flex-direction: column;
@@ -180,10 +182,10 @@
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         grid-auto-rows: auto;
-        grid-gap: 3rem;
+        grid-gap: 10rem;
 
         @media screen and (max-width: b.$desktop) {
-            grid-gap: 1rem;
+            grid-gap: 5rem;
         }
 
         @media screen and (max-width: b.$tablet) {
@@ -192,6 +194,7 @@
 
         @media screen and (max-width: b.$smaller) {
             grid-template-columns: repeat(1, 1fr);
+            grid-gap: 1rem;
         }
     }
 }

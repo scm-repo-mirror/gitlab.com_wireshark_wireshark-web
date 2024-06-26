@@ -20,7 +20,7 @@ const AppWrapper: FunctionComponent = ({ children }) => {
   return (
     <>
       <Header isLightMode={isLightMode} setIsLightMode={setIsLightMode} />
-      <div style={{ marginTop: "150px" }}>{children}</div>
+      <div style={{ marginTop: "130px" }}>{children}</div>
       <Footer />
     </>
   );

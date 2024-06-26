@@ -28,7 +28,7 @@ const Card: preact.FunctionComponent<CardProps> = ({
 
   return (
     <div id={id} className={styles.cardWrapper}>
-      <a href={shouldLinkToModal ? `#modal-${title}` : link}>
+      <a target="_blank" href={shouldLinkToModal ? `#modal-${title}` : link}>
         <div className={styles.imgSection}>
           {imgUrl ? <img src={imgUrl} /> : renderVideoEmbed}
         </div>

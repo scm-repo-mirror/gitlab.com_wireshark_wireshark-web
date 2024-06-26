@@ -61,9 +61,6 @@ const Footer = () => {
               </a>
             </li>
             <li>
-              <a href="/about.html#authors">Authors</a>
-            </li>
-            <li>
               <a href={links.members.url}>{links.members.name}</a>
             </li>
             <li>

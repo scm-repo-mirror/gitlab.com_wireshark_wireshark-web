@@ -15,7 +15,7 @@ const Header: FunctionComponent<HeaderProps> = ({ isLightMode, setIsLightMode })
         {/* Top banner */}
         <a href={links.sharkFest.url}>
           <div className={styles.callToAction}>
-          Join us this 4-8 November in Vienna for SharkFest'24 EUROPE, the official Wireshark Developer and User Conference
+          Join us 4-8 November in Vienna for SharkFest'24 EUROPE, the official Wireshark Developer and User Conference
           </div>
         </a>
         <Switcher isLightMode={isLightMode} setIsLightMode={setIsLightMode} />
