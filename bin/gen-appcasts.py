@@ -8,14 +8,10 @@ gen-appcasts.py - Generate signed Sparkle Appcasts for the latest release.
 #
 
 import argparse
-# import hashlib
 import importlib
 import json
 import os.path
-# import re
-# import subprocess
 import sys
-# import tempfile
 
 from string import Template
 
@@ -95,8 +91,6 @@ def main():
 
     if args.development:
         channel = 'development'
-
-    dmg_version = version_info[channel]
 
     with open(os.path.join(component_path, 'Versions.json'), 'r') as key_f:
         versions = json.load(key_f)
