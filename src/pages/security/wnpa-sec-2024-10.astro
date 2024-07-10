@@ -1,0 +1,108 @@
+---
+// Do not edit. Generated from wnpa-sec-2024-10.yml and security-advisory-template.astro by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `4.2.0 to 4.2.5, 4.0.0 to 4.0.16`;
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+const references = ``;
+const issue_ids = ['19559'];
+const cve_ids = [];
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2024-10 SPRT dissector crash">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2024-10 &#183; SPRT dissector crash</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> SPRT dissector crash</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2024-10</p>
+    
+    <p><strong>Date:</strong> July 10, 2024</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
+    
+    <p><strong>Fixed versions:</strong> 4.2.6, 4.0.16</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The SPRT dissector could crash.
+<!--
+    Fixed in master: 8e5f8de883
+    Fixed in release-4.2: cef77b8fed
+    Fixed in release-4.0: cc67f836c0
+-->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+<!--
+Discovered
+in our internal testing environment.
+by OSS-Fuzz.
+by ...
+-->
+<!--
+We are unaware of any exploits for this issue.
+-->
+It may be possible to make Wireshark
+crash
+<!--
+consume excessive CPU resources
+-->
+by injecting a malformed packet onto the wire or
+by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 4.2.6, 4.0.16 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>
