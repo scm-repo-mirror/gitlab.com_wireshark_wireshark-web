@@ -5,6 +5,7 @@ import versions from "./Versions.json";
 const APPLE_LOGO_PATH = "/assets/icons/phosphor/apple-logo.svg";
 const WINDOWS_LOGO_PATH = "/assets/icons/phosphor/windows-logo.svg";
 const CODE_ICON_PATH = "/assets/icons/phosphor/code.svg";
+const SHOW_OLD_OLD_STABLE = false; // Should this be in Versions.json instead?
 
 // This uses the default prefix set in Versions.json.
 // Pages using this component should have
@@ -212,7 +213,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         content={accordionContent.oldStableRelease}
         variant="bordered"
       />
-      {versions.oldoldstable == null ? (
+      {SHOW_OLD_OLD_STABLE && versions.oldoldstable == null ? (
         ""
       ) : (
         <Accordion
