@@ -213,7 +213,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         content={accordionContent.oldStableRelease}
         variant="bordered"
       />
-      {SHOW_OLD_OLD_STABLE && versions.oldoldstable == null ? (
+      {!SHOW_OLD_OLD_STABLE || versions.oldoldstable == null ? (
         ""
       ) : (
         <Accordion
