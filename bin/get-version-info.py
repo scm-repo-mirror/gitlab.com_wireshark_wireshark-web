@@ -31,7 +31,7 @@ version_info = {
     'oldstable':        '4.0.16',
     'oldoldstable':     '3.6.24',
     # 'development':      None,
-    'development':      '4.3.0rc1',
+    'development':      '4.3.0',
     # 'stable_log':       '0.0.0',
     # 'oldstable_log':    '0.0.0',
     # 'development_log':  '0.0.0',
@@ -96,7 +96,7 @@ ${whats_new}
 #
 
 def get_installer_info(dl_dir, installer):
-    download_path = f'{dl_dir}/{installer}'
+    download_path = f'{dl_dir}/all-versions/{installer}'
     req = urllib.request.Request(f'{url_pfx}{download_path}')
     req.get_method = lambda : 'HEAD'
     installer_info = None
