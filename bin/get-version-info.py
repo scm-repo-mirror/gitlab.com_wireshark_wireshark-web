@@ -192,7 +192,7 @@ def get_dfilter_list(version):
         print(f'Fetched {dfilter_file}')
 
 
-def convert_release_note(version):
+def convert_release_note(version, development_version=False):
     release_note_file = f'wireshark-{version}.html'
     req = urllib.request.Request(f'{url_pfx}automated/.release/release-notes-{version}.html')
     resp = urllib.request.urlopen(req)
@@ -222,6 +222,10 @@ def convert_release_note(version):
     with open(os.path.join(top_dir, 'update', 'relnotes', release_note_file), 'w') as relnote_f:
         relnote_f.write(update_relnote_tmpl.substitute({'version': version, 'whats_new': whats_new}))
         print(f'Generated update/relnotes/{release_note_file}')
+
+    if development_version:
+        # We traditionally haven't published offical release notes for development versions. Should we?
+        return
 
     article_proc = subprocess.run(
         [
@@ -334,7 +338,7 @@ def main():
     if version_info['oldoldstable']:
         convert_release_note(version_info['oldoldstable'])
     if version_info['development']:
-        convert_release_note(version_info['development'])
+        convert_release_note(version_info['development'], True)
 
     return 0
 
