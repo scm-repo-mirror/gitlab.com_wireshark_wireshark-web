@@ -333,6 +333,8 @@ def main():
     convert_release_note(version_info['oldstable'])
     if version_info['oldoldstable']:
         convert_release_note(version_info['oldoldstable'])
+    if version_info['development']:
+        convert_release_note(version_info['development'])
 
     return 0
 
