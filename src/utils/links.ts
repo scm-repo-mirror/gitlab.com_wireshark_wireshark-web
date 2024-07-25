@@ -101,7 +101,7 @@ const links = {
           },
           {
               name: "Mailing Lists",
-              url: "/lists/"
+              url: "https://lists.wireshark.org/"
           },
           {
               name: "Online Tools",
