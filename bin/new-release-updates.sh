@@ -5,19 +5,17 @@ set -e -u -o pipefail
 
 BINDIR=$( dirname "$0" )
 ASTRO_SITE_DIR="$BINDIR/../src"
-WSDEVDIR=~/Development/wireshark
 
-if [ -d "$WSDEVDIR/build" ] ;then
-    pushd .
-    cd "$WSDEVDIR/build"
-    ninja faq_html
-    popd
-    xmllint \
+if FAQ_HTML="$( curl --location https://www.wireshark.org/download/automated/.release/faq.html.gz 2> /dev/null | gzip -d )" && [ -n "$FAQ_HTML" ] ; then
+    printf "%s" "$FAQ_HTML" | xmllint \
         --html \
         --format \
         --xpath '//body/*' \
-        "$WSDEVDIR/build/doc/faq.html" \
+        - \
         > "$ASTRO_SITE_DIR/components/FAQContents/FAQContents.html"
+    printf "Updated FAQ\\n"
+else
+    printf "Failed to update FAQ\\n"
 fi
 
 "$BINDIR/get-version-info.py"
