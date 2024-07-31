@@ -34,5 +34,5 @@ git add "$ASTRO_SITE_DIR/src/pages/news/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]
 git add "$ASTRO_SITE_DIR/src/pages/news/default.astro" 2> /dev/null
 git add "$ASTRO_SITE_DIR/_templates/news_list.html"
 
-cp "$WSDEVDIR/docbook/ws.css" "$ASTRO_SITE_DIR/../public/css/ws.css"
+cp "$WSDEVDIR/doc/ws.css" "$ASTRO_SITE_DIR/../public/css/ws.css"
 git add "$ASTRO_SITE_DIR/../public/css/ws.css"

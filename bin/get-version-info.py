@@ -31,7 +31,7 @@ version_info = {
     'oldstable':        '4.0.16',
     'oldoldstable':     '3.6.24',
     # 'development':      None,
-    'development':      '4.3.0',
+    'development':      '4.3.1',
     # 'stable_log':       '0.0.0',
     # 'oldstable_log':    '0.0.0',
     # 'development_log':  '0.0.0',
