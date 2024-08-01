@@ -1,8 +1,0 @@
-{#
-  book_url: Full URL for the book
-  book_title: Simple title, will be appended with " cover" in alt tags.
-  book_img: Base file name of the cover image.
-#}
-{% macro img_link(book_url, book_title, book_img) %}
-    <a href="{{ book_url }}" onmouseover="self.status='{{ book_title }} cover';return true" onmouseout="self.status='';return true" onfocus="self.status='{{ book_title }} cover';return true" onblur="self.status='';return true"><img src="{{ get_asset('/images/' ~ book_img) }}" alt="Wireshark 101 cover" border="0"></a>
-{% endmacro %} ## img_link

@@ -30,7 +30,6 @@ git add "$ASTRO_SITE_DIR/pages/security/wnpa-sec-[0-9][0-9][0-9][0-9]-[0-9][0-9]
 "$BINDIR/create-news.py"
 git add "$ASTRO_SITE_DIR/src/pages/news/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.astro" 2> /dev/null
 git add "$ASTRO_SITE_DIR/src/pages/news/default.astro" 2> /dev/null
-git add "$ASTRO_SITE_DIR/_templates/news_list.html"
 
 curl --fail --location \
     --output "$ASTRO_SITE_DIR/../public/css/ws.css" \
