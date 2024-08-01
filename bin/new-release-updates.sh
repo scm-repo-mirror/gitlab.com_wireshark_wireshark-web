@@ -6,7 +6,7 @@ set -e -u -o pipefail
 BINDIR=$( dirname "$0" )
 ASTRO_SITE_DIR="$BINDIR/../src"
 
-if FAQ_HTML="$( curl --location https://www.wireshark.org/download/automated/.release/faq.html.gz 2> /dev/null | gzip -d )" && [ -n "$FAQ_HTML" ] ; then
+if FAQ_HTML="$( curl --fail --location https://www.wireshark.org/download/automated/.release/faq.html.gz 2> /dev/null | gzip -d )" && [ -n "$FAQ_HTML" ] ; then
     printf "%s" "$FAQ_HTML" | xmllint \
         --html \
         --format \
