@@ -32,5 +32,7 @@ git add "$ASTRO_SITE_DIR/src/pages/news/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]
 git add "$ASTRO_SITE_DIR/src/pages/news/default.astro" 2> /dev/null
 git add "$ASTRO_SITE_DIR/_templates/news_list.html"
 
-cp "$WSDEVDIR/doc/ws.css" "$ASTRO_SITE_DIR/../public/css/ws.css"
+curl --fail --location \
+    --output "$ASTRO_SITE_DIR/../public/css/ws.css" \
+    https://gitlab.com/wireshark/wireshark/-/raw/master/doc/ws.css
 git add "$ASTRO_SITE_DIR/../public/css/ws.css"
