@@ -9,35 +9,35 @@ const WiresharkUContent: FunctionComponent = () => {
     const renderData = (data) => {
         return data.map((content) => {
             const { link, links, linkEmbed, name } = content;
-        
+
             const { renderVideoEmbed } = useRenderVideoEmbed(
-            linkEmbed,
-            "100%",
-            "250px"
+                linkEmbed,
+                "100%",
+                "250px"
             );
-        
+
             return (
-            <>
-                {!!link ? (
-                <a href={link}>
-                    <h4>{content.name}</h4>
-                </a>
-                ) : (
-                <h4 class={styles.h4Black}>{name}</h4>
-                )}
-                {linkEmbed && renderVideoEmbed}
-                {links && (
-                <ul>
-                    {links.map((linkData) => {
-                    return (
-                        <a href={linkData.link}>
-                        <li>{linkData.title}</li>
+                <>
+                    {!!link ? (
+                        <a href={link}>
+                            <h4>{content.name}</h4>
                         </a>
-                    );
-                    })}
-                </ul>
-                )}
-            </>
+                    ) : (
+                        <h4 class={styles.h4Black}>{name}</h4>
+                    )}
+                    {linkEmbed && renderVideoEmbed}
+                    {links && (
+                        <ul>
+                            {links.map((linkData) => {
+                                return (
+                                    <a href={linkData.link}>
+                                        <li>{linkData.title}</li>
+                                    </a>
+                                );
+                            })}
+                        </ul>
+                    )}
+                </>
             );
         });
     }
