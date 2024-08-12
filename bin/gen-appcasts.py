@@ -137,7 +137,6 @@ def main():
             'wireshark-macos-x86-64': ['stable', 'oldoldstable'],
             'wireshark-windows-arm64': ['stable'],
             'wireshark-windows-x86-64': ['stable', 'oldstable'],
-            'wireshark-windows-x86': ['oldoldstable'],
         }
     }
 
@@ -149,7 +148,6 @@ def main():
             'wireshark-macos-x86-64': ['development', 'stable', 'oldstable', 'oldoldstable'],
             'wireshark-windows-arm64': ['development'],
             'wireshark-windows-x86-64': ['development'],
-            'wireshark-windows-x86': ['oldoldstable'],
         }
 
     for channel in channel_items:
