@@ -97,21 +97,21 @@ def main():
 
     # XXX We should update these automatically.
     versions['wireshark-macos-arm64']['development']['min_system_version'] = '11.0.0' # Qt 6.5.3
-    versions['wireshark-macos-arm64']['stable']['min_system_version'] = '11.0.0' # Qt 6.2.4
+    versions['wireshark-macos-arm64']['stable']['min_system_version'] = '11.0.0' # Qt 6.5.3
     versions['wireshark-macos-arm64']['oldstable']['min_system_version'] = '11.0.0' # Qt 6.2.4
     versions['wireshark-macos-arm64']['oldoldstable']['min_system_version'] = '11.0.0' # Qt 5.15.3
 
     versions['wireshark-macos-x86-64']['development']['min_system_version'] = '11.0.0' # Qt 6.5.3
-    versions['wireshark-macos-x86-64']['stable']['min_system_version'] = '10.14.0' # Qt 6.2.4
+    versions['wireshark-macos-x86-64']['stable']['min_system_version'] = '11.0.0' # Qt 6.5.3
     versions['wireshark-macos-x86-64']['oldstable']['min_system_version'] = '10.14.0' # Qt 6.2.4
-    versions['wireshark-macos-x86-64']['oldoldstable']['min_system_version'] = '10.13.0' # Qt 5.15.3
+    versions['wireshark-macos-x86-64']['oldoldstable']['min_system_version'] = '10.14.0' # Qt 6.2.4
 
     versions['wireshark-windows-arm64']['development']['min_system_version'] = '10.0.0' # Qt 6.5.3
     versions['wireshark-windows-arm64']['stable']['min_system_version'] = '10.0.0' # Qt 6.5.3
 
     versions['wireshark-windows-x86-64']['development']['min_system_version'] = '10.0.0' # Qt 6.5.3
     versions['wireshark-windows-x86-64']['stable']['min_system_version'] = '10.0.0' # Qt 6.5.3
-    versions['wireshark-windows-x86-64']['oldstable']['min_system_version'] = '6.1.0' # Qt 5.15.2
+    versions['wireshark-windows-x86-64']['oldstable']['min_system_version'] = '10.0.0' # Qt 6.5.3
     versions['wireshark-windows-x86-64']['oldoldstable']['min_system_version'] = '6.1.0' # Qt 5.15.2
 
     versions['wireshark-windows-x86']['oldoldstable']['min_system_version'] = '6.1.0' # Qt 5.15.2
@@ -134,9 +134,9 @@ def main():
     channel_items = {
         'stable': {
             'wireshark-macos-arm64': ['stable'],
-            'wireshark-macos-x86-64': ['stable', 'oldoldstable'],
+            'wireshark-macos-x86-64': ['stable', 'oldstable'],
             'wireshark-windows-arm64': ['stable'],
-            'wireshark-windows-x86-64': ['stable', 'oldstable'],
+            'wireshark-windows-x86-64': ['stable', 'oldoldstable'],
         }
     }
 
@@ -145,7 +145,7 @@ def main():
     else:
         channel_items['development'] = {
             'wireshark-macos-arm64': ['development'],
-            'wireshark-macos-x86-64': ['development', 'stable', 'oldstable', 'oldoldstable'],
+            'wireshark-macos-x86-64': ['development', 'oldstable'],
             'wireshark-windows-arm64': ['development'],
             'wireshark-windows-x86-64': ['development'],
         }

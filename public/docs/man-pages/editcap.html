@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.22">
+<meta name="generator" content="Asciidoctor 2.0.23">
 <title>editcap(1)</title>
 <link rel="stylesheet" href="/assets/css/ws.css">
 </head>
@@ -56,6 +56,13 @@
 <span class="nowrap">[ <strong>-I</strong> &lt;bytes to ignore&gt; ]</span>
 <span class="nowrap">[ <strong>--skip-radiotap-header</strong> ]</span>
 <span class="nowrap">[ <strong>--set-unused</strong> ]</span>
+<span class="nowrap"><em>infile</em></span>
+<span class="nowrap"><em>outfile</em></span></p>
+</div>
+<div class="paragraph">
+<p><span class="nowrap"><strong>editcap</strong></span>
+<span class="nowrap"><strong>--extract-secrets</strong></span>
+<span class="nowrap">[ <strong>-V</strong> ]</span>
 <span class="nowrap"><em>infile</em></span>
 <span class="nowrap"><em>outfile</em></span></p>
 </div>
@@ -116,7 +123,15 @@ the same way <strong>Editcap</strong> handles this.</p>
 <div class="paragraph">
 <p><strong>Editcap</strong> can write the file in several output formats. The <strong>-F</strong>
 flag can be used to specify the format in which to write the capture
-file; <strong>editcap -F</strong> provides a list of the available output formats.</p>
+file; <strong>editcap -F</strong> provides a list of the available output formats.
+<strong>Editcap</strong> can also compress the output file. The <strong>--compress</strong> option
+can specify the compression type. If that option is not given, then the desired
+compression method, if any, is deduced from the extension of <em>outfile</em>;
+e.g., if the output filename has the .gz extension, then the gzip format is used.</p>
+</div>
+<div class="paragraph">
+<p><strong>Editcap</strong> can also be used to extract embedded decryption secrets from file
+formats like <strong>pcapng</strong> that contain them, in lieu of writing a capture file.</p>
 </div>
 </div>
 </div>
@@ -651,12 +666,31 @@ additional configuration in protocol preferences.</p>
 <p>The file format is described by &lt;secrets type&gt; which can be one of:</p>
 </div>
 <div class="paragraph">
-<p><em>tls</em>  TLS Key Log as described at <a href="https://developer.mozilla.org/NSS_Key_Log_Format" class="bare">https://developer.mozilla.org/NSS_Key_Log_Format</a><br>
-<em>wg</em>   WireGuard Key Log, see <a href="https://gitlab.com/wireshark/wireshark/-/wikis/WireGuard#key-log-format" class="bare">https://gitlab.com/wireshark/wireshark/-/wikis/WireGuard#key-log-format</a></p>
+<p><em>opcua</em>  OPC UA Key Log, see <a href="https://ietf-opsawg-wg.github.io/draft-ietf-opsawg-pcap/draft-ietf-opsawg-pcapng.html#name-decryption-secrets-block" class="bare">https://ietf-opsawg-wg.github.io/draft-ietf-opsawg-pcap/draft-ietf-opsawg-pcapng.html#name-decryption-secrets-block</a><br>
+<em>ssh</em>  SSH Key Log, see <a href="https://wiki.wireshark.org/SSH#key-log-format" class="bare">https://wiki.wireshark.org/SSH#key-log-format</a><br>
+<em>tls</em>  TLS Key Log, see <a href="https://tlswg.org/sslkeylogfile/draft-ietf-tls-keylogfile.html" class="bare">https://tlswg.org/sslkeylogfile/draft-ietf-tls-keylogfile.html</a><br>
+<em>wg</em>   WireGuard Key Log, see <a href="https://wiki.wireshark.org/WireGuard#key-log-format" class="bare">https://wiki.wireshark.org/WireGuard#key-log-format</a></p>
 </div>
 <div class="paragraph">
 <p>This option may be specified multiple times. The available options for
 &lt;secrets type&gt; can be listed with <strong>--inject-secrets help</strong>.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">--extract-secrets</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Extracts each Decryption Secrets Block (DSB) contained within <em>infile</em>.
+If there is only one, it is written to <em>outfile</em> instead of a capture file.
+If there is more than one, they are each written to unique output files named
+with an infix _nnnnn before the file extension of <em>outfile</em> in a manner
+similar to the <strong>-c</strong> flag (unless writing to standard output.)</p>
+</div>
+<div class="paragraph">
+<p>Incompatible with other options except for <strong>-V</strong>.</p>
 </div>
 </div>
 </div>
@@ -721,6 +755,18 @@ for bonded interfaces on Linux for example.</p>
 <p>Discard all packet comments from the input file when writing the output
 file. Does not discard comments added by <strong>-a</strong> in the same
 command line.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">--compress &lt;type&gt;</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>Compress the output file using the type compression format.
+<strong>--compress</strong> with no argument provides a list of the compression formats supported
+for writing. The type given takes precedence over the extension of <em>outfile</em>.</p>
 </div>
 </div>
 </div>
@@ -978,7 +1024,7 @@ in a single pass, use any of the 8 possible methods provided below:</p>
 <h2 id="_notes">NOTES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the manual page for <strong>Editcap</strong> 4.2.6.
+<p>This is the manual page for <strong>Editcap</strong> 4.4.0.
 <strong>Editcap</strong> is part of the <strong>Wireshark</strong> distribution.
 The latest version of <strong>Wireshark</strong> can be found at <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
 </div>

@@ -11,7 +11,7 @@ TOP_LEVEL=$( git rev-parse --show-toplevel )
 cd "${TOP_LEVEL}/build" || exit 1
 
 ninja docs || cmake --build . --target docs
-cd doc
+cd doc/man_pages
 
 if [[ ! -s wireshark.1 ]] || [[ ! -s wireshark.html ]] || [[ ! -s tshark.1 ]] || [[ ! -s tshark.html ]] ; then
     echo "Can't find {wireshark,tshark}.{1,html} (or one of them is empty)"
@@ -19,9 +19,8 @@ if [[ ! -s wireshark.1 ]] || [[ ! -s wireshark.html ]] || [[ ! -s tshark.1 ]] ||
 fi
 
 # Astro
-ls *.html | \
 while read -r MANPAGE ; do
-    [[ $MANPAGE = release-notes.html ]] && continue
+    MANPAGE=$( basename "$MANPAGE" )
     [[ $MANPAGE = *2deb.html ]] && continue
     [[ $MANPAGE = *dftest.html ]] && continue
     echo "Converting $MANPAGE → $ASTRO_SITE_DIR/$MANPAGE"
@@ -29,7 +28,7 @@ while read -r MANPAGE ; do
         -e 's:href=".*ws.css":href="/assets/css/ws.css":' \
         -e '/link rev="made" href="mailto:/d' \
         < "$MANPAGE" > "$ASTRO_SITE_DIR/$MANPAGE"
-done
+done < <( find . -name "*.html" )
 
 echo "Running create-man-page-list"
 "$BASEDIR/create-man-page-list.py"

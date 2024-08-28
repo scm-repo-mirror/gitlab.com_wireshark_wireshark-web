@@ -27,11 +27,11 @@ top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'generator':   os.path.basename(__file__),
-    'stable':           '4.2.6',
-    'oldstable':        '4.0.16',
-    'oldoldstable':     '3.6.24',
-    # 'development':      None,
-    'development':      '4.4.0rc1',
+    'stable':           '4.4.0',
+    'oldstable':        '4.2.7',
+    'oldoldstable':     '4.0.17',
+    'development':      None,
+    #'development':      '4.4.0rc1',
     # 'stable_log':       '0.0.0',
     # 'oldstable_log':    '0.0.0',
     # 'development_log':  '0.0.0',
@@ -270,7 +270,7 @@ def main():
         version_info['wireshark-macos-arm64']['stable'].update(get_installer_info('osx', installer))
         version_info['wireshark-macos-arm64']['stable'].update(get_signature_info(version_info['stable'], 'macos', 'arm64'))
 
-        installer = f"Wireshark-win64-{version_info['oldstable']}.exe"
+        installer = f"Wireshark-{version_info['oldstable']}-x64.exe"
         version_info['wireshark-windows-x86-64']['oldstable'].update(get_installer_info('win64', installer))
 
         installer = f"Wireshark%20{version_info['oldstable']}%20Intel%2064.dmg"
@@ -308,8 +308,8 @@ def main():
         version_info['wireshark-macos-arm64']['development'].update(get_installer_info('osx', installer))
         version_info['wireshark-macos-arm64']['development'].update(get_signature_info(version_info['development'], 'macos', 'arm64'))
 
-        installer = f"Wireshark-win32-{version_info['oldoldstable']}.exe"
-        version_info['wireshark-windows-x86']['oldoldstable'].update(get_installer_info('win32', installer))
+        # installer = f"Wireshark-win32-{version_info['oldoldstable']}.exe"
+        # version_info['wireshark-windows-x86']['oldoldstable'].update(get_installer_info('win32', installer))
 
     except SystemExit:
         return 1
