@@ -56,7 +56,7 @@ const DownloadAccordion: preact.FunctionComponent = () => {
       {
         title: "Windows x64 Installer",
         link:
-          download_prefix + "/win64/Wireshark-win64-" + versions.oldstable + ".exe",
+          download_prefix + "/win64/Wireshark-" + versions.oldstable + "-x64.exe",
         icon: WINDOWS_LOGO_PATH,
       },
       {
