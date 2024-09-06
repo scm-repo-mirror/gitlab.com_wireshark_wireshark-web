@@ -12,8 +12,6 @@ Build site:
     paths:
       - node_modules/
   script:
-    - apt --yes update
-    - apt --yes install zstd
     - yarn install
     - ./bin/gen-js-oui.py
     - ./bin/build-dist.sh

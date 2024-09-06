@@ -12,11 +12,11 @@ from datetime import datetime, timezone
 import json
 import os.path
 import re
-import subprocess
+import gzip
 import sys
 import urllib.request, urllib.parse, urllib.error
 
-manuf_url = 'https://www.wireshark.org/download/automated/data/manuf'
+manuf_url = 'https://www.wireshark.org/download/automated/data/manuf.gz'
 
 # The manuf contains comments, empty lines or tab-separated fields:
 # 1. Address prefix, exactly one of:
@@ -50,9 +50,8 @@ def main():
         print('Fetching manuf.')
         req_headers = { 'User-Agent': 'Wireshark make-manuf' }
         req = urllib.request.Request(manuf_url, headers=req_headers)
-        mfz = urllib.request.urlopen(req)
-        proc = subprocess.run(['zstdcat'], input=mfz.read(), capture_output=True, check=True)
-        mf = proc.stdout.decode('utf-8')
+        mfgz = urllib.request.urlopen(req)
+        mf = gzip.decompress(mfgz.read()).decode('utf-8')
 
         # Ideally this is the date when the manuf file is last modified, but
         # that might require a direct query to the GitLab API.
