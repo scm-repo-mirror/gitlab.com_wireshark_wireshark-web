@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 import json
 import os.path
 import re
+import subprocess
 import sys
 import urllib.request, urllib.parse, urllib.error
 
@@ -49,15 +50,15 @@ def main():
         print('Fetching manuf.')
         req_headers = { 'User-Agent': 'Wireshark make-manuf' }
         req = urllib.request.Request(manuf_url, headers=req_headers)
-        mf = urllib.request.urlopen(req)
+        mfz = urllib.request.urlopen(req)
+        proc = subprocess.run(['zstdcat'], input=mfz.read(), capture_output=True, check=True)
+        mf = proc.stdout.decode('utf-8')
+
         # Ideally this is the date when the manuf file is last modified, but
         # that might require a direct query to the GitLab API.
         now = datetime.now(timezone.utc).isoformat(timespec='seconds') + 'Z'
-        comma = ''
-        for line in mf:
-            entry = {'comma': comma}
+        for line in mf.splitlines():
             line = line.strip()
-            line = line.decode('utf-8')
 
             # Skip empty lines or comments.
             if not line or line.startswith('#'):
