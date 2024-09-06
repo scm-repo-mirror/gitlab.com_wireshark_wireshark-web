@@ -51,12 +51,12 @@ def main():
         req_headers = { 'User-Agent': 'Wireshark make-manuf' }
         req = urllib.request.Request(manuf_url, headers=req_headers)
         mfgz = urllib.request.urlopen(req)
-        mf = gzip.decompress(mfgz.read()).decode('utf-8')
+        mf = gzip.open(mfgz, mode='rt', encoding='utf-8')
 
         # Ideally this is the date when the manuf file is last modified, but
         # that might require a direct query to the GitLab API.
         now = datetime.now(timezone.utc).isoformat(timespec='seconds') + 'Z'
-        for line in mf.splitlines():
+        for line in mf:
             line = line.strip()
 
             # Skip empty lines or comments.
