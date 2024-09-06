@@ -60,6 +60,12 @@ const DownloadAccordion: preact.FunctionComponent = () => {
         icon: WINDOWS_LOGO_PATH,
       },
       {
+        title: "Windows Arm64 Installer",
+        link:
+          download_prefix + "/win64/Wireshark-" + versions.oldstable + "-arm64.exe",
+        icon: WINDOWS_LOGO_PATH,
+      },
+      {
         title: "Windows x64 PortableApps®",
         link:
           download_prefix + "/win64/WiresharkPortable64_" + versions.oldstable + ".paf.exe",
@@ -88,7 +94,13 @@ const DownloadAccordion: preact.FunctionComponent = () => {
       {
         title: "Windows x64 Installer",
         link:
-          download_prefix + "/win64/Wireshark-win64-" + versions.oldoldstable + ".exe",
+          download_prefix + "/win64/Wireshark-" + versions.oldoldstable + "-x64.exe",
+        icon: WINDOWS_LOGO_PATH,
+      },
+      {
+        title: "Windows Arm64 Installer",
+        link:
+          download_prefix + "/win64/Wireshark-" + versions.oldoldstable + "-arm64.exe",
         icon: WINDOWS_LOGO_PATH,
       },
       {
