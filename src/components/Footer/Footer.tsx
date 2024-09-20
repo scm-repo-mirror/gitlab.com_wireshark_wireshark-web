@@ -1,7 +1,12 @@
 import styles from "./Footer.module.scss";
 import links from "../../utils/links";
+import { FunctionComponent } from "preact";
 
-const Footer = () => {
+interface FooterProps {
+  isLightMode: boolean;
+}
+
+const Footer: FunctionComponent<FooterProps> = ({ isLightMode }) => {
   const renderGetHelpSection = links.getHelp.subLinks.map((section) => (
     <li>
       <a href={section.url}>{section.name}</a>
@@ -13,7 +18,7 @@ const Footer = () => {
       <div className={styles.leftSide}>
         <img
           alt="Wireshark logo footer"
-          src="/assets/img/wireshark-logo.png"
+          src={isLightMode ? "/assets/img/wireshark-logo.png" : "/assets/img/wireshark-logo-light.png"}
           height="40px"
           width="150px"
         />

@@ -25,7 +25,7 @@ const Header: FunctionComponent<HeaderProps> = ({ isLightMode, setIsLightMode })
           <a href="/">
             <img
               alt="Wireshark logo"
-              src="/assets/img/wireshark-logo.png"
+              src={isLightMode ? "/assets/img/wireshark-logo.png" : "/assets/img/wireshark-logo-light.png"}
               height="40px"
               width="150px"
             />
