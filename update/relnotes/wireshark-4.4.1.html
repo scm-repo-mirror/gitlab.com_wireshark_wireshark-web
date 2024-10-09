@@ -78,6 +78,9 @@ AppleTalk and RELOAD Framing dissector crashes.
 <p>Profile auto switch filters : Grayed Display Filter Expression dialog box when opened from Configuration Profiles dialog box. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20049">Issue 20049</a>.</p>
 </li>
 <li>
+<p>Wireshark 4.4.0 / macOS 14.6.1 wifi if monitor mode. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20051">Issue 20051</a>.</p>
+</li>
+<li>
 <p>TECMP Data Type passes too much data to sub dissectors. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20052">Issue 20052</a>.</p>
 </li>
 <li>
@@ -102,6 +105,9 @@ AppleTalk and RELOAD Framing dissector crashes.
 <p>Unable to create larger files than 99 size units. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20079">Issue 20079</a>.</p>
 </li>
 <li>
+<p>Opening Wireshark 4.4.0 on macOS 15.0 disconnects iPhone Mirroring. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20082">Issue 20082</a>.</p>
+</li>
+<li>
 <p>PRP trailer not shown for L2 IEC 61850 GOOSE packets in 4.4.0 (was working in 4.2.7) <a href="https://gitlab.com/wireshark/wireshark/-/issues/20088">Issue 20088</a>.</p>
 </li>
 <li>
@@ -114,6 +120,42 @@ AppleTalk and RELOAD Framing dissector crashes.
 <p>Fuzz job assertion: randpkt-2024-10-05-7200.pcap. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20110">Issue 20110</a>.</p>
 </li>
 </ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_features">New and Updated Features</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>The TShark syntax for dumping only fields with a certain prefix has changed
+from <code>-G fields prefix</code> to <code>-G fields,prefix</code>. This allows <code>tshark -G fields</code>
+to again support also specifying the configuration profile to use.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_protocol_support">New Protocol Support</h3>
+<div class="paragraph">
+<p>There are no new protocols in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_protocol_support">Updated Protocol Support</h3>
+<div class="paragraph">
+<p>AppleTalk, ARTNET, BGP, BT L2CAP, CIGI, CIP Motion, CoAP, COSE, DISTCC, DMP, Ethernet OAM PDU, F5 FILEINFO, GIOP, GOOSE, GSM Management, GSM SIM, GTP, HTTP, HTTP2, ID3v2, IDN, IEEE 1609.2, IEEE 802.11, IPPUSB, iRDMA, ISystemActivator, ITS, Kerberos, LwM2M-TLV, MMS, MQ, MySQL, NCP SSS, NetFlow, OER, OWAMP, QNET, RELOAD Framing, RTCP, RTLS, SANE, SMB2, SSyncP, Sysdig Event, T.124, TECMP, Thread, Thrift, and TWAMP</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_capture_file_support">New and Updated Capture File Support</h3>
+<div class="paragraph">
+<p>BLF, CLLOG, CommView, ERF, and pcap</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_file_format_decoding_support">Updated File Format Decoding Support</h3>
+<div class="paragraph">
+<p>There is no updated file format support in this release.</p>
 </div>
 </div>
 </div>
