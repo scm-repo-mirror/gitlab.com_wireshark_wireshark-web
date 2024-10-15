@@ -162,12 +162,12 @@ export const sponsorLinks = [
         imgPath: "/assets/img/sponsors/endace_big.png",
         sponsorshipLevel: "platinum"
     },
-    {
-        url: "https://liveaction.com",
-        name: "LiveAction",
-        imgPath: "/assets/img/sponsors/liveaction.png",
-        sponsorshipLevel: "platinum"
-    },
+    // {
+    //     url: "https://liveaction.com",
+    //     name: "LiveAction",
+    //     imgPath: "/assets/img/sponsors/liveaction.png",
+    //     sponsorshipLevel: "platinum"
+    // },
     {
         url: "https://www.veeam.com/",
         name: "Veeam",

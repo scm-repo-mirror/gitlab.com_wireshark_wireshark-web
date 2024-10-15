@@ -12,7 +12,7 @@ const SponsorBanners: preact.FunctionComponent = () => {
           />
         </a>
       </div>
-      <div class="">
+      {/* <div class="">
         <a target="_blank" href="https://www.liveaction.com">
           <img
             class="banner-img-downloads"
@@ -20,7 +20,7 @@ const SponsorBanners: preact.FunctionComponent = () => {
             alt="LiveAction"
           />
         </a>
-      </div>
+      </div> */}
       <div class="">
         <a target="_blank" href="https://fmad.io/001bbf9ab910b0556e4b666b370abffb.html">
           <img

@@ -5,10 +5,10 @@ const SponsorSection: preact.FunctionComponent = () => {
     <section id={styles.sponsors}>
       <div className={styles.sponsorWrapper}>
         {/* <Carousel data={sponsorLinks} /> */}
-        <h2>Platinum Members</h2>
+        <h2>Platinum Member</h2>
         <div>
           <img src="/assets/img/sponsors/endace_big.png" alt="Endace Logo" />
-          <img src="/assets/img/sponsors/liveaction.png" alt="LiveAction Logo" />
+          {/* <img src="/assets/img/sponsors/liveaction.png" alt="LiveAction Logo" /> */}
         </div>
         <p>
           <a id="homeMemberLink" className="aDark" href="/members">
