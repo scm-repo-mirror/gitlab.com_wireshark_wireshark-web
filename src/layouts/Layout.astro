@@ -73,7 +73,7 @@ const { title, rss_title = "", rss_url = "" } = Astro.props as LayoutProps;
         </script>
     </head>
     <body>
-        <AppWrapper client:load>
+        <AppWrapper client:only="preact">
             <slot />
             <!-- <Banner text="Join us for SharkFest'24 US, the official Wireshark Developer and User Conference this June" link={links.sharkFest.url} /> -->
         </AppWrapper>
