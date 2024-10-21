@@ -18,7 +18,7 @@ import DonationBlock from "../../components/DonationBlock/DonationBlock.astro"
 </style>
 
 <InfoPage title="Wireshark · IPv4 / IPv6 Connectivity Test">
-    <script type="text/javascript">
+<script>
 // Some code based on http://www.braintrust.co.nz/ipv6wwwtest/
 
 const site_suf = 'google.com';      // Domain suffix, e.g. example.com
@@ -38,6 +38,7 @@ var v6_err = false;
 function parse_color(color) {
     var copied_from='http://www.adaptavist.com/display/jQuery/Colour+Library';
     // Look for rgb(int,int,int) or rgba(int,int,int,float)
+    var m;
     if ( (m = /^\s*rgb(a)?\(\s*([0-9]{1,3})\s*,\s*([0-9]{1,3})\s*,\s*([0-9]{1,3})\s*(?:,\s*([0-9]+(?:\.[0-9]+)?)\s*)?\)\s*$/.exec(color)) && !m[1] === !m[5] ) {
         return [parseInt(m[2],10), parseInt(m[3],10), parseInt(m[4],10), m[5] ? parseFloat(m[5]) : 1];
     }
@@ -110,9 +111,9 @@ function set_bg(el, ver, distance) {
         if (distance > 1 || error) {
             distance = 1;
         }
-        cur_r = (1 - distance) * el.getAttribute('v46_start_r') + distance * el.getAttribute('v46_end_f_r');
-        cur_g = (1 - distance) * el.getAttribute('v46_start_g') + distance * el.getAttribute('v46_end_f_g');
-        cur_b = (1 - distance) * el.getAttribute('v46_start_b') + distance * el.getAttribute('v46_end_f_b');
+        var cur_r = (1 - distance) * el.getAttribute('v46_start_r') + distance * el.getAttribute('v46_end_f_r');
+        var cur_g = (1 - distance) * el.getAttribute('v46_start_g') + distance * el.getAttribute('v46_end_f_g');
+        var cur_b = (1 - distance) * el.getAttribute('v46_start_b') + distance * el.getAttribute('v46_end_f_b');
         el.style.backgroundColor = "rgb(" +
                 parseInt(cur_r) + "," +
                 parseInt(cur_g) + "," +
@@ -161,7 +162,7 @@ function init_v46() {
     var v4_url = 'https://ipv4.' + site_suf + img_path + image + '?id=' + id;
     var v6_url = 'https://ipv6.' + site_suf + img_path + image + '?id=' + id;
 
-    //console.log("v46: loading images", v4_url, v6_url);
+    // console.warn("== v46: loading images", v4_url, v6_url);
 
     document.querySelector("#v46status").innerHTML = 
         `<table><tbody><tr>` +
@@ -189,8 +190,7 @@ function init_v46() {
     interval_id = setInterval(show_status, interval_ms);
 }
 
-
-document.addEventListener('DOMContentLoaded', init_v46);
+window.addEventListener('load', init_v46);
 </script>
       
     <section id="v46-status">
