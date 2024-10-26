@@ -41,8 +41,8 @@ import DonationBlock from "../../components/DonationBlock/DonationBlock.astro"
     </div>
     <DonationBlock />
 
-    <script is:inline>
-        (async function () {
+    <script>
+        window.addEventListener("load", () => {
             "use strict";
             let manuf_file = "/assets/json/manuf.json";
             let manuf_entries;
@@ -164,6 +164,6 @@ import DonationBlock from "../../components/DonationBlock/DonationBlock.astro"
 
             x.open("GET", manuf_file, true);
             x.send(null);
-        })();
+        });
     </script>
 </InfoPage>

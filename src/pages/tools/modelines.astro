@@ -4,7 +4,7 @@ import DonationBlock from "../../components/DonationBlock/DonationBlock.astro"
 ---
 <InfoPage title="Wireshark · Editor Modeline Generator">
 
-    <script is:inline>
+    <script>
         function getModes() {
             var indentWidth = document.querySelector("input[name='indentWidth']:checked").value;
             var indentWidthCustom = document.querySelector("input[id='iwCustom']").value;
@@ -133,13 +133,13 @@ import DonationBlock from "../../components/DonationBlock/DonationBlock.astro"
             }
 
             if (vimModes.length > 0) {
-              vimMode = botModePfx + " vi: set " + vimModes.join(" ") + ":\n";
+              var vimMode = botModePfx + " vi: set " + vimModes.join(" ") + ":\n";
               topMode += vimMode;
               botMode += vimMode;
             }
 
             if (jEditModes.length > 0) {
-              jEditMode = botModePfx + " :" + jEditModes.join(":") + ":\n";
+              var jEditMode = botModePfx + " :" + jEditModes.join(":") + ":\n";
               topMode += jEditMode;
               botMode += jEditMode;
             }
@@ -196,7 +196,7 @@ import DonationBlock from "../../components/DonationBlock/DonationBlock.astro"
           getModes();
         }
 
-        document.addEventListener('DOMContentLoaded', function() {
+        window.addEventListener("load", () => {
           getModes();
         });
 
