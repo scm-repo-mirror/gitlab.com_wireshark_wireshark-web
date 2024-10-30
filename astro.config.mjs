@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import preact from "@astrojs/preact";
 
-import partytown from "@astrojs/partytown";
+// import partytown from "@astrojs/partytown";
 
 // https://astro.build/config
 export default defineConfig({
@@ -24,5 +24,5 @@ export default defineConfig({
   },
   // Make sure we don't confuse ourselves during development.
   trailingSlash: 'ignore',
-  integrations: [preact(), partytown()]
+  integrations: [preact()]
 });
