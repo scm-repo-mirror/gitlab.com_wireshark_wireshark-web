@@ -23,7 +23,7 @@ const Footer: FunctionComponent<FooterProps> = ({ isLightMode }) => {
           width="150px"
         />
         <p>
-          © <a href={links.foundation.url}>{links.foundation.name} <span class="separator">·</span> <a href={links.privacyPolicy.url}>{links.privacyPolicy.name}</a></a>
+          © <a href={links.foundation.url}>{links.foundation.name}</a> <span class="separator">·</span> <a href={links.privacyPolicy.url}>{links.privacyPolicy.name}</a>
         </p>
         <span>
           <a href={links.wiresharkNewsFacebook.url}>Facebook</a>

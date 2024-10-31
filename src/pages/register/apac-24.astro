@@ -3,12 +3,8 @@ import InfoPage from "../../layouts/InfoPage.astro";
 ---
 
 <InfoPage title="Wireshark • Wireshark University & Allegro Packets online APAC Wireshark Training Session.">
-    <script>
-        setTimeout(() => {
-            document?.querySelector?.(".pretix-widget-attribution").style.setProperty("opacity", 0)
-        }, 300)
-    </script>
-    <pretix-widget event="https://ticketing.wireshark.org/sf/APAC-Wireshark-Training/" single-item-select="button"></pretix-widget>
+    <!-- <pretix-widget event="https://ticketing.wireshark.org/sf/APAC-Wireshark-Training/" single-item-select="button"></pretix-widget> -->
+    <div class="pretix-widget-compat" event="https://ticketing.wireshark.org/sf/APAC-Wireshark-Training/" single-item-select="button"></div>
     <noscript>
        <div class="pretix-widget">
             <div class="pretix-widget-info-message">
