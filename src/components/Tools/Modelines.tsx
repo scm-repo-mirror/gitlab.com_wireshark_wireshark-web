@@ -10,26 +10,6 @@ const Modelines: FunctionComponent = () => {
     const [commentType, setCommentType] = useState("");
 
     function getModes() {
-        // var indentWidth = document.querySelector(
-        //     "input[name='indentWidth']:checked",
-        // )?.value;
-        // var indentWidthCustom = document.querySelector(
-        //     "input[id='iwCustom']",
-        // )?.value;
-        // var tabWidth = document.querySelector(
-        //     "input[name='tabWidth']:checked",
-        // )?.value;
-        // var tabWidthCustom = document.querySelector(
-        //     "input[id='twCustom']",
-        // )?.value;
-        // var doExpand = document.querySelector(
-        //     "input[name='doExpand']:checked",
-        // )?.value;
-
-        // var commentType = document.querySelector(
-        //     "input[name='commentType']:checked",
-        // )?.value;
-
         var topEntry = document.getElementById("topEntry");
         var botEntry = document.getElementById("botEntry");
 
