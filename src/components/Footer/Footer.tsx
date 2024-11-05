@@ -28,7 +28,7 @@ const Footer: FunctionComponent<FooterProps> = ({ isLightMode }) => {
         <span>
           <a href={links.wiresharkNewsFacebook.url}>Facebook</a>
           <span class="separator">·</span>
-          <a href={links.wiresharkIOCExchange.url}>Mastodon</a>
+          <a rel="me" href={links.wiresharkIOCExchange.url}>Mastodon</a>
           <span class="separator">·</span>
           <a href={links.wiresharkNewsTwitter.url}>Twitter</a>
           <span class="separator">·</span>
