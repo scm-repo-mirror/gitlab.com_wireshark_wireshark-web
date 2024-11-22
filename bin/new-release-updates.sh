@@ -18,6 +18,16 @@ else
     printf "Failed to update FAQ\\n"
 fi
 
+if ! python3 -c 'import yaml' 2> /dev/null ; then
+    PYTHON_VENV_DIR="$BINDIR/python.venv"
+    if ! "$PYTHON_VENV_DIR/bin/python3" -c 'import yaml' 2> /dev/null ; then
+        rm -rf "$PYTHON_VENV_DIR"
+        python3 -m venv "$PYTHON_VENV_DIR"
+        "$PYTHON_VENV_DIR/bin/pip3" install PyYAML
+    fi
+    export PATH="$PYTHON_VENV_DIR/bin:$PATH"
+fi
+
 "$BINDIR/get-version-info.py"
 "$BINDIR/create-relnote-list.py"
 "$BINDIR/get-authors.py"
