@@ -5,6 +5,7 @@ import preact from "@astrojs/preact";
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://www.wireshark.org/',
   // We want each of our .astro files to have a correspondingly-named .html file.
   // For example:
   //   /index.astro → /index.html
