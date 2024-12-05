@@ -66,7 +66,7 @@ const AboutPage: preact.FunctionComponent = () => {
         <li>Live capture and offline analysis</li>
         <li>Standard three-pane packet browser</li>
         <li>
-          Multi-platform: Runs on Windows, Linux, OS X, FreeBSD, NetBSD, and
+          Multi-platform: Runs on Windows, Linux, macOS, FreeBSD, NetBSD, and
           many others
         </li>
         <li>
