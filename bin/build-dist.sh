@@ -19,7 +19,13 @@ while IFS= read -r def_a ; do
     mv -v "$def_a" "${def_a/default.astro/index.astro}"
 done < <(find src/pages -mindepth 2 -name default.astro)
 
-printf "Renaming dist index files\n"
+printf "Renaming and postprocessing dist index files\n"
 while IFS= read -r def_f ; do
-    mv -v "$def_f" "${def_f/default.html/index.html}"
+    # Rewrite the OpenGraph URLs to point to the _directory_
+    # containing index.html .
+    sed -e 's/\(<meta property="og:url" content="[^"]*\)default\.html">/\1">/g' \
+        < "$def_f" > "${def_f/default.html/index.html}"
+    rm "$def_f"
+    printf "postprocessed '%s' -> '%s'\n" \
+        "$def_f" "${def_f/default.html/index.html}"
 done < <(find dist -name default.html)
