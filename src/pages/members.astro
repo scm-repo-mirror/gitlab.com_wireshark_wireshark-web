@@ -118,7 +118,26 @@ import { MEMBERSHIP_LEVELS } from "../utils/types";
                     if (sponsor.sponsorshipLevel === MEMBERSHIP_LEVELS.PLATINUM) {
                         return (
                             <div>
-                                <a href={sponsor.url}>
+                                <a target="_blank" rel="noopenner noreferrer" href={sponsor.url}>
+                                    <img
+                                        alt={sponsor.name + " logo"}
+                                        src={sponsor.imgPath}
+                                    />
+                                </a>
+                            </div>
+                        )
+                    }
+                })
+            }
+        </div>
+        <h2>Gold Members</h2>
+        <div style="margin-bottom: 2rem" class="member-list">
+            {
+                sponsorLinks.map((sponsor) => {
+                    if (sponsor.sponsorshipLevel === MEMBERSHIP_LEVELS.GOLD) {
+                        return (
+                            <div>
+                                <a target="_blank" rel="noopenner noreferrer" href={sponsor.url}>
                                     <img
                                         alt={sponsor.name + " logo"}
                                         src={sponsor.imgPath}
@@ -137,7 +156,7 @@ import { MEMBERSHIP_LEVELS } from "../utils/types";
                     if (sponsor.sponsorshipLevel === MEMBERSHIP_LEVELS.SILVER) {
                         return (
                             <div>
-                                <a href={sponsor.url}>
+                                <a target="_blank" rel="noopenner noreferrer" href={sponsor.url}>
                                     <img
                                         alt={sponsor.name + " logo"}
                                         src={sponsor.imgPath}

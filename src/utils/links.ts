@@ -162,6 +162,12 @@ export const sponsorLinks = [
         imgPath: "/assets/img/sponsors/endace_big.png",
         sponsorshipLevel: "platinum"
     },
+    {
+        url: "https://opensource.google/",
+        name: "Google",
+        imgPath: "/assets/img/sponsors/google.png",
+        sponsorshipLevel: "gold"
+    },
     // {
     //     url: "https://liveaction.com",
     //     name: "LiveAction",
