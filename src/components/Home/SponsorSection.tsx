@@ -5,11 +5,21 @@ const SponsorSection: preact.FunctionComponent = () => {
     <section id={styles.sponsors}>
       <div className={styles.sponsorWrapper}>
         {/* <Carousel data={sponsorLinks} /> */}
-        <h2>Platinum Member</h2>
-        <div>
-          <img src="/assets/img/sponsors/endace_big.png" alt="Endace Logo" />
-          {/* <img src="/assets/img/sponsors/liveaction.png" alt="LiveAction Logo" /> */}
-        </div>
+        <span>
+          <div>
+            <h2>Platinum Member</h2>
+            <div>
+              <img src="/assets/img/sponsors/endace_big.png" alt="Endace Logo" />
+              {/* <img src="/assets/img/sponsors/liveaction.png" alt="LiveAction Logo" /> */}
+            </div>
+          </div>
+          <div>
+            <h2>Gold Member</h2>
+            <div>
+              <img src="/assets/img/sponsors/google.png" alt="Google Logo" height={55} />
+            </div>
+          </div>
+        </span>
         <p>
           <a id="homeMemberLink" className="aDark" href="/members">
             Meet our members & sponsors
