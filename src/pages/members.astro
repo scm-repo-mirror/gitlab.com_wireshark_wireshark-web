@@ -172,7 +172,7 @@ import { MEMBERSHIP_LEVELS } from "../utils/types";
         <div class="member-list">
             {
                 sponsorLinks.map((sponsor) => {
-                    if (sponsor.sponsorshipLevel !== MEMBERSHIP_LEVELS.PLATINUM && sponsor.sponsorshipLevel !== MEMBERSHIP_LEVELS.SILVER) {
+                    if (sponsor.sponsorshipLevel !== MEMBERSHIP_LEVELS.PLATINUM && sponsor.sponsorshipLevel !== MEMBERSHIP_LEVELS.SILVER && sponsor.sponsorshipLevel !== MEMBERSHIP_LEVELS.GOLD) {
                         return (
                             <div>
                                 <a href={sponsor.url}>
