@@ -122,7 +122,7 @@ def get_installer_info(dl_dir, installer):
 
 
 def get_signature_info(version, os, arch):
-    relinfo_ini = f'release-info-{version}-{os}-{arch}.ini'
+    relinfo_ini = f'wireshark-release-info-{version}-{os}-{arch}.ini'
     relinfo_url = f'{url_pfx}/automated/.release/{relinfo_ini}'
     with urllib.request.urlopen(relinfo_url) as response:
         relinfo = configparser.ConfigParser()
@@ -194,7 +194,7 @@ def get_dfilter_list(version):
 
 def convert_release_note(version, development_version=False):
     release_note_file = f'wireshark-{version}.html'
-    req = urllib.request.Request(f'{url_pfx}automated/.release/release-notes-{version}.html')
+    req = urllib.request.Request(f'{url_pfx}automated/.release/wireshark-release-notes-{version}.html')
     resp = urllib.request.urlopen(req)
     release_note_lines = resp.read().decode('utf-8')
 
