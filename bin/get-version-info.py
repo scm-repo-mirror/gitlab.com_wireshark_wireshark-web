@@ -17,6 +17,7 @@ import traceback
 import urllib.request, urllib.error, urllib.parse
 
 from email.utils import parsedate_tz
+from enum import Enum
 from string import Template
 
 #
@@ -24,6 +25,7 @@ from string import Template
 #
 
 top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
+Flavor = Enum('Flavor', ['Wireshark', 'Stratoshark'])
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'generator':   os.path.basename(__file__),
@@ -34,7 +36,7 @@ version_info = {
     #'development':      '4.4.0rc1',
     # 'stable_log':       '0.0.0',
     # 'oldstable_log':    '0.0.0',
-    # 'development_log':  '0.0.0',
+    'ss_development':   '0.9.0rc1',
     # The default prefix for each of the downloads below. fill_dl.js
     # will replace this with the nearest mirror.
     'download_prefix':  'https://2.na.dl.wireshark.org',
@@ -68,17 +70,42 @@ version_info = {
         'oldoldstable': { 'pub_date': None },
         'development': { 'pub_date': None }
     },
+
+    'stratoshark-macos-arm64': {
+        # 'stable': { 'pub_date': None },
+        # 'oldstable': { 'pub_date': None },
+        # 'oldoldstable': { 'pub_date': None },
+        'development': { 'pub_date': None }
+    },
+    'stratoshark-macos-x86-64': {
+        # 'stable': { 'pub_date': None },
+        # 'oldstable': { 'pub_date': None },
+        # 'oldoldstable': { 'pub_date': None },
+        'development': { 'pub_date': None }
+    },
+    'stratoshark-windows-arm64': {
+        # 'stable': { 'pub_date': None },
+        # 'oldstable': { 'pub_date': None },
+        # 'oldoldstable': { 'pub_date': None },
+        'development': { 'pub_date': None }
+    },
+    'stratoshark-windows-x86-64': {
+        # 'stable': { 'pub_date': None },
+        # 'oldstable': { 'pub_date': None },
+        # 'oldoldstable': { 'pub_date': None },
+        'development': { 'pub_date': None }
+    },
 }
 
 update_relnote_tmpl = Template('''\
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.18">
-<title>Wireshark ${version} Release Notes</title>
+<title>${flavor} ${version} Release Notes</title>
 <link rel="stylesheet" href="./ws.css">
 <!--[if IE]><base target="_blank"><![endif]-->
 </head>
@@ -121,8 +148,8 @@ def get_installer_info(dl_dir, installer):
     return installer_info
 
 
-def get_signature_info(version, os, arch):
-    relinfo_ini = f'wireshark-release-info-{version}-{os}-{arch}.ini'
+def get_signature_info(flavor, version, os, arch):
+    relinfo_ini = f'{flavor.name.lower()}-release-info-{version}-{os}-{arch}.ini'
     relinfo_url = f'{url_pfx}/automated/.release/{relinfo_ini}'
     with urllib.request.urlopen(relinfo_url) as response:
         relinfo = configparser.ConfigParser()
@@ -192,9 +219,9 @@ def get_dfilter_list(version):
         print(f'Fetched {dfilter_file}')
 
 
-def convert_release_note(version, development_version=False):
-    release_note_file = f'wireshark-{version}.html'
-    req = urllib.request.Request(f'{url_pfx}automated/.release/wireshark-release-notes-{version}.html')
+def convert_release_note(flavor, version, development_version=False):
+    release_note_file = f'{flavor.name.lower()}-{version}.html'
+    req = urllib.request.Request(f'{url_pfx}automated/.release/{flavor.name.lower()}-release-notes-{version}.html')
     resp = urllib.request.urlopen(req)
     release_note_lines = resp.read().decode('utf-8')
 
@@ -220,7 +247,7 @@ def convert_release_note(version, development_version=False):
 
     whats_new = re.sub(r's/ *target="_top"', '', wn_proc.stdout).strip()
     with open(os.path.join(top_dir, 'update', 'relnotes', release_note_file), 'w') as relnote_f:
-        relnote_f.write(update_relnote_tmpl.substitute({'version': version, 'whats_new': whats_new}))
+        relnote_f.write(update_relnote_tmpl.substitute({'flavor': flavor.name, 'version': version, 'whats_new': whats_new}))
         print(f'Generated update/relnotes/{release_note_file}')
 
     if development_version:
@@ -256,60 +283,76 @@ def main():
     try:
         installer = f"Wireshark-{version_info['stable']}-x64.exe"
         version_info['wireshark-windows-x86-64']['stable'].update(get_installer_info('win64', installer))
-        version_info['wireshark-windows-x86-64']['stable'].update(get_signature_info(version_info['stable'], 'windows', 'x64'))
+        version_info['wireshark-windows-x86-64']['stable'].update(get_signature_info(Flavor.Wireshark, version_info['stable'], 'windows', 'x64'))
 
         installer = f"Wireshark-{version_info['stable']}-arm64.exe"
         version_info['wireshark-windows-arm64']['stable'].update(get_installer_info('win64', installer))
-        version_info['wireshark-windows-arm64']['stable'].update(get_signature_info(version_info['stable'], 'windows', 'arm64'))
+        version_info['wireshark-windows-arm64']['stable'].update(get_signature_info(Flavor.Wireshark, version_info['stable'], 'windows', 'arm64'))
 
         installer = f"Wireshark%20{version_info['stable']}%20Intel%2064.dmg"
         version_info['wireshark-macos-x86-64']['stable'].update(get_installer_info('osx', installer))
-        version_info['wireshark-macos-x86-64']['stable'].update(get_signature_info(version_info['stable'], 'macos', 'intel64'))
+        version_info['wireshark-macos-x86-64']['stable'].update(get_signature_info(Flavor.Wireshark, version_info['stable'], 'macos', 'intel64'))
 
         installer = f"Wireshark%20{version_info['stable']}%20Arm%2064.dmg"
         version_info['wireshark-macos-arm64']['stable'].update(get_installer_info('osx', installer))
-        version_info['wireshark-macos-arm64']['stable'].update(get_signature_info(version_info['stable'], 'macos', 'arm64'))
+        version_info['wireshark-macos-arm64']['stable'].update(get_signature_info(Flavor.Wireshark, version_info['stable'], 'macos', 'arm64'))
 
         installer = f"Wireshark-{version_info['oldstable']}-x64.exe"
         version_info['wireshark-windows-x86-64']['oldstable'].update(get_installer_info('win64', installer))
 
         installer = f"Wireshark%20{version_info['oldstable']}%20Intel%2064.dmg"
         version_info['wireshark-macos-x86-64']['oldstable'].update(get_installer_info('osx', installer))
-        version_info['wireshark-macos-x86-64']['oldstable'].update(get_signature_info(version_info['oldstable'], 'macos', 'intel64'))
+        version_info['wireshark-macos-x86-64']['oldstable'].update(get_signature_info(Flavor.Wireshark, version_info['oldstable'], 'macos', 'intel64'))
 
         installer = f"Wireshark%20{version_info['oldstable']}%20Arm%2064.dmg"
         version_info['wireshark-macos-arm64']['oldstable'].update(get_installer_info('osx', installer))
-        version_info['wireshark-macos-arm64']['oldstable'].update(get_signature_info(version_info['oldstable'], 'macos', 'arm64'))
+        version_info['wireshark-macos-arm64']['oldstable'].update(get_signature_info(Flavor.Wireshark, version_info['oldstable'], 'macos', 'arm64'))
 
         installer = f"Wireshark-win64-{version_info['oldoldstable']}.exe"
         version_info['wireshark-windows-x86-64']['oldoldstable'].update(get_installer_info('win64', installer))
 
         installer = f"Wireshark%20{version_info['oldoldstable']}%20Intel%2064.dmg"
         version_info['wireshark-macos-x86-64']['oldoldstable'].update(get_installer_info('osx', installer))
-        version_info['wireshark-macos-x86-64']['oldoldstable'].update(get_signature_info(version_info['oldoldstable'], 'macos', 'intel64'))
+        version_info['wireshark-macos-x86-64']['oldoldstable'].update(get_signature_info(Flavor.Wireshark, version_info['oldoldstable'], 'macos', 'intel64'))
 
         installer = f"Wireshark%20{version_info['oldoldstable']}%20Arm%2064.dmg"
         version_info['wireshark-macos-arm64']['oldoldstable'].update(get_installer_info('osx', installer))
-        version_info['wireshark-macos-arm64']['oldoldstable'].update(get_signature_info(version_info['oldoldstable'], 'macos', 'arm64'))
+        version_info['wireshark-macos-arm64']['oldoldstable'].update(get_signature_info(Flavor.Wireshark, version_info['oldoldstable'], 'macos', 'arm64'))
 
         installer = f"Wireshark-{version_info['development']}-x64.exe"
         version_info['wireshark-windows-x86-64']['development'].update(get_installer_info('win64', installer))
-        version_info['wireshark-windows-x86-64']['development'].update(get_signature_info(version_info['development'], 'windows', 'x64'))
+        version_info['wireshark-windows-x86-64']['development'].update(get_signature_info(Flavor.Wireshark, version_info['development'], 'windows', 'x64'))
 
         installer = f"Wireshark-{version_info['development']}-arm64.exe"
         version_info['wireshark-windows-arm64']['development'].update(get_installer_info('win64', installer))
-        version_info['wireshark-windows-arm64']['development'].update(get_signature_info(version_info['development'], 'windows', 'arm64'))
+        version_info['wireshark-windows-arm64']['development'].update(get_signature_info(Flavor.Wireshark, version_info['development'], 'windows', 'arm64'))
 
         installer = f"Wireshark%20{version_info['development']}%20Intel%2064.dmg"
         version_info['wireshark-macos-x86-64']['development'].update(get_installer_info('osx', installer))
-        version_info['wireshark-macos-x86-64']['development'].update(get_signature_info(version_info['development'], 'macos', 'intel64'))
+        version_info['wireshark-macos-x86-64']['development'].update(get_signature_info(Flavor.Wireshark, version_info['development'], 'macos', 'intel64'))
 
         installer = f"Wireshark%20{version_info['development']}%20Arm%2064.dmg"
         version_info['wireshark-macos-arm64']['development'].update(get_installer_info('osx', installer))
-        version_info['wireshark-macos-arm64']['development'].update(get_signature_info(version_info['development'], 'macos', 'arm64'))
+        version_info['wireshark-macos-arm64']['development'].update(get_signature_info(Flavor.Wireshark, version_info['development'], 'macos', 'arm64'))
 
         # installer = f"Wireshark-win32-{version_info['oldoldstable']}.exe"
         # version_info['wireshark-windows-x86']['oldoldstable'].update(get_installer_info('win32', installer))
+
+        installer = f"Stratoshark-{version_info['ss_development']}-x64.exe"
+        version_info['stratoshark-windows-x86-64']['development'].update(get_installer_info('win64', installer))
+        version_info['stratoshark-windows-x86-64']['development'].update(get_signature_info(Flavor.Stratoshark, version_info['ss_development'], 'windows', 'x64'))
+
+        installer = f"Stratoshark-{version_info['ss_development']}-arm64.exe"
+        version_info['stratoshark-windows-arm64']['development'].update(get_installer_info('win64', installer))
+        version_info['stratoshark-windows-arm64']['development'].update(get_signature_info(Flavor.Stratoshark, version_info['ss_development'], 'windows', 'arm64'))
+
+        installer = f"Stratoshark%20{version_info['ss_development']}%20Intel%2064.dmg"
+        version_info['stratoshark-macos-x86-64']['development'].update(get_installer_info('osx', installer))
+        version_info['stratoshark-macos-x86-64']['development'].update(get_signature_info(Flavor.Stratoshark, version_info['ss_development'], 'macos', 'intel64'))
+
+        installer = f"Stratoshark%20{version_info['ss_development']}%20Arm%2064.dmg"
+        version_info['stratoshark-macos-arm64']['development'].update(get_installer_info('osx', installer))
+        version_info['stratoshark-macos-arm64']['development'].update(get_signature_info(Flavor.Stratoshark, version_info['ss_development'], 'macos', 'arm64'))
 
     except SystemExit:
         return 1
@@ -333,12 +376,14 @@ def main():
 
     print()
 
-    convert_release_note(version_info['stable'])
-    convert_release_note(version_info['oldstable'])
+    convert_release_note(Flavor.Wireshark, version_info['stable'])
+    convert_release_note(Flavor.Wireshark, version_info['oldstable'])
     if version_info['oldoldstable']:
-        convert_release_note(version_info['oldoldstable'])
+        convert_release_note(Flavor.Wireshark, version_info['oldoldstable'])
     if version_info['development']:
-        convert_release_note(version_info['development'], True)
+        convert_release_note(Flavor.Wireshark, version_info['development'], True)
+
+    convert_release_note(Flavor.Stratoshark, version_info['ss_development'])
 
     return 0
 

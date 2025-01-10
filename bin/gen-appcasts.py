@@ -13,12 +13,14 @@ import json
 import os.path
 import sys
 
+from enum import Enum
 from string import Template
 
 #
 # Globals
 #
 
+Flavor = Enum('Flavor', ['Wireshark', 'Stratoshark'])
 dl_pfx = 'https://www.wireshark.org/download'
 version_info = importlib.import_module("get-version-info").version_info
 # https://github.com/sparkle-project/Sparkle/blob/2.x/Resources/SampleAppcast.xml
@@ -26,9 +28,9 @@ appcast_tmpl = Template('''\
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
 <channel>
-  <title>Wireshark ${channel_title} Release</title>
+  <title>${cap_flavor} ${channel_title} Release</title>
   <link>${link}</link>
-  <description>The latest ${channel} release of Wireshark.</description>
+  <description>The latest ${channel} release of ${cap_flavor}.</description>
   <language>en</language>
 ${items}\
 </channel>
@@ -39,7 +41,7 @@ macos_item_tmpl = Template('''\
     <title>Version ${version}</title>
     <sparkle:minimumSystemVersion>${min_system_version}</sparkle:minimumSystemVersion>
     <pubDate>${pub_date}</pubDate>
-    <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-${version}.html</sparkle:releaseNotesLink>
+    <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/${lower_flavor}-${version}.html</sparkle:releaseNotesLink>
     <enclosure
       url="${download_prefix}/${download_path}"
       sparkle:version="${version}" sparkle:shortVersionString="${version}"
@@ -51,7 +53,7 @@ macos_item_tmpl = Template('''\
 windows_item_tmpl = Template('''\
   <item>
     <title>Version ${version}</title>
-    <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/wireshark-${version}.html</sparkle:releaseNotesLink>
+    <sparkle:releaseNotesLink>https://www.wireshark.org/update/relnotes/${lower_flavor}-${version}.html</sparkle:releaseNotesLink>
     <pubDate>${pub_date}</pubDate>
     <sparkle:minimumSystemVersion>${min_system_version}</sparkle:minimumSystemVersion>
     <enclosure
@@ -69,6 +71,10 @@ architectures = (
     'wireshark-windows-arm64',
     'wireshark-windows-x86-64',
     'wireshark-windows-x86',
+    'stratoshark-macos-arm64',
+    'stratoshark-macos-x86-64',
+    'stratoshark-windows-arm64',
+    'stratoshark-windows-x86-64',
 )
 
 
@@ -116,6 +122,11 @@ def main():
 
     versions['wireshark-windows-x86']['oldoldstable']['min_system_version'] = '6.1.0' # Qt 5.15.2
 
+    versions['stratoshark-macos-arm64']['development']['min_system_version'] = '11.0.0' # Qt 6.5.3
+    versions['stratoshark-macos-x86-64']['development']['min_system_version'] = '11.0.0' # Qt 6.5.3
+    versions['stratoshark-windows-arm64']['development']['min_system_version'] = '10.0.0' # Qt 6.5.3
+    versions['stratoshark-windows-x86-64']['development']['min_system_version'] = '10.0.0' # Qt 6.5.3
+
     appcast_init = {
         'stable': {
             'channel': 'stable',
@@ -137,6 +148,10 @@ def main():
             'wireshark-macos-x86-64': ['stable', 'oldstable'],
             'wireshark-windows-arm64': ['stable'],
             'wireshark-windows-x86-64': ['stable', 'oldoldstable'],
+            'stratoshark-macos-arm64': ['development'],
+            'stratoshark-macos-x86-64': ['development'],
+            'stratoshark-windows-arm64': ['development'],
+            'stratoshark-windows-x86-64': ['development'],
         }
     }
 
@@ -148,17 +163,22 @@ def main():
             'wireshark-macos-x86-64': ['development', 'oldstable'],
             'wireshark-windows-arm64': ['development'],
             'wireshark-windows-x86-64': ['development'],
+            'stratoshark-macos-arm64': ['development'],
+            'stratoshark-macos-x86-64': ['development'],
+            'stratoshark-windows-arm64': ['development'],
+            'stratoshark-windows-x86-64': ['development'],
         }
 
     for channel in channel_items:
         print(f'Generating {channel} Appcasts')
         for arch in channel_items[channel]:
-            item_tmpl = macos_item_tmpl
-            if 'windows' in arch:
-                item_tmpl = windows_item_tmpl
+            item_tmpl = windows_item_tmpl if 'windows' in arch else macos_item_tmpl
+            flavor = Flavor.Wireshark if arch.startswith('wireshark-') else Flavor.Stratoshark
 
             appcast_info = appcast_init[channel].copy()
             appcast_info['items'] = ''
+            appcast_info['cap_flavor'] = flavor.name
+
             installer_versions = []
             for item_version in channel_items[channel][arch]:
                 item_info = appcast_init[channel].copy()
@@ -166,6 +186,7 @@ def main():
                 item_info.update({
                     'download_prefix': versions['download_prefix'],
                     'version': versions[item_version],
+                    'lower_flavor': flavor.name.lower(),
                 })
                 installer_versions.append(f'w {versions[item_version]} sys {item_info["min_system_version"]}')
 
