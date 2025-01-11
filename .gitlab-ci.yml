@@ -37,6 +37,7 @@ Deploy to staging:
     # --form "ARTIFACT_TOKEN=$ARTIFACT_TOKEN"
     - curl
       --silent
+      --fail
       --show-error
       --header "X-Webhook-Token:$WEBHOOK_TOKEN"
       --request POST
@@ -76,6 +77,7 @@ Deploy dfref to staging:
   script:
     - curl
       --silent
+      --fail
       --show-error
       --header "X-Webhook-Token:$WEBHOOK_TOKEN"
       --request POST
@@ -93,6 +95,7 @@ Deploy to production:
   script:
     - curl
       --silent
+      --fail
       --show-error
       --header "X-Webhook-Token:$WEBHOOK_TOKEN"
       "https://staging.wireshark.org/hooks/deploy-to-production"
@@ -107,6 +110,7 @@ Purge CloudFlare Cache:
   script:
     - curl
       --silent
+      --fail
       --show-error
       --fail-with-body
       --request POST
