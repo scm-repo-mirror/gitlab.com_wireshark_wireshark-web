@@ -188,6 +188,8 @@ def main():
                     'version': versions[item_version],
                     'lower_flavor': flavor.name.lower(),
                 })
+                if flavor == Flavor.Stratoshark:
+                    item_info['version'] = versions['ss_development']
                 installer_versions.append(f'w {versions[item_version]} sys {item_info["min_system_version"]}')
 
                 try:
