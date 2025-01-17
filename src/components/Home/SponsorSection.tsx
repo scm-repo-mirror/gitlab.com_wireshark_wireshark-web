@@ -14,9 +14,10 @@ const SponsorSection: preact.FunctionComponent = () => {
             </div>
           </div>
           <div>
-            <h2>Gold Member</h2>
-            <div>
+            <h2>Gold Members</h2>
+            <div className={styles.goldMembers}>
               <img src="/assets/img/sponsors/google.png" alt="Google Logo" height={55} />
+              <img src="/assets/img/sponsors/profitap-white.png" alt="Profitap Logo" height={55} />
             </div>
           </div>
         </span>

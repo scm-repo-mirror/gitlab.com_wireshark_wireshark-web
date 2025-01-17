@@ -168,12 +168,12 @@ export const sponsorLinks = [
         imgPath: "/assets/img/sponsors/google.png",
         sponsorshipLevel: "gold"
     },
-    // {
-    //     url: "https://liveaction.com",
-    //     name: "LiveAction",
-    //     imgPath: "/assets/img/sponsors/liveaction.png",
-    //     sponsorshipLevel: "platinum"
-    // },
+    {
+        url: "https://profitap.com",
+        name: "Profitap",
+        imgPath: "/assets/img/sponsors/profitap-white.png",
+        sponsorshipLevel: "gold"
+    },
     {
         url: "https://www.veeam.com/",
         name: "Veeam",
@@ -189,11 +189,6 @@ export const sponsorLinks = [
         url: "https://allegro-packets.com/en/",
         name: "Allegro Packets",
         imgPath: "/assets/img/sponsors/allegro.png"
-    },
-    {
-        url: "https://www.profitap.com/",
-        name: "Profitap",
-        imgPath: "/assets/img/sponsors/profitap-white.png"
     },
     {
         url: "https://ntop.org",

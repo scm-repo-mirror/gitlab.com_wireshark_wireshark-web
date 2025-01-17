@@ -152,11 +152,20 @@
     .sponsorWrapper {
         padding: 1rem;
 
+        .goldMembers {
+            display: flex;
+            flex-direction: row;
+
+            img:nth-child(2) {
+                margin-left: 1.5rem;
+            }
+        }
+
         span {
             display: flex;
             justify-content: space-evenly;
 
-            @media screen and (max-width: b.$mobile) {
+            @media screen and (max-width: b.$tablet) {
                 flex-direction: column;       
             }
 
@@ -189,10 +198,6 @@
                 flex-direction: column;
                 padding-top: .5rem;
                 padding-bottom: 1rem;
-
-                img:nth-child(2) {
-                    margin-top: 3rem;
-                }
             }
 
             img {
