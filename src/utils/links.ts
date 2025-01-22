@@ -1,139 +1,143 @@
 const links = {
-  download: {
-      name: "Download",
-      url: "/download.html"
-  },
-  foundation: {
-    name: "Wireshark Foundation",
-    url: "https://wiresharkfoundation.org/"
-  },
-  privacyPolicy: {
-    name: "Privacy Policy",
-    url: "https://wiresharkfoundation.org/privacy-policy/"
-  },
-  news: {
-    name: "News",
-    url: "/news/"
-  },
-  learn: {
-    name: "Learn",
-    url: "/learn"
-  },
-  sharkFest: {
-      name: "SharkFest",
-      url: "https://sharkfest.wireshark.org"
-  },
-  wiresharkNewsFacebook: {
-    name: "WiresharkNews on Facebook",
-    url: "https://www.facebook.com/WiresharkNews/"
-  },
-  wiresharkIOCExchange: {
-    name: "WiresharkNews on the Fediverse",
-    url: "https://ioc.exchange/@wireshark"
-  },
-  wiresharkNewsTwitter: {
-    name: "WiresharkNews on Twitter",
-    url: "https://twitter.com/WiresharkNews"
-  },
-  sharkFestYouTube: {
-    name: "SharkFest YouTube",
-    url: "https://www.youtube.com/c/SharkFestWiresharkDeveloperandUserConference"
-  },
-  shop: {
-    name: "Shop",
-    url: "https://wiresharkfoundation.org/shop/#!/"
-  },
-  members: {
-    name: "Members",
-    url: "/members.html"
-  },
-  donate: {
-    name: "Donate",
-    url: "https://wiresharkfoundation.org/donate/"
-  },
-  apac24: {
-    name: "Apac 24",
-    url: "/register/apac-24"
-  },
-  about: {
-    name: "About",
-    url: "/about.html"
-  },
-  blog:  {
-    name: "Blog",
-    url: "https://blog.wireshark.org/"
-},
-  getAcquainted: {
-      name: "Get Acquainted",
-      subLinks: [
-          {
-              name: "About",
-              url: "/about.html"
-          },
-          {
-              name: "Download",
-              url: "/download.html"
-          },
-          {
-              name: "Blog",
-              url: "https://blog.wireshark.org/"
-          },
-          {
-              name: "Code of Conduct",
-              url: "/code-of-conduct.html"
-          }
-      ]
-  },
-  getHelp: {
-      name: "Get Help",
-      subLinks: [
-          {
-              name: "Ask a Question",
-              url: "https://ask.wireshark.org/"
-          },
-          {
-              name: "FAQs",
-              url: "/faq.html"
-          },
-          {
-              name: "Documentation",
-              url: "/docs/"
-          },
-          {
-              name: "Mailing Lists",
-              url: "https://lists.wireshark.org/"
-          },
-          {
-              name: "Online Tools",
-              url: "/tools/"
-          },
-          {
-              name: "Issue Tracker",
-              url: "https://gitlab.com/wireshark/wireshark/-/issues"
-          },
-          {
-              name: "Wiki",
-              url: "https://wiki.wireshark.org/"
-          },
-      ]
-  },
-  develop: {
-      name: "Develop",
-      subLinks: [
-          {
-              name: "Get Involved",
-              url: "/develop.html"
-          },
-          {
-              name: "Developer's Guide",
-              url: "/docs/wsdg_html_chunked"
-          },
-          {
-              name: "Browse the Code",
-              url: "https://gitlab.com/wireshark/wireshark/-/tree/master"
-          }
-      ]
-  },
+    download: {
+        name: "Download",
+        url: "/download.html"
+    },
+    foundation: {
+        name: "Wireshark Foundation",
+        url: "https://wiresharkfoundation.org/"
+    },
+    privacyPolicy: {
+        name: "Privacy Policy",
+        url: "https://wiresharkfoundation.org/privacy-policy/"
+    },
+    news: {
+        name: "News",
+        url: "/news/"
+    },
+    learn: {
+        name: "Learn",
+        url: "/learn"
+    },
+    sharkFest: {
+        name: "SharkFest",
+        url: "https://sharkfest.wireshark.org"
+    },
+    stratoShark: {
+        name: "Stratoshark",
+        url: "https://stratoshark.org"
+    },
+    wiresharkNewsFacebook: {
+        name: "WiresharkNews on Facebook",
+        url: "https://www.facebook.com/WiresharkNews/"
+    },
+    wiresharkIOCExchange: {
+        name: "WiresharkNews on the Fediverse",
+        url: "https://ioc.exchange/@wireshark"
+    },
+    wiresharkNewsTwitter: {
+        name: "WiresharkNews on Twitter",
+        url: "https://twitter.com/WiresharkNews"
+    },
+    sharkFestYouTube: {
+        name: "SharkFest YouTube",
+        url: "https://www.youtube.com/c/SharkFestWiresharkDeveloperandUserConference"
+    },
+    shop: {
+        name: "Shop",
+        url: "https://wiresharkfoundation.org/shop/#!/"
+    },
+    members: {
+        name: "Members",
+        url: "/members.html"
+    },
+    donate: {
+        name: "Donate",
+        url: "https://wiresharkfoundation.org/donate/"
+    },
+    apac24: {
+        name: "Apac 24",
+        url: "/register/apac-24"
+    },
+    about: {
+        name: "About",
+        url: "/about.html"
+    },
+    blog: {
+        name: "Blog",
+        url: "https://blog.wireshark.org/"
+    },
+    getAcquainted: {
+        name: "Get Acquainted",
+        subLinks: [
+            {
+                name: "About",
+                url: "/about.html"
+            },
+            {
+                name: "Download",
+                url: "/download.html"
+            },
+            {
+                name: "Blog",
+                url: "https://blog.wireshark.org/"
+            },
+            {
+                name: "Code of Conduct",
+                url: "/code-of-conduct.html"
+            }
+        ]
+    },
+    getHelp: {
+        name: "Get Help",
+        subLinks: [
+            {
+                name: "Ask a Question",
+                url: "https://ask.wireshark.org/"
+            },
+            {
+                name: "FAQs",
+                url: "/faq.html"
+            },
+            {
+                name: "Documentation",
+                url: "/docs/"
+            },
+            {
+                name: "Mailing Lists",
+                url: "https://lists.wireshark.org/"
+            },
+            {
+                name: "Online Tools",
+                url: "/tools/"
+            },
+            {
+                name: "Issue Tracker",
+                url: "https://gitlab.com/wireshark/wireshark/-/issues"
+            },
+            {
+                name: "Wiki",
+                url: "https://wiki.wireshark.org/"
+            },
+        ]
+    },
+    develop: {
+        name: "Develop",
+        subLinks: [
+            {
+                name: "Get Involved",
+                url: "/develop.html"
+            },
+            {
+                name: "Developer's Guide",
+                url: "/docs/wsdg_html_chunked"
+            },
+            {
+                name: "Browse the Code",
+                url: "https://gitlab.com/wireshark/wireshark/-/tree/master"
+            }
+        ]
+    },
 }
 
 export default links

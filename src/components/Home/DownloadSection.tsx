@@ -16,6 +16,7 @@ const DownloadSection: preact.FunctionComponent = () => {
           More downloads and documentation can be found on the{" "}
           <a href="/download.html">downloads page</a>.
         </p>
+        <p><a target="_blank" href="https://stratoshark.org">Looking for Stratoshark?</a></p>
       </div>
     </section>
   );
