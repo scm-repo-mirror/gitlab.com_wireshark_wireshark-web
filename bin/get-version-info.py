@@ -29,8 +29,8 @@ Flavor = Enum('Flavor', ['Wireshark', 'Stratoshark'])
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'generator':   os.path.basename(__file__),
-    'stable':           '4.4.3',
-    'oldstable':        '4.2.10',
+    'stable':           '4.4.4',
+    'oldstable':        '4.2.11',
     'oldoldstable':     '4.0.17',
     'development':      None,
     #'development':      '4.4.0rc1',
