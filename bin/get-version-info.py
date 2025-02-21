@@ -36,7 +36,7 @@ version_info = {
     #'development':      '4.4.0rc1',
     # 'stable_log':       '0.0.0',
     # 'oldstable_log':    '0.0.0',
-    'ss_development':   '0.9.0',
+    'ss_development':   '0.9.1',
     # The default prefix for each of the downloads below. fill_dl.js
     # will replace this with the nearest mirror.
     'download_prefix':  'https://2.na.dl.wireshark.org',
