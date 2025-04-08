@@ -7,14 +7,12 @@
 #
 
 import codecs
-import datetime
 import glob
 import json
 import os
 import os.path
 import re
 import sys
-import time
 import yaml
 
 from string import Template
@@ -103,6 +101,11 @@ def main():
         advisory['name'] = advisory['name'].rstrip()
         if not advisory['affected_versions']:
             advisory['affected_versions'] = f"{advisory['start_version']} up to and including {advisory['end_version']}"
+
+        for vkey in ('fixed_versions', 'affected_versions'):
+            if '.x' in advisory[vkey]:
+                sys.stderr.write(f'Error: {os.path.basename(yadv)} {vkey} has a placeholder version.\n')
+                return 1
 
         # Jinja2 replacements from when we used Mynt
         # XXX We should probably switch to string.Template.
