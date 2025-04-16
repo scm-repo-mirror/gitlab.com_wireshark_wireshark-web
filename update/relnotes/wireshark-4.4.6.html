@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.18">
+<title>Wireshark 4.4.6 Release Notes</title>
+<link rel="stylesheet" href="./ws.css">
+<!--[if IE]><base target="_blank"><![endif]-->
+</head>
+<body class="article">
+
+<div class="sect1">
+<h2 id="_whats_new">What’s New</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_bug_fixes">Bug Fixes</h3>
+<div class="paragraph">
+<p>The following bugs have been fixed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Bug in EtherCAT dissector with ECS order. <a href="https://gitlab.com/wireshark/wireshark/-/issues/13718">Issue 13718</a>.</p>
+</li>
+<li>
+<p>Conversation dialog columns return to default width on each new packet in live capture. <a href="https://gitlab.com/wireshark/wireshark/-/issues/15978">Issue 15978</a>.</p>
+</li>
+<li>
+<p>Tests fail in LTO-enabled builds in Ubuntu/Debian. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18216">Issue 18216</a>.</p>
+</li>
+<li>
+<p>Incorrect conditions in BFCP dissector. <a href="https://gitlab.com/wireshark/wireshark/-/issues/18717">Issue 18717</a>.</p>
+</li>
+<li>
+<p>Static build fails on Ubuntu 24.04 because the c-ares library isn’t found. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20343">Issue 20343</a>.</p>
+</li>
+<li>
+<p>Flutter’s Image Picker Generated JPEG Files Detected as Malformed Packet. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20355">Issue 20355</a>.</p>
+</li>
+<li>
+<p>QUIC dissector breaks when src and dst change. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20371">Issue 20371</a>.</p>
+</li>
+<li>
+<p>s390x: build fail on Ubuntu PPA nighty build. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20372">Issue 20372</a>.</p>
+</li>
+<li>
+<p>Trailing octet after IPv4 packet end is not detected or displayed in raw bytes. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20423">Issue 20423</a>.</p>
+</li>
+<li>
+<p>[packet-ax25-nol3.c] Only call APRS dissector on UI Frames. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20429">Issue 20429</a>.</p>
+</li>
+<li>
+<p>Wireshark hangs when refreshing interfaces with the debug console preference set to "always" and a file open (Windows) <a href="https://gitlab.com/wireshark/wireshark/-/issues/20434">Issue 20434</a>.</p>
+</li>
+<li>
+<p>BGP EVPN - Type-8 route not correctly read after addition of Max. Response Time field. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20459">Issue 20459</a>.</p>
+</li>
+<li>
+<p>Wireshark does not correctly decode LIN "go to sleep" in TECMP and CMP. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20463">Issue 20463</a>.</p>
+</li>
+<li>
+<p>MQTT-SN: WILLTOPIC message not decoded correctly (missing some flags) <a href="https://gitlab.com/wireshark/wireshark/-/issues/20476">Issue 20476</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_features">New and Updated Features</h3>
+
+</div>
+<div class="sect2">
+<h3 id="_new_protocol_support">New Protocol Support</h3>
+<div class="paragraph">
+<p>There are no new protocols in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_protocol_support">Updated Protocol Support</h3>
+<div class="paragraph">
+<p>ADB, ASAM CMP, AX.25, BACapp, BFCP, BGP, CP2179, DCERPC WKSSVC, DCT2000, DECT-NWK, DHCP, DOF, EAPOL-MKA, ECAT, ErlDP, Ethertype, F1AP, GSM BSSMAP, GSM DTAP, HomePlug AV, ICMP, IEEE 802.11, ITS, LDP, MQTT-SN, NAS-EPS, NR RRC, OER, PCEP, PNIO, PPP, QUAKE, QUIC, Raw, Signal PDU, TCP, TECMP, TLS, and USB DFU</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_capture_file_support">New and Updated Capture File Support</h3>
+<div class="paragraph">
+<p>3GPP and pcapng</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_file_format_decoding_support">Updated File Format Decoding Support</h3>
+<div class="paragraph">
+<p>There is no updated file format support in this release.</p>
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>
