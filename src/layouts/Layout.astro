@@ -1,0 +1,61 @@
+---
+import Header from '../components/Header.astro'
+
+interface Props {
+  title?: string;
+}
+
+const { title } = Astro.props
+---
+
+<script>
+  const toggle = document.getElementById("theme-toggle");
+
+  const storedTheme =
+    localStorage.getItem("site-theme") ||
+    (window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light");
+  if (storedTheme)
+    document.documentElement.setAttribute("data-theme", storedTheme);
+
+  if (toggle) {
+    toggle.onclick = function () {
+      const currentTheme = document.documentElement.getAttribute("data-theme");
+      let targetTheme = "light";
+
+      if (currentTheme === "light") {
+        targetTheme = "dark";
+      }
+
+      document.documentElement.setAttribute("data-theme", targetTheme);
+      localStorage.setItem("site-theme", targetTheme);
+    };
+  }
+</script>
+
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/ico" href="/favicon.ico" />
+
+    <!-- WF Components CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/wf-components/public/styles.css"
+    />
+
+    <!-- Magistral Font -->
+    <link rel="stylesheet" href="https://use.typekit.net/nvp0lhj.css" />
+
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title ? title + " Wireshark • Go Deep" : "Wireshark • Go Deep"}</title>
+  </head>
+  <body class="bg-background">
+    <Header />
+    <div class="px-4 sm:px-8">
+      <slot />
+    </div>
+  </body>
+</html>

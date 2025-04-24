@@ -1,0 +1,71 @@
+---
+import Banner from "./Banner.astro";
+import WiresharkLogo from "../assets/img/wireshark-logo.svg";
+import { Button, Link } from "wf-components";
+import HeaderDropdown from "./HeaderDropdown.astro";
+import links from "../utils/links";
+
+const headerTitles = [
+  {
+    title: links.download.name,
+    href: links.download.url,
+  },
+  {
+    title: links.learn.name,
+    href: links.learn.url,
+    submenu: [{
+      title: "Geting Started",
+      href: links.learn.url,
+    },
+    {
+      title: "User Guide",
+      href: "#",
+    },
+    {
+      title: "Tutorials",
+      href: "#",
+    },
+    {
+      title: "Wireshark Univeristy",
+      href: "#",
+    },
+    {
+      title: links.faq.name,
+      href: links.faq.url,
+    },
+    {
+      title: links.sharkFest.name,
+      href: links.sharkFest.url,
+    }],
+  },
+  {
+    title: links.resources.name,
+    href: links.resources.url,
+  },
+  {
+    title: links.community.name,
+    href: links.community.url,
+  },
+  {
+    title: links.tools.name,
+    href: links.tools.url,
+  },
+  {
+    title: links.develop.name,
+    href: links.develop.subLinks[0].url ,
+  },
+];
+---
+
+<header>
+  <Banner message="Join us June 14-19 in Richmond, Virginia for SharkFest'25 US, the official Wireshark Developer and User Conference" />
+  <nav role="navigation" class="flex justify-between text-text py-4 px-4 sm:px-8 bg-transparent gap-12">
+    <div class="flex items-center gap-12">
+      <Link color="inverted" href="/"><WiresharkLogo class="w-32 h-9 -mt-2" fill="currentColor" /></Link>
+      <div class="hidden lg:flex">
+        <HeaderDropdown headerTitles={headerTitles} />
+      </div>
+    </div>
+    <Button class="pt-3" size="sm" variant="secondary" href={links.donate.url} text={links.donate.name} />
+  </nav>
+</header>
