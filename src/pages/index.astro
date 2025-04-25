@@ -1,7 +1,68 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import Hero from '../components/Hero.astro'
+import WSLogo from '../assets/img/wireshark-logo-big.png'
+import EndaceLogo from '../assets/img/sponsors/endace.svg';
+import GoogleLogo from '../assets/img/sponsors/google.svg';
+import VeeamLogo from '../assets/img/sponsors/veeam.svg';
+import ProfitapLogo from '../assets/img/sponsors/profitap.svg';
+import NpcapLogo from '../assets/img/sponsors/npcap.svg';
+import ContainerWithBorder from '../components/ContainerWithBorder.astro';
+import { Header, Link, Paragraph } from 'wf-components';
+import links from '../utils/links';
 ---
 
 <Layout>
-	
+	<Hero 
+		image={WSLogo}
+		heading="The world's leading network protocol analyzer" 
+		subHeading="Wireshark lets you dive deep into your network traffic - free and open source." 
+		buttonText="Download Now"
+	/>
+	<ContainerWithBorder>
+		<section class="p-8 flex lg:flex-row flex-col gap-8 gap-y-24">
+			<div class="flex flex-col gap-4 w-full lg:w-1/2">
+				<Paragraph size='lg'>
+					<b>Our members & sponsors.</b> Join our community of industry leaders supporting open-source innovation.
+				</Paragraph>
+				<Link size="sm" iconName="arrow-up-right" href={links.members.url}>Learn about sponsorship opportunities</Link>
+			</div>
+			<div class="flex flex-col gap-6 w-full lg:w-1/2 items-center">
+				<div class="text-text flex flex-col gap-4 text-center">
+					<EndaceLogo color="currentColor"  />
+					<Paragraph class="font-magistral" size="sm">Platinum Member</Paragraph>
+				</div>
+				<div class="text-text flex flex-col gap-4 text-center">
+					<div class="flex gap-8">
+						<GoogleLogo color="currentColor" class="w-full max-w-28" />
+						<ProfitapLogo color="currentColor" class="w-full max-w-28" />
+					</div>
+					<Paragraph class="font-magistral" size="sm">Gold Members</Paragraph>
+				</div>
+				<div class="text-text flex flex-col gap-4 text-center">
+					<div class="flex gap-6 justify-center">
+						<VeeamLogo color="currentColor" />
+						<NpcapLogo color="currentColor" />
+					</div>
+					<Paragraph class="font-magistral" size="sm">Silver Members</Paragraph>
+				</div>
+			</div>
+		</section>
+	</ContainerWithBorder>
+	<ContainerWithBorder noPadding>
+		<section class="grid grow-flow-row lg:grid-flow-col lg:grid-cols-2 text-center">
+			<div class="flex flex-col gap-10 border-r border-r-border-card p-8">
+				<Header as="h4">Struggling with Network Diagnostics?</Header>
+				<Paragraph>
+					Wireshark is your go-to tool for network analysis and debugging.
+				</Paragraph>
+			</div>
+			<div class="flex flex-col gap-10 p-8">
+				<Header as="h4">Trusted by Millions Worldwide</Header>
+				<Paragraph>
+					Wireshark is the choice of professionals worldwide.
+				</Paragraph>
+			</div>
+		</section>
+	</ContainerWithBorder>
 </Layout>
