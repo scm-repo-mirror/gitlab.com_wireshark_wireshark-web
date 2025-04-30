@@ -1,36 +1,80 @@
 ---
-import Layout from '../layouts/Layout.astro'
-import Hero from '../components/Hero.astro'
-import WSLogo from '../assets/img/wireshark-logo-big.png'
-import EndaceLogo from '../assets/img/sponsors/endace.svg';
-import GoogleLogo from '../assets/img/sponsors/google.svg';
-import VeeamLogo from '../assets/img/sponsors/veeam.svg';
-import ProfitapLogo from '../assets/img/sponsors/profitap.svg';
-import NpcapLogo from '../assets/img/sponsors/npcap.svg';
-import ContainerWithBorder from '../components/ContainerWithBorder.astro';
-import { Header, Link, Paragraph } from 'wf-components';
-import links from '../utils/links';
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import WSLogo from "../assets/img/wireshark-logo-big.png";
+import EndaceLogo from "../assets/img/sponsors/endace.svg";
+import GoogleLogo from "../assets/img/sponsors/google.svg";
+import VeeamLogo from "../assets/img/sponsors/veeam.svg";
+import ProfitapLogo from "../assets/img/sponsors/profitap.svg";
+import NpcapLogo from "../assets/img/sponsors/npcap.svg";
+import ContainerWithBorder from "../components/ContainerWithBorder.astro";
+import BannerAds from "../components/BannerAds.astro";
+import { Button, Header, Icon, Link, Paragraph } from "wf-components";
+import links from "../utils/links";
+import DownloadAccordion from "../components/DownloadAccordion.astro";
+import FAQ from "../components/FAQ.astro";
+
+const NETWORK_DIAGNOSTICS_TEXT = [
+	{
+		text: "Identify bottlenecks & troubleshoot issues faster.",
+		logo: "bug",
+	},
+	{
+		text: "Gain insights into network protocols with ease.",
+		logo: "insights",
+	},
+	{
+		text: "Understand traffic patterns & optimize performance.",
+		logo: "rocket",
+	},
+	{
+		text: "Protect and optimize your network with confidence.",
+		logo: "shield",
+	},
+];
+
+const TRUSTED_WORLDWIDE_TEXT = [
+	{
+		text: "2+ million downloads annually",
+		logo: "downloads",
+		number: "2M+",
+	},
+	{
+		text: "Active community of 100k+ contributors",
+		logo: "group",
+		number: "100K+",
+	},
+	{
+		text: "Supported in over 20 languages",
+		logo: "languages",
+		number: "20",
+	},
+];
 ---
 
 <Layout>
-	<Hero 
+	<Hero
 		image={WSLogo}
-		heading="The world's leading network protocol analyzer" 
-		subHeading="Wireshark lets you dive deep into your network traffic - free and open source." 
+		heading="The world's leading network protocol analyzer"
+		subHeading="Wireshark lets you dive deep into your network traffic - free and open source."
 		buttonText="Download Now"
 	/>
 	<ContainerWithBorder>
 		<section class="p-8 flex lg:flex-row flex-col gap-8 gap-y-24">
 			<div class="flex flex-col gap-4 w-full lg:w-1/2">
-				<Paragraph size='lg'>
-					<b>Our members & sponsors.</b> Join our community of industry leaders supporting open-source innovation.
+				<Paragraph size="lg">
+					<b>Our members & sponsors.</b> Join our community of industry leaders supporting
+					open-source innovation.
 				</Paragraph>
-				<Link size="sm" iconName="arrow-up-right" href={links.members.url}>Learn about sponsorship opportunities</Link>
+				<Link size="sm" iconName="arrow-up-right" href={links.members.url}
+					>Learn about sponsorship opportunities</Link
+				>
 			</div>
 			<div class="flex flex-col gap-6 w-full lg:w-1/2 items-center">
 				<div class="text-text flex flex-col gap-4 text-center">
-					<EndaceLogo color="currentColor"  />
-					<Paragraph class="font-magistral" size="sm">Platinum Member</Paragraph>
+					<EndaceLogo color="currentColor" />
+					<Paragraph class="font-magistral" size="sm">Platinum Member</Paragraph
+					>
 				</div>
 				<div class="text-text flex flex-col gap-4 text-center">
 					<div class="flex gap-8">
@@ -50,19 +94,55 @@ import links from '../utils/links';
 		</section>
 	</ContainerWithBorder>
 	<ContainerWithBorder noPadding>
-		<section class="grid grow-flow-row lg:grid-flow-col lg:grid-cols-2 text-center">
-			<div class="flex flex-col gap-10 border-r border-r-border-card p-8">
+		<section
+			class="text-text-brighter grid grow-flow-row lg:grid-flow-col lg:grid-cols-2 text-center"
+		>
+			<div
+				class="flex flex-col gap-10 border-b border-b-border-card lg:border-r border-r-border-card p-10"
+			>
 				<Header as="h4">Struggling with Network Diagnostics?</Header>
 				<Paragraph>
 					Wireshark is your go-to tool for network analysis and debugging.
 				</Paragraph>
+				<div class="grid grid-cols-1 sm:grid-cols-4 gap-3 gap-y-12 items-center">
+					{NETWORK_DIAGNOSTICS_TEXT.map((item) => (
+						<div class="flex flex-col items-center gap-y-6 h-full">
+							<div class="flex items-center h-full"><Icon name={item.logo} fill="currentColor" size="huge" /></div>
+							<Paragraph class="text-balance" size="xs" text={item.text} />
+						</div>
+					))}
+				</div>
 			</div>
-			<div class="flex flex-col gap-10 p-8">
+			<div class="flex flex-col gap-10 p-10">
 				<Header as="h4">Trusted by Millions Worldwide</Header>
 				<Paragraph>
 					Wireshark is the choice of professionals worldwide.
 				</Paragraph>
+				<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 gap-y-12 items-center">
+					{TRUSTED_WORLDWIDE_TEXT.map((item) => (
+						<div class="flex flex-col items-center gap-y-1.5 h-full">
+							<div class="flex items-center h-full"><Icon name={item.logo} fill="currentColor" size="huge" /></div>
+							<Header class="mt-4" as="h4">{item.number}</Header>
+							<Paragraph class="text-balance" size="xs" text={item.text} />
+						</div>
+					))}
+				</div>
 			</div>
 		</section>
 	</ContainerWithBorder>
+	<div class="gap-4 display grid">
+		<Paragraph color="text-text-headline" size="xs">Why Wireshark?</Paragraph>
+		<Paragraph class="mb-4">Free, Open Source, and Powerful.</Paragraph>
+		<ContainerWithBorder class="grid lg:grid-cols-3 grid-cols-1 gap-8 sm:gap-10 lg:gap-12">
+			<Paragraph>
+				<b>Comprehensive Network Analysis.</b> Wireshark is a powerful, open-source network protocol analyzer that allows users to capture and interactively browse the traffic running on a computer network, providing deep inspection of hundreds of protocols.
+			</Paragraph>
+			<Paragraph><b>Open Source and Free Forever.</b> As an open-source tool, Wireshark is freely available for use and distribution, with its source code accessible under the GNU General Public License (GPL).</Paragraph>
+			<Paragraph><b>Supported by an Active Community.</b> The Wireshark project is supported by a vibrant community of developers and users who contribute to its ongoing development and enhancement.</Paragraph>
+		</ContainerWithBorder>
+		<div class="w-full flex justify-center"><Button class="mt-4" size="sm">Get Started Today</Button></div>
+	</div>
+	<BannerAds />
+	<DownloadAccordion />
+	<FAQ />
 </Layout>

@@ -1,0 +1,43 @@
+---
+import Banner from "./Banner.astro";
+import links, { siteLinks, socialLinks } from "../utils/links";
+import { Button, Link, Paragraph } from "wf-components";
+import WiresharkLogo from "../assets/img/wireshark-logo.svg";
+import SharkFinOutline from "../assets/img/shark-fin-outline.svg";
+---
+
+<footer class="bg-background relative border-t border-t-border-card mt-48 text-border-card">
+  <SharkFinOutline class="absolute right-8 sm:right-24 w-10 h-10 -mt-[38.9px] text-border-card" fill="var(--color-background)" />
+  <div class="grid grid-cols-2 lg:grid-cols-7 lg:grid-flow-col gap-4 sm:gap-6 text-text py-8 sm:px-8 px-4">
+    <div class="flex flex-col gap-4 w-full col-span-2 mb-4 lg:mb-0 sm:items-baseline items-center">
+      <WiresharkLogo class="w-32 h-9" fill="currentColor" />
+      <Paragraph size="sm"><b>Subscribe to our mailing list.</b> Get tips, technical guides, and best practices. Right in your inbox.</Paragraph>
+      <Button size="sm" variant="secondary">Subscribe</Button>
+    </div>
+    {siteLinks.map((item, idx) => (
+      <div class="flex gap-4 sm:py-0 py-2 tracking-tight">
+        <ul class="flex flex-col gap-1.5 sm:gap-2 w-full">
+          <li><Link class="justify-center sm:justify-start" size="xs" href={item.url} size="xs" color="inverted">{item.name}</Link></li>
+          {item?.subLinks?.map((subItem) => (
+            <li><Link class="justify-center sm:justify-start" size="xs" href={subItem.url}>{subItem.name}</Link></li>
+          ))}
+          {idx === socialLinks.length && <li class="flex justify-center"><Button variant="secondary" size="xs">Become a Member</Button></li>}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <div>
+    <Banner class="lg:justify-between items-center lg:flex-row flex-col">
+      <div class="flex gap-8 pt-2 lg:py-1">
+        <Link color="inverted" href={links.foundation.url} size="xs">{links.foundation.name}</Link>
+        <Link color="inverted" href={links.donate.url} size="xs">{links.donate.name}</Link>
+        <Link color="inverted" href={links.privacyPolicy.url} size="xs">{links.privacyPolicy.name}</Link>
+      </div>
+      <div class="flex gap-6 pb-2 lg:py-1">
+        {socialLinks.map((link) => (
+            <Link iconSize="lg" href={link.url} color="inverted" iconName={link.iconName} />
+        ))}
+      </div>
+    </Banner>
+  </div>
+</footer>

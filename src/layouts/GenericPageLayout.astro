@@ -1,0 +1,45 @@
+---
+import Layout from "./Layout.astro";
+---
+
+<style is:global>
+  @reference "../styles/global.css";
+
+  .container ul {
+    @apply ml-10 list-disc;
+  }
+
+  .container a {
+    @apply inline-block
+  }
+
+  .container li {
+    @apply mt-2;
+  }
+
+  .container li::marker {
+    color: white;
+  }
+
+  .container p {
+    @apply my-2
+  }
+
+  .container h3 {
+    @apply my-10
+  }
+
+  .container h4 {
+    @apply mt-10 mb-6
+  }
+
+  .container pre {
+    @apply text-white;
+  }
+</style>
+
+<Layout>
+  <div class="p-4 sm:p-16">
+    <slot />
+  </div>
+</Layout>

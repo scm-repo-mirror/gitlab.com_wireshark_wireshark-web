@@ -60,13 +60,13 @@ const headerTitles = [
 ];
 ---
 
-<header>
+<header class="sticky top-0 z-10">
   <Banner
     message="Join us June 14-19 in Richmond, Virginia for SharkFest'25 US, the official Wireshark Developer and User Conference"
   />
   <nav
     role="navigation"
-    class="sticky flex justify-between text-text py-4 px-4 sm:px-8 bg-transparent gap-12"
+    class="flex justify-between text-text py-4 px-4 sm:px-8 bg-transparent gap-12 transition-all duration-500 ease-in-out border-t border-t-action/75"
   >
     <div class="flex items-center gap-8 lg:gap-12">
       <Link color="inverted" href="/"
@@ -114,31 +114,47 @@ const headerTitles = [
       </div>
     </div>
   </nav>
-
-  <script>
-    const menuButton = document.getElementById("mobile-menu-button");
-    const mobileMenu = document.getElementById("mobile-menu-content");
-    const mobileMenuCloseButton = document.getElementById("mobile-menu-close");
-
-    menuButton?.addEventListener("click", () => {
-      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", (!isExpanded).toString());
-      mobileMenu?.classList.toggle("hidden");
-      mobileMenu?.setAttribute("aria-hidden", isExpanded.toString());
-    });
-
-    mobileMenuCloseButton?.addEventListener("click", () => {
-      menuButton?.click(); // Simulate click to close
-    });
-
-    // Optional: Close on Escape key
-    document.addEventListener("keydown", (event) => {
-      if (
-        event.key === "Escape" &&
-        menuButton?.getAttribute("aria-expanded") === "true"
-      ) {
-        menuButton?.click(); // Simulate click to close
-      }
-    });
-  </script>
 </header>
+
+<script>
+  // Responsive mobile menu toggle
+  const menuButton = document.getElementById("mobile-menu-button");
+  const mobileMenu = document.getElementById("mobile-menu-content");
+  const mobileMenuCloseButton = document.getElementById("mobile-menu-close");
+
+  menuButton?.addEventListener("click", () => {
+    const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.setAttribute("aria-expanded", (!isExpanded).toString());
+    mobileMenu?.classList.toggle("hidden");
+    mobileMenu?.setAttribute("aria-hidden", isExpanded.toString());
+  });
+
+  mobileMenuCloseButton?.addEventListener("click", () => {
+    menuButton?.click(); // Simulate click to close
+  });
+
+  // Optional: Close on Escape key
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      menuButton?.getAttribute("aria-expanded") === "true"
+    ) {
+      menuButton?.click(); // Simulate click to close
+    }
+  });
+</script>
+<script>
+  // Sticky header background color change on scroll
+  const nav = document.querySelector('nav');
+
+  document.addEventListener('scroll', function() {
+    // Get the scroll position
+    let scrollPos = window.pageYOffset;
+    
+    if ( scrollPos > 50 && nav ) {
+      nav.style.backgroundColor = "var(--color-background-inverted)";
+    } else if (nav) {
+      nav.style.backgroundColor = "transparent";
+    }
+  });
+</script>

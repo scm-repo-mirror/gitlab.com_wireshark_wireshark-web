@@ -1,0 +1,51 @@
+---
+import { Accordion, AccordionItem, Header, Link, Paragraph } from "wf-components";
+import links from "../utils/links";
+---
+
+<style>
+  @reference "../styles/global.css";
+
+  a {
+    @apply inline-block;
+  }
+</style>
+
+<section class="flex flex-col gap-8">
+  <Paragraph size="sm" color="text-text-headline">Frequently Asked Questions</Paragraph>
+  <Accordion>
+    <AccordionItem title="What platforms does Wireshark support?">
+      <Paragraph>
+        Wireshark runs on most computing platforms including Windows, macOS, Linux, and UNIX.. It can also be built
+        from source on other platforms. For more information, see the <Link href={links.download.url}>Download</Link> page.
+      </Paragraph>
+    </AccordionItem>
+    <AccordionItem title="Is Wireshark really free to use?">
+      <>
+        <Paragraph>Wireshark is "free software"; you can download it without paying any
+        license fee. The version of Wireshark you download isn't a "demo" version,
+        with limitations not present in a "full" version; it is the full version.
+        The license under which Wireshark is issued is the <Link href="https://www.gnu.org/licenses/gpl-2.0.html">GNU General Public
+        License version 2.</Link> See the <Link href="https://www.gnu.org/licenses/old-licenses/gpl-2.0-faq.html">GNU GPL FAQ</Link> for some more information.
+        </Paragraph>
+        <br />
+        <Paragraph>
+          Wireshark is maintained by the Wireshark Foundation, a non-profit organization
+          dedicated to supporting the development and distribution of Wireshark.
+          The Foundation is funded by donations from users and organizations that
+          rely on Wireshark for their network analysis needs, consider supporting us by <Link href={links.foundation.url}>making a donation</Link>!
+        </Paragraph>
+      </>
+    </AccordionItem>
+    <AccordionItem title="Where can I find tutorials and resources?">
+      <Paragraph>
+        Our <Link href={links.learn.url}>Learn</Link> page is a great place to start. Our <Link href="https://www.youtube.com/@WireSharkFest">SharkFest YouTube channel</Link> also has many tutorials and classes on various topics related to network analysis.
+      </Paragraph>
+    </AccordionItem>
+  </Accordion>
+  <Header as="h5" class="text-center">
+    Still have questions?<br/>
+    Visit our <Link size="lg" class="font-magistral" href={links.docs.url}>documentation</Link> or see the full <Link class="font-magistral" size="lg" href={links.faq.url}>FAQ.</Link>
+  </Header>
+
+</section>

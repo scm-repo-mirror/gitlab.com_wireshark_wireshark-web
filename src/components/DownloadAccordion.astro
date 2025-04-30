@@ -1,0 +1,348 @@
+---
+import versions from "../assets/Versions.json";
+import {
+  Accordion,
+  AccordionItem,
+  Header,
+  Icon,
+  Link,
+  Paragraph,
+} from "wf-components";
+
+const download_prefix = versions.download_prefix;
+
+const WINDOWS_ICON = "windows";
+const APPLE_ICON = "apple";
+const CODE_ICON = "code";
+const SHOW_OLD_OLD_STABLE = false; // Should this be in Versions.json instead?
+
+const accordionContent = {
+  stableRelease: [
+    {
+      title: "Windows x64 Installer",
+      link:
+        download_prefix + "/win64/Wireshark-" + versions.stable + "-x64.exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "Windows Arm64 Installer",
+      link:
+        download_prefix + "/win64/Wireshark-" + versions.stable + "-arm64.exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "Windows x64 PortableApps®",
+      link:
+        download_prefix +
+        "/win64/WiresharkPortable64_" +
+        versions.stable +
+        ".paf.exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "macOS Arm Disk Image",
+      link:
+        download_prefix +
+        "/osx/Wireshark%20" +
+        versions.stable +
+        "%20Arm%2064.dmg",
+      icon: APPLE_ICON,
+    },
+    {
+      title: "macOS Intel Disk Image",
+      link:
+        download_prefix +
+        "/osx/Wireshark%20" +
+        versions.stable +
+        "%20Intel%2064.dmg",
+      icon: APPLE_ICON,
+    },
+    {
+      title: "Source Code",
+      link: download_prefix + "/src/wireshark-" + versions.stable + ".tar.xz",
+      icon: CODE_ICON,
+    },
+  ],
+  oldStableRelease: [
+    {
+      title: "Windows x64 Installer",
+      link:
+        download_prefix + "/win64/Wireshark-" + versions.oldstable + "-x64.exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "Windows Arm64 Installer",
+      link:
+        download_prefix +
+        "/win64/Wireshark-" +
+        versions.oldstable +
+        "-arm64.exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "Windows x64 PortableApps®",
+      link:
+        download_prefix +
+        "/win64/WiresharkPortable64_" +
+        versions.oldstable +
+        ".paf.exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "macOS Arm Disk Image",
+      link:
+        download_prefix +
+        "/osx/Wireshark%20" +
+        versions.oldstable +
+        "%20Arm%2064.dmg",
+      icon: APPLE_ICON,
+    },
+    {
+      title: "macOS Intel Disk Image",
+      link:
+        download_prefix +
+        "/osx/Wireshark%20" +
+        versions.oldstable +
+        "%20Intel%2064.dmg",
+      icon: APPLE_ICON,
+    },
+    {
+      title: "Source Code",
+      link:
+        download_prefix + "/src/wireshark-" + versions.oldstable + ".tar.xz",
+      icon: CODE_ICON,
+    },
+  ],
+  oldOldStableRelease: [
+    {
+      title: "Windows x64 Installer",
+      link:
+        download_prefix +
+        "/win64/Wireshark-" +
+        versions.oldoldstable +
+        "-x64.exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "Windows Arm64 Installer",
+      link:
+        download_prefix +
+        "/win64/Wireshark-" +
+        versions.oldoldstable +
+        "-arm64.exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "Windows x64 PortableApps®",
+      link:
+        download_prefix +
+        "/win64/WiresharkPortable64_" +
+        versions.oldoldstable +
+        ".paf.exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "Windows x86 Installer",
+      link:
+        download_prefix +
+        "/win32/Wireshark-win32-" +
+        versions.oldoldstable +
+        ".exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "Windows x86 PortableApps®",
+      link:
+        download_prefix +
+        "/win32/WiresharkPortable32_" +
+        versions.oldoldstable +
+        ".paf.exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "macOS Arm Disk Image",
+      link:
+        download_prefix +
+        "/osx/Wireshark%20" +
+        versions.oldoldstable +
+        "%20Arm%2064.dmg",
+      icon: APPLE_ICON,
+    },
+    {
+      title: "macOS Intel Disk Image",
+      link:
+        download_prefix +
+        "/osx/Wireshark%20" +
+        versions.oldoldstable +
+        "%20Intel%2064.dmg",
+      icon: APPLE_ICON,
+    },
+    {
+      title: "Source Code",
+      link:
+        download_prefix + "/src/wireshark-" + versions.oldoldstable + ".tar.xz",
+      icon: CODE_ICON,
+    },
+  ],
+  developmentRelease: [
+    {
+      title: "Windows x64 Installer",
+      link:
+        download_prefix +
+        "/win64/Wireshark-" +
+        versions.development +
+        "-x64.exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "Windows Arm64 Installer",
+      link:
+        download_prefix +
+        "/win64/Wireshark-" +
+        versions.development +
+        "-arm64.exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "Windows x64 PortableApps®",
+      link:
+        download_prefix +
+        "/win64/WiresharkPortable64_" +
+        versions.development +
+        ".paf.exe",
+      icon: WINDOWS_ICON,
+    },
+    {
+      title: "macOS Arm Disk Image",
+      link:
+        download_prefix +
+        "/osx/Wireshark%20" +
+        versions.development +
+        "%20Arm%2064.dmg",
+      icon: APPLE_ICON,
+    },
+    {
+      title: "macOS Intel Disk Image",
+      link:
+        download_prefix +
+        "/osx/Wireshark%20" +
+        versions.development +
+        "%20Intel%2064.dmg",
+      icon: APPLE_ICON,
+    },
+    {
+      title: "Source Code",
+      link:
+        download_prefix + "/src/wireshark-" + versions.development + ".tar.xz",
+      icon: CODE_ICON,
+    },
+  ],
+  documentation: [
+    {
+      title: "Online (Multiple Pages)",
+      link: "/docs/wsug_html_chunked/",
+    },
+    {
+      title: "Online (Single Page)",
+      link: "/docs/wsug_html/",
+    },
+    {
+      title: "All Documentation",
+      link: "/docs/",
+    },
+  ],
+};
+---
+
+<section class="flex lg:flex-row flex-col gap-16">
+  <div class="flex flex-col gap-8">
+    <Header as="h3">Download Wireshark</Header>
+    <Paragraph
+      >Choose your platform and start analyzing network traffic today.</Paragraph
+    >
+  </div>
+  <div class="w-full">
+    <Accordion>
+      <AccordionItem open title={"Stable Release: " + versions.stable}>
+        <ul class="flex flex-col gap-2">
+          {
+            accordionContent.stableRelease.map((content) => (
+              <Link href={content.link}>
+                <li class="flex gap-4">
+                  <Icon name={content.icon} /> {content.title}
+                </li>
+              </Link>
+            ))
+          }
+        </ul>
+      </AccordionItem>
+      <AccordionItem title={"Old Stable Release: " + versions.oldstable}>
+        <ul class="flex flex-col gap-2">
+          {
+            accordionContent.oldStableRelease.map((content) => (
+              <Link href={content.link}>
+                <li class="flex gap-4">
+                  <Icon name={content.icon} /> {content.title}
+                </li>
+              </Link>
+            ))
+          }
+        </ul>
+      </AccordionItem>
+      {
+        !SHOW_OLD_OLD_STABLE || versions.oldoldstable == null ? (
+          ""
+        ) : (
+          <Accordion>
+            <AccordionItem
+              title={"Older Stable Release: " + versions.oldoldstable}
+            >
+              <ul class="flex flex-col gap-2">
+                {accordionContent.oldOldStableRelease.map((content) => (
+                  <Link href={content.link}>
+                    <li class="flex gap-4">
+                      <Icon name={content.icon} /> {content.title}
+                    </li>
+                  </Link>
+                ))}
+              </ul>
+            </AccordionItem>
+          </Accordion>
+        )
+      }
+      {
+        versions.development == null ||
+        versions.development == versions.stable ? (
+          ""
+        ) : (
+          <Accordion>
+            <AccordionItem
+              title={"Development Release: " + versions.development}
+            >
+              <ul class="flex flex-col gap-2">
+                {accordionContent.developmentRelease.map((content) => (
+                  <Link href={content.link}>
+                    <li class="flex gap-4">
+                      <Icon name={content.icon} /> {content.title}
+                    </li>
+                  </Link>
+                ))}
+              </ul>
+            </AccordionItem>
+          </Accordion>
+        )
+      }
+      <AccordionItem title="Documentation">
+        <ul class="flex flex-col gap-2">
+          {accordionContent.documentation.map((content) => (
+            <Link href={content.link}>
+              <li class="flex gap-4">
+                {content.title}
+              </li>
+            </Link>
+          ))}
+        </ul>
+      </AccordionItem>
+    </Accordion>
+  </div>
+</section>
