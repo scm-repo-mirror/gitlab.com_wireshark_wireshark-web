@@ -22,7 +22,7 @@ const { headerTitles } = Astro.props
       <li
         class={`group relative flex gap-3 cursor-pointer`}
       >
-        <Link size="sm" color="inverted" href="#" aria-haspopup="true" class="no-underline font-magistral focus:outline-none">
+        <Link size="sm" color="inverted" href="#" aria-haspopup="true" class="no-underline font-magistral focus:outline-none flex gap-1.5">
           {item.title}
         </Link>
         <ul
@@ -36,7 +36,7 @@ const { headerTitles } = Astro.props
           {item.submenu.map((subitem) => 
             (
               <li class="p-4 relative transition-colors duration-500 cursor-pointer">
-                <Link size="sm" color="inverted" href={subitem.href} class="no-underline font-magistral focus:outline-none">{subitem.title}</Link>
+                <Link size="sm" color="inverted" href={subitem.href} class="no-underline font-magistral focus:outline-none flex gap-1.5">{subitem.title}</Link>
               </li>
             )
           )}
@@ -46,7 +46,7 @@ const { headerTitles } = Astro.props
     )} else {
       return (
       <li class="relative transition-colors duration-500 cursor-pointer">
-        <Link size="sm" color="inverted" href={item.href} class="no-underline font-magistral focus:outline-none">{item.title}</Link>
+        <Link size="sm" color="inverted" href={item.href} class="no-underline font-magistral focus:outline-none flex gap-1.5">{item.title}</Link>
       </li>
       )
     }

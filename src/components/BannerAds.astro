@@ -17,7 +17,7 @@ const BANNER_AD_LINKS = [
 <section class="bg-border-card p-8 sm:p-16 w-dvw -ml-4 sm:-ml-8">
   <div class="grid grid-cols-2 lg:grid-cols-4 md:gap-12 gap-4">
     {bannerAds.map((banner, index) => (
-        <Link href={BANNER_AD_LINKS[index]} target="_blank" rel="noopener noreferrer">
+        <Link class="m-auto" href={BANNER_AD_LINKS[index]} target="_blank" rel="noopener noreferrer">
           <Image
             class=""
             format={banner.format}

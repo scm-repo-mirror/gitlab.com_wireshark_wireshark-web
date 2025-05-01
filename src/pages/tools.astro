@@ -4,6 +4,42 @@ import Hero from "../components/Hero.astro";
 import OUILookup from "../components/OUILookup.astro";
 import ContainerWithBorder from "../components/ContainerWithBorder.astro";
 import SupportUsCard from "../components/SupportUsCard.astro";
+import { Card } from "wf-components";
+import { headline as modelineHeadline, subHeadline as modelineSubHeadline } from "./tools/modelines.astro";
+import { headline as stringCFHeadline, subHeadline as stringCFSubHeadline } from "./tools/string-cf.astro";
+import BannerAds from "../components/BannerAds.astro";
+
+const tools = Object.keys(import.meta.glob('./tools/*.astro'))
+const toolLinks = tools.map((tool => (
+  tool.replace(/[.]+|astro/g, ''))
+))
+
+const toolData = [
+  {
+    link: toolLinks[0],
+    linkText: "Generate Modeline",
+    headline: modelineHeadline,
+    subHeadline: modelineSubHeadline,
+  },
+  {
+    link: toolLinks[3],
+    linkText: "Sample Rate Calculator",
+    headline: "Calculate Sample Rates",
+    subHeadline: "Determine the correct sample rate for your capture",
+    },
+    {
+    link: toolLinks[2],
+    linkText: "Generate Capture Filter",
+    headline: stringCFHeadline,
+    subHeadline: stringCFSubHeadline,
+    },
+    {
+    link: toolLinks[4],
+    linkText: "Protocol Reference",
+    headline: "Protocol Reference Guide",
+    subHeadline: "Quick reference for common network protocols"
+  }
+]
 ---
 
 <Layout>
@@ -15,4 +51,15 @@ import SupportUsCard from "../components/SupportUsCard.astro";
     <OUILookup />
   </ContainerWithBorder>
   <SupportUsCard />
+  <div class="grid grid-cols-1 md:grid-cols-2">
+    {toolData.map((data) => (
+      <Card
+        headline={data.headline}
+        subHeadline={data.subHeadline}
+        linkUrl={data.link}
+        linkText={data.linkText}
+      />
+    ))}
+  </div>
+  <BannerAds />
 </Layout>

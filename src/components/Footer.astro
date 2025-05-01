@@ -16,7 +16,7 @@ import SharkFinOutline from "../assets/img/shark-fin-outline.svg";
     </div>
     {siteLinks.map((item, idx) => (
       <div class="flex gap-4 sm:py-0 py-2 tracking-tight">
-        <ul class="flex flex-col gap-1.5 sm:gap-2 w-full">
+        <ul class="flex flex-col w-full">
           <li><Link class="justify-center sm:justify-start" size="xs" href={item.url} size="xs" color="inverted">{item.name}</Link></li>
           {item?.subLinks?.map((subItem) => (
             <li><Link class="justify-center sm:justify-start" size="xs" href={subItem.url}>{subItem.name}</Link></li>
@@ -33,7 +33,7 @@ import SharkFinOutline from "../assets/img/shark-fin-outline.svg";
         <Link color="inverted" href={links.donate.url} size="xs">{links.donate.name}</Link>
         <Link color="inverted" href={links.privacyPolicy.url} size="xs">{links.privacyPolicy.name}</Link>
       </div>
-      <div class="flex gap-6 pb-2 lg:py-1">
+      <div class="flex gap-6 pb-2 lg:py-1 items-center">
         {socialLinks.map((link) => (
             <Link iconSize="lg" href={link.url} color="inverted" iconName={link.iconName} />
         ))}
