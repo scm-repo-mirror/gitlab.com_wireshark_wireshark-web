@@ -1,37 +1,51 @@
 ---
 import GenericPageLayout from "../../layouts/GenericPageLayout.astro";
-import { Header, Paragraph } from "wf-components"
+import { CodeBlock, Header, Link, Input, Paragraph, Radio } from "wf-components";
 
-export const headline = "Editor Modeline Generator"
+export const headline = "Editor Modeline Generator";
 export const subHeadline = `
     Generate editor modelines for your preferred text editor to improve Wireshark file readability.<br/><br/>
     • Supports popular editors like Vim and Emacs.<br/><br/>
     • Automatically formats files for consistent coding style.<br/><br/>
-`
+`;
 ---
 
 <GenericPageLayout title={`Wireshark · ${headline}`}>
     <script>
+        Array.from(document.querySelectorAll("input")).forEach((item) => {
+            item.onchange = () => getModes();
+            item.oninput = () => getModes();
+        });
+
         function getModes() {
-            var indentWidth = document.querySelector(
+            const indentWidth = document.querySelector(
                 "input[name='indentWidth']:checked",
             )?.value;
-            var indentWidthCustom = document.querySelector(
+            const indentWidthCustom = document.querySelector(
                 "input[id='iwCustom']",
             )?.value;
-            var tabWidth = document.querySelector(
+            const tabWidth = document.querySelector(
                 "input[name='tabWidth']:checked",
             )?.value;
-            var tabWidthCustom = document.querySelector(
+            const tabWidthCustom = document.querySelector(
                 "input[id='twCustom']",
             )?.value;
-            var doExpand = document.querySelector(
+            const doExpand = document.querySelector(
                 "input[name='doExpand']:checked",
             )?.value;
 
-            var commentType = document.querySelector(
+            const commentType = document.querySelector(
                 "input[name='commentType']:checked",
             )?.value;
+
+            console.log(
+                indentWidth,
+                indentWidthCustom,
+                tabWidth,
+                tabWidthCustom,
+                doExpand,
+                commentType,
+            );
 
             var topEntry = document.getElementById("topEntry");
             var botEntry = document.getElementById("botEntry");
@@ -231,29 +245,26 @@ export const subHeadline = `
         });
     </script>
 
-    <section id="modelines">
+    <section class="container" id="modelines">
         <Header as="h1">{headline}</Header>
 
-        <h3>Note</h3>
+        <Header as="h4">Note</Header>
 
         <Paragraph size="sm">
             This page predates tools like
-            <a href="https://clang.llvm.org/docs/ClangFormat.html"
-                >clang-format</a
-            >,
-            <a href="https://editorconfig.org/">EditorConfig</a>, and other
+            <Link href="https://clang.llvm.org/docs/ClangFormat.html"
+                >clang-format</Link>,
+            <Link href="https://editorconfig.org/">EditorConfig</Link>, and other
             formatters and is here for historical interest.
-            <a href="https://gitlab.com/wireshark/wireshark/-/issues/17253"
-                >You're probably better off using something else.</a
-            >
+            <Link href="https://gitlab.com/wireshark/wireshark/-/issues/17253"
+                >You're probably better off using something else.</Link>
         </Paragraph>
 
         <Paragraph size="sm">
             Suppose you have some code which may be editied by people with
-            different text editors and coding style preferences. As discussed by <a
+            different text editors and coding style preferences. As discussed by <Link
                 href="http://www.jwz.org/doc/tabs-vs-spaces.html"
-                >Jamie Zawinski</a
-            >, indentation width, tab width, and indentation behavior can vary
+                >Jamie Zawinski</Link>, indentation width, tab width, and indentation behavior can vary
             widely and can often be a religious (and in the case of Python,
             sanity) issue.
         </Paragraph>
@@ -276,316 +287,144 @@ export const subHeadline = `
         <form method="POST">
             <Header as="h5">How wide should each indentation level be?</Header>
 
-            <ul class="list-unstyled">
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="indentWidth"
-                            id="iwDontCare"
-                            value="-1"
-                            onchange="getModes();"
-                        />
-                        I don't care
-                    </label>
-                </li>
+            <Radio
+                label="I don't care"
+                name="indentWidth"
+                id="iwDontCare"
+                value="-1"
+            />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="indentWidth"
-                            id="iw2"
-                            value="2"
-                            onchange="getModes();"
-                        />
-                        2
-                    </label>
-                </li>
+            <Radio label="2" name="indentWidth" id="iw2" value="2" />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="indentWidth"
-                            id="iw4"
-                            value="4"
-                            onchange="getModes();"
-                            checked
-                        />
-                        4
-                    </label>
-                </li>
+            <Radio label="4" name="indentWidth" id="iw4" value="4" checked />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="indentWidth"
-                            id="iw8"
-                            value="8"
-                            onchange="getModes();"
-                        />
-                        8
-                    </label>
-                </li>
+            <Radio label="8" name="indentWidth" id="iw8" value="8" />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="indentWidth"
-                            id="iwFreak"
-                            value="-2"
-                            onchange="getModes();"
-                        />
-                        I am a freak with special needs:
-                    </label>
-                    <input
-                        type="text"
-                        name="customIndentWidth"
-                        id="iwCustom"
-                        size="4"
-                        onchange="getModes();"
-                        onkeyup="getModes();"
-                    />
-                </li>
-            </ul>
+            <div class="flex gap-3 whitespace-nowrap">
+                <Radio
+                    label="I am a freak with special needs:"
+                    name="indentWidth"
+                    id="iwFreak"
+                    value="-2"
+                />
+                <Input
+                    name="customIndentWidth"
+                    id="iwCustom"
+                    size="4"
+                />
+            </div>
 
             <Header as="h5">
-                A <a href="http://en.wikipedia.org/wiki/Tab_key"
-                    >horizontal tab</a
+                A <Link size="lg" class="font-magistral" href="http://en.wikipedia.org/wiki/Tab_key"
+                    > horizontal tab</Link
                 >
-                character (U+0009) should advance the cursor to the next multiple
+                &nbsp;character (U+0009) should advance the cursor to the next multiple
                 of...
             </Header>
 
-            <ul class="list-unstyled">
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="tabWidth"
-                            id="twDontCare"
-                            value="-1"
-                            onchange="getModes();"
-                        />
-                        I don't care
-                    </label>
-                </li>
+            <Radio
+                label="I don't care"
+                name="tabWidth"
+                id="twDontCare"
+                value="-1"
+            />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="tabWidth"
-                            id="tw2"
-                            value="2"
-                            onchange="getModes();"
-                        />
-                        2
-                    </label>
-                </li>
+            <Radio label="2" name="tabWidth" id="tw2" value="2" />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="tabWidth"
-                            id="tw4"
-                            value="4"
-                            onchange="getModes();"
-                        />
-                        4
-                    </label>
-                </li>
+            <Radio label="4" name="tabWidth" id="tw4" value="4" />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="tabWidth"
-                            id="tw8"
-                            value="8"
-                            onchange="getModes();"
-                            checked
-                        />
-                        8
-                    </label>
-                </li>
+            <Radio label="8" name="tabWidth" id="tw8" value="8" checked />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="tabWidth"
-                            id="twFreak"
-                            value="-2"
-                            onchange="getModes();"
-                        />
-                        I am a freak with special needs:
-                    </label>
-                    <input
-                        type="text"
-                        name="customTabWidth"
-                        id="twCustom"
-                        size="4"
-                        onchange="getModes();"
-                        onkeyup="getModes();"
-                    />
-                </li>
-            </ul>
+            <div class="flex gap-3 whitespace-nowrap">
+                <Radio
+                    label="I am a freak with special needs:"
+                    name="tabWidth"
+                    id="twFreak"
+                    value="-2"
+                />
+                <Input
+                    type="text"
+                    name="customTabWidth"
+                    id="twCustom"
+                    size="4"
+                />
+            </div>
 
             <Header as="h5">
                 Should tab characters be replaced with an equivalent number of
                 spaces?
             </Header>
 
-            <ul class="list-unstyled">
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="doExpand"
-                            id="deDontCare"
-                            value="dontcare"
-                            onchange="getModes();"
-                        />
-                        I don't care
-                    </label>
-                </li>
+            <Radio
+                label="I don't care"
+                name="doExpand"
+                id="deDontCare"
+                value="dontcare"
+            />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="doExpand"
-                            id="deYes"
-                            value="yes"
-                            onchange="getModes();"
-                            checked
-                        />
-                        Yes
-                    </label>
-                </li>
+            <Radio name="doExpand" id="deYes" value="yes" label="Yes" checked />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="doExpand"
-                            id="deNo"
-                            value="no"
-                            onchange="getModes();"
-                        />
-                        No
-                    </label>
-                </li>
-            </ul>
+            <Radio name="doExpand" id="deNo" value="no" label="No" />
 
             <Header as="h5">What comment characters do you require?</Header>
 
-            <ul class="list-unstyled">
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="commentType"
-                            id="ctC"
-                            value="c"
-                            onchange="getModes();"
-                            checked
-                        />
-                        /* */ (C-style)
-                    </label>
-                </li>
+            <Radio
+                label="/* */ (C-style)"
+                name="commentType"
+                id="ctC"
+                value="c"
+                checked
+            />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="commentType"
-                            id="ctCPP"
-                            value="c++"
-                            onchange="getModes();"
-                        />
-                        // (C++-style)
-                    </label>
-                </li>
+            <Radio
+                label="// (C++-style)"
+                name="commentType"
+                id="ctCPP"
+                value="c++"
+            />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="commentType"
-                            id="ctScript"
-                            value="script"
-                            onchange="getModes();"
-                        />
-                        # (Most scripting languages)
-                    </label>
-                </li>
+            <Radio
+                label="# (Most scripting languages)"
+                name="commentType"
+                id="ctScript"
+                value="script"
+            />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="commentType"
-                            id="ctXml"
-                            value="xml"
-                            onchange="getModes();"
-                        />
-                        &lt;!-- --&gt; (XML)
-                    </label>
-                </li>
+            <Radio
+                label="<!-- --> (XML)"
+                name="commentType"
+                id="ctXml"
+                value="xml"
+            />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="commentType"
-                            id="ctSql"
-                            value="sql"
-                            onchange="getModes();"
-                        />
-                        -- (SQL)
-                    </label>
-                </li>
+            <Radio
+                label=" -- (SQL)"
+                name="commentType"
+                id="ctSql"
+                value="sql"
+            />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="commentType"
-                            id="ctVB"
-                            value="vb"
-                            onchange="getModes();"
-                        />
-                        ' (Microsoft Visual Basic)
-                    </label>
-                </li>
+            <Radio
+                label="'(Microsoft Visual Basic)"
+                name="commentType"
+                id="ctVB"
+                value="vb"
+            />
 
-                <li>
-                    <label class="radio-inline">
-                        <input
-                            type="radio"
-                            name="commentType"
-                            id="ctBasic"
-                            value="basic"
-                            onchange="getModes();"
-                        />
-                        REM (Surely you jest?)
-                    </label>
-                </li>
-            </ul>
+            <Radio
+                label="REM (Surely you jest?)"
+                name="commentType"
+                id="ctBasic"
+                value="basic"
+            />
 
             <Header as="h4">Top Modeline</Header>
-            Place this at the beginning of your file:<br />
-            <textarea rows="4" cols="72" id="topEntry"> </textarea>
+            <Paragraph>Place this at the beginning of your file:</Paragraph>
+            <CodeBlock code="" id="topEntry" />
 
             <Header as="h4">Bottom Modeline</Header>
-            Place this at the end of your file:<br />
-            <textarea rows="12" cols="72" id="botEntry"> </textarea>
+            <Paragraph>Place this at the end of your file:</Paragraph>
+            <CodeBlock code="" id="botEntry" />
         </form>
 
         <Header as="h4">Official Coding Standards</Header>
@@ -601,20 +440,17 @@ export const subHeadline = `
             </thead>
             <tbody>
                 <tr>
-                    <td
-                        ><a href="http://www.python.org/dev/peps/pep-0008/"
-                            >Python</a
-                        ></td
-                    >
+                    <td><Link href="http://www.python.org/dev/peps/pep-0008/"
+                            >Python</Link></td>
                     <td>4</td>
                     <td>?</td>
                     <td>Spaces</td>
                 </tr>
                 <tr>
                     <td
-                        ><a
+                        ><Link
                             href="http://lxr.linux.no/source/Documentation/CodingStyle"
-                            >Linux</a
+                            >Linux</Link
                         ></td
                     >
                     <td>8</td>
@@ -623,9 +459,9 @@ export const subHeadline = `
                 </tr>
                 <tr>
                     <td
-                        ><a
+                        ><Link
                             href="http://java.sun.com/docs/codeconv/html/CodeConventions.doc3.html#262"
-                            >Java</a
+                            >Java</Link
                         ></td
                     >
                     <td>4</td>
@@ -652,9 +488,9 @@ export const subHeadline = `
                 </tr>
                 <tr>
                     <td
-                        ><a
+                        ><Link
                             href="https://connect.microsoft.com/VisualStudio/feedback/ViewFeedback.aspx?FeedbackID=517188"
-                            >Microsoft Visual Studio 2010</a
+                            >Microsoft Visual Studio 2010</Link
                         ></td
                     >
                     <td>4</td>
@@ -663,9 +499,9 @@ export const subHeadline = `
                 </tr>
                 <tr>
                     <td
-                        ><a
+                        ><Link
                             href="http://www.perl.com/doc/manual/html/pod/perlstyle.html"
-                            >Perl</a
+                            >Perl</Link
                         ></td
                     >
                     <td>4</td>
@@ -674,9 +510,9 @@ export const subHeadline = `
                 </tr>
                 <tr>
                     <td
-                        ><a
+                        ><Link
                             href="http://framework.zend.com/manual/en/coding-standard.php-file-formatting.html"
-                            >PHP (Zend)</a
+                            >PHP (Zend)</Link
                         ></td
                     >
                     <td>4</td>
@@ -685,9 +521,9 @@ export const subHeadline = `
                 </tr>
                 <tr>
                     <td
-                        ><a
+                        ><Link
                             href="http://www.caliban.org/ruby/rubyguide.shtml#indentation"
-                            >Ruby</a
+                            >Ruby</Link
                         ></td
                     >
                     <td>2</td>
@@ -701,36 +537,39 @@ export const subHeadline = `
 
         <ul class="item-list">
             <li>
-                <a
+                <Link
                     href="http://www.gnu.org/software/emacs/manual/html_node/emacs/File-Variables.html#File-Variables"
-                    >Emacs</a>
+                    >Emacs</Link
+                >
             </li>
             <li>
-                <a href="http://www.jedit.org/users-guide/buffer-local.html"
-                    >jEdit</a>
+                <Link href="http://www.jedit.org/users-guide/buffer-local.html"
+                    >jEdit</Link
+                >
             </li>
             <li>
-                <a
+                <Link
                     href="http://community.activestate.com/forum/komode-modeline-support-komodo"
-                    >Komodo</a>
+                    >Komodo</Link
+                >
             </li>
             <li>
-                <a href="http://vimdoc.sourceforge.net/htmldoc/usr_21.html#21.6"
-                    >vim</a>
+                <Link href="http://vimdoc.sourceforge.net/htmldoc/usr_21.html#21.6"
+                    >vim</Link
+                >
             </li>
         </ul>
 
         <Paragraph size="sm">
             Visual Studio modeline support is available via the
-            <a href="http://code.google.com/p/extabsettings/"
-                >exTabSettings addin</a
-            >.
+            <Link href="http://code.google.com/p/extabsettings/"
+                >exTabSettings addin</Link>.
         </Paragraph>
 
         <Paragraph size="sm">
             Most of the editor- and language-specific information was gathered
             from a hastily done survey. If you have corrections, please
-            <a href="https://bugs.wireshark.org/">open a bug</a>.
+            <Link href="https://bugs.wireshark.org/">open a bug</Link>.
         </Paragraph>
 
         <Paragraph size="sm">
@@ -742,36 +581,38 @@ export const subHeadline = `
 
         <ul class="item-list">
             <li>
-                <a href="http://astyle.sourceforge.net/">Artistic Style</a>, a
+                <Link href="http://astyle.sourceforge.net/">Artistic Style</Link>, a
                 source code formatter
             </li>
             <li>
-                <a href="http://uncrustify.sourceforge.net/">Uncrustify</a>, a
-                richly-featured source code beautifier
+                <Link href="http://uncrustify.sourceforge.net/">Uncrustify</Link>, a richly-featured source code beautifier
             </li>
             <li>
-                <a href="http://universalindent.sourceforge.net/"
-                    >Universal Indent</a
-                >, a source code formatter GUI
+                <Link href="http://universalindent.sourceforge.net/"
+                    >Universal Indent</Link>, a source code formatter GUI
             </li>
             <li>
-                <a
+                <Link
                     href="http://stackoverflow.com/questions/621865/why-does-visual-studio-use-different-indentation-settings-for-c-and-for-c"
                     >Why does Visual Studio use different indentation settings
-                    for C# and for C++?</a>
+                    for C# and for C++?</Link
+                >
             </li>
             <li>
-                <a href="http://blogs.msdn.com/brada/articles/361363.aspx"
-                    >Design Guidelines, Managed code and the .NET Framework</a>
+                <Link href="http://blogs.msdn.com/brada/articles/361363.aspx"
+                    >Design Guidelines, Managed code and the .NET Framework</Link
+                >
             </li>
             <li>
-                <a
+                <Link
                     href="http://craigrandall.net/archives/2006/09/ruby-coding-stds-etc/"
-                    >Ruby coding conventions, standards and best practices</a>
+                    >Ruby coding conventions, standards and best practices</Link
+                >
             </li>
             <li>
-                <a href="http://codinghorror.com/blog/archives/001254.html"
-                    >Death to the Space Infidels!</a>
+                <Link href="http://codinghorror.com/blog/archives/001254.html"
+                    >Death to the Space Infidels!</Link
+                >
             </li>
         </ul>
     </section>

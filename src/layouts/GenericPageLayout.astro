@@ -7,10 +7,11 @@ import Layout from "./Layout.astro";
 
   .container ul {
     @apply ml-10 list-disc;
+    color: var(--color-text);
   }
 
   .container a {
-    @apply inline-block
+    @apply inline-block;
   }
 
   .container li {
@@ -22,19 +23,32 @@ import Layout from "./Layout.astro";
   }
 
   .container p {
-    @apply my-2
+    @apply my-2;
   }
 
   .container h3 {
-    @apply my-10
+    @apply my-10;
   }
 
-  .container h4 {
-    @apply mt-10 mb-6
+  .container h4, .container h5 {
+    @apply mt-8 mb-4;
   }
 
   .container pre {
-    @apply text-white;
+    color: var(--color-text);
+  }
+
+  .container label {
+    @apply py-1;
+  }
+
+  .container table {
+    @apply w-full;
+    color: var(--color-text);
+  }
+
+  .container table th {
+    @apply text-left underline;
   }
 </style>
 
