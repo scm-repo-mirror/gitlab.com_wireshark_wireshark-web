@@ -7,6 +7,8 @@ import SupportUsCard from "../components/SupportUsCard.astro";
 import { Card } from "wf-components";
 import { headline as modelineHeadline, subHeadline as modelineSubHeadline } from "./tools/modelines.astro";
 import { headline as stringCFHeadline, subHeadline as stringCFSubHeadline } from "./tools/string-cf.astro";
+import { headline as ipv46Headline, subHeadline as ipv46SubHeadline } from "./tools/v46status.astro";
+import { headline as wpaHeadline, subHeadline as wpaSubHeadline } from "./tools/wpa-psk.astro";
 import BannerAds from "../components/BannerAds.astro";
 
 const tools = Object.keys(import.meta.glob('./tools/*.astro'))
@@ -23,9 +25,9 @@ const toolData = [
   },
   {
     link: toolLinks[3],
-    linkText: "Sample Rate Calculator",
-    headline: "Calculate Sample Rates",
-    subHeadline: "Determine the correct sample rate for your capture",
+    linkText: "Run Connectivity Test",
+    headline: ipv46Headline,
+    subHeadline: ipv46SubHeadline,
     },
     {
     link: toolLinks[2],
@@ -35,9 +37,9 @@ const toolData = [
     },
     {
     link: toolLinks[4],
-    linkText: "Protocol Reference",
-    headline: "Protocol Reference Guide",
-    subHeadline: "Quick reference for common network protocols"
+    linkText: "Generate WPA PSK",
+    headline: wpaHeadline,
+    subHeadline: wpaSubHeadline
   }
 ]
 ---

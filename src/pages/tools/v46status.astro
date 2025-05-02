@@ -1,6 +1,14 @@
 ---
-import InfoPage from "../../layouts/InfoPage.astro";
-import DonationBlock from "../../components/DonationBlock/DonationBlock.astro"
+import GenericPageLayout from "../../layouts/GenericPageLayout.astro";
+import SupportUsCard from "../../components/SupportUsCard.astro";
+import { Header, Paragraph } from "wf-components"
+
+export const headline = "IPv4 and IPv6 Connectivity Test"
+export const subHeadline = `
+    Test your system's IPv4 and IPv6 connectivity to diagnose potential networking issues.<br/><br/>
+    • Provides detailed test results for IP connectivity.<br/><br/>
+    • Identifies misconfigurations or connectivity issues.
+`
 ---
 <style is:inline is:global>
 #v46status table {
@@ -17,7 +25,7 @@ import DonationBlock from "../../components/DonationBlock/DonationBlock.astro"
 }
 </style>
 
-<InfoPage title="Wireshark · IPv4 / IPv6 Connectivity Test">
+<GenericPageLayout title="Wireshark · IPv4 / IPv6 Connectivity Test">
 <script>
 // Some code based on http://www.braintrust.co.nz/ipv6wwwtest/
 
@@ -192,25 +200,25 @@ function init_v46() {
 
 window.addEventListener('load', init_v46);
 </script>
-    <section id="v46-status">
+    <section class="flex gap-8 lg:flex-row flex-col" id="v46-status">
         <div class="left-side">
-            <h2>IPv4 and IPv6 Connectivity Test</h2>
+            <Header as="h1">IPv4 and IPv6 Connectivity Test</Header>
 
             <div id="v46status">Loading…</div>
             
-            <h3>What is this?</h3>
-            <p>
+            <Header as="h3">What is this?</Header>
+            <Paragraph>
             It's a web page that tries to test your IPv4 and IPv6 connectivity.
-            </p>
+            </Paragraph>
             
-            <h3>What does it do?</h3>
-            <p>
+            <Header as="h3">What does it do?</Header>
+            <Paragraph>
             It tries to load images from an IPv4-only location
             and an IPv6-only location,
             and updates the web page to indicate success or
             failure.
-            </p>
+            </Paragraph>
         </div>
-        <DonationBlock />
+        <SupportUsCard />
     </section>
-</InfoPage>
+</GenericPageLayout>

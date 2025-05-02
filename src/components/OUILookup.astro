@@ -54,7 +54,7 @@ import { Button, Header, Search, Paragraph } from "wf-components";
             };
 
             const do_oui_lookup = function () {
-                const q = document.getElementById("Search");
+                const q = document.getElementById("ffentry");
                 const displaySearchQuery = document.getElementById("search-value");
                 const queries = q.value.split("\n");
 
@@ -131,7 +131,7 @@ import { Button, Header, Search, Paragraph } from "wf-components";
                 });
 
                 // const button = document.getElementById("oui-lookup-button");
-                const searchInput = document.getElementById("Search");
+                const searchInput = document.getElementById("ffentry");
                 // const searchInputValue = searchInput.value
 
                 searchInput.oninput = do_oui_lookup
