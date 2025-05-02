@@ -11,6 +11,7 @@ export default defineConfig({
   experimental: {
     responsiveImages: true,
   },
-  outDir: 'publish',
+  outDir: 'public',
+  publicDir: 'static',
   site: 'https://wireshark.gitlab.io',
 });
