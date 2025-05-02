@@ -16,12 +16,12 @@ import SharkFinOutline from "../assets/img/shark-fin-outline.svg";
     </div>
     {siteLinks.map((item, idx) => (
       <div class="flex gap-4 sm:py-0 py-2 tracking-tight">
-        <ul class="flex flex-col w-full">
-          <li><Link class="justify-center sm:justify-start" size="xs" href={item.url} size="xs" color="inverted">{item.name}</Link></li>
+        <ul class="flex flex-col w-full sm:text-left text-center">
+          <li><Link class="underline" size="xs" href={item.url} size="xs">{item.name}</Link></li>
           {item?.subLinks?.map((subItem) => (
-            <li><Link class="justify-center sm:justify-start" size="xs" href={subItem.url}>{subItem.name}</Link></li>
+            <li><Link size="xs" href={subItem.url}>{subItem.name}</Link></li>
           ))}
-          {idx === socialLinks.length && <li class="flex justify-center"><Button variant="secondary" size="xs">Become a Member</Button></li>}
+          {idx === socialLinks.length && <li class="flex sm:justify-normal justify-center"><Button variant="secondary" size="xs">Become a Member</Button></li>}
         </ul>
       </div>
     ))}
