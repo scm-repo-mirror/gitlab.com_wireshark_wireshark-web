@@ -85,7 +85,7 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
                   date={(new Date(blog.date)).toDateString()}
                   linkUrl={blog.slug}
                   linkText="Read more"
-                  data-date={(new Date(blog.date)).toISOString()}  {/* Use ISO string for reliable parsing */}
+                  data-date={(new Date(blog.date)).toISOString()}
                   data-categories={blog.categories}
                 />
               </div>
@@ -106,7 +106,7 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
                     date={(new Date(blog.date)).toDateString()}
                     linkUrl={blog.slug}
                     linkText="Read more"
-                    data-date={(new Date(blog.date)).toISOString()} {/* Use ISO string */}
+                    data-date={blog.date}
                     data-categories={blog.categories}
                   />
                 </div>
@@ -124,7 +124,7 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
                     date={(new Date(blog.date)).toDateString()}
                     linkUrl={blog.slug}
                     linkText="Read more"
-                    data-date={(new Date(blog.date)).toISOString()} {/* Use ISO string */}
+                    data-date={blog.date}
                     data-categories={blog.categories}
                   />
                 </div>
@@ -140,14 +140,14 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
 <!-- Script for the load more button & filtering the data -->
 <script define:vars={{ blogData }}>
-  const categoryFilter = document.getElementById('Category') as HTMLSelectElement;
-  const sortFilter = document.getElementById('Relevance') as HTMLSelectElement;
+  const categoryFilter = document.getElementById('Category');
+  const sortFilter = document.getElementById('Relevance');
   const postsContainer = document.getElementById('posts-container');
   const loadMoreBtn = document.getElementById('load-more');
   // Get all card elements that exist in the DOM initially
-  const allCardElements = Array.from(postsContainer.querySelectorAll('.card-wrapper')) as HTMLElement[];
+  const allCardElements = Array.from(postsContainer.querySelectorAll('.card-wrapper'));
 
-  let currentVisibleElements: HTMLElement[] = []; // Holds the elements matching current filter/sort
+  let currentVisibleElements = []; // Holds the elements matching current filter/sort
   const batchSize = 6;
   let currentIndex = 0; // Start index for loading more
 
