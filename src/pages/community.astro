@@ -1,13 +1,17 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
-import { Button, Card, Paragraph, Tab, TabContainer } from "wf-components";
+import { Button, Card, Paragraph, Select, Tab, TabContainer } from "wf-components";
 import links from "../utils/links";
 
 const blogPosts = await import.meta.glob('./blog/*.md', { eager: true });
 const blogUrls = Object.keys(blogPosts);
+const blogCategories = new Set();
+blogCategories.add("All")
 const blogData = Object.values(blogPosts).map((post: any, idx: number) => {
   const { title, date, url, type, author, categories } = post.frontmatter;
+
+  categories.map((category: string) => blogCategories.add(category))
 
   return {
     title,
@@ -15,7 +19,7 @@ const blogData = Object.values(blogPosts).map((post: any, idx: number) => {
     url,
     type,
     author,
-    categories,
+    categories: categories.join(", ").toString(),
     slug: blogUrls[idx].replace(".md", "")
   };
 });
@@ -34,7 +38,7 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 		<Paragraph class="mb-4">Join us at SharkFest events to learn, network, and master Wireshark from industry experts.</Paragraph>
     <TabContainer>
       <Tab name="tab-group" checked id='tab-1' label="Upcoming">
-        <div class="grid grid-cols-1 sm:grid-cols-2 h-80">
+        <div class="grid grid-cols-1 sm:grid-cols-2 h-80 mt-8">
           <Card 
             headline={links.sharkFestUS.name}
             subHeadline="Richmond Marriott Downtown<br/> Richmond, VA<br/><b>June 14 - 19</b>"
@@ -50,7 +54,7 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
         </div>
       </Tab>
       <Tab name="tab-group" id="tab-2" label="Past Events">
-        <div class="grid h-80">
+        <div class="grid h-80 mt-8">
           <Card 
             headline="SharkFest Retrospective"
             subHeadline="Visit the SharkFest Retrospective page for info on all past conferences"
@@ -64,19 +68,27 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
   <section class="grid gap-4">
     <Paragraph class="text-text-headline" size="xs">Wireshark Blog</Paragraph>
 		<Paragraph class="mb-4">Stay updated with insights, tips, and announcements from the Wireshark team</Paragraph>
+    <div class="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 py-8 gap-4">
+      <Select label="Category" options={Array.from(blogCategories) as string[]} />
+      <Select label="Relevance" options={["Newest first", "Oldest first"]} />
+    </div>
     <div>
       <div class="grid sm:grid-cols-2 grid-cols-1">
         {blogData.map((blog, idx) => {
           if (idx > 1) return;
             return (
-              <Card 
-                headline={blog.title}
-                variant="blog"
-                category={blog.categories[0]}
-                date={(new Date(blog.date)).toDateString()}
-                linkUrl={blog.slug}
-                linkText="Read more"
-              />
+              <div class="card-wrapper">
+                <Card 
+                  headline={blog.title}
+                  variant="blog"
+                  category={blog.categories}
+                  date={(new Date(blog.date)).toDateString()}
+                  linkUrl={blog.slug}
+                  linkText="Read more"
+                  data-date={blog.date}
+                  data-categories={blog.categories}
+                />
+              </div>
             )
         })}
       </div>
@@ -86,28 +98,34 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
             if (idx > 5) return;
             if (idx > 1 && idx < 5) {
               return (
-                <Card 
-                  headline={blog.title}
-                  variant="blog"
-                  category={blog.categories[0]}
-                  date={(new Date(blog.date)).toDateString()}
-                  linkUrl={blog.slug}
-                  linkText="Read more"
-                />
+                <div class="card-wrapper hidden">
+                  <Card 
+                    headline={blog.title}
+                    variant="blog"
+                    category={blog.categories}
+                    date={(new Date(blog.date)).toDateString()}
+                    linkUrl={blog.slug}
+                    linkText="Read more"
+                    data-date={blog.date}
+                    data-categories={blog.categories}
+                  />
+                </div>
               )}
             })
           }
           {blogData.map((blog, idx) => {
             if (idx > 5) {
               return (
-                <div class="card hidden">
+                <div class="card-wrapper hidden">
                   <Card 
                     headline={blog.title}
                     variant="blog"
-                    category={blog.categories[0]}
+                    category={blog.categories}
                     date={(new Date(blog.date)).toDateString()}
                     linkUrl={blog.slug}
                     linkText="Read more"
+                    data-date={blog.date}
+                    data-categories={blog.categories}
                   />
                 </div>
               );
@@ -120,12 +138,12 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
   </section>
 </Layout>
 
-
+<!-- Script for the load more button & filtering the data -->
 <script define:vars={{ blogData }}>
+  const cards = Array.from(document.querySelectorAll('.card-wrapper'));
+  
   const batchSize = 6;
   let currentIndex = 2;
-
-  const cards = Array.from(document.querySelectorAll('.card'));
 
   const loadMore = () => {
     const nextCards = cards.slice(currentIndex, currentIndex + batchSize);
@@ -138,12 +156,66 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     });
 
     currentIndex += batchSize;
-
-    if (currentIndex >= cards.length) {
-      document.getElementById('load-more').style.display = 'none';
-    }
   };
+
+  if (currentIndex >= cards.length) {
+    document.getElementById('load-more').classList.add('none');
+  }
+
+  console.log(currentIndex, cards.length)
 
   document.getElementById('load-more').addEventListener('click', loadMore);
   loadMore(); // Initial load
+
+  // Script for filtering 
+  const categoryFilter = document.getElementById('Category');
+  const sortFilter = document.getElementById('Relevance');
+  const posts = Array.from(document.querySelectorAll('.card-wrapper'));
+  console.log(posts[0])
+
+  function applyFilters() {
+    const selectedCategory = categoryFilter.value;
+    const sortBy = sortFilter.value;
+    const blogWrapper = document.querySelector(".blog-wrapper")
+
+    let filtered = [...posts];
+
+    // console.log(filtered[0].firstElementChild.dataset.categories)
+
+    // Filter: Category
+    if (selectedCategory !== 'All') {
+      filtered = filtered.filter((post) =>
+      console.log(post.firstElementChild.dataset.date, post.firstElementChild.dataset.categories)
+        // post.dataset.categories.includes(selectedCategory)
+        // "hi"
+      );
+    } else {
+      filtered = posts
+    }
+    
+    // Sort: Newest or Oldest
+    filtered.sort((a, b) => {
+      const aDate = parseInt(a.firstElementChild.dataset.date);
+      const bDate = parseInt(b.firstElementChild.dataset.date);
+      return sortBy === 'Newest first' ? bDate - aDate : aDate - bDate;
+    });
+    
+    // Hide all
+    posts.forEach(p => {
+      p.classList.add('hidden');
+      p.classList.remove('block');
+    });
+
+    // Show filtered
+    filtered.forEach(p => {
+      // console.log(p.firstElementChild.dataset.categories)
+      p.classList.remove('hidden')
+      p.classList.add('block')
+    });
+  }
+
+  categoryFilter?.addEventListener('change', applyFilters);
+  sortFilter?.addEventListener('change', applyFilters);
+
+  applyFilters(); // Initial run
 </script>
