@@ -70,14 +70,25 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 		<Paragraph class="mb-4">Stay updated with insights, tips, and announcements from the Wireshark team</Paragraph>
     <div class="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 py-8 gap-4">
       <Select label="Category" options={Array.from(blogCategories) as string[]} />
-      <Select label="Relevance" options={["Newest first", "Oldest first"]} />
+      <Select label="Relevance" options={["Newest first", "Oldest first"]} id="Relevance" /> {/* Ensure ID exists */}
     </div>
     <div>
-      <div class="grid sm:grid-cols-2 grid-cols-1">
-        {blogData.map((blog, idx) => {
-          if (idx > 1) return;
+      {/* Container for the first 2 "featured" posts */}
+      <div class="grid sm:grid-cols-2 grid-cols-1 gap-4 mb-4" id="featured-posts-container">
+        {/* Posts will be added here by JS */}
+      </div>
+
+      {/* Container for the rest of the "regular" posts */}
+      <div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-4" id="regular-posts-container">
+        {/* Posts will be added here by JS */}
+      </div>
+
+      {/* Hidden template container holding all posts initially */}
+      <div id="all-posts-template" class="hidden">
+        {blogData.map((blog) => {
             return (
-              <div class="card-wrapper">
+              // Add hidden class initially to the wrapper
+              <div class="card-wrapper hidden"> 
                 <Card 
                   headline={blog.title}
                   variant="blog"
@@ -85,53 +96,13 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
                   date={(new Date(blog.date)).toDateString()}
                   linkUrl={blog.slug}
                   linkText="Read more"
-                  data-date={(new Date(blog.date)).toISOString()}
+                  // Ensure data attributes are correct and consistent
+                  data-date={(new Date(blog.date)).toISOString()} 
                   data-categories={blog.categories}
                 />
               </div>
             )
         })}
-      </div>
-      <div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1" id="posts-container">
-        <>
-          {blogData.map((blog, idx = 2) => {
-            if (idx > 5) return;
-            if (idx > 1 && idx < 5) {
-              return (
-                <div class="card-wrapper hidden">
-                  <Card 
-                    headline={blog.title}
-                    variant="blog"
-                    category={blog.categories}
-                    date={(new Date(blog.date)).toDateString()}
-                    linkUrl={blog.slug}
-                    linkText="Read more"
-                    data-date={blog.date}
-                    data-categories={blog.categories}
-                  />
-                </div>
-              )}
-            })
-          }
-          {blogData.map((blog, idx) => {
-            if (idx > 5) {
-              return (
-                <div class="card-wrapper hidden">
-                  <Card 
-                    headline={blog.title}
-                    variant="blog"
-                    category={blog.categories}
-                    date={(new Date(blog.date)).toDateString()}
-                    linkUrl={blog.slug}
-                    linkText="Read more"
-                    data-date={blog.date}
-                    data-categories={blog.categories}
-                  />
-                </div>
-              );
-            }
-          })}
-        </>
       </div>
     </div>
     <div class="flex w-full justify-center mt-12"><Button id="load-more">Load More</Button></div>
@@ -140,30 +111,40 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
 <!-- Script for the load more button & filtering the data -->
 <script define:vars={{ blogData }}>
-  const categoryFilter = document.getElementById('Category');
-  const sortFilter = document.getElementById('Relevance');
-  const postsContainer = document.getElementById('posts-container');
-  const loadMoreBtn = document.getElementById('load-more');
-  // Get all card elements that exist in the DOM initially
-  const allCardElements = Array.from(postsContainer.querySelectorAll('.card-wrapper'));
+  // --- Element References ---
+  const categoryFilter = document.getElementById('Category') as HTMLSelectElement;
+  const sortFilter = document.getElementById('Relevance') as HTMLSelectElement;
+  const featuredContainer = document.getElementById('featured-posts-container') as HTMLElement;
+  const regularContainer = document.getElementById('regular-posts-container') as HTMLElement;
+  const templateContainer = document.getElementById('all-posts-template') as HTMLElement;
+  const loadMoreBtn = document.getElementById('load-more') as HTMLButtonElement;
 
-  let currentVisibleElements = []; // Holds the elements matching current filter/sort
-  const batchSize = 6;
+  // Get references to all card wrapper elements *from the hidden template*
+  const allCardElements = Array.from(templateContainer.querySelectorAll('.card-wrapper')) as HTMLElement[];
+
+  // --- State Variables ---
+  let currentVisibleElements: HTMLElement[] = []; // Holds references to elements matching current filter/sort, in order
+  const batchSize = 6; // How many items to load at once
   let currentIndex = 0; // Start index for loading more
 
   const loadMore = () => {
-    // Determine the next batch of cards to show *from the filtered/sorted list*
+    // Determine the next batch of card *elements* to show from the filtered/sorted list
     const nextBatch = currentVisibleElements.slice(currentIndex, currentIndex + batchSize);
+    const currentlyDisplayedCount = featuredContainer.children.length + regularContainer.children.length;
 
-    nextBatch.forEach((el) => {
-      el.classList.remove('hidden');
-      // Optional: Add a class for transition effects if needed
-      // requestAnimationFrame(() => {
-      //   el.classList.add('visible');
-      // });
+    nextBatch.forEach((el, index) => {
+      el.classList.remove('hidden'); // Make the element visible
+
+      // Decide where to append based on the overall position in the filtered list
+      const overallIndex = currentlyDisplayedCount + index; 
+      if (overallIndex < 2) { // First two go into the featured container
+        featuredContainer.appendChild(el);
+      } else { // Others go into the regular container
+        regularContainer.appendChild(el);
+      }
     });
 
-    currentIndex += nextBatch.length; // Increment index
+    currentIndex += nextBatch.length; // Increment index based on items actually processed
 
     // Update button visibility
     if (currentIndex >= currentVisibleElements.length) {
@@ -198,23 +179,21 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
       return sortBy === 'Newest first' ? bDate - aDate : aDate - bDate;
     });
 
-    // Update the list of elements to be shown
+    // Update the list of elements that should be visible, in the correct order
     currentVisibleElements = filtered;
 
-    // Hide ALL card elements initially before showing the new batch
-    allCardElements.forEach(el => {
-      el.classList.add('hidden');
-      // el.classList.remove('visible'); // Remove transition class if used
-    });
+    // --- Important: Clear BOTH visible containers before loading the first batch ---
+    featuredContainer.innerHTML = ''; 
+    regularContainer.innerHTML = '';
 
-    // Reset the index and load the first batch
+    // Reset the index and load the first batch using the updated loadMore logic
     currentIndex = 0;
     loadMore(); // This will show the first batch and set button visibility
   };
 
   // --- Initial Setup ---
-  // Hide all cards initially when JS loads
-  allCardElements.forEach(el => el.classList.add('hidden'));
+  // Cards are rendered hidden in the template container, no JS hiding needed here.
+  // Ensure template container itself remains hidden (done via CSS/template class)
 
   // Add event listeners
   loadMoreBtn?.addEventListener('click', loadMore);
