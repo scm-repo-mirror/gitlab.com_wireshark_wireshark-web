@@ -21,7 +21,8 @@ const { heading, subHeading, image, imageAlt, buttonText, buttonUrl, buttonText2
 
   before:content-[''] before:absolute before:h-[650px]
   before:inset-0 before:block before:bg-gradient-to-b
-  before:from-action/80 before:to-background before:opacity-75 before:z-[-5]
+  before:dark:from-action/80 before:to-background before:opacity-70 before:z-[-5]
+  before:from-text/15 before:dark:opacity-75
 
   flex -mt-[66px] pt-24 sm:pt-32 lg:pt-64 items-center w-screen -ml-4 sm:-ml-8 px-8
   flex-row md:flex-col-reverse lg:flex-row gap-16
@@ -37,6 +38,13 @@ const { heading, subHeading, image, imageAlt, buttonText, buttonUrl, buttonText2
           text={buttonText}
         />
       )}
+      {buttonText2 && (
+        <Button
+          class="w-full sm:w-fit"
+          href={buttonUrl2}
+          text={buttonText2}
+        />
+      )}
     </div>
   </div>
   {image && (
@@ -46,7 +54,6 @@ const { heading, subHeading, image, imageAlt, buttonText, buttonUrl, buttonText2
         class="drop-shadow-2xl"
         format={image.format}
         alt={imageAlt ?? "Hero Image"}
-        layout="responsive"
         width={image.width}
         height={image.height}
         />

@@ -36,12 +36,12 @@ const { headerTitles } = Astro.props
           {item.submenu.map((subitem) => 
             (
               <li class="p-4 relative transition-colors duration-500 cursor-pointer">
-                <Link size="sm" color="inverted" href={subitem.href} class="no-underline font-magistral focus:outline-none flex gap-1.5">{subitem.title}</Link>
+                <Link size="sm" href={subitem.href} class="!text-text-inverted hover:!text-action no-underline font-magistral focus:outline-none flex gap-1.5">{subitem.title}</Link>
               </li>
             )
           )}
         </ul>
-        <Icon size="sm" color="currentColor" name="chevron-down" />
+        <Icon class="header-svg" size="sm" color="currentColor" name="chevron-down" />
       </li>
     )} else {
       return (

@@ -70,7 +70,7 @@ const headerTitles = [
   >
     <div class="flex items-center gap-8 lg:gap-12">
       <Link color="inverted" href="/"
-        ><WiresharkLogo class="w-32 h-9 -mt-2" fill="currentColor" /></Link
+        ><WiresharkLogo class="header-svg w-32 h-9 -mt-2" fill="currentColor" /></Link
       >
       <div class="hidden md:flex">
         <HeaderDropdown headerTitles={headerTitles} />
@@ -78,6 +78,7 @@ const headerTitles = [
     </div>
     <div class="flex gap-8">
       <Button
+        id="donate-button"
         class="pt-3"
         size="sm"
         variant="secondary"
@@ -146,6 +147,8 @@ const headerTitles = [
 <script>
   // Sticky header background color change on scroll
   const nav = document.querySelector('nav');
+  const navButton = nav?.querySelector('#donate-button')
+  const navSvgs = Array.from(nav?.querySelectorAll('.header-svg') as NodeListOf<Element>)
 
   document.addEventListener('scroll', function() {
     // Get the scroll position
@@ -153,8 +156,36 @@ const headerTitles = [
     
     if ( scrollPos > 50 && nav ) {
       nav.style.backgroundColor = "var(--color-background-inverted)";
+      navButton.style.color = "var(--color-text-inverted)";
+      navButton.style.borderColor = "var(--color-text-inverted)";
+      
+      if (nav.firstElementChild) {
+        const headerItems = Array.from(nav.firstElementChild.querySelectorAll("a"))
+
+        headerItems.forEach((item) => (
+          item.style.color = "var(--color-text-inverted)"
+        ))
+
+        navSvgs.forEach((svg) => (
+          svg.style.color = "var(--color-text-inverted)"
+        ))
+      }
     } else if (nav) {
       nav.style.backgroundColor = "transparent";
+      navButton.style.color = "inherit";
+      navButton.style.borderColor = "inherit";
+
+      if (nav) {
+        const headerItems = Array.from(nav.querySelectorAll("a"))
+
+        headerItems.forEach((item) => (
+          item.style.color = "var(--color-text)"
+        ))
+
+        navSvgs.forEach((svg) => (
+          svg.style.color = "currentColor"
+        ))
+      }
     }
   });
 </script>

@@ -15,6 +15,10 @@ const links = {
         name: "Documentation",
         url: "/docs/"
     },
+    retrospective: {
+        name: "Retrospective",
+        url: "https://sharkfest.wireshark.org/retrospective"
+    },
     news: {
         name: "News",
         url: "/news/"
@@ -42,6 +46,14 @@ const links = {
     sharkFest: {
         name: "SharkFest",
         url: "https://sharkfest.wireshark.org"
+    },
+    sharkFestUS: {
+        name: "SharkFest US",
+        url: "https://sharkfest.wireshark.org/sfus"
+    },
+    sharkFestEU: {
+        name: "SharkFest EUROPE",
+        url: "https://sharkfest.wireshark.org/sfeu"
     },
     stratoShark: {
         name: "Stratoshark",

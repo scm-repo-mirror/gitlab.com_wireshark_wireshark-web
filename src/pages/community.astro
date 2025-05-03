@@ -1,0 +1,149 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import { Button, Card, Paragraph, Tab, TabContainer } from "wf-components";
+import links from "../utils/links";
+
+const blogPosts = await import.meta.glob('./blog/*.md', { eager: true });
+const blogUrls = Object.keys(blogPosts);
+const blogData = Object.values(blogPosts).map((post: any, idx: number) => {
+  const { title, date, url, type, author, categories } = post.frontmatter;
+
+  return {
+    title,
+    date,
+    url,
+    type,
+    author,
+    categories,
+    slug: blogUrls[idx].replace(".md", "")
+  };
+});
+
+// Sorting them initially so newest ones show up first
+blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+---
+
+<Layout title="Wireshark • Resources Page">
+  <Hero
+    heading="Connect, Learn, and Grow with the Wireshark Community"
+    subHeading="Explore Wireshark-related utilities to maximize your efficiency."  
+  />
+  <section class="gap-4 grid mb-96">
+    <Paragraph class="text-text-headline" size="xs">SharkFest</Paragraph>
+		<Paragraph class="mb-4">Join us at SharkFest events to learn, network, and master Wireshark from industry experts.</Paragraph>
+    <TabContainer>
+      <Tab name="tab-group" checked id='tab-1' label="Upcoming">
+        <div class="grid grid-cols-1 sm:grid-cols-2 h-80">
+          <Card 
+            headline={links.sharkFestUS.name}
+            subHeadline="Richmond Marriott Downtown<br/> Richmond, VA<br/><b>June 14 - 19</b>"
+            linkText="Join us"
+            linkUrl={links.sharkFestUS.url}
+          />
+          <Card 
+          headline={links.sharkFestEU.name}
+          subHeadline="Sheraton Grand Warsaw<br/> Warsaw, Poland<br/><b>November 3-7</b>"
+          linkText="Join us"
+          linkUrl={links.sharkFestEU.url}
+        />
+        </div>
+      </Tab>
+      <Tab name="tab-group" id="tab-2" label="Past Events">
+        <div class="grid h-80">
+          <Card 
+            headline="SharkFest Retrospective"
+            subHeadline="Visit the SharkFest Retrospective page for info on all past conferences"
+            linkText="Go to the retrospective"
+            linkUrl={links.retrospective.url}
+          />
+        </div>
+      </Tab>
+    </TabContainer>
+  </section>
+  <section class="grid gap-4">
+    <Paragraph class="text-text-headline" size="xs">Wireshark Blog</Paragraph>
+		<Paragraph class="mb-4">Stay updated with insights, tips, and announcements from the Wireshark team</Paragraph>
+    <div>
+      <div class="grid sm:grid-cols-2 grid-cols-1">
+        {blogData.map((blog, idx) => {
+          if (idx > 1) return;
+            return (
+              <Card 
+                headline={blog.title}
+                variant="blog"
+                category={blog.categories[0]}
+                date={(new Date(blog.date)).toDateString()}
+                linkUrl={blog.slug}
+                linkText="Read more"
+              />
+            )
+        })}
+      </div>
+      <div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1" id="posts-container">
+        <>
+          {blogData.map((blog, idx = 2) => {
+            if (idx > 5) return;
+            if (idx > 1 && idx < 5) {
+              return (
+                <Card 
+                  headline={blog.title}
+                  variant="blog"
+                  category={blog.categories[0]}
+                  date={(new Date(blog.date)).toDateString()}
+                  linkUrl={blog.slug}
+                  linkText="Read more"
+                />
+              )}
+            })
+          }
+          {blogData.map((blog, idx) => {
+            if (idx > 5) {
+              return (
+                <div class="card hidden">
+                  <Card 
+                    headline={blog.title}
+                    variant="blog"
+                    category={blog.categories[0]}
+                    date={(new Date(blog.date)).toDateString()}
+                    linkUrl={blog.slug}
+                    linkText="Read more"
+                  />
+                </div>
+              );
+            }
+          })}
+        </>
+      </div>
+    </div>
+    <div class="flex w-full justify-center mt-12"><Button id="load-more">Load More</Button></div>
+  </section>
+</Layout>
+
+
+<script define:vars={{ blogData }}>
+  const batchSize = 6;
+  let currentIndex = 2;
+
+  const cards = Array.from(document.querySelectorAll('.card'));
+
+  const loadMore = () => {
+    const nextCards = cards.slice(currentIndex, currentIndex + batchSize);
+
+    nextCards.forEach((el) => {
+      el.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        el.classList.add('visible');
+      });
+    });
+
+    currentIndex += batchSize;
+
+    if (currentIndex >= cards.length) {
+      document.getElementById('load-more').style.display = 'none';
+    }
+  };
+
+  document.getElementById('load-more').addEventListener('click', loadMore);
+  loadMore(); // Initial load
+</script>
