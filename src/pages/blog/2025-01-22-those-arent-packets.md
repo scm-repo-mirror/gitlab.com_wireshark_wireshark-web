@@ -6,6 +6,7 @@ date: 2025-01-22T15:00:00+00:00
 url: /2025/01/those-arent-packets/
 categories:
   - Announcement
+  
 ---
 For over 25 years, network professionals have relied on Wireshark packet captures (pcaps) to analyze and troubleshoot network system behavior. But packets are scarce in the cloud. Is it possible to get the same level of visibility and granularity there? And if so, is there an opportunity to leverage the same principles that have made Wireshark so ubiquitous? 
 

@@ -6,6 +6,7 @@ date: 2024-08-28T21:05:31+00:00
 url: /2024/08/whats-new-in-wireshark-4-4/
 categories:
   - Announcement
+
 ---
 Wireshark 4.4.0 has been released and it includes a lot of improvements and updates since version 4.2.0 was released last November.
 I’ll cover some highlights here, but you will definitely want to check out the [release notes](https://www.wireshark.org/docs/relnotes/wireshark-4.4.0)[^1] for details.

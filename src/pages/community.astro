@@ -75,12 +75,12 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     </div>
     <div>
       {/* Container for the first 2 "featured" posts */}
-      <div class="grid sm:grid-cols-2 grid-cols-1 gap-4 mb-4" id="featured-posts-container">
+      <div class="grid sm:grid-cols-2 grid-cols-1" id="featured-posts-container">
         {/* Posts will be added here by JS */}
       </div>
 
       {/* Container for the rest of the "regular" posts */}
-      <div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-4" id="regular-posts-container">
+      <div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1" id="regular-posts-container">
         {/* Posts will be added here by JS */}
       </div>
 
@@ -97,7 +97,6 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
                   date={(new Date(blog.date)).toDateString()}
                   linkUrl={blog.slug}
                   linkText="Read more"
-                  // Ensure data attributes are correct and consistent
                   data-date={(new Date(blog.date)).toISOString()} 
                   data-categories={blog.categories}
                 />
@@ -112,25 +111,22 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
 <!-- Script for the load more button & filtering the data -->
 <script define:vars={{ blogData }}>
-  // --- Element References ---
-  const categoryFilter = document.getElementById('Category') as HTMLSelectElement;
-  const sortFilter = document.getElementById('Relevance') as HTMLSelectElement;
-  const featuredContainer = document.getElementById('featured-posts-container') as HTMLElement;
-  const regularContainer = document.getElementById('regular-posts-container') as HTMLElement;
-  const templateContainer = document.getElementById('all-posts-template') as HTMLElement;
-  const loadMoreBtn = document.getElementById('load-more') as HTMLButtonElement;
+  const categoryFilter = document.getElementById('Category');
+  const sortFilter = document.getElementById('Relevance');
+  const featuredContainer = document.getElementById('featured-posts-container');
+  const regularContainer = document.getElementById('regular-posts-container');
+  const templateContainer = document.getElementById('all-posts-template'); // Hidden template container holding all posts initially
+  const loadMoreBtn = document.getElementById('load-more');
 
   // Get references to all card wrapper elements *from the hidden template*
-  // Ensure templateContainer is not null before querying
-  const allCardElements = templateContainer ? Array.from(templateContainer.querySelectorAll('.card-wrapper')) as HTMLElement[] : [];
+  const allCardElements = templateContainer ? Array.from(templateContainer.querySelectorAll('.card-wrapper')) : [];
 
   // --- State Variables ---
-  let currentVisibleElements: HTMLElement[] = []; // Holds references to elements matching current filter/sort, in order
-  const batchSize = 6; // How many items to load at once
+  let currentVisibleElements = []; // Holds references to elements matching current filter/sort, in order
+  const batchSize = 5; // How many items to load at once
   let currentIndex = 0; // Start index for loading more
 
   const loadMore = () => {
-    // Ensure containers exist before proceeding
     if (!featuredContainer || !regularContainer) return;
 
     // Determine the next batch of card *elements* to show from the filtered/sorted list
@@ -150,13 +146,13 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
       }
     });
 
-    currentIndex += nextBatch.length; // Increment index based on items actually processed
+    currentIndex += nextBatch.length;
 
     // Update button visibility
     if (currentIndex >= currentVisibleElements.length) {
-      loadMoreBtn.style.display = 'none'; // Hide button if no more items
+      loadMoreBtn.style.display = 'none'; 
     } else {
-      loadMoreBtn.style.display = 'inline-flex'; // Show button otherwise (use 'block' or 'inline-flex' as appropriate for Button component)
+      loadMoreBtn.style.display = 'inline-flex';
     }
   };
 
@@ -195,14 +191,13 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
     // Reset the index and load the first batch using the updated loadMore logic
     currentIndex = 0;
-    loadMore(); // This will show the first batch and set button visibility
+    loadMore();
   };
 
   // --- Initial Setup ---
   // Cards are rendered hidden in the template container, no JS hiding needed here.
   // Ensure template container itself remains hidden (done via CSS/template class)
 
-  // Add null checks for elements before adding listeners or calling initial function
   if (loadMoreBtn) {
     loadMoreBtn.addEventListener('click', loadMore);
   }
