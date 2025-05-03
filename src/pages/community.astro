@@ -85,7 +85,7 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
                   date={(new Date(blog.date)).toDateString()}
                   linkUrl={blog.slug}
                   linkText="Read more"
-                  data-date={blog.date}
+                  data-date={(new Date(blog.date)).toISOString()}  {/* Use ISO string for reliable parsing */}
                   data-categories={blog.categories}
                 />
               </div>
@@ -140,82 +140,88 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
 <!-- Script for the load more button & filtering the data -->
 <script define:vars={{ blogData }}>
-  const cards = Array.from(document.querySelectorAll('.card-wrapper'));
-  
+  const categoryFilter = document.getElementById('Category') as HTMLSelectElement;
+  const sortFilter = document.getElementById('Relevance') as HTMLSelectElement;
+  const postsContainer = document.getElementById('posts-container');
+  const loadMoreBtn = document.getElementById('load-more');
+  // Get all card elements that exist in the DOM initially
+  const allCardElements = Array.from(postsContainer.querySelectorAll('.card-wrapper')) as HTMLElement[];
+
+  let currentVisibleElements: HTMLElement[] = []; // Holds the elements matching current filter/sort
   const batchSize = 6;
-  let currentIndex = 2;
+  let currentIndex = 0; // Start index for loading more
 
   const loadMore = () => {
-    const nextCards = cards.slice(currentIndex, currentIndex + batchSize);
+    // Determine the next batch of cards to show *from the filtered/sorted list*
+    const nextBatch = currentVisibleElements.slice(currentIndex, currentIndex + batchSize);
 
-    nextCards.forEach((el) => {
+    nextBatch.forEach((el) => {
       el.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        el.classList.add('visible');
-      });
+      // Optional: Add a class for transition effects if needed
+      // requestAnimationFrame(() => {
+      //   el.classList.add('visible');
+      // });
     });
 
-    currentIndex += batchSize;
+    currentIndex += nextBatch.length; // Increment index
+
+    // Update button visibility
+    if (currentIndex >= currentVisibleElements.length) {
+      loadMoreBtn.style.display = 'none'; // Hide button if no more items
+    } else {
+      loadMoreBtn.style.display = 'inline-flex'; // Show button otherwise (use 'block' or 'inline-flex' as appropriate for Button component)
+    }
   };
 
-  if (currentIndex >= cards.length) {
-    document.getElementById('load-more').classList.add('none');
-  }
-
-  console.log(currentIndex, cards.length)
-
-  document.getElementById('load-more').addEventListener('click', loadMore);
-  loadMore(); // Initial load
-
-  // Script for filtering 
-  const categoryFilter = document.getElementById('Category');
-  const sortFilter = document.getElementById('Relevance');
-  const posts = Array.from(document.querySelectorAll('.card-wrapper'));
-  console.log(posts[0])
-
-  function applyFilters() {
+  const applyFiltersAndSort = () => {
     const selectedCategory = categoryFilter.value;
     const sortBy = sortFilter.value;
-    const blogWrapper = document.querySelector(".blog-wrapper")
 
-    let filtered = [...posts];
-
-    // console.log(filtered[0].firstElementChild.dataset.categories)
+    // Start with all elements
+    let filtered = [...allCardElements];
 
     // Filter: Category
     if (selectedCategory !== 'All') {
-      filtered = filtered.filter((post) =>
-      console.log(post.firstElementChild.dataset.date, post.firstElementChild.dataset.categories)
-        // post.dataset.categories.includes(selectedCategory)
-        // "hi"
-      );
-    } else {
-      filtered = posts
+      filtered = filtered.filter((el) => {
+        const categories = el.firstElementChild?.dataset.categories || '';
+        // Check if the comma-separated list includes the selected category
+        return categories.split(',').map(c => c.trim()).includes(selectedCategory);
+      });
     }
-    
+    // No 'else' needed, if 'All' is selected, we keep all elements from the previous step.
+
     // Sort: Newest or Oldest
     filtered.sort((a, b) => {
-      const aDate = parseInt(a.firstElementChild.dataset.date);
-      const bDate = parseInt(b.firstElementChild.dataset.date);
+      // Use Date objects for comparison
+      const aDate = new Date(a.firstElementChild?.dataset.date || 0).getTime();
+      const bDate = new Date(b.firstElementChild?.dataset.date || 0).getTime();
       return sortBy === 'Newest first' ? bDate - aDate : aDate - bDate;
     });
-    
-    // Hide all
-    posts.forEach(p => {
-      p.classList.add('hidden');
-      p.classList.remove('block');
+
+    // Update the list of elements to be shown
+    currentVisibleElements = filtered;
+
+    // Hide ALL card elements initially before showing the new batch
+    allCardElements.forEach(el => {
+      el.classList.add('hidden');
+      // el.classList.remove('visible'); // Remove transition class if used
     });
 
-    // Show filtered
-    filtered.forEach(p => {
-      // console.log(p.firstElementChild.dataset.categories)
-      p.classList.remove('hidden')
-      p.classList.add('block')
-    });
-  }
+    // Reset the index and load the first batch
+    currentIndex = 0;
+    loadMore(); // This will show the first batch and set button visibility
+  };
 
-  categoryFilter?.addEventListener('change', applyFilters);
-  sortFilter?.addEventListener('change', applyFilters);
+  // --- Initial Setup ---
+  // Hide all cards initially when JS loads
+  allCardElements.forEach(el => el.classList.add('hidden'));
 
-  applyFilters(); // Initial run
+  // Add event listeners
+  loadMoreBtn?.addEventListener('click', loadMore);
+  categoryFilter?.addEventListener('change', applyFiltersAndSort);
+  sortFilter?.addEventListener('change', applyFiltersAndSort);
+
+  // Apply initial filters/sort (e.g., 'All', 'Newest first') and load the first batch
+  applyFiltersAndSort();
+
 </script>
