@@ -73,11 +73,13 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
       <Select label="Relevance" options={["Newest first", "Oldest first"]} />
     </div>
     <div>
-      <div class="grid sm:grid-cols-2 grid-cols-1">
-        {blogData.map((blog, idx) => {
-          if (idx > 1) return;
+      {/* Container for all blog posts, managed by JS */}
+      <div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-4" id="posts-container">
+        {/* Render ALL blog posts here initially hidden */}
+        {blogData.map((blog) => {
             return (
-              <div class="card-wrapper">
+              // Add hidden class initially
+              <div class="card-wrapper hidden"> 
                 <Card 
                   headline={blog.title}
                   variant="blog"
@@ -85,18 +87,59 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
                   date={(new Date(blog.date)).toDateString()}
                   linkUrl={blog.slug}
                   linkText="Read more"
-                  data-date={(new Date(blog.date)).toISOString()}
+                  // Ensure data attributes are correct
+                  data-date={(new Date(blog.date)).toISOString()} 
                   data-categories={blog.categories}
                 />
               </div>
             )
         })}
       </div>
-      <div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1" id="posts-container">
-        <>
-          {blogData.map((blog, idx = 2) => {
-            if (idx > 5) return;
-            if (idx > 1 && idx < 5) {
+      {/* Old rendering logic removed - combined above */}
+      {/* <div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1" id="posts-container-old-structure-to-be-removed"> */}
+        {/* <> */}
+          {/* {blogData.map((blog, idx = 2) => { */}
+            {/* if (idx > 5) return; */}
+            {/* if (idx > 1 && idx < 5) { */}
+              {/* return ( */}
+                {/* <div class="card-wrapper hidden"> */}
+                  {/* <Card  */}
+                    {/* headline={blog.title} */}
+                    {/* variant="blog" */}
+                    {/* category={blog.categories} */}
+                    {/* date={(new Date(blog.date)).toDateString()} */}
+                    {/* linkUrl={blog.slug} */}
+                    {/* linkText="Read more" */}
+                    {/* data-date={blog.date} */}
+                    {/* data-categories={blog.categories} */}
+                  {/* /> */}
+                {/* </div> */}
+              {/* )} */}
+            {/* }) */}
+          {/* } */}
+          {/* {blogData.map((blog, idx) => { */}
+            {/* if (idx > 5) { */}
+              {/* return ( */}
+                {/* <div class="card-wrapper hidden"> */}
+                  {/* <Card  */}
+                    {/* headline={blog.title} */}
+                    {/* variant="blog" */}
+                    {/* category={blog.categories} */}
+                    {/* date={(new Date(blog.date)).toDateString()} */}
+                    {/* linkUrl={blog.slug} */}
+                    {/* linkText="Read more" */}
+                    {/* data-date={blog.date} */}
+                    {/* data-categories={blog.categories} */}
+                  {/* /> */}
+                {/* </div> */}
+              {/* ); */}
+            {/* } */}
+          {/* })} */}
+        {/* </> */}
+      {/* </div> */}
+    </div>
+    <div class="flex w-full justify-center mt-12"><Button id="load-more">Load More</Button></div>
+  </section>
               return (
                 <div class="card-wrapper hidden">
                   <Card 
@@ -142,28 +185,29 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 <script define:vars={{ blogData }}>
   const categoryFilter = document.getElementById('Category');
   const sortFilter = document.getElementById('Relevance');
-  const postsContainer = document.getElementById('posts-container');
-  const loadMoreBtn = document.getElementById('load-more');
-  // Get all card elements that exist in the DOM initially
-  const allCardElements = Array.from(postsContainer.querySelectorAll('.card-wrapper'));
+  const categoryFilter = document.getElementById('Category') as HTMLSelectElement; // Added type assertion
+  const sortFilter = document.getElementById('Relevance') as HTMLSelectElement; // Added type assertion
+  const postsContainer = document.getElementById('posts-container') as HTMLElement; // Added type assertion
+  const loadMoreBtn = document.getElementById('load-more') as HTMLButtonElement; // Added type assertion
 
-  let currentVisibleElements = []; // Holds the elements matching current filter/sort
-  const batchSize = 6;
+  // Get references to all card wrapper elements rendered by Astro inside the container
+  const allCardElements = Array.from(postsContainer.querySelectorAll('.card-wrapper')) as HTMLElement[];
+
+  let currentVisibleElements: HTMLElement[] = []; // Holds the *references* to elements matching current filter/sort, in the desired order
+  const batchSize = 6; // Keep batch size consistent
   let currentIndex = 0; // Start index for loading more
 
   const loadMore = () => {
     // Determine the next batch of cards to show *from the filtered/sorted list*
+    // Determine the next batch of card *elements* to show from the filtered/sorted list
     const nextBatch = currentVisibleElements.slice(currentIndex, currentIndex + batchSize);
 
     nextBatch.forEach((el) => {
-      el.classList.remove('hidden');
-      // Optional: Add a class for transition effects if needed
-      // requestAnimationFrame(() => {
-      //   el.classList.add('visible');
-      // });
+      el.classList.remove('hidden'); // Make the element visible
+      postsContainer.appendChild(el); // Append it to the container to ensure it appears at the bottom
     });
 
-    currentIndex += nextBatch.length; // Increment index
+    currentIndex += nextBatch.length; // Increment index based on items actually processed
 
     // Update button visibility
     if (currentIndex >= currentVisibleElements.length) {
@@ -198,23 +242,20 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
       return sortBy === 'Newest first' ? bDate - aDate : aDate - bDate;
     });
 
-    // Update the list of elements to be shown
+    // Update the list of elements that should be visible, in the correct order
     currentVisibleElements = filtered;
 
-    // Hide ALL card elements initially before showing the new batch
-    allCardElements.forEach(el => {
-      el.classList.add('hidden');
-      // el.classList.remove('visible'); // Remove transition class if used
-    });
+    // --- Important: Clear the container before loading the first batch ---
+    // This removes existing elements, preparing for the new sorted/filtered order
+    postsContainer.innerHTML = ''; 
 
-    // Reset the index and load the first batch
+    // Reset the index and load the first batch using the updated loadMore logic
     currentIndex = 0;
     loadMore(); // This will show the first batch and set button visibility
   };
 
   // --- Initial Setup ---
-  // Hide all cards initially when JS loads
-  allCardElements.forEach(el => el.classList.add('hidden'));
+  // Cards are now rendered with 'hidden' class in Astro, so no need to hide them via JS here.
 
   // Add event listeners
   loadMoreBtn?.addEventListener('click', loadMore);
