@@ -106,7 +106,7 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
                     date={(new Date(blog.date)).toDateString()}
                     linkUrl={blog.slug}
                     linkText="Read more"
-                    data-date={blog.date}
+                    data-date={(new Date(blog.date)).toISOString()} {/* Use ISO string */}
                     data-categories={blog.categories}
                   />
                 </div>
@@ -124,7 +124,7 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
                     date={(new Date(blog.date)).toDateString()}
                     linkUrl={blog.slug}
                     linkText="Read more"
-                    data-date={blog.date}
+                    data-date={(new Date(blog.date)).toISOString()} {/* Use ISO string */}
                     data-categories={blog.categories}
                   />
                 </div>
