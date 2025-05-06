@@ -1,42 +1,35 @@
 ---
 import { Icon, Link } from "wf-components";
 import SharkFin from "../assets/img/shark-fin.svg";
-interface Props {
-  headerTitles: {
-    title: string;
-    href?: string;
-    submenu?: {
-      title: string;
-      href?: string;
-    }[]
-  }[];
-}
+import type { HeaderDropdownProps } from "../utils/types";
+
+interface Props extends HeaderDropdownProps {}
 
 const { headerTitles } = Astro.props
 ---
 
 <ul class="flex gap-5 lg:gap-8 list-none m-0 p-0">
   {headerTitles.map((item) => {
-    if (item.submenu) {
+    if (item.subLinks) {
       return (
       <li
         class={`group relative flex gap-3 cursor-pointer`}
       >
         <Link size="sm" color="inverted" href="#" aria-haspopup="true" class="no-underline font-magistral focus:outline-none flex gap-1.5">
-          {item.title}
+          {item.name}
         </Link>
         <ul
           class={`absolute -left-8 top-10 min-w-80 p-0 list-none bg-background-inverted rounded-xl
                   invisible group-hover:visible opacity-0 group-hover:block group-hover:opacity-100 group-focus-within:block group-focus-within:opacity-100
                   transition-all duration-500 ease-out z-10
                   divide-y-[1px] divide-border px-3 text-background-inverted`}
-          aria-label="submenu"
+          aria-label="subLinks"
         >
           <SharkFin class="border-0 absolute w-3 h-3 left-6 -top-2.5" />
-          {item.submenu.map((subitem) => 
+          {item.subLinks.map((subitem) => 
             (
               <li class="p-4 relative transition-colors duration-500 cursor-pointer">
-                <Link size="sm" href={subitem.href} class="!text-text-inverted hover:!text-action no-underline font-magistral focus:outline-none flex gap-1.5">{subitem.title}</Link>
+                <Link size="sm" href={subitem.url} class="!text-text-inverted hover:!text-action no-underline font-magistral focus:outline-none flex gap-1.5">{subitem.name}</Link>
               </li>
             )
           )}
@@ -46,7 +39,7 @@ const { headerTitles } = Astro.props
     )} else {
       return (
       <li class="relative transition-colors duration-500 cursor-pointer">
-        <Link size="sm" color="inverted" href={item.href} class="no-underline font-magistral focus:outline-none flex gap-1.5">{item.title}</Link>
+        <Link size="sm" color="inverted" href={item.url} class="no-underline font-magistral focus:outline-none flex gap-1.5">{item.name}</Link>
       </li>
       )
     }

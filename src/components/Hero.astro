@@ -3,8 +3,8 @@ import { Button, Header, Paragraph } from 'wf-components';
 import { Image } from 'astro:assets'
 
 interface Props {
-  heading: string;
-  subHeading?: string;
+  headline: string;
+  subHeadline?: string;
   image?: ImageMetadata;
   imageAlt?: string;
   buttonText?: string;
@@ -13,7 +13,7 @@ interface Props {
   buttonUrl2?: string;
 }
 
-const { heading, subHeading, image, imageAlt, buttonText, buttonUrl, buttonText2, buttonUrl2 } = Astro.props
+const { headline, subHeadline, image, imageAlt, buttonText, buttonUrl, buttonText2, buttonUrl2 } = Astro.props
 ---
 
 <section class="
@@ -28,8 +28,8 @@ const { heading, subHeading, image, imageAlt, buttonText, buttonUrl, buttonText2
   flex-row md:flex-col-reverse lg:flex-row gap-16
   ">
   <div class={`${image ? "xl:max-w-[790px]" : "w-full"} flex flex-col items-center sm:items-start gap-8 text-center sm:text-left`}>
-    <Header as="h1" size="hero">{heading}</Header>
-    <Paragraph size="lg" text={subHeading} />
+    <Header as="h1" size="hero">{headline}</Header>
+    <Paragraph size="lg" text={subHeadline} />
     <div>
       {buttonText && (
         <Button

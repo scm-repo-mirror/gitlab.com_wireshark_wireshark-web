@@ -172,14 +172,9 @@ const links = {
     },
 }
 
-export default links
+export const LATEST_YOUTUBE_LINKS = ["https://www.youtube.com/embed?listType=playlist&list=UULFHBY7sUVdWK4bOSe7khG0UA", "https://www.youtube.com/embed?listType=playlist&list=UULFHBY7sUVdWK4bOSe7khG0UAindex=2", "https://www.youtube.com/embed?listType=playlist&list=UULFHBY7sUVdWK4bOSe7khG0UAindex=3"]
 
-export interface SponsorLink {
-    url: string;
-    name: string;
-    imgPath: string;
-    sponsorshipLevel?: string;
-}
+export default links
 
 export const sponsorLinks = [
     {
@@ -368,6 +363,10 @@ export const siteLinks = [
             {
                 name: "IPv4/IPv6 Test",
                 url: "/tools/v46-status"
+            },
+            {
+                name: "Modeline Generator",
+                url: "/tools/modelines"
             }
         ]
     },

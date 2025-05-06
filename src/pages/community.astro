@@ -1,8 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
-import { Button, Card, Paragraph, Select, Tab, TabContainer } from "wf-components";
+import { Button, Card, Select, Tab, TabContainer } from "wf-components";
 import links from "../utils/links";
+import { timeAgo }  from "../utils/calculateTimeAgo";
+import SectionHeader from "../components/SectionHeader.astro";
+import LATEST_VIDEOS from "../assets/json/latest-videos.json"
 
 const blogPosts = await import.meta.glob('./blog/*.md', { eager: true });
 const blogUrls = Object.keys(blogPosts);
@@ -30,12 +33,14 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
 <Layout title="Wireshark • Resources Page">
   <Hero
-    heading="Connect, Learn, and Grow with the Wireshark Community"
-    subHeading="Explore Wireshark-related utilities to maximize your efficiency."  
+    headline="Connect, Learn, and Grow with the Wireshark Community"
+    subHeadline="Explore Wireshark-related utilities to maximize your efficiency."  
   />
   <section class="gap-4 grid mb-96">
-    <Paragraph class="text-text-headline" size="xs">SharkFest</Paragraph>
-		<Paragraph class="mb-4">Join us at SharkFest events to learn, network, and master Wireshark from industry experts.</Paragraph>
+    <SectionHeader 
+      headline="SharkFest"
+      subHeadline="Join us at SharkFest events to learn, network, and master Wireshark from industry experts."
+    />
     <TabContainer>
       <Tab name="tab-group" checked id='tab-1' label="Upcoming">
         <div class="grid grid-cols-1 sm:grid-cols-2 h-80 mt-8">
@@ -66,9 +71,11 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     </TabContainer>
   </section>
   <section class="grid gap-4">
-    <Paragraph class="text-text-headline" size="xs">Wireshark Blog</Paragraph>
-		<Paragraph class="mb-4">Stay updated with insights, tips, and announcements from the Wireshark team</Paragraph>
-    <div class="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 py-8 gap-4">
+    <SectionHeader 
+      headline="Wireshark Blog"
+      subHeadline="Stay updated with insights, tips, and announcements from the Wireshark team"
+    />
+    <div class="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 pb-8 pt-4 gap-4">
       {/* Add IDs to Select components */}
       <Select label="Category" options={Array.from(blogCategories) as string[]} id="Category" />
       <Select label="Relevance" options={["Newest first", "Oldest first"]} id="Relevance" />
@@ -106,6 +113,26 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
       </div>
     </div>
     <div class="flex w-full justify-center mt-12"><Button id="load-more">Load More</Button></div>
+  </section>
+  <section class="grid gap-4">
+    <SectionHeader 
+      headline="Wireshark on YouTube"
+      subHeadline="Watch tutorials, conference sessions, and expert-led webinars on our official channels."
+    />
+    <div class="grid mx-auto lg:m-0 lg:grid-cols-3 grid-cols-1">
+      {LATEST_VIDEOS.map((video) => (
+        <Card 
+          headline={video.title}
+          subHeadline={timeAgo(video.uploaded)}
+          variant="youtube"
+          linkUrl={video.url}
+          placeholderImg={video.thumbnail}
+        />
+      ))}
+    </div>
+    <div class="mx-auto">
+      <Button text="Subscribe to our YouTube Channel"/>
+    </div>
   </section>
 </Layout>
 

@@ -8,6 +8,9 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()]
   },
+  image: {
+    domains: ["i.ytimg.com"],
+  },
   experimental: {
     responsiveImages: true,
   },

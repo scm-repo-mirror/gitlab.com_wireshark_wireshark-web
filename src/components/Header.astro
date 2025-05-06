@@ -5,59 +5,7 @@ import { Button, Link, Icon } from "wf-components";
 import HeaderDropdown from "./HeaderDropdown.astro";
 import links from "../utils/links";
 import HeaderDropdownMobile from "./HeaderDropdownMobile.astro";
-
-const headerTitles = [
-  {
-    title: links.download.name,
-    href: links.download.url,
-  },
-  {
-    title: links.learn.name,
-    href: links.learn.url,
-    submenu: [
-      {
-        title: "Geting Started",
-        href: links.learn.url,
-      },
-      {
-        title: "User Guide",
-        href: "#",
-      },
-      {
-        title: "Tutorials",
-        href: "#",
-      },
-      {
-        title: "Wireshark Univeristy",
-        href: "#",
-      },
-      {
-        title: links.faq.name,
-        href: links.faq.url,
-      },
-      {
-        title: links.sharkFest.name,
-        href: links.sharkFest.url,
-      },
-    ],
-  },
-  {
-    title: links.resources.name,
-    href: links.resources.url,
-  },
-  {
-    title: links.community.name,
-    href: links.community.url,
-  },
-  {
-    title: links.tools.name,
-    href: links.tools.url,
-  },
-  {
-    title: links.develop.name,
-    href: links.develop.subLinks[0].url,
-  },
-];
+import { siteLinks } from "../utils/links";
 ---
 
 <header class="sticky top-0 z-10">
@@ -68,12 +16,12 @@ const headerTitles = [
     role="navigation"
     class="flex justify-between text-text py-4 px-4 sm:px-8 bg-transparent gap-12 transition-all duration-500 ease-in-out border-t border-t-action/75"
   >
-    <div class="flex items-center gap-8 lg:gap-12">
+    <div class="flex items-center gap-8 lg:gap-8">
       <Link color="inverted" href="/"
         ><WiresharkLogo class="header-svg w-32 h-9 -mt-2" fill="currentColor" /></Link
       >
-      <div class="hidden md:flex">
-        <HeaderDropdown headerTitles={headerTitles} />
+      <div class="hidden lg:flex">
+        <HeaderDropdown headerTitles={siteLinks} />
       </div>
     </div>
     <div class="flex gap-8">
@@ -90,18 +38,18 @@ const headerTitles = [
         aria-label="Toggle menu"
         aria-expanded="false"
         aria-controls="mobile-menu-content"
-        class="md:hidden block"
+        class="lg:hidden block"
       >
         <Icon class="cursor-pointer" name="menu" size="lg" color="currentColor" />
       </button>
       <div
         id="mobile-menu-content"
-        class="md:hidden hidden absolute w-full top-0 left-0 bg-background h-full"
+        class="lg:hidden hidden absolute w-full top-0 left-0 bg-background h-full"
         aria-hidden="true"
       >
         <Icon id="mobile-menu-close" class="absolute right-4 top-6 cursor-pointer" name="x" size="lg" />
         <div class="py-16 items-center">
-          <HeaderDropdownMobile headerTitles={headerTitles} />
+          <HeaderDropdownMobile headerTitles={siteLinks} />
           <div class="mt-4 pt-4 flex justify-center">
             <Button
               class="w-full"
