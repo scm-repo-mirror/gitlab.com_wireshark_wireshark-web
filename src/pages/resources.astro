@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import TwoColumnFeature from "../components/TwoColumnFeature.astro";
-import { Card, Link, Icon, Paragraph, Search } from "wf-components";
+import { Card, Link, List, ListItem, Icon, Paragraph, Search } from "wf-components";
 import links from "../utils/links";
 import SectionHeader from "../components/SectionHeader.astro";
 import SupportUsCard from "../components/SupportUsCard.astro"
@@ -122,10 +122,10 @@ const WIKI_CARD_DATA = [
       <SupportUsCard />
     </div>
   </section>
-  <section class="capturesGrid">
-    <Paragraph>Sample Captures</Paragraph>
-    <Search placeholder="Search" />
-    <div class="grid xl:grid-cols-5 lg:grid-cols-3 sm:grid-cols-2 grid-cols-1" id="capturesGrid">
+  <section class="capturesGrid grid gap-y-12">
+    <div class="text-center"><Paragraph>Sample Captures</Paragraph></div>
+    <div class="mx-auto sm:w-3/5 w-full"><Search placeholder="Search" /></div>
+    <div class="grid xl:grid-cols-5 lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 mt-4" id="capturesGrid">
       {sampleCaptures.map((capture, idx) => (
         <div class={`sample-card ${idx >= PAGE_SIZE ? "hidden" : ""}`}>
           <Card 
@@ -147,6 +147,36 @@ const WIKI_CARD_DATA = [
           class="showMoreCard h-full"
         />
       )}
+    </div>
+  </section>
+  <section class="grid gap-y-8">
+    <div class="sm:text-center">
+      <SectionHeader
+        headline="Books & Publications"
+      />
+    </div>
+    <div>
+      <List 
+        variant="books"
+        class="flex sm:flex-row flex-col"
+      >
+        <ListItem 
+          imgSrc="https://m.media-amazon.com/images/I/71EwDVGlwiL._SL1500_.jpg"
+          publisher="No Starch Press"
+          author="Chris Sanders"
+          year="2017"
+          ISBN="978-1-59327-802-1"
+          title="Practical Packet Analysis, 3rd Edition"  
+        />
+        <ListItem 
+          imgSrc="https://m.media-amazon.com/images/I/51yDyxyHwVL.jpg"
+          publisher="Syngress Publishing"
+          author="Angela Orebaugh"
+          year="2006"
+          title="Wireshark & Ethereal Network Protocol Analyzer Toolkit"
+          ISBN="1-59749-073-3"
+        />
+      </List>
     </div>
   </section>
 </Layout>
