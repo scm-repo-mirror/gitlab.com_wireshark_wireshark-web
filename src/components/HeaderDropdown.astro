@@ -15,7 +15,7 @@ const { headerTitles } = Astro.props
       <li
         class={`group relative flex gap-3 cursor-pointer`}
       >
-        <Link size="sm" color="inverted" href="#" aria-haspopup="true" class="no-underline font-magistral focus:outline-none flex gap-1.5">
+        <Link size="sm" color="inverted" href={item.url} aria-haspopup="true" class="no-underline font-magistral focus:outline-none flex gap-1.5">
           {item.name}
         </Link>
         <ul

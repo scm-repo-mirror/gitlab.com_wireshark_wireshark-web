@@ -1,0 +1,18 @@
+---
+import { Header, Paragraph } from "wf-components"
+
+interface Props {
+  headline: string;
+  subHeadline: string;
+}
+---
+
+<section class="flex lg:flex-row flex-col gap-16">
+  <div class="flex flex-col gap-8">
+    <Header as="h3">Download Wireshark</Header>
+    <Paragraph>Choose your platform and start analyzing network traffic today.</Paragraph>
+  </div>
+  <div class="w-full" id="download">
+    <slot />
+  </div>
+</section>

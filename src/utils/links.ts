@@ -11,9 +11,41 @@ const links = {
         name: "Privacy Policy",
         url: "https://wiresharkfoundation.org/privacy-policy/"
     },
+    wiki: {
+        name: "Wiki",
+        url: "https://wiki.wireshark.org/"    
+    },
     docs: {
         name: "Documentation",
-        url: "/docs/"
+        url: "/docs/",
+        manPages: {
+            name: "Command Line Manual Pages",
+            url: "/docs/man-pages/"
+        },
+        WSUG: {
+            name: "User's Guide",
+            url: "/docs/wsug_html_chunked/"
+        },
+        WSDG: {
+            name: "Developer's Guide",
+            url: "/docs/wsdg_html_chunked/"
+        },
+        dfref: {
+            name: "Display Filter Reference",
+            url: "/docs/dfref/"
+        },
+        relNotes: {
+            name: "Release Notes",
+            url: "/docs/relnotes/"
+        }
+    },
+    security: {
+        name: "Security",
+        url: "/security/"
+    },
+    export: {
+        name: "Export Regulations",
+        url: "/export/"
     },
     retrospective: {
         name: "Retrospective",
@@ -99,80 +131,11 @@ const links = {
         name: "Blog",
         url: "https://blog.wireshark.org/"
     },
-    getAcquainted: {
-        name: "Get Acquainted",
-        subLinks: [
-            {
-                name: "About",
-                url: "/about.html"
-            },
-            {
-                name: "Download",
-                url: "/download.html"
-            },
-            {
-                name: "Blog",
-                url: "https://blog.wireshark.org/"
-            },
-            {
-                name: "Code of Conduct",
-                url: "/code-of-conduct.html"
-            }
-        ]
-    },
-    getHelp: {
-        name: "Get Help",
-        subLinks: [
-            {
-                name: "Ask a Question",
-                url: "https://ask.wireshark.org/"
-            },
-            {
-                name: "FAQs",
-                url: "/faq.html"
-            },
-            {
-                name: "Documentation",
-                url: "/docs/"
-            },
-            {
-                name: "Mailing Lists",
-                url: "https://lists.wireshark.org/"
-            },
-            {
-                name: "Online Tools",
-                url: "/tools/"
-            },
-            {
-                name: "Issue Tracker",
-                url: "https://gitlab.com/wireshark/wireshark/-/issues"
-            },
-            {
-                name: "Wiki",
-                url: "https://wiki.wireshark.org/"
-            },
-        ]
-    },
     develop: {
         name: "Develop",
-        subLinks: [
-            {
-                name: "Get Involved",
-                url: "/develop.html"
-            },
-            {
-                name: "Developer's Guide",
-                url: "/docs/wsdg_html_chunked"
-            },
-            {
-                name: "Browse the Code",
-                url: "https://gitlab.com/wireshark/wireshark/-/tree/master"
-            }
-        ]
+        url: "/develop"
     },
 }
-
-export const LATEST_YOUTUBE_LINKS = ["https://www.youtube.com/embed?listType=playlist&list=UULFHBY7sUVdWK4bOSe7khG0UA", "https://www.youtube.com/embed?listType=playlist&list=UULFHBY7sUVdWK4bOSe7khG0UAindex=2", "https://www.youtube.com/embed?listType=playlist&list=UULFHBY7sUVdWK4bOSe7khG0UAindex=3"]
 
 export default links
 
@@ -260,7 +223,7 @@ export const socialLinks = [
     },
     {
         iconName: "facebook",
-        url: "https://www.facebook.com/WiresharkNews/"
+        url: links.wiresharkNewsFacebook.url
     },
     {
         iconName: "linkedin",
@@ -268,27 +231,27 @@ export const socialLinks = [
     },
     {
         iconName: "youtube",
-        url: "https://www.youtube.com/c/SharkFestWiresharkDeveloperandUserConference"
+        url: links.sharkFestYouTube.url
     },
 ]
 
 // New from the 2025 Redesign
 export const siteLinks = [
     {
-        name: "Download",
-        url: "/download.html",
+        name: links.download.name,
+        url: links.download.url,
         subLinks: [
             {
                 name: "Windows",
-                url: "/download.html#windows"
+                url: "/download#windows"
             },
             {
                 name: "macOS",
-                url: "/download.html#macos"
+                url: "/download#macos"
             },
             {
                 name: "Linux",
-                url: "/download.html#linux"
+                url: "/download#linux"
             },
             {
                 name: "Source Code",
@@ -301,24 +264,24 @@ export const siteLinks = [
         ]
     },
     {
-        name: "Learn",
-        url: "/learn",
+        name: links.learn.name,
+        url: links.learn.url,
         subLinks: [
             {
                 name: "Getting Started",
-                url: "/learn"  
+                url: links.learn.url  
             },
             {
-                name: "User Guide",
-                url: "/docs/wsug_html_chunked/"
+                name: links.docs.WSUG.name,
+                url: links.docs.WSUG.url
             },
             {
                 name: "Wireshark University",
                 url: "/learn#wireshark-university"
             },
             {
-                name: "FAQ",
-                url: "/learn#faq"
+                name: links.faq.name,
+                url: links.faq.url
             },
             {
                 name: "SharkFest YouTube",
@@ -331,12 +294,12 @@ export const siteLinks = [
         url: "/resources",
         subLinks: [
             {   
-                name: "Documentation",
-                url: "/docs/"
+                name: links.docs.name,
+                url: links.docs.url
             },
             {
-                name: "Wiki",
-                url: "https://wiki.wireshark.org/"
+                name: links.wiki.name,
+                url: links.wiki.url
             },
             {
                 name: "Sample Captures",
@@ -379,8 +342,8 @@ export const siteLinks = [
                 url: "https://lists.wireshark.org/"
             },
             {
-                name: "SharkFest",
-                url: "https://sharkfest.wireshark.org"
+                name: links.sharkFest.name,
+                url: links.sharkFest.url
             },
             {
                 name: "Podcast",
@@ -395,13 +358,13 @@ export const siteLinks = [
                 url: "https://ask.wireshark.org/"
             },
             {
-                name: "Members",
-                url: "/members",
+                name: links.members.name,
+                url: links.members.url,
             }
         ]
     },
     {
-        name: "Develop",
+        name: links.develop.name,
         url: "/develop",
         subLinks: [
             {
@@ -413,8 +376,8 @@ export const siteLinks = [
                 url: "https://gitlab.com/wireshark/wireshark/-/issues"
             },
             {
-                name: "Developer's Guide",
-                url: "/docs/wsdg_html_chunked/"
+                name: links.docs.WSDG.name,
+                url: links.docs.WSDG.url
             },
         ]
     },

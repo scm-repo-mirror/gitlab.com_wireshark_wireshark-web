@@ -1,24 +1,226 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
-import { Paragraph, Tab, TabContainer } from "wf-components";
+import TwoColumnFeature from "../components/TwoColumnFeature.astro";
+import { Card, Link, Icon, Paragraph, Search } from "wf-components";
+import links from "../utils/links";
+import SectionHeader from "../components/SectionHeader.astro";
+import SupportUsCard from "../components/SupportUsCard.astro"
+import sampleCaptures from "../assets/json/sample-captures.json";
+
+const PAGE_SIZE = 9; // Number of items to show per page/load
+
+const USER_DOCUMENTATION_DATA = [
+  {
+    text: links.docs.WSUG.name,
+    url: links.docs.WSUG.url
+  },
+  {
+    text: links.docs.WSUG.name,
+    url: links.docs.WSUG.url
+  },
+  {
+    text: links.docs.manPages.name,
+    url: links.docs.manPages.url
+  },
+  {
+    text: links.docs.dfref.name,
+    url: links.docs.dfref.url
+  },
+  {
+    text: links.docs.relNotes.name,
+    url: links.docs.relNotes.url
+  },
+  {
+    text: links.security.name,
+    url: links.security.url
+  },
+]
+
+const DEVELOPER_DOCUMENTATION_DATA = [
+  {
+    text: links.docs.WSDG.name,
+    url: links.docs.WSDG.url
+  },
+  {
+    text: "SharkFest Presentations",
+    url: links.retrospective.url
+  }
+]
+
+const WIKI_CARD_DATA = [
+  {
+    headline: "General",
+    linkText: "Wireshark basics & foundational concepts",
+    linkUrl: links.wiki.url + "NetworkTroubleshooting"
+  },
+  {
+    headline: "Prepare",
+    linkText: "Building & installing Wireshark",
+    linkUrl: links.docs.WSDG.url + "#ChapterSetup"
+  },
+  {
+    headline: "Use",
+    linkText: "Setup a network to capture packets",
+    linkUrl: links.wiki.url + "CaptureSetup"
+  },
+  {
+    headline: "Security",
+    linkText: "Use Wireshark as securely as possible",
+    linkUrl: links.wiki.url + "Security"
+  },
+  {
+    headline: "Performance",
+    linkText: "Fine tune Wireshark's performance",
+    linkUrl: links.wiki.url + "Security"
+  }
+]
 ---
 
 <Layout title="Wireshark • Resources Page">
   <Hero
-    headline="Connect, Learn, and Grow with the Wireshark Community"
-    subHeadline="Explore Wireshark-related utilities to maximize your efficiency."  
+    headline="Wireshark Resource Hub"
+    subHeadline="Find everything you need to learn and troubleshoot Wireshark"  
   />
-  <section class="gap-4 display grid">
-    <Paragraph color="text-text-headline" size="xs">SharkFest</Paragraph>
-		<Paragraph class="mb-4">Join us at SharkFest events to learn, network, and master Wireshark from industry experts.</Paragraph>
-    <TabContainer>
-      <Tab name="tab-group" checked id='tab-1' label="Tab 1">
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-      </Tab>
-      <Tab name="tab-group" id="tab-2" label="Tab 2">
-        "Lorem ips2um dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore 2et dolore magna aliqua. Ut enim ad minim venia2m, quis nostrud exercitation ullamco laboris nisi ut2 aliquip ex ea commodo consequat. Duis aute irure dolor in repre2henderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt m2ollit anim id est laborum."2
-      </Tab>
-    </TabContainer>
+  <TwoColumnFeature
+    headline="User Documentation"
+    subHeadline="New to Wireshark? Start here to learn the basics and get up and running quickly."
+  >
+    <ul class="divide-solid divide-y-[1px] divide-border border-y border-border">
+      {USER_DOCUMENTATION_DATA.map((item) => (
+        <li class="p-4">
+          <Link class="flex justify-between" href={item.url}>{item.text} <Icon color="currentColor" name="arrow-right" /></Link>
+        </li>
+      ))}
+    </ul>
+  </TwoColumnFeature>
+  <TwoColumnFeature
+    headline="User Documentation"
+    subHeadline="New to Wireshark? Start here to learn the basics and get up and running quickly."
+  >
+    <ul class="divide-solid divide-y-[1px] divide-border border-y border-border">
+      {DEVELOPER_DOCUMENTATION_DATA.map((item) => (
+        <li class="p-4">
+          <Link class="flex justify-between" href={item.url}>{item.text} <Icon color="currentColor" name="arrow-right" /></Link>
+        </li>
+      ))}
+    </ul>
+  </TwoColumnFeature>
+  <section class="grid gap-y-4">
+    <SectionHeader
+      headline="Wireshark Wiki"
+      subHeadline="Dive into community-contributed knowledge for advanced tips, tricks, and use cases."
+    />
+    <div class="mt-4 grid lg:grid-cols-3 grid-cols-1">
+      {WIKI_CARD_DATA.map((card) =>(
+        <Card 
+          headline={card.headline}
+          linkText={card.linkText}
+          linkUrl={card.linkUrl}
+        />
+      ))}
+      <SupportUsCard />
+    </div>
+  </section>
+  <section class="capturesGrid">
+    <Paragraph>Sample Captures</Paragraph>
+    <Search placeholder="Search" />
+    <div class="grid xl:grid-cols-5 lg:grid-cols-3 sm:grid-cols-2 grid-cols-1" id="capturesGrid">
+      {sampleCaptures.map((capture, idx) => (
+        <div class={`sample-card ${idx >= PAGE_SIZE ? "hidden" : ""}`}>
+          <Card 
+            variant="download"
+            headline={capture.text}
+            subHeadline={capture.description}
+            linkUrl={capture.url}
+            data-id={idx + 1}
+            data-searchable-text={capture.description + " " + capture.text}
+            linkText="Download"
+            class="h-full"
+          />
+        </div>
+      ))}
+      {sampleCaptures.length > PAGE_SIZE && (
+        <Card 
+          variant="link"
+          headline="Show more"
+          class="showMoreCard h-full"
+        />
+      )}
+    </div>
   </section>
 </Layout>
+
+<script define:vars={{ pageSize: PAGE_SIZE, totalItems: sampleCaptures.length }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('capturesGrid');
+    const searchInput = document.getElementById('Search');
+    const showMoreButton = document.getElementsByClassName('showMoreCard')[0];
+
+    let allCardElements = Array.from(grid.querySelectorAll('.sample-card'));    
+    let currentlyVisibleCount = pageSize; // How many cards are INTENDED to be visible from the filtered set
+    let currentFilteredElements = [...allCardElements];
+    
+    function updateCardVisibility() {
+      let visibleInCurrentPage = 0;
+      currentFilteredElements.forEach((card) => {
+        if (visibleInCurrentPage < currentlyVisibleCount) {
+          card.classList.remove('hidden');
+          visibleInCurrentPage++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      updateShowMoreButtonState();
+    }
+
+    function updateShowMoreButtonState() {
+      if (!showMoreButton) return;
+
+      // Count how many of the *currently filtered* cards are actually visible
+      const trulyVisibleFilteredCards = currentFilteredElements.filter(card => !card.classList.contains('hidden')).length;
+
+      if (trulyVisibleFilteredCards < currentFilteredElements.length) {
+        showMoreButton.classList.remove('hidden');
+      } else {
+        showMoreButton.classList.add('hidden');
+      }
+    }
+
+    function handleSearchInput() {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      
+      currentFilteredElements = allCardElements.filter(card => {
+        const cardText = card.dataset.searchableText || card.textContent.toLowerCase();
+        if (!cardText.includes(searchTerm)) card.classList.add('hidden');
+        return cardText.includes(searchTerm);
+      });
+
+
+      // Reset visibility count for the new filtered set
+      currentlyVisibleCount = pageSize; 
+      updateCardVisibility(); // This will hide/show based on the new filter and page size
+    }
+
+    function handleShowMoreClick() {
+      currentlyVisibleCount += pageSize;
+      updateCardVisibility();
+    }
+
+    // Initial setup
+    if (showMoreButton) {
+      if (totalItems <= pageSize) { // If all items fit on the first page
+          showMoreButton.classList.add('hidden');
+      } else {
+          showMoreButton.addEventListener('click', handleShowMoreClick);
+      }
+    }
+    
+    searchInput.addEventListener('input', handleSearchInput);
+
+    // Initial display update (redundant if CSS handles it, but good for consistency)
+    // The CSS already hides cards > PAGE_SIZE, so this call primarily sets up
+    // the showMoreButton state correctly if totalItems > pageSize
+    updateCardVisibility(); 
+  });
+</script>

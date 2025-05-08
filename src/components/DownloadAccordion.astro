@@ -1,12 +1,11 @@
 ---
 import versions from "../assets/json/Versions.json";
+import TwoColumnFeature from "./TwoColumnFeature.astro";
 import {
   Accordion,
   AccordionItem,
-  Header,
   Icon,
   Link,
-  Paragraph,
 } from "wf-components";
 
 const download_prefix = versions.download_prefix;
@@ -254,95 +253,88 @@ const accordionContent = {
 };
 ---
 
-<section class="flex lg:flex-row flex-col gap-16">
-  <div class="flex flex-col gap-8">
-    <Header as="h3">Download Wireshark</Header>
-    <Paragraph
-      >Choose your platform and start analyzing network traffic today.</Paragraph
-    >
-  </div>
-  <div class="w-full" id="download">
-    <Accordion>
-      <AccordionItem open title={"Stable Release: " + versions.stable}>
-        <ul class="flex flex-col gap-2">
-          {
-            accordionContent.stableRelease.map((content) => (
-              <Link href={content.link}>
-                <li class="flex gap-4">
-                  <Icon name={content.icon} /> {content.title}
-                </li>
-              </Link>
-            ))
-          }
-        </ul>
-      </AccordionItem>
-      <AccordionItem title={"Old Stable Release: " + versions.oldstable}>
-        <ul class="flex flex-col gap-2">
-          {
-            accordionContent.oldStableRelease.map((content) => (
-              <Link href={content.link}>
-                <li class="flex gap-4">
-                  <Icon name={content.icon} /> {content.title}
-                </li>
-              </Link>
-            ))
-          }
-        </ul>
-      </AccordionItem>
-      {
-        !SHOW_OLD_OLD_STABLE || versions.oldoldstable == null ? (
-          ""
-        ) : (
-          <Accordion>
-            <AccordionItem
-              title={"Older Stable Release: " + versions.oldoldstable}
-            >
-              <ul class="flex flex-col gap-2">
-                {accordionContent.oldOldStableRelease.map((content) => (
-                  <Link href={content.link}>
-                    <li class="flex gap-4">
-                      <Icon name={content.icon} /> {content.title}
-                    </li>
-                  </Link>
-                ))}
-              </ul>
-            </AccordionItem>
-          </Accordion>
-        )
-      }
-      {
-        versions.development == null ||
-        versions.development == versions.stable ? (
-          ""
-        ) : (
-          <Accordion>
-            <AccordionItem
-              title={"Development Release: " + versions.development}
-            >
-              <ul class="flex flex-col gap-2">
-                {accordionContent.developmentRelease.map((content) => (
-                  <Link href={content.link}>
-                    <li class="flex gap-4">
-                      <Icon name={content.icon} /> {content.title}
-                    </li>
-                  </Link>
-                ))}
-              </ul>
-            </AccordionItem>
-          </Accordion>
-        )
-      }
-      <AccordionItem title="Documentation">
-        <ul class="flex flex-col gap-2">
-          {accordionContent.documentation.map((content) => (
+<TwoColumnFeature
+  headline="Download Wireshark"
+  subHeadline="Choose your platform and start analyzing network traffic today."
+>
+  <Accordion>
+    <AccordionItem open title={"Stable Release: " + versions.stable}>
+      <ul class="flex flex-col gap-2">
+        {
+          accordionContent.stableRelease.map((content) => (
             <Link href={content.link}>
               <li class="flex gap-4">
-                {content.title}
+                <Icon name={content.icon} /> {content.title}
               </li>
             </Link>
-          ))}
-        </ul>
-      </AccordionItem>
-    </Accordion>
-  </div>
-</section>
+          ))
+        }
+      </ul>
+    </AccordionItem>
+    <AccordionItem title={"Old Stable Release: " + versions.oldstable}>
+      <ul class="flex flex-col gap-2">
+        {
+          accordionContent.oldStableRelease.map((content) => (
+            <Link href={content.link}>
+              <li class="flex gap-4">
+                <Icon name={content.icon} /> {content.title}
+              </li>
+            </Link>
+          ))
+        }
+      </ul>
+    </AccordionItem>
+    {
+      !SHOW_OLD_OLD_STABLE || versions.oldoldstable == null ? (
+        ""
+      ) : (
+        <Accordion>
+          <AccordionItem
+            title={"Older Stable Release: " + versions.oldoldstable}
+          >
+            <ul class="flex flex-col gap-2">
+              {accordionContent.oldOldStableRelease.map((content) => (
+                <Link href={content.link}>
+                  <li class="flex gap-4">
+                    <Icon name={content.icon} /> {content.title}
+                  </li>
+                </Link>
+              ))}
+            </ul>
+          </AccordionItem>
+        </Accordion>
+      )
+    }
+    {
+      versions.development == null ||
+      versions.development == versions.stable ? (
+        ""
+      ) : (
+        <Accordion>
+          <AccordionItem title={"Development Release: " + versions.development}>
+            <ul class="flex flex-col gap-2">
+              {accordionContent.developmentRelease.map((content) => (
+                <Link href={content.link}>
+                  <li class="flex gap-4">
+                    <Icon name={content.icon} /> {content.title}
+                  </li>
+                </Link>
+              ))}
+            </ul>
+          </AccordionItem>
+        </Accordion>
+      )
+    }
+    <AccordionItem title="Documentation">
+      <ul class="flex flex-col gap-2">
+        {
+          accordionContent.documentation.map((content) => (
+            <Link href={content.link}>
+              <li class="flex gap-4">{content.title}</li>
+            </Link>
+          ))
+        }
+      </ul>
+    </AccordionItem>
+  </Accordion>
+</TwoColumnFeature>
