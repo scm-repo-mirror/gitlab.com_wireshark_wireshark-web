@@ -7,6 +7,7 @@ const WiresharkUContent: FunctionComponent = () => {
     const wiresharkUData = cardDataJson.filter(cardData => (cardData.title.includes("University")))
 
     const renderData = (data) => {
+        console.log(wiresharkUData);
         return data.map((content) => {
             const { link, links, linkEmbed, name } = content;
 
