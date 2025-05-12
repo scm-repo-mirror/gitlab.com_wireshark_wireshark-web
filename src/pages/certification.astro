@@ -56,7 +56,6 @@ import Hero from "../components/Hero/Hero.astro";
         }
 
         .exam-details {
-          border: 1px solid colors.$color-gray;
           padding: 1rem 2rem;
           border-radius: 8px;
           height: fit-content;
@@ -75,16 +74,15 @@ import Hero from "../components/Hero/Hero.astro";
 
       }
   .exam-outline {
-    background: colors.$color-off-white;
+    background: var(--color-off-white);
     padding: 1rem 2rem;
     margin-bottom: 2rem;
     border-radius: 8px;
 
     button {
-      background: colors.$color-gray;
+      background: var(--gray);
       padding: .5rem 1rem;
       border: none;
-      color: colors.$color-off-white2;
       margin-bottom: 1rem;
 
       &:hover {
