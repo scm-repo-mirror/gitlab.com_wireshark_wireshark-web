@@ -1,0 +1,36 @@
+<style>
+  @use "../styles/breakpoints" as b;
+  @use "../styles/spacings" as s;
+  
+  .hero-container {
+        text-align: center;
+        padding: 4rem 0;
+        padding-top: s.$spacing2rem;
+        background: linear-gradient(
+            110deg,
+            #018bee,
+            #006ebd 30.07%,
+            #002f66 99.55%
+        );
+        color: white;
+
+        div {
+            max-width: 900px;
+            margin: 0 auto;
+            margin-top: s.$spacing2rem;
+
+            @media screen and (max-width: b.$tablet) {
+                margin-left: s.$spacing2rem;
+                margin-right: s.$spacing2rem;
+            }
+        }
+    }
+    .hero-container h2 {
+        font-weight: 500;
+        margin-bottom: s.$spacing2rem;
+    }
+</style>
+
+<div class="hero-container">
+  <slot />
+</div>

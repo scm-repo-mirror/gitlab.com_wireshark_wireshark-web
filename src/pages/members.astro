@@ -2,6 +2,7 @@
 import InfoPage from "../layouts/InfoPage.astro";
 import { sponsorLinks } from "../utils/links";
 import { MEMBERSHIP_LEVELS } from "../utils/types";
+import Hero from "../components/Hero/Hero.astro";
 ---
 
 <style lang="scss">
@@ -9,33 +10,6 @@ import { MEMBERSHIP_LEVELS } from "../utils/types";
     @use "../styles/breakpoints" as b;
     @use "../styles/spacings" as s;
 
-    .member-top-container {
-        text-align: center;
-        padding: 4rem 0;
-        padding-top: s.$spacing2rem;
-        background: linear-gradient(
-            110deg,
-            #018bee,
-            #006ebd 30.07%,
-            #002f66 99.55%
-        );
-        color: white;
-
-        div {
-            max-width: 900px;
-            margin: 0 auto;
-            margin-top: s.$spacing2rem;
-
-            @media screen and (max-width: b.$tablet) {
-                margin-left: s.$spacing2rem;
-                margin-right: s.$spacing2rem;
-            }
-        }
-    }
-    .member-top-container h2 {
-        font-weight: 500;
-        margin-bottom: s.$spacing2rem;
-    }
     button {
         min-width: 242px;
     }
@@ -97,7 +71,7 @@ import { MEMBERSHIP_LEVELS } from "../utils/types";
 </style>
 
 <InfoPage title="Wireshark · Members" disableMainContainer={true}>
-    <div class="member-top-container">
+    <Hero>
         <div>
             <h1>Members</h1>
             <h2>
@@ -109,7 +83,7 @@ import { MEMBERSHIP_LEVELS } from "../utils/types";
                 ><button class="primary-button">Explore Memberships</button></a
             >
         </div>
-    </div>
+    </Hero>
     <div class="members-container">
         <h2>Platinum Members</h2>
         <div class="member-list">
