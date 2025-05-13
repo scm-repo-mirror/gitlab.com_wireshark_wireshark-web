@@ -1,16 +1,25 @@
 ---
-import { Header, Paragraph } from "wf-components"
+import { Header, Link, Paragraph } from "wf-components"
 
 interface Props {
   headline: string;
+  headlineLink?: string
   subHeadline: string;
 }
+
+const { headline, headlineLink, subHeadline } = Astro.props
 ---
 
 <section class="flex lg:flex-row flex-col gap-16">
   <div class="flex flex-col gap-8">
-    <Header as="h3">Download Wireshark</Header>
-    <Paragraph>Choose your platform and start analyzing network traffic today.</Paragraph>
+    {headlineLink ? (
+      <Link href={headlineLink}>
+        <Header as="h3" set:html={headline} />
+      </Link>
+    ) : ( 
+      <Header as="h3" set:html={headline} />
+    )}
+    <Paragraph set:html={subHeadline}></Paragraph>
   </div>
   <div class="w-full" id="download">
     <slot />

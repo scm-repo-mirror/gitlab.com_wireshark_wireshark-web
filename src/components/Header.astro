@@ -18,7 +18,10 @@ import { siteLinks } from "../utils/links";
   >
     <div class="flex items-center gap-8 lg:gap-8">
       <Link color="inverted" href="/"
-        ><WiresharkLogo class="header-svg w-32 h-9 -mt-2" fill="currentColor" /></Link
+        ><WiresharkLogo
+          class="header-svg w-32 h-9 -mt-2"
+          fill="currentColor"
+        /></Link
       >
       <div class="hidden lg:flex">
         <HeaderDropdown headerTitles={siteLinks} />
@@ -40,14 +43,24 @@ import { siteLinks } from "../utils/links";
         aria-controls="mobile-menu-content"
         class="lg:hidden block"
       >
-        <Icon class="cursor-pointer" name="menu" size="lg" color="currentColor" />
+        <Icon
+          class="cursor-pointer"
+          name="menu"
+          size="lg"
+          color="currentColor"
+        />
       </button>
       <div
         id="mobile-menu-content"
         class="lg:hidden hidden absolute w-full top-0 left-0 bg-background h-full"
         aria-hidden="true"
       >
-        <Icon id="mobile-menu-close" class="absolute right-4 top-6 cursor-pointer" name="x" size="lg" />
+        <Icon
+          id="mobile-menu-close"
+          class="absolute right-4 top-6 cursor-pointer"
+          name="x"
+          size="lg"
+        />
         <div class="py-16 items-center">
           <HeaderDropdownMobile headerTitles={siteLinks} />
           <div class="mt-4 pt-4 flex justify-center">
@@ -94,29 +107,33 @@ import { siteLinks } from "../utils/links";
 </script>
 <script>
   // Sticky header background color change on scroll
-  const nav = document.querySelector('nav');
-  const navButton = nav?.querySelector('#donate-button')
-  const navSvgs = Array.from(nav?.querySelectorAll('.header-svg') as NodeListOf<Element>)
+  const nav = document.querySelector("nav");
+  const navButton = nav?.querySelector("#donate-button");
+  const navSvgs = Array.from(
+    nav?.querySelectorAll(".header-svg") as NodeListOf<Element>,
+  );
 
-  document.addEventListener('scroll', function() {
+  document.addEventListener("scroll", function () {
     // Get the scroll position
     let scrollPos = window.pageYOffset;
-    
-    if ( scrollPos > 50 && nav ) {
+
+    if (scrollPos > 50 && nav) {
       nav.style.backgroundColor = "var(--color-background-inverted)";
       navButton.style.color = "var(--color-text-inverted)";
       navButton.style.borderColor = "var(--color-text-inverted)";
-      
+
       if (nav.firstElementChild) {
-        const headerItems = Array.from(nav.firstElementChild.querySelectorAll("a"))
+        const headerItems = Array.from(
+          nav.firstElementChild.querySelectorAll("a"),
+        );
 
-        headerItems.forEach((item) => (
-          item.style.color = "var(--color-text-inverted)"
-        ))
+        headerItems.forEach(
+          (item) => (item.style.color = "var(--color-text-inverted)"),
+        );
 
-        navSvgs.forEach((svg) => (
-          svg.style.color = "var(--color-text-inverted)"
-        ))
+        navSvgs.forEach(
+          (svg) => (svg.style.color = "var(--color-text-inverted)"),
+        );
       }
     } else if (nav) {
       nav.style.backgroundColor = "transparent";
@@ -124,15 +141,11 @@ import { siteLinks } from "../utils/links";
       navButton.style.borderColor = "inherit";
 
       if (nav) {
-        const headerItems = Array.from(nav.querySelectorAll("a"))
+        const headerItems = Array.from(nav.querySelectorAll("a"));
 
-        headerItems.forEach((item) => (
-          item.style.color = "var(--color-text)"
-        ))
+        headerItems.forEach((item) => (item.style.color = "var(--color-text)"));
 
-        navSvgs.forEach((svg) => (
-          svg.style.color = "currentColor"
-        ))
+        navSvgs.forEach((svg) => (svg.style.color = "currentColor"));
       }
     }
   });

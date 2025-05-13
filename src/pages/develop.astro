@@ -2,16 +2,51 @@
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import SectionHeader from "../components/SectionHeader.astro";
-import { CodeBlock, List, ListItem, Link, Paragraph } from "wf-components";
+import {
+  Button,
+  CodeBlock,
+  Header,
+  List,
+  ListItem,
+  Link,
+  Paragraph,
+  Card,
+} from "wf-components";
+import SupportUsCard from "../components/SupportUsCard.astro";
+import links from "../utils/links";
+import ContainerWithBorder from "../components/ContainerWithBorder.astro";
+
+const GET_HELP_CARD_DATA = [
+  {
+    headline: "Developer's Guide",
+    linkText: "Get Started",
+    linkUrl: links.docs.WSDG.url,
+  },
+  {
+    headline: links.faq.name,
+    linkText: "Get your questions answered",
+    linkUrl: links.faq.url,
+  },
+  {
+    headline: links.discord.name,
+    linkText: "Join the community",
+    linkUrl: links.discord.url,
+  },
+  {
+    headline: links.ask.name,
+    linkText: "Ask your questions here",
+    linkUrl: links.ask.url,
+  },
+];
 ---
 
 <Layout title="Develop">
-  <Hero 
+  <Hero
     headline="Contribute to Wireshark's Development"
     subHeadline="Access tools and resources to join the development of the world's most popular network analyzer."
   />
   <section class="grid gap-y-4">
-    <SectionHeader 
+    <SectionHeader
       headline="Wireshark Source Code"
       subHeadline="Access the latest Wireshark source code to contribute or customize the software for your needs."
     />
@@ -19,35 +54,111 @@ import { CodeBlock, List, ListItem, Link, Paragraph } from "wf-components";
       <List variant="numbered">
         <ListItem title="Using your Browser">
           <>
-            <Paragraph size="sm">You can browse through the source code repository as well as view previous revisions and changes at</Paragraph>
-            <Link size="sm" href="https://gitlab.com/wireshark/wireshark/tree/master">https://gitlab.com/wireshark/wireshark/tree/master</Link>
+            <Paragraph size="sm"
+              >You can browse through the source code repository as well as view
+              previous revisions and changes at</Paragraph
+            >
+            <Link
+              size="sm"
+              href="https://gitlab.com/wireshark/wireshark/tree/master"
+              >https://gitlab.com/wireshark/wireshark/tree/master</Link
+            >
           </>
         </ListItem>
         <ListItem title="Using Git">
           <>
-            <Paragraph size="sm">Wireshark's code repository and review system can be found at
-              <Link size="sm" href="https://gitlab.com/wireshark/wireshark">https://gitlab.com/wireshark/wireshark</Link>.
+            <Paragraph size="sm"
+              >Wireshark's code repository and review system can be found at
+              <Link size="sm" href="https://gitlab.com/wireshark/wireshark"
+                >https://gitlab.com/wireshark/wireshark</Link
+              >.
             </Paragraph>
-            <br/>
+            <br />
             <Paragraph size="sm">To clone the repository run:</Paragraph>
-            <CodeBlock code="git clone https://gitlab.com/wireshark/wireshark.git" lang="bash" />
+            <CodeBlock
+              code="git clone https://gitlab.com/wireshark/wireshark.git"
+              lang="bash"
+            />
           </>
         </ListItem>
         <ListItem title="Work From A Source Package">
           <Paragraph>
-            If you cannot use Git you can download the source code for each official release and for recent development commits.
-            These are meant for one-time use, such as for building binary packages. If you use them for ongoing development it is much harder to keep up to date with the repository.
+            If you cannot use Git you can download the source code for each
+            official release and for recent development commits. These are meant
+            for one-time use, such as for building binary packages. If you use
+            them for ongoing development it is much harder to keep up to date
+            with the repository.
           </Paragraph>
         </ListItem>
       </List>
     </div>
   </section>
-  <section class="grid gap-4">
+  <!-- <section class="grid gap-4">
     <SectionHeader 
       headline="Watch it Happen"
       subHeadline=" "
     > 
     We use <Link href="https://gitlab.com/wireshark/wireshark/-/pipelines">GitLab CI/CD</Link> for automated builds and testing. We have the following builds up and running:
     </SectionHeader>
+  </section> -->
+  <section>
+    <SectionHeader 
+      headline="Contribute your code to Wireshark"
+      subHeadline=" "
+    >
+      <Paragraph size="sm">
+        If you have changes you want included in Wireshark, please 
+        <Link size="sm" href={links.gitlab.mergeRequests.url}>create a merge request</Link>
+        on <Link size="sm" href={links.gitlab.url}>{links.gitlab.name}.</Link>
+        The <Link size="sm" href={links.docs.WSDG.url}>Developer's Guide</Link> has complete documentation on preparing and uploading patches.
+      </Paragraph>
+    </SectionHeader>
+  </section>
+  <section class="grid gap-y-8">
+    <SectionHeader headline="Get Help" />
+    <div class="grid xl:grid-cols-4 sm:grid-cols-2 grid-cols-1">
+      {
+        GET_HELP_CARD_DATA.map((card) => (
+          <Card
+            headline={card.headline}
+            linkText={card.linkText}
+            linkUrl={card.linkUrl}
+          />
+        ))
+      }
+    </div>
+  </section>
+  <section>
+    <SupportUsCard />
+  </section>
+  <section>
+    <ContainerWithBorder noPadding>
+      <section
+        class="text-text-brighter grid grow-flow-row lg:grid-flow-col lg:grid-cols-2 text-center"
+      >
+        <div
+          class="flex items-center flex-col gap-10 border-b border-b-border-card lg:border-r border-r-border-card p-10"
+        >
+          <Header as="h4">Report and Track Bugs</Header>
+          <Paragraph
+            >Help us improve Wireshark by reporting issues or tracking ongoing
+            bug fixes.</Paragraph
+          >
+          <Link href={links.gitlab.bugs.url}
+            ><Button>{links.gitlab.bugs.name}</Button></Link
+          >
+        </div>
+        <div class="flex items-center flex-col gap-10 p-10">
+          <Header as="h4">Developer Guide</Header>
+          <Paragraph
+            >Learn about the development process, coding standards, and
+            contributing guidelines.</Paragraph
+          >
+          <Link href={links.docs.WSDG.url}
+            ><Button>Read the Developer Guide</Button></Link
+          >
+        </div>
+      </section>
+    </ContainerWithBorder>
   </section>
 </Layout>

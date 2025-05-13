@@ -64,7 +64,7 @@ const { title } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>
-      {title ? title + " Wireshark • Go Deep" : "Wireshark • Go Deep"}
+      {title ?"Wireshark • Go Deep | " + title : "Wireshark • Go Deep"}
     </title>
   </head>
   <body class="bg-background">

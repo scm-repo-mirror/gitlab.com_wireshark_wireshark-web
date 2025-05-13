@@ -12,6 +12,12 @@ import Layout from "./Layout.astro";
 
   .container a {
     @apply inline-block;
+    color: var(--color-action);
+  }
+
+  .container a:hover {
+    @apply inline-block;
+    color: var(--color-action-hover);
   }
 
   .container li {
@@ -26,7 +32,7 @@ import Layout from "./Layout.astro";
     @apply my-2;
   }
 
-  .container h3 {
+  .container h2, .container h3 {
     @apply my-10;
   }
 
