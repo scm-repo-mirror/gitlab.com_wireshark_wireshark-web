@@ -36,13 +36,13 @@ import Hero from "../components/Hero/Hero.astro";
         margin-top: 4rem;
 
         .instructor-links {
-          display: flex;
-          flex-direction: column;
-          
-          h4 {
-            padding: 0;
-            margin: .2rem 0rem;
-          }
+            display: flex;
+            flex-direction: column;
+
+            h4 {
+                padding: 0;
+                margin: 0.2rem 0rem;
+            }
         }
     }
 
@@ -56,70 +56,62 @@ import Hero from "../components/Hero/Hero.astro";
         }
 
         .exam-details {
-          padding: 1rem 2rem;
-          border-radius: 8px;
-          height: fit-content;
-          background: colors.$color-primary;
-          color: colors.$color-white;
-          margin-bottom: 2rem;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            height: fit-content;
+            background: colors.$color-primary;
+            color: colors.$color-white;
+            margin-bottom: 2rem;
 
-          a {
-            color: colors.$color-off-white;
+            a {
+                color: colors.$color-off-white;
+
+                &:hover {
+                    color: colors.$color-off-white2;
+                }
+            }
+        }
+    }
+    .exam-outline {
+        background: var(--color-off-white);
+        padding: 1rem 2rem;
+        margin-bottom: 2rem;
+        border-radius: 8px;
+
+        button {
+            background: var(--gray);
+            padding: 0.5rem 1rem;
+            border: none;
+            margin-bottom: 1rem;
 
             &:hover {
-              color: colors.$color-off-white2;
+                background: colors.$color-gray2;
             }
-          }
         }
-
-      }
-  .exam-outline {
-    background: var(--color-off-white);
-    padding: 1rem 2rem;
-    margin-bottom: 2rem;
-    border-radius: 8px;
-
-    button {
-      background: var(--gray);
-      padding: .5rem 1rem;
-      border: none;
-      margin-bottom: 1rem;
-
-      &:hover {
-        background: colors.$color-gray2;
-      }
     }
-  }
 </style>
 
 <InfoPage title="Wireshark • Certification" disableMainContainer={true}>
     <section id="certification">
         <Hero>
-            <a
-                target="_blank"
-                class="button-link"
-                rel="noopenner noreferrer"
-                href="https://webassessor.com/WIRESHARK"
-            >
-                <img
-                    height="100%"
-                    width="150px"
-                    src="/assets/img/wca.png"
-                    alt="WCA logo"
-                />
-            </a>
-            <h1>Wireshark University: Wireshark Certified Analyst</h1>
+            <img
+                height="100%"
+                width="150px"
+                src="/assets/img/wca.png"
+                alt="WCA logo"
+            />
+            <h1>Wireshark Certified Analyst</h1>
             <div class="hero-button-container">
                 <a
                     target="_blank"
                     rel="noopenner noreferrer"
                     href="https://webassessor.com/WIRESHARK"
                 >
-                    <button class="primary-button">Go to exam</button>
+                    <button class="primary-button">Register for Exam</button>
                 </a>
                 <a href="/assets/wca-objectives.pdf" target="_blank">
                     <button class="primary-button"
-                        >Exam outline & study guide</button
+                        >Download Exam Objectives</button
                     >
                 </a>
             </div>
@@ -188,15 +180,15 @@ import Hero from "../components/Hero/Hero.astro";
                 <div class="exam-details">
                     <h2>Exam Details</h2>
                     <h3>Wireshark Certified Analyst (WCA-101)</h3>
-                      <ul>
-                          <li><b>Number of Questions</b>: 55-65 Questions</li>
-                          <li>
-                              <b>Question Types</b>: Multiple
-                              Choice/Selection, Matching, Fill in the Blank.
-                          </li>
-                          <li><b>Time allotment</b>: 120 minutes</li>
-                          <li><b>Cost</b>: $349</li>
-                      </ul>
+                    <ul>
+                        <li><b>Number of Questions</b>: 55-65 Questions</li>
+                        <li>
+                            <b>Question Types</b>: Multiple Choice/Selection,
+                            Matching, Fill in the Blank.
+                        </li>
+                        <li><b>Time allotment</b>: 120 minutes</li>
+                        <li><b>Cost</b>: $349</li>
+                    </ul>
                     <p>
                         To register for the exam, create an account at our
                         trusted exam vendor:
@@ -210,58 +202,69 @@ import Hero from "../components/Hero/Hero.astro";
                 </div>
             </div>
             <a
-            target="_blank"
-            class="button-link"
-            rel="noopenner noreferrer"
-            href="https://webassessor.com/WIRESHARK"
-            ><button class="primary-button">Take the Exam</button></a
+                target="_blank"
+                class="button-link"
+                rel="noopenner noreferrer"
+                href="https://webassessor.com/WIRESHARK"
+                ><button class="primary-button">Take the Exam</button></a
             >
             <div class="exam-outline">
-              <h5>WHAT TO EXPECT ON THE EXAM</h5>
-              <p>1.0 Utilize key features of Wireshark</p>
-              <p>2.0 Utilize different methods of Capturing Traffic</p>
-              <p>3.0 Filter traffic using capture and display filters.</p>
-              <p>4.0 Configure, adapt, and use the Wireshark interface for different scenarios.</p>
-              <p>5.0 Identify and explain common network protocols dissected by Wireshark.</p>
-              <p>6.0 Use Wireshark to troubleshoot common issues with protocols included in section 5.</p>
-              <a href="/assets/wca-objectives.pdf" target="_blank"><button>Exam outline PDF</button></a>
+                <h5>WHAT TO EXPECT ON THE EXAM</h5>
+                <p>1.0 Utilize key features of Wireshark</p>
+                <p>2.0 Utilize different methods of Capturing Traffic</p>
+                <p>3.0 Filter traffic using capture and display filters.</p>
+                <p>
+                    4.0 Configure, adapt, and use the Wireshark interface for
+                    different scenarios.
+                </p>
+                <p>
+                    5.0 Identify and explain common network protocols dissected
+                    by Wireshark.
+                </p>
+                <p>
+                    6.0 Use Wireshark to troubleshoot common issues with
+                    protocols included in section 5.
+                </p>
+                <a href="/assets/wca-objectives.pdf" target="_blank"
+                    ><button>Exam outline PDF</button></a
+                >
             </div>
             <div>
-              <h2>Wireshark Certified Analyst Training</h2>
-              <p>
-                  Ready to get certified? The Wireshark Foundation partners with
-                  talented engineers and educators to provide high quality
-                  training for the certification exam. Whether you prefer
-                  self-paced learning or instructor-led courses, you'll find the
-                  perfect training options to fit your needs:
-              </p>
-              <div class="instructor-links">
-                <a
-                  href="https://packetpioneer.com/courses/"
-                  target="_blank"
-                  rel="noopenner noreferrer"
-                >
-                  <h4>Packet Pioneer - Chris Greer</h4>
-                </a>
-                <a
-                  href="https://www.bagurdestechnology.com/training"
-                  target="_blank"
-                  rel="noopenner noreferrer"
-                >
-                  <h4>Ross Bagurdes</h4>
-                </a>
-                <a
-                  href="https://scos.training/"
-                  target="_blank"
-                  rel="noopenner noreferrer"
-                >
-                  <h4>SCOS</h4>
-                </a>
-              </div>
-              <p>
-                  Get started today and take the first step towards becoming a
-                  Wireshark Certified Analyst!
-              </p>
+                <h2>Wireshark Certified Analyst Training</h2>
+                <p>
+                    Ready to get certified? The Wireshark Foundation partners
+                    with talented engineers and educators to provide high
+                    quality training for the certification exam. Whether you
+                    prefer self-paced learning or instructor-led courses, you'll
+                    find the perfect training options to fit your needs:
+                </p>
+                <div class="instructor-links">
+                    <a
+                        href="https://packetpioneer.com/courses/"
+                        target="_blank"
+                        rel="noopenner noreferrer"
+                    >
+                        <h4>Packet Pioneer - Chris Greer</h4>
+                    </a>
+                    <a
+                        href="https://www.bagurdestechnology.com/training"
+                        target="_blank"
+                        rel="noopenner noreferrer"
+                    >
+                        <h4>Ross Bagurdes</h4>
+                    </a>
+                    <a
+                        href="https://scos.training/"
+                        target="_blank"
+                        rel="noopenner noreferrer"
+                    >
+                        <h4>SCOS</h4>
+                    </a>
+                </div>
+                <p>
+                    Get started today and take the first step towards becoming a
+                    Wireshark Certified Analyst!
+                </p>
             </div>
         </div>
     </section>
