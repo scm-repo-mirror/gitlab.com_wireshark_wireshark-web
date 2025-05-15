@@ -14,7 +14,7 @@ tags:
 We use Polycom SoundPoint IP phones here at the CACE Technologies World Domination Secret Lair. While troubleshooting a different problem recently I noticed that the phones do something funny. During the boot process they obtain an IP address via DHCP, similar to most PCs. A DHCP option tells the phones to fetch their configuration and firmware from an FTP server. The funny part is that some of the FTP transfers were failing even though the phones booted up just fine:
 
 <div id="attachment_143" style="width: 468px" class="wp-caption alignnone">
-  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-143" class="size-full wp-image-143" title="SIP firmware failure" src="https://blog.wireshark.org/wp-content/uploads/2009/09/SIP-firmware-failure.png" alt="SIP firmware download failure" width="458" height="255" />
+  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-143" class="size-full wp-image-143" title="SIP firmware failure" src="/blog/wp-content/uploads/2009/09/SIP-firmware-failure.png" alt="SIP firmware download failure" width="458" height="255" />
   
   <p id="caption-attachment-143" class="wp-caption-text">
     SIP firmware download failure

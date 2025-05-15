@@ -29,11 +29,11 @@ Suppose we have a couple of inline elements:
 
 The image is mostly transparent:
 
-<img loading="lazy" decoding="async" class="alignnone size-full wp-image-280" title="wsbadge-empty" src="https://blog.wireshark.org/wp-content/uploads/2009/11/wsbadge-empty.png" alt="wsbadge-empty" width="186" height="64" /> 
+<img loading="lazy" decoding="async" class="alignnone size-full wp-image-280" title="wsbadge-empty" src="/blog/wp-content/uploads/2009/11/wsbadge-empty.png" alt="wsbadge-empty" width="186" height="64" /> 
 
 We have a background that&#8217;s slightly larger than our elements, which lets us position it using negative offsets:
 
-<img loading="lazy" decoding="async" class="alignnone size-full wp-image-281" title="wsbadge-bg" src="https://blog.wireshark.org/wp-content/uploads/2009/11/wsbadge-bg.png" alt="wsbadge-bg" width="279" height="95" /> 
+<img loading="lazy" decoding="async" class="alignnone size-full wp-image-281" title="wsbadge-bg" src="/blog/wp-content/uploads/2009/11/wsbadge-bg.png" alt="wsbadge-bg" width="279" height="95" /> 
 
  <span style="color: #008000;"></span>
 

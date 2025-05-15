@@ -14,4 +14,4 @@ tags:
   - shark
 
 ---
-<img loading="lazy" decoding="async" class="alignnone size-full wp-image-111" title="Shark-+-laser-beam" src="https://blog.wireshark.org/wp-content/uploads/2009/09/Shark-+-laser-beam1.jpg" alt="Shark-+-laser-beam" width="400" height="300" />
+<img loading="lazy" decoding="async" class="alignnone size-full wp-image-111" title="Shark-+-laser-beam" src="/blog/wp-content/uploads/2009/09/Shark-+-laser-beam1.jpg" alt="Shark-+-laser-beam" width="400" height="300" />

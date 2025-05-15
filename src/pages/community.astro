@@ -1,66 +1,44 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Hero from "../components/Hero.astro";
+import Layout from "@layouts/Layout.astro";
+import Hero from "@components/Hero.astro";
 import { Button, Card, Select, Tab, TabContainer } from "wf-components";
-import links from "../utils/links";
-import { timeAgo }  from "../utils/calculateTimeAgo";
-import SectionHeader from "../components/SectionHeader.astro";
-import LATEST_VIDEOS from "../assets/json/latest-videos.json"
-
-const blogPosts = await import.meta.glob('./blog/*.md', { eager: true });
-const blogUrls = Object.keys(blogPosts);
-const blogCategories = new Set();
-blogCategories.add("All")
-const blogData = Object.values(blogPosts).map((post: any, idx: number) => {
-  const { title, date, url, type, author, categories } = post.frontmatter;
-
-  categories.map((category: string) => blogCategories.add(category))
-
-  return {
-    title,
-    date,
-    url,
-    type,
-    author,
-    categories: categories.join(", ").toString(),
-    slug: blogUrls[idx].replace(".md", "")
-  };
-});
-
-// Sorting them initially so newest ones show up first
-blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+import links from "@utils/links";
+import { timeAgo } from "@utils/calculateTimeAgo";
+import SectionHeader from "@components/SectionHeader.astro";
+import LATEST_VIDEOS from "@assets/json/latest-videos.json";
+import BlogPosts from "@components/BlogPosts.astro";
 ---
 
 <Layout title="Wireshark • Resources Page">
   <Hero
     headline="Connect, Learn, and Grow with the Wireshark Community"
-    subHeadline="Explore Wireshark-related utilities to maximize your efficiency."  
+    subHeadline="Explore Wireshark-related utilities to maximize your efficiency."
   />
   <section class="gap-4 grid mb-96">
-    <SectionHeader 
+    <SectionHeader
       headline="SharkFest"
       subHeadline="Join us at SharkFest events to learn, network, and master Wireshark from industry experts."
     />
     <TabContainer>
-      <Tab name="tab-group" checked id='tab-1' label="Upcoming">
+      <Tab name="tab-group" checked id="tab-1" label="Upcoming">
         <div class="grid grid-cols-1 sm:grid-cols-2 h-80 mt-8">
-          <Card 
+          <Card
             headline={links.sharkFestUS.name}
             subHeadline="Richmond Marriott Downtown<br/> Richmond, VA<br/><b>June 14 - 19</b>"
             linkText="Join us"
             linkUrl={links.sharkFestUS.url}
           />
-          <Card 
-          headline={links.sharkFestEU.name}
-          subHeadline="Sheraton Grand Warsaw<br/> Warsaw, Poland<br/><b>November 3-7</b>"
-          linkText="Join us"
-          linkUrl={links.sharkFestEU.url}
-        />
+          <Card
+            headline={links.sharkFestEU.name}
+            subHeadline="Sheraton Grand Warsaw<br/> Warsaw, Poland<br/><b>November 3-7</b>"
+            linkText="Join us"
+            linkUrl={links.sharkFestEU.url}
+          />
         </div>
       </Tab>
       <Tab name="tab-group" id="tab-2" label="Past Events">
         <div class="grid h-80 mt-8">
-          <Card 
+          <Card
             headline="SharkFest Retrospective"
             subHeadline="Visit the SharkFest Retrospective page for info on all past conferences"
             linkText="Go to the retrospective"
@@ -71,177 +49,32 @@ blogData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     </TabContainer>
   </section>
   <section class="grid gap-4">
-    <SectionHeader 
+    <SectionHeader
       headline="Wireshark Blog"
       subHeadline="Stay updated with insights, tips, and announcements from the Wireshark team"
     />
-    <div class="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 pb-8 pt-4 gap-4">
-      {/* Add IDs to Select components */}
-      <Select label="Category" options={Array.from(blogCategories) as string[]} id="Category" />
-      <Select label="Relevance" options={["Newest first", "Oldest first"]} id="Relevance" />
-    </div>
-    <div>
-      {/* Container for the first 2 "featured" posts */}
-      <div class="grid sm:grid-cols-2 grid-cols-1" id="featured-posts-container">
-        {/* Posts will be added here by JS */}
-      </div>
-
-      {/* Container for the rest of the "regular" posts */}
-      <div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1" id="regular-posts-container">
-        {/* Posts will be added here by JS */}
-      </div>
-
-      {/* Hidden template container holding all posts initially */}
-      <div id="all-posts-template" class="hidden">
-        {blogData.map((blog) => {
-            return (
-              // Add hidden class initially to the wrapper
-              <div class="card-wrapper hidden"> 
-                <Card 
-                  headline={blog.title}
-                  variant="blog"
-                  category={blog.categories}
-                  date={(new Date(blog.date)).toDateString()}
-                  linkUrl={blog.slug}
-                  linkText="Read more"
-                  data-date={(new Date(blog.date)).toISOString()} 
-                  data-categories={blog.categories}
-                />
-              </div>
-            )
-        })}
-      </div>
-    </div>
-    <div class="flex w-full justify-center mt-12"><Button id="load-more">Load More</Button></div>
+    <BlogPosts />
   </section>
   <section class="grid gap-4">
-    <SectionHeader 
+    <SectionHeader
       headline="Wireshark on YouTube"
       subHeadline="Watch tutorials, conference sessions, and expert-led webinars on our official channels."
     />
     <div class="grid mx-auto lg:m-0 lg:grid-cols-3 grid-cols-1">
-      {LATEST_VIDEOS.map((video) => (
-        <Card 
-          headline={video.title}
-          subHeadline={timeAgo(video.uploaded)}
-          variant="youtube"
-          linkUrl={video.url}
-          placeholderImg={video.thumbnail}
-        />
-      ))}
+      {
+        LATEST_VIDEOS.map((video) => (
+          <Card
+            headline={video.title}
+            subHeadline={timeAgo(video.uploaded)}
+            variant="youtube"
+            linkUrl={video.url}
+            placeholderImg={video.thumbnail}
+          />
+        ))
+      }
     </div>
     <div class="mx-auto">
-      <Button text="Subscribe to our YouTube Channel"/>
+      <Button text="Subscribe to our YouTube Channel" />
     </div>
   </section>
 </Layout>
-
-<!-- Script for the load more button & filtering the data -->
-<script define:vars={{ blogData }}>
-  const categoryFilter = document.getElementById('Category');
-  const sortFilter = document.getElementById('Relevance');
-  const featuredContainer = document.getElementById('featured-posts-container');
-  const regularContainer = document.getElementById('regular-posts-container');
-  const templateContainer = document.getElementById('all-posts-template'); // Hidden template container holding all posts initially
-  const loadMoreBtn = document.getElementById('load-more');
-
-  // Get references to all card wrapper elements *from the hidden template*
-  const allCardElements = templateContainer ? Array.from(templateContainer.querySelectorAll('.card-wrapper')) : [];
-
-  // --- State Variables ---
-  let currentVisibleElements = []; // Holds references to elements matching current filter/sort, in order
-  const batchSize = 5; // How many items to load at once
-  let currentIndex = 0; // Start index for loading more
-
-  const loadMore = () => {
-    if (!featuredContainer || !regularContainer) return;
-
-    // Determine the next batch of card *elements* to show from the filtered/sorted list
-    const nextBatch = currentVisibleElements.slice(currentIndex, currentIndex + batchSize);
-    // Calculate count based on elements currently *in the visible containers*
-    const currentlyDisplayedCount = featuredContainer.children.length + regularContainer.children.length;
-
-    nextBatch.forEach((el, index) => {
-      el.classList.remove('hidden'); // Make the element visible
-
-      // Decide where to append based on the overall position in the filtered list
-      const overallIndex = currentlyDisplayedCount + index; 
-      if (overallIndex < 2) { // First two go into the featured container
-        featuredContainer.appendChild(el);
-      } else { // Others go into the regular container
-        regularContainer.appendChild(el);
-      }
-    });
-
-    currentIndex += nextBatch.length;
-
-    // Update button visibility
-    if (currentIndex >= currentVisibleElements.length) {
-      loadMoreBtn.style.display = 'none'; 
-    } else {
-      loadMoreBtn.style.display = 'inline-flex';
-    }
-  };
-
-  const applyFiltersAndSort = () => {
-    const selectedCategory = categoryFilter.value;
-    const sortBy = sortFilter.value;
-
-    // Start with all elements
-    let filtered = [...allCardElements];
-
-    // Filter: Category
-    if (selectedCategory !== 'All') {
-      filtered = filtered.filter((el) => {
-        const categories = el.firstElementChild?.dataset.categories || '';
-        // Check if the comma-separated list includes the selected category
-        return categories.split(',').map(c => c.trim()).includes(selectedCategory);
-      });
-    }
-    // No 'else' needed, if 'All' is selected, we keep all elements from the previous step.
-
-    // Sort: Newest or Oldest
-    filtered.sort((a, b) => {
-      // Use Date objects for comparison
-      const aDate = new Date(a.firstElementChild?.dataset.date || 0).getTime();
-      const bDate = new Date(b.firstElementChild?.dataset.date || 0).getTime();
-      return sortBy === 'Newest first' ? bDate - aDate : aDate - bDate;
-    });
-
-    // Update the list of elements that should be visible, in the correct order
-    currentVisibleElements = filtered;
-
-    // --- Important: Clear BOTH visible containers before loading the first batch ---
-    // Ensure containers exist before clearing
-    if (featuredContainer) featuredContainer.innerHTML = ''; 
-    if (regularContainer) regularContainer.innerHTML = '';
-
-    // Reset the index and load the first batch using the updated loadMore logic
-    currentIndex = 0;
-    loadMore();
-  };
-
-  // --- Initial Setup ---
-  // Cards are rendered hidden in the template container, no JS hiding needed here.
-  // Ensure template container itself remains hidden (done via CSS/template class)
-
-  if (loadMoreBtn) {
-    loadMoreBtn.addEventListener('click', loadMore);
-  }
-  if (categoryFilter) {
-    categoryFilter.addEventListener('change', applyFiltersAndSort);
-  }
-  if (sortFilter) {
-    sortFilter.addEventListener('change', applyFiltersAndSort);
-  }
-
-  // Apply initial filters/sort only if necessary elements exist
-  if (categoryFilter && sortFilter && featuredContainer && regularContainer && templateContainer) {
-    applyFiltersAndSort();
-  } else {
-    console.error("Community page script: Could not find all required elements for filtering/sorting.");
-    // Optionally hide the load more button if setup fails
-    if (loadMoreBtn) loadMoreBtn.style.display = 'none';
-  }
-
-</script>

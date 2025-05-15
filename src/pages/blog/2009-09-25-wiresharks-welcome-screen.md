@@ -43,4 +43,4 @@ You can change that message to anything you like.
 
 Et voilà:
 
-<img loading="lazy" decoding="async" class="alignnone size-full wp-image-134" title="New title" src="https://blog.wireshark.org/wp-content/uploads/2009/09/New-title.png" alt="New title" width="447" height="107" />
+<img loading="lazy" decoding="async" class="alignnone size-full wp-image-134" title="New title" src="/blog/wp-content/uploads/2009/09/New-title.png" alt="New title" width="447" height="107" />

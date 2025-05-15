@@ -14,7 +14,7 @@ categories:
 When Wireshark 1.8.0 is released in the next few months it will introduce two major features: the ability to capture from multiple interfaces at once and the ability to annotate packets. These features have been on the wishlist for years and they will make Wireshark much more useful. They both share dependency on pcap-ng.
 
 <div id="attachment_532" style="width: 463px" class="wp-caption alignright">
-  <a href="https://blog.wireshark.org/wp-content/uploads/2012/03/packet-comment.png"><img loading="lazy" decoding="async" aria-describedby="caption-attachment-532" class="size-full wp-image-532" title="packet-comment" src="https://blog.wireshark.org/wp-content/uploads/2012/03/packet-comment.png" alt="Packet comment example" width="453" height="164" /></a>
+  <a href="/blog/wp-content/uploads/2012/03/packet-comment.png"><img loading="lazy" decoding="async" aria-describedby="caption-attachment-532" class="size-full wp-image-532" title="packet-comment" src="/blog/wp-content/uploads/2012/03/packet-comment.png" alt="Packet comment example" width="453" height="164" /></a>
   
   <p id="caption-attachment-532" class="wp-caption-text">
     Packet comment example

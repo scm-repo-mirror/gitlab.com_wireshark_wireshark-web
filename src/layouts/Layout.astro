@@ -55,6 +55,10 @@ const { title } = Astro.props;
     <!-- Magistral Font -->
     <link rel="stylesheet" href="https://use.typekit.net/nvp0lhj.css" />
 
+    <!-- Pagefind search -->
+    <link href="/blog/pagefind/pagefind-ui.css" rel="stylesheet" />
+    <script src="/blog/pagefind/pagefind-ui.js" is:inline></script>
+
     <style>
       html {
         height: fit-content;
@@ -64,7 +68,7 @@ const { title } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>
-      {title ?"Wireshark • Go Deep | " + title : "Wireshark • Go Deep"}
+      {title ? "Wireshark • Go Deep | " + title : "Wireshark • Go Deep"}
     </title>
   </head>
   <body class="bg-background">
@@ -107,18 +111,19 @@ const { title } = Astro.props;
   }
 </script>
 <script>
-  const regex = /<\/a>\s*/g;
-  const container = document.querySelector(".container")
+  // Regex matches </a> followed by optional whitespace and a punctuation character
+  const regex = /<\/a>\s+(?=[.,:;!?])/g;
+  const container = document.querySelector(".container");
 
   if (container) {
-    const aTags = Array.from(container.querySelectorAll("a"))
+    const aTags = Array.from(container.querySelectorAll("a"));
 
-    const aParentTags = aTags.map((tag) => (
-      tag.parentElement
-    ))
+    const aParentTags = aTags.map((tag) => tag.parentElement);
 
-    aParentTags.forEach((tag) => (
-      !!tag ? tag.innerHTML = tag?.innerHTML.replace(regex, "</a>") : ""
-    ))
+    aParentTags.forEach((tag) => {
+      if (tag) {
+        tag.innerHTML = tag.innerHTML.replace(regex, "</a>");
+      }
+    });
   }
 </script>

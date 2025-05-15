@@ -18,7 +18,7 @@ The ongoing effort to switch the entire planet over to IPv6 has a [chicken-and-e
 One easy way to measure IPv6 adoption is to see how many of Alexa&#8217;s top sites have AAAA records. [Hurricane Electric][2] and [Lars Eggert][3] do a good job of this. Following in their footsteps my own version of this data is shown below:
 
 <div id="attachment_40" style="width: 363px" class="wp-caption alignnone">
-  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-40" class="size-full wp-image-40" title="v6 chart" src="https://blog.wireshark.org/wp-content/uploads/2009/09/v6-chart.png" alt="IPv6 Adoption - Alexa top 1000" width="353" height="175" />
+  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-40" class="size-full wp-image-40" title="v6 chart" src="/blog/wp-content/uploads/2009/09/v6-chart.png" alt="IPv6 Adoption - Alexa top 1000" width="353" height="175" />
   
   <p id="caption-attachment-40" class="wp-caption-text">
     IPv6 Adoption - Alexa top 1000

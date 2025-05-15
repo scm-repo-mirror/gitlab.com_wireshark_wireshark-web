@@ -14,7 +14,7 @@ tags:
 ---
 Comcast owes me money. [They owe lots of people money][1].
 
-<img loading="lazy" decoding="async" class="alignnone size-full wp-image-338" title="comcast-owes-me-money" src="https://blog.wireshark.org/wp-content/uploads/2009/12/comcast-owes-me-money1.png" alt="comcast-owes-me-money" width="496" height="433" /> 
+<img loading="lazy" decoding="async" class="alignnone size-full wp-image-338" title="comcast-owes-me-money" src="/blog/wp-content/uploads/2009/12/comcast-owes-me-money1.png" alt="comcast-owes-me-money" width="496" height="433" /> 
 
 In 2007 and 2008 Comcast forged TCP RST packets in order to throttle P2P and other kinds of traffic. This resulted in several class-action lawsuits. They recently settled one of them and agreed to pay each affected customer $16.
 

@@ -1,0 +1,130 @@
+---
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
+import Hero from "@components/Hero.astro";
+import { Header, Icon, Link, Paragraph } from "wf-components";
+import links, { socialLinks } from "@utils/links";
+// import { blogData } from "@utils/getBlogData";
+
+const socialSharingLinks = [
+  `https://bsky.app/intent/compose?text=${Astro.url.href}`,
+  ``,
+  `https://www.facebook.com/sharer/sharer.php?u=${Astro.url.href}`,
+  `https://www.linkedin.com/sharing/share-offsite/?url=${Astro.url.href}`,
+];
+
+const { frontmatter } = Astro.props;
+
+const { title, author, categories, date, featured_image } = frontmatter;
+
+const blogPosts = import.meta.glob("../pages/blog/*.md", { eager: true });
+
+const blogUrls = Object.keys(blogPosts);
+const blogCategories = new Set();
+blogCategories.add("All");
+
+const blogData = Object.values(blogPosts).map((post: any, idx: number) => {
+  const { title, date, url, type, author, categories } = post.frontmatter;
+
+  categories.map((category: string) => blogCategories.add(category));
+
+  return {
+    title,
+    date: new Date(date).toDateString(),
+    url,
+    type,
+    author,
+    categories: categories.join(", ").toString(),
+    // Removes ../pages from the front of the string & .md at the end
+    slug: blogUrls[idx].replace(/^(\.\.\/pages|\.\/)|\.md$/g, ""),
+  };
+});
+
+// Sort initially so newest ones show up first
+blogData.sort(
+  (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+);
+---
+
+<style is:global>
+  @reference "../styles/global.css";
+
+  .container p {
+    @apply my-4;
+  }
+
+  .blog-container {
+    @apply lg:max-w-4/5 max-w-full;
+  }
+
+  .blog-container img {
+    @apply md:max-w-4/5 max-w-full mx-auto;
+  }
+
+  .sidebar h4 {
+    @apply m-0;
+  }
+</style>
+
+<GenericPageLayout title={title}>
+  <Hero
+    variant="blog"
+    headline={title}
+    image={featured_image && `/blog${featured_image}`}
+    author={author}
+    date={date}
+    categories={categories}
+  />
+  <div class="container flex gap-x-12 lg:flex-row flex-col">
+    <div class="blog-container">
+      <div class="flex gap-6 items-center">
+        {
+          socialLinks.slice(0, -1).map((socialLink, idx) => (
+            <Link href={socialSharingLinks[idx]} id={socialLink.iconName}>
+              <Icon size="xl" name={socialLink.iconName} />
+            </Link>
+          ))
+        }
+      </div>
+      <div><slot /></div>
+    </div>
+    <div
+      class="sidebar h-fit px-6 py-0 rounded min-w-full lg:min-w-64 lg:max-w-64 lg:mt-0 mt-4"
+    >
+      <Header as="h4">Recent Posts</Header>
+      <div class="divide-y-2 divide-border-card">
+        {
+          blogData.slice(0, 3).map((blog) => (
+            <Link class="w-full" href={blog.slug}>
+              <Header class="mt-4 -mb-4" as="h6">
+                {blog.categories}
+              </Header>
+              <Header as="h5">{blog.title}</Header>
+              <Paragraph>{blog.date}</Paragraph>
+            </Link>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</GenericPageLayout>
+
+<script>
+  document.querySelector("#mastodon")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    // Get the source text
+    const src = window.location.href;
+
+    // Get the Mastodon domain
+    const domain = prompt("Enter your Mastodon domain", "mastodon.social");
+
+    if (domain == "" || domain == null) {
+      return;
+    }
+
+    // Build the URL
+    const url = "https://" + domain + "/share?text=" + src;
+
+    // Open a window on the share page
+    window.open(url, "_blank");
+  });
+</script>

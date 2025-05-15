@@ -15,7 +15,7 @@ The Wireshark development team works hard to earn the respect of our users. This
 For many years a number of third party sites have also offered Wireshark downloads. Typing &#8220;wireshark download&#8221; into your favorite search engine will turn up a bunch of them, usually just below links to wireshark.org. These sites are popular and often provide valuable services such as reviews and malware prescreening. They also reside outside the Wireshark ecosystem — we don&#8217;t link to them and aren&#8217;t affiliated with any of them.
 
 <div id="attachment_511" style="width: 190px" class="wp-caption alignright">
-  <a href="https://blog.wireshark.org/wp-content/uploads/2011/12/used-car-salesman-180.jpg"><img loading="lazy" decoding="async" aria-describedby="caption-attachment-511" class="size-full wp-image-511" title="used-car-salesman-180" src="https://blog.wireshark.org/wp-content/uploads/2011/12/used-car-salesman-180.jpg" alt="" width="180" height="242" /></a>
+  <a href="/blog/wp-content/uploads/2011/12/used-car-salesman-180.jpg"><img loading="lazy" decoding="async" aria-describedby="caption-attachment-511" class="size-full wp-image-511" title="used-car-salesman-180" src="/blog/wp-content/uploads/2011/12/used-car-salesman-180.jpg" alt="" width="180" height="242" /></a>
   
   <p id="caption-attachment-511" class="wp-caption-text">
     "This is the Cadillac of invasive toolbars at a Chevy price!"

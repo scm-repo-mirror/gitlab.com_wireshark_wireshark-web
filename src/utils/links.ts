@@ -352,8 +352,8 @@ export const siteLinks = [
                 url: "/tools#oui-lookup"
             },
             {
-                name: "Capture Replay",
-                url: "/tools/capture-filter-generator"
+                name: "WPA PSK Generator",
+                url: "/tools/wpa-psk"
             },
             {
                 name: "IPv4/IPv6 Test",
@@ -362,6 +362,10 @@ export const siteLinks = [
             {
                 name: "Modeline Generator",
                 url: "/tools/modelines"
+            },
+            {
+                name: "Capture Filter Generator",
+                url: "/tools/string-cf"
             }
         ]
     },

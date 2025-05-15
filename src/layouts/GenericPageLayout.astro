@@ -1,11 +1,18 @@
 ---
 import Layout from "./Layout.astro";
+
+interface Props {
+  title?: string;
+}
+
+const { title } = Astro.props;
 ---
 
 <style is:global>
   @reference "../styles/global.css";
 
-  .container ul {
+  .container ul,
+  .container ol {
     @apply ml-10 list-disc;
     color: var(--color-text);
   }
@@ -32,11 +39,13 @@ import Layout from "./Layout.astro";
     @apply my-2;
   }
 
-  .container h2, .container h3 {
+  .container h2,
+  .container h3 {
     @apply my-10;
   }
 
-  .container h4, .container h5 {
+  .container h4,
+  .container h5 {
     @apply mt-8 mb-4;
   }
 
@@ -58,7 +67,7 @@ import Layout from "./Layout.astro";
   }
 </style>
 
-<Layout>
+<Layout title={title}>
   <div class="p-4 sm:p-16 flex flex-col gap-8">
     <slot />
   </div>

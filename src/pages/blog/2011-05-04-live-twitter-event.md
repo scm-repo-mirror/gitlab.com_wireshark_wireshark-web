@@ -14,7 +14,7 @@ On May 24, Steve McCanne, Loris Degioanni and I will answer questions sent to us
 
 [Full details on the Riverbed blog][1].
 
-[<img loading="lazy" decoding="async" class="alignnone size-full wp-image-496" title="Twitter event banner" src="https://blog.wireshark.org/wp-content/uploads/2011/05/twitter-banner.jpg" alt="" width="600" height="81" />][2]
+[<img loading="lazy" decoding="async" class="alignnone size-full wp-image-496" title="Twitter event banner" src="/blog/wp-content/uploads/2011/05/twitter-banner.jpg" alt="" width="600" height="81" />][2]
 
  [1]: http://blog.riverbed.com/2011/05/meet-the-packet-capture-innovators.html "Meet the Packet Capture Innovators"
  [2]: http://blog.riverbed.com/2011/05/meet-the-packet-capture-innovators.html

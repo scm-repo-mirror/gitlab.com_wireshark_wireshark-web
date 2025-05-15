@@ -18,17 +18,17 @@ If you&#8217;re using Windows, Mac OS X, or Linux Mint we need to support Window
 
 When I started writing Ethereal (Wireshark&#8217;s original name) it looked like this:
 
-[<img loading="lazy" decoding="async" class="alignright size-full wp-image-604" alt="ethereal-0.2.0" src="https://blog.wireshark.org/wp-content/uploads/2013/10/ethereal-0.2.0.png" width="600" height="459" />][3]
+[<img loading="lazy" decoding="async" class="alignright size-full wp-image-604" alt="ethereal-0.2.0" src="/blog/wp-content/uploads/2013/10/ethereal-0.2.0.png" width="600" height="459" />][3]
 
 It looked like that on [Linux and Solaris.][4] It didn&#8217;t look like that anywhere else because those were the only two platforms we supported. I chose GTK+ for the user interface toolkit because it made the most sense. Compared to the options available at the time it had a number of advantages. It was small, light, easy to work with, had an active development team, and had a compatible license. A short time later we added support for Windows. GTK+ had some initial compatibility issues on Windows but it has gotten better over time.
 
 Since then the platform landscape has changed but unfortunately GTK+ hasn&#8217;t. Most notably Mac OS X has gained popularity and people are starting to ask about Wireshark for their tablets. GTK+ supports OS X but it&#8217;s definitely a second-tier platform, making it hard to install and use. We either have to require X11 ([like Inkscape][5]) or use an experimental native GTK+ port ([like GIMP][6]). Either way it requires a lot of effort on the part of developers to produce a substandard application for users. With GTK+ Wireshark doesn&#8217;t look or act at all like a Mac OS X application:
 
-[<img loading="lazy" decoding="async" class="alignright size-full wp-image-606" alt="osx-x11" src="https://blog.wireshark.org/wp-content/uploads/2013/10/osx-x11.png" width="600" height="477" />][7]
+[<img loading="lazy" decoding="async" class="alignright size-full wp-image-606" alt="osx-x11" src="/blog/wp-content/uploads/2013/10/osx-x11.png" width="600" height="477" />][7]
 
 Qt on the other hand provides a nice, clean user experience on all of the platforms that we currently support. If you install the 64-bit version it now looks like this:
 
-[<img loading="lazy" decoding="async" class="alignright size-full wp-image-605" alt="osx-qt" src="https://blog.wireshark.org/wp-content/uploads/2013/10/osx-qt.png" width="600" height="438" />][8]
+[<img loading="lazy" decoding="async" class="alignright size-full wp-image-605" alt="osx-qt" src="/blog/wp-content/uploads/2013/10/osx-qt.png" width="600" height="438" />][8]
 
 ### What does this mean for users?
 
@@ -60,18 +60,18 @@ Switching to Qt is a long and arduous process but I&#8217;m excited about what t
 
 P.S. Solaris is still supported.
 
-[<img loading="lazy" decoding="async" class="alignright size-full wp-image-607" alt="solaris-qt" src="https://blog.wireshark.org/wp-content/uploads/2013/10/solaris-qt.png" width="600" height="504" />][10]
+[<img loading="lazy" decoding="async" class="alignright size-full wp-image-607" alt="solaris-qt" src="/blog/wp-content/uploads/2013/10/solaris-qt.png" width="600" height="504" />][10]
 
  [1]: http://www.gtk.org/ "GTK+"
  [2]: http://qt-project.org/ "Qt"
- [3]: https://blog.wireshark.org/wp-content/uploads/2013/10/ethereal-0.2.0.png
+ [3]: /blog/wp-content/uploads/2013/10/ethereal-0.2.0.png
  [4]: http://www.youtube.com/watch?v=cSZfUnCK5qk
  [5]: http://inkscape.org/download/
  [6]: http://www.gimp.org/
- [7]: https://blog.wireshark.org/wp-content/uploads/2013/10/osx-x11.png
- [8]: https://blog.wireshark.org/wp-content/uploads/2013/10/osx-qt.png
+ [7]: /blog/wp-content/uploads/2013/10/osx-x11.png
+ [8]: /blog/wp-content/uploads/2013/10/osx-qt.png
  [9]: http://www.wireshark.org/develop.html
- [10]: https://blog.wireshark.org/wp-content/uploads/2013/10/solaris-qt.png
+ [10]: /blog/wp-content/uploads/2013/10/solaris-qt.png
 
 ## Comments
 

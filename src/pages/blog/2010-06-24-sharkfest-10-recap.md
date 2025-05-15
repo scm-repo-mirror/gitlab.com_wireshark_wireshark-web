@@ -13,7 +13,7 @@ Sharkfest &#8217;10 ended a week ago today and I&#8217;m still reeling. The conf
 <!--more-->
 
 <div id="attachment_405" style="width: 560px" class="wp-caption alignnone">
-  <a href="https://blog.wireshark.org/wp-content/uploads/2010/06/Van-Jacobson1.jpg"><img loading="lazy" decoding="async" aria-describedby="caption-attachment-405" class="size-full wp-image-405" title="Van Jacobson" src="https://blog.wireshark.org/wp-content/uploads/2010/06/Van-Jacobson1.jpg" alt="" width="550" height="365" /></a>
+  <a href="/blog/wp-content/uploads/2010/06/Van-Jacobson1.jpg"><img loading="lazy" decoding="async" aria-describedby="caption-attachment-405" class="size-full wp-image-405" title="Van Jacobson" src="/blog/wp-content/uploads/2010/06/Van-Jacobson1.jpg" alt="" width="550" height="365" /></a>
   
   <p id="caption-attachment-405" class="wp-caption-text">
     Van Jacobson talking about sequence numbers
@@ -21,7 +21,7 @@ Sharkfest &#8217;10 ended a week ago today and I&#8217;m still reeling. The conf
 </div>
 
 <div id="attachment_406" style="width: 560px" class="wp-caption alignnone">
-  <a href="https://blog.wireshark.org/wp-content/uploads/2010/06/Harry-Saal.jpg"><img loading="lazy" decoding="async" aria-describedby="caption-attachment-406" class="size-full wp-image-406" title="Harry Saal" src="https://blog.wireshark.org/wp-content/uploads/2010/06/Harry-Saal.jpg" alt="" width="550" height="369" /></a>
+  <a href="/blog/wp-content/uploads/2010/06/Harry-Saal.jpg"><img loading="lazy" decoding="async" aria-describedby="caption-attachment-406" class="size-full wp-image-406" title="Harry Saal" src="/blog/wp-content/uploads/2010/06/Harry-Saal.jpg" alt="" width="550" height="369" /></a>
   
   <p id="caption-attachment-406" class="wp-caption-text">
     Harry Saal (left) talks with an attendee

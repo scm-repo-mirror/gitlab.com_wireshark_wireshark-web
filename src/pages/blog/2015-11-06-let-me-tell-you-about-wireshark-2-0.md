@@ -9,10 +9,10 @@ categories:
 
 ---
 We&#8217;re getting ready to release Wireshark 2.0, which includes a major user interface update. As a comparison, here&#8217;s a picture of Wireshark 1.12.8, which is the current stable release:  
-[<img loading="lazy" decoding="async" src="https://blog.wireshark.org/wp-content/uploads/2015/11/Main-window-1.12.8.png" alt="Main window 1.12.8" width="1066" height="581" class="alignright size-full wp-image-703" />][1]
+[<img loading="lazy" decoding="async" src="/blog/wp-content/uploads/2015/11/Main-window-1.12.8.png" alt="Main window 1.12.8" width="1066" height="581" class="alignright size-full wp-image-703" />][1]
 
 Here&#8217;s a picture of Wireshark 2.0.0rc2, which is the current development release:  
-[<img loading="lazy" decoding="async" src="https://blog.wireshark.org/wp-content/uploads/2015/11/Main-window-2.0.0rc2.png" alt="Main window 2.0.0rc2" width="1066" height="581" class="alignright size-full wp-image-704" />][2]
+[<img loading="lazy" decoding="async" src="/blog/wp-content/uploads/2015/11/Main-window-2.0.0rc2.png" alt="Main window 2.0.0rc2" width="1066" height="581" class="alignright size-full wp-image-704" />][2]
 
 See? _Totally_ different. 
 
@@ -42,8 +42,8 @@ If you want to see a live demonstration of the new UI, Laura Chappell and I are 
 
 The final 2.0.0 release should be available in a couple of weeks. I&#8217;m excited about the new UI and about the opportunities that it provides for new features and further improvements.
 
- [1]: https://blog.wireshark.org/wp-content/uploads/2015/11/Main-window-1.12.8.png
- [2]: https://blog.wireshark.org/wp-content/uploads/2015/11/Main-window-2.0.0rc2.png
+ [1]: /blog/wp-content/uploads/2015/11/Main-window-1.12.8.png
+ [2]: /blog/wp-content/uploads/2015/11/Main-window-2.0.0rc2.png
 
 ## Comments
 

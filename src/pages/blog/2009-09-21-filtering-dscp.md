@@ -25,7 +25,7 @@ If your networking equipment is sufficiently aware, this traffic will receive pr
 You can filter these values pretty easily using the [ip.dsfield.dscp][4] display filter — just right-click on the DSCP field in the packet like so:
 
 <div id="attachment_109" style="width: 493px" class="wp-caption alignnone">
-  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-109" class="size-full wp-image-109" title="dscp-filter" alt="Applying a DSCP display filter" src="https://blog.wireshark.org/wp-content/uploads/2009/09/dscp-filter1.png" width="483" height="158" />
+  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-109" class="size-full wp-image-109" title="dscp-filter" alt="Applying a DSCP display filter" src="/blog/wp-content/uploads/2009/09/dscp-filter1.png" width="483" height="158" />
   
   <p id="caption-attachment-109" class="wp-caption-text">
     Applying a DSCP display filter

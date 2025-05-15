@@ -24,7 +24,7 @@ The following improvements have been made to the I/O Graphs dialog:
 * Graph legends and layer orders always match the graph list order.
 * The legend can be moved by right-clicking on it.
 
-![The new bar graphs and intervals](/images/wireshark-4-4-io-graphs.png "The new bar graphs and intervals")
+![The new bar graphs and intervals](/blog/images/wireshark-4-4-io-graphs.png "The new bar graphs and intervals")
 
 The Sequence Diagram (Flow Graphs and VoIP Calls) dialog has been improved as well:
 
@@ -56,7 +56,7 @@ The "Follow Stream" dialog can now show delta times and turns.
 You can now add a display filter to a configuration profile.
 When you open a capture file, Wireshark will automatically switch to that profile if the filter matches.
 
-![Automatic profile switching](/images/wireshark-4-4-auto-profile.png "Automatic profile switching")
+![Automatic profile switching](/blog/images/wireshark-4-4-auto-profile.png "Automatic profile switching")
 
 ## Links
 

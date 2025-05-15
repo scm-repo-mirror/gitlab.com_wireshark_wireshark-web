@@ -13,7 +13,7 @@ tags:
 Thanks to Elliott Aldrich the next release of Wireshark will have great-looking document icons. Here&#8217;s a preview:
 
 <div id="attachment_288" style="width: 257px" class="wp-caption alignnone">
-  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-288" class="size-full wp-image-288" title="new-doc-icons" src="https://blog.wireshark.org/wp-content/uploads/2009/11/new-doc-icons1.png" alt="New document icons" width="247" height="234" />
+  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-288" class="size-full wp-image-288" title="new-doc-icons" src="/blog/wp-content/uploads/2009/11/new-doc-icons1.png" alt="New document icons" width="247" height="234" />
   
   <p id="caption-attachment-288" class="wp-caption-text">
     It's a trace file, not a commentary on PayPal.

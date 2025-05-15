@@ -14,7 +14,7 @@ tags:
 Wireshark power user [Joan Snelders][1] sent in a couple of shark pictures:
 
 <div id="attachment_106" style="width: 450px" class="wp-caption alignnone">
-  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-106" class="size-full wp-image-106" title="shark-candy-1" src="https://blog.wireshark.org/wp-content/uploads/2009/09/shark-candy-1.jpeg" alt="Shark candy" width="440" height="230" />
+  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-106" class="size-full wp-image-106" title="shark-candy-1" src="/blog/wp-content/uploads/2009/09/shark-candy-1.jpeg" alt="Shark candy" width="440" height="230" />
   
   <p id="caption-attachment-106" class="wp-caption-text">
     Shark candy
@@ -22,7 +22,7 @@ Wireshark power user [Joan Snelders][1] sent in a couple of shark pictures:
 </div>
 
 <div id="attachment_105" style="width: 288px" class="wp-caption alignnone">
-  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-105" class="size-full wp-image-105" title="shark-candy-2" src="https://blog.wireshark.org/wp-content/uploads/2009/09/shark-candy-2.jpeg" alt="More shark candy" width="278" height="440" />
+  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-105" class="size-full wp-image-105" title="shark-candy-2" src="/blog/wp-content/uploads/2009/09/shark-candy-2.jpeg" alt="More shark candy" width="278" height="440" />
   
   <p id="caption-attachment-105" class="wp-caption-text">
     More shark candy

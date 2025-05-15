@@ -15,13 +15,13 @@ Reader Ro sent in the following pictures:
 <div id='gallery-1' class='gallery galleryid-240 gallery-columns-3 gallery-size-thumbnail'>
   <dl class='gallery-item'>
     <dt class='gallery-icon portrait'>
-      <a href='https://blog.wireshark.org/2009/10/fluffy-shark/shark-recursion/'><img loading="lazy" decoding="async" width="113" height="150" src="https://blog.wireshark.org/wp-content/uploads/2009/10/shark-recursion.jpg" class="attachment-thumbnail size-thumbnail" alt="" /></a>
+      <a href='https://blog.wireshark.org/2009/10/fluffy-shark/shark-recursion/'><img loading="lazy" decoding="async" width="113" height="150" src="/blog/wp-content/uploads/2009/10/shark-recursion.jpg" class="attachment-thumbnail size-thumbnail" alt="" /></a>
     </dt>
   </dl>
   
   <dl class='gallery-item'>
     <dt class='gallery-icon landscape'>
-      <a href='https://blog.wireshark.org/2009/10/fluffy-shark/shark-recursion-2/'><img loading="lazy" decoding="async" width="150" height="113" src="https://blog.wireshark.org/wp-content/uploads/2009/10/shark-recursion-2.jpg" class="attachment-thumbnail size-thumbnail" alt="" /></a>
+      <a href='https://blog.wireshark.org/2009/10/fluffy-shark/shark-recursion-2/'><img loading="lazy" decoding="async" width="150" height="113" src="/blog/wp-content/uploads/2009/10/shark-recursion-2.jpg" class="attachment-thumbnail size-thumbnail" alt="" /></a>
     </dt>
   </dl>
   

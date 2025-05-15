@@ -17,7 +17,7 @@ tags:
 <span style="color: #888888;">wi</span>**kipedia**
 
 <div id="attachment_291" style="width: 504px" class="wp-caption alignnone">
-  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-291" class="size-full wp-image-291" title="autosuggest-wir" src="https://blog.wireshark.org/wp-content/uploads/2009/11/autosuggest-wir.png" alt="Does Wired 96.5 have a morning zoo?" width="494" height="437" />
+  <img loading="lazy" decoding="async" aria-describedby="caption-attachment-291" class="size-full wp-image-291" title="autosuggest-wir" src="/blog/wp-content/uploads/2009/11/autosuggest-wir.png" alt="Does Wired 96.5 have a morning zoo?" width="494" height="437" />
   
   <p id="caption-attachment-291" class="wp-caption-text">
     Does Wired 96.5 have a morning zoo?

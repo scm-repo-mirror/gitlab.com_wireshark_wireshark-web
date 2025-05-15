@@ -15,7 +15,7 @@ Two days ago my daughter and I were flying home from vacation when [a hole tore 
 <!--more-->The crew and passengers did an amazing job. The pilot and co-pilot immediately got us to a safe flying altitude and pointed us toward an airfield. One of the flight attendants briefly lost consciousness and struck his nose but was immediately back up and helping passengers despite his injury. The passengers remained calm and we were all checking on each other to make sure everyone was OK and that we all had our masks on.
 
   
-[<img loading="lazy" decoding="async" class="alignnone size-full wp-image-486" title="hole" src="https://blog.wireshark.org/wp-content/uploads/2011/04/hole.jpg" alt="What a hole might look like" width="480" height="360" />][2]  
+[<img loading="lazy" decoding="async" class="alignnone size-full wp-image-486" title="hole" src="/blog/wp-content/uploads/2011/04/hole.jpg" alt="What a hole might look like" width="480" height="360" />][2]  
 Once we were on the ground U.S. Marine EMTs came aboard and provided medical assistance to anyone who needed it. While we waited for Southwest to pull a cold spare 737 from the shelf and send it our way a couple of the passengers kept my daughter entertained. I wondered if the exposed wiring was [ARINC 429][3].
 
 I would like to extend my thanks to everyone involved — the crew, passengers, and first responders for their swift action and calm demeanor throughout the entire experience. Everyone had a job to do and they did it well, supporting each other the whole time.
@@ -23,7 +23,7 @@ I would like to extend my thanks to everyone involved — the crew, passengers, 
 P.S. The reporters who called at 4:30 and 6:30 the next morning can _<verb/>_ my _<noun/>_.
 
  [1]: http://aviation-safety.net/database/record.php?id=20110401-0
- [2]: https://blog.wireshark.org/wp-content/uploads/2011/04/hole.jpg
+ [2]: /blog/wp-content/uploads/2011/04/hole.jpg
  [3]: http://en.wikipedia.org/wiki/ARINC_429
 
 ## Comments

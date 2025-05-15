@@ -50,47 +50,49 @@ const GET_HELP_CARD_DATA = [
       headline="Wireshark Source Code"
       subHeadline="Access the latest Wireshark source code to contribute or customize the software for your needs."
     />
-    <div class="max-w-4/5 mx-auto mt-8">
-      <List variant="numbered">
-        <ListItem title="Using your Browser">
-          <>
-            <Paragraph size="sm"
-              >You can browse through the source code repository as well as view
-              previous revisions and changes at</Paragraph
-            >
-            <Link
-              size="sm"
-              href="https://gitlab.com/wireshark/wireshark/tree/master"
-              >https://gitlab.com/wireshark/wireshark/tree/master</Link
-            >
-          </>
-        </ListItem>
-        <ListItem title="Using Git">
-          <>
-            <Paragraph size="sm"
-              >Wireshark's code repository and review system can be found at
-              <Link size="sm" href="https://gitlab.com/wireshark/wireshark"
-                >https://gitlab.com/wireshark/wireshark</Link
-              >.
+    <div class="flex justify-center">
+      <div class="max-w-full lg:max-w-4/5 mt-8 overflow-hidden">
+        <List variant="numbered">
+          <ListItem title="Using your Browser">
+            <>
+              <Paragraph size="sm"
+                >You can browse through the source code repository as well as
+                view previous revisions and changes at</Paragraph
+              >
+              <Link
+                size="sm"
+                href="https://gitlab.com/wireshark/wireshark/tree/master"
+                >https://gitlab.com/wireshark/wireshark/tree/master</Link
+              >
+            </>
+          </ListItem>
+          <ListItem title="Using Git">
+            <>
+              <Paragraph size="sm"
+                >Wireshark's code repository and review system can be found at
+                <Link size="sm" href="https://gitlab.com/wireshark/wireshark"
+                  >https://gitlab.com/wireshark/wireshark</Link
+                >.
+              </Paragraph>
+              <br />
+              <Paragraph size="sm">To clone the repository run:</Paragraph>
+              <CodeBlock
+                code="git clone https://gitlab.com/wireshark/wireshark.git"
+                lang="bash"
+              />
+            </>
+          </ListItem>
+          <ListItem title="Work From A Source Package">
+            <Paragraph>
+              If you cannot use Git you can download the source code for each
+              official release and for recent development commits. These are
+              meant for one-time use, such as for building binary packages. If
+              you use them for ongoing development it is much harder to keep up
+              to date with the repository.
             </Paragraph>
-            <br />
-            <Paragraph size="sm">To clone the repository run:</Paragraph>
-            <CodeBlock
-              code="git clone https://gitlab.com/wireshark/wireshark.git"
-              lang="bash"
-            />
-          </>
-        </ListItem>
-        <ListItem title="Work From A Source Package">
-          <Paragraph>
-            If you cannot use Git you can download the source code for each
-            official release and for recent development commits. These are meant
-            for one-time use, such as for building binary packages. If you use
-            them for ongoing development it is much harder to keep up to date
-            with the repository.
-          </Paragraph>
-        </ListItem>
-      </List>
+          </ListItem>
+        </List>
+      </div>
     </div>
   </section>
   <!-- <section class="grid gap-4">
@@ -102,15 +104,15 @@ const GET_HELP_CARD_DATA = [
     </SectionHeader>
   </section> -->
   <section>
-    <SectionHeader 
-      headline="Contribute your code to Wireshark"
-      subHeadline=" "
-    >
+    <SectionHeader headline="Contribute your code to Wireshark" subHeadline=" ">
       <Paragraph size="sm">
-        If you have changes you want included in Wireshark, please 
-        <Link size="sm" href={links.gitlab.mergeRequests.url}>create a merge request</Link>
+        If you have changes you want included in Wireshark, please
+        <Link size="sm" href={links.gitlab.mergeRequests.url}
+          >create a merge request</Link
+        >
         on <Link size="sm" href={links.gitlab.url}>{links.gitlab.name}.</Link>
-        The <Link size="sm" href={links.docs.WSDG.url}>Developer's Guide</Link> has complete documentation on preparing and uploading patches.
+        The <Link size="sm" href={links.docs.WSDG.url}>Developer's Guide</Link> has
+        complete documentation on preparing and uploading patches.
       </Paragraph>
     </SectionHeader>
   </section>
