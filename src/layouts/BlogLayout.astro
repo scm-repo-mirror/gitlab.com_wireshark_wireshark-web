@@ -2,7 +2,7 @@
 import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 import Hero from "@components/Hero.astro";
 import { Header, Icon, Link, Paragraph } from "wf-components";
-import links, { socialLinks } from "@utils/links";
+import { socialLinks } from "@utils/links";
 // import { blogData } from "@utils/getBlogData";
 
 const socialSharingLinks = [
@@ -88,7 +88,7 @@ blogData.sort(
       <div><slot /></div>
     </div>
     <div
-      class="sidebar h-fit px-6 py-0 rounded min-w-full lg:min-w-64 lg:max-w-64 lg:mt-0 mt-4"
+      class="sidebar h-fit lg:px-6 py-0 rounded min-w-full lg:min-w-64 lg:max-w-64 lg:mt-0 mt-4"
     >
       <Header as="h4">Recent Posts</Header>
       <div class="divide-y-2 divide-border-card">

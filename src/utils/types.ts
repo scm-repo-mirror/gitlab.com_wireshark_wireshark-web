@@ -15,3 +15,9 @@ export interface SponsorLink {
     imgPath: string;
     sponsorshipLevel?: string;
 }
+
+export enum MEMBERSHIP_LEVELS {
+  PLATINUM = "platinum",
+  GOLD = "gold",
+  SILVER = "silver"
+}

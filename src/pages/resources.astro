@@ -186,22 +186,24 @@ const WIKI_CARD_DATA = [
     </div>
     <div>
       <List variant="books" class="flex sm:flex-row flex-col">
-        <ListItem
-          imgSrc="https://m.media-amazon.com/images/I/71EwDVGlwiL._SL1500_.jpg"
-          publisher="No Starch Press"
-          author="Chris Sanders"
-          year="2017"
-          ISBN="978-1-59327-802-1"
-          title="Practical Packet Analysis, 3rd Edition"
-        />
-        <ListItem
+        <Link href="https://nostarch.com/packetanalysis3">
+          <ListItem
+            imgSrc="https://m.media-amazon.com/images/I/71EwDVGlwiL._SL1500_.jpg"
+            publisher="No Starch Press"
+            author="Chris Sanders"
+            year="2017"
+            ISBN="978-1-59327-802-1"
+            title="Practical Packet Analysis, 3rd Edition"
+          />
+        </Link>
+        <!-- <ListItem
           imgSrc="https://m.media-amazon.com/images/I/51yDyxyHwVL.jpg"
           publisher="Syngress Publishing"
           author="Angela Orebaugh"
           year="2006"
           title="Wireshark & Ethereal Network Protocol Analyzer Toolkit"
           ISBN="1-59749-073-3"
-        />
+        /> -->
       </List>
     </div>
   </section>
@@ -239,10 +241,12 @@ const WIKI_CARD_DATA = [
         (card) => !card.classList.contains("hidden"),
       ).length;
 
+      console.log(currentFilteredElements.length < 9);
+
       if (trulyVisibleFilteredCards < currentFilteredElements.length) {
-        showMoreButton.classList.remove("hidden");
+        showMoreButton.classList.remove("!hidden");
       } else {
-        showMoreButton.classList.add("hidden");
+        showMoreButton.classList.add("!hidden");
       }
     }
 
@@ -268,9 +272,9 @@ const WIKI_CARD_DATA = [
 
     // Initial setup
     if (showMoreButton) {
-      if (totalItems <= pageSize) {
+      if (totalItems <= pageSize || totalItems < 9) {
         // If all items fit on the first page
-        showMoreButton.classList.add("hidden");
+        showMoreButton.classList.add("!hidden");
       } else {
         showMoreButton.addEventListener("click", handleShowMoreClick);
       }

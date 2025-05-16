@@ -11,6 +11,10 @@ const links = {
         name: "Privacy Policy",
         url: "https://wiresharkfoundation.org/privacy-policy/"
     },
+    codeOfConduct: {
+        name: "Code of Conduct",
+        url: "/code-of-conduct"
+    },
     wiki: {
         name: "Wiki",
         url: "https://wiki.wireshark.org/"    
@@ -153,7 +157,7 @@ const links = {
     },
     blog: {
         name: "Blog",
-        url: "https://blog.wireshark.org/"
+        url: "/blog"
     },
     develop: {
         name: "Develop",
@@ -187,71 +191,71 @@ export const sponsorLinks = [
     {
         url: "https://sysdig.com",
         name: "Sysdig",
-        imgPath: "/assets/img/sponsors/sysdig-white.png"
+        imgPath: "/img/sponsors/sysdig-white.png"
     },
     {
         url: "https://scos.nl/",
         name: "SCOS",
-        imgPath: "/assets/img/sponsors/scos-white.png"
+        imgPath: "/img/sponsors/scos-white.png"
     },
     {
         url: "https://endace.com",
         name: "Endace",
-        imgPath: "/assets/img/sponsors/endace_big.png",
+        imgPath: "/img/sponsors/endace_big.png",
         sponsorshipLevel: "platinum"
     },
     {
         url: "https://opensource.google/",
         name: "Google",
-        imgPath: "/assets/img/sponsors/google.png",
+        imgPath: "/img/sponsors/google.png",
         sponsorshipLevel: "gold"
     },
     {
         url: "https://profitap.com",
         name: "Profitap",
-        imgPath: "/assets/img/sponsors/profitap-white.png",
+        imgPath: "/img/sponsors/profitap-white.png",
         sponsorshipLevel: "gold"
     },
     {
         url: "https://www.veeam.com/",
         name: "Veeam",
-        imgPath: "/assets/img/sponsors/veeam-white.png",
+        imgPath: "/img/sponsors/veeam-white.png",
         sponsorshipLevel: "silver"
     },
     {
         url: "https://www.fmad.io/",
         name: "fmadio",
-        imgPath: "/assets/img/sponsors/fmadio.png"
+        imgPath: "/img/sponsors/fmadio.png"
     },
     {
         url: "https://allegro-packets.com/en/",
         name: "Allegro Packets",
-        imgPath: "/assets/img/sponsors/allegro.png"
+        imgPath: "/img/sponsors/allegro.png"
     },
     {
         url: "https://ntop.org",
         name: "ntop",
-        imgPath: "/assets/img/sponsors/ntop.png"
+        imgPath: "/img/sponsors/ntop.png"
     },
     {
         url: "https://riverbed.com",
         name: "Riverbed",
-        imgPath: "/assets/img/sponsors/riverbed-white.png"
+        imgPath: "/img/sponsors/riverbed-white.png"
     },
     {
         url: "https://www.hostingsolutions.it/en/",
         name: "Hosting Solutions",
-        imgPath: "/assets/img/sponsors/hosting-solutions.png"
+        imgPath: "/img/sponsors/hosting-solutions.png"
     },
     {
         url: "https://digitalocean.com",
         name: "DigitalOcean",
-        imgPath: "/assets/img/sponsors/digital-ocean.png"
+        imgPath: "/img/sponsors/digital-ocean.png"
     },
     {
         url: "https://npcap.com/",
         name: "Npcap",
-        imgPath: "/assets/img/sponsors/npcap.png",
+        imgPath: "/img/sponsors/npcap.png",
         sponsorshipLevel: "silver"
     }
 ]
@@ -286,8 +290,8 @@ export const siteLinks = [
         url: links.download.url,
         subLinks: [
             {
-                name: "Download Wireshark",
-                url: "/download"
+                name: links.download.name,
+                url: links.download.url
             },
             {
                 name: "Source Code",
@@ -316,9 +320,13 @@ export const siteLinks = [
                 url: links.faq.url
             },
             {
-                name: "SharkFest YouTube",
-                url: "https://www.youtube.com/c/SharkFestWiresharkDeveloperandUserConference"
+                name: links.sharkFestYouTube.name,
+                url: links.sharkFestYouTube.url
             },
+            {
+                name: links.about.name,
+                url: links.about.url
+            }
         ]
     },
     {
@@ -386,8 +394,8 @@ export const siteLinks = [
                 url: "https://sharkbytes.transistor.fm/"
             },
             {
-                name: "Blog",
-                url: "https://blog.wireshark.org/"
+                name: links.blog.name,
+                url: links.blog.url
             },
             {
                 name: links.ask.name,
@@ -417,4 +425,8 @@ export const siteLinks = [
             },
         ]
     },
+    {
+        name: links.members.name,
+        url: links.members.url,
+    }
 ]

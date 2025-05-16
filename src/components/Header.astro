@@ -16,14 +16,16 @@ import { siteLinks } from "../utils/links";
     role="navigation"
     class="flex justify-between text-text py-4 px-4 sm:px-8 bg-transparent gap-12 transition-all duration-500 ease-in-out border-t border-t-action/75"
   >
-    <div class="flex items-center gap-8 lg:gap-8">
+    <div class="flex items-center gap-6 xl:gap-8">
       <Link color="inverted" href="/"
         ><WiresharkLogo
           class="header-svg w-32 h-9 -mt-2"
           fill="currentColor"
         /></Link
       >
-      <div class="hidden lg:flex">
+      <div
+        class="hidden lg:flex tracking-normal lg:tracking-tight xl:tracking-normal"
+      >
         <HeaderDropdown headerTitles={siteLinks} />
       </div>
     </div>
