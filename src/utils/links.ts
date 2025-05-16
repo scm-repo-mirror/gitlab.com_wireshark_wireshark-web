@@ -97,7 +97,7 @@ const links = {
     },
     faq: {
         name: "FAQ",
-        url: "/learn#faq"
+        url: "/faq"
     },
     sharkFest: {
         name: "SharkFest",
