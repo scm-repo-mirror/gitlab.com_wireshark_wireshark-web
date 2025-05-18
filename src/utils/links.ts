@@ -275,7 +275,7 @@ export const socialLinks = [
     },
     {
         iconName: "linkedin",
-        url: "https://www.linkedin.com/company/wireshark/"
+        url: "https://www.linkedin.com/company/wireshark-foundation/"
     },
     {
         iconName: "youtube",
