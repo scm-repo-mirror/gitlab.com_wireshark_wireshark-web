@@ -9,8 +9,10 @@ import releaseNotesData from "../assets/json/ReleaseNotes.json";
 import { Card, Link, List, ListItem, Paragraph } from "wf-components";
 import links from "../utils/links";
 
-const newestVersion = releaseNotesData[0].versions[0]
+const newestVersion = releaseNotesData[0].versions[0];
 const newestVersionLink = `/docs/relnotes/wireshark-${newestVersion}`;
+
+console.log(newestVersionLink[1]);
 
 const res = await fetch(Astro.url.origin + newestVersionLink);
 const resHtml = await res.text();
@@ -46,52 +48,50 @@ const GETTING_STARTED_CARD_DATA = [
     headline: links.ask.name,
     linkText: "Ask your questions here",
     linkUrl: links.ask.url,
-  }
-]
+  },
+];
 ---
 
 <Layout>
   <Hero
     headline="Download Wireshark: Your Network Analysis Tool"
-    subHeadline="Choose your platform and start analyzing network traffic today." 
+    subHeadline="Choose your platform and start analyzing network traffic today."
   />
   <DownloadAccordion />
   <section class="grid gap-8">
-    <SectionHeader 
-      headline="Latest Release Notes"
-    />
+    <SectionHeader headline="Latest Release Notes" />
     <ContainerWithBorder>
       <TwoColumnFeature
         headline={`Wireshark ${newestVersion}`}
-        subHeadline={`<a href="${newestVersionLink ? newestVersionLink[1] : ""}">Full release notes</a>`}
-        headlineLink={newestVersionLink ? newestVersionLink[1] : ""}
+        subHeadline={`<a href="${newestVersionLink ? newestVersionLink : ""}">Full release notes</a>`}
+        headlineLink={newestVersionLink ? newestVersionLink : ""}
       >
         <List class="-mt-4">
           <ListItem title="What's Changed">
             <>
-              {relNotesMatches.map((item) => (
-                <Paragraph text={`• ${item}`}></Paragraph>
-              ))}
+              {relNotesMatches.map((item) => <Paragraph text={`• ${item}`} />)}
               <Paragraph class="mt-4" text="... and much more!" />
             </>
           </ListItem>
         </List>
       </TwoColumnFeature>
     </ContainerWithBorder>
-    <Link iconName="arrow-up-right" href={links.docs.relNotes.url} size="xs">Read all release notes</Link>
+    <Link iconName="arrow-up-right" href={links.docs.relNotes.url} size="xs"
+      >Read all release notes</Link
+    >
   </section>
   <section class="grid gap-8">
-    <SectionHeader 
-      headline="Need Help Getting Started?"
-    />
+    <SectionHeader headline="Need Help Getting Started?" />
     <div class="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1">
-      {GETTING_STARTED_CARD_DATA.map((card) => (
-        <Card
-          headline={card.headline}
-          linkText={card.linkText}
-          linkUrl={card.linkUrl}
-        />
-      ))}
+      {
+        GETTING_STARTED_CARD_DATA.map((card) => (
+          <Card
+            headline={card.headline}
+            linkText={card.linkText}
+            linkUrl={card.linkUrl}
+          />
+        ))
+      }
     </div>
   </section>
 </Layout>

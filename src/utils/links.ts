@@ -365,7 +365,7 @@ export const siteLinks = [
             },
             {
                 name: "IPv4/IPv6 Test",
-                url: "/tools/v46-status"
+                url: "/tools/v46status"
             },
             {
                 name: "Modeline Generator",
