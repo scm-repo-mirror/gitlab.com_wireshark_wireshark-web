@@ -125,5 +125,15 @@ const { title } = Astro.props;
         tag.innerHTML = tag.innerHTML.replace(regex, "</a>");
       }
     });
+  } else {
+    const aTags = Array.from(document.querySelectorAll("a"));
+
+    const aParentTags = aTags.map((tag) => tag.parentElement);
+
+    aParentTags.forEach((tag) => {
+      if (tag) {
+        tag.innerHTML = tag.innerHTML.replace(regex, "</a>");
+      }
+    });
   }
 </script>
