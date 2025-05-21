@@ -19,7 +19,7 @@ import { siteLinks } from "../utils/links";
     <div class="flex items-center gap-6 xl:gap-8">
       <Link color="inverted" href="/"
         ><WiresharkLogo
-          class="header-svg w-32 h-9 -mt-2"
+          class="header-svg w-32 h-9 -mt-2 header-dropdown-link"
           fill="currentColor"
         /></Link
       >
@@ -43,7 +43,7 @@ import { siteLinks } from "../utils/links";
         aria-label="Toggle menu"
         aria-expanded="false"
         aria-controls="mobile-menu-content"
-        class="lg:hidden block"
+        class="lg:hidden block header-dropdown-link"
       >
         <Icon
           class="cursor-pointer"
@@ -63,7 +63,7 @@ import { siteLinks } from "../utils/links";
           name="x"
           size="lg"
         />
-        <div class="py-16 items-center">
+        <div class="py-16 items-center bg-background">
           <HeaderDropdownMobile headerTitles={siteLinks} />
           <div class="mt-4 pt-4 flex justify-center">
             <Button
@@ -82,72 +82,85 @@ import { siteLinks } from "../utils/links";
 
 <script>
   // Responsive mobile menu toggle
-  const menuButton = document.getElementById("mobile-menu-button");
-  const mobileMenu = document.getElementById("mobile-menu-content");
-  const mobileMenuCloseButton = document.getElementById("mobile-menu-close");
+  document.addEventListener("DOMContentLoaded", () => {
+    const menuButton = document.getElementById("mobile-menu-button");
+    const mobileMenu = document.getElementById("mobile-menu-content");
+    const mobileMenuCloseButton = document.getElementById("mobile-menu-close");
 
-  menuButton?.addEventListener("click", () => {
-    const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", (!isExpanded).toString());
-    mobileMenu?.classList.toggle("hidden");
-    mobileMenu?.setAttribute("aria-hidden", isExpanded.toString());
-  });
+    menuButton?.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", (!isExpanded).toString());
+      mobileMenu?.classList.toggle("hidden");
+      mobileMenu?.setAttribute("aria-hidden", isExpanded.toString());
+    });
 
-  mobileMenuCloseButton?.addEventListener("click", () => {
-    menuButton?.click(); // Simulate click to close
-  });
-
-  // Optional: Close on Escape key
-  document.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
-      menuButton?.getAttribute("aria-expanded") === "true"
-    ) {
+    mobileMenuCloseButton?.addEventListener("click", () => {
       menuButton?.click(); // Simulate click to close
-    }
+    });
+
+    // Optional: Close on Escape key
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        menuButton?.getAttribute("aria-expanded") === "true"
+      ) {
+        menuButton?.click(); // Simulate click to close
+      }
+    });
   });
 </script>
 <script>
   // Sticky header background color change on scroll
   const nav = document.querySelector("nav");
-  const navButton = nav?.querySelector("#donate-button");
-  const navSvgs = Array.from(
-    nav?.querySelectorAll(".header-svg") as NodeListOf<Element>,
-  );
 
+  // donateButton.style.color = "white";
   document.addEventListener("scroll", function () {
     // Get the scroll position
     let scrollPos = window.pageYOffset;
 
     if (scrollPos > 50 && nav) {
       nav.style.backgroundColor = "var(--color-background-inverted)";
-      navButton.style.color = "var(--color-text-inverted)";
-      navButton.style.borderColor = "var(--color-text-inverted)";
 
       if (nav.firstElementChild) {
+        const donateButton = document.getElementById("donate-button");
+        const mobileMenu =
+          document.getElementById("mobile-menu-button")?.childNodes[1];
         const headerItems = Array.from(
-          nav.firstElementChild.querySelectorAll("a"),
+          nav.firstElementChild.querySelectorAll(".header-dropdown-link"),
         );
+
+        if (donateButton && mobileMenu) {
+          donateButton.style.borderColor = "var(--color-text-inverted)";
+          donateButton.style.color = "var(--color-text-inverted)";
+          (mobileMenu as HTMLElement).style.color =
+            "var(--color-text-inverted)";
+        }
 
         headerItems.forEach(
-          (item) => (item.style.color = "var(--color-text-inverted)"),
-        );
-
-        navSvgs.forEach(
-          (svg) => (svg.style.color = "var(--color-text-inverted)"),
+          (item) =>
+            ((item as HTMLElement).style.color = "var(--color-text-inverted)"),
         );
       }
     } else if (nav) {
       nav.style.backgroundColor = "transparent";
-      navButton.style.color = "inherit";
-      navButton.style.borderColor = "inherit";
+      const donateButton = document.getElementById("donate-button");
+      const mobileMenu =
+        document.getElementById("mobile-menu-button")?.childNodes[1];
+
+      if (donateButton && mobileMenu) {
+        donateButton.style.borderColor = "var(--color-action)";
+        donateButton.style.color = "var(--color-action)";
+        (mobileMenu as HTMLElement).style.color = "var(--color-text)";
+      }
 
       if (nav) {
-        const headerItems = Array.from(nav.querySelectorAll("a"));
+        const headerItems = Array.from(
+          nav.querySelectorAll(".header-dropdown-link"),
+        );
 
-        headerItems.forEach((item) => (item.style.color = "var(--color-text)"));
-
-        navSvgs.forEach((svg) => (svg.style.color = "currentColor"));
+        headerItems.forEach(
+          (item) => ((item as HTMLElement).style.color = "var(--color-text)"),
+        );
       }
     }
   });

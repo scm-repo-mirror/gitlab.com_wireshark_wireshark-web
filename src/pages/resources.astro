@@ -148,14 +148,16 @@ const WIKI_CARD_DATA = [
     <div id="sample-captures" class="text-center">
       <Paragraph>Sample Captures</Paragraph>
     </div>
-    <div class="mx-auto sm:w-3/5 w-full"><Search placeholder="Search" /></div>
+    <div class="mx-auto sm:w-3/5 w-full">
+      <Search placeholder="Search" />
+    </div>
     <div
       class="grid xl:grid-cols-5 lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 mt-4"
       id="capturesGrid"
     >
       {
         sampleCaptures.map((capture, idx) => (
-          <div class={`sample-card ${idx >= PAGE_SIZE ? "hidden" : ""}`}>
+          <div class={`sampleCard ${idx >= PAGE_SIZE ? "hidden" : ""}`}>
             <Card
               variant="download"
               headline={capture.text}
@@ -174,7 +176,8 @@ const WIKI_CARD_DATA = [
           <Card
             variant="link"
             headline="Show more"
-            class="showMoreCard h-full"
+            class="h-full"
+            id="showMoreCard"
           />
         )
       }
@@ -196,14 +199,6 @@ const WIKI_CARD_DATA = [
             title="Practical Packet Analysis, 3rd Edition"
           />
         </Link>
-        <!-- <ListItem
-          imgSrc="https://m.media-amazon.com/images/I/51yDyxyHwVL.jpg"
-          publisher="Syngress Publishing"
-          author="Angela Orebaugh"
-          year="2006"
-          title="Wireshark & Ethereal Network Protocol Analyzer Toolkit"
-          ISBN="1-59749-073-3"
-        /> -->
       </List>
     </div>
   </section>
@@ -214,9 +209,9 @@ const WIKI_CARD_DATA = [
   document.addEventListener("DOMContentLoaded", () => {
     const grid = document.getElementById("capturesGrid");
     const searchInput = document.getElementById("Search");
-    const showMoreButton = document.getElementsByClassName("showMoreCard")[0];
+    const showMoreButton = document.getElementById("showMoreCard");
 
-    let allCardElements = Array.from(grid.querySelectorAll(".sample-card"));
+    let allCardElements = Array.from(grid.querySelectorAll(".sampleCard"));
     let currentlyVisibleCount = pageSize; // How many cards are INTENDED to be visible from the filtered set
     let currentFilteredElements = [...allCardElements];
 
@@ -240,8 +235,6 @@ const WIKI_CARD_DATA = [
       const trulyVisibleFilteredCards = currentFilteredElements.filter(
         (card) => !card.classList.contains("hidden"),
       ).length;
-
-      console.log(currentFilteredElements.length < 9);
 
       if (trulyVisibleFilteredCards < currentFilteredElements.length) {
         showMoreButton.classList.remove("!hidden");

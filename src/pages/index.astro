@@ -9,11 +9,12 @@ import ProfitapLogo from "@assets/img/sponsors/profitap.svg";
 import NpcapLogo from "@assets/img/sponsors/npcap.svg";
 import ContainerWithBorder from "@components/ContainerWithBorder.astro";
 import BannerAds from "@components/BannerAds.astro";
-import { Button, Header, Icon, Link, Paragraph } from "wf-components";
+import { Button, Card, Header, Icon, Link, Paragraph } from "wf-components";
 import links from "@utils/links";
 import DownloadAccordion from "@components/DownloadAccordion.astro";
 import FAQ from "@components/FAQ.astro";
 import SectionHeader from "@components/SectionHeader.astro";
+import { blogData } from "@utils/getBlogData";
 
 const NETWORK_DIAGNOSTICS_TEXT = [
 	{
@@ -98,6 +99,28 @@ const TRUSTED_WORLDWIDE_TEXT = [
 			</div>
 		</section>
 	</ContainerWithBorder>
+	<section class="grid gap-y-4">
+		<SectionHeader
+			headline="Recent News"
+			subHeadline="Stay up to date with the latest info from the Wireshark team."
+		/>
+		<div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1">
+			{
+				blogData
+					.slice(0, 3)
+					.map((blog) => (
+						<Card
+							headline={blog.title}
+							variant="blog"
+							date={blog.date}
+							category={blog.categories}
+							linkText="Read more"
+							linkUrl={blog.slug}
+						/>
+					))
+			}
+		</div>
+	</section>
 	<ContainerWithBorder noPadding>
 		<section
 			class="text-text-brighter grid grow-flow-row lg:grid-flow-col lg:grid-cols-2 text-center"

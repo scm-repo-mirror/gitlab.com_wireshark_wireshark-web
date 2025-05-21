@@ -6,6 +6,7 @@ import {
   Link,
   Paragraph,
 } from "wf-components";
+import SectionHeader from "./SectionHeader.astro";
 import links from "../utils/links";
 ---
 
@@ -18,9 +19,7 @@ import links from "../utils/links";
 </style>
 
 <section class="flex flex-col gap-8">
-  <Paragraph size="sm" color="text-text-headline"
-    >Frequently Asked Questions</Paragraph
-  >
+  <SectionHeader headline="Frequently Asked Questions" />
   <Accordion>
     <AccordionItem title="What platforms does Wireshark support?">
       <Paragraph>

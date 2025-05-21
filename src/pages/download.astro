@@ -9,25 +9,6 @@ import releaseNotesData from "../assets/json/ReleaseNotes.json";
 import { Card, Link, List, ListItem, Paragraph } from "wf-components";
 import links from "../utils/links";
 
-const newestVersion = releaseNotesData[0].versions[0];
-const newestVersionLink = `/docs/relnotes/wireshark-${newestVersion}`;
-
-console.log(newestVersionLink[1]);
-
-const res = await fetch(Astro.url.origin + newestVersionLink);
-const resHtml = await res.text();
-
-const whatsNewRegex = /<li>\s*<p>(.*?)<\/p>\s*<\/li>/g; // Gets <li> elements with <p> inside
-const relNotesMatches = [];
-let match;
-let idx = 0;
-
-while ((match = whatsNewRegex.exec(resHtml)) !== null) {
-  relNotesMatches.push(match[1]);
-  if (relNotesMatches.length === 5) break;
-  idx++;
-}
-
 const GETTING_STARTED_CARD_DATA = [
   {
     headline: "User's Guide",
@@ -52,6 +33,47 @@ const GETTING_STARTED_CARD_DATA = [
 ];
 ---
 
+<script define:vars={{ releaseNotesData }}>
+  window.addEventListener("DOMContentLoaded", () => {
+    const newestVersion = releaseNotesData[0].versions[0];
+    const newestVersionLink = `/docs/relnotes/wireshark-${newestVersion}`;
+    const twoColumnHeadline = document.querySelector("#patch-notes-headline");
+    const twoColumnSubHeadline = document.querySelector(
+      "#patch-notes-subheadline",
+    );
+    const twoColumnLink = document.querySelector("#patch-notes-link");
+
+    if (twoColumnHeadline && twoColumnSubHeadline && twoColumnLink) {
+      twoColumnHeadline.innerHTML = `Wireshark ${newestVersion}`;
+      twoColumnSubHeadline.innerHTML = `<a href="${newestVersionLink ? newestVersionLink : ""}">Full release notes</a>`;
+      twoColumnLink.setAttribute("href", newestVersionLink);
+    }
+
+    let relNotesMatches = [];
+
+    (async () => {
+      const res = await fetch(window.location.origin + newestVersionLink);
+      const resHtml = await res.text();
+
+      const whatsNewRegex = /<li>\s*<p>(.*?)<\/p>\s*<\/li>/g;
+      let match;
+      while ((match = whatsNewRegex.exec(resHtml)) !== null) {
+        relNotesMatches.push(match[1]);
+        if (relNotesMatches.length === 5) break;
+      }
+
+      const whatsChanged = document.getElementById("whats-changed");
+      if (whatsChanged) {
+        whatsChanged.innerHTML += relNotesMatches
+          .map((item) => `<p>• ${item}</p>`)
+          .join("");
+
+        whatsChanged.innerHTML += `<p class="mt-4">... and much more!</p>`;
+      }
+    })();
+  });
+</script>
+
 <Layout>
   <Hero
     headline="Download Wireshark: Your Network Analysis Tool"
@@ -61,18 +83,9 @@ const GETTING_STARTED_CARD_DATA = [
   <section class="grid gap-8">
     <SectionHeader headline="Latest Release Notes" />
     <ContainerWithBorder>
-      <TwoColumnFeature
-        headline={`Wireshark ${newestVersion}`}
-        subHeadline={`<a href="${newestVersionLink ? newestVersionLink : ""}">Full release notes</a>`}
-        headlineLink={newestVersionLink ? newestVersionLink : ""}
-      >
+      <TwoColumnFeature headline="patch-notes" subHeadline="." headlineLink=" ">
         <List class="-mt-4">
-          <ListItem title="What's Changed">
-            <>
-              {relNotesMatches.map((item) => <Paragraph text={`• ${item}`} />)}
-              <Paragraph class="mt-4" text="... and much more!" />
-            </>
-          </ListItem>
+          <ListItem id="whats-changed" title="What's Changed" />
         </List>
       </TwoColumnFeature>
     </ContainerWithBorder>
