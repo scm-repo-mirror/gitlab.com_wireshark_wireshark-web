@@ -1,6 +1,14 @@
 ---
-import { blogData, blogCategories } from "@utils/getBlogData";
 import { Button, Card, Select } from "wf-components";
+import { getCollection } from "astro:content";
+
+const allBlogData = (await getCollection("blog")).sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+);
+
+const blogCategories = [
+  ...new Set(allBlogData.flatMap((blog) => blog.data.categories)),
+];
 ---
 
 <div
@@ -8,7 +16,8 @@ import { Button, Card, Select } from "wf-components";
 >
   <Select
     label="Category"
-    options={Array.from(blogCategories) as string[]}
+    options={["All", ...blogCategories] as string[]}
+    value="All"
     id="Category"
   />
   <Select
@@ -36,19 +45,19 @@ import { Button, Card, Select } from "wf-components";
   {/* Hidden template container holding all posts initially */}
   <div id="all-posts-template" class="hidden">
     {
-      blogData.map((blog) => {
+      allBlogData.map((blog) => {
         return (
           // Add hidden class initially to the wrapper
           <div class="card-wrapper hidden">
             <Card
-              headline={blog.title}
+              headline={blog.data.title}
               variant="blog"
-              category={blog.categories}
-              date={blog.date}
-              linkUrl={blog.slug}
+              category={blog.data.categories.join(", ")}
+              date={blog.data.date}
+              linkUrl={`/blog/${blog.id}`}
               linkText="Read more"
-              data-date={new Date(blog.date).toISOString()}
-              data-categories={blog.categories}
+              data-date={new Date(blog.data.date).toISOString()}
+              data-categories={blog.data.categories}
             />
           </div>
         );
@@ -73,7 +82,7 @@ import { Button, Card, Select } from "wf-components";
 </script>
 
 <!-- Script for the load more button & filtering the data -->
-<script define:vars={{ blogData }}>
+<script define:vars={{ allBlogData }}>
   const categoryFilter = document.getElementById("Category");
   const sortFilter = document.getElementById("Relevance");
   const featuredContainer = document.getElementById("featured-posts-container");
