@@ -24,10 +24,12 @@ import SharkFinOutline from "../assets/img/shark-fin-outline.svg";
         ><b>Subscribe to our mailing list.</b> Get tips, technical guides, and best
         practices. Right in your inbox.</Paragraph
       >
-      <Button size="sm" variant="secondary">Subscribe</Button>
+      <Button href={links.mailingList.url} size="sm" variant="secondary"
+        >Subscribe</Button
+      >
     </div>
     {
-      siteLinks.map((item, idx) => (
+      siteLinks.slice(0, 6).map((item, idx) => (
         <div class="flex gap-4 sm:py-0 py-2 tracking-tight">
           <ul class="flex flex-col w-full sm:text-left text-center">
             <li>
@@ -82,6 +84,7 @@ import SharkFinOutline from "../assets/img/shark-fin-outline.svg";
               href={link.url}
               class="text-text-inverted"
               iconName={link.iconName}
+              aria-label={`${link.iconName}`}
             />
           ))
         }

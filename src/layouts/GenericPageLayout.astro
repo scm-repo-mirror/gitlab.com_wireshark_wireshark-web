@@ -11,6 +11,10 @@ const { title } = Astro.props;
 <style is:global>
   @reference "../styles/global.css";
 
+  .container {
+    color: var(--color-text);
+  }
+
   .container ul,
   .container ol {
     @apply ml-10 list-disc;

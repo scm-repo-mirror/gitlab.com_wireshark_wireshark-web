@@ -38,7 +38,7 @@ const {
   before:content-[''] before:absolute before:h-[650px]
   before:inset-0 before:block before:bg-gradient-to-b
   before:dark:from-action/80 before:to-background before:opacity-30 before:z-[-5]
-  before:from-text/15 before:dark:opacity-75
+  before:from-text/15 before:dark:opacity-35
   flex -mt-[66px] ${variant === "default" && "sm:pt-24 lg:pt-48"} pt-24 items-center w-full max-w-screen overflow-x-hidden px-0
   flex-row md:flex-col-reverse lg:flex-row gap-16`}
 >
@@ -54,7 +54,7 @@ const {
       }
     </Header>
     <Header
-      class="drop-shadow-[1.2px_1.2px_100.2px_rgba(183,203,248,1)]"
+      class="drop-shadow-[1.2px_1.2px_100.2px_rgba(183,203,248,1)] dark:drop-shadow-none"
       as={variant === "blog" ? "h2" : "h1"}
       size="hero">{headline}</Header
     >

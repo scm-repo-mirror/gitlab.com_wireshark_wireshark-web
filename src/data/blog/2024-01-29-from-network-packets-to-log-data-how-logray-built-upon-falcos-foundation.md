@@ -24,7 +24,7 @@ A notable innovation within Logray is &#8216;<a href="https://www.wireshark.org/
 
 For instance, the below command is run under the hood to capture AWS CloudTrail events from an S3 bucket. The end user does not have to type it themselves.
 
-<p class="has-background" style="background-color:var(--color-action); padding: 1rem">
+<p class="has-background">
   <code>falcodump --extcap-interface=cloudtrail --fifo=/tmp/cloudtrail.pcap --plugin-source=s3://aws-cloudtrail-logs…/CloudTrail/us-east-2/… --capture</code>
 </p>
 

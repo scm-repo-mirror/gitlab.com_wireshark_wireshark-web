@@ -66,7 +66,7 @@ def exit_err(msg=None):
 
 def main():
     top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
-    astro_news_path = os.path.join(top_dir, 'src', 'components', 'News')
+    astro_news_path = os.path.join(top_dir, 'src', 'assets', 'json')
     astro_article_path = os.path.join(top_dir, 'src', 'pages', 'news')
 
     yarticles = glob.glob(os.path.join(astro_article_path, '_src', '20*.yml'))

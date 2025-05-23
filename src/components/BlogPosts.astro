@@ -25,7 +25,6 @@ const blogCategories = [
     options={["Newest first", "Oldest first"]}
     id="Relevance"
   />
-  <!-- <div class="w-full self-center -mt-4 grid relative col-span-2" id="search"> -->
 </div>
 
 <div>
@@ -55,7 +54,7 @@ const blogCategories = [
               category={blog.data.categories.join(", ")}
               date={blog.data.date}
               linkUrl={`/blog/${blog.id}`}
-              linkText="Read more"
+              linkText="Read blog"
               data-date={new Date(blog.data.date).toISOString()}
               data-categories={blog.data.categories}
             />

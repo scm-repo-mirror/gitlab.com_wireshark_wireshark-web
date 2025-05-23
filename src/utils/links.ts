@@ -143,6 +143,10 @@ const links = {
         name: "Members",
         url: "/members"
     },
+    mailingList: {
+        name: "Mailing List",
+        url: "https://lists.wireshark.org/"
+    },
     donate: {
         name: "Donate",
         url: "https://wiresharkfoundation.org/donate/"
@@ -382,8 +386,8 @@ export const siteLinks = [
         url: "/community",
         subLinks: [
             {
-                name: "Mailing Lists",
-                url: "https://lists.wireshark.org/"
+                name: links.mailingList.name,
+                url: links.mailingList.url
             },
             {
                 name: links.sharkFest.name,

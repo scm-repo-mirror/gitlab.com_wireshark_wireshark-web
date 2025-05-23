@@ -1,0 +1,101 @@
+---
+sticky: 0
+headline: "Wireshark 1.12.0 and 1.10.9 Released"
+body: |
+    <p>
+    Wireshark 1.12.0 has been released. Installers for Windows, OS X, and source code
+    are now available.
+    </p>
+    <div class="section" title="New and Updated Features"><div class="titlepage"><div><div><h3 class="title"><a id="_new_and_updated_features"></a>New and Updated Features</h3></div></div></div><p>The following features are new or have been significantly updated since version
+    1.10:</p><div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem">
+    The Windows installer now uninstalls the previous version of Wireshark
+      silently.  You can still run the uninstaller manually beforehand if you wish
+      to run it interactively.
+    </li><li class="listitem">
+    Expert information is now filterable when the new API is in use.
+    </li><li class="listitem">
+    The "Number" column shows related packets and protocol conversation spans
+      (Qt only).
+    </li><li class="listitem">
+    When manipulating packets with editcap using the -C &lt;choplen&gt; and/or
+      -s &lt;snaplen&gt; options, it is now possible to also adjust the original frame
+      length using the -L option.
+    </li><li class="listitem">
+    You can now pass the -C &lt;choplen&gt; option to editcap multiple times, which
+      allows you to chop bytes from the beginning of a packet as well as at the end
+      of a packet in a single step.
+    </li><li class="listitem">
+    You can now specify an optional offset to the -C option for editcap, which
+      allows you to start chopping from that offset instead of from the absolute
+      packet beginning or end.
+    </li><li class="listitem">
+    "malformed" display filter has been renamed to "_ws.malformed".  A handful of
+      other filters have been given the "_ws." prefix to note they are Wireshark
+      application specific filters and not dissector filters.
+    </li><li class="listitem">
+    The Kerberos dissector has been replaced with an auto generated one from ASN1
+      protocol description, changing a lot of filter names.
+    </li></ul></div><p>Additionally the Windows installers have an extra component: a preview of the
+    upcoming user interface for Wireshark 2.0.</p><p>The following features are new (or have been significantly updated)
+    since version 1.11.3:</p><div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem">
+    Transport name resolution is now disabled by default.
+    </li><li class="listitem">
+    Support has been added for all versions of the DCBx protocol.
+    </li><li class="listitem">
+    Cleanup of LLDP code, all dissected fields are now navigable.
+    </li></ul></div><p>The following features are new (or have been significantly updated)
+    since version 1.11.2:</p><div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem"><p class="simpara">
+    Qt port:
+    </p><div class="itemizedlist"><ul class="itemizedlist" type="circle"><li class="listitem">
+    The About dialog has been added
+    </li><li class="listitem">
+    The Capture Interfaces dialog has been added.
+    </li><li class="listitem">
+    The Decode As dialog has been added. It managed to swallow up the
+    User Specified Decodes dialog as well.
+    </li><li class="listitem">
+    The Export PDU dialog has been added.
+    </li><li class="listitem">
+    Several SCTP dialogs have been added.
+    </li><li class="listitem">
+    The statistics tree (the backend for many Statistics and Telephony menu
+    items) dialog has been added.
+    </li><li class="listitem">
+    The I/O Graph dialog has been added.
+    </li><li class="listitem">
+    French translation has updated.
+    </li></ul></div></li></ul></div><p>The following features are new (or have been significantly updated)
+    since version 1.11.1:</p><div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem">
+    Mac OS X packaging has been improved.
+    </li></ul></div><p>The following features are new (or have been significantly updated)
+    since version 1.11.0:</p><div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem">
+    Dissector output may be encoded as UTF-8. This includes TShark output.
+    </li><li class="listitem"><p class="simpara">
+    Qt port:
+    </p><div class="itemizedlist"><ul class="itemizedlist" type="circle"><li class="listitem">
+    The Follow Stream dialog now supports packet and TCP stream selection.
+    </li><li class="listitem">
+    A Flow Graph (sequence diagram) dialog has been added.
+    </li><li class="listitem">
+    The main window now respects geometry preferences.
+    </li></ul></div></li></ul></div></div>
+    <p>
+    Official releases are available right now from the
+    <a href="/download.html">download page</a>.
+    </p>
+    
+    <h4>In 1.10.9</h4>
+    
+    <p>
+    Multiple vulnerabilities have been fixed. See the release notes for details.
+    </p>
+    
+    <p>
+    Many other bugs have been fixed.
+    </p>
+    
+    <p>
+    For a complete list of changes, please refer to the
+    <a href="../docs/relnotes/wireshark-1.10.9.html">1.10.9 release notes</a>.
+    </p>
+
