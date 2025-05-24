@@ -23,6 +23,8 @@ const allBlogData = (await getCollection("blog")).sort(
 const { blog } = Astro.props;
 const { Content } = await render(blog);
 
+const description = blog.body?.slice(0, 160) + "...";
+
 const socialSharingLinks = [
   `https://bsky.app/intent/compose?text=${Astro.url.href}`,
   // Blank because the script below for Mastodon handles this
@@ -60,7 +62,7 @@ const { title, author, categories, date, featured_image } = blog.data;
   }
 </style>
 
-<GenericPageLayout title={title}>
+<GenericPageLayout title={title} description={description}>
   <Hero
     variant="blog"
     headline={title}

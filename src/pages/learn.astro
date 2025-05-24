@@ -14,6 +14,9 @@ import links from "@utils/links";
 import SectionHeader from "@components/SectionHeader.astro";
 import FAQ from "@components/FAQ.astro";
 
+const description =
+  "Learn Wireshark and network & packet analysis here at Wireshark University.";
+
 const US_CARD_DATA = [
   {
     headline: "Wireshark Certification: Wireshark Certified Analyst",
@@ -46,7 +49,7 @@ const EU_CARD_DATA = [
 ];
 ---
 
-<Layout title="Learn">
+<Layout title="Learn" description={description}>
   <Hero
     headline="Learn Wireshark: Master Network Analysis"
     subHeadline="Access resources, guides, and tutorials to become a Wireshark expert."

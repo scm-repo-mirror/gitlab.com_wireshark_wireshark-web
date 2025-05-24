@@ -16,6 +16,9 @@ import ContainerWithBorder from "@components/ContainerWithBorder.astro";
 import links from "@utils/links";
 import SectionHeader from "@components/SectionHeader.astro";
 
+const description =
+  "The official certification from the Wireshark Foundation is now available! Learn about becoming a Wireshark Certified Analyst.";
+
 const EXAM_DETAILS_DATA = [
   {
     text: "55-65 Multiple Choice Questions",
@@ -53,7 +56,7 @@ const TRAINING_CARD_DATA = [
 ];
 ---
 
-<Layout title="WCA (Wireshark Certified Analyst)">
+<Layout title="WCA (Wireshark Certified Analyst)" description={description}>
   <Hero
     headline="Wireshark Certified Analyst"
     subHeadline="Wireshark Certification: Learn about the WCA-101 test and how to become an official Wireshark Certified Analyst"

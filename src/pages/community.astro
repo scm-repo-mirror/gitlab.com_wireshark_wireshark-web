@@ -7,9 +7,12 @@ import { timeAgo } from "@utils/calculateTimeAgo";
 import SectionHeader from "@components/SectionHeader.astro";
 import LATEST_VIDEOS from "@assets/json/latest-videos.json";
 import BlogPosts from "@components/BlogPosts.astro";
+
+const description =
+  "Learn more about the Wireshark community and get involved. Join us for our educational conference SharkFest, read our blog, and watch videos from our YouTube channel.";
 ---
 
-<Layout title="Wireshark • Resources Page">
+<Layout title="Resources Page" description={description}>
   <Hero
     headline="Connect, Learn, and Grow with the Wireshark Community"
     subHeadline="Explore Wireshark-related utilities to maximize your efficiency."
@@ -69,12 +72,16 @@ import BlogPosts from "@components/BlogPosts.astro";
             variant="youtube"
             linkUrl={video.url}
             placeholderImg={video.thumbnail}
+            class="cursor-pointer"
           />
         ))
       }
     </div>
     <div class="mx-auto">
-      <Button text="Subscribe to our YouTube Channel" />
+      <Button
+        href={links.sharkFestYouTube.url}
+        text="Subscribe to our YouTube Channel"
+      />
     </div>
   </section>
 </Layout>

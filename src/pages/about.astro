@@ -3,9 +3,12 @@ import Layout from "@layouts/Layout.astro";
 import Hero from "@components/Hero.astro";
 import { Header, Link, List, ListItem, Paragraph } from "wf-components";
 import { socialLinks } from "@utils/links";
+
+const description =
+  "Learn more about Wireshark and its features, the free & open source network analysis tool.";
 ---
 
-<Layout title="About">
+<Layout title="About" description={description}>
   <Hero
     headline="About Wireshark"
     subHeadline="Wireshark is the world's foremost network protocol analyzer."

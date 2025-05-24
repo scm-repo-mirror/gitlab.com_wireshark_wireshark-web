@@ -27,11 +27,3 @@ You can find Sysdig’s press release at <https://sysdig.com/press-releases/wire
  [1]: https://wiresharkfoundation.org/
  [2]: https://sharkfest.wireshark.org/
  [3]: https://wiresharkfoundation.org
-
-## Comments
-
-### Comment by wireblog on 2023-04-03 22:17:09 +0000
-this news is great and we know more about wireshark.
-
-### Comment by techradarto on 2023-04-06 20:08:20 +0000
-celebrating 25th anniversary, that news was great .

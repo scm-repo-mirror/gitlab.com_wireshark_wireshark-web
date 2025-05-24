@@ -3,9 +3,10 @@ import Layout from "./Layout.astro";
 
 interface Props {
   title?: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
 <style is:global>
@@ -71,7 +72,7 @@ const { title } = Astro.props;
   }
 </style>
 
-<Layout title={title}>
+<Layout title={title} description={description}>
   <div class="p-4 sm:p-16 flex flex-col gap-6">
     <slot />
   </div>

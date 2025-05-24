@@ -304,6 +304,10 @@ export const siteLinks = [
             {
                 name: "Release Notes",
                 url: "/docs/relnotes/"
+            },
+            {
+                name: links.stratoShark.name,
+                url: links.stratoShark.url
             }
         ]
     },
