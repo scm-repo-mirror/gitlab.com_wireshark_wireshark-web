@@ -6,6 +6,7 @@ stages:
 
 Build site:
   stage: build
+  tags: [ saas-linux-medium-amd64 ]
   image: node:23-bullseye
   cache:
     key: ${CI_JOB_NAME}-master
