@@ -60,7 +60,7 @@ def prep_str(s):
 
 def main():
     top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
-    security_path = os.path.join(top_dir, 'src', 'pages', 'security')
+    security_path = os.path.join(top_dir, 'site', 'src', 'pages', 'security')
 
     yadvisories = glob.glob(os.path.join(security_path, '_src', 'wnpa-sec-20*.yml'))
     yadvisories.sort()
@@ -127,7 +127,7 @@ def main():
         del advisory['body']
         section_data['advisories'].append(advisory)
 
-    astro_advisories_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'components', 'SecurityAdvisories')
+    astro_advisories_path = os.path.join(top_dir, 'site', 'src', 'components', 'SecurityAdvisories')
     with open(os.path.join(astro_advisories_path, 'SecurityAdvisories.json'), 'w') as astro_advisory_list_f:
         json.dump(advisories, astro_advisory_list_f, indent=2)
 
