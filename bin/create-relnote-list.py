@@ -16,6 +16,7 @@ from string import Template
 # Global variables
 
 version_re = re.compile(r'wireshark-((\d+\.\d+)\.\d+[^.]*)\.html')
+top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 
 all_versions = []
 version_cache = {}
@@ -35,9 +36,9 @@ def sort_nicely( l ):
 # Main program
 
 def main():
-    relnote_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'pages', 'docs', 'relnotes')
+    relnote_path = os.path.join(top_dir, 'site', 'src', 'pages', 'docs', 'relnotes')
     # this_path = os.path.join('_bin', os.path.basename(__file__))
-    relnote_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src', 'pages', 'docs', 'relnotes'))
+    relnote_path = os.path.abspath(os.path.join(top_dir, 'site', 'src', 'pages', 'docs', 'relnotes'))
     os.chdir(relnote_path)
 
     src_dir = os.path.join(relnote_path, '_src')
@@ -90,7 +91,7 @@ def main():
 
         branch_data['versions'].append(res.group(1))
 
-    astro_relnotes_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'assets', 'json')
+    astro_relnotes_path = os.path.join(top_dir, 'site', 'src', 'assets', 'json')
     with open(os.path.join(astro_relnotes_path, 'ReleaseNotes.json'), 'w') as astro_relnote_list_f:
         json.dump(relnotes, astro_relnote_list_f, indent=2)
 
