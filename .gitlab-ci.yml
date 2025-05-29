@@ -12,7 +12,8 @@ Build site:
     paths:
       - node_modules/
   script:
-    - yarn install
+    - cd site
+    - npm install
     - ./bin/gen-js-oui.py
     - ./bin/build-dist.sh
     - mv --verbose dist/templates .
