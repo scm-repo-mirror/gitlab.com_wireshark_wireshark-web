@@ -34,6 +34,6 @@ export default defineConfig({
 
   outDir: 'public',
   publicDir: 'static',
-  site: 'https://wireshark.gitlab.io',
+  site: 'https://www.wireshark.org',
   integrations: [sitemap()]
 });

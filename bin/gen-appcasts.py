@@ -89,7 +89,7 @@ architectures = (
 def main():
     channel = 'stable'
     top_level = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
-    component_path = os.path.join(top_level, 'src', 'components', 'Download')
+    component_path = os.path.join(top_level, 'site', 'src', 'components', 'Download')
 
     parser = argparse.ArgumentParser(description='Generate Sparkle signatures.')
     parser.add_argument('-d', '--development', action='store_true', help='Sign the development version.')
@@ -199,7 +199,7 @@ def main():
                     sys.exit(1)
 
             print(f'  {arch} ({", ".join(installer_versions)})')
-            with open(os.path.join(top_level, 'update', 'staging', arch, f'{channel}.xml'), 'w') as appcast_f:
+            with open(os.path.join(top_level, 'site', 'update', 'staging', arch, f'{channel}.xml'), 'w') as appcast_f:
                 try:
                     appcast_f.write(appcast_tmpl.substitute(appcast_info))
                 except KeyError as e:

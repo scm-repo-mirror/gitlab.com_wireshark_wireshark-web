@@ -192,7 +192,7 @@ def update_pad_xml():
         'Additional_Download_URL_1': 'https://2.na.dl.wireshark.org/win64/all-versions/' + download_file,
     }
 
-    with open(os.path.join(top_dir, 'public', 'wireshark-pad.xml'), 'r') as pad_xml_f:
+    with open(os.path.join(top_dir, 'site', 'public', 'wireshark-pad.xml'), 'r') as pad_xml_f:
         for line in pad_xml_f:
             for tag, value in substitutions.items():
                 pattern = rf'(?P<open>.*?<{tag}>).+?(?P<close></{tag}>.*)'
@@ -200,7 +200,7 @@ def update_pad_xml():
                 line = re.sub(pattern, repl, line)
             lines += line
 
-    with open(os.path.join(top_dir, 'public', 'wireshark-pad.xml'), 'w') as pad_xml_f:
+    with open(os.path.join(top_dir, 'site', 'public', 'wireshark-pad.xml'), 'w') as pad_xml_f:
         pad_xml_f.write(lines)
         print('\nUpdated wireshark-pad.xml')
 
@@ -214,7 +214,7 @@ def get_dfilter_list(version):
         sys.stderr.write(f'{dfilter_file} has length {len(dfilter_lines)}\n')
         sys.exit(1)
 
-    with open(os.path.join(top_dir, 'data/dfilter-db', dfilter_file), 'w') as dfilter_f:
+    with open(os.path.join(top_dir, 'site', 'data/dfilter-db', dfilter_file), 'w') as dfilter_f:
         dfilter_f.write(dfilter_lines)
         print(f'Fetched {dfilter_file}')
 
@@ -246,7 +246,7 @@ def convert_release_note(flavor, version, development_version=False):
         return wn_proc.returncode
 
     whats_new = re.sub(r's/ *target="_top"', '', wn_proc.stdout).strip()
-    with open(os.path.join(top_dir, 'update', 'relnotes', release_note_file), 'w') as relnote_f:
+    with open(os.path.join(top_dir, 'site', 'update', 'relnotes', release_note_file), 'w') as relnote_f:
         relnote_f.write(update_relnote_tmpl.substitute({'flavor': flavor.name, 'version': version, 'whats_new': whats_new}))
         print(f'Generated update/relnotes/{release_note_file}')
 
@@ -271,7 +271,7 @@ def convert_release_note(flavor, version, development_version=False):
         return article_proc.returncode
 
     article = re.sub(r's/ *target="_top"', '', article_proc.stdout)
-    with open(os.path.join(top_dir, 'src', 'pages', 'docs', 'relnotes', '_src', release_note_file), 'w') as relnote_f:
+    with open(os.path.join(top_dir, 'site', 'src', 'pages', 'docs', 'relnotes', '_src', release_note_file), 'w') as relnote_f:
         relnote_f.write(article)
         print(f'Generated src/pages/docs/relnotes/_src/{release_note_file}')
 

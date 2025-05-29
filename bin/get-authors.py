@@ -69,7 +69,7 @@ Where <version> is 'trunk' or a valid wireshark version under
 
 fmt_str = '    <tr><td>%s</td><td>&lt;%s&gt;</td></tr>\n'
 
-authors_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'components', 'AboutPage', 'AuthorList.astro')
+authors_path = os.path.join(os.path.dirname(__file__), '..', 'site', 'src', 'components', 'AboutPage', 'AuthorList.astro')
 with open(authors_path, 'w') as authors_f:
     authors_f.write('''\
 ---
