@@ -89,7 +89,7 @@ architectures = (
 def main():
     channel = 'stable'
     top_level = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
-    component_path = os.path.join(top_level, 'site', 'src', 'components', 'Download')
+    json_path = os.path.join(top_level, 'site', 'src', 'assets', 'json')
 
     parser = argparse.ArgumentParser(description='Generate Sparkle signatures.')
     parser.add_argument('-d', '--development', action='store_true', help='Sign the development version.')
@@ -98,7 +98,7 @@ def main():
     if args.development:
         channel = 'development'
 
-    with open(os.path.join(component_path, 'Versions.json'), 'r') as key_f:
+    with open(os.path.join(json_path, 'Versions.json'), 'r') as key_f:
         versions = json.load(key_f)
 
     # XXX We should update these automatically.
