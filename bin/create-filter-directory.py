@@ -255,7 +255,11 @@ def main():
     tr_tmpl = Template('    <tr id="${name}"><td>${wbr_name}</td><td>${description}</td><td>${data_type}</td><td>${versions}</td></tr>\n')
 
     # Parse through each display filter list
-    df_files = glob.glob(os.path.join(top_dir, 'data', 'dfilter-db', 'dfilter-list-*.txt'))
+    df_files = glob.glob(os.path.join(top_dir, 'site', 'data', 'dfilter-db', 'dfilter-list-*.txt'))
+    if len(df_files) < 100:
+        sys.stderr.write(f'Too few dfilter list files.\n')
+        sys.exit(1)
+
     sort_nicely(df_files)
 
     astro_proto_tmpl = None
@@ -359,11 +363,11 @@ def main():
                 proto_f.write(PctTemplate(astro_proto_tmpl).substitute(proto_values))
 
     if not args.html_only:
-        astro_proto_list_path = os.path.join(top_dir, 'src', 'components', 'DisplayFilterReference', 'ProtocolList.json')
+        astro_proto_list_path = os.path.join(top_dir, 'site', 'src', 'assets', 'json', 'ProtocolList.json')
         with open(astro_proto_list_path, mode='w') as astro_proto_list_f:
             json.dump(astro_proto_list, astro_proto_list_f, indent=2)
 
-        astro_metadata_path = os.path.join(top_dir, 'src', 'components', 'DisplayFilterReference', 'Metadata.json')
+        astro_metadata_path = os.path.join(top_dir, 'site', 'src', 'assets', 'json', 'Metadata.json')
         with open(astro_metadata_path, mode='w') as astro_metadata_f:
             json.dump(tmpl_data, astro_metadata_f, indent=2)
 

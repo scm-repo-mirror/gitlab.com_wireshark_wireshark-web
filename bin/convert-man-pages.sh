@@ -5,7 +5,7 @@
 set -e -u -o pipefail
 
 BASEDIR="$( realpath "$( dirname "$0" )" )"
-ASTRO_SITE_DIR="$BASEDIR/../public/docs/man-pages"
+ASTRO_SITE_DIR="$BASEDIR/../site/static/docs/man-pages"
 TOP_LEVEL=$( git rev-parse --show-toplevel )
 
 cd "${TOP_LEVEL}/build" || exit 1
