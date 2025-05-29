@@ -30,7 +30,7 @@ for (const article of articles) {
 
                     <Header as="h5">{article.date}</Header>
 
-                    <Paragraph set:html={article.body} />
+                    <div set:html={article.body} />
                 </div>
             ))
         }
@@ -43,7 +43,7 @@ for (const article of articles) {
                     <Link href={"/news/" + article.filename}>
                         {article.headline}
                     </Link>
-                    ·{article.date}
+                    · {article.date}
                 </Paragraph>
             ))
         }
