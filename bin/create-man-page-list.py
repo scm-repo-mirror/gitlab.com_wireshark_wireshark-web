@@ -47,7 +47,7 @@ def main():
                     manpages.append({'name': name, 'file_name': manpage_base, 'description': description})
                     break
 
-    with open(os.path.join(top_dir, 'src', 'components', 'ManPages', 'ManPages.json'), 'w') as astro_manpage_list_f:
+    with open(os.path.join(top_dir, 'site', 'src', 'assets', 'json', 'ManPages.json'), 'w') as astro_manpage_list_f:
         json.dump(manpages, astro_manpage_list_f, indent=2)
 
 if __name__ == '__main__':
