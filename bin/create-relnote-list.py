@@ -57,16 +57,16 @@ def main():
             sys.stderr.write('Skipping {}\n'.format(raw_file))
             continue
         with open (raw_file, 'r') as raw_file_f:
+            relnote_basename = os.path.basename(raw_file)
             relnote = {
                 'version': ver.group(1),
-                'raw_file': raw_file,
+                'relnote_basename': relnote_basename,
                 'body': raw_file_f.read()
             }
 
             # with open(relnote_file, 'w') as m_relnote_file_f:
             #     m_relnote_file_f.write(Template(m_tmpl_data).safe_substitute(relnote))
 
-            relnote_basename = os.path.basename(raw_file)
             astro_relnote_file = os.path.splitext(relnote_basename)[0] + '.astro'
             with open(os.path.join(relnote_path, astro_relnote_file), 'w') as a_relnote_file_f:
                 a_relnote_file_f.write(Template(a_tmpl_data).safe_substitute(relnote))
