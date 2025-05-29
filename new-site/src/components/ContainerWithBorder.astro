@@ -1,0 +1,12 @@
+---
+interface Props {
+  class?: string;
+  noPadding?: boolean;
+}
+
+const { class: className, noPadding } = Astro.props;
+---
+
+<div class={`${!noPadding && "p-8"} ${className} border border-border-card`}>
+  <slot />
+</div>

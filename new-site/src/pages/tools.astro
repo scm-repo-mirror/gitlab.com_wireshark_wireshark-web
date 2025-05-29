@@ -1,0 +1,82 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import OUILookup from "../components/OUILookup.astro";
+import ContainerWithBorder from "../components/ContainerWithBorder.astro";
+import SupportUsCard from "../components/SupportUsCard.astro";
+import { Card } from "wf-components";
+import {
+  headline as modelineHeadline,
+  subHeadline as modelineSubHeadline,
+} from "./tools/modelines.astro";
+import {
+  headline as stringCFHeadline,
+  subHeadline as stringCFSubHeadline,
+} from "./tools/string-cf.astro";
+import {
+  headline as ipv46Headline,
+  subHeadline as ipv46SubHeadline,
+} from "./tools/v46status.astro";
+import {
+  headline as wpaHeadline,
+  subHeadline as wpaSubHeadline,
+} from "./tools/wpa-psk.astro";
+import BannerAds from "../components/BannerAds.astro";
+
+const description =
+  "Use tools available from the Wireshark team, including the OUI Lookup and IPv4/IPv6 Test tools.";
+
+const tools = Object.keys(import.meta.glob("./tools/*.astro"));
+const toolLinks = tools.map((tool) => tool.replace(/[.]+|astro/g, ""));
+
+const toolData = [
+  {
+    link: toolLinks[0],
+    linkText: "Generate Modeline",
+    headline: modelineHeadline,
+    subHeadline: modelineSubHeadline,
+  },
+  {
+    link: toolLinks[3],
+    linkText: "Run Connectivity Test",
+    headline: ipv46Headline,
+    subHeadline: ipv46SubHeadline,
+  },
+  {
+    link: toolLinks[2],
+    linkText: "Generate Capture Filter",
+    headline: stringCFHeadline,
+    subHeadline: stringCFSubHeadline,
+  },
+  {
+    link: toolLinks[4],
+    linkText: "Generate WPA PSK",
+    headline: wpaHeadline,
+    subHeadline: wpaSubHeadline,
+  },
+];
+---
+
+<Layout description={description} title="Tools">
+  <Hero
+    headline="Enhance Your Network Analysis with Powerful Tools"
+    subHeadline="Explore Wireshark-related utilities to maximize your efficiency."
+  />
+  <ContainerWithBorder>
+    <OUILookup />
+  </ContainerWithBorder>
+  <SupportUsCard />
+  <div class="grid grid-cols-1 md:grid-cols-2">
+    {
+      toolData.map((data) => (
+        <Card
+          headline={data.headline}
+          subHeadline={data.subHeadline}
+          linkUrl={data.link}
+          linkText={data.linkText}
+        />
+      ))
+    }
+  </div>
+  <BannerAds />
+</Layout>

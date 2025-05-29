@@ -1,0 +1,49 @@
+---
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
+import articles from "@assets/json/Articles.json";
+import { Header, Link, Paragraph } from "wf-components";
+
+const article_split = 2;
+
+var RecentArticles = [];
+var OldArticles = [];
+
+for (const article of articles) {
+  if (RecentArticles.length < article_split) {
+    RecentArticles.push(article);
+  } else {
+    OldArticles.push(article);
+  }
+}
+---
+
+<GenericPageLayout title="News">
+  <section class="grid gap-y-4" id="news">
+    <Header as="h2">What's New</Header>
+
+    {
+      RecentArticles.map((article) => (
+        <div class="grid gap-y-2">
+          <Link href={"/news/" + article.filename}>
+            <Header as="h4">{article.headline}</Header>
+          </Link>
+
+          <Header as="h5">{article.date}</Header>
+
+          <Paragraph set:html={article.body} />
+        </div>
+      ))
+    }
+
+    <Header as="h2">What's Not As New</Header>
+
+    {
+      OldArticles.map((article) => (
+        <Paragraph>
+          <Link href={"/news/" + article.filename}>{article.headline}</Link>·
+          {article.date}
+        </Paragraph>
+      ))
+    }
+  </section>
+</GenericPageLayout>

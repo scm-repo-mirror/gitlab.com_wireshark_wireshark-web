@@ -1,0 +1,610 @@
+---
+import GenericPageLayout from "../../layouts/GenericPageLayout.astro";
+import { CodeBlock, Header, Link, Input, Paragraph, Radio } from "wf-components";
+
+export const headline = "Editor Modeline Generator";
+export const subHeadline = `
+    Generate editor modelines for your preferred text editor to improve Wireshark file readability.<br/><br/>
+    • Supports popular editors like Vim and Emacs.<br/><br/>
+    • Automatically formats files for consistent coding style.<br/><br/>
+`;
+---
+
+<GenericPageLayout title={`Wireshark · ${headline}`}>
+    <script>
+        Array.from(document.querySelectorAll("input")).forEach((item) => {
+            item.onchange = () => getModes();
+            item.oninput = () => getModes();
+        });
+
+        function getModes() {
+            const indentWidth = document.querySelector(
+                "input[name='indentWidth']:checked",
+            )?.value;
+            const indentWidthCustom = document.querySelector(
+                "input[id='iwCustom']",
+            )?.value;
+            const tabWidth = document.querySelector(
+                "input[name='tabWidth']:checked",
+            )?.value;
+            const tabWidthCustom = document.querySelector(
+                "input[id='twCustom']",
+            )?.value;
+            const doExpand = document.querySelector(
+                "input[name='doExpand']:checked",
+            )?.value;
+
+            const commentType = document.querySelector(
+                "input[name='commentType']:checked",
+            )?.value;
+
+            var topEntry = document.getElementById("topEntry");
+            var botEntry = document.getElementById("botEntry");
+
+            var topMode = "";
+            var topModeLast = "";
+            var botMode = "";
+            var botModePfx = "";
+            var botModeLast = "";
+            var eolComment = true;
+
+            var emacsModes = new Array();
+            var vimModes = new Array();
+            var jEditModes = new Array();
+
+            switch (commentType) {
+                case "c":
+                    topMode += "/*";
+                    topModeLast = " */";
+                    botMode += "/*\n";
+                    botModePfx = " *";
+                    botModeLast = " */\n";
+                    eolComment = false;
+                    break;
+                case "c++":
+                    topMode += "//";
+                    botModePfx = "//";
+                    break;
+                case "script":
+                    topMode += "#";
+                    botModePfx = "#";
+                    break;
+                case "xml":
+                    topMode += "<!--";
+                    botMode += "<!--";
+                    botModePfx = " ";
+                    botModeLast = "-->";
+                    eolComment = false;
+                    break;
+                case "sql":
+                    topMode = "--";
+                    botModePfx = "--";
+                    break;
+                case "vb":
+                    topMode = "'";
+                    botModePfx = "'";
+                    break;
+                case "basic":
+                    topMode = "REM";
+                    botModePfx = "REM";
+                    break;
+            }
+
+            if (eolComment) {
+                botMode += botModePfx + "\n";
+                botModeLast = botModePfx + "\n";
+            }
+
+            topMode += " ";
+
+            botMode +=
+                botModePfx +
+                " Editor modelines  -  https://www.wireshark.org/tools/modelines.html\n" +
+                botModePfx +
+                "\n";
+
+            switch (indentWidth) {
+                case "2":
+                case "4":
+                case "8":
+                    emacsModes.push("c-basic-offset: " + indentWidth);
+                    vimModes.push("shiftwidth=" + indentWidth);
+                    jEditModes.push("indentSize=" + indentWidth);
+                    break;
+                case "-2":
+                    if (indentWidthCustom.length > 0) {
+                        emacsModes.push("c-basic-offset: " + indentWidthCustom);
+                        vimModes.push("shiftwidth=" + indentWidthCustom);
+                        jEditModes.push("indentSize=" + indentWidthCustom);
+                    }
+                    break;
+            }
+
+            switch (tabWidth) {
+                case "2":
+                case "4":
+                case "8":
+                    emacsModes.push("tab-width: " + tabWidth);
+                    vimModes.push("tabstop=" + tabWidth);
+                    jEditModes.push("tabSize=" + tabWidth);
+                    break;
+                case "-2":
+                    if (tabWidthCustom.length > 0) {
+                        emacsModes.push("tab-width: " + tabWidthCustom);
+                        vimModes.push("tabstop=" + tabWidthCustom);
+                        jEditModes.push("tabSize=" + tabWidthCustom);
+                    }
+                    break;
+            }
+
+            switch (doExpand.toLowerCase()) {
+                case "yes":
+                    emacsModes.push("indent-tabs-mode: nil");
+                    vimModes.push("expandtab");
+                    jEditModes.push("noTabs=true");
+                    break;
+                case "no":
+                    emacsModes.push("indent-tabs-mode: t");
+                    vimModes.push("noexpandtab");
+                    jEditModes.push("noTabs=false");
+                    break;
+            }
+
+            if (emacsModes.length > 0) {
+                topMode += emacsModes.join("; ") + "\n";
+                emacsModes.push("");
+                emacsModes.unshift("");
+                botMode +=
+                    botModePfx +
+                    " Local variables:" +
+                    emacsModes.join("\n" + botModePfx + " ") +
+                    "End:\n" +
+                    botModePfx +
+                    "\n";
+            }
+
+            if (vimModes.length > 0) {
+                var vimMode =
+                    botModePfx + " vi: set " + vimModes.join(" ") + ":\n";
+                topMode += vimMode;
+                botMode += vimMode;
+            }
+
+            if (jEditModes.length > 0) {
+                var jEditMode =
+                    botModePfx + " :" + jEditModes.join(":") + ":\n";
+                topMode += jEditMode;
+                botMode += jEditMode;
+            }
+
+            topEntry.innerHTML = topMode + topModeLast;
+            botEntry.innerHTML = botMode + botModeLast;
+        }
+
+        function setModes(indentWidth, tabWidth, doExpand, commentType) {
+            switch (indentWidth) {
+                case 2:
+                case 4:
+                case 8:
+                    $("#iw" + indentWidth.toString()).attr(
+                        "checked",
+                        "checked",
+                    );
+                    break;
+                default:
+                    $("#iwDontCare").attr("checked", "checked");
+                    break;
+            }
+
+            switch (tabWidth) {
+                case 2:
+                case 4:
+                case 8:
+                    $("#tw" + tabWidth.toString()).attr("checked", "checked");
+                    break;
+                default:
+                    $("#twDontCare").attr("checked", "checked");
+                    break;
+            }
+
+            switch (doExpand) {
+                case "Yes":
+                case "No":
+                    $("#de" + doExpand).attr("checked", "checked");
+                    break;
+                default:
+                    $("#deDontCare").attr("checked", "checked");
+                    break;
+            }
+
+            switch (commentType) {
+                case "C":
+                case "CPP":
+                case "Script":
+                case "Sql":
+                case "VB":
+                case "XML":
+                    $("#ct" + commentType).attr("checked", "checked");
+                    break;
+            }
+
+            getModes();
+        }
+
+        window.addEventListener("load", () => {
+            getModes();
+        });
+    </script>
+
+    <section class="container" id="modelines">
+        <Header as="h1">{headline}</Header>
+
+        <Header as="h4">Note</Header>
+
+        <Paragraph size="sm">
+            This page predates tools like
+            <Link href="https://clang.llvm.org/docs/ClangFormat.html"
+                >clang-format</Link>,
+            <Link href="https://editorconfig.org/">EditorConfig</Link>, and other
+            formatters and is here for historical interest.
+            <Link href="https://gitlab.com/wireshark/wireshark/-/issues/17253"
+                >You're probably better off using something else.</Link>
+        </Paragraph>
+
+        <Paragraph size="sm">
+            Suppose you have some code which may be editied by people with
+            different text editors and coding style preferences. As discussed by <Link
+                href="http://www.jwz.org/doc/tabs-vs-spaces.html"
+                >Jamie Zawinski</Link>, indentation width, tab width, and indentation behavior can vary
+            widely and can often be a religious (and in the case of Python,
+            sanity) issue.
+        </Paragraph>
+
+        <Paragraph size="sm">
+            Some editors are nice enough to let you configure indentation and
+            tab behavior
+            <em>inside the file you're editing</em>. This feature has many
+            different names, such as "modelines," "buffer-local properties", or
+            "file variables". We use the term "modline" here.
+        </Paragraph>
+
+        <Paragraph size="sm">
+            The form below lets you create modeline blurbs that you can copy and
+            paste into the file you're editing. Simply select the settings you
+            would like to apply, then copy and paste. You can also create
+            modelines from a set of existing coding styles below.
+        </Paragraph>
+
+        <form method="POST">
+            <Header as="h5">How wide should each indentation level be?</Header>
+
+            <Radio
+                label="I don't care"
+                name="indentWidth"
+                id="iwDontCare"
+                value="-1"
+            />
+
+            <Radio label="2" name="indentWidth" id="iw2" value="2" />
+
+            <Radio label="4" name="indentWidth" id="iw4" value="4" checked />
+
+            <Radio label="8" name="indentWidth" id="iw8" value="8" />
+
+            <div class="flex gap-3 whitespace-nowrap">
+                <Radio
+                    label="I am a freak with special needs:"
+                    name="indentWidth"
+                    id="iwFreak"
+                    value="-2"
+                />
+                <Input
+                    name="customIndentWidth"
+                    id="iwCustom"
+                    size="4"
+                />
+            </div>
+
+            <Header as="h5">
+                A <Link size="lg" class="font-magistral" href="http://en.wikipedia.org/wiki/Tab_key"
+                    > horizontal tab</Link
+                >
+                &nbsp;character (U+0009) should advance the cursor to the next multiple
+                of...
+            </Header>
+
+            <Radio
+                label="I don't care"
+                name="tabWidth"
+                id="twDontCare"
+                value="-1"
+            />
+
+            <Radio label="2" name="tabWidth" id="tw2" value="2" />
+
+            <Radio label="4" name="tabWidth" id="tw4" value="4" />
+
+            <Radio label="8" name="tabWidth" id="tw8" value="8" checked />
+
+            <div class="flex gap-3 whitespace-nowrap">
+                <Radio
+                    label="I am a freak with special needs:"
+                    name="tabWidth"
+                    id="twFreak"
+                    value="-2"
+                />
+                <Input
+                    type="text"
+                    name="customTabWidth"
+                    id="twCustom"
+                    size="4"
+                />
+            </div>
+
+            <Header as="h5">
+                Should tab characters be replaced with an equivalent number of
+                spaces?
+            </Header>
+
+            <Radio
+                label="I don't care"
+                name="doExpand"
+                id="deDontCare"
+                value="dontcare"
+            />
+
+            <Radio name="doExpand" id="deYes" value="yes" label="Yes" checked />
+
+            <Radio name="doExpand" id="deNo" value="no" label="No" />
+
+            <Header as="h5">What comment characters do you require?</Header>
+
+            <Radio
+                label="/* */ (C-style)"
+                name="commentType"
+                id="ctC"
+                value="c"
+                checked
+            />
+
+            <Radio
+                label="// (C++-style)"
+                name="commentType"
+                id="ctCPP"
+                value="c++"
+            />
+
+            <Radio
+                label="# (Most scripting languages)"
+                name="commentType"
+                id="ctScript"
+                value="script"
+            />
+
+            <Radio
+                label="<!-- --> (XML)"
+                name="commentType"
+                id="ctXml"
+                value="xml"
+            />
+
+            <Radio
+                label=" -- (SQL)"
+                name="commentType"
+                id="ctSql"
+                value="sql"
+            />
+
+            <Radio
+                label="'(Microsoft Visual Basic)"
+                name="commentType"
+                id="ctVB"
+                value="vb"
+            />
+
+            <Radio
+                label="REM (Surely you jest?)"
+                name="commentType"
+                id="ctBasic"
+                value="basic"
+            />
+
+            <Header as="h4">Top Modeline</Header>
+            <Paragraph>Place this at the beginning of your file:</Paragraph>
+            <CodeBlock code="" id="topEntry" />
+
+            <Header as="h4">Bottom Modeline</Header>
+            <Paragraph>Place this at the end of your file:</Paragraph>
+            <CodeBlock code="" id="botEntry" />
+        </form>
+
+        <Header as="h4">Official Coding Standards</Header>
+
+        <table id="codingstyles" class="shaded">
+            <thead>
+                <tr>
+                    <th>Coding Standard</th>
+                    <th>Indentation Width</th>
+                    <th>Tab Width</th>
+                    <th>Tab Key Makes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><Link href="http://www.python.org/dev/peps/pep-0008/"
+                            >Python</Link></td>
+                    <td>4</td>
+                    <td>?</td>
+                    <td>Spaces</td>
+                </tr>
+                <tr>
+                    <td
+                        ><Link
+                            href="http://lxr.linux.no/source/Documentation/CodingStyle"
+                            >Linux</Link
+                        ></td
+                    >
+                    <td>8</td>
+                    <td>8</td>
+                    <td>Tabs</td>
+                </tr>
+                <tr>
+                    <td
+                        ><Link
+                            href="http://java.sun.com/docs/codeconv/html/CodeConventions.doc3.html#262"
+                            >Java</Link
+                        ></td
+                    >
+                    <td>4</td>
+                    <td>8</td>
+                    <td>?</td>
+                </tr>
+                <tr>
+                    <td>Microsoft Visual C++</td>
+                    <td>4</td>
+                    <td>4</td>
+                    <td>Tabs</td>
+                </tr>
+                <tr>
+                    <td>Microsoft Visual C#</td>
+                    <td>4</td>
+                    <td>4</td>
+                    <td>Spaces</td>
+                </tr>
+                <tr>
+                    <td>Microsoft Visual Basic</td>
+                    <td>4</td>
+                    <td>4</td>
+                    <td>Spaces</td>
+                </tr>
+                <tr>
+                    <td
+                        ><Link
+                            href="https://connect.microsoft.com/VisualStudio/feedback/ViewFeedback.aspx?FeedbackID=517188"
+                            >Microsoft Visual Studio 2010</Link
+                        ></td
+                    >
+                    <td>4</td>
+                    <td>4</td>
+                    <td>Tabs</td>
+                </tr>
+                <tr>
+                    <td
+                        ><Link
+                            href="http://www.perl.com/doc/manual/html/pod/perlstyle.html"
+                            >Perl</Link
+                        ></td
+                    >
+                    <td>4</td>
+                    <td>?</td>
+                    <td>?</td>
+                </tr>
+                <tr>
+                    <td
+                        ><Link
+                            href="http://framework.zend.com/manual/en/coding-standard.php-file-formatting.html"
+                            >PHP (Zend)</Link
+                        ></td
+                    >
+                    <td>4</td>
+                    <td>?</td>
+                    <td>Spaces</td>
+                </tr>
+                <tr>
+                    <td
+                        ><Link
+                            href="http://www.caliban.org/ruby/rubyguide.shtml#indentation"
+                            >Ruby</Link
+                        ></td
+                    >
+                    <td>2</td>
+                    <td>?</td>
+                    <td>Spaces</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <Header as="h4">Editor Modeline Documentation</Header>
+
+        <ul class="item-list">
+            <li>
+                <Link
+                    href="http://www.gnu.org/software/emacs/manual/html_node/emacs/File-Variables.html#File-Variables"
+                    >Emacs</Link
+                >
+            </li>
+            <li>
+                <Link href="http://www.jedit.org/users-guide/buffer-local.html"
+                    >jEdit</Link
+                >
+            </li>
+            <li>
+                <Link
+                    href="http://community.activestate.com/forum/komode-modeline-support-komodo"
+                    >Komodo</Link
+                >
+            </li>
+            <li>
+                <Link href="http://vimdoc.sourceforge.net/htmldoc/usr_21.html#21.6"
+                    >vim</Link
+                >
+            </li>
+        </ul>
+
+        <Paragraph size="sm">
+            Visual Studio modeline support is available via the
+            <Link href="http://code.google.com/p/extabsettings/"
+                >exTabSettings addin</Link>.
+        </Paragraph>
+
+        <Paragraph size="sm">
+            Most of the editor- and language-specific information was gathered
+            from a hastily done survey. If you have corrections, please
+            <Link href="https://bugs.wireshark.org/">open a bug</Link>.
+        </Paragraph>
+
+        <Paragraph size="sm">
+            The generator doesn't address braces and other styling issues. This
+            is on purpose.
+        </Paragraph>
+
+        <Header as="h4">Links</Header>
+
+        <ul class="item-list">
+            <li>
+                <Link href="http://astyle.sourceforge.net/">Artistic Style</Link>, a
+                source code formatter
+            </li>
+            <li>
+                <Link href="http://uncrustify.sourceforge.net/">Uncrustify</Link>, a richly-featured source code beautifier
+            </li>
+            <li>
+                <Link href="http://universalindent.sourceforge.net/"
+                    >Universal Indent</Link>, a source code formatter GUI
+            </li>
+            <li>
+                <Link
+                    href="http://stackoverflow.com/questions/621865/why-does-visual-studio-use-different-indentation-settings-for-c-and-for-c"
+                    >Why does Visual Studio use different indentation settings
+                    for C# and for C++?</Link
+                >
+            </li>
+            <li>
+                <Link href="http://blogs.msdn.com/brada/articles/361363.aspx"
+                    >Design Guidelines, Managed code and the .NET Framework</Link
+                >
+            </li>
+            <li>
+                <Link
+                    href="http://craigrandall.net/archives/2006/09/ruby-coding-stds-etc/"
+                    >Ruby coding conventions, standards and best practices</Link
+                >
+            </li>
+            <li>
+                <Link href="http://codinghorror.com/blog/archives/001254.html"
+                    >Death to the Space Infidels!</Link
+                >
+            </li>
+        </ul>
+    </section>
+</GenericPageLayout>

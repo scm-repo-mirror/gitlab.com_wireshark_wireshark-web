@@ -1,0 +1,156 @@
+<div class="article" title="Wireshark 1.2.7 Release Notes"><div class="titlepage"><div><div><h2 class="title"><a id="id932549"></a>Wireshark 1.2.7 Release Notes</h2></div></div><hr /></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="section"><a href="#WhatIs">What is Wireshark?</a></span></dt><dt><span class="section"><a href="#WhatsNew">What's New</a></span></dt><dd><dl><dt><span class="section"><a href="#BugFixes">Bug Fixes</a></span></dt><dt><span class="section"><a href="#NewFeatures">New and Updated Features</a></span></dt><dt><span class="section"><a href="#NewProtocols">New Protocol Support</a></span></dt><dt><span class="section"><a href="#UpdatedProtocols">Updated Protocol Support</a></span></dt><dt><span class="section"><a href="#NewCapture">Updated Capture File Support</a></span></dt></dl></dd><dt><span class="section"><a href="#GettingWireshark">Getting Wireshark</a></span></dt><dd><dl><dt><span class="section"><a href="#VendorPackages">Vendor-supplied Packages</a></span></dt></dl></dd><dt><span class="section"><a href="#FileLocations">File Locations</a></span></dt><dt><span class="section"><a href="#KnownProblems">Known Problems</a></span></dt><dt><span class="section"><a href="#GettingHelp">Getting Help</a></span></dt><dt><span class="section"><a href="#FAQ">Frequently Asked Questions</a></span></dt></dl></div><div class="section" title="What is Wireshark?"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="WhatIs"></a>What is Wireshark?</h2></div></div></div><p>
+      Wireshark is the world's most popular network protocol analyzer.  It
+      is used for troubleshooting, analysis, development, and education.
+    </p></div><div class="section" title="What's New"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="WhatsNew"></a>What's New</h2></div></div></div><div class="section" title="Bug Fixes"><div class="titlepage"><div><div><h3 class="title"><a id="BugFixes"></a>Bug Fixes</h3></div></div></div><p>
+    The following bugs have been fixed:
+
+      </p><div class="itemizedlist"><ul class="itemizedlist" type="disc"><li class="listitem"><p>
+          SNMPv3 Engine ID registration.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2426">Bug
+          2426</a>)
+        </p></li><li class="listitem"><p>
+          Open file dialog always displayed when clicking anywhere on Wireshark.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2478">Bug
+          2478</a>)
+        </p></li><li class="listitem"><p>
+          tshark reports wrong number of bytes on big dumpfiles with -z io,stat.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=3205">Bug
+          3205</a>)
+        </p></li><li class="listitem"><p>
+          Negative INTEGER number displayed as positive number in SNMP dissector.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=3230">Bug
+          3230</a>)
+        </p></li><li class="listitem"><p>
+          Add support for FT_BOOLEAN fields to wslua FieldInfo.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4049">Bug
+          4049</a>)
+        </p></li><li class="listitem"><p>
+          Wireshark crashes w/ GLib error when trying to play RTP stream.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4119">Bug
+          4119</a>)
+        </p></li><li class="listitem"><p>
+          Windows 2000 support has been restored.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4176">Bug
+          4176</a>)
+        </p></li><li class="listitem"><p>
+          Wrong dissection on be_cell_id_list for bssmap.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4437">Bug
+          4437</a>)
+        </p></li><li class="listitem"><p>
+           I/O Graph dropdown boxes not working correctly.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4487">Bug
+          4487</a>)
+        </p></li><li class="listitem"><p>
+          Runtime Error when right-clicking field and selecting "Filter Field Reference".
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4522">Bug
+          4522</a>)
+        </p></li><li class="listitem"><p>
+          In GSM SMS PDU TPVPF showing wrong.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4524">Bug
+          4524</a>)
+        </p></li><li class="listitem"><p>
+          Profinet: May be wrong defined byte meaning.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4525">Bug
+          4525</a>)
+        </p></li><li class="listitem"><p>
+          GLib-CRITICAL ** Message.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4547">Bug
+          4547</a>)
+        </p></li><li class="listitem"><p>
+          Certain EDP display filters trigger Wireshark/tshark runtime error.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4563">Bug
+          4563</a>)
+        </p></li><li class="listitem"><p>
+          Some NCP frames trigger "Dissector bug, protocol NCP".
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4565">Bug
+          4565</a>)
+        </p></li><li class="listitem"><p>
+          The encapsulation abbreviation "bluetooth-h4" is ambiguous.
+          (<a class="ulink" href="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=4613">Bug
+          4613</a>)
+        </p></li></ul></div><p>
+
+    </p></div><div class="section" title="New and Updated Features"><div class="titlepage"><div><div><h3 class="title"><a id="NewFeatures"></a>New and Updated Features</h3></div></div></div><p>
+
+There are no new features in this release.
+
+    </p></div><div class="section" title="New Protocol Support"><div class="titlepage"><div><div><h3 class="title"><a id="NewProtocols"></a>New Protocol Support</h3></div></div></div><p>
+
+There are no new protocols in this release.
+
+    </p></div><div class="section" title="Updated Protocol Support"><div class="titlepage"><div><div><h3 class="title"><a id="UpdatedProtocols"></a>Updated Protocol Support</h3></div></div></div><p>
+
+BSSMAP,
+DMP,
+GSM SMS,
+LDSS,
+NCP,
+PN/IO,
+PPP,
+SIP,
+SNMP
+
+    </p></div><div class="section" title="Updated Capture File Support"><div class="titlepage"><div><div><h3 class="title"><a id="NewCapture"></a>Updated Capture File Support</h3></div></div></div><p>
+
+There are no updated capture file formats in this release.
+
+    </p></div></div><div class="section" title="Getting Wireshark"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="GettingWireshark"></a>Getting Wireshark</h2></div></div></div><p>
+      Wireshark source code and installation packages are available from
+      <a class="ulink" href="http://www.wireshark.org/download.html">http://www.wireshark.org/download.html</a>.
+    </p><div class="section" title="Vendor-supplied Packages"><div class="titlepage"><div><div><h3 class="title"><a id="VendorPackages"></a>Vendor-supplied Packages</h3></div></div></div><p>
+	Most Linux and Unix vendors supply their own Wireshark packages.
+	You can usually install or upgrade Wireshark using the package management
+	system specific to that platform.  A list of third-party packages
+	can be found on the
+	<a class="ulink" href="http://www.wireshark.org/download.html#thirdparty">download page</a> on the Wireshark web site.
+      </p></div></div><div class="section" title="File Locations"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="FileLocations"></a>File Locations</h2></div></div></div><p>
+      Wireshark and TShark look in several different locations for
+      preference files, plugins, SNMP MIBS, and RADIUS dictionaries.
+      These locations vary from platform to platform.  You can use
+      About-&gt;Folders to find the default locations on your system.
+    </p></div><div class="section" title="Known Problems"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="KnownProblems"></a>Known Problems</h2></div></div></div><p>
+      Wireshark may appear offscreen on multi-monitor Windows systems.
+      (<a class="ulink" href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=553">Bug
+      553</a>)
+    </p><p>
+      Wireshark might make your system disassociate from a wireless network
+      on OS X.
+      (<a class="ulink" href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1315">Bug
+      1315</a>)
+    </p><p>
+      Dumpcap might not quit if Wireshark or TShark crashes.
+      (<a class="ulink" href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1419">Bug
+      1419</a>)
+    </p><p>
+      The BER dissector might infinitely loop.
+      (<a class="ulink" href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1516">Bug
+      1516</a>)
+    </p><p>
+      Capture filters aren't applied when capturing from named pipes.
+      (<a class="ulink" href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1814">Bug
+      1814</a>)
+    </p><p>
+      Wireshark might freeze when reading from a pipe.
+      (<a class="ulink" href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2082">Bug
+      2082</a>)
+    </p><p>
+      Filtering tshark captures with display filters (-R) no longer works.
+      (<a class="ulink" href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=2234">Bug
+      2234</a>)
+    </p><p>
+      The 64-bit Windows installer does not ship with the same libraries as the
+      32-bit installer.
+      (<a class="ulink" href="http://bugs.wireshark.org/bugzilla/show_bug.cgi?id=3610">Bug
+      3610</a>)
+    </p></div><div class="section" title="Getting Help"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="GettingHelp"></a>Getting Help</h2></div></div></div><p>
+    Community support is available on the wireshark-users mailing list.
+    Subscription information and archives for all of Wireshark's mailing
+    lists can be found on <a class="ulink" href="https://lists.wireshark.org/">the
+    web site</a>.
+    </p><p>
+    Commercial support, training, and development services are available
+    from <a class="ulink" href="http://www.cacetech.com/">CACE Technologies</a>.
+    </p></div><div class="section" title="Frequently Asked Questions"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="FAQ"></a>Frequently Asked Questions</h2></div></div></div><p>
+    A complete FAQ is available on the
+    <a class="ulink" href="http://www.wireshark.org/faq.html">Wireshark web site</a>.
+    </p></div></div>

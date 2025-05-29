@@ -1,0 +1,184 @@
+---
+import GenericPageLayout from "../../layouts/GenericPageLayout.astro";
+import { Button, CodeBlock, Header, Paragraph, Input } from "wf-components"
+
+export const headline = "String-Matching Capture Filter Generator";
+export const subHeadline = `
+    Generate capture filters for string matching to focus on specific network traffic.<br/><br/>
+    • Quickly create custom filters for protocol analysis.<br/><br/>
+    • Simplifies Wireshark's capture filter syntax.<br/><br/>
+`;
+---
+
+<script>
+    // Adapted from http://www.webtoolkit.info/javascript-utf8.html
+    // Note: Doesn't handle values above U+FFFF
+    function utf8Convert(string: string) {
+        var utf8bytes = [];
+
+        for (var n = 0; n < string.length; n++) {
+            var c = string.charCodeAt(n);
+
+            if (c < 128) {
+                utf8bytes.push(c);
+            } else if (c > 127 && c < 2048) {
+                utf8bytes.push((c >> 6) | 192);
+                utf8bytes.push((c & 63) | 128);
+            } else if (c > 2047 && c < 65536) {
+                utf8bytes.push((c >> 12) | 224);
+                utf8bytes.push(((c >> 6) & 63) | 128);
+                utf8bytes.push((c & 63) | 128);
+            }
+            // else skip this character (for now).
+        }
+        return utf8bytes;
+    }
+
+    function stringToBpf() {
+        var offset = document.querySelector("#searchOff").value;
+        const bytes = utf8Convert(document.querySelector("#searchStr").value);
+        var snippet = "";
+        var slicelen;
+        var hexbytes;
+        var conj = "";
+        var offstr;
+
+        document.querySelector("#stringFilter").innerHTML = snippet;
+
+        while (bytes.length > 0) {
+            if (bytes.length >= 4) {
+                slicelen = 4;
+            } else if (bytes.length >= 2) {
+                slicelen = 2;
+            } else {
+                slicelen = 1;
+            }
+
+            const slicebytes = bytes.slice(0, slicelen);
+            bytes.splice(0, slicelen);
+
+            hexbytes = "";
+            for (var i = 0; i < slicebytes.length; i++) {
+                hexbytes += slicebytes[i].toString(16);
+            }
+
+            if (offset) {
+                offstr = " + " + offset;
+            } else {
+                offstr = "";
+            }
+
+            snippet +=
+                conj +
+                "tcp[((tcp[12:1] & 0xf0) >> 2)" +
+                offstr +
+                ":" +
+                slicelen +
+                "] = 0x" +
+                hexbytes;
+
+            conj = " && ";
+            offset += slicelen;
+        }
+
+        if (snippet.length < 1) {
+            snippet =
+                '<span class=".medium_grey"><i>enter a string to match</i></span>';
+        }
+
+        document.querySelector("#stringFilter").innerHTML = snippet;
+    }
+
+    document.querySelector("#searchStr").addEventListener("keyup", (_) => {
+        stringToBpf();
+    });
+
+    document.querySelector("#searchOff").addEventListener("keyup", (_) => {
+        stringToBpf();
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        stringToBpf();
+        document.querySelector("#searchStr").focus();
+    });
+</script>
+
+<GenericPageLayout title="Wireshark · String-Matching Capture Filter Generator">
+    <section class="container" id="string-cf">
+        <Header as="h2">String-Matching Capture Filter Generator</Header>
+
+        <Header as="h4">1. Enter the string you want to match</Header>
+        <form>
+            <Paragraph size="sm">
+                <Input
+                    placeholder="GET /me-a-milkshake-please/ HTTP/1.1"
+                    type="text"
+                    id="searchStr"
+                    value="GET /me-a-milkshake-please/ HTTP/1.1"
+                />
+            </Paragraph>
+
+            <Header as="h4">2. Enter the offset from the start of the TCP data</Header>
+            <Paragraph size="sm">
+                <Input placeholder="Enter offset" type="text" id="searchOff" value="0" />
+            </Paragraph>
+        </form>
+
+        <Header as="h4">3. Copy the filter below</Header>
+        <Paragraph size="sm">
+            <CodeBlock code="" class="term" id="stringFilter"></CodeBlock>
+        </Paragraph>
+
+        <Header as="h5">What is this?</Header>
+        <Paragraph size="sm">
+            It's a web page that lets you create <a
+                href="https://gitlab.com/wireshark/wireshark/-/wikis/CaptureFilters"
+                >capture filters</a
+            > that match strings in TCP payloads.
+        </Paragraph>
+
+        <Header as="h5">What does it do?</Header>
+        <Paragraph size="sm">
+            It takes the string you enter, splits it into 1, 2, or 4 byte
+            chunks, converts them to numbers, and creates a capture filter that
+            matches those numbers at the offset you provide.
+        </Paragraph>
+
+        <Paragraph size="sm">
+            It <b>should</b> handle most UTF-8 characters but this hasn't been tested.
+        </Paragraph>
+
+        <Header as="h5">What is it good for?</Header>
+        <Paragraph size="sm">
+            You can use it to filter things like top-level HTTP requests ("GET /
+            HTTP/1."), HTTP responses ("HTTP/1."), POP3 logins ("USER"), and
+            lots of other things.
+        </Paragraph>
+
+        <Header as="h5">What is it NOT good for?</Header>
+        <Paragraph size="sm">
+            Matching strings at arbitrary locations. You can't do that with
+            capture filters (BPF doesn't support it) You need to use the
+            <a
+                href="https://www.wireshark.org/docs/man-pages/wireshark-filter.html#search_and_match_operators"
+                >"matches" or "contains" display filter operators</a
+            > instead. You'll have to use the "matches" display filter operator for
+            case insensitive matching as well.
+        </Paragraph>
+
+        <Header as="h5">
+            What's up with all of the fancy bit-twiddling in the TCP header?
+        </Header>
+        <Paragraph size="sm">
+            It makes sure we skip over any TCP options that might be present.
+            See
+            <a
+                href="https://lists.wireshark.org/archives/wireshark-users/201003/msg00024.html"
+                >Sake's explanation</a
+            > for more details.
+        </Paragraph>
+
+        <Header as="h5">Shouldn't this sort of thing be built into Wireshark?</Header>
+        <Paragraph size="sm">Probably.</Paragraph>
+    </section>
+</GenericPageLayout>

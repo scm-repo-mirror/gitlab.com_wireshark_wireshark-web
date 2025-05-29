@@ -1,0 +1,32 @@
+---
+import GenericPageLayout from "../../../layouts/GenericPageLayout.astro";
+import ReleaseNotes from "../../../assets/json/ReleaseNotes.json";
+
+const relNoteSubsections = ReleaseNotes.map((branch_info) => {
+    const subsection = { branch: "", versions: "" };
+    const separator = `<span class="separator">·</span>\n`;
+    subsection.branch = branch_info.branch
+    subsection.versions = "\n<p>\n";
+
+    branch_info.versions.forEach((branch, idx) => {
+        const version = branch;
+        subsection.versions += (idx == 0 ? "" : separator) + "<a href=\"/docs/relnotes/wireshark-" + version + ".html\">" + version + "</a>\n";
+    });
+
+    return subsection;
+});
+---
+
+<GenericPageLayout title="Wireshark · Release Notes">
+
+    <section class="container   " id="release-notes">
+        <p>Release notes are available for the following versions of Wireshark:</p>
+
+        {relNoteSubsections.map((subsection) => (
+            <h3>{subsection.branch}</h3>
+
+            <div set:html={subsection.versions} />
+        ))}
+
+    </section>
+</GenericPageLayout>

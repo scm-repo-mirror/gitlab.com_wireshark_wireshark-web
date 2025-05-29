@@ -1,0 +1,20 @@
+---
+import { Paragraph } from "wf-components";
+
+interface Props {
+  headline: string;
+  subHeadline?: string;
+}
+
+const { headline, subHeadline } = Astro.props;
+---
+
+<Paragraph class="text-text-headline" size="lg">{headline}</Paragraph>
+{
+  subHeadline && (
+    <Paragraph class="mb-4">
+      {subHeadline}
+      <slot />
+    </Paragraph>
+  )
+}

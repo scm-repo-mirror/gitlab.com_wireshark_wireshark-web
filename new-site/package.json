@@ -1,0 +1,24 @@
+{
+  "name": "wireshark-web-new",
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site public/blog",
+    "preview": "astro preview",
+    "astro": "astro",
+    "fetch-retrospectives": "./bin/get-retro-md-files.sh",
+    "fetch-blogs": "./bin/get-blog-md-files.sh",
+    "fetch-youtube-vids": "./bin/git-latest-youtube.sh"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.4.0",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.8.0",
+    "tailwindcss": "^4.1.4",
+    "wf-components": "^1.0.2"
+  },
+  "devDependencies": {
+    "pagefind": "^1.3.0"
+  }
+}

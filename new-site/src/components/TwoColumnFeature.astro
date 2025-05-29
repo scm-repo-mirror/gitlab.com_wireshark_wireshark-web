@@ -1,0 +1,29 @@
+---
+import { Header, Link, Paragraph } from "wf-components";
+
+interface Props {
+  headline: string;
+  headlineLink?: string;
+  subHeadline: string;
+}
+
+const { headline, headlineLink, subHeadline } = Astro.props;
+---
+
+<section class="flex lg:flex-row flex-col gap-16">
+  <div class="flex flex-col gap-8">
+    {
+      headlineLink ? (
+        <Link id={`${headline}-link`} href={headlineLink}>
+          <Header id={`${headline}-headline`} as="h3" set:html={headline} />
+        </Link>
+      ) : (
+        <Header id={`${headline}-headline`} as="h3" set:html={headline} />
+      )
+    }
+    <Paragraph id={`${headline}-subheadline`} set:html={subHeadline} />
+  </div>
+  <div class="w-full" id="download">
+    <slot />
+  </div>
+</section>

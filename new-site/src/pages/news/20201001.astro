@@ -1,0 +1,93 @@
+---
+// Do not edit. Generated from _src/20201001.yml by create-news.py.
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
+---
+
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>Wireshark 3.3.1 Development Release</h3>
+    <h4>October  1, 2020</h4> <div class="sect1">
+<h3 id="_whats_new">What&#8217;s New</h3>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Many improvements have been made.
+See the &#8220;New and Updated Features&#8221; section below for more details.</p>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_features">New and Updated Features</h3>
+<div class="paragraph">
+<p>The following features are new (or have been significantly updated) since version 3.3.0:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The Windows installers now ship with Npcap 1.00.
+They previously shipped with Npcap 0.9997.</p>
+</li>
+<li>
+<p>The Windows installers now ship with Qt 5.15.1.
+They previously shipped with Qt 5.12.8.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following features are new (or have been significantly updated) since version 3.2.0:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Windows executables and installers are now <a href="https://support.microsoft.com/en-us/help/4472027/2019-sha-2-code-signing-support-requirement-for-windows-and-wsus">signed using SHA-2 only</a>.</p>
+</li>
+<li>
+<p>Save RTP stream to .au supports any codec with 8000 Hz rate supported by Wireshark (shown in RTP player). If save of audio is not possible (unsupported codec or rate), silence of same length is saved and warning is shown.</p>
+</li>
+<li>
+<p>Asynchronous DNS resolution is always enabled. As a result, the c-ares library is now a required dependency.</p>
+</li>
+<li>
+<p>Protobuf fields can be dissected as Wireshark (header) fields that allows user input
+the full names of Protobuf fields or messages in Filter toolbar for searching.</p>
+</li>
+<li>
+<p>Dissectors based on Protobuf can register themselves to a new 'protobuf_field' dissector table,
+which is keyed with the full names of fields, for further parsing fields of BYTES or STRING type.</p>
+</li>
+<li>
+<p>Wireshark is able to decode, play, and save iLBC payload on platforms where the <a href="https://github.com/TimothyGu/libilbc">iLBC library</a> is available.</p>
+</li>
+<li>
+<p>&#8220;Decode As&#8221; entries can now be copied from other profiles using a button in the dialog.</p>
+</li>
+<li>
+<p>sshdump can now be copied to multiple instances. Each instance will show up a different interface and will have its own profile.</p>
+</li>
+<li>
+<p>The main window now supports a packet diagram view, which shows each packet as a textbook-style diagram.</p>
+</li>
+<li>
+<p>Filter buttons (&#8220;Preferences &#8594; Filter Buttons&#8221;) can be grouped by using &#8220;//&#8221; as a path separator in the filter button label.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_protocol_support">New Protocol Support</h3>
+<div class="paragraph">
+<p>Arinc 615A (A615A), Asphodel Protocol, AudioCodes Debug Recording (ACDR), Bluetooth HCI ISO (BT HCI ISO), Cisco MisCabling Protocol (MCP), Community ID Flow Hashing (CommunityID), DCE/RPC IRemoteWinspool SubSystem, (IREMOTEWINSPOOL), Dynamic Link Exchange Protocol (DLEP), EAP Generalized Pre-Shared Key (EAP-GPSK), EAP Password Authenticated Exchange (EAP-PAX), EAP Pre-Shared Key (EAP-PSK), EAP Shared-secret Authentication and Key Establishment (EAP-SAKE), Fortinet Single Sign-on (FSSO), FTDI Multi-Protocol Synchronous Serial Engine (FTDI MPSSE), Hypertext Transfer Protocol Version 3 (HTTP3), ILDA Digital Network (IDN), ILDA Digital Network (IDN), Java Debug Wire Protocol (JDWP), LBM Stateful Resolution Service (LBMSRS), Lithionics Battery Management, OBSAI UDP-based Communication Protocol (UDPCP), Palo Alto Heartbeat Backup (PA-HB-Bak), ScyllaDB RPC, Technically Enhanced Capture Module Protocol (TECMP), Tunnel Extensible Authentication Protocol (TEAP), UDP based FTP w/ multicast V5 (UFTP5), and USB Printer (USBPRINTER)</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_protocol_support">Updated Protocol Support</h3>
+<div class="paragraph">
+<p>Too many protocols have been updated to list here.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_capture_file_support">New and Updated Capture File Support</h3>
+<div class="paragraph">
+<p>MP4 (ISO/IEC 14496-12)</p>
+</div>
+</div>
+</div>
+</div>
+ </section>
+</GenericPageLayout>

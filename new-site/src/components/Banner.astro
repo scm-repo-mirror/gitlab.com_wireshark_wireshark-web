@@ -1,0 +1,22 @@
+---
+import { Link } from "wf-components";
+import links from "../utils/links.js";
+
+interface Props {
+  message?: string;
+  class?: string;
+}
+
+const { message, class: className } = Astro.props
+---
+
+<div class={`${className} flex bg-background-inverted px-4 sm:px-8 py-1.5 sm:py-2.5 gap-4 text-center w-full left-0`}>
+  {message && 
+    (
+      <Link size="xs" color="inverted" iconName="arrow-up-right" class="text-text-inverted justify-center w-full flex gap-2" href={links.sharkFest.url} target="_blank">
+        {message}
+      </Link>
+    )
+  }
+  <slot />
+</div>
