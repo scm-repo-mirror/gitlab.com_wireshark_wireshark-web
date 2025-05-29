@@ -19,7 +19,7 @@ for (const article of articles) {
 
 <GenericPageLayout title="News">
     <section class="grid gap-y-4 container" id="news">
-        <Header as="h2">What's New</Header>
+        <Header as="h1">What's New</Header>
 
         {
             RecentArticles.map((article) => (
@@ -28,7 +28,7 @@ for (const article of articles) {
                         <Header as="h4">{article.headline}</Header>
                     </Link>
 
-                    <Header as="h5">{article.date}</Header>
+                    <Header as="h6">{article.date}</Header>
 
                     <div set:html={article.body} />
                 </div>
@@ -37,15 +37,17 @@ for (const article of articles) {
 
         <Header as="h2">What's Not As New</Header>
 
-        {
-            OldArticles.map((article) => (
-                <Paragraph>
-                    <Link href={"/news/" + article.filename}>
-                        {article.headline}
-                    </Link>
-                    · {article.date}
-                </Paragraph>
-            ))
-        }
+        <div class="-mt-12">
+            {
+                OldArticles.map((article) => (
+                    <Paragraph>
+                        <Link href={"/news/" + article.filename}>
+                            {article.headline}
+                        </Link>
+                        · {article.date}
+                    </Paragraph>
+                ))
+            }
+        </div>
     </section>
 </GenericPageLayout>
