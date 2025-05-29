@@ -127,7 +127,7 @@ def main():
         del advisory['body']
         section_data['advisories'].append(advisory)
 
-    astro_advisories_path = os.path.join(top_dir, 'site', 'src', 'components', 'SecurityAdvisories')
+    astro_advisories_path = os.path.join(top_dir, 'site', 'src', 'assets', 'json')
     with open(os.path.join(astro_advisories_path, 'SecurityAdvisories.json'), 'w') as astro_advisory_list_f:
         json.dump(advisories, astro_advisory_list_f, indent=2)
 
