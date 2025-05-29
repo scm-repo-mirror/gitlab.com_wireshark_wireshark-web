@@ -19,7 +19,7 @@ fi
 
 "$BINDIR/get-version-info.py"
 "$BINDIR/create-relnote-list.py"
-"$BINDIR/get-authors.py"
+# "$BINDIR/get-authors.py"
 "$BINDIR/gen-js-oui.py"
 "$BINDIR/gen-appcasts.py"
 

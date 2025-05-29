@@ -24,6 +24,9 @@ import urllib.request, urllib.parse, urllib.error
 git_url_tmpl = u'https://gitlab.com/wireshark/wireshark/-/raw/{}/AUTHORS'
 version = u'master'
 
+print('Disabled for now')
+sys.exit(0)
+
 #
 # Functions
 #
