@@ -192,7 +192,7 @@ def update_pad_xml():
         'Additional_Download_URL_1': 'https://2.na.dl.wireshark.org/win64/all-versions/' + download_file,
     }
 
-    with open(os.path.join(top_dir, 'site', 'public', 'wireshark-pad.xml'), 'r') as pad_xml_f:
+    with open(os.path.join(top_dir, 'site', 'static', 'wireshark-pad.xml'), 'r') as pad_xml_f:
         for line in pad_xml_f:
             for tag, value in substitutions.items():
                 pattern = rf'(?P<open>.*?<{tag}>).+?(?P<close></{tag}>.*)'
@@ -200,7 +200,7 @@ def update_pad_xml():
                 line = re.sub(pattern, repl, line)
             lines += line
 
-    with open(os.path.join(top_dir, 'site', 'public', 'wireshark-pad.xml'), 'w') as pad_xml_f:
+    with open(os.path.join(top_dir, 'site', 'static', 'wireshark-pad.xml'), 'w') as pad_xml_f:
         pad_xml_f.write(lines)
         print('\nUpdated wireshark-pad.xml')
 
@@ -360,7 +360,7 @@ def main():
         traceback.print_exc()
         return 1
 
-    version_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'components', 'Download', 'Versions.json')
+    version_path = os.path.join(top_dir, 'site', 'src', 'components', 'Download', 'Versions.json')
     with open (version_path, 'w') as vj:
         json.dump(version_info, vj, sort_keys=True, indent=4)
         print('\nUpdated Versions.json')
