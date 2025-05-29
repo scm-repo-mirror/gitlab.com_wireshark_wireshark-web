@@ -5,19 +5,21 @@
 set -e -u -o pipefail
 
 TOP_LEVEL=$( git rev-parse --show-toplevel )
-cd "$TOP_LEVEL"
+cd "$TOP_LEVEL/site"
 
 printf "Working around https://github.com/withastro/astro/issues/6167\n"
 while IFS= read -r idx_a ; do
     mv -v "$idx_a" "${idx_a/index.astro/default.astro}"
-done < <(find site/src/pages -mindepth 2 -name index.astro)
+done < <(find src/pages -mindepth 2 -name index.astro)
 
 npm run astro build
 
 printf "Restoring source index files\n"
 while IFS= read -r def_a ; do
     mv -v "$def_a" "${def_a/default.astro/index.astro}"
-done < <(find site/src/pages -mindepth 2 -name default.astro)
+done < <(find src/pages -mindepth 2 -name default.astro)
+
+cd ..
 
 printf "Renaming and postprocessing dist index files\n"
 while IFS= read -r def_f ; do
