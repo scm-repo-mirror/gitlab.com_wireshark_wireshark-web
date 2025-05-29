@@ -4,9 +4,7 @@
 
 import codecs
 import glob
-import itertools
 import json
-import locale
 import os
 import os.path
 import profile
@@ -39,15 +37,16 @@ def sort_nicely( l ):
 def main():
     relnote_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'pages', 'docs', 'relnotes')
     # this_path = os.path.join('_bin', os.path.basename(__file__))
+    relnote_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src', 'pages', 'docs', 'relnotes'))
     os.chdir(relnote_path)
 
-    with codecs.open(os.path.join('_src', 'release-note-template.astro'), mode='r', encoding='utf-8') as a_tmpl_f:
+    src_dir = os.path.join(relnote_path, '_src')
+    astro_template_path = os.path.join(src_dir, 'release-note-template.astro')
+    with codecs.open(astro_template_path, mode='r', encoding='utf-8') as a_tmpl_f:
         a_tmpl_data = a_tmpl_f.read().encode('ascii', 'xmlcharrefreplace').decode('utf-8')
 
-    raw_files = glob.glob('_src/wireshark-*.html')
+    raw_files = glob.glob(os.path.join(src_dir, 'wireshark-*.html'))
     sort_nicely(raw_files)
-
-    # Generate our release notes
 
     relnote_files = []
     for raw_file in raw_files:
@@ -91,7 +90,7 @@ def main():
 
         branch_data['versions'].append(res.group(1))
 
-    astro_relnotes_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'components', 'ReleaseNotes')
+    astro_relnotes_path = os.path.join(os.path.dirname(__file__), '..', 'src', 'assets', 'json')
     with open(os.path.join(astro_relnotes_path, 'ReleaseNotes.json'), 'w') as astro_relnote_list_f:
         json.dump(relnotes, astro_relnote_list_f, indent=2)
 
