@@ -32,7 +32,7 @@ export default defineConfig({
     responsiveImages: true,
   },
 
-  outDir: 'public',
+  outDir: '../dist',
   publicDir: 'static',
   site: 'https://www.wireshark.org',
   integrations: [sitemap()]
