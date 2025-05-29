@@ -360,7 +360,7 @@ def main():
         traceback.print_exc()
         return 1
 
-    version_path = os.path.join(top_dir, 'site', 'src', 'components', 'Download', 'Versions.json')
+    version_path = os.path.join(top_dir, 'site', 'src', 'assets', 'json', 'Versions.json')
     with open (version_path, 'w') as vj:
         json.dump(version_info, vj, sort_keys=True, indent=4)
         print('\nUpdated Versions.json')
