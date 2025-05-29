@@ -14,8 +14,8 @@ Build site:
   script:
     - cd site
     - npm install
-    - ./bin/gen-js-oui.py
-    - ./bin/build-dist.sh
+    - ../bin/gen-js-oui.py
+    - ../bin/build-dist.sh
     - mv --verbose dist/templates .
     - chmod -R u=rwX,go=rX dist templates update
     - du -sm dist templates update
