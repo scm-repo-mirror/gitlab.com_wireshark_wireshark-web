@@ -1,6 +1,6 @@
 ---
-import InfoPage from "../../layouts/InfoPage.astro";
-import SecurityAdvisories from "../../components/SecurityAdvisories/SecurityAdvisories.json";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
+import SecurityAdvisories from "@assets/json/SecurityAdvisories.json";
 
 var subsections = [];
 for (const advisory_info of SecurityAdvisories) {
@@ -18,7 +18,7 @@ for (const advisory_info of SecurityAdvisories) {
 }
 ---
 
-<InfoPage title="Wireshark · Security Advisories">
+<GenericPageLayout title="Wireshark · Security Advisories">
 
     <section id="reporting-security-problems">
         <h2>Reporting Security Problems</h2>
@@ -58,4 +58,4 @@ for (const advisory_info of SecurityAdvisories) {
 
     </section>
 
-</InfoPage>
+</GenericPageLayout>

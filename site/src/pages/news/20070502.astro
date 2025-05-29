@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20070502.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>eWEEK Says We're Important</h3>
-
-    <h4>May  2, 2007</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>eWEEK Says We're Important</h3>
+    <h4>May  2, 2007</h4> <p>
 eWEEK Labs has declared Wireshark one of
 <a href="http://www.eweek.com/slideshow_viewer/0,1205,l=&s=25947&a=206265&po=1,00.asp?p=y">The Most Important Open-Source Apps of All Time</a>.
 According to eWEEK, we are one of <i>"the applications that have
@@ -21,9 +15,5 @@ enterprise tools."</i>
 &#8230;although we're not sure why OpenSSH and OpenSSL were forced to share a
 slide.
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

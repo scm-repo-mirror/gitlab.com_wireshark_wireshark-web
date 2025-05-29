@@ -1,7 +1,7 @@
 ---
-import InfoPage from "../../../layouts/InfoPage.astro";
-import metadata from "../../../components/DisplayFilterReference/Metadata.json";
-import protocol_list from "../../../components/DisplayFilterReference/ProtocolList.json";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
+import metadata from "@assets/json/Metadata.json";
+import protocol_list from "@assets/json/ProtocolList.json";
 
 var sections = new Array();
 for (const section of protocol_list) {
@@ -34,7 +34,7 @@ for (const section of protocol_list) {
 
 </style>
 
-<InfoPage title="Wireshark · Display Filter Reference: Index">
+<GenericPageLayout title="Display Filter Reference: Index">
 
     <section id="display-filter-reference">
 
@@ -68,4 +68,4 @@ for (const section of protocol_list) {
             
     </section>
 
-</InfoPage>
+</GenericPageLayout>

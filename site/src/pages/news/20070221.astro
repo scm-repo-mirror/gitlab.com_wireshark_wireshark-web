@@ -1,25 +1,15 @@
 ---
 // Do not edit. Generated from _src/20070221.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>New Mirror in Germany</h3>
-
-    <h4>February 21, 2007</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>New Mirror in Germany</h3>
+    <h4>February 21, 2007</h4> <p>
 The University of Kaiserslautern (Technische Universit&#228;t Kaiserslauter has
 added a download mirror for Wireshark, available via HTTP at
 <wireshark:self-link url="http://ftp.uni-kl.de/pub/wireshark/"> and FTP at
 <wireshark:self-link url="ftp://ftp.uni-kl.de/pub/wireshark/">.
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

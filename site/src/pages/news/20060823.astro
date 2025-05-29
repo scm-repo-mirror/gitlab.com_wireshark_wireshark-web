@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20060823.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>Wireshark 0.99.3 Released</h3>
-
-    <h4>August 23, 2006</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>Wireshark 0.99.3 Released</h3>
+    <h4>August 23, 2006</h4> <p>
 Wireshark 0.99.3 has been released.  Security-related vulnerabilities in
 the SCSI, DHCP, ESP, and Q.2931 dissectors have been fixed.  See the
 <href url="../security/wnpa-sec-2006-02.html" name="advisory"> for
@@ -29,9 +23,5 @@ For a complete list of changes, please refer to the
 Official releases are available right now from the
 <href url="../download.html" name="download page">.
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20060704.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>Symantec Antivirus False Positive</h3>
-
-    <h4>July  4, 2006</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>Symantec Antivirus False Positive</h3>
+    <h4>July  4, 2006</h4> <p>
 Several users have reported that Symantec AntiVirus products have
 detected a trojan in the Wireshark 0.99.1pre1 Windows installer.<p>
 
@@ -35,9 +29,5 @@ Symantec Security Response<br>
 <wireshark:self-link url="http://securityresponse.symantec.com"><br>
 </div>
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

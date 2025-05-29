@@ -1,6 +1,7 @@
 ---
-import InfoPage from "../../layouts/InfoPage.astro";
-import articles from "../../components/News/Articles.json";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
+import articles from "@assets/json/Articles.json";
+import { Header, Link, Paragraph } from "wf-components";
 
 const article_split = 2;
 
@@ -16,27 +17,33 @@ for (const article of articles) {
 }
 ---
 
-<InfoPage title="Wireshark · News">
+<GenericPageLayout title="News">
+  <section class="grid gap-y-4" id="news">
+    <Header as="h2">What's New</Header>
 
-    <section id="news">
-    <h2>What's New</h2>
+    {
+      RecentArticles.map((article) => (
+        <div class="grid gap-y-2">
+          <Link href={"/news/" + article.filename}>
+            <Header as="h4">{article.headline}</Header>
+          </Link>
 
-    {RecentArticles.map((article) => (
-        <h3><a href={"/news/" + article.filename}>{article.headline}</a></h3>
+          <Header as="h5">{article.date}</Header>
 
-        <h3>{article.date}</h3>
+          <Paragraph set:html={article.body} />
+        </div>
+      ))
+    }
 
-        <div set:html={article.body}></div>
-    ))}
+    <Header as="h2">What's Not As New</Header>
 
-    <h2>What's Not As New</h2>
-
-    {OldArticles.map((article) => (
-        <p>
-        <a href={"/news/" + article.filename}>{article.headline}</a>
-        ·
-        {article.date}
-        </p>
-    ))}
-    </section>
-</InfoPage>
+    {
+      OldArticles.map((article) => (
+        <Paragraph>
+          <Link href={"/news/" + article.filename}>{article.headline}</Link>·
+          {article.date}
+        </Paragraph>
+      ))
+    }
+  </section>
+</GenericPageLayout>

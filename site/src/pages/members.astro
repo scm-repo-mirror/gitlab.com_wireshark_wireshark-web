@@ -1,165 +1,104 @@
 ---
-import InfoPage from "../layouts/InfoPage.astro";
-import { sponsorLinks } from "../utils/links";
-import { MEMBERSHIP_LEVELS } from "../utils/types";
-import Hero from "../components/Hero/Hero.astro";
+import Layout from "@layouts/Layout.astro";
+import Hero from "@components/Hero.astro";
+import links, { sponsorLinks } from "@utils/links";
+import { MEMBERSHIP_LEVELS } from "@utils/types";
+import ContainerWithBorder from "@components/ContainerWithBorder.astro";
+import { Header, Link } from "wf-components";
 ---
 
-<style lang="scss">
-    @use "../styles/colors.module.scss";
-    @use "../styles/breakpoints" as b;
-    @use "../styles/spacings" as s;
+<style>
+  @reference "../styles/global.css";
 
-    button {
-        min-width: 242px;
-    }
-    .members-container {
-        background: linear-gradient(
-            110deg,
-            #018bee,
-            #006ebd 30.07%,
-            #002f66 99.55%
-        );
-        padding: 2.5rem;
-        border-radius: 10px;
-        max-width: 900px;
-        margin: 0 auto;
-        margin-top: s.$spacing2rem;
+  img {
+    @apply max-w-60;
+  }
 
-        @media screen and (max-width: b.$tablet) {
-            margin-left: s.$spacing2rem;
-            margin-right: s.$spacing2rem;
-        }
+  h2,
+  h3 {
+    color: var(--color-text-inverted);
+  }
 
-        h2 {
-            color: colors.$color-off-white2;
-            margin: 0;
-            margin-bottom: s.$spacing2rem;
-        }
+  .member-container {
+    @apply grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-12 items-center justify-center;
+  }
 
-        img {
-            max-width: 100%;
-
-            &:hover {
-                cursor: pointer;
-            }
-        }
-
-        .member-list {
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            grid-auto-rows: auto;
-            grid-gap: s.$spacing4rem;
-            align-items: center;
-            text-align: center;
-
-            @media screen and (max-width: b.$tablet) {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            @media screen and (max-width: b.$mobile) {
-                grid-template-columns: repeat(1, 1fr);
-            }
-        }
-
-        // Couldn't use :first-child here because I'm targeting a class
-        .member-list:nth-of-type(1) {
-            margin-bottom: 2rem;
-        }
-    }
+  .member-container a {
+    @apply grid items-center justify-center;
+  }
 </style>
 
-<InfoPage title="Wireshark · Members" disableMainContainer={true}>
-    <Hero>
-        <div>
-            <h1>Members</h1>
-            <h2>
-                Our members help build the future of packet analysis. They
-                foster open source development and enable us to explore new ways
-                of educating the public.
-            </h2>
-            <a href="https://wiresharkfoundation.org/pdf/wireshark-foundation-sponsorship-doc.pdf"
-                ><button class="primary-button">Explore Memberships</button></a
-            >
-        </div>
-    </Hero>
-    <div class="members-container">
-        <h2>Platinum Members</h2>
-        <div class="member-list">
-            {
-                sponsorLinks.map((sponsor) => {
-                    if (sponsor.sponsorshipLevel === MEMBERSHIP_LEVELS.PLATINUM) {
-                        return (
-                            <div>
-                                <a target="_blank" rel="noopenner noreferrer" href={sponsor.url}>
-                                    <img
-                                        alt={sponsor.name + " logo"}
-                                        src={sponsor.imgPath}
-                                    />
-                                </a>
-                            </div>
-                        )
-                    }
-                })
+<Layout title="Members & Sponsors">
+  <Hero
+    headline="Members & Sponsors"
+    subHeadline="Our members help build the future of packet analysis. They foster open source development & enable us to explore new ways of educating the public."
+    buttonText="Explore memberships"
+    buttonUrl={`${links.foundation.url}pdf/wireshark-foundation-sponsorship-doc.pdf`}
+  />
+  <ContainerWithBorder
+    class="max-w-full bg-background-inverted rounded-xl lg:max-w-4/5 m-0 lg:mx-auto"
+  >
+    <div class="grid gap-y-12 p-0 lg:p-4">
+      <Header as="h3">Platinum Members</Header>
+      <div class="member-container">
+        {
+          sponsorLinks.map((sponsor) => {
+            if (sponsor.sponsorshipLevel === MEMBERSHIP_LEVELS.PLATINUM) {
+              return (
+                <Link href={sponsor.url}>
+                  <img src={sponsor.imgPath} />
+                </Link>
+              );
             }
-        </div>
-        <h2>Gold Members</h2>
-        <div style="margin-bottom: 2rem" class="member-list">
-            {
-                sponsorLinks.map((sponsor) => {
-                    if (sponsor.sponsorshipLevel === MEMBERSHIP_LEVELS.GOLD) {
-                        return (
-                            <div>
-                                <a target="_blank" rel="noopenner noreferrer" href={sponsor.url}>
-                                    <img
-                                        alt={sponsor.name + " logo"}
-                                        src={sponsor.imgPath}
-                                    />
-                                </a>
-                            </div>
-                        )
-                    }
-                })
+          })
+        }
+      </div>
+      <Header as="h3">Gold Members</Header>
+      <div class="member-container">
+        {
+          sponsorLinks.map((sponsor) => {
+            if (sponsor.sponsorshipLevel === MEMBERSHIP_LEVELS.GOLD) {
+              return (
+                <Link href={sponsor.url}>
+                  <img src={sponsor.imgPath} />
+                </Link>
+              );
             }
-        </div>
-        <h2>Silver Members</h2>
-        <div style="margin-bottom: 2rem" class="member-list">
-            {
-                sponsorLinks.map((sponsor) => {
-                    if (sponsor.sponsorshipLevel === MEMBERSHIP_LEVELS.SILVER) {
-                        return (
-                            <div>
-                                <a target="_blank" rel="noopenner noreferrer" href={sponsor.url}>
-                                    <img
-                                        alt={sponsor.name + " logo"}
-                                        src={sponsor.imgPath}
-                                    />
-                                </a>
-                            </div>
-                        )
-                    }
-                })
+          })
+        }
+      </div>
+      <Header as="h3">Silver Members</Header>
+      <div class="member-container">
+        {
+          sponsorLinks.map((sponsor) => {
+            if (sponsor.sponsorshipLevel === MEMBERSHIP_LEVELS.SILVER) {
+              return (
+                <Link href={sponsor.url}>
+                  <img src={sponsor.imgPath} />
+                </Link>
+              );
             }
-        </div>
-        <h2>Other Members</h2>
-        <div class="member-list">
-            {
-                sponsorLinks.map((sponsor) => {
-                    if (sponsor.sponsorshipLevel !== MEMBERSHIP_LEVELS.PLATINUM && sponsor.sponsorshipLevel !== MEMBERSHIP_LEVELS.SILVER && sponsor.sponsorshipLevel !== MEMBERSHIP_LEVELS.GOLD) {
-                        return (
-                            <div>
-                                <a href={sponsor.url}>
-                                    <img
-                                        alt={sponsor.name + " logo"}
-                                        src={sponsor.imgPath}
-                                    />
-                                </a>
-                            </div>
-                        )
-                    }
-                })
+          })
+        }
+      </div>
+      <Header as="h3">Other Members</Header>
+      <div class="member-container">
+        {
+          sponsorLinks.map((sponsor) => {
+            if (
+              sponsor.sponsorshipLevel !== MEMBERSHIP_LEVELS.PLATINUM &&
+              sponsor.sponsorshipLevel !== MEMBERSHIP_LEVELS.SILVER &&
+              sponsor.sponsorshipLevel !== MEMBERSHIP_LEVELS.GOLD
+            ) {
+              return (
+                <Link href={sponsor.url}>
+                  <img src={sponsor.imgPath} />
+                </Link>
+              );
             }
-        </div>
+          })
+        }
+      </div>
     </div>
-</InfoPage>
+  </ContainerWithBorder>
+</Layout>

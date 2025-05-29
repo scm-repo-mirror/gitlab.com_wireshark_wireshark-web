@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20080107.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>New Video: ICMP Redirection (plus a Tech Talk)</h3>
-
-    <h4>January  7, 2008</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>New Video: ICMP Redirection (plus a Tech Talk)</h3>
+    <h4>January  7, 2008</h4> <p>
 Unless you have multiple routers on the same subnet, you should never
 see ICMP redirect packets. <a
 href="http://www.wiresharku.com/">Wireshark University's</a> Laura
@@ -22,9 +16,5 @@ in this issue.
 
 More videos are listed in <a href="/bibliography.html">our bibliography</a>.
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

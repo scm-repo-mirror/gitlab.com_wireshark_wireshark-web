@@ -1,19 +1,9 @@
 ---
 // Do not edit. Generated from ${yaml_source} by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark • News" is:raw>
-
-<section class="news-article">
-
-    <h3>${headline}</h3>
-
-    <h4>${date}</h4>
-
-${body}
-
-
-</section>
-
-</InfoPage>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>${headline}</h3>
+    <h4>${date}</h4> ${body} </section>
+</GenericPageLayout>

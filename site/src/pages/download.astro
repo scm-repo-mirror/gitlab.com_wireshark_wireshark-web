@@ -1,11 +1,113 @@
 ---
-import InfoPage from "../layouts/InfoPage.astro";
-import Download from "../components/Download/Download"
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import DownloadAccordion from "../components/DownloadAccordion.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import ContainerWithBorder from "../components/ContainerWithBorder.astro";
+import TwoColumnFeature from "../components/TwoColumnFeature.astro";
+import releaseNotesData from "../assets/json/ReleaseNotes.json";
+import { Card, Link, List, ListItem } from "wf-components";
+import links from "../utils/links";
+
+const description =
+  "Download Wireshark, the free & open source network protocol analyzer. See why millions around the world use Wireshark every day.";
+
+const GETTING_STARTED_CARD_DATA = [
+  {
+    headline: "User's Guide",
+    linkText: "Get Started",
+    linkUrl: links.docs.WSUG.url,
+  },
+  {
+    headline: links.faq.name,
+    linkText: "Get your questions answered",
+    linkUrl: links.faq.url,
+  },
+  {
+    headline: links.discord.name,
+    linkText: "Join the community",
+    linkUrl: links.discord.url,
+  },
+  {
+    headline: links.ask.name,
+    linkText: "Ask your questions here",
+    linkUrl: links.ask.url,
+  },
+];
 ---
 
-<InfoPage title="Wireshark · Download">
-    <script is:inline src="/mirrors.js" defer/>
-    <script is:inline src="/js/update_mirror_url.js" defer></script>
-    <script type="module">update_mirror_url();</script>
-    <Download />
-</InfoPage>
+<script define:vars={{ releaseNotesData }}>
+  window.addEventListener("DOMContentLoaded", () => {
+    const newestVersion = releaseNotesData[0].versions[0];
+    const newestVersionLink = `/docs/relnotes/wireshark-${newestVersion}`;
+    const twoColumnHeadline = document.querySelector("#patch-notes-headline");
+    const twoColumnSubHeadline = document.querySelector(
+      "#patch-notes-subheadline",
+    );
+    const twoColumnLink = document.querySelector("#patch-notes-link");
+
+    if (twoColumnHeadline && twoColumnSubHeadline && twoColumnLink) {
+      twoColumnHeadline.innerHTML = `Wireshark ${newestVersion}`;
+      twoColumnSubHeadline.innerHTML = `<a href="${newestVersionLink ? newestVersionLink : ""}">Full release notes</a>`;
+      twoColumnLink.setAttribute("href", newestVersionLink);
+    }
+
+    let relNotesMatches = [];
+
+    (async () => {
+      const res = await fetch(window.location.origin + newestVersionLink);
+      const resHtml = await res.text();
+
+      const whatsNewRegex = /<li>\s*<p>(.*?)<\/p>\s*<\/li>/g;
+      let match;
+      while ((match = whatsNewRegex.exec(resHtml)) !== null) {
+        relNotesMatches.push(match[1]);
+        if (relNotesMatches.length === 5) break;
+      }
+
+      const whatsChanged = document.getElementById("whats-changed");
+      if (whatsChanged) {
+        whatsChanged.innerHTML += relNotesMatches
+          .map((item) => `<p>• ${item}</p>`)
+          .join("");
+
+        whatsChanged.innerHTML += `<p class="mt-4">... and much more!</p>`;
+      }
+    })();
+  });
+</script>
+
+<Layout title="Download" description={description}>
+  <Hero
+    headline="Download Wireshark: Your Network Analysis Tool"
+    subHeadline="Choose your platform and start analyzing network traffic today."
+  />
+  <DownloadAccordion />
+  <section class="grid gap-8">
+    <SectionHeader headline="Latest Release Notes" />
+    <ContainerWithBorder>
+      <TwoColumnFeature headline="patch-notes" subHeadline="." headlineLink=" ">
+        <List class="-mt-4">
+          <ListItem id="whats-changed" title="What's Changed" />
+        </List>
+      </TwoColumnFeature>
+    </ContainerWithBorder>
+    <Link iconName="arrow-up-right" href={links.docs.relNotes.url} size="xs"
+      >Read all release notes</Link
+    >
+  </section>
+  <section class="grid gap-8">
+    <SectionHeader headline="Need Help Getting Started?" />
+    <div class="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1">
+      {
+        GETTING_STARTED_CARD_DATA.map((card) => (
+          <Card
+            headline={card.headline}
+            linkText={card.linkText}
+            linkUrl={card.linkUrl}
+          />
+        ))
+      }
+    </div>
+  </section>
+</Layout>

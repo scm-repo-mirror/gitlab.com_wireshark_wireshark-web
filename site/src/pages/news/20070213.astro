@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20070213.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>McAfee VirusScan False Positive</h3>
-
-    <h4>February 13, 2007</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>McAfee VirusScan False Positive</h3>
+    <h4>February 13, 2007</h4> <p>
 Since the release of Wireshark 0.99.5, several users
 <href url="https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=1368"
 name="have reported"> that McAfee VirusScan detected adware
@@ -41,9 +35,5 @@ McAfee Avert Labs - Bangalore<br>
 
 </div>
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20211215.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>Statement on Log4j</h3>
-
-    <h4>December 15, 2021</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>Statement on Log4j</h3>
+    <h4>December 15, 2021</h4> <p>
 A vulnerability was recently discovered in Log4j (<a href="https://nvd.nist.gov/vuln/detail/CVE-2021-44228">CVE-2021-44228</a>), a hugely popular Java logging library.
 We normally don't comment on news of this nature, but at the present time many organizations are scrambling and trying to identify which parts of their software inventory is and is not affected by this issue.
 We are posting this in order to help make that effort a bit easier.
@@ -21,9 +15,5 @@ We are posting this in order to help make that effort a bit easier.
 Neither Wireshark nor any of its web sites are affected by this vulnerability.
 For details, please see <a href="https://gitlab.com/wireshark/wireshark/-/issues/17783">issue 17783</a> in our tracker.
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

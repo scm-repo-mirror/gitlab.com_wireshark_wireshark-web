@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20060621.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>We're (still) #2!</h3>
-
-    <h4>June 21, 2006</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>We're (still) #2!</h3>
+    <h4>June 21, 2006</h4> <p>
 Fyodor (of <href url="http://www.insecure.org/" name="Nmap"> fame)
 recently completed another security tool survey.  Once again,
 Wireshark came in second only to <href url="http://www.nessus.org/"
@@ -19,9 +13,5 @@ name="Nessus">.<p>
 
 Check it out at <wireshark:self-link url="http://sectools.org/">!
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

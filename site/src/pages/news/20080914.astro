@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20080914.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>Wireshark 1.1.0 Development Release</h3>
-
-    <h4>September 14, 2008</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>Wireshark 1.1.0 Development Release</h3>
+    <h4>September 14, 2008</h4> <p>
 Wireshark 1.1.0 has been released. Installers for Windows, Mac OS X Intel 10.5,
 and source code is now available. This is a <b>development</b> release,
 intended to be used as a platform for testing new features. The latest
@@ -35,9 +29,5 @@ If you wish to try 1.1.0, you can download the following packages:
 Update: There was a problem with the Windows versions. We're working on
 a new release.
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

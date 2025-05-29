@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20181212.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>Wireshark 2.9.0 Development Release</h3>
-
-    <h4>December 12, 2018</h4>
-
-<p>Wireshark 2.9.0 has been released.
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>Wireshark 2.9.0 Development Release</h3>
+    <h4>December 12, 2018</h4> <p>Wireshark 2.9.0 has been released.
 </p>
 <p>This is a semi-experimental release intended to test new features for
 Wireshark 3.0.
@@ -90,9 +84,5 @@ shipped with Qt 5.9.7.</p>
 Official releases are available right now from the
 <a href="../download.html">download page</a>.
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

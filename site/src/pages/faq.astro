@@ -1,10 +1,8 @@
 ---
-import InfoPage from "../layouts/InfoPage.astro";
-import FAQContents from "../components/FAQContents/FAQContents.html";
+import FAQContents from "../components/FAQContents.astro";
+import GenericPageLayout from "../layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark · Frequently Asked Questions">
-    <section id="faq">
-        <FAQContents />
-    </section>
-</InfoPage>
+<GenericPageLayout>
+  <FAQContents />
+</GenericPageLayout>

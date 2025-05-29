@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20130109.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>Wireshark Wiki Security Incident</h3>
-
-    <h4>January  9, 2013</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>Wireshark Wiki Security Incident</h3>
+    <h4>January  9, 2013</h4> <p>
 On July 25, 2012 an intruder gained access to the server that hosts
 wiki.wireshark.org, blog.wireshark.org, and ask.wireshark.org. This intrusion
 went undetected until January 8, 2013.
@@ -70,9 +64,5 @@ As an added precaution all passwords on ask.wireshark.org and blog.wireshark.org
 <a href="http://pyfound.blogspot.com/2013/01/wikipythonorg-compromised.html">wiki.python.org Compromised</a><br/>
 </p>
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

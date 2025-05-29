@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20111107.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>#1 on SecTools.Org</h3>
-
-    <h4>November  7, 2011</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>#1 on SecTools.Org</h3>
+    <h4>November  7, 2011</h4> <p>
 Fyodor (of <href url="http://www.insecure.org/" name="Nmap"> fame)
 recently revamped <href url="http://sectools.org" name="SecTools.Org">.
 After <href url="/news/20060621.html" name="hovering for years in the second spot">
@@ -24,9 +18,5 @@ Thanks to all of the users and developers for making this happen!
 
 <p>
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

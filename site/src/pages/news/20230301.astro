@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20230301.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>Announcing the Wireshark Foundation</h3>
-
-    <h4>March  1, 2023</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>Announcing the Wireshark Foundation</h3>
+    <h4>March  1, 2023</h4> <p>
 We are excited to announce that the Wireshark community now has a permanent home: the Wireshark Foundation, a 501(c)(3) nonprofit.
 The foundation will host SharkFest, our developer and user conference, help to facilitate Wireshark's development, and support the community in other ways.
 </p>
@@ -20,9 +14,5 @@ The foundation will host SharkFest, our developer and user conference, help to f
 <p>
 You can learn more and donate at <a href="https://wiresharkfoundation.org">wiresharkfoundation.org</a>.
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

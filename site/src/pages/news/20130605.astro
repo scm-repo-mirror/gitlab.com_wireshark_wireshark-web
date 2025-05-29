@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20130605.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>Wireshark 1.10.0 Released</h3>
-
-    <h4>June  5, 2013</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>Wireshark 1.10.0 Released</h3>
+    <h4>June  5, 2013</h4> <p>
 Wireshark 1.10.0 has been released. Installers for Windows, OS X, and source code
 are now available.
 </p>
@@ -88,9 +82,5 @@ of thousands of IO units.
 Official releases are available right now from the
 <a href="../download.html">download page</a>.
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>

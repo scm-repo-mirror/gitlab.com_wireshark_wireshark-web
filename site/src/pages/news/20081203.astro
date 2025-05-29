@@ -1,17 +1,11 @@
 ---
 // Do not edit. Generated from _src/20081203.yml by create-news.py.
-import InfoPage from "../../layouts/InfoPage.astro";
+import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 ---
 
-<InfoPage title="Wireshark &#8226; News" is:raw>
-
-<section class="news-article">
-
-    <h3>New Book: Nmap Network Scanning</h3>
-
-    <h4>December  3, 2008</h4>
-
-<p>
+<GenericPageLayout title="News" is:raw>
+    <section class="news-article container"> <h3>New Book: Nmap Network Scanning</h3>
+    <h4>December  3, 2008</h4> <p>
 Fyodor writes: <i>
 "I'm happy to report that I've finally finished <a href="http://nmap.org/book/">my book on Nmap!</a>  It
 contains everything I've learned about network scanning from more than
@@ -23,9 +17,5 @@ Warner's written objections) pictures of Trinity hacking the Matrix :)."
 <p>
 Congratulations, Fyodor!
 </p>
-
-
-
-</section>
-
-</InfoPage>
+ </section>
+</GenericPageLayout>
