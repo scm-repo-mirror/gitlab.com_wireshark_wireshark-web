@@ -1,6 +1,4 @@
-@use "../styles/colors.module.scss";
-@use "../styles/fonts.module.scss";
-@use "../styles/breakpoints" as b;
+
 
 *::after,
 *::before {
@@ -21,10 +19,10 @@
   --secondary-background: #0052ff;
 
   a {
-    color: colors.$color-secondary;
+    // color: colors.$color-secondary;
   }
 
-  color: colors.$color-muted;
+  // color: colors.$color-muted;
 
   header {
     border-bottom: 1px solid #0052ff2e;
@@ -48,9 +46,7 @@ html,
 body {
   padding: 0;
   margin: 0;
-  font-family: fonts.$normal;
   line-height: 1.5;
-  background: var(--background);
 }
 
 * {
@@ -63,17 +59,12 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: fonts.$bold;
   line-height: 1.2;
 }
 
 h1 {
   font-size: 2em;
   margin: 0;
-
-  @media screen and (max-width: b.$mobile) {
-    font-size: 2rem;
-  }
 }
 
 // Tables
@@ -103,7 +94,7 @@ li {
 // Links
 
 a:hover {
-  color: colors.$color-primary;
+  // color: colors.$color-primary;
   cursor: pointer;
 }
 a:active {
@@ -111,11 +102,11 @@ a:active {
 }
 
 .aDark {
-  color: colors.$color-white;
+  // color: colors.$color-white;
 }
 
 .aDark:hover {
-  color: var(--color-off-white);
+  // color: var(--color-off-white);
 }
 
 // Other
@@ -139,7 +130,7 @@ pre {
 
 .primary-button {
   border: none;
-  background: colors.$color-primary;
+  // background: colors.$color-primary;
   color: white;
   padding: 1.5rem;
   font-size: 1.4rem;
@@ -155,7 +146,7 @@ pre {
 
 // <span class="separator">·</span>
 .separator {
-  color: colors.$color-gray;
+  // color: colors.$color-gray;
   padding-left: 0.25rem;
   padding-right: 0.25rem;
 }
@@ -169,23 +160,7 @@ pre {
   margin: 0 auto;
   margin-top: 10rem;
 
-  @media screen and (max-width: b.$tablet) {
-    padding: 2rem;
-  }
-}
-
-/*****************************
-// TOOLS DONATION BLOCK CSS //
-*****************************/
-
-.left-side {
-  display: inline-grid;
-  width: 50%;
-  padding: 1rem;
-
-  @media screen and (max-width: b.$tablet) {
-    width: 100%;
-  }
+  padding: 2rem;
 }
 
 // Asciidoctor
@@ -195,7 +170,6 @@ pre {
 .admonitionblock td.icon {
   padding-right: 1em;
   vertical-align: top;
-  font-family: fonts.$bold;
 }
 
 /******************
@@ -213,22 +187,6 @@ pre {
 #faq p {
   margin-top: 0;
   margin-bottom: 0.5rem;
-}
-
-/******************
-// HOMEPAGE CSS  //
-******************/
-// Including this id here since it wasn't working in the Card or Homepage scss modules
-// I think this is because I'm passing the css id as a prop to the component
-// so the ID is being applied after the render.
-#WiresharkU {
-  display: none;
-}
-
-#Wireshark4 {
-  @media screen and (min-width: b.$tablet) {
-      display: none;
-  }
 }
 
 /**************

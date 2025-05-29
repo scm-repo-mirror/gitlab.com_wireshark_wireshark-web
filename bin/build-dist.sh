@@ -12,7 +12,7 @@ while IFS= read -r idx_a ; do
     mv -v "$idx_a" "${idx_a/index.astro/default.astro}"
 done < <(find site/src/pages -mindepth 2 -name index.astro)
 
-yarn run astro build
+npm run astro build
 
 printf "Restoring source index files\n"
 while IFS= read -r def_a ; do
