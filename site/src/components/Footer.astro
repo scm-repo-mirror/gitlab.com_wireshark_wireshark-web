@@ -51,7 +51,11 @@ import SharkFinOutline from "../assets/img/shark-fin-outline.svg";
                         ))}
                         {idx === socialLinks.length && (
                             <li class="flex sm:justify-normal justify-center mt-2">
-                                <Button variant="secondary" size="xs">
+                                <Button
+                                    href={links.members.url}
+                                    variant="secondary"
+                                    size="xs"
+                                >
                                     Become a Member
                                 </Button>
                             </li>

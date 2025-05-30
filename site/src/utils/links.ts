@@ -23,7 +23,7 @@ const links = {
         name: "Gitlab",
         url: "https://gitlab.com/wireshark/wireshark/",
         bugs: {
-            name: "Bug Tracker",
+            name: "Issue Tracker",
             url: "https://gitlab.com/wireshark/wireshark/-/issues"
         },
         mergeRequests: {
@@ -353,10 +353,6 @@ export const siteLinks = [
                 name: "Sample Captures",
                 url: "/resources#sample-captures"
             },
-            {
-                name: "Books & Publications",
-                url: "/resources#books-and-publications"
-            }
         ]
     },
     {

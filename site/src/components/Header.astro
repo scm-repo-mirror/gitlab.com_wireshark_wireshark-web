@@ -1,15 +1,16 @@
 ---
 import Banner from "./Banner.astro";
-import WiresharkLogo from "../assets/img/wireshark-logo.svg";
+import WiresharkLogo from "@assets/img/wireshark-logo.svg";
 import { Button, Link, Icon } from "wf-components";
 import HeaderDropdown from "./HeaderDropdown.astro";
-import links from "../utils/links";
+import links from "@utils/links";
 import HeaderDropdownMobile from "./HeaderDropdownMobile.astro";
-import { siteLinks } from "../utils/links";
+import { siteLinks } from "@utils/links";
 ---
 
 <header class="sticky top-0 z-10">
     <Banner
+        withToggle
         message="Join us June 14-19 in Richmond, Virginia for SharkFest'25 US, the official Wireshark Developer and User Conference"
     />
     <nav
@@ -29,7 +30,7 @@ import { siteLinks } from "../utils/links";
                 <HeaderDropdown headerTitles={siteLinks} />
             </div>
         </div>
-        <div class="flex gap-8">
+        <div class="flex gap-8 items-center">
             <Button
                 id="donate-button"
                 class="pt-3"
