@@ -231,8 +231,10 @@ class Field:
             self.versions.appendleft(version)
 
 
-class PctTemplate(Template):
-    delimiter = '%'
+class DfrefTemplate(Template):
+    # This must match dfref-protocol-page.astro and must avoid
+    # collisions with valid JS and HTML.
+    delimiter = r'%dfref%'
 
 #
 # Main program
@@ -360,7 +362,7 @@ def main():
 
         if args.html_only:
             with open(protocols[proto_key].html_path(), mode='w', encoding='utf-8') as proto_f:
-                proto_f.write(PctTemplate(astro_proto_tmpl).substitute(proto_values))
+                proto_f.write(DfrefTemplate(astro_proto_tmpl).substitute(proto_values))
 
     if not args.html_only:
         astro_proto_list_path = os.path.join(top_dir, 'site', 'src', 'assets', 'json', 'ProtocolList.json')

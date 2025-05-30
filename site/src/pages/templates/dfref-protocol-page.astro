@@ -1,14 +1,17 @@
 ---
+// This is used by create-filter-directory.py to create display reference pages.
+// Display filter strings are substituted using a Python template using the
+// delimiter "%dfref", e.g. %dfref%{description}.
 import GenericPageLayout from "@layouts/GenericPageLayout.astro";
 
 const python_template = `
 <section id="display-filter-reference">
 
-<h2>Display Filter Reference: %{description}</h2>
+<h2>Display Filter Reference: %dfref%{description}</h2>
 
-<p><strong>Protocol field name:</strong> %{name}</p>
+<p><strong>Protocol field name:</strong> %dfref%{name}</p>
 
-<p><strong>Versions:</strong> %{versions}</p>
+<p><strong>Versions:</strong> %dfref%{versions}</p>
 
 <p><a href="../">Back to Display Filter Reference</a></p>
 
@@ -21,7 +24,7 @@ const python_template = `
     <th>Versions</th>
     </tr>
 
-%{fields}
+%dfref%{fields}
 
     </tbody></table>
 </p>
@@ -37,7 +40,7 @@ const python_template = `
     }
 </style>
 
-<GenericPageLayout title={"Display Filter Reference: %{description}"}>
+<GenericPageLayout title={"Display Filter Reference: %dfref%{description}"}>
     <section class="dfref container">
         <Fragment set:html={python_template} />
     </section>
