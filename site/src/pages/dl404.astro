@@ -1,34 +1,23 @@
 ---
-import Bare from "../layouts/Bare.astro";
+import GenericPageLayout from "../layouts/GenericPageLayout.astro";
+import { Paragraph, Link } from "wf-components";
 ---
 
-<Bare>
-<section class="oops">
+<GenericPageLayout>
+    <section class="container oops">
+        <h2>Oops.</h2>
 
-    <div class="logo">
-    <a href="/"><img
-        alt="Wireshark logo"
-        src="/assets/img/wireshark-logo.png"
-        height="40px"
-        width="150px"
-        /></a>
-    </div>
+        <Paragraph>We couldn't find the file you requested.</Paragraph>
 
-    <h2>Oops.</h2>
+        <Paragraph>
+            If you're looking for the latest version of Wireshark, try
+            <Link href="/download.html">the download page</Link>.
+        </Paragraph>
 
-    <p>
-    We couldn't find the file you requested.
-    </p>
-
-    <p>
-    If you're looking for the latest version of Wireshark, try
-    <a href="/download.html">the download page</a>.
-    </p>
-
-    <p>
-    If you're looking for an automated build, an older release, or another file, try
-    <a href="/download/">browsing the download area</a>.
-    </p>
-
-</section>
-</Bare>
+        <Paragraph>
+            If you're looking for an automated build, an older release, or
+            another file, try
+            <Link href="/download/">browsing the download area</Link>.
+        </Paragraph>
+    </section>
+</GenericPageLayout>

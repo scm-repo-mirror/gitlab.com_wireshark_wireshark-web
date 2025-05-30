@@ -1,10 +1,11 @@
 ---
-import InfoPage from "../layouts/InfoPage.astro";
+import GenericPageLayout from "../layouts/GenericPageLayout.astro";
 ---
+
 <style is:inline is:global>
-p.bib-cover {
-  vertical-align: top;
-}
+    p.bib-cover {
+        vertical-align: top;
+    }
 
     p.bib-cover img {
         float: left;
@@ -27,8 +28,8 @@ p.bib-cover {
     }
 </style>
 
-<InfoPage title="Wireshark · Bibliography">
-    <section id="bibliography">
+<GenericPageLayout title="Bibliography">
+    <section class="container" id="bibliography">
         {
             /* https://en.wikipedia.org/wiki/Wikipedia:Citing_sources/example_style */
         }
@@ -521,4 +522,4 @@ p.bib-cover {
             >. Press release.
         </p>
     </section>
-</InfoPage>
+</GenericPageLayout>

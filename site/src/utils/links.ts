@@ -409,10 +409,6 @@ export const siteLinks = [
                 name: links.ask.name,
                 url: links.ask.url
             },
-            {
-                name: links.members.name,
-                url: links.members.url,
-            }
         ]
     },
     {
