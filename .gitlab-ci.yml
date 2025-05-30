@@ -18,9 +18,10 @@ Build site:
     - cd ..
     - bin/gen-js-oui.py
     - bin/build-dist.sh
+    - mv --verbose dist/templates .
     - mv --verbose site/update .
-    - chmod -R u=rwX,go=rX dist update
-    - du -sm dist update
+    - chmod -R u=rwX,go=rX dist templates update
+    - du -sm dist templates update
     - echo "BUILD_JOB_ID=$CI_JOB_ID" >> build-job.env
     - cat build-job.env
   artifacts:
