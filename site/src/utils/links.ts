@@ -361,7 +361,7 @@ export const siteLinks = [
     },
     {
         name: "Tools",
-        url: "/tools",
+        url: "/tools/",
         subLinks: [
             {
                 name: "OUI Lookup",
