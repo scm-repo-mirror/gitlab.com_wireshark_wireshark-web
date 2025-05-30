@@ -63,9 +63,9 @@ const links = {
         name: "Export Regulations",
         url: "/export/"
     },
-    certification: {
+    certifications: {
         name: "",
-        url: "/certification"
+        url: "/certifications"
     },
     discord: {
         name: "Discord",
