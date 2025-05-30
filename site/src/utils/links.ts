@@ -1,7 +1,7 @@
 const links = {
     download: {
         name: "Download",
-        url: "/download"
+        url: "/download.html"
     },
     foundation: {
         name: "Wireshark Foundation",
