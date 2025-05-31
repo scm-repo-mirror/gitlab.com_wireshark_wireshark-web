@@ -1,0 +1,335 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Hero from "@components/Hero.astro";
+import wca from "@assets/img/wca.png";
+import {
+    Accordion,
+    AccordionItem,
+    Button,
+    Card,
+    Header,
+    Icon,
+    Link,
+    Paragraph,
+} from "wf-components";
+import ContainerWithBorder from "@components/ContainerWithBorder.astro";
+import links from "@utils/links";
+import SectionHeader from "@components/SectionHeader.astro";
+
+const description =
+    "The official certification from the Wireshark Foundation is now available! Learn about becoming a Wireshark Certified Analyst.";
+
+const EXAM_DETAILS_DATA = [
+    {
+        text: "exam questions",
+        logo: "help-circle",
+        number: "55-65",
+    },
+    {
+        text: "minutes to complete",
+        logo: "clock",
+        number: "120",
+    },
+    {
+        text: "per exam attempt",
+        logo: "dollar-sign",
+        number: "$349",
+    },
+];
+
+const TRAINING_CARD_DATA = [
+    {
+        headline: "Packet Pioneer",
+        link: "https://packetpioneer.com/courses/",
+        linkText: "Learn more",
+    },
+    {
+        headline: "Network Nerd",
+        link: "https://networknerd.guru",
+        linkText: "Learn more",
+    },
+    {
+        headline: "SCOS",
+        link: "https://scos.training/",
+        linkText: "Learn more",
+    },
+];
+---
+
+<Layout title="WCA (Wireshark Certified Analyst)" description={description}>
+    <Hero
+        headline="Wireshark Certified Analyst"
+        subHeadline="Wireshark Certification: Learn about the WCA-101 test and how to become an official Wireshark Certified Analyst"
+        image={wca}
+        imageAlt="Logo for the WCA"
+        buttonText="Take the Exam"
+        buttonUrl={links.wcaTest.url}
+        buttonText2="Exam Outline + Study Guide"
+        buttonUrl2={links.wcaObjectives.url}
+    />
+    <section>
+        <ContainerWithBorder>
+            <div class="grid gap-y-4 w-full m-auto">
+                <Header as="h3">
+                    Introducing: Wireshark Certified Analyst Certification!
+                </Header>
+                <Paragraph>
+                    This new certification is designed to formally recognize
+                    engineers who demonstrate professional-level proficiency in
+                    network protocol analysis and advanced troubleshooting using
+                    Wireshark.</Paragraph
+                >
+                <Paragraph
+                    >Targeted toward IT Operations, Security Operations, and
+                    Development teams, the WCA certification is ideal for
+                    individuals who already use Wireshark in their environment,
+                    or those ready to integrate it to elevate operational
+                    visibility and incident response capabilities.
+                </Paragraph>
+            </div>
+        </ContainerWithBorder>
+    </section>
+    <ContainerWithBorder noPadding>
+        <div
+            class="grid grow-flow-row lg:grid-flow-col lg:grid-cols-2 text-center"
+        >
+            <div
+                class="flex items-center flex-col gap-10 border-b border-b-border-card lg:border-r border-r-border-card p-10"
+            >
+                <Header as="h4">Why Get WCA Certified?</Header>
+                <ul
+                    class="text-left text-text list-disc ml-4 text-sm grid gap-y-1"
+                >
+                    <li>
+                        <b>Show off your real-world packet analysis skills</b>:
+                        Developed by Wireshark developers, engineers, and
+                        educators to showcase your unique, practical expertise.
+                    </li>
+                    <li>
+                        <b>Demonstrates detail-oriented troubleshooting:</b>
+                        Packets are full of subtle details, often missed even by
+                        experienced professionals.
+                    </li>
+                    <li>
+                        <b>Enhance your existing certifications:</b>
+                        While most certs focus on using or configuring systems, the
+                        WCA proves you understand how protocols actually work on
+                        the wire.
+                    </li>
+                    <li>
+                        <b
+                            >Easily recognized by non-technical managers and HR:</b
+                        >
+                        Protocol analysis can be hard to explain. WCA gives hiring
+                        teams a clear and trusted way to validate your skills.
+                    </li>
+                    <li>
+                        <b>Created by the Wireshark Foundation:</b>
+                        Backed by the nonprofit steward of Wireshark, the industry
+                        standard for packet analysis.
+                    </li>
+                </ul>
+            </div>
+            <div
+                class="flex text-left items-center flex-col gap-12 md:gap-8 p-10 relative"
+            >
+                <Header as="h4">Exam Details</Header>
+                <div class="grid gap-y-4">
+                    <Paragraph size="xs"
+                        >The WCA-101 exam is delivered through our trusted exam
+                        proctoring partner, Kryterion, via the Webassessor
+                        platform. Webassessor gives candidates the flexibility
+                        to choose how they test, either in person at a Kryterion
+                        testing center located worldwide, or online using a
+                        secure browser and live video proctor.</Paragraph
+                    >
+                    <Paragraph size="xs">
+                        Candidates are allowed one exam attempt every 15 days.
+                    </Paragraph>
+                </div>
+                <div
+                    class="grid grid-cols-1 sm:grid-cols-3 gap-5 w-full gap-y-12 items-center"
+                >
+                    {
+                        EXAM_DETAILS_DATA.map((item) => (
+                            <div class="flex flex-col items-center gap-y-1.5 h-full">
+                                <div class="flex items-center h-full">
+                                    <Icon
+                                        name={item.logo}
+                                        fill="currentColor"
+                                        size="huge"
+                                    />
+                                </div>
+                                <Header class="mt-2" as="h4">
+                                    {item.number}
+                                </Header>
+                                <Paragraph
+                                    class="text-center"
+                                    size="xs"
+                                    text={item.text}
+                                />
+                            </div>
+                        ))
+                    }
+                </div>
+                <Link href={links.wcaTest.url}
+                    ><Button>Register for WCA-101</Button></Link
+                >
+            </div>
+        </div>
+    </ContainerWithBorder>
+    <section class="grid gap-y-4">
+        <SectionHeader headline="Detailed Exam Objectives" subHeadline=" ">
+            The exam objectives were developed by a team of Wireshark
+            developers, protocol experts, network and security engineers, and
+            experienced educators, ensuring candidates demonstrate the
+            real-world skills and knowledge used by professional network
+            protocol analysts.<br /><br />
+            <Link href={links.wcaObjectives.url}
+                >Download WCA-101 Exam Objectives PDF</Link
+            >
+        </SectionHeader>
+        <Accordion class="mt-8" variant="numbered">
+            <AccordionItem title="Utilize key features of Wireshark">
+                <>
+                    • Open, save, and close files, and export specified packets.<br
+                    />
+                    • Describe the difference between different capture file formats,
+                    especially pcap and pcapng.<br />
+                    • Export objects from packet captures.<br />
+                    • Use 'Find Packet' to locate packets of interest.<br />
+                    • Use the packet and file comments feature.<br />
+                    • Set/Unset Gme reference.<br />
+                    • Apply different Gme formats in a capture.<br />
+                    • Describe how Wireshark applies different name resolution options.
+                    Configure name resolution.<br />
+                    • Use 'Decode as' feature.<br />
+                    • Use 'Capture File ProperGes' to identify key information about
+                    the capture.<br />
+                    • Use 'Protocol Hierarchy' to identify key protocols in a capture.<br
+                    />
+                    • Use 'Conversations' to identify key communications in a capture.<br
+                    />
+                    • Use 'Endpoints' to analyze host traffic in a capture.<br
+                    />
+                    • Create and interpret an I/O graph that shows packets/s or bits/s
+                    for a given display filter.<br />
+                    • Distinguish between actual bytes captured and fields generated
+                    by the Wireshark dissectors. (shown in [ ])<br />
+                    • Use 'Follow TCP/UDP' stream.
+                </>
+            </AccordionItem>
+            <AccordionItem
+                title="Utilize different methods of Capturing Traffic"
+            >
+                <>
+                    • Compare and contrast the benefits of different methods
+                    used for traffic capture. (Direct on Endpoint, Network Tap,
+                    Infrastructure Device, Port Mirror, Multi-Point Capture)<br
+                    />
+                    • Select the appropriate interface to capture traffic in Wireshark.<br
+                    />
+                    • Start/Stop/Restart Capture in Wireshark.<br />
+                    • Limit capture by file size, packets, or duration.<br />
+                    • Implement a Ring Buffer.<br />
+                    • Save a capture.<br />
+                    • Export specified packets to a new file.<br />
+                    • Capture traffic using command line tools.<br />
+                    • Describe the purpose of using promiscuous or monitor mode during
+                    a capture
+                </>
+            </AccordionItem>
+            <AccordionItem
+                title="Filter traffic using capture and display filters."
+            >
+                <>
+                    • Compare and contrast Display Filters and Capture Filters.<br
+                    />
+                    • Implement a Capture Filter to capture only traffic from a single
+                    protocol, IP address, MAC address, or port (range).<br />
+                    • Use multiple methods to create a Display Filter to isolate
+                    traffic for a single protocol or a property of a protocol. (manual
+                    entry, right click, drag/drop)<br />
+                    • Use membership filters (tcp.port in &#123;80,443&#125; )<br
+                    />
+                    • Use logical operators to connect multiple filters together.<br
+                    />
+                    • Create a button for easy access to a Display Filter.<br />
+                    • Identify situations where a Display Filter will show incomplete
+                    or excess results (i.e. filter<br />
+                    for HTTP, but do not see the TCP handshake)<br />
+                    • Identify the behavior of using ! (not) in different parts of
+                    filter logic by explaining the<br />
+                    implicit 'any' and 'all' qualifiers.<br />
+                    • Apply filters from Statistics &gt; Conversations and Statistics
+                    &gt; Endpoints. <br />
+                    • Create a filter using generated fields in Wireshark.
+                </>
+            </AccordionItem>
+            <AccordionItem
+                title="Configure, adapt, and use the Wireshark interface for different scenarios."
+            >
+                <>
+                    • Identify key components of the GUI (packet list, hex view,
+                    packet details, etc.).<br />
+                    • Modify panes with a different layout/features.<br />
+                    • Describe the value of using profiles.<br />
+                    • Create/modify/copy a profile.<br />
+                    • Describe the importance of columns in troubleshooting.<br
+                    />
+                    • Use multiple methods to add a column.<br />
+                    • Use coloring rules to highlight packets.<br />
+                    • Use the minimap (colored sidebar) to quickly locate packets
+                    of interest. <br />
+                    • Use the 'Colorize Conversation' feature.<br />
+                    • Understand the importance of protocol preferences in your analysis.<br
+                    />
+                    • Use the mark/unmark packet feature.
+                </>
+            </AccordionItem>
+            <AccordionItem
+                title="Identify and explain common network protocols"
+            >
+                <>
+                    • ETHERNET, ARP, IPv4, ICMPv4, IPv6, ICMPv6, UDP, DHCPv4,
+                    DNS, TCP
+                </>
+            </AccordionItem>
+            <AccordionItem
+                title="Use Wireshark to troubleshoot common issues with protocols"
+            >
+                <>
+                    • Determine network topology only using information in a
+                    packet capture.<br />
+                    • Perform TCP sequence and acknowledgment number analysis.<br
+                    />
+                    • Distinguish server performance from slow transfer Gmes (for
+                    instance in HTTP).<br />
+                    • Identify the effect of high RTT on request/response protocols.
+                    (For example: HTTP, SMB, SQL)<br />
+                    • Identify the effect of a low window size in combination with
+                    high RTT.<br />
+                    • Given a capture, identify potential network communication issues
+                    using information from ARP, DHCP, and ICMP.
+                </>
+            </AccordionItem>
+        </Accordion>
+    </section>
+    <section class="grid gap-y-4">
+        <SectionHeader
+            headline="Wireshark Certified Analyst Training"
+            subHeadline="Ready to get certified? The Wireshark Foundation partners with talented engineers and educators to provide high quality training for the certification exam. Whether you prefer self-paced learning or instructor-led courses, you'll find the perfect training options to fit your needs"
+        />
+        <div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 min-h-75">
+            {
+                TRAINING_CARD_DATA.map((card) => (
+                    <Card
+                        headline={card.headline}
+                        linkText={card.linkText}
+                        linkUrl={card.link}
+                    />
+                ))
+            }
+        </div>
+    </section>
+</Layout>
