@@ -81,7 +81,9 @@ import { siteLinks } from "@utils/links";
     </nav>
 </header>
 
-<script>
+<script define:vars={{ siteLinks }}>
+    import { siteLinks } from "@utils/links";
+
     // Responsive mobile menu toggle
     document.addEventListener("DOMContentLoaded", () => {
         const menuButton = document.getElementById("mobile-menu-button");
@@ -108,6 +110,23 @@ import { siteLinks } from "@utils/links";
                 menuButton?.getAttribute("aria-expanded") === "true"
             ) {
                 menuButton?.click(); // Simulate click to close
+            }
+        });
+
+        siteLinks.forEach((item) => {
+            const subLinks = item.subLinks;
+            if (subLinks) {
+                const subMenu = document.getElementById(
+                    `${item.name}-subLinks`,
+                );
+                const parentItem = document.getElementById(item.name);
+
+                parentItem?.addEventListener("click", () => {
+                    const isVisible =
+                        subMenu?.classList.contains("hidden") === false;
+                    subMenu?.classList.toggle("hidden", isVisible);
+                    subMenu?.setAttribute("aria-hidden", isVisible.toString());
+                });
             }
         });
     });
