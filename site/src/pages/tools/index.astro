@@ -26,8 +26,12 @@ import BannerAds from "@components/BannerAds.astro";
 const description =
     "Use tools available from the Wireshark team, including the OUI Lookup and IPv4/IPv6 Test tools.";
 
-const tools = Object.keys(import.meta.glob("./tools/*.astro"));
-const toolLinks = tools.map((tool) => tool.replace(/[.]+|astro/g, ""));
+const tools = Object.keys(import.meta.glob("/src/pages/tools/*.astro"));
+const toolLinks = tools.map((tool) =>
+    tool.replace(/\/src\/pages|[.]+|astro/g, ""),
+);
+
+console.log("Tool links:", tools);
 
 const toolData = [
     {

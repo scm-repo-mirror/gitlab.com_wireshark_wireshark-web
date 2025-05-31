@@ -3,104 +3,110 @@ import { Button, Header, Paragraph } from "wf-components";
 import { Image } from "astro:assets";
 
 interface Props {
-  headline: string;
-  subHeadline?: string;
-  variant?: "default" | "blog";
-  image?: ImageMetadata | string;
-  imageAlt?: string;
-  buttonText?: string;
-  buttonUrl?: string;
-  buttonText2?: string;
-  buttonUrl2?: string;
-  author?: string;
-  date?: string;
-  categories?: string[];
+    headline: string;
+    subHeadline?: string;
+    variant?: "default" | "blog";
+    image?: ImageMetadata | string;
+    imageAlt?: string;
+    buttonText?: string;
+    buttonUrl?: string;
+    buttonText2?: string;
+    buttonUrl2?: string;
+    author?: string;
+    date?: string;
+    categories?: string[];
 }
 
 const {
-  headline,
-  subHeadline,
-  variant = "default",
-  image,
-  imageAlt,
-  buttonText,
-  buttonUrl,
-  buttonText2,
-  buttonUrl2,
-  author,
-  date,
-  categories,
+    headline,
+    subHeadline,
+    variant = "default",
+    image,
+    imageAlt,
+    buttonText,
+    buttonUrl,
+    buttonText2,
+    buttonUrl2,
+    author,
+    date,
+    categories,
 } = Astro.props;
 ---
 
 <section
-  class={`before:bg-[url(/img/hero-background.webp)] before:bg-cover before:lg:bg-contain
+    class={`before:bg-[url(/img/hero-background.webp)] before:bg-cover before:lg:bg-contain
   before:content-[''] before:absolute before:h-[650px]
   before:inset-0 before:block before:bg-gradient-to-b
   before:dark:from-action/80 before:to-background before:opacity-30 before:z-[-5]
   before:from-text/15 before:dark:opacity-35
-  flex -mt-[66px] ${variant === "default" && "sm:pt-24 lg:pt-48"} pt-24 items-center w-full max-w-screen overflow-x-hidden px-0
+  flex -mt-[66px] ${variant === "default" && "sm:pt-40 lg:pt-48"} pt-40 items-center w-full max-w-screen overflow-x-hidden px-0
   flex-row md:flex-col-reverse lg:flex-row gap-16`}
 >
-  <div
-    class={`${image ? "xl:max-w-[790px]" : "w-full"} flex flex-col items-center sm:items-start gap-8 text-center sm:text-left`}
-  >
-    <Header as="h5">
-      {
-        categories &&
-          categories.map((category, idx) =>
-            idx < categories.length - 1 ? category + " | " : category,
-          )
-      }
-    </Header>
-    <Header
-      class="drop-shadow-[1.2px_1.2px_100.2px_rgba(183,203,248,1)] dark:drop-shadow-none"
-      as={variant === "blog" ? "h2" : "h1"}
-      size="hero">{headline}</Header
+    <div
+        class={`${image ? "xl:max-w-[790px]" : "w-full"} flex flex-col items-center sm:items-start gap-8 text-center sm:text-left`}
     >
-    <Paragraph size="lg" text={subHeadline} />
-    <div class="flex gap-x-4">
-      {
-        buttonText && (
-          <Button class="w-full sm:w-fit" href={buttonUrl} text={buttonText} />
-        )
-      }
-      {
-        buttonText2 && (
-          <Button
-            class="w-full sm:w-fit"
-            href={buttonUrl2}
-            text={buttonText2}
-          />
-        )
-      }
-      {
-        author && date && (
-          <div class="flex">
-            <Paragraph size="sm">
-              by {author} | {new Date(date).toDateString()}
-            </Paragraph>
-          </div>
-        )
-      }
+        <Header as="h5">
+            {
+                categories &&
+                    categories.map((category, idx) =>
+                        idx < categories.length - 1
+                            ? category + " | "
+                            : category,
+                    )
+            }
+        </Header>
+        <Header
+            class="drop-shadow-[1.2px_1.2px_100.2px_rgba(183,203,248,1)] dark:drop-shadow-none"
+            as={variant === "blog" ? "h2" : "h1"}
+            size="hero">{headline}</Header
+        >
+        <Paragraph size="lg" text={subHeadline} />
+        <div class="flex gap-x-4">
+            {
+                buttonText && (
+                    <Button
+                        class="w-full sm:w-fit"
+                        href={buttonUrl}
+                        text={buttonText}
+                    />
+                )
+            }
+            {
+                buttonText2 && (
+                    <Button
+                        class="w-full sm:w-fit"
+                        href={buttonUrl2}
+                        text={buttonText2}
+                    />
+                )
+            }
+            {
+                author && date && (
+                    <div class="flex">
+                        <Paragraph size="sm">
+                            by {author} | {new Date(date).toDateString()}
+                        </Paragraph>
+                    </div>
+                )
+            }
+        </div>
     </div>
-  </div>
-  {
-    image && (
-      <div class="px-12 lg:w-fit w-72 hidden md:block">
-        {typeof image === "object" ? (
-          <Image
-            src={image}
-            class="drop-shadow-2xl"
-            format={image.format}
-            alt={imageAlt ?? "Hero Image"}
-            width={image.width}
-            height={image.height}
-          />
-        ) : (
-          <img src={image} alt={imageAlt} />
-        )}
-      </div>
-    )
-  }
+    {
+        image && (
+            <div class="px-12 lg:w-fit w-72 hidden md:block">
+                {typeof image === "object" ? (
+                    <Image
+                        src={image}
+                        class="drop-shadow-2xl"
+                        format={image.format}
+                        alt={imageAlt ?? "Hero Image"}
+                        width={image.width}
+                        height={image.height}
+                    />
+                ) : (
+                    <img src={image} alt={imageAlt} />
+                )}
+            </div>
+        )
+    }
 </section>

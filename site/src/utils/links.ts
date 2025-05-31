@@ -294,10 +294,6 @@ export const siteLinks = [
         url: links.download.url,
         subLinks: [
             {
-                name: links.download.name,
-                url: links.download.url
-            },
-            {
                 name: "Source Code",
                 url: "https://gitlab.com/wireshark/wireshark/"
             },
