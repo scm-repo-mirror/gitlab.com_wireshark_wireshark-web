@@ -23,7 +23,7 @@ const EXAM_DETAILS_DATA = [
     {
         text: "exam questions",
         logo: "help-circle",
-        number: "55-65",
+        number: "50-60",
     },
     {
         text: "minutes to complete",
@@ -39,8 +39,8 @@ const EXAM_DETAILS_DATA = [
 
 const TRAINING_CARD_DATA = [
     {
-        headline: "Packet Pioneer",
-        link: "https://packetpioneer.com/courses/",
+        headline: "Learn Wireshark with Industry Expert Chris Greer",
+        link: "https://packetpioneer.com/courses/wca",
         linkText: "Learn more",
     },
     {
@@ -53,6 +53,11 @@ const TRAINING_CARD_DATA = [
         link: "https://scos.training/",
         linkText: "Learn more",
     },
+    {
+        headline: "SYN-BIT",
+        link: "https://syn-bit.nl/",
+        linkText: "Learn more",
+    },
 ];
 ---
 
@@ -62,9 +67,9 @@ const TRAINING_CARD_DATA = [
         subHeadline="Wireshark Certification: Learn about the WCA-101 test and how to become an official Wireshark Certified Analyst"
         image={wca}
         imageAlt="Logo for the WCA"
-        buttonText="Take the Exam"
+        buttonText="Register for Exam"
         buttonUrl={links.wcaTest.url}
-        buttonText2="Exam Outline + Study Guide"
+        buttonText2="Exam Objectives"
         buttonUrl2={links.wcaObjectives.url}
     />
     <section>
@@ -320,7 +325,7 @@ const TRAINING_CARD_DATA = [
             headline="Wireshark Certified Analyst Training"
             subHeadline="Ready to get certified? The Wireshark Foundation partners with talented engineers and educators to provide high quality training for the certification exam. Whether you prefer self-paced learning or instructor-led courses, you'll find the perfect training options to fit your needs"
         />
-        <div class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 min-h-75">
+        <div class="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 min-h-75">
             {
                 TRAINING_CARD_DATA.map((card) => (
                     <Card
