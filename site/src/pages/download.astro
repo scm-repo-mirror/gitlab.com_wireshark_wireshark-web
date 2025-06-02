@@ -6,108 +6,126 @@ import SectionHeader from "../components/SectionHeader.astro";
 import ContainerWithBorder from "../components/ContainerWithBorder.astro";
 import TwoColumnFeature from "../components/TwoColumnFeature.astro";
 import releaseNotesData from "../assets/json/ReleaseNotes.json";
-import { Card, Link, List, ListItem } from "wf-components";
+import { Card, Link, List, ListItem, Paragraph } from "wf-components";
 import links from "../utils/links";
 
 const description =
-  "Download Wireshark, the free & open source network protocol analyzer. See why millions around the world use Wireshark every day.";
+    "Download Wireshark, the free & open source network protocol analyzer. See why millions around the world use Wireshark every day.";
 
 const GETTING_STARTED_CARD_DATA = [
-  {
-    headline: "User's Guide",
-    linkText: "Get Started",
-    linkUrl: links.docs.WSUG.url,
-  },
-  {
-    headline: links.faq.name,
-    linkText: "Get your questions answered",
-    linkUrl: links.faq.url,
-  },
-  {
-    headline: links.discord.name,
-    linkText: "Join the community",
-    linkUrl: links.discord.url,
-  },
-  {
-    headline: links.ask.name,
-    linkText: "Ask your questions here",
-    linkUrl: links.ask.url,
-  },
+    {
+        headline: "User's Guide",
+        linkText: "Get Started",
+        linkUrl: links.docs.WSUG.url,
+    },
+    {
+        headline: links.faq.name,
+        linkText: "Get your questions answered",
+        linkUrl: links.faq.url,
+    },
+    {
+        headline: links.discord.name,
+        linkText: "Join the community",
+        linkUrl: links.discord.url,
+    },
+    {
+        headline: links.ask.name,
+        linkText: "Ask your questions here",
+        linkUrl: links.ask.url,
+    },
 ];
 ---
 
 <script define:vars={{ releaseNotesData }}>
-  window.addEventListener("DOMContentLoaded", () => {
-    const newestVersion = releaseNotesData[0].versions[0];
-    const newestVersionLink = `/docs/relnotes/wireshark-${newestVersion}`;
-    const twoColumnHeadline = document.querySelector("#patch-notes-headline");
-    const twoColumnSubHeadline = document.querySelector(
-      "#patch-notes-subheadline",
-    );
-    const twoColumnLink = document.querySelector("#patch-notes-link");
+    window.addEventListener("DOMContentLoaded", () => {
+        const newestVersion = releaseNotesData[0].versions[0];
+        const newestVersionLink = `/docs/relnotes/wireshark-${newestVersion}`;
+        const twoColumnHeadline = document.querySelector(
+            "#patch-notes-headline",
+        );
+        const twoColumnSubHeadline = document.querySelector(
+            "#patch-notes-subheadline",
+        );
+        const twoColumnLink = document.querySelector("#patch-notes-link");
 
-    if (twoColumnHeadline && twoColumnSubHeadline && twoColumnLink) {
-      twoColumnHeadline.innerHTML = `Wireshark ${newestVersion}`;
-      twoColumnSubHeadline.innerHTML = `<a href="${newestVersionLink ? newestVersionLink : ""}">Full release notes</a>`;
-      twoColumnLink.setAttribute("href", newestVersionLink);
-    }
-
-    let relNotesMatches = [];
-
-    (async () => {
-      const res = await fetch(window.location.origin + newestVersionLink);
-      const resHtml = await res.text();
-
-      const whatsNewRegex = /<li>\s*<p>(.*?)<\/p>\s*<\/li>/g;
-      let match;
-      while ((match = whatsNewRegex.exec(resHtml)) !== null) {
-        relNotesMatches.push(match[1]);
-        if (relNotesMatches.length === 5) break;
-      }
-
-      const whatsChanged = document.getElementById("whats-changed");
-      if (whatsChanged) {
-        whatsChanged.innerHTML += relNotesMatches
-          .map((item) => `<p>• ${item}</p>`)
-          .join("");
-
-        whatsChanged.innerHTML += `<p class="mt-4">... and much more!</p>`;
-      }
-    })();
-  });
+        if (twoColumnHeadline && twoColumnSubHeadline && twoColumnLink) {
+            twoColumnHeadline.innerHTML = `Wireshark ${newestVersion}`;
+            twoColumnSubHeadline.innerHTML = `<a href="${newestVersionLink ? newestVersionLink : ""}">Full release notes</a>`;
+            twoColumnLink.setAttribute("href", newestVersionLink);
+        }
+    });
 </script>
-
 <Layout title="Download" description={description}>
-  <Hero
-    headline="Download Wireshark: Your Network Analysis Tool"
-    subHeadline="Choose your platform and start analyzing network traffic today."
-  />
-  <DownloadAccordion />
-  <section class="grid gap-8">
-    <SectionHeader headline="Latest Release Notes" />
-    <ContainerWithBorder>
-      <TwoColumnFeature headline="patch-notes" subHeadline="." headlineLink=" ">
-        <List class="-mt-4">
-          <ListItem id="whats-changed" title="What's Changed" />
-        </List>
-      </TwoColumnFeature>
-    </ContainerWithBorder>
-    <Link iconName="arrow-up-right" href={links.docs.relNotes.url} size="xs"
-      >Read all release notes</Link
-    >
-  </section>
-  <section class="grid gap-8">
-    <SectionHeader headline="Need Help Getting Started?" />
-    <div class="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1">
-      {
-        GETTING_STARTED_CARD_DATA.map((card) => (
-          <Card
-            headline={card.headline}
-            linkText={card.linkText}
-            linkUrl={card.linkUrl}
-          />
-        ))
-      }
-    </div>
-  </section>
+    <Hero
+        headline="Download Wireshark: Your Network Analysis Tool"
+        subHeadline="Choose your platform and start analyzing network traffic today."
+    />
+    <DownloadAccordion />
+    <section class="grid gap-8">
+        <SectionHeader headline="Latest Release Notes" />
+        <ContainerWithBorder>
+            <TwoColumnFeature
+                headline="patch-notes"
+                subHeadline="."
+                headlineLink=" "
+            >
+                <List class="-mt-4">
+                    <ListItem id="whats-changed" title="What's Changed">
+                        <>
+                            <Paragraph>
+                                • Bug in EtherCAT dissector with ECS order. <a
+                                    href="https://gitlab.com/wireshark/wireshark/-/issues/13718"
+                                    >Issue 13718</a
+                                >.
+                            </Paragraph>
+                            <Paragraph>
+                                • Conversation dialog columns return to default
+                                width on each new packet in live capture. <a
+                                    href="https://gitlab.com/wireshark/wireshark/-/issues/15978"
+                                    >Issue 15978</a
+                                >.
+                            </Paragraph>
+                            <Paragraph>
+                                • Tests fail in LTO-enabled builds in
+                                Ubuntu/Debian. <a
+                                    href="https://gitlab.com/wireshark/wireshark/-/issues/18216"
+                                    >Issue 18216</a
+                                >.
+                            </Paragraph>
+                            <Paragraph>
+                                • Incorrect conditions in BFCP dissector. <a
+                                    href="https://gitlab.com/wireshark/wireshark/-/issues/18717"
+                                    >Issue 18717</a
+                                >.
+                            </Paragraph>
+                            <Paragraph>
+                                • Static build fails on Ubuntu 24.04 because the
+                                c-ares library isn't found. <a
+                                    href="https://gitlab.com/wireshark/wireshark/-/issues/20343"
+                                    >Issue 20343</a
+                                >.
+                            </Paragraph><p class="mt-4">... and much more!</p>
+                        </>
+                    </ListItem>
+                </List>
+            </TwoColumnFeature>
+        </ContainerWithBorder>
+        <Link iconName="arrow-up-right" href={links.docs.relNotes.url} size="xs"
+            >Read all release notes</Link
+        >
+    </section>
+    <section class="grid gap-8">
+        <SectionHeader headline="Need Help Getting Started?" />
+        <div class="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1">
+            {
+                GETTING_STARTED_CARD_DATA.map((card) => (
+                    <Card
+                        headline={card.headline}
+                        linkText={card.linkText}
+                        linkUrl={card.linkUrl}
+                    />
+                ))
+            }
+        </div>
+    </section>
 </Layout>
