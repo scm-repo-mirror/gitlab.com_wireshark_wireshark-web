@@ -64,7 +64,7 @@ const links = {
         url: "/export/"
     },
     certifications: {
-        name: "WCA Certification",
+        name: "Certifications",
         url: "/certifications"
     },
     discord: {
