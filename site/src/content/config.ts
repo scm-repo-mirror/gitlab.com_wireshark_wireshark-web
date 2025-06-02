@@ -5,7 +5,7 @@ const blog = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/data/blog" }),
   schema: z.object({
     title: z.string(),
-    author: z.string(),
+    author: z.union([z.string(), z.array(z.string())]),
     type: z.string(),
     categories: z.array(z.enum(['Announcement', 'Security', 'Tools'])),
     date: z.preprocess(
