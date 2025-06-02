@@ -64,7 +64,7 @@ const links = {
         url: "/export/"
     },
     certifications: {
-        name: "",
+        name: "WCA Certification",
         url: "/certifications"
     },
     discord: {
@@ -316,8 +316,8 @@ export const siteLinks = [
                 url: links.docs.WSUG.url
             },
             {
-                name: "Wireshark University",
-                url: "/learn#wireshark-university"
+                name: links.certifications.name,
+                url: links.certifications.url
             },
             {
                 name: links.faq.name,
