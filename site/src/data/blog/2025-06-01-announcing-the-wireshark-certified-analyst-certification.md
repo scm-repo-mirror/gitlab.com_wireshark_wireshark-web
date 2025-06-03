@@ -47,5 +47,5 @@ Passing candidates will demonstrate skills above the level of a typical CCNA-cer
 
 The Wireshark Foundation continues to support the open-source community and improve network analysis education worldwide. The WCA-101 certification complements this mission by giving employers a meaningful way to assess technical capability in a critical tool that remains free thanks to the support of generous donors and sponsors.
 
-For more information, exam registration, and a complete list of learning objectives, visit:  https://www.wireshark.org/certifications
+For more information, exam registration, and a complete list of learning objectives, visit:  <a class="break-all" href="/certifications">wireshark.org/certifications</a>
 
