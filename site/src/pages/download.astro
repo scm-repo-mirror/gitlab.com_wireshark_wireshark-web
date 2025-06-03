@@ -6,9 +6,9 @@ import SectionHeader from "../components/SectionHeader.astro";
 import ContainerWithBorder from "../components/ContainerWithBorder.astro";
 import TwoColumnFeature from "../components/TwoColumnFeature.astro";
 import releaseNotesData from "../assets/json/ReleaseNotes.json";
-import { Card, Link, List } from "wf-components";
-import WhatsChanged from "@components/WhatsChanged.astro";
+import { Card, Link, List, ListItem } from "wf-components";
 import links from "../utils/links";
+import WhatsChanged from "@components/WhatsChanged.astro";
 
 const description =
     "Download Wireshark, the free & open source network protocol analyzer. See why millions around the world use Wireshark every day.";
@@ -54,29 +54,6 @@ const GETTING_STARTED_CARD_DATA = [
             twoColumnSubHeadline.innerHTML = `<a href="${newestVersionLink ? newestVersionLink : ""}">Full release notes</a>`;
             twoColumnLink.setAttribute("href", newestVersionLink);
         }
-
-        let relNotesMatches = [];
-
-        (async () => {
-            const res = await fetch(window.location.origin + newestVersionLink);
-            const resHtml = await res.text();
-
-            const whatsNewRegex = /<li>\s*<p>(.*?)<\/p>\s*<\/li>/g;
-            let match;
-            while ((match = whatsNewRegex.exec(resHtml)) !== null) {
-                relNotesMatches.push(match[1]);
-                if (relNotesMatches.length === 5) break;
-            }
-
-            const whatsChanged = document.getElementById("whats-changed");
-            if (whatsChanged) {
-                whatsChanged.innerHTML += relNotesMatches
-                    .map((item) => `<p>• ${item}</p>`)
-                    .join("");
-
-                whatsChanged.innerHTML += `<p class="mt-4">... and much more!</p>`;
-            }
-        })();
     });
 </script>
 
@@ -95,7 +72,9 @@ const GETTING_STARTED_CARD_DATA = [
                 headlineLink=" "
             >
                 <List class="-mt-4">
-                    <WhatsChanged />
+                    <ListItem id="whats-changed" title="What's Changed">
+                        <WhatsChanged />
+                    </ListItem>
                 </List>
             </TwoColumnFeature>
         </ContainerWithBorder>
