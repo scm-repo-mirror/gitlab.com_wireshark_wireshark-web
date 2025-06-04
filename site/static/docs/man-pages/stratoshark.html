@@ -177,10 +177,6 @@ of size one megabyte each.</p>
 </div>
 </div>
 </dd>
-</dl>
-</div>
-<div class="dlist">
-<dl>
 <dt class="hdlist1">-c  &lt;capture event count&gt;</dt>
 <dd>
 <p>Set the maximum number of events to read when capturing live
@@ -206,15 +202,11 @@ currently only displays the first comment of a capture file.</p>
 </div>
 </div>
 </dd>
-<dt class="hdlist1">-D|--list-interfaces</dt>
+<dt class="hdlist1">-D|--list-sources</dt>
 <dd>
-<p>Print a list of the interfaces on which <strong>Stratoshark</strong> can capture, and
-exit.  For each network interface, a number and an interface name,
-possibly followed by a text description of the interface, is printed.
-The interface name or the number can be supplied to the <strong>-i</strong> flag to
-specify an interface on which to capture.  The number can be useful on
-Windows systems, where the interfaces have long names that usually
-contain a GUID.</p>
+<p>Print a list of the sources from which <strong>Stratoshark</strong> can capture, and exit.
+For each source, a number and a source name, possibly followed by a text description of the source, is printed.
+The source name or the number can be supplied to the <strong>-i</strong> flag to specify a source from which to capture.</p>
 </dd>
 <dt class="hdlist1">--display &lt;X display to use&gt;</dt>
 <dd>
@@ -233,7 +225,7 @@ under macOS or Windows.</p>
 <p>This option can occur multiple times.  If used before the first
 occurrence of the <strong>-i</strong> option, it sets the default capture filter expression.
 If used after an <strong>-i</strong> option, it sets the capture filter expression for
-the interface specified by the last <strong>-i</strong> option occurring before
+the source specified by the last <strong>-i</strong> option occurring before
 this option.  If the capture filter expression is not set specifically,
 the default capture filter expression is used if provided.</p>
 </div>
@@ -273,7 +265,7 @@ F11 key (or Ctrl + Cmd + F for macOS).</p>
 <dd>
 <p>Hide the capture info dialog during live capture.</p>
 </dd>
-<dt class="hdlist1">-i|--interface  &lt;capture source&gt;|-</dt>
+<dt class="hdlist1">-i|--source  &lt;capture source&gt;|-</dt>
 <dd>
 <div class="openblock">
 <div class="content">
@@ -284,8 +276,8 @@ F11 key (or Ctrl + Cmd + F for macOS).</p>
 <p>Capture source names should match one of the names or numbers listed in "<strong>stratoshark -D</strong>" (described above).</p>
 </div>
 <div class="paragraph">
-<p>If no source is specified, <strong>Stratoshark</strong> searches the list of interfaces, choosing the first interface.
-If there are no interfaces at all, <strong>Stratoshark</strong> reports an error and doesn&#8217;t start the capture.</p>
+<p>If no source is specified, <strong>Stratoshark</strong> searches the list of sources, choosing the first source.
+If there are no sources at all, <strong>Stratoshark</strong> reports an error and doesn&#8217;t start the capture.</p>
 </div>
 <div class="paragraph">
 <p>Pipe names should be either the name of a FIFO (named pipe) or "-" to
@@ -300,10 +292,6 @@ Scap data must have the same endianness as the capturing host.</p>
 </div>
 </div>
 </dd>
-</dl>
-</div>
-<div class="dlist">
-<dl>
 <dt class="hdlist1">-j</dt>
 <dd>
 <p>Use after <strong>-J</strong> to change the behavior when no exact match is found for
@@ -328,8 +316,8 @@ the first event after that is selected.</p>
 <div class="paragraph">
 <p>Start the capture session immediately.  If the <strong>-i</strong> flag was
 specified, the capture uses the specified source.  Otherwise,
-<strong>Stratoshark</strong> searches the list of interfaces, the first source.
-If there are no interfaces, <strong>Stratoshark</strong> reports an error and doesn&#8217;t start the capture.</p>
+<strong>Stratoshark</strong> searches the list of sources and uses the first source.
+If there are no sources, <strong>Stratoshark</strong> reports an error and doesn&#8217;t start the capture.</p>
 </div>
 </div>
 </div>
@@ -340,10 +328,15 @@ If there are no interfaces, <strong>Stratoshark</strong> reports an error and do
 automatically as events arrive during a capture (as specified by the
 <strong>-S</strong> flag).</p>
 </dd>
-</dl>
-</div>
-<div class="dlist">
-<dl>
+<dt class="hdlist1">-L|--list-data-link-types</dt>
+<dd>
+<p>List the data link types supported by the interface and exit.</p>
+</dd>
+<dt class="hdlist1">--list-time-stamp-types</dt>
+<dd>
+<p>List time stamp types supported for the interface. If no time stamp type can be
+set, no time stamp types are listed.</p>
+</dd>
 <dt class="hdlist1">-o  &lt;preference/recent setting&gt;</dt>
 <dd>
 <div class="openblock">
@@ -370,10 +363,6 @@ specify a user DLT from the command line, you would use</p>
 </div>
 </div>
 </dd>
-</dl>
-</div>
-<div class="dlist">
-<dl>
 <dt class="hdlist1">-P &lt;path setting&gt;</dt>
 <dd>
 <div class="openblock">
@@ -410,27 +399,6 @@ specified filter (which uses the syntax of display filters, rather than
 that of capture filters) to be applied to all events read from the
 capture file; events not matching the filter are discarded.</p>
 </dd>
-<dt class="hdlist1">-s|--snapshot-length  &lt;capture snaplen&gt;</dt>
-<dd>
-<div class="openblock">
-<div class="content">
-<div class="paragraph">
-<p>Set the default snapshot length to use when capturing live data.
-No more than <em>snaplen</em> bytes of each network event will be read into
-memory, or saved to disk.  A value of 0 specifies a snapshot length of
-262144, so that the full event is captured; this is the default.</p>
-</div>
-<div class="paragraph">
-<p>This option can occur multiple times.  If used before the first
-occurrence of the <strong>-i</strong> option, it sets the default snapshot length.
-If used after an <strong>-i</strong> option, it sets the snapshot length for
-the interface specified by the last <strong>-i</strong> option occurring before
-this option.  If the snapshot length is not set specifically,
-the default snapshot length is used if provided.</p>
-</div>
-</div>
-</div>
-</dd>
 <dt class="hdlist1">-S</dt>
 <dd>
 <p>Automatically update the event display as events are coming in.</p>
@@ -452,7 +420,7 @@ typically defaults to <em>%USERPROFILE%\AppData\Local\Temp</em>.</p>
 </dd>
 <dt class="hdlist1">--time-stamp-type &lt;type&gt;</dt>
 <dd>
-<p>Change the interface&#8217;s timestamp method. See --list-time-stamp-types.</p>
+<p>Change the sources&#8217;s timestamp method. See --list-time-stamp-types.</p>
 </dd>
 <dt class="hdlist1">--update-interval  &lt;interval&gt;</dt>
 <dd>
@@ -1581,7 +1549,7 @@ by '!' this disables the <code>debug</code> level instead.</p>
 <h2 id="_notes">NOTES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the manual page for <strong>Stratoshark</strong> 0.9.0.
+<p>This is the manual page for <strong>Stratoshark</strong> 0.9.2.
 The latest version of <strong>Stratoshark</strong> can be found at
 <a href="https://stratoshark.org/" class="bare">https://stratoshark.org/</a>.</p>
 </div>

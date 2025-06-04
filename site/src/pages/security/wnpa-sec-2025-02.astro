@@ -1,0 +1,99 @@
+---
+// Do not edit. Generated from wnpa-sec-2025-02.yml and security-advisory-template.astro by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `4.4.0 to 4.4.6, 4.2.0 to 4.2.11`;
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+const references = ``;
+const issue_ids = ['20509'];
+const cve_ids = ['2025-5601'];
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2025-02 Dissection engine crash">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2025-02 &#183; Dissection engine crash</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> Dissection engine crash</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2025-02</p>
+    
+    <p><strong>Date:</strong> June 4, 2025</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
+    
+    <p><strong>Fixed versions:</strong> 4.4.7, 4.2.12</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+Some dissectors might crash due to a bug in the column utility module.
+<!--
+  Fixed in master: 5321308630
+  Fixed in release-4.4: 29a4f378ab
+  Fixed in release-4.2: 8c186dbb38
+-->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+Discovered
+in our internal testing environment.
+We are unaware of any exploits for this issue.
+It may be possible to make Wireshark
+crash
+by injecting a malformed packet onto the wire or
+by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 4.4.7, 4.2.12 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

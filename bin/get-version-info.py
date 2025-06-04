@@ -29,8 +29,8 @@ Flavor = Enum('Flavor', ['Wireshark', 'Stratoshark'])
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'generator':   os.path.basename(__file__),
-    'stable':           '4.4.6',
-    'oldstable':        '4.2.11',
+    'stable':           '4.4.7',
+    'oldstable':        '4.2.12',
     'oldoldstable':     '4.0.17',
     'development':      None,
     #'development':      '4.4.0rc1',
@@ -224,6 +224,8 @@ def convert_release_note(flavor, version, development_version=False):
     req = urllib.request.Request(f'{url_pfx}automated/.release/{flavor.name.lower()}-release-notes-{version}.html')
     resp = urllib.request.urlopen(req)
     release_note_lines = resp.read().decode('utf-8')
+    target_top_re = re.compile(r's/ *target="_top"')
+    notable_re = re.compile(r'\s*<!--[^>]+notable[^>]+-->\s*')
 
     if len(release_note_lines) < 1 * 1000:
         sys.stderr.write(f'{release_note_lines} has length {len(release_note_lines)}\n')
@@ -245,7 +247,8 @@ def convert_release_note(flavor, version, development_version=False):
         sys.stderr.write(wn_proc.stderr)
         return wn_proc.returncode
 
-    whats_new = re.sub(r's/ *target="_top"', '', wn_proc.stdout).strip()
+    whats_new = target_top_re.sub('', wn_proc.stdout).strip()
+    whats_new = notable_re.sub('', whats_new)
     with open(os.path.join(top_dir, 'site', 'update', 'relnotes', release_note_file), 'w') as relnote_f:
         relnote_f.write(update_relnote_tmpl.substitute({'flavor': flavor.name, 'version': version, 'whats_new': whats_new}))
         print(f'Generated update/relnotes/{release_note_file}')
@@ -270,10 +273,32 @@ def convert_release_note(flavor, version, development_version=False):
         sys.stderr.write(article_proc.stderr)
         return article_proc.returncode
 
-    article = re.sub(r's/ *target="_top"', '', article_proc.stdout)
+    article = target_top_re.sub('', article_proc.stdout)
+    article = notable_re.sub('', article)
     with open(os.path.join(top_dir, 'site', 'src', 'pages', 'docs', 'relnotes', '_src', release_note_file), 'w') as relnote_f:
         relnote_f.write(article)
         print(f'Generated src/pages/docs/relnotes/_src/{release_note_file}')
+
+    notable_proc = subprocess.run(
+        [
+            'xmllint',
+            '--html',
+            '--format',
+            '--xpath', '//p/comment()[contains(.,"notable")]/..',
+            '-'
+        ],
+        encoding='utf-8',
+        input=release_note_lines,
+        capture_output=True
+    )
+    if notable_proc.returncode:
+        sys.stderr.write(article_proc.stderr)
+        return notable_proc.returncode
+
+    whats_changed = notable_re.sub('', notable_proc.stdout)
+    with open(os.path.join(top_dir, 'site', 'src', 'components', 'WhatsChanged.astro'), 'w') as relnote_f:
+        relnote_f.write(whats_changed)
+        print(f'Generated src/components/WhatsChanged.astro')
 
 # The server returns GMT dates. We might want to add a local-fudged time value.
 def main():
