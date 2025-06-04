@@ -225,7 +225,7 @@ def convert_release_note(flavor, version, development_version=False):
     resp = urllib.request.urlopen(req)
     release_note_lines = resp.read().decode('utf-8')
     target_top_re = re.compile(r's/ *target="_top"')
-    notable_re = re.compile(r'\s*<!--[^>]+notable[^>]+-->\s*')
+    notable_re = re.compile(r'<!--[^>]+notable[^>]+-->')
 
     if len(release_note_lines) < 1 * 1000:
         sys.stderr.write(f'{release_note_lines} has length {len(release_note_lines)}\n')
