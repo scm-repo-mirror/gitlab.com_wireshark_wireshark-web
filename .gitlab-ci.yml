@@ -4,6 +4,9 @@ stages:
   - deploy
   - purge
 
+variables:
+  GIT_DEPTH: 50
+
 Build site:
   stage: build
   tags: [ saas-linux-medium-amd64 ]
