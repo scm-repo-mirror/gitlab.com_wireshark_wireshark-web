@@ -424,5 +424,9 @@ export const siteLinks = [
     {
         name: links.members.name,
         url: links.members.url,
+    },
+    {
+        name: links.certifications.name,
+        url: links.certifications.url,
     }
 ]
