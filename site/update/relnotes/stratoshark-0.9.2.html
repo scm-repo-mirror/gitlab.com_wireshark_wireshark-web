@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.18">
+<title>Stratoshark 0.9.2 Release Notes</title>
+<link rel="stylesheet" href="./ws.css">
+<!--[if IE]><base target="_blank"><![endif]-->
+</head>
+<body class="article">
+
+<div class="sect1">
+<h2 id="_whats_new">What’s New</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The following changes have been made since version 0.9.1:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The Falco Bridge dissector has been renamed to Falco Events.
+Filter fields now have a "falcoevents" protocol prefix, but a "falcobridge" protocol alias has been added for backward compatibility.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/20397"/></p>
+</li>
+<li>
+<p>Stratoshark can now show field offsets for supported plugins.</p>
+</li>
+<li>
+<p>Cloudtrail log messages can now be viewed as formatted JSON data.</p>
+</li>
+<li>
+<p>The system call dissector now has a "falcoevents.fd.stream" field, which provides a unique number for each file descriptor.
+The "Follow File Descriptor Stream" feature now uses this field to track streams. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20538"/></p>
+</li>
+<li>
+<p>We now ship universal macOS installers instead of separate packages
+for Arm64 and Intel. <a href="https://gitlab.com/wireshark/wireshark/-/issues/17294"/></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following changes have been made since version 0.9.0:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The application icons have been updated.</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="_bug_fixes">Bug Fixes</h3>
+<div class="paragraph">
+<p>The following bugs have been fixed since version 0.9.1:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Stratoshark help message has Wiresharkisms in it. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20229"/>.</p>
+</li>
+<li>
+<p>Stratoshark and editcap could write incorrect block types. <a href="https://gitlab.com/wireshark/wireshark/-/merge_requests/19238">Merge request 19238</a>.</p>
+</li>
+<li>
+<p>Stratoshark says I can’t capture on local interfaces. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20494"/>.</p>
+</li>
+<li>
+<p>Stratoshark: Crash While Sorting on evt.buflen column. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20571"/>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following bugs have been fixed since version 0.9.0:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Falco Bridge: Empty frame.protocols field. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20248"/>.</p>
+</li>
+<li>
+<p>Sysdig event and Falco bridge dissection mismatch due to unsupported pcapng block types. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20358"/>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_features">New and Updated Features</h3>
+<div class="paragraph">
+<p>Stratoshark can capture system calls locally on Linux and a variety of log sources on Windows, macOS, and Linux.</p>
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>
