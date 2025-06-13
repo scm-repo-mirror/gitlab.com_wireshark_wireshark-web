@@ -36,7 +36,7 @@ version_info = {
     #'development':      '4.4.0rc1',
     # 'stable_log':       '0.0.0',
     # 'oldstable_log':    '0.0.0',
-    'ss_development':   '0.9.1',
+    'ss_development':   '0.9.2',
     # The default prefix for each of the downloads below. fill_dl.js
     # will replace this with the nearest mirror.
     'download_prefix':  'https://2.na.dl.wireshark.org',
@@ -371,11 +371,11 @@ def main():
         version_info['stratoshark-windows-arm64']['development'].update(get_installer_info('win64', installer))
         version_info['stratoshark-windows-arm64']['development'].update(get_signature_info(Flavor.Stratoshark, version_info['ss_development'], 'windows', 'arm64'))
 
-        installer = f"Stratoshark%20{version_info['ss_development']}%20Intel%2064.dmg"
+        installer = f"Stratoshark%20{version_info['ss_development']}.dmg"
         version_info['stratoshark-macos-x86-64']['development'].update(get_installer_info('osx', installer))
         version_info['stratoshark-macos-x86-64']['development'].update(get_signature_info(Flavor.Stratoshark, version_info['ss_development'], 'macos', 'intel64'))
 
-        installer = f"Stratoshark%20{version_info['ss_development']}%20Arm%2064.dmg"
+        installer = f"Stratoshark%20{version_info['ss_development']}.dmg"
         version_info['stratoshark-macos-arm64']['development'].update(get_installer_info('osx', installer))
         version_info['stratoshark-macos-arm64']['development'].update(get_signature_info(Flavor.Stratoshark, version_info['ss_development'], 'macos', 'arm64'))
 
