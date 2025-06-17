@@ -6,7 +6,7 @@ import SectionHeader from "../components/SectionHeader.astro";
 import ContainerWithBorder from "../components/ContainerWithBorder.astro";
 import TwoColumnFeature from "../components/TwoColumnFeature.astro";
 import releaseNotesData from "../assets/json/ReleaseNotes.json";
-import { Card, Link, List, ListItem } from "wf-components";
+import { Card, Header, Link, List, ListItem, Paragraph } from "wf-components";
 import links from "../utils/links";
 import WhatsChanged from "@components/WhatsChanged.astro";
 
@@ -51,7 +51,7 @@ const GETTING_STARTED_CARD_DATA = [
 
         if (twoColumnHeadline && twoColumnSubHeadline && twoColumnLink) {
             twoColumnHeadline.innerHTML = `Wireshark ${newestVersion}`;
-            twoColumnSubHeadline.innerHTML = `<a href="${newestVersionLink ? newestVersionLink : ""}">Full release notes</a>`;
+            twoColumnSubHeadline.innerHTML = `<Link href="${newestVersionLink ? newestVersionLink : ""}">Full release notes</Link>`;
             twoColumnLink.setAttribute("href", newestVersionLink);
         }
     });
@@ -78,9 +78,13 @@ const GETTING_STARTED_CARD_DATA = [
                 </List>
             </TwoColumnFeature>
         </ContainerWithBorder>
-        <Link iconName="arrow-up-right" href={links.docs.relNotes.url} size="xs"
-            >Read all release notes</Link
+        <Link
+            iconName="arrow-up-right"
+            href={links.docs.relNotes.url}
+            size="xs"
         >
+            Read all release notes
+        </Link>
     </section>
     <section class="grid gap-8">
         <SectionHeader headline="Need Help Getting Started?" />
@@ -95,5 +99,140 @@ const GETTING_STARTED_CARD_DATA = [
                 ))
             }
         </div>
+    </section>
+    <section class="grid gap-y-4">
+        <SectionHeader headline="Not What You're Looking For? " />
+        <Header class="mt-6" as="h4">Older Releases</Header>
+        <Paragraph>
+            All present and past releases can be found in
+            <Link href="#spelunking"> our download area</Link>.
+        </Paragraph>
+        <Header as="h4">Installation Notes</Header>
+        <Paragraph>
+            For a complete list of system requirements and supported platforms,
+            please consult
+            <Link href="/docs/wsug_html_chunked/ChIntroPlatforms.html">
+                the User's Guide</Link
+            >.
+        </Paragraph>
+        <Paragraph>
+            Information about each release can be found in
+            <Link href={links.docs.relNotes.url}> the release notes</Link>.
+        </Paragraph>
+        <Paragraph>
+            Each Windows package comes with the latest stable release of Npcap,
+            which is required for live packet capture. If needed you can
+            download separately from the
+            <Link href="https://npcap.com/"> Npcap </Link>
+            web site.
+        </Paragraph>
+        <Header as="h4">Live on the Bleeding Edge</Header>
+        <Paragraph>
+            You can download source code packages and Windows installers which
+            are automatically created each time code is checked into the
+            <Link href={links.gitlab.url}> source code repository</Link>. These
+            packages are available in the
+            <Link href="/download/automated/"> automated build section </Link>
+            of our download area.
+        </Paragraph>
+        <Header as="h4" id="spelunking">Go Spelunking</Header>
+        <Paragraph>
+            You can explore the download areas of the main site and mirrors
+            below. Past releases can be found by browsing the <i>all-versions</i
+            > directories under each platform directory.
+        </Paragraph>
+        <div id="dl_mirrors">
+            <ul>
+                <li>
+                    <Link href="https://1.na.dl.wireshark.org/">
+                        Wireshark Foundation (https, us)
+                    </Link>
+                </li>
+                <li>
+                    <Link href="https://2.na.dl.wireshark.org/">
+                        Wireshark Foundation (https, us)
+                    </Link>
+                </li>
+                <li>
+                    <Link href="https://1.eu.dl.wireshark.org/">
+                        Wireshark Foundation (https, fi)
+                    </Link>
+                </li>
+                <li>
+                    <Link href="https://1.as.dl.wireshark.org/">
+                        Wireshark Foundation (https, sg)
+                    </Link>
+                </li>
+                <li>
+                    <Link href="ftp://ftp.uni-kl.de/pub/wireshark">
+                        University of Kaiserslautern (ftp, de)
+                    </Link>
+                </li>
+                <li>
+                    <Link href="http://ftp.uni-kl.de/pub/wireshark/">
+                        University of Kaiserslautern (http, de)
+                    </Link>
+                </li>
+                <li>
+                    <Link
+                        href="http://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/"
+                    >
+                        Yamagata University, Japan (http, jp)
+                    </Link>
+                </li>
+                <li>
+                    <Link
+                        href="ftp://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/"
+                    >
+                        Yamagata University, Japan (ftp, jp)
+                    </Link>
+                </li>
+                <li>
+                    <Link
+                        href="rsync://ftp.yz.yamagata-u.ac.jp/pub/network/security/wireshark/"
+                    >
+                        Yamagata University, Japan (rsync, jp)
+                    </Link>
+                </li>
+                <li>
+                    <Link href="https://wireshark.marwan.ma/download/">
+                        MARWAN, Morocco (https, ma)
+                    </Link>
+                </li>
+                <li>
+                    <Link href="https://web.archive.org/download">
+                        Wireshark.org (https, us)
+                    </Link>
+                </li>
+            </ul>
+        </div>
+        <Header as="h4">Stay Current</Header>
+        <Paragraph>
+            You can stay informed about new Wireshark releases by subscribing to
+            the
+            <Link href={links.mailingList.url}>
+                wireshark-announce mailing list</Link
+            >. We also provide a
+            <Link href="/wireshark-pad.xml"> PAD file </Link>
+            to make automated checking easier.
+        </Paragraph>
+        <Header as="h4">Verify Downloads</Header>
+        <Paragraph>
+            File hashes for the current release can be found in the
+            <Link href="/download/SIGNATURES-4.2.5.txt"> signatures file</Link>.
+            It is signed with
+            <Link href="/download/gerald_at_wireshark_dot_org.gpg">
+                key id 0xE6FEAEEA</Link
+            >. Prior to April 2016 downloads were signed with
+            <Link href="/download/gpg_transition_statement_2016.txt">
+                key id 0x21F2949A</Link
+            >.
+        </Paragraph>
+        <Header as="h4">Stay Legal</Header>
+        <Paragraph>
+            Wireshark is subject to
+            <Link href={links.export.url}> U.S. export regulations</Link>. Take
+            heed. Consult a lawyer if you have any questions.
+        </Paragraph>
     </section>
 </Layout>
