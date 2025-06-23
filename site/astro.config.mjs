@@ -28,10 +28,6 @@ export default defineConfig({
     domains: ["i.ytimg.com"],
   },
 
-  experimental: {
-    responsiveImages: true,
-  },
-
   outDir: '../dist',
   publicDir: 'static',
   site: 'https://www.wireshark.org',
