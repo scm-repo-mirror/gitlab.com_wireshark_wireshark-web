@@ -54,6 +54,16 @@ const GETTING_STARTED_CARD_DATA = [
             twoColumnSubHeadline.innerHTML = `<Link href="${newestVersionLink ? newestVersionLink : ""}">Full release notes</Link>`;
             twoColumnLink.setAttribute("href", newestVersionLink);
         }
+
+        const signaturesLink = document.querySelector("#signatures-link");
+        if (signaturesLink) {
+            signaturesLink.setAttribute(
+                "href",
+                `/download/SIGNATURES-${newestVersion}.txt`,
+            );
+        }
+
+        console.log(newestVersion);
     });
 </script>
 
@@ -219,8 +229,8 @@ const GETTING_STARTED_CARD_DATA = [
         <Header as="h4">Verify Downloads</Header>
         <Paragraph>
             File hashes for the current release can be found in the
-            <Link href="/download/SIGNATURES-4.2.5.txt"> signatures file</Link>.
-            It is signed with
+            <Link id="signatures-link"> signatures file</Link>. It is signed
+            with
             <Link href="/download/gerald_at_wireshark_dot_org.gpg">
                 key id 0xE6FEAEEA</Link
             >. Prior to April 2016 downloads were signed with
