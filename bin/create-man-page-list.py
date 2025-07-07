@@ -23,7 +23,7 @@ def exit_err(msg=None):
 
 def main():
     top_dir = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
-    manpage_path = os.path.join(top_dir, 'public', 'docs', 'man-pages')
+    manpage_path = os.path.join(top_dir, 'site', 'static', 'docs', 'man-pages')
 
     manpage_files = glob.glob(os.path.join(manpage_path, '*.html'))
     manpage_files.sort()

@@ -10,7 +10,7 @@ BASE_URL="https://gitlab.com/wireshark/editor-wiki/-/wikis/"
 EXTENSIONS='\.(pcap|gz|pcapng|cap|out|xlsx|txt|bz2|tgz|zip|trace)$'
 
 markdown_file="./bin/SampleCaptures.md" # Input markdown file
-output_json_file="./src/assets/json/sample-captures.json" # Output JSON file
+output_json_file="./src/assets/json/SampleCaptues.json" # Output JSON file
 temp_json_list=".${output_json_file}.tmp" # Temporary file for intermediate JSON objects
 
 if [ ! -f "$markdown_file" ]; then

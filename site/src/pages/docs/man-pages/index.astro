@@ -7,7 +7,7 @@ import ManPages from "@assets/json/ManPages.json";
     <section id="man-pages">
         <h2>Wireshark Manual Pages</h2>
 
-        <p>
+        <p class="my-4">
             The following <a href="https://en.wikipedia.org/wiki/Man_page"
                 >man pages</a
             >
@@ -23,18 +23,20 @@ import ManPages from "@assets/json/ManPages.json";
             systems and HTML files in the Wireshark Program folder on Windows systems.
         </p>
 
-        {
-            ManPages.map((man_page) => (
-                <p class="manpage-entry">
-                    <code>
-                        <a href={man_page.file_name}>{man_page.name}</a>
-                    </code>{" "}
-                    -{man_page.description}
-                </p>
-            ))
-        }
+        <div class="grid gap-y-2 mb-4">
+            {
+                ManPages.map((man_page) => (
+                    <p class="manpage-entry">
+                        <code>
+                            <a href={man_page.file_name}>{man_page.name}</a>
+                        </code>{" "}
+                        - {man_page.description}
+                    </p>
+                ))
+            }
+        </div>
 
-        <h2>External Manual Pages</h2>
+        <h2 class="my-4">External Manual Pages</h2>
 
         <p>
             Capture filtering is handled by libpcap, and its documentation is

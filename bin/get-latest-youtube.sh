@@ -4,14 +4,17 @@
 CHANNEL_URL="https://www.youtube.com/@WireSharkFest"
 
 # Output JSON path
-OUTPUT_FILE="src/assets/json/latest-videos.json"
+OUTPUT_FILE="src/assets/json/LatestVideos.json"
 
 # Fetch metadata for latest videos (to have room to filter out Shorts, etc.).
-# I'm looping through 10 because some might be private or members only
-yt-dlp --dump-json --playlist-end 10 "$CHANNEL_URL" | jq -s '
+# I'm looping through 100 because some might be private or members only
+yt-dlp --dump-json --playlist-end 100 "$CHANNEL_URL" | jq -s '
   map(select(
-    (.duration // 0) >= 60 and 
+    (.duration // 0) >= 1020 and 
     (.availability == null or .availability == "public") and
+    (.availability != "unlisted") and
+    (.availability != "members_only") and
+    (.availability != "private") and
     (.title | test("(?i)shorts") | not)
   ))[:3] | map({
     title: .title,
