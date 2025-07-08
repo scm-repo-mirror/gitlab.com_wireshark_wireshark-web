@@ -71,19 +71,6 @@ const TRUSTED_WORLDWIDE_TEXT = [
         buttonText="Download Now"
         buttonUrl="#download"
     />
-    <section class="grid mx-auto lg:m-0 lg:grid-cols-3 grid-cols-1">
-        {
-            HOMEPAGE_VIDEOS.map((video) => (
-                <Card
-                    headline={video.title}
-                    variant="youtube"
-                    linkUrl={video.url}
-                    placeholderImg={video.thumbnail}
-                    class="cursor-pointer"
-                />
-            ))
-        }
-    </section>
     <ContainerWithBorder>
         <section class="p-6 flex lg:flex-row flex-col gap-8 gap-y-24">
             <div class="flex flex-col gap-4 w-full lg:w-1/2">
@@ -133,6 +120,20 @@ const TRUSTED_WORLDWIDE_TEXT = [
             </div>
         </section>
     </ContainerWithBorder>
+
+    <section class="grid mx-auto lg:m-0 lg:grid-cols-3 grid-cols-1">
+        {
+            HOMEPAGE_VIDEOS.map((video) => (
+                <Card
+                    headline={video.title}
+                    variant="youtube"
+                    linkUrl={video.url}
+                    placeholderImg={video.thumbnail}
+                    class="cursor-pointer"
+                />
+            ))
+        }
+    </section>
 
     <section class="grid gap-y-4">
         <SectionHeader
