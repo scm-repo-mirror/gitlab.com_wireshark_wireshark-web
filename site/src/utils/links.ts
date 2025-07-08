@@ -169,7 +169,7 @@ const links = {
     },
     packetPioneer: {
         name: "Packet Pioneer",
-        url: "https://packetpioneer.com/courses/"
+        url: "https://packetschool.teachable.com/l/pdp/wca"
     },
     bagurdesTech: {
         name: "Bagurdes Technology",

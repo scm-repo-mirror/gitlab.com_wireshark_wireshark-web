@@ -40,7 +40,7 @@ const EXAM_DETAILS_DATA = [
 const TRAINING_CARD_DATA = [
     {
         headline: "Learn Wireshark with Industry Expert Chris Greer",
-        link: "https://packetpioneer.com/courses",
+        link: links.packetPioneer.url,
         linkText: "Learn more",
     },
     {
@@ -331,6 +331,8 @@ const TRAINING_CARD_DATA = [
             {
                 TRAINING_CARD_DATA.map((card) => (
                     <Card
+                        class="outline outline-white"
+                        variant="link"
                         headline={card.headline}
                         linkText={card.linkText}
                         linkUrl={card.link}
