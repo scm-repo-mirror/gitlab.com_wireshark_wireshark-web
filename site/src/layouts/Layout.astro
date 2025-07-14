@@ -1,6 +1,7 @@
 ---
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import WCAPromo from "@components/WCAPromo.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -81,6 +82,7 @@ const {
             <slot />
         </div>
         <Footer />
+        <WCAPromo />
         <script
             is:inline
             defer
@@ -149,17 +151,13 @@ const {
 
         const aParentTags = aTags.map((tag) => tag.parentElement);
 
-        console.log(aParentTags);
-
         aParentTags.forEach((tag) => {
             if (tag) {
-                // console.log(tag.innerHTML);
                 tag.innerHTML = tag.innerHTML.replace(regex, "</a>");
             }
 
             if (tag && tag.children.length > 0) {
                 Array.from(tag.children).forEach((child) => {
-                    console.log(child.innerHTML);
                     child.innerHTML = child.innerHTML
                         .replace(regex, "</a>")
                         .replace(/ $/, "");
