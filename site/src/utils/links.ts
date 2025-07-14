@@ -401,6 +401,10 @@ export const siteLinks = [
                 name: links.ask.name,
                 url: links.ask.url
             },
+            {
+                name: links.discord.name,
+                url: links.discord.url
+            }
         ]
     },
     {
