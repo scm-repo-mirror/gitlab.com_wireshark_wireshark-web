@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.18">
+<title>Wireshark 4.4.8 Release Notes</title>
+<link rel="stylesheet" href="./ws.css">
+<!--[if IE]><base target="_blank"><![endif]-->
+</head>
+<body class="article">
+
+<div class="sect1">
+<h2 id="_whats_new">What’s New</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_bug_fixes">Bug Fixes</h3>
+<div class="paragraph">
+<p>The following bugs have been fixed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Renegotiated DTLS session is not being decrypted. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20362">Issue 20362</a>.</p>
+</li>
+<li>
+<p>Wireshark is completely stuck in initialization because androiddump recv() is blocked. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20526">Issue 20526</a>.</p>
+</li>
+<li>
+<p>Fuzz job UTF-8 encoding issue: fuzz-2025-06-20-7318.pcap. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20585">Issue 20585</a>.</p>
+</li>
+<li>
+<p>Crash when showing packet in new window after reloading Lua plugins with a certain gui.column.format preference. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20588">Issue 20588</a>.</p>
+</li>
+<li>
+<p>Bug in UDS dissector with Service ReadDataByPeriodicIdentifier Response. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20589">Issue 20589</a>.</p>
+</li>
+<li>
+<p>Packet diagram doesn’t show non-standard field value representations. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20590">Issue 20590</a>.</p>
+</li>
+<li>
+<p>Packet diagram shows representation twice when field type is FT_NONE. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20601">Issue 20601</a>.</p>
+</li>
+<li>
+<p>application/x-www-form-urlencoded key parsed incorrectly following a name-value byte sequence with no '=' <a href="https://gitlab.com/wireshark/wireshark/-/issues/20615">Issue 20615</a>.</p>
+</li>
+<li>
+<p>DNP3 time stamp was unable to work after epoch time(year 2038) <a href="https://gitlab.com/wireshark/wireshark/-/issues/20618">Issue 20618</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_features">New and Updated Features</h3>
+
+</div>
+<div class="sect2">
+<h3 id="_new_protocol_support">New Protocol Support</h3>
+<div class="paragraph">
+<p>There are no new protocols in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_protocol_support">Updated Protocol Support</h3>
+<div class="paragraph">
+<p>ASTERIX, DLT, DNP 3.0, DOF, DTLS, ETSI CAT, Gryphon, IPsec, ISObus VT, KRB5, MBIM, RTCP, SLL, STCSIG, TETRA, UDS, and URL Encoded Form Data</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_capture_file_support">New and Updated Capture File Support</h3>
+<div class="paragraph">
+<p>pcapng</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_file_format_decoding_support">Updated File Format Decoding Support</h3>
+<div class="paragraph">
+<p>There is no updated file format support in this release.</p>
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>
