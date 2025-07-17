@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# check_release_artifacts
+# check release artifacts
 # https://sparkle-project.org/documentation/
 # https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/3/en/pluginapi.html
 '''\
