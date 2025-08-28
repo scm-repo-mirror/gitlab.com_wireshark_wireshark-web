@@ -5,6 +5,7 @@ import links, { sponsorLinks } from "@utils/links";
 import { MEMBERSHIP_LEVELS } from "@utils/types";
 import ContainerWithBorder from "@components/ContainerWithBorder.astro";
 import { Header, Link } from "wf-components";
+import BannerAds from "@components/BannerAds.astro";
 ---
 
 <style>
@@ -35,6 +36,7 @@ import { Header, Link } from "wf-components";
         buttonText="Explore memberships"
         buttonUrl={`${links.foundation.url}pdf/wireshark-foundation-sponsorship-doc.pdf`}
     />
+    <BannerAds />
     <ContainerWithBorder
         class="max-w-full bg-background-inverted rounded-xl lg:max-w-4/5 m-0 lg:mx-auto"
     >
@@ -111,4 +113,12 @@ import { Header, Link } from "wf-components";
             </div>
         </div>
     </ContainerWithBorder>
+    <Link
+        class="mx-auto"
+        href="https://www.scos.org"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        <img src="/img/sponsors/banners/scos-ad.jpg" alt="SCOS Banner" />
+    </Link>
 </Layout>
