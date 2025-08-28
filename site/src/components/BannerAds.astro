@@ -32,7 +32,7 @@ const BANNER_AD_LINKS_MEMBERS = [
 <section class="bg-border-card p-8 sm:p-16 w-dvw -ml-4 sm:-ml-8">
     <div class="grid grid-cols-2 lg:grid-cols-4 md:gap-12 gap-4">
         {
-            currentPath === "/members"
+            currentPath.includes("members")
                 ? bannerAdsMembers.map((banner, index) => (
                       <Link
                           class="m-auto"
