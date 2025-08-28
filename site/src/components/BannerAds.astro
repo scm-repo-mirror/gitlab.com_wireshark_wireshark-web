@@ -2,31 +2,38 @@
 import { Image } from "astro:assets";
 import { Link } from "wf-components";
 
-const bannerAds = Object.values(await import.meta.glob('../assets/img/sponsors/banners/*', { eager: true })).map(
-  (file: unknown) => (file as { default: any }).default
-);
+const bannerAds = Object.values(
+    await import.meta.glob("../assets/img/sponsors/banners/*", { eager: true }),
+).map((file: unknown) => (file as { default: any }).default);
 
 const BANNER_AD_LINKS = [
-  "https://www.endace.com/endaceprobe?utm_source=wireshark&utm_medium=banner&utm_campaign=dl-page",
-  "https://fmad.io/001bbf9ab910b0556e4b666b370abffb.html",
-  "https://www.scos.training/wireshark-training/troubleshooting-tcp-ip-networks/",
-  "https://www.veeam.com/backup-replication-virtual-physical-cloud.html?utm_source=display&utm_medium=banner&utm_source=wireshark"
-]
+    "https://www.endace.com/endaceprobe?utm_source=wireshark&utm_medium=banner&utm_campaign=dl-page",
+    "https://fmad.io/001bbf9ab910b0556e4b666b370abffb.html",
+    "https://www.profitap.com",
+    "https://www.veeam.com/backup-replication-virtual-physical-cloud.html?utm_source=display&utm_medium=banner&utm_source=wireshark",
+];
 ---
 
 <section class="bg-border-card p-8 sm:p-16 w-dvw -ml-4 sm:-ml-8">
-  <div class="grid grid-cols-2 lg:grid-cols-4 md:gap-12 gap-4">
-    {bannerAds.map((banner, index) => (
-        <Link class="m-auto" href={BANNER_AD_LINKS[index]} target="_blank" rel="noopener noreferrer">
-          <Image
-            class=""
-            format={banner.format}
-            src={banner}
-            height={banner.height}
-            width={banner.width}
-            alt={`Banner Ad ${index + 1}`}
-          />
-        </Link>
-      ))}
-  </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 md:gap-12 gap-4">
+        {
+            bannerAds.map((banner, index) => (
+                <Link
+                    class="m-auto"
+                    href={BANNER_AD_LINKS[index]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <Image
+                        class=""
+                        format={banner.format}
+                        src={banner}
+                        height={banner.height}
+                        width={banner.width}
+                        alt={`Banner Ad ${index + 1}`}
+                    />
+                </Link>
+            ))
+        }
+    </div>
 </section>

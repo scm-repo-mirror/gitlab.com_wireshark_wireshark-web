@@ -68,24 +68,36 @@ import { Paragraph } from "wf-components";
             e.preventDefault();
             e.stopPropagation();
 
-            // Hide the promo with animation
+            // Start the hide animation
             promoElement?.classList.add("opacity-0", "translate-y-2");
 
+            // Remember the dismissal immediately so refresh won't show it
+            localStorage.setItem(WCA_PROMO_DISMISSED_KEY, "true");
+
+            // After the animation, remove the element from the DOM and fully hide it
             setTimeout(() => {
                 promoElement?.classList.add("hidden");
-                // Remember the dismissal
-                localStorage.setItem(WCA_PROMO_DISMISSED_KEY, "true");
+                promoElement?.remove();
             }, 300);
         });
 
-        // Handle click on main content area to dismiss as well
+        // Handle click on main content area to dismiss as well (hide live)
         promoElement?.addEventListener("click", (e) => {
             // Only dismiss if clicking the main link area, not the close button
             if (
                 e.target !== closeButton &&
                 !closeButton?.contains(e.target as Node)
             ) {
+                // Start the hide animation
+                promoElement?.classList.add("opacity-0", "translate-y-2");
+
+                // Remember dismissal immediately
                 localStorage.setItem(WCA_PROMO_DISMISSED_KEY, "true");
+
+                setTimeout(() => {
+                    promoElement?.classList.add("hidden");
+                    promoElement?.remove();
+                }, 300);
             }
         });
     </script>
