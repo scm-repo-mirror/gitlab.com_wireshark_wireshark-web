@@ -177,7 +177,7 @@ const links = {
     },
     scos: {
         name: "SCOS",
-        url: "https://scos.training/"
+        url: "https://tcpip.training/"
     },
     wcaTest: {
         name: "WCA",
