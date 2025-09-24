@@ -32,11 +32,11 @@ version_info = {
     'stable':           '4.4.9',
     'oldstable':        '4.2.13',
     'oldoldstable':     '4.0.17',
-    'development':      None,
-    #'development':      '4.4.0rc1',
+    # 'development':      None,
+    'development':      '4.6.0rc1',
     # 'stable_log':       '0.0.0',
     # 'oldstable_log':    '0.0.0',
-    'ss_development':   '0.9.2',
+    'ss_development':   '0.9.3',
     # The default prefix for each of the downloads below. fill_dl.js
     # will replace this with the nearest mirror.
     'download_prefix':  'https://2.na.dl.wireshark.org',
@@ -352,11 +352,11 @@ def main():
         version_info['wireshark-windows-arm64']['development'].update(get_installer_info('win64', installer))
         version_info['wireshark-windows-arm64']['development'].update(get_signature_info(Flavor.Wireshark, version_info['development'], 'windows', 'arm64'))
 
-        installer = f"Wireshark%20{version_info['development']}%20Intel%2064.dmg"
+        installer = f"Wireshark%20{version_info['development']}.dmg"
         version_info['wireshark-macos-x86-64']['development'].update(get_installer_info('osx', installer))
         version_info['wireshark-macos-x86-64']['development'].update(get_signature_info(Flavor.Wireshark, version_info['development'], 'macos', 'intel64'))
 
-        installer = f"Wireshark%20{version_info['development']}%20Arm%2064.dmg"
+        # installer = f"Wireshark%20{version_info['development']}%20Arm%2064.dmg"
         version_info['wireshark-macos-arm64']['development'].update(get_installer_info('osx', installer))
         version_info['wireshark-macos-arm64']['development'].update(get_signature_info(Flavor.Wireshark, version_info['development'], 'macos', 'arm64'))
 

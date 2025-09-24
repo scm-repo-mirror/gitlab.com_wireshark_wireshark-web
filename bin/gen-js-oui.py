@@ -8,7 +8,7 @@ gen-js-oui - Generates a list of OUIs formatted as a JSON array.
 # Imports
 #
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os.path
 import re
@@ -45,6 +45,13 @@ desc_trans = str.maketrans('', '', '"')
 def main():
     min_entries = 1000
     entries = {}
+
+    manuf_json = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'site', 'static', 'assets', 'json', 'manuf.json'))
+
+    mod_date = datetime.fromtimestamp(os.path.getmtime(manuf_json))
+    if (mod_date > datetime.now() - timedelta(days=6)):
+        print('manuf.json was modified recently. Skipping update.')
+        sys.exit(0)
 
     try:
         print('Fetching manuf.')
@@ -92,8 +99,6 @@ def main():
     if entry_count < min_entries:
         print(('Too few entries: %d' % entry_count))
         return 1
-
-    manuf_json = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'site', 'static', 'assets', 'json', 'manuf.json'))
 
     try:
         print('Writing %d entries to %s' % (entry_count, manuf_json))
