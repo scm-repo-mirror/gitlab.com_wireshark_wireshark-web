@@ -24,10 +24,10 @@ fi
 "$BINDIR/gen-appcasts.py"
 
 "$BINDIR/create-advisories.py"
-git add "$ASTRO_SITE_DIR/pages/security/wnpa-sec-[0-9][0-9][0-9][0-9]-[0-9][0-9]*.astro" 2> /dev/null
+git add "$ASTRO_SITE_DIR/pages/security/wnpa-sec-[0-9][0-9][0-9][0-9]-[0-9][0-9]*.astro" 2> /dev/null || true
 
 "$BINDIR/create-news.py"
-git add "$ASTRO_SITE_DIR/src/pages/news/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.astro" 2> /dev/null
+git add "$ASTRO_SITE_DIR/src/pages/news/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.astro" 2> /dev/null || true
 git add "$ASTRO_SITE_DIR/src/pages/news/default.astro" 2> /dev/null
 
 curl --fail --location \
