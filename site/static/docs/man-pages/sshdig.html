@@ -43,7 +43,9 @@
 <span class="nowrap">[ <strong>--remote-priv</strong>=&lt;privilege elevation command selection&gt; ]</span>
 <span class="nowrap">[ <strong>--remote-priv-user</strong>=&lt;privileged user name&gt; ]</span>
 <span class="nowrap">[ <strong>--remote-filter</strong>=&lt;remote capture filter&gt; ]</span>
-<span class="nowrap">[ <strong>--remote-count</strong>=&lt;number&gt; ]</span></p>
+<span class="nowrap">[ <strong>--remote-count</strong>=&lt;number&gt; ]</span>
+<span class="nowrap">[ <strong>--remote-modern-bpf</strong> ]</span>
+<span class="nowrap">[ <strong>--remote-io-snaplen</strong>=&lt;snapshot length&gt; ]</span></p>
 </div>
 <div class="paragraph">
 <p><span class="nowrap"><strong>sshdig</strong></span>
@@ -67,7 +69,6 @@
 <span class="nowrap"><strong>--remote-host=myremotehost</strong></span>
 <span class="nowrap"><strong>--remote-port=22</strong></span>
 <span class="nowrap"><strong>--remote-username=user</strong></span>
-<span class="nowrap"><strong>--remote-interface=eth2</strong></span>
 <span class="nowrap"><strong>--remote-capture-command='sysdig --unbuffered --write=-'</strong></span></p>
 </div>
 </div>
@@ -183,10 +184,6 @@ recommended to use keyfiles with a SSH agent.</p>
 <dd>
 <p>The command to use as proxy for the SSH connection.</p>
 </dd>
-<dt class="hdlist1">--remote-interface=&lt;remote interface&gt;</dt>
-<dd>
-<p>The remote network interface to capture from.</p>
-</dd>
 <dt class="hdlist1">--remote-capture-command-select=&lt;capture command-selection&gt;</dt>
 <dd>
 <p>The command to run on the remote system.
@@ -213,6 +210,14 @@ This is passed to the remote capture program, and must comply with its syntax ru
 <dt class="hdlist1">--remote-count=&lt;number&gt;</dt>
 <dd>
 <p>The number of events to capture.</p>
+</dd>
+<dt class="hdlist1">--remote-modern-bpf</dt>
+<dd>
+<p>Capture using an eBPF probe instead of the kernel module.</p>
+</dd>
+<dt class="hdlist1">--remote-io-snaplen=&lt;snapshot length&gt;</dt>
+<dd>
+<p>The number of bytes to capture in each I/O event.</p>
 </dd>
 </dl>
 </div>
@@ -311,7 +316,7 @@ arg {number=14}{call=--log-file}{display=Use a file for logging}{type=fileselect
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>sshdig --extcap-interface=sshdig --fifo=/tmp/ssh.pcap --capture --remote-host 192.168.1.10
+<pre>sshdig --extcap-interface=sshdig --fifo=/tmp/ssh.scap --capture --remote-host 192.168.1.10
 --remote-username user</pre>
 </div>
 </div>
@@ -329,7 +334,7 @@ arg {number=14}{call=--log-file}{display=Use a file for logging}{type=fileselect
 </div>
 <div class="paragraph">
 <p>The sshdig binary can be renamed to support multiple instances. For instance if we want sshdig
-to show up twice in stratoshark (for instance to handle multiple profiles), we can copy sshdig to
+to show up twice in Stratoshark (for instance to handle multiple profiles), we can copy sshdig to
 sshdig-host1 and sshdig-host2. Each binary will show up an interface name same as the executable
 name. Those executables not being "sshdig" will show up as "custom version" in the capture source description.</p>
 </div>
@@ -339,7 +344,7 @@ name. Those executables not being "sshdig" will show up as "custom version" in t
 <h2 id="_see_also">SEE ALSO</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p><a href="stratoshark.html">stratoshark</a>(1), <a href="tshark.html">tshark</a>(1), <a href="dumpcap.html">dumpcap</a>(1), <a href="extcap.html">extcap</a>(4), <a href="https://www.tcpdump.org/manpages/tcpdump.1.html">tcpdump</a>(1)</p>
+<p><a href="stratoshark.html">stratoshark</a>(1), <a href="strato.html">strato</a>(1), <a href="dumpcap.html">dumpcap</a>(1), <a href="extcap.html">extcap</a>(4)</p>
 </div>
 </div>
 </div>

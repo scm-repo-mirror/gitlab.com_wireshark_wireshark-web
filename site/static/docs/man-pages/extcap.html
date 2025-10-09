@@ -13,7 +13,7 @@
 <h1>extcap(4) Manual Page</h1>
 <h2 id="_name">NAME</h2>
 <div class="sectionbody">
-<p>extcap - The extcap interface</p>
+<p>extcap - The external capture interface</p>
 </div>
 </div>
 <div id="content">
@@ -21,7 +21,7 @@
 <h2 id="_description">DESCRIPTION</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The extcap interface is a versatile plugin interface that allows external binaries
+<p>The extcap (external capture) interface is a versatile plugin interface that allows external binaries
 to act as capture interfaces directly in Wireshark. It is used in scenarios, where
 the source of the capture is not a traditional capture model
 (live capture from an interface, from a pipe, from a file, etc). The typical
@@ -46,7 +46,7 @@ called by the GUI in a row. In the following chapters we will refer to them as
 "the extcaps".</p>
 </div>
 <div class="paragraph">
-<p>Extcaps may be any binary or script within the <em>extcap/wireshark</em> or <em>extcap/logray</em> directories.
+<p>Extcaps may be any binary or script within the <em>extcap/wireshark</em> or <em>extcap/stratoshark</em> directories.
 Please note that scripts need to be executable without prefacing a script interpreter before the call.</p>
 </div>
 <div class="paragraph">
@@ -113,6 +113,7 @@ booleanflag (display checkbox)
 radio (display group of radio buttons with provided values, all values as strings)
 fileselect (display a dialog to select a file from the filesystem, value as string)
 multicheck (display a textbox for selecting multiple options, values as strings)
+table (display a table that is populated by the user, selections can be configured, values as commandlines arguments)
 password (display a textbox with masked text)
 timestamp (display a calendar)</pre>
 </div>
@@ -185,12 +186,64 @@ arg {number=1}{call=--password}{display=Password}{type=password}</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Example 5:</p>
+<p>Example 5: timestamp</p>
 </div>
 <div class="literalblock">
 <div class="content">
 <pre>arg {number=0}{call=--start}{display=Start Time}{type=timestamp}
 arg {number=1}{call=--end}{display=End Time}{type=timestamp}</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example 6: multicheck</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>arg {number=0}{call=--device}{display=Device}{type=multicheck}
+value {arg=0}{value=USBDEV}{display=USB devices}{enabled=false}
+value {arg=0}{value=/dev/sysfs/usb/foo/123}{display=Ubertooth One sn 1234}{parent=USBDEV}
+value {arg=0}{value=/dev/sysfs/usb/foo/456}{display=Ubertooth One sn 8901}{parent=USBDEV}
+value {arg=0}{value=PCIDEV}{display=PCI devices}{enabled=false}
+value {arg=0}{value=/sys/devices/pci123}{display=Device 1}{parent=PCIDEV}
+value {arg=0}{value=/sys/devices/pci456}{display=Device 2}{parent=PCIDEV}</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_table_field">Table field</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The "table" field is a bit different, in that its values can have additional configuration options.
+The values can either be entered manually by the user, or a list of available values can be provided using the same
+API as "multicheck".
+Unlike most APIs, the value is provided using a commandline-like API, separated by spaces instead of comas. For instance,
+a configured "myparam" attribute where the user selected three values (1, 2 and 3) would receive:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>--myparam "1 2 3"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If a "prefix" is configured to be "--p", it would receive the following:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>--myparam "--p 1 --p 2 --p 3"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The values selected in a table field may have specific configuration options, if "configurable=true" for the "multicheck" field.
+In this case, the extcap will be called again when the user presses the configuration wheel that matches a value in the table,
+with the additional "--extcap-config-option-name &lt;option_name&gt; --extcap-config-option-value &lt;option_value&gt;" with no prefix.
+An extcap program should respond with an additional set of arguments, which will be opened in a popup. Once those are configured,
+the extcap might get the following, assuming for instance that an additional "param1" is requested when value is 1, and "param2"
+when value is 2.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>--myparam "--p 1 --param1 1 --p 2 --param2 true --p 3"</pre>
 </div>
 </div>
 </div>
@@ -223,7 +276,7 @@ arg {number=1}{call=--end}{display=End Time}{type=timestamp}</pre>
 <h2 id="_see_also">SEE ALSO</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p><a href="wireshark.html">wireshark</a>(1), <a href="tshark.html">tshark</a>(1), <a href="dumpcap.html">dumpcap</a>(1), <a href="androiddump.html">androiddump</a>(1), <a href="sshdump.html">sshdump</a>(1), <a href="randpktdump.html">randpktdump</a>(1)</p>
+<p><a href="wireshark.html">wireshark</a>(1), <a href="tshark.html">tshark</a>(1), <a href="dumpcap.html">dumpcap</a>(1), <a href="androiddump.html">androiddump</a>(1), <a href="sshdig.html">sshdig</a>(1), <a href="sshdump.html">sshdump</a>(1), <a href="randpktdump.html">randpktdump</a>(1)</p>
 </div>
 </div>
 </div>

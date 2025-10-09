@@ -102,23 +102,24 @@ def main():
         versions = json.load(key_f)
 
     # XXX We should update these automatically.
-    versions['wireshark-macos-arm64']['development']['min_system_version'] = '11.0.0' # Qt 6.5.3
-    versions['wireshark-macos-arm64']['stable']['min_system_version'] = '11.0.0' # Qt 6.5.3
+    versions['wireshark-macos-arm64']['development']['min_system_version'] = '12.0.0' # Qt 6.9.3
+    versions['wireshark-macos-arm64']['stable']['min_system_version'] = '12.0.0' # Qt 6.9.3
     versions['wireshark-macos-arm64']['oldstable']['min_system_version'] = '11.0.0' # Qt 6.2.4
     versions['wireshark-macos-arm64']['oldoldstable']['min_system_version'] = '11.0.0' # Qt 5.15.3
 
-    versions['wireshark-macos-x86-64']['development']['min_system_version'] = '11.0.0' # Qt 6.5.3
-    versions['wireshark-macos-x86-64']['stable']['min_system_version'] = '11.0.0' # Qt 6.5.3
-    versions['wireshark-macos-x86-64']['oldstable']['min_system_version'] = '10.14.0' # Qt 6.2.4
+    versions['wireshark-macos-x86-64']['development']['min_system_version'] = '12.0.0' # Qt 6.9.3
+    versions['wireshark-macos-x86-64']['stable']['min_system_version'] = '12.0.0' # Qt 6.9.3
+    versions['wireshark-macos-x86-64']['oldstable']['min_system_version'] = '11.0.0' # Qt 6.5.3
     versions['wireshark-macos-x86-64']['oldoldstable']['min_system_version'] = '10.14.0' # Qt 6.2.4
 
     versions['wireshark-windows-arm64']['development']['min_system_version'] = '10.0.0' # Qt 6.5.3
     versions['wireshark-windows-arm64']['stable']['min_system_version'] = '10.0.0' # Qt 6.5.3
+    versions['wireshark-windows-arm64']['oldstable']['min_system_version'] = '10.0.0' # Qt 6.5.3
 
     versions['wireshark-windows-x86-64']['development']['min_system_version'] = '10.0.0' # Qt 6.5.3
     versions['wireshark-windows-x86-64']['stable']['min_system_version'] = '10.0.0' # Qt 6.5.3
     versions['wireshark-windows-x86-64']['oldstable']['min_system_version'] = '10.0.0' # Qt 6.5.3
-    versions['wireshark-windows-x86-64']['oldoldstable']['min_system_version'] = '6.1.0' # Qt 5.15.2
+    versions['wireshark-windows-x86-64']['oldoldstable']['min_system_version'] = '10.0.0' # Qt 6.5.3
 
     versions['wireshark-windows-x86']['oldoldstable']['min_system_version'] = '6.1.0' # Qt 5.15.2
 

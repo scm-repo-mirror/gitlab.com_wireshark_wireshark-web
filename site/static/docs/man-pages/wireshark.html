@@ -251,8 +251,9 @@ be unable to read compressed files.</p>
 <h2 id="_options">OPTIONS</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Most users will want to start <strong>Wireshark</strong> without options and configure
-it from the menus instead.  Those users may just skip this section.</p>
+<p><strong>Wireshark</strong> supports a wide variety of command line options.
+Most users will want to start it without any options and configure it from the application menus instead.
+Those users may wish to skip this section.</p>
 </div>
 <div class="dlist">
 <dl>
@@ -1479,17 +1480,18 @@ previous displayed packet was captured</p>
 and the current packet</p>
 </div>
 <div class="paragraph">
-<p><strong>u</strong> UTC: The absolute time, as UTC, is the actual time the packet was
-captured, with no date displayed</p>
+<p><strong>u</strong> UTC: The absolute time, as UTC with a "Z" suffix, is the actual time
+the packet was captured, with no date displayed</p>
 </div>
 <div class="paragraph">
 <p><strong>ud</strong> UTC with date: The absolute date, displayed as YYYY-MM-DD,
-and time, as UTC, is the actual time and date the packet was captured</p>
+and time, as UTC with a "Z" suffix, is the actual time and date the packet
+was captured</p>
 </div>
 <div class="paragraph">
 <p><strong>udoy</strong> UTC with date using day of year: The absolute date, displayed
-as YYYY/DOY, and time, as UTC, is the actual time and date the packet
-was captured</p>
+as YYYY/DOY, and time, as UTC with a "Z" suffix, is the actual time and date
+the packet was captured</p>
 </div>
 <div class="paragraph">
 <p><strong>.[N]</strong> Set the precision: N is the number of decimals (0 through 9).
@@ -1784,8 +1786,8 @@ file, if present, overrides the one in the global directory.</p>
 </div>
 <div class="paragraph">
 <p>Capture filter name resolution is handled by libpcap on UNIX-compatible
-systems, such as Linux, macOS, \*BSD, Solaris, and AIX, and Npcap or
-WinPcap on Windows.  As such the Wireshark personal <em>hosts</em> file will
+systems, such as Linux, macOS, \*BSD, Solaris, and AIX, and Npcap
+on Windows.  As such the Wireshark personal <em>hosts</em> file will
 not be consulted for capture filter name resolution.</p>
 </div>
 </div>
@@ -1828,23 +1830,31 @@ printed address would be "ws_test_network.0.1".</p>
 <div class="openblock">
 <div class="content">
 <div class="paragraph">
-<p>The <em>ethers</em> files are consulted to correlate 6-byte hardware addresses to
-names.  First the personal <em>ethers</em> file is tried and if an address is not
-found there the global <em>ethers</em> file is tried next.</p>
+<p>The <em>ethers</em> files are consulted to correlate 6-byte EUI-48 and 8-byte EUI-64
+hardware addresses to names.  First the personal <em>ethers</em> file is tried and
+if an address is not found there the global <em>ethers</em> file is tried next.</p>
 </div>
 <div class="paragraph">
-<p>Each line contains one hardware address and name, separated by
-whitespace.  The digits of the hardware address are separated by colons
-(:), dashes (-) or periods (.).  The same separator character must be
-used consistently in an address.  The following three lines are valid
-lines of an <em>ethers</em> file:</p>
+<p>The file has a similar format to that defined by ethers(5) on some UNIX-like
+systems.  Each line contains one hardware address and name, separated by
+whitespace (tabs or spaces).  The hexadecimal digits of the hardware address
+are separated by colons (:), dashes (-) or periods (.).  The same separator
+character must be used consistently in an address.  A <code>#</code> indicates a comment
+that extends to the rest of the line. Both 6-byte MAC and 8-byte EUI-64
+addresses are supported.  The following four lines are valid lines of an
+<em>ethers</em> file:</p>
 </div>
 <div class="literalblock">
 <div class="content">
 <pre>ff:ff:ff:ff:ff:ff          Broadcast
 c0-00-ff-ff-ff-ff          TR_broadcast
-00.00.00.00.00.00          Zero_broadcast</pre>
+00.00.00.00.00.00          Zero_broadcast
+00:00:00:00:00:00:00:00    EUI64_zero_broadcast</pre>
 </div>
+</div>
+<div class="paragraph">
+<p>Note that this accepts a greater variety of formats than the file
+defined by ethers(5) on most UN*X systems.</p>
 </div>
 <div class="paragraph">
 <p>The global <em>ethers</em> file is looked for in the <em>/etc</em> directory on
@@ -1858,7 +1868,7 @@ preferences file.</p>
 </div>
 <div class="paragraph">
 <p>Capture filter name resolution is handled by libpcap on UNIX-compatible
-systems and Npcap or WinPcap on Windows.  As such the Wireshark personal
+systems and Npcap on Windows.  As such the Wireshark personal
 <em>ethers</em> file will not be consulted for capture filter name
 resolution.</p>
 </div>
@@ -2377,7 +2387,7 @@ by '!' this disables the <code>debug</code> level instead.</p>
 <p>Wireshark would not be the powerful, featureful application it is without the generous contributions of hundreds of developers.</p>
 </div>
 <div class="paragraph">
-<p>A complete list of authors can be found in the AUTHORS file in Wireshark&#8217;s source code repository and at <a href="https://www.wireshark.org/about.html#authors" class="bare">https://www.wireshark.org/about.html#authors</a>.</p>
+<p>A complete list of authors can be found in the AUTHORS file in Wireshark&#8217;s source code repository.</p>
 </div>
 </div>
 </div>
@@ -2394,7 +2404,7 @@ by '!' this disables the <code>debug</code> level instead.</p>
 <h2 id="_notes">NOTES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the manual page for <strong>Wireshark</strong> 4.4.9.
+<p>This is the manual page for <strong>Wireshark</strong> 4.6.0.
 The latest version of <strong>Wireshark</strong> can be found at
 <a href="https://www.wireshark.org/" class="bare">https://www.wireshark.org/</a>.</p>
 </div>

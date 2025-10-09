@@ -29,11 +29,11 @@ Flavor = Enum('Flavor', ['Wireshark', 'Stratoshark'])
 url_pfx = 'https://www.wireshark.org/download/'
 version_info = {
     'generator':   os.path.basename(__file__),
-    'stable':           '4.4.9',
-    'oldstable':        '4.2.13',
-    'oldoldstable':     '4.0.17',
-    # 'development':      None,
-    'development':      '4.6.0rc1',
+    'stable':           '4.6.0',
+    'oldstable':        '4.4.10',
+    'oldoldstable':     '4.2.14',
+    'development':      None,
+    # 'development':      '4.6.0rc1',
     # 'stable_log':       '0.0.0',
     # 'oldstable_log':    '0.0.0',
     'ss_development':   '0.9.3',
@@ -314,13 +314,12 @@ def main():
         version_info['wireshark-windows-arm64']['stable'].update(get_installer_info('win64', installer))
         version_info['wireshark-windows-arm64']['stable'].update(get_signature_info(Flavor.Wireshark, version_info['stable'], 'windows', 'arm64'))
 
-        installer = f"Wireshark%20{version_info['stable']}%20Intel%2064.dmg"
-        version_info['wireshark-macos-x86-64']['stable'].update(get_installer_info('osx', installer))
-        version_info['wireshark-macos-x86-64']['stable'].update(get_signature_info(Flavor.Wireshark, version_info['stable'], 'macos', 'intel64'))
-
-        installer = f"Wireshark%20{version_info['stable']}%20Arm%2064.dmg"
+        installer = f"Wireshark%20{version_info['stable']}.dmg"
         version_info['wireshark-macos-arm64']['stable'].update(get_installer_info('osx', installer))
         version_info['wireshark-macos-arm64']['stable'].update(get_signature_info(Flavor.Wireshark, version_info['stable'], 'macos', 'arm64'))
+
+        version_info['wireshark-macos-x86-64']['stable'].update(get_installer_info('osx', installer))
+        version_info['wireshark-macos-x86-64']['stable'].update(get_signature_info(Flavor.Wireshark, version_info['stable'], 'macos', 'intel64'))
 
         installer = f"Wireshark-{version_info['oldstable']}-x64.exe"
         version_info['wireshark-windows-x86-64']['oldstable'].update(get_installer_info('win64', installer))
@@ -333,7 +332,7 @@ def main():
         version_info['wireshark-macos-arm64']['oldstable'].update(get_installer_info('osx', installer))
         version_info['wireshark-macos-arm64']['oldstable'].update(get_signature_info(Flavor.Wireshark, version_info['oldstable'], 'macos', 'arm64'))
 
-        installer = f"Wireshark-win64-{version_info['oldoldstable']}.exe"
+        installer = f"Wireshark-{version_info['oldoldstable']}-x64.exe"
         version_info['wireshark-windows-x86-64']['oldoldstable'].update(get_installer_info('win64', installer))
 
         installer = f"Wireshark%20{version_info['oldoldstable']}%20Intel%2064.dmg"
@@ -353,15 +352,11 @@ def main():
         version_info['wireshark-windows-arm64']['development'].update(get_signature_info(Flavor.Wireshark, version_info['development'], 'windows', 'arm64'))
 
         installer = f"Wireshark%20{version_info['development']}.dmg"
-        version_info['wireshark-macos-x86-64']['development'].update(get_installer_info('osx', installer))
-        version_info['wireshark-macos-x86-64']['development'].update(get_signature_info(Flavor.Wireshark, version_info['development'], 'macos', 'intel64'))
-
-        # installer = f"Wireshark%20{version_info['development']}%20Arm%2064.dmg"
         version_info['wireshark-macos-arm64']['development'].update(get_installer_info('osx', installer))
         version_info['wireshark-macos-arm64']['development'].update(get_signature_info(Flavor.Wireshark, version_info['development'], 'macos', 'arm64'))
 
-        # installer = f"Wireshark-win32-{version_info['oldoldstable']}.exe"
-        # version_info['wireshark-windows-x86']['oldoldstable'].update(get_installer_info('win32', installer))
+        version_info['wireshark-macos-x86-64']['development'].update(get_installer_info('osx', installer))
+        version_info['wireshark-macos-x86-64']['development'].update(get_signature_info(Flavor.Wireshark, version_info['development'], 'macos', 'intel64'))
 
         installer = f"Stratoshark-{version_info['ss_development']}-x64.exe"
         version_info['stratoshark-windows-x86-64']['development'].update(get_installer_info('win64', installer))

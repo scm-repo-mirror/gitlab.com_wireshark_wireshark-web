@@ -33,6 +33,7 @@
 <span class="nowrap">[ <strong>-o</strong> &lt;change offset&gt; ]</span>
 <span class="nowrap">[ <strong>-L</strong> ]</span>
 <span class="nowrap">[ <strong>-r</strong> ]</span>
+<span class="nowrap">[ <strong>-R</strong> &lt;frame:timestamp&gt; ]</span>
 <span class="nowrap">[ <strong>-s</strong> &lt;snaplen&gt; ]</span>
 <span class="nowrap">[ <strong>-S</strong> &lt;strict time adjustment&gt; ]</span>
 <span class="nowrap">[ <strong>-t</strong> &lt;time adjustment&gt; ]</span>
@@ -43,6 +44,7 @@
 <span class="nowrap">[ <strong>--capture-comment</strong> &lt;comment&gt; ]</span>
 <span class="nowrap">[ <strong>--discard-capture-comment</strong> ]</span>
 <span class="nowrap">[ <strong>--discard-packet-comments</strong> ]</span>
+<span class="nowrap">[ <strong>--preserve-packet-comments</strong> ]</span>
 <span class="nowrap"><em>infile</em></span>
 <span class="nowrap"><em>outfile</em></span>
 <span class="nowrap">[ <em>packet#</em>[-<em>packet#</em>] &#8230;&#8203; ]</span></p>
@@ -146,8 +148,15 @@ formats like <strong>pcapng</strong> that contain them, in lieu of writing a cap
 <div class="content">
 <div class="paragraph">
 <p>For the specified frame number, assign the given comment string.
-Can be repeated for multiple frames.  Quotes should be used with comment
-strings that include spaces.</p>
+Can be repeated for multiple frames.  Only the last comment
+string for each unique frame number specified in the command line
+will be saved. Quotes should be used with comment strings that
+include spaces.</p>
+</div>
+<div class="paragraph">
+<p>By default the <strong>-a</strong> option will replace any and all packet comments
+for the given frame number.  Add the <strong>--preserve-packet-comment</strong> option
+to the command line to preserve any pre-existing packet comments.</p>
 </div>
 </div>
 </div>
@@ -444,6 +453,48 @@ the same dissector is triggered, that make the fuzzing more precise.</p>
 <p>Reverse the packet selection.
 Causes the packets whose packet numbers are specified on the command
 line to be written to the output capture file, instead of discarding them.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">-R  &lt;framenum:timestamp&gt;</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>For the specified frame number, assign the given timestamp.
+Can be repeated for multiple frames.</p>
+</div>
+<div class="paragraph">
+<p>The time may be given either in ISO 8601 format or in Unix epoch
+timestamp format.</p>
+</div>
+<div class="paragraph">
+<p>ISO 8601 format is either</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>YYYY-MM-DD HH:MM:SS[.nnnnnnnnn][Z|±hh:mm]</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>or</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>YYYY-MM-DDTHH:MM:SS[.nnnnnnnnn][Z|±hh:mm]</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The fractional seconds are optional, as is the time zone offset from UTC
+(in which case local time is assumed).</p>
+</div>
+<div class="paragraph">
+<p>Unix epoch format is in seconds since the Unix epoch and nanoseconds,
+with either a period or a comma separating the seconds and nanoseconds.
+The nanoseconds are optional.
+The Unix epoch is 1970-01-01 00:00:00 UTC, so this format is not local
+time.</p>
 </div>
 </div>
 </div>
@@ -756,6 +807,29 @@ for bonded interfaces on Linux for example.</p>
 file. Does not discard comments added by <strong>-a</strong> in the same
 command line.</p>
 </div>
+<div class="paragraph">
+<p>This option takes precedence over the <strong>--preserve-packet-comments</strong> option.</p>
+</div>
+</div>
+</div>
+</dd>
+<dt class="hdlist1">--preserve-packet-comments</dt>
+<dd>
+<div class="openblock">
+<div class="content">
+<div class="paragraph">
+<p>When adding a new packet comment with the <strong>-a</strong> option preserve from the input
+file any packet comments for the specified frame when writing the output file.
+Without this option, any <strong>-a</strong> options will replace any and all pre-existing
+packet comments for the given frame number.</p>
+</div>
+<div class="paragraph">
+<p>This option does not allow for the <strong>-a</strong> option to add multiple packet comments
+for same frame number in the same command line`.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>--discard-packet-comments</strong> option takes precedence over this option.</p>
+</div>
 </div>
 </div>
 </dd>
@@ -1009,6 +1083,15 @@ in a single pass, use any of the 8 possible methods provided below:</p>
 <pre>editcap -a "1:1st frame" -a 2:Second capture.pcapng capture-comments.pcapng</pre>
 </div>
 </div>
+<div class="paragraph">
+<p>To add an additional comment to the first frame, use:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>editcap --preserve-packet-comments -a "1:This is another comment" \
+    capture-comments.pcapng more-capture-comments.pcapng</pre>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -1024,7 +1107,7 @@ in a single pass, use any of the 8 possible methods provided below:</p>
 <h2 id="_notes">NOTES</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This is the manual page for <strong>Editcap</strong> 4.4.9.
+<p>This is the manual page for <strong>Editcap</strong> 4.6.0.
 <strong>Editcap</strong> is part of the <strong>Wireshark</strong> distribution.
 The latest version of <strong>Wireshark</strong> can be found at <a href="https://www.wireshark.org" class="bare">https://www.wireshark.org</a>.</p>
 </div>

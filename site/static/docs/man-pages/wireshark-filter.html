@@ -206,6 +206,8 @@ string(field)       - converts a non-string field to string
 vals(field)         - converts a field value to its value string
 dec(field)          - converts an unsigned integer to a decimal string
 hex(field)          - converts an unsigned integer to a hexadecimal string
+float(field)        - converts a field to single precision floating point
+double(field)       - converts a field to double precision floating point
 max(f1,...,fn)      - return the maximum value
 min(f1,...,fn)      - return the minimum value
 abs(field)          - return the absolute value of numeric fields</pre>
@@ -786,9 +788,11 @@ frame.time_delta in {10 .. 10.5}</pre>
 <div class="sect2">
 <h3 id="_implicit_type_conversions">Implicit type conversions</h3>
 <div class="paragraph">
-<p>Fields which are sequences of bytes, including protocols, are implicitly
-converted to strings for comparisons against (double quoted) literal strings
-and raw strings.</p>
+<p>When fields which are sequences of bytes, including protocols, are compared
+with (double quoted) literal strings and raw strings, the literals are converted
+to their byte representation using the UTF-8 encoding. (To be precise, the
+original byte sequence is used, not the canonical normalized forms, so the
+precomposed é (U+00E9) and decomposed é (U+0065 U+0301) can match differently.)</p>
 </div>
 <div class="paragraph">
 <p>So, for instance, the following filters are equivalent:</p>
@@ -846,7 +850,7 @@ is not unique, then equality and inequality can be tested, but not the
 ordered comparisons.</p>
 </div>
 <div class="paragraph">
-<p>This is in contrast to the <code>string()</code> and <code>vals()</code> function, which
+<p>This is in contrast with the <code>string()</code> and <code>vals()</code> functions, which
 convert the field value to a string and applies string (lexicographic)
 comparisons, as well as work with all operators that take strings.
 Therefore the following two filters give the same result:</p>
@@ -878,6 +882,12 @@ in lexicographical order, and</p>
 <p>matches all messages such that the message type comes before "35" in
 lexicographical order, i.e. would also match "170" (the message type
 for "Release Access Bearers Request.")</p>
+</div>
+<div class="paragraph">
+<p>For the "contains" and "matches" operators, which operate on strings
+(or byte arrays in the case of "contains"), fields on the left hand
+side are implicitly converted to their value strings for comparison.
+(To compare a field with a byte array, use the raw/at (@) operator.)</p>
 </div>
 </div>
 <div class="sect2">
