@@ -94,7 +94,91 @@ const TRAINING_CARD_DATA = [
             </div>
         </ContainerWithBorder>
     </section>
-    <section class="grid gap-y-2">
+    <ContainerWithBorder noPadding>
+        <div class="grid grow-flow-row lg:grid-flow-col lg:grid-cols-2 text-center">
+            <div
+                class="flex items-center flex-col gap-10 border-b border-b-border-card lg:border-r border-r-border-card p-10"
+            >
+                <Header as="h4">Why Get WCA Certified?</Header>
+                <ul class="text-left text-text list-disc ml-4 text-sm grid gap-y-1">
+                    <li>
+                        <b>Show off your real-world packet analysis skills</b>:
+                        Developed by Wireshark developers, engineers, and educators
+                        to showcase your unique, practical expertise.
+                    </li>
+                    <li>
+                        <b>Demonstrates detail-oriented troubleshooting:</b>
+                        Packets are full of subtle details, often missed even by experienced
+                        professionals.
+                    </li>
+                    <li>
+                        <b>Enhance your existing certifications:</b>
+                        While most certs focus on using or configuring systems, the WCA
+                        proves you understand how protocols actually work on the wire.
+                    </li>
+                    <li>
+                        <b>Easily recognized by non-technical managers and HR:</b>
+                        Protocol analysis can be hard to explain. WCA gives hiring teams
+                        a clear and trusted way to validate your skills.
+                    </li>
+                    <li>
+                        <b>Created by the Wireshark Foundation:</b>
+                        Backed by the nonprofit steward of Wireshark, the industry standard
+                        for packet analysis.
+                    </li>
+                </ul>
+            </div>
+            <div
+                class="flex text-left items-center flex-col gap-12 md:gap-8 p-10 relative"
+            >
+                <Header as="h4">Exam Details</Header>
+                <div class="grid gap-y-4">
+                    <Paragraph size="xs"
+                        >The WCA-101 exam is delivered through our trusted exam
+                        proctoring partner, Kryterion, via the <a target="_blank" href="https://webassessor.com/WIRESHARK">Webassessor</a> platform.
+                        <a target="_blank" href="https://webassessor.com/WIRESHARK">Webassessor</a> gives candidates the flexibility to choose how
+                        they test, either in person at a Kryterion testing center
+                        located worldwide, or online using a secure browser and live
+                        video proctor.</Paragraph
+                    >
+                    <Paragraph size="xs">
+                        Candidates are allowed one exam attempt every 15 days.
+                        Certificate lasts three years upon successful completion of
+                        the exam.
+                    </Paragraph>
+                </div>
+                <div
+                    class="grid grid-cols-1 sm:grid-cols-3 gap-5 w-full gap-y-12 items-center"
+                >
+                    {
+                        EXAM_DETAILS_DATA.map((item) => (
+                            <div class="flex flex-col items-center gap-y-1.5 h-full">
+                                <div class="flex items-center h-full">
+                                    <Icon
+                                        name={item.logo}
+                                        fill="currentColor"
+                                        size="huge"
+                                    />
+                                </div>
+                                <Header class="mt-2" as="h4">
+                                    {item.number}
+                                </Header>
+                                <Paragraph
+                                    class="text-center"
+                                    size="xs"
+                                    text={item.text}
+                                />
+                            </div>
+                        ))
+                    }
+                </div>
+                <Link href={links.wcaTest.url}
+                    ><Button>Register for WCA-101</Button></Link
+                >
+            </div>
+    </div>
+</ContainerWithBorder>
+<section class="grid gap-y-2">
         <SectionHeader headline="FAQ" subHeadline=" " />
         <Accordion class="" variant="numbered">
             <AccordionItem
@@ -280,90 +364,6 @@ const TRAINING_CARD_DATA = [
             </AccordionItem>
         </Accordion>
     </section>
-    <ContainerWithBorder noPadding>
-        <div class="grid grow-flow-row lg:grid-flow-col lg:grid-cols-2 text-center">
-            <div
-                class="flex items-center flex-col gap-10 border-b border-b-border-card lg:border-r border-r-border-card p-10"
-            >
-                <Header as="h4">Why Get WCA Certified?</Header>
-                <ul class="text-left text-text list-disc ml-4 text-sm grid gap-y-1">
-                    <li>
-                        <b>Show off your real-world packet analysis skills</b>:
-                        Developed by Wireshark developers, engineers, and educators
-                        to showcase your unique, practical expertise.
-                    </li>
-                    <li>
-                        <b>Demonstrates detail-oriented troubleshooting:</b>
-                        Packets are full of subtle details, often missed even by experienced
-                        professionals.
-                    </li>
-                    <li>
-                        <b>Enhance your existing certifications:</b>
-                        While most certs focus on using or configuring systems, the WCA
-                        proves you understand how protocols actually work on the wire.
-                    </li>
-                    <li>
-                        <b>Easily recognized by non-technical managers and HR:</b>
-                        Protocol analysis can be hard to explain. WCA gives hiring teams
-                        a clear and trusted way to validate your skills.
-                    </li>
-                    <li>
-                        <b>Created by the Wireshark Foundation:</b>
-                        Backed by the nonprofit steward of Wireshark, the industry standard
-                        for packet analysis.
-                    </li>
-                </ul>
-            </div>
-            <div
-                class="flex text-left items-center flex-col gap-12 md:gap-8 p-10 relative"
-            >
-                <Header as="h4">Exam Details</Header>
-                <div class="grid gap-y-4">
-                    <Paragraph size="xs"
-                        >The WCA-101 exam is delivered through our trusted exam
-                        proctoring partner, Kryterion, via the <a target="_blank" href="https://webassessor.com/WIRESHARK">Webassessor</a> platform.
-                        <a target="_blank" href="https://webassessor.com/WIRESHARK">Webassessor</a> gives candidates the flexibility to choose how
-                        they test, either in person at a Kryterion testing center
-                        located worldwide, or online using a secure browser and live
-                        video proctor.</Paragraph
-                    >
-                    <Paragraph size="xs">
-                        Candidates are allowed one exam attempt every 15 days.
-                        Certificate lasts three years upon successful completion of
-                        the exam.
-                    </Paragraph>
-                </div>
-                <div
-                    class="grid grid-cols-1 sm:grid-cols-3 gap-5 w-full gap-y-12 items-center"
-                >
-                    {
-                        EXAM_DETAILS_DATA.map((item) => (
-                            <div class="flex flex-col items-center gap-y-1.5 h-full">
-                                <div class="flex items-center h-full">
-                                    <Icon
-                                        name={item.logo}
-                                        fill="currentColor"
-                                        size="huge"
-                                    />
-                                </div>
-                                <Header class="mt-2" as="h4">
-                                    {item.number}
-                                </Header>
-                                <Paragraph
-                                    class="text-center"
-                                    size="xs"
-                                    text={item.text}
-                                />
-                            </div>
-                        ))
-                    }
-                </div>
-                <Link href={links.wcaTest.url}
-                    ><Button>Register for WCA-101</Button></Link
-                >
-            </div>
-    </div>
-</ContainerWithBorder>
 <section class="grid gap-y-4">
     <SectionHeader headline="Detailed Exam Objectives" subHeadline=" ">
         The exam objectives were developed by a team of Wireshark developers,
