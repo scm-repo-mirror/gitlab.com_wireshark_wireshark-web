@@ -6,11 +6,13 @@ import "../styles/global.css";
 
 interface Props {
     title?: string;
+    full_title?: string;
     description?: string;
 }
 
 const {
     title,
+    full_title = title ? "Wireshark • Go Deep | " + title : "Wireshark • Go Deep",
     description = "The website for Wireshark, the world's leading network protocol analyzer. Wireshark lets you dive deep into your network traffic - free and open source.",
 } = Astro.props;
 ---
@@ -37,7 +39,7 @@ const {
 
         <meta name="description" content={description} />
 
-        <meta property="og:title" content={`Wireshark • ${title}`} />
+        <meta property="og:title" content={`${full_title}`} />
         <meta
             property="og:description"
             content="Wireshark: The world's most popular network protocol analyzer"
@@ -72,9 +74,7 @@ const {
 
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
-        <title>
-            {title ? "Wireshark • Go Deep | " + title : "Wireshark • Go Deep"}
-        </title>
+        <title>{full_title}</title>
     </head>
     <body class="bg-background">
         <Header />

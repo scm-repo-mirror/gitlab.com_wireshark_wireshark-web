@@ -11,7 +11,6 @@ import { Header, Input, Paragraph } from "wf-components";
         </Paragraph>
         <br />
         <Input textarea id="ffentry" placeholder="Search" />
-        <Header id="search-value" as="h5">&nbsp;</Header>
         <Paragraph id="matches" style="white-space: pre-line"
             ><i>No matches</i></Paragraph
         >
@@ -57,14 +56,7 @@ import { Header, Input, Paragraph } from "wf-components";
 
         const do_oui_lookup = function () {
             const q = document.getElementById("ffentry");
-            const displaySearchQuery = document.getElementById("search-value");
             const queries = q.value.split("\n");
-
-            displaySearchQuery.innerHTML =
-                "Results for " + "'" + queries[0] + "'";
-            if (queries[0].length === 0) {
-                displaySearchQuery.innerHTML = "&nbsp;";
-            }
 
             var prefixes = [],
                 names = [],
