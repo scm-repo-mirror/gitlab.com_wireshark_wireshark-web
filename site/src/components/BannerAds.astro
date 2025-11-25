@@ -76,12 +76,22 @@ const BANNER_AD_LINKS_MEMBERS = [
         const banners = document.querySelectorAll(".banner-ad-link");
         banners.forEach((banner) => {
             banner.addEventListener("click", (e) => {
-                const url = banner.getAttribute("href");
-                if (typeof window.gtag === "function") {
+                // Try to get href from the element itself
+                let url = banner.getAttribute("href");
+
+                // Fallback: if the banner element itself doesn't have href, look for a child anchor
+                if (!url) {
+                    const anchor = banner.querySelector("a");
+                    if (anchor) url = anchor.getAttribute("href");
+                }
+
+                if (url && typeof window.gtag === "function") {
+                    console.log("Sending GA4 event", { url });
                     window.gtag("event", "banner_click", {
                         event_category: "engagement",
                         event_label: url,
                         transport_type: "beacon",
+                        debug_mode: true,
                     });
                 }
             });
