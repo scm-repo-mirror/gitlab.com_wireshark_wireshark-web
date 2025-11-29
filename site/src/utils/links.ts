@@ -144,7 +144,7 @@ const links = {
         url: "/members"
     },
     mailingList: {
-        name: "Mailing List",
+        name: "Mailing Lists",
         url: "https://lists.wireshark.org/"
     },
     donate: {
