@@ -1,11 +1,14 @@
 stages:
   - build
-  - build-dfref
+  - staging
   - deploy
-  - purge
 
 variables:
   GIT_DEPTH: 50
+
+# =============================================================================
+# Build stage - Always runs everywhere (forks, MRs, main repo)
+# =============================================================================
 
 Build site:
   stage: build
@@ -35,31 +38,14 @@ Build site:
     reports:
       dotenv: build-job.env
 
-Deploy to staging:
-  stage: build
-  image: curlimages/curl
-  variables:
-    GIT_STRATEGY: "none"
-  script:
-    # --form "ARTIFACT_TOKEN=$ARTIFACT_TOKEN"
-    - curl
-      --silent
-      --fail
-      --show-error
-      --header "X-Webhook-Token:$WEBHOOK_TOKEN"
-      --request POST
-      --form "BUILD_JOB_ID=$BUILD_JOB_ID"
-      "https://staging.wireshark.org/hooks/deploy-to-staging"
-  needs: [ 'Build site' ]
-
 Build dfref:
-  stage: build-dfref
+  stage: build
   image: python:3-alpine
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push"'
       changes:
-      - "site/docs/dfref/**"
-      - "site/_templates/dfref_page.html"
+        - "site/docs/dfref/**"
+        - "site/_templates/dfref_page.html"
     - if: '$CI_PIPELINE_SOURCE == "push"'
       when: manual
       allow_failure: true
@@ -76,11 +62,37 @@ Build dfref:
       dotenv: build-job.env
   needs: [ 'Build site' ]
 
-Deploy dfref to staging:
-  stage: build-dfref
+# =============================================================================
+# Staging stage - Only runs on main repo (wireshark/wireshark-web)
+# =============================================================================
+
+Deploy to staging:
+  stage: staging
   image: curlimages/curl
   variables:
     GIT_STRATEGY: "none"
+  rules:
+    - if: '$CI_PROJECT_PATH == "wireshark/wireshark-web"'
+  script:
+    - curl
+      --silent
+      --fail
+      --show-error
+      --header "X-Webhook-Token:$WEBHOOK_TOKEN"
+      --request POST
+      --form "BUILD_JOB_ID=$BUILD_JOB_ID"
+      "https://staging.wireshark.org/hooks/deploy-to-staging"
+  needs:
+    - job: 'Build site'
+      optional: true
+
+Deploy dfref to staging:
+  stage: staging
+  image: curlimages/curl
+  variables:
+    GIT_STRATEGY: "none"
+  rules:
+    - if: '$CI_PROJECT_PATH == "wireshark/wireshark-web"'
   script:
     - curl
       --silent
@@ -91,14 +103,22 @@ Deploy dfref to staging:
       --form "BUILD_JOB_ID=$BUILD_JOB_ID"
       --form "ARTIFACT_TOKEN=$ARTIFACT_TOKEN"
       "https://staging.wireshark.org/hooks/deploy-dfref-to-staging"
-  needs: [ 'Build dfref' ]
+  needs:
+    - job: 'Build dfref'
+      optional: true
+
+# =============================================================================
+# Deploy stage - Only runs on main repo master branch (manual trigger)
+# =============================================================================
 
 Deploy to production:
   stage: deploy
   image: curlimages/curl
   variables:
     GIT_STRATEGY: "none"
-  when: manual
+  rules:
+    - if: '$CI_PROJECT_PATH == "wireshark/wireshark-web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual
   script:
     - curl
       --silent
@@ -106,14 +126,18 @@ Deploy to production:
       --show-error
       --header "X-Webhook-Token:$WEBHOOK_TOKEN"
       "https://staging.wireshark.org/hooks/deploy-to-production"
-  needs: [ 'Deploy to staging' ]
+  needs:
+    - job: 'Deploy to staging'
+      optional: true
 
 Purge CloudFlare Cache:
-  stage: purge
+  stage: deploy
   image: curlimages/curl
   variables:
     GIT_STRATEGY: "none"
-  when: manual
+  rules:
+    - if: '$CI_PROJECT_PATH == "wireshark/wireshark-web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual
   script:
     - curl
       --silent
@@ -125,4 +149,6 @@ Purge CloudFlare Cache:
       --data '{"purge_everything":true}'
       "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/purge_cache"
     - tests/check-releasse-artifacts.py
-  needs: []
+  needs:
+    - job: 'Deploy to production'
+      optional: true
