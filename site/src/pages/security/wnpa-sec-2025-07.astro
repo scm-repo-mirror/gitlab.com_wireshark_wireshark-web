@@ -2,7 +2,7 @@
 // Do not edit. Generated from wnpa-sec-2025-07.yml and security-advisory-template.astro by create-advisories.py.
 import InfoPage from "../../layouts/InfoPage.astro";
 
-const affected_versions = `4.6.0 to 4.6.1`;
+const affected_versions = `4.6.0 to 4.6.1, 4.4.0 to 4.4.11`;
 
 const related = ``;
 var related_html = "";
@@ -53,7 +53,7 @@ if (references || issue_ids.length > 0 || cve_ids.length > 0) {
 
     <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
     
-    <p><strong>Fixed versions:</strong> 4.6.2</p>
+    <p><strong>Fixed versions:</strong> 4.6.2, 4.4.12</p>
 
     {/* Optional */}
 
@@ -88,7 +88,7 @@ someone to read a malformed packet trace file.
 <h2>Resolution</h2>
 
 <p>
-Upgrade to Wireshark 4.6.2 or later.
+Upgrade to Wireshark 4.6.2, 4.4.12 or later.
 </p>
 
 </div>

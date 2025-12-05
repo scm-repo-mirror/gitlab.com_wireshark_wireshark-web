@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.18">
+<title>Wireshark 4.4.12 Release Notes</title>
+<link rel="stylesheet" href="./ws.css">
+<!--[if IE]><base target="_blank"><![endif]-->
+</head>
+<body class="article">
+
+<div class="sect1">
+<h2 id="_whats_new">What’s New</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_bug_fixes">Bug Fixes</h3>
+<div class="paragraph">
+<p>The following vulnerabilities have been fixed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2025-07">wnpa-sec-2025-07</a> 
+HTTP3 dissector crash.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/20860">Issue 20860</a>.
+<a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-13945">CVE-2025-13945</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2025-08">wnpa-sec-2025-08</a> 
+MEGACO dissector infinite loop.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/20884">Issue 20884</a>.
+<a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-13945">CVE-2025-13945</a>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following bugs have been fixed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>ws_base32_decode should be named *_encode ? <a href="https://gitlab.com/wireshark/wireshark/-/issues/20754">Issue 20754</a>.</p>
+</li>
+<li>
+<p>Stack buffer overflow in wiretap/ber.c (ber_open) <a href="https://gitlab.com/wireshark/wireshark/-/issues/20878">Issue 20878</a>.</p>
+</li>
+<li>
+<p>Fuzz job crash: fuzz-2025-11-30-12266121180.pcap. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20883">Issue 20883</a>.</p>
+</li>
+<li>
+<p>Missing data in pinfo→cinfo in HomePlug message CM_ATTEN_CHAR.IND. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20893">Issue 20893</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_protocol_support">New Protocol Support</h3>
+<div class="paragraph">
+<p>There are no new protocols in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_protocol_support">Updated Protocol Support</h3>
+<div class="paragraph">
+<p>Fc00, HomePlug AV, MEGACO, and SMTP</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_capture_file_support">New and Updated Capture File Support</h3>
+<div class="paragraph">
+<p>There is no new or updated capture file support in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_file_format_decoding_support">New and Updated File Format Decoding Support</h3>
+<div class="paragraph">
+<p>There is no updated file format support in this release.</p>
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>
