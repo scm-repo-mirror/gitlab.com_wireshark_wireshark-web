@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.18">
+<title>Wireshark 4.6.3 Release Notes</title>
+<link rel="stylesheet" href="./ws.css">
+<!--[if IE]><base target="_blank"><![endif]-->
+</head>
+<body class="article">
+
+<div class="sect1">
+<h2 id="_whats_new">What’s New</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_bug_fixes">Bug Fixes</h3>
+<div class="paragraph">
+<p>The following vulnerabilities have been fixed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2026-01">wnpa-sec-2026-01</a> 
+BLF file parser crash.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/20880">Issue 20880</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2026-02">wnpa-sec-2026-02</a> 
+IEEE 802.11 dissector crash.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/20939">Issue 20939</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2026-03">wnpa-sec-2026-03</a> 
+SOME/IP-SD dissector crash.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/20945">Issue 20945</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2026-04">wnpa-sec-2026-04</a> 
+HTTP3 dissector infinite loop.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/20944">Issue 20944</a>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following bugs have been fixed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Wireshark 4.6.0 build fails on Solaris: pcapio.c:441:21: error: request for member '_flag' in something not a structure or union. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20773">Issue 20773</a>.</p>
+</li>
+<li>
+<p>RTP Player streams cannot be stopped. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20879">Issue 20879</a>.</p>
+</li>
+<li>
+<p>Additional ABI/API compatibility fixes. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20881">Issue 20881</a>.</p>
+</li>
+<li>
+<p>Missing data in pinfo→cinfo in HomePlug message CM_ATTEN_CHAR.IND. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20893">Issue 20893</a>.</p>
+</li>
+<li>
+<p>maxmind_db: crash when switching from a profile where it’s disabled to one where it’s enabled. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20903">Issue 20903</a>.</p>
+</li>
+<li>
+<p>Compilation warning or error if CFLAGS defines _FORTIFY_SOURCE to other than 3 without first undefining it. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20904">Issue 20904</a>.</p>
+</li>
+<li>
+<p>IEEE 802.11: Incorrect parsing of QoS and Mesh Control Field when the frame body contains an A-MSDU. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20905">Issue 20905</a>.</p>
+</li>
+<li>
+<p>OSS-Fuzz 473164101: Heap-buffer-overflow in dissect_idn_laser_data. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20936">Issue 20936</a>.</p>
+</li>
+<li>
+<p>Bug in decoding 5G NAS message - Extended CAG information list IE. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20946">Issue 20946</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_protocol_support">New Protocol Support</h3>
+<div class="paragraph">
+<p>There are no new protocols in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_protocol_support">Updated Protocol Support</h3>
+<div class="paragraph">
+<p>DCT2000, DHCP, H.248, H.265, HomePlug AV, HTTP3, IDN, IEEE 802.11, LTE RRC, NAS-5GS, PKCS12, QUIC, RTPS, SOME/IP-SD, SSH, and Thrift</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_capture_file_support">New and Updated Capture File Support</h3>
+<div class="paragraph">
+<p>3GPP TS 32.423 Trace, BLF, NetScreen, and Viavi Observer</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_file_format_decoding_support">New and Updated File Format Decoding Support</h3>
+<div class="paragraph">
+<p>There is no new or updated file format support in this release.</p>
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+---
+// Do not edit. Generated from wnpa-sec-2026-04.yml and security-advisory-template.astro by create-advisories.py.
+import InfoPage from "../../layouts/InfoPage.astro";
+
+const affected_versions = `4.6.0 to 4.6.2, 4.4.0 to 4.4.12`;
+
+const related = ``;
+var related_html = "";
+if (related) {
+    related_html = "<p><strong>Related:</strong> " + related + "</p>";
+}
+
+const references = ``;
+const issue_ids = ['20944'];
+const cve_ids = [];
+
+var references_html = "";
+if (references || issue_ids.length > 0 || cve_ids.length > 0) {
+    references_html = "<p><strong>References:</strong><br/>";
+
+    if (references) {
+        references_html += references;
+    }
+
+    for (const iid of issue_ids) {
+        references_html += `\n<br/><a href="https://gitlab.com/wireshark/wireshark/-/issues/${iid}">Wireshark issue ${iid}</a>.`;
+    }
+
+    for (const cid of cve_ids) {
+        references_html += `\n<br/><a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-${cid}">CVE-${cid}</a>.`;
+    }
+
+    references_html += "</p>";
+}
+
+---
+
+<InfoPage title="Wireshark &#8226; wnpa-sec-2026-04 HTTP3 dissector infinite loop">
+
+<section class="release-note">
+
+    <h2>wnpa-sec-2026-04 &#183; HTTP3 dissector infinite loop</h2>
+
+    <h2>Summary</h2>
+
+    {/* Required */}
+
+    <p><strong>Name:</strong> HTTP3 dissector infinite loop</p>
+    
+    <p><strong>Docid:</strong> wnpa-sec-2026-04</p>
+    
+    <p><strong>Date:</strong> Jan 14, 2026</p>
+
+    <p><strong>Affected versions:</strong> <Fragment set:html={affected_versions}/></p>
+    
+    <p><strong>Fixed versions:</strong> 4.6.3, 4.4.13</p>
+
+    {/* Optional */}
+
+    {references_html && <Fragment set:html={references_html}/>}
+
+    <h2>Details</h2>
+
+    <h3>Description</h3>
+
+<div is:raw>
+    <p>
+The HTTP3 dissector could go into an infinite loop when decrypting traffic.
+<!--
+  Fixed in master: 3c819272a9
+  Fixed in release-4.6: 3d11a14bf5
+  Fixed in release-4.4: n/a
+-->
+</p>
+
+<h2>Impact</h2>
+
+<p>
+Discovered
+by Tom Needham.
+We are unaware of any exploits for this issue.
+It may be possible to make Wireshark
+consume excessive CPU resources
+by convincing
+someone to read a malformed packet trace file.
+</p>
+
+<h2>Resolution</h2>
+
+<p>
+Upgrade to Wireshark 4.6.3, 4.4.13 or later.
+</p>
+
+</div>
+
+</section>
+
+</InfoPage>

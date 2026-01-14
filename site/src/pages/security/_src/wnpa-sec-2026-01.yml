@@ -1,0 +1,68 @@
+file_date: Jan 14, 2026
+fixed_versions: 4.6.3, 4.4.13
+affected_versions: 4.6.0 to 4.6.2, 4.4.0 to 4.4.12
+
+name: BLF file parser crash
+
+#references: |
+#    <br/><a href="https://other.example.org/?id=X">Some other source</a>
+
+issue_ids: ['20880']
+
+#cve_ids: ['2026-xxxx']
+
+# https://about.gitlab.com/security/cve/#requesting-a-cve-from-gitlab
+# CWE-73: External Control of File Name or Path
+# Discouraged: CWE-119: Improper Restriction of Operations within the Bounds of a Memory Buffer
+# CWE-120: Buffer Copy without Checking Size of Input ('Classic Buffer Overflow')
+# CWE-125: Out-of-bounds Read
+# CWE-126: Buffer Over-read
+# CWE-134: Use of Externally-Controlled Format String
+# CWE-190: Integer Overflow or Wraparound
+# CWE-230: Improper Handling of Missing Values
+# CWE-369: Divide By Zero
+# CWE-401: Missing Release of Memory after Effective Lifetime
+# CWE-416: Use After Free
+# CWE-456: Missing Initialization of a Variable
+# CWE-476: NULL Pointer Dereference
+# CWE-674: Uncontrolled Recursion
+# CWE-762: Mismatched Memory Management Routines
+# CWE-787: Out-of-bounds Write
+# CWE-789: Memory Allocation with Excessive Size Value
+# CWE-824: Access of Uninitialized Pointer
+# CWE-825: Expired Pointer Dereference
+# CWE-834: Excessive Iteration
+# CWE-835: Loop with Unreachable Exit Condition ('Infinite Loop')
+# CWE-1287: Improper Validation of Specified Type of Input
+# CWE-1325: Improperly Controlled Sequential Memory Allocation
+
+# Most fuzz failures will have the following CVSS score:
+# AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
+# Something with a known exploit would have
+# AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+
+body: |
+    <p>
+    The BLF file parser could crash.
+    <!--
+      Fixed in master: 516ba22c34
+      Fixed in release-4.6: 4d879508dc
+      Fixed in release-4.4: c99f118869
+    -->
+    </p>
+
+    <h2>Impact</h2>
+
+    <p>
+    We are unaware of any exploits for this issue.
+    It may be possible to make Wireshark
+    crash
+    by convincing
+    someone to read a malformed packet trace file.
+    </p>
+
+    <h2>Resolution</h2>
+
+    <p>
+    Upgrade to Wireshark {{ fixed_versions }} or later.
+    </p>
