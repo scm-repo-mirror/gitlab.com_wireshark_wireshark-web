@@ -15,7 +15,7 @@ import SectionHeader from "@components/SectionHeader.astro";
 import FAQ from "@components/FAQ.astro";
 
 const description =
-    "Learn Wireshark and network & packet analysis here at Wireshark University.";
+    "Learn Wireshark and network & packet analysis here at Wireshark Academy.";
 
 const US_CARD_DATA = [
     {
@@ -42,7 +42,12 @@ const EU_CARD_DATA = [
         linkText: "Become a Wireshark Certified Analyst",
     },
     {
-        headline: "SCOS - EMEA Wireshark University Certified Training Partner",
+        headline: "NETCOR - Certified Training Partner",
+        link: links.netcor.url,
+        linkText: "Learn more",
+    },
+    {
+        headline: "SCOS - Wireshark Trainings Partner",
         link: links.scos.url,
         linkText: "Learn more",
     },
@@ -107,9 +112,23 @@ const EU_CARD_DATA = [
             </Accordion>
         </TwoColumnFeature>
     </section>
+    <section class="w-full grid gap-y-4 mb-20">
+        <SectionHeader
+            headline="Upcoming Trainings"
+            subHeadline="Register for upcoming Wireshark training sessions."
+        />
+        <div class="mt-8 grid grid-cols-1">
+            <Card
+                headline="WCA Training with Ross Bagurdes"
+                subHeadline="February 23-25, 2026"
+                linkText="Learn more"
+                linkUrl="https://www.networknerd.guru/wcafeb2026"
+            />
+        </div>
+    </section>
     <section class="grid gap-y-4 mb-140 lg:mb-95">
         <SectionHeader
-            headline="Wireshark University"
+            headline="Wireshark Academy"
             subHeadline="Take your skills to the next level with in-depth courses and certifications."
         />
         <TabContainer class="mt-8">
@@ -129,7 +148,7 @@ const EU_CARD_DATA = [
                 </div>
             </Tab>
             <Tab name="tab-learn" id="tab-2" label="Europe">
-                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 min-h-100">
+                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 min-h-100">
                     {
                         EU_CARD_DATA.map((card) => (
                             <Card

@@ -175,6 +175,10 @@ const links = {
         name: "Bagurdes Technology",
         url: "https://www.bagurdestechnology.com/training"
     },
+    netcor: {
+        name: "Netcor",
+        url: "https://www.netcor.de/"
+    },
     scos: {
         name: "SCOS",
         url: "https://tcpip.training/ini"
@@ -261,6 +265,11 @@ export const sponsorLinks = [
         name: "Npcap",
         imgPath: "/img/sponsors/npcap.png",
         sponsorshipLevel: "silver"
+    },
+    {
+        url: "https://www.netcor.de/",
+        name: "Netcor",
+        imgPath: "/img/sponsors/netcor-white.png"
     }
 ]
 
