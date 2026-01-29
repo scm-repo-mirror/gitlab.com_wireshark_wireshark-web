@@ -225,12 +225,6 @@ export const sponsorLinks = [
         sponsorshipLevel: "gold"
     },
     {
-        url: "https://www.veeam.com/",
-        name: "Veeam",
-        imgPath: "/img/sponsors/veeam-white.png",
-        sponsorshipLevel: "silver"
-    },
-    {
         url: "https://www.fmad.io/",
         name: "fmadio",
         imgPath: "/img/sponsors/fmadio.png"
