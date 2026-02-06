@@ -6,6 +6,7 @@ import { MEMBERSHIP_LEVELS } from "@utils/types";
 import ContainerWithBorder from "@components/ContainerWithBorder.astro";
 import { Header, Link } from "wf-components";
 import BannerAds from "@components/BannerAds.astro";
+import PartnerClickTracking from "@components/PartnerClickTracking.astro";
 ---
 
 <style>
@@ -50,7 +51,7 @@ import BannerAds from "@components/BannerAds.astro";
                             MEMBERSHIP_LEVELS.PLATINUM
                         ) {
                             return (
-                                <Link href={sponsor.url}>
+                                <Link href={sponsor.url} class="partner-link" data-partner={sponsor.name.toLowerCase()}>
                                     <img src={sponsor.imgPath} />
                                 </Link>
                             );
@@ -66,7 +67,7 @@ import BannerAds from "@components/BannerAds.astro";
                             sponsor.sponsorshipLevel === MEMBERSHIP_LEVELS.GOLD
                         ) {
                             return (
-                                <Link href={sponsor.url}>
+                                <Link href={sponsor.url} class="partner-link" data-partner={sponsor.name.toLowerCase()}>
                                     <img src={sponsor.imgPath} />
                                 </Link>
                             );
@@ -83,7 +84,7 @@ import BannerAds from "@components/BannerAds.astro";
                             MEMBERSHIP_LEVELS.SILVER
                         ) {
                             return (
-                                <Link href={sponsor.url}>
+                                <Link href={sponsor.url} class="partner-link" data-partner={sponsor.name.toLowerCase()}>
                                     <img src={sponsor.imgPath} />
                                 </Link>
                             );
@@ -103,7 +104,7 @@ import BannerAds from "@components/BannerAds.astro";
                             sponsor.sponsorshipLevel !== MEMBERSHIP_LEVELS.GOLD
                         ) {
                             return (
-                                <Link href={sponsor.url}>
+                                <Link href={sponsor.url} class="partner-link" data-partner={sponsor.name.toLowerCase()}>
                                     <img src={sponsor.imgPath} />
                                 </Link>
                             );
@@ -113,19 +114,5 @@ import BannerAds from "@components/BannerAds.astro";
             </div>
         </div>
     </ContainerWithBorder>
+    <PartnerClickTracking placement="members_page" />
 </Layout>
-
-<script is:inline>
-    document.querySelectorAll('.member-container a').forEach(function(link) {
-        link.addEventListener('click', function() {
-            const img = link.querySelector('img');
-            const partnerName = img ? img.src.split('/').pop().replace(/-white|_big/g, '').replace(/\.\w+$/, '') : 'unknown';
-            if (typeof gtag !== 'undefined') {
-                gtag('event', 'partner_link_click', {
-                    partner_name: partnerName,
-                    placement: 'members_page'
-                });
-            }
-        });
-    });
-</script>

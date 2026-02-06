@@ -7,6 +7,7 @@ import ProfitapLogo from "@assets/img/sponsors/profitap.svg";
 import NpcapLogo from "@assets/img/sponsors/npcap.svg";
 import ContainerWithBorder from "@components/ContainerWithBorder.astro";
 import BannerAds from "@components/BannerAds.astro";
+import PartnerClickTracking from "@components/PartnerClickTracking.astro";
 import { Button, Card, Header, Icon, Link, Paragraph } from "wf-components";
 import links from "@utils/links";
 import DownloadAccordion from "@components/DownloadAccordion.astro";
@@ -87,28 +88,36 @@ const TRUSTED_WORLDWIDE_TEXT = [
             </div>
             <div class="flex flex-col gap-6 w-full lg:w-1/2 items-center">
                 <div class="text-text flex flex-col gap-4 text-center">
-                    <EndaceLogo color="currentColor" />
+                    <Link href="https://endace.com" target="_blank" rel="noopener noreferrer" class="partner-link" data-partner="endace">
+                        <EndaceLogo color="currentColor" />
+                    </Link>
                     <Paragraph class="font-magistral" size="sm"
                         >Platinum Member</Paragraph
                     >
                 </div>
                 <div class="text-text flex flex-col gap-4 text-center">
                     <div class="flex gap-8">
-                        <GoogleLogo
-                            color="currentColor"
-                            class="w-full max-w-28"
-                        />
-                        <ProfitapLogo
-                            color="currentColor"
-                            class="w-full max-w-28"
-                        />
+                        <Link href="https://opensource.google/" target="_blank" rel="noopener noreferrer" class="partner-link" data-partner="google">
+                            <GoogleLogo
+                                color="currentColor"
+                                class="w-full max-w-28"
+                            />
+                        </Link>
+                        <Link href="https://profitap.com" target="_blank" rel="noopener noreferrer" class="partner-link" data-partner="profitap">
+                            <ProfitapLogo
+                                color="currentColor"
+                                class="w-full max-w-28"
+                            />
+                        </Link>
                     </div>
                     <Paragraph class="font-magistral" size="sm"
                         >Gold Members</Paragraph
                     >
                 </div>
                 <div class="text-text flex flex-col gap-4 text-center">
-                    <NpcapLogo color="currentColor" />
+                    <Link href="https://npcap.com/" target="_blank" rel="noopener noreferrer" class="partner-link" data-partner="npcap">
+                        <NpcapLogo color="currentColor" />
+                    </Link>
                     <Paragraph class="font-magistral" size="sm"
                         >Silver Members</Paragraph
                     >
@@ -255,4 +264,5 @@ const TRUSTED_WORLDWIDE_TEXT = [
     <BannerAds />
     <DownloadAccordion />
     <FAQ />
+    <PartnerClickTracking placement="homepage" />
 </Layout>
