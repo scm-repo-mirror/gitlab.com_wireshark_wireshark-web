@@ -12,7 +12,7 @@ for (const amount of AMOUNTS) {
 }
 ---
 
-<div id="donation-modal-backdrop" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.5);display:none;">
+<div id="donation-modal-backdrop" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:none;">
   <div id="donation-modal" class="bg-background rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto" role="dialog" aria-modal="true" aria-label="Support Wireshark">
     <div class="flex flex-col md:flex-row">
       <!-- Left column -->
@@ -130,7 +130,7 @@ for (const amount of AMOUNTS) {
 
   submitBtn.addEventListener("click", function() {
     if (typeof gtag === "function") {
-      gtag("event", "download_donation_click", {
+      gtag("event", "start_checkout", {
         amount: state.amount,
         frequency: state.frequency
       });
@@ -141,7 +141,7 @@ for (const amount of AMOUNTS) {
 
   dismissBtn.addEventListener("click", function() {
     if (typeof gtag === "function") {
-      gtag("event", "download_donation_dismissed");
+      gtag("event", "donation_dismissed");
     }
     closeModal();
   });
@@ -149,7 +149,7 @@ for (const amount of AMOUNTS) {
   backdrop.addEventListener("click", function(e) {
     if (e.target === backdrop) {
       if (typeof gtag === "function") {
-        gtag("event", "download_donation_dismissed");
+        gtag("event", "donation_dismissed");
       }
       closeModal();
     }
@@ -158,7 +158,7 @@ for (const amount of AMOUNTS) {
   document.addEventListener("keydown", function(e) {
     if (e.key === "Escape" && backdrop.style.display !== "none") {
       if (typeof gtag === "function") {
-        gtag("event", "download_donation_dismissed");
+        gtag("event", "donation_dismissed");
       }
       closeModal();
     }
@@ -180,15 +180,17 @@ for (const amount of AMOUNTS) {
     document.body.style.overflow = "hidden";
 
     if (typeof gtag === "function") {
-      gtag("event", "download_donation_modal_shown");
+      gtag("event", "generate_donation_intent", { location_id: "download_modal" });
     }
 
-    // Trigger download via hidden iframe to avoid navigating away from the page
-    var iframe = document.createElement("iframe");
-    iframe.style.display = "none";
-    iframe.src = downloadUrl;
-    document.body.appendChild(iframe);
-    setTimeout(function() { iframe.remove(); }, 60000);
+    // Trigger download via temporary <a> with download attribute
+    var a = document.createElement("a");
+    a.href = downloadUrl;
+    a.setAttribute("download", "");
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { a.remove(); }, 1000);
   };
 })();
 </script>
