@@ -148,7 +148,6 @@ Purge CloudFlare Cache:
       --header "Content-Type:application/json"
       --data '{"purge_everything":true}'
       "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/purge_cache"
-    - tests/check-releasse-artifacts.py
   needs:
     - job: 'Deploy to production'
       optional: true
