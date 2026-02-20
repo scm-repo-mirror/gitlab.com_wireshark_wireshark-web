@@ -17,6 +17,9 @@ import FAQ from "@components/FAQ.astro";
 const description =
     "Learn Wireshark and network & packet analysis here at Wireshark Academy.";
 
+const UPCOMING_TRAININGS: { headline: string; subHeadline: string; linkText: string; linkUrl: string }[] = [
+];
+
 const US_CARD_DATA = [
     {
         headline: "Wireshark Certification: Wireshark Certified Analyst",
@@ -112,20 +115,24 @@ const EU_CARD_DATA = [
             </Accordion>
         </TwoColumnFeature>
     </section>
-    <section class="w-full grid gap-y-4 mb-20">
-        <SectionHeader
-            headline="Upcoming Trainings"
-            subHeadline="Register for upcoming Wireshark training sessions."
-        />
-        <div class="mt-8 grid grid-cols-1">
-            <Card
-                headline="WCA Training with Ross Bagurdes"
-                subHeadline="February 23-25, 2026"
-                linkText="Learn more"
-                linkUrl="https://www.networknerd.guru/wcafeb2026"
+    {UPCOMING_TRAININGS.length > 0 && (
+        <section class="w-full grid gap-y-4 mb-20">
+            <SectionHeader
+                headline="Upcoming Trainings"
+                subHeadline="Register for upcoming Wireshark training sessions."
             />
-        </div>
-    </section>
+            <div class="mt-8 grid grid-cols-1">
+                {UPCOMING_TRAININGS.map((training) => (
+                    <Card
+                        headline={training.headline}
+                        subHeadline={training.subHeadline}
+                        linkText={training.linkText}
+                        linkUrl={training.linkUrl}
+                    />
+                ))}
+            </div>
+        </section>
+    )}
     <section class="grid gap-y-4 mb-140 lg:mb-95">
         <SectionHeader
             headline="Wireshark Academy"
