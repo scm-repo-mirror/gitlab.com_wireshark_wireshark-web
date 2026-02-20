@@ -1,0 +1,194 @@
+---
+import EndaceLogo from "@assets/img/sponsors/endace.svg";
+import GoogleLogo from "@assets/img/sponsors/google.svg";
+import ProfitapLogo from "@assets/img/sponsors/profitap.svg";
+import NpcapLogo from "@assets/img/sponsors/npcap.svg";
+import { AMOUNTS, getDonationLink, CUSTOM_ONE_TIME_LINK } from "@utils/donationLinks";
+
+const donationLinksMap: Record<string, string> = {};
+for (const amount of AMOUNTS) {
+  donationLinksMap[`one_time_${amount}`] = getDonationLink(amount, "one_time");
+  donationLinksMap[`monthly_${amount}`] = getDonationLink(amount, "monthly");
+}
+---
+
+<div id="donation-modal-backdrop" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.5);display:none;">
+  <div id="donation-modal" class="bg-background rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto" role="dialog" aria-modal="true" aria-label="Support Wireshark">
+    <div class="flex flex-col md:flex-row">
+      <!-- Left column -->
+      <div class="flex flex-col gap-4 p-8 md:w-1/2 border-b md:border-b-0 md:border-r border-border">
+        <h2 class="font-magistral text-2xl font-bold text-text">Your download has started.</h2>
+        <p class="text-text-secondary text-sm">While you wait, please consider supporting the project.</p>
+        <p class="text-text-secondary text-xs">
+          If the download didn't start,
+          <a id="donation-modal-manual-link" href="#" class="text-action underline">download manually</a>.
+        </p>
+        <p class="text-text-secondary text-sm mt-2">
+          Wireshark is free, open-source software maintained by a global community of volunteers. Your contribution helps fund development, infrastructure, and community support.
+        </p>
+        <div class="mt-auto pt-6">
+          <p class="text-text-secondary text-xs mb-3">Development and infrastructure is supported by</p>
+          <div class="flex items-center gap-4 text-text opacity-70">
+            <a href="https://endace.com" target="_blank" rel="noopener noreferrer" class="shrink-0"><EndaceLogo color="currentColor" class="h-4 w-auto" /></a>
+            <a href="https://opensource.google/" target="_blank" rel="noopener noreferrer" class="shrink-0"><GoogleLogo color="currentColor" class="h-4 w-auto" /></a>
+            <a href="https://profitap.com" target="_blank" rel="noopener noreferrer" class="shrink-0"><ProfitapLogo color="currentColor" class="h-4 w-auto" /></a>
+            <a href="https://npcap.com/" target="_blank" rel="noopener noreferrer" class="shrink-0"><NpcapLogo color="currentColor" class="h-3 w-auto" /></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="flex flex-col gap-5 p-8 md:w-1/2">
+        <!-- Frequency toggle -->
+        <div class="flex rounded-lg border border-border overflow-hidden">
+          <button id="toggle-monthly" class="flex-1 py-2 px-4 text-sm font-medium text-center transition-colors bg-action text-white" type="button">Monthly</button>
+          <button id="toggle-onetime" class="flex-1 py-2 px-4 text-sm font-medium text-center transition-colors bg-transparent text-text" type="button">One-time</button>
+        </div>
+
+        <!-- Amount buttons -->
+        <div class="grid grid-cols-3 gap-2">
+          <button class="donation-amount-btn rounded-lg border border-border py-3 text-sm font-medium text-text transition-colors hover:border-action" data-amount="5" type="button">$5</button>
+          <button class="donation-amount-btn rounded-lg border border-border py-3 text-sm font-medium text-text transition-colors hover:border-action" data-amount="10" type="button">$10</button>
+          <button class="donation-amount-btn rounded-lg border border-border py-3 text-sm font-medium text-text transition-colors hover:border-action bg-action !text-white !border-action" data-amount="20" type="button">$20</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="donation-amount-btn rounded-lg border border-border py-3 text-sm font-medium text-text transition-colors hover:border-action" data-amount="50" type="button">$50</button>
+          <button class="donation-amount-btn rounded-lg border border-border py-3 text-sm font-medium text-text transition-colors hover:border-action" data-amount="100" type="button">$100</button>
+        </div>
+
+        <!-- Action buttons -->
+        <button id="donation-submit-btn" class="w-full rounded-lg bg-action text-white py-3 px-4 text-sm font-semibold transition-colors hover:opacity-90 mt-2" type="button">
+          Donate &amp; Support
+        </button>
+        <button id="donation-dismiss-btn" class="w-full rounded-lg border border-border text-text py-3 px-4 text-sm font-medium transition-colors hover:bg-border/30" type="button">
+          No thanks, just download
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ donationLinksMap, CUSTOM_ONE_TIME_LINK }}>
+(function() {
+  var backdrop = document.getElementById("donation-modal-backdrop");
+  var manualLink = document.getElementById("donation-modal-manual-link");
+  var toggleMonthly = document.getElementById("toggle-monthly");
+  var toggleOnetime = document.getElementById("toggle-onetime");
+  var submitBtn = document.getElementById("donation-submit-btn");
+  var dismissBtn = document.getElementById("donation-dismiss-btn");
+  var amountBtns = document.querySelectorAll(".donation-amount-btn");
+
+  var state = { frequency: "monthly", amount: 20 };
+
+  function getLink() {
+    var key = state.frequency + "_" + state.amount;
+    return donationLinksMap[key] || CUSTOM_ONE_TIME_LINK;
+  }
+
+  function updateToggle() {
+    if (state.frequency === "monthly") {
+      toggleMonthly.className = "flex-1 py-2 px-4 text-sm font-medium text-center transition-colors bg-action text-white";
+      toggleOnetime.className = "flex-1 py-2 px-4 text-sm font-medium text-center transition-colors bg-transparent text-text";
+    } else {
+      toggleOnetime.className = "flex-1 py-2 px-4 text-sm font-medium text-center transition-colors bg-action text-white";
+      toggleMonthly.className = "flex-1 py-2 px-4 text-sm font-medium text-center transition-colors bg-transparent text-text";
+    }
+  }
+
+  function updateAmounts() {
+    amountBtns.forEach(function(btn) {
+      var amt = parseInt(btn.getAttribute("data-amount"), 10);
+      if (amt === state.amount) {
+        btn.className = "donation-amount-btn rounded-lg border border-border py-3 text-sm font-medium text-text transition-colors hover:border-action bg-action !text-white !border-action";
+      } else {
+        btn.className = "donation-amount-btn rounded-lg border border-border py-3 text-sm font-medium text-text transition-colors hover:border-action";
+      }
+    });
+  }
+
+  function closeModal() {
+    backdrop.style.display = "none";
+    document.body.style.overflow = "";
+  }
+
+  toggleMonthly.addEventListener("click", function() {
+    state.frequency = "monthly";
+    updateToggle();
+  });
+
+  toggleOnetime.addEventListener("click", function() {
+    state.frequency = "one_time";
+    updateToggle();
+  });
+
+  amountBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      state.amount = parseInt(btn.getAttribute("data-amount"), 10);
+      updateAmounts();
+    });
+  });
+
+  submitBtn.addEventListener("click", function() {
+    if (typeof gtag === "function") {
+      gtag("event", "download_donation_click", {
+        amount: state.amount,
+        frequency: state.frequency
+      });
+    }
+    window.open(getLink(), "_blank");
+    closeModal();
+  });
+
+  dismissBtn.addEventListener("click", function() {
+    if (typeof gtag === "function") {
+      gtag("event", "download_donation_dismissed");
+    }
+    closeModal();
+  });
+
+  backdrop.addEventListener("click", function(e) {
+    if (e.target === backdrop) {
+      if (typeof gtag === "function") {
+        gtag("event", "download_donation_dismissed");
+      }
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && backdrop.style.display !== "none") {
+      if (typeof gtag === "function") {
+        gtag("event", "download_donation_dismissed");
+      }
+      closeModal();
+    }
+  });
+
+  window.openDonationModal = function(downloadUrl) {
+    // Reset state
+    state.frequency = "monthly";
+    state.amount = 20;
+    updateToggle();
+    updateAmounts();
+
+    // Set manual download fallback (look up fresh to avoid stale references)
+    var link = document.getElementById("donation-modal-manual-link");
+    if (link) link.setAttribute("href", downloadUrl);
+
+    // Show modal
+    backdrop.style.display = "flex";
+    document.body.style.overflow = "hidden";
+
+    if (typeof gtag === "function") {
+      gtag("event", "download_donation_modal_shown");
+    }
+
+    // Trigger download via hidden iframe to avoid navigating away from the page
+    var iframe = document.createElement("iframe");
+    iframe.style.display = "none";
+    iframe.src = downloadUrl;
+    document.body.appendChild(iframe);
+    setTimeout(function() { iframe.remove(); }, 60000);
+  };
+})();
+</script>

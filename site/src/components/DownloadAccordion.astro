@@ -5,6 +5,10 @@ import { Accordion, AccordionItem, Icon, Link } from "wf-components";
 
 const download_prefix = versions.download_prefix;
 
+function isDownloadLink(href: string): boolean {
+    return href.includes("dl.wireshark.org") && /\.(exe|dmg|tar\.xz|paf\.exe|msi)$/i.test(href);
+}
+
 const WINDOWS_ICON = "windows";
 const APPLE_ICON = "apple";
 const UBUNTU_ICON = "ubuntu";
@@ -272,7 +276,7 @@ const accordionContent = {
             <ul class="flex flex-col gap-2">
                 {
                     accordionContent.stableRelease.map((content) => (
-                        <Link href={content.link}>
+                        <Link href={content.link} {...(isDownloadLink(content.link) ? {"data-download-link": ""} : {})}>
                             <li class="flex gap-4">
                                 <Icon name={content.icon} /> {content.title}
                             </li>
@@ -285,7 +289,7 @@ const accordionContent = {
             <ul class="flex flex-col gap-2">
                 {
                     accordionContent.oldStableRelease.map((content) => (
-                        <Link href={content.link}>
+                        <Link href={content.link} {...(isDownloadLink(content.link) ? {"data-download-link": ""} : {})}>
                             <li class="flex gap-4">
                                 <Icon name={content.icon} /> {content.title}
                             </li>
@@ -305,7 +309,7 @@ const accordionContent = {
                         <ul class="flex flex-col gap-2">
                             {accordionContent.oldOldStableRelease.map(
                                 (content) => (
-                                    <Link href={content.link}>
+                                    <Link href={content.link} {...(isDownloadLink(content.link) ? {"data-download-link": ""} : {})}>
                                         <li class="flex gap-4">
                                             <Icon name={content.icon} />{" "}
                                             {content.title}
@@ -330,7 +334,7 @@ const accordionContent = {
                         <ul class="flex flex-col gap-2">
                             {accordionContent.developmentRelease.map(
                                 (content) => (
-                                    <Link href={content.link}>
+                                    <Link href={content.link} {...(isDownloadLink(content.link) ? {"data-download-link": ""} : {})}>
                                         <li class="flex gap-4">
                                             <Icon name={content.icon} />{" "}
                                             {content.title}

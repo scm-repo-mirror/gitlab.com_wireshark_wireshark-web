@@ -9,6 +9,7 @@ import releaseNotesData from "../assets/json/ReleaseNotes.json";
 import { Card, Header, Link, List, ListItem, Paragraph } from "wf-components";
 import links from "../utils/links";
 import WhatsChanged from "@components/WhatsChanged.astro";
+import DonationModal from "@components/DonationModal.astro";
 
 const description =
     "Download Wireshark, the free & open source network protocol analyzer. See why millions around the world use Wireshark every day.";
@@ -245,4 +246,18 @@ const GETTING_STARTED_CARD_DATA = [
             heed. Consult a lawyer if you have any questions.
         </Paragraph>
     </section>
+    <DonationModal />
 </Layout>
+
+<script is:inline>
+  document.addEventListener("click", function(e) {
+    var anchor = e.target.closest("a[data-download-link]");
+    if (!anchor) return;
+    var href = anchor.getAttribute("href");
+    if (!href) return;
+    e.preventDefault();
+    if (typeof window.openDonationModal === "function") {
+      window.openDonationModal(href);
+    }
+  });
+</script>
