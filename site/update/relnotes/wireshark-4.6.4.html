@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.18">
+<title>Wireshark 4.6.4 Release Notes</title>
+<link rel="stylesheet" href="./ws.css">
+<!--[if IE]><base target="_blank"><![endif]-->
+</head>
+<body class="article">
+
+<div class="sect1">
+<h2 id="_whats_new">What’s New</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_bug_fixes">Bug Fixes</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2026-05">wnpa-sec-2026-05</a> 
+USB HID dissector memory exhaustion.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/20972">Issue 20972</a>.
+<a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-3201">CVE-2026-3201</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2026-06">wnpa-sec-2026-06</a> 
+NTS-KE dissector crash.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/21000">Issue 21000</a>.
+<a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-3202">CVE-2026-3202</a>.</p>
+</li>
+<li>
+<p><a href="https://www.wireshark.org/security/wnpa-sec-2026-07">wnpa-sec-2026-07</a> 
+RF4CE Profile dissector crash.
+<a href="https://gitlab.com/wireshark/wireshark/-/issues/21009">Issue 21009</a>.
+<a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-3203">CVE-2026-3203</a>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following bugs have been fixed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Wireshark doesn’t start if Npcap is configured with "Restrict Npcap driver’s Access to Administrators only" <a href="https://gitlab.com/wireshark/wireshark/-/issues/20828">Issue 20828</a>. </p>
+</li>
+<li>
+<p>PQC signature algorithm not reported in signature_algorithms. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20953">Issue 20953</a>.</p>
+</li>
+<li>
+<p>Unexpected JA4 ALPN values when space characters sent. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20966">Issue 20966</a>.</p>
+</li>
+<li>
+<p>Expert Info seems to have quadratic performance (gets slower and slower) <a href="https://gitlab.com/wireshark/wireshark/-/issues/20970">Issue 20970</a>. </p>
+</li>
+<li>
+<p>IKEv2 EMERGENCY_CALL_NUMBERS Notify payload cannot be decoded. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20974">Issue 20974</a>.</p>
+</li>
+<li>
+<p>TShark and editcap fails with segmentation fault when output format (-F) set to blf. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20976">Issue 20976</a>.</p>
+</li>
+<li>
+<p>Fuzz job crash: fuzz-2026-02-01-12944805400.pcap [Zigbee Direct Tunneling Zigbee NWK PDUs NULL hash table] <a href="https://gitlab.com/wireshark/wireshark/-/issues/20977">Issue 20977</a>.</p>
+</li>
+<li>
+<p>Wiretap writes pcapng custom options with string values invalidly. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20978">Issue 20978</a>.</p>
+</li>
+<li>
+<p>RDM status in Output Status (GoodOutputB) field incorrectly decoded in Art-Net PollReply dissector. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20980">Issue 20980</a>.</p>
+</li>
+<li>
+<p>Wiretap writes invalid pcapng Darwin option blocks. <a href="https://gitlab.com/wireshark/wireshark/-/issues/20991">Issue 20991</a>.</p>
+</li>
+<li>
+<p>TDS dissector desynchronizes on RPC DATENTYPE (0x28) due to incorrect expectation of TYPE_VARLEN (MaxLen) <a href="https://gitlab.com/wireshark/wireshark/-/issues/21001">Issue 21001</a>.</p>
+</li>
+<li>
+<p>Only first HTTP POST is parsed inside SOCKS with "Decode As". <a href="https://gitlab.com/wireshark/wireshark/-/issues/21006">Issue 21006</a>.</p>
+</li>
+<li>
+<p>TShark: Bogus "Dissector bug" messages generated in pipelines where something after tshark exits before reading all its input. <a href="https://gitlab.com/wireshark/wireshark/-/issues/21011">Issue 21011</a>.</p>
+</li>
+<li>
+<p>New Diameter RAT-Types in TS 29.212 not decoded. <a href="https://gitlab.com/wireshark/wireshark/-/issues/21012">Issue 21012</a>.</p>
+</li>
+<li>
+<p>Malformed packet error on Trigger HE Basic frames. <a href="https://gitlab.com/wireshark/wireshark/-/issues/21032">Issue 21032</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_protocol_support">New Protocol Support</h3>
+<div class="paragraph">
+<p>There are no new protocols in this release.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_updated_protocol_support">Updated Protocol Support</h3>
+<div class="paragraph">
+<p>Art-Net, AT, BGP, GSM DTAP, GSM SIM, IEEE 802.11, IPv6, ISAKMP, MBIM, MySQL, NAS-5GS, NTS-KE, SGP.22, Silabs DCH, Socks, TDS, TECMP, USB HID, ZB TLV, and ZBD</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_capture_file_support">New and Updated Capture File Support</h3>
+<div class="paragraph">
+<p>BLF, pcapng, and TTL</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_new_and_updated_file_format_decoding_support">New and Updated File Format Decoding Support</h3>
+<div class="paragraph">
+<p>There is no new or updated file format support in this release.</p>
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>
