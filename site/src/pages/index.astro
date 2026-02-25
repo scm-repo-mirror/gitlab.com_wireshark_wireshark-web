@@ -8,6 +8,7 @@ import NpcapLogo from "@assets/img/sponsors/npcap.svg";
 import ContainerWithBorder from "@components/ContainerWithBorder.astro";
 import BannerAds from "@components/BannerAds.astro";
 import PartnerClickTracking from "@components/PartnerClickTracking.astro";
+import DonationModal from "@components/DonationModal.astro";
 import { Button, Card, Header, Icon, Link, Paragraph } from "wf-components";
 import links from "@utils/links";
 import DownloadAccordion from "@components/DownloadAccordion.astro";
@@ -265,4 +266,18 @@ const TRUSTED_WORLDWIDE_TEXT = [
     <DownloadAccordion />
     <FAQ />
     <PartnerClickTracking placement="homepage" />
+    <DonationModal />
 </Layout>
+
+<script is:inline>
+  document.addEventListener("click", function(e) {
+    var anchor = e.target.closest("a[data-download-link]");
+    if (!anchor) return;
+    var href = anchor.getAttribute("href");
+    if (!href) return;
+    e.preventDefault();
+    if (typeof window.openDonationModal === "function") {
+      window.openDonationModal(href);
+    }
+  });
+</script>

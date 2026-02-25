@@ -31,8 +31,8 @@ for (const amount of AMOUNTS) {
           <div class="flex items-center gap-4 text-text opacity-70">
             <a href="https://endace.com" target="_blank" rel="noopener noreferrer" class="shrink-0"><EndaceLogo color="currentColor" class="h-4 w-auto" /></a>
             <a href="https://opensource.google/" target="_blank" rel="noopener noreferrer" class="shrink-0"><GoogleLogo color="currentColor" class="h-4 w-auto" /></a>
-            <a href="https://profitap.com" target="_blank" rel="noopener noreferrer" class="shrink-0"><ProfitapLogo color="currentColor" class="h-4 w-auto" /></a>
-            <a href="https://npcap.com/" target="_blank" rel="noopener noreferrer" class="shrink-0"><NpcapLogo color="currentColor" class="h-3 w-auto" /></a>
+            <a href="https://profitap.com" target="_blank" rel="noopener noreferrer" class="shrink-0"><ProfitapLogo color="currentColor" class="h-5 w-auto" /></a>
+            <a href="https://npcap.com/" target="_blank" rel="noopener noreferrer" class="shrink-0"><NpcapLogo color="currentColor" class="h-4 w-auto" /></a>
           </div>
         </div>
       </div>
@@ -41,15 +41,15 @@ for (const amount of AMOUNTS) {
       <div class="flex flex-col gap-5 p-8 md:w-1/2">
         <!-- Frequency toggle -->
         <div class="flex rounded-lg border border-border overflow-hidden">
-          <button id="toggle-monthly" class="flex-1 py-2 px-4 text-sm font-medium text-center transition-colors bg-action text-white" type="button">Monthly</button>
-          <button id="toggle-onetime" class="flex-1 py-2 px-4 text-sm font-medium text-center transition-colors bg-transparent text-text" type="button">One-time</button>
+          <button id="toggle-monthly" class="flex-1 py-2 px-4 text-sm font-medium text-center transition-colors bg-transparent text-text" type="button">Monthly</button>
+          <button id="toggle-onetime" class="flex-1 py-2 px-4 text-sm font-medium text-center transition-colors bg-action text-white" type="button">One-time</button>
         </div>
 
         <!-- Amount buttons -->
         <div class="grid grid-cols-3 gap-2">
           <button class="donation-amount-btn rounded-lg border border-border py-3 text-sm font-medium text-text transition-colors hover:border-action" data-amount="5" type="button">$5</button>
-          <button class="donation-amount-btn rounded-lg border border-border py-3 text-sm font-medium text-text transition-colors hover:border-action" data-amount="10" type="button">$10</button>
-          <button class="donation-amount-btn rounded-lg border border-border py-3 text-sm font-medium text-text transition-colors hover:border-action bg-action !text-white !border-action" data-amount="20" type="button">$20</button>
+          <button class="donation-amount-btn rounded-lg border border-border py-3 text-sm font-medium text-text transition-colors hover:border-action bg-action !text-white !border-action" data-amount="10" type="button">$10</button>
+          <button class="donation-amount-btn rounded-lg border border-border py-3 text-sm font-medium text-text transition-colors hover:border-action" data-amount="20" type="button">$20</button>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <button class="donation-amount-btn rounded-lg border border-border py-3 text-sm font-medium text-text transition-colors hover:border-action" data-amount="50" type="button">$50</button>
@@ -78,7 +78,7 @@ for (const amount of AMOUNTS) {
   var dismissBtn = document.getElementById("donation-dismiss-btn");
   var amountBtns = document.querySelectorAll(".donation-amount-btn");
 
-  var state = { frequency: "monthly", amount: 20 };
+  var state = { frequency: "one_time", amount: 10 };
 
   function getLink() {
     var key = state.frequency + "_" + state.amount;
@@ -166,8 +166,8 @@ for (const amount of AMOUNTS) {
 
   window.openDonationModal = function(downloadUrl) {
     // Reset state
-    state.frequency = "monthly";
-    state.amount = 20;
+    state.frequency = "one_time";
+    state.amount = 10;
     updateToggle();
     updateAmounts();
 
@@ -181,6 +181,17 @@ for (const amount of AMOUNTS) {
 
     if (typeof gtag === "function") {
       gtag("event", "generate_donation_intent", { location_id: "download_modal" });
+    }
+
+    // Fire GA4 file_download event
+    if (typeof gtag === "function") {
+      var fileName = downloadUrl.split("/").pop() || "";
+      var ext = fileName.split(".").pop() || "";
+      gtag("event", "file_download", {
+        file_name: fileName,
+        link_url: downloadUrl,
+        file_extension: ext
+      });
     }
 
     // Trigger download via temporary <a> with download attribute
